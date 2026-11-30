@@ -1,0 +1,429 @@
+# Prompt 08 — the trust check's blind spot, then fact-finding for layer 3 and `rtol`
+
+**Campaign:** [`README.md`](README.md) · **Board:** [`IMPLEMENTATION_STATE.md`](IMPLEMENTATION_STATE.md)
+**Written:** 2026-11-30, on the user's decisions:
+- **At G2, 2026-10-27** (the board's Decisions, **G2** and **G2 Q4 (iii)–(v), Q5**): after 07's guard, *"the next
+  fact-finding exercise to answer Q4(iii)-(v) and Q5"*, answered at a new gate, G3.
+- **At 06m's results, 2026-11-06:** `[06m-calls-flagged-unconverged-within-their-request]` is 08's, with what
+  `total_converged` means (*"if that is prompt 08, we can look at it there"*).
+- **At 07's V5, 2026-11-10** (Decisions, **G2 L2, reopened**): whether any call should reach the depth cap, with
+  the cap experiment: *"Include the cap experiment in prompt 08."*
+- **At 07d's Part A′ stop, 2026-11-24:** *"Go with V93T10, and put the blind spot in 08"*;
+  `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]` and `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]`
+  are 08's.
+- **At 07d's records commit, 2026-11-30** (Decisions, **07d Part C**): 07d's census showed the blind spot at census
+  scale, five converged calls dishonest at 1.68–4.18 under 07d's code and two under 07c's, each carried by one
+  trusted coarse Levin leaf over 79–178 amplitude-table knots. Asked whether the blind spot should come first or
+  run beside the fact-finding, the user: *"Then please write 08. Make the blind spot the first part."*
+
+**Where it runs:** in four parts.
+- **Part A, §2, the blind spot measured:** on the Mac Studio, Ray-free, with no lock, in a worktree at the
+  dispatch SHA, whose code is 07d's (`2e6fee05`). It counts the trusted Levin leaves of 07d's census by the
+  table knots they span, measures on a leaf sample why their solve, halves and quarters share an error, scores
+  candidate trust tests and declarations, and runs the best as variants on every referenced call. **It ends at a
+  planned stop**, where the user chooses the fix with the tables in front of them. The orchestrator writes the
+  choice into §1, §3 and §9 as an amendment, committed and pushed before Part B.
+- **Part B, §1, §3 and §4, the code:** on the laptop, by a fresh-context subagent, in the main checkout at `HEAD`.
+  One commit.
+- **Part C, §5 and §6:** on the Mac Studio, after the code commit is pushed. **§5 is rehearsal R34,** under the
+  lock, against 07d's R33. **§6 is the census,** Ray-free, on 06's certified scratch copy of A3 v2, with 07d's
+  census as the "before". **This census is Part D's "before", and G3's.**
+- **Part D, §10, the fact-finding:** on the Mac Studio, Ray-free, on Part C's census and the code it ran: the depth
+  cap and whether any call should reach it, the length-share `local_atol` branch, what `total_converged` means,
+  and `rtol`. **It ends at gate G3**, where the user answers Q4 (iii)–(v), Q5 and L2 on its tables. It changes no
+  code.
+
+The records of Parts A, C and D are committed on the laptop afterwards: Part A's with §9's amendment, Part C's in
+08's records commit, and Part D's with the board's G3 write-up.
+
+**Closes, in its records commit, on the user's word:**
+- **`[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`**, if:
+  - the chosen fix makes every one of §2.1's carrier calls (R2-28 at both rtols, `R:a:W2-0-12977-5`, the five
+    calls of 07d's refs7 and the 13905 control) honest or unconverged against its reference;
+  - §6's predictions hold;
+  - and §2.2's census count of trusted leaves of the kind that carries the error, under the fix, is zero or
+    each remaining one is shown bounded.
+
+  Otherwise it is narrowed by the measurement.
+- **`[07d-trusted-q-beats-cc93-on-knotted-group-leaves]`**, if the value a region returns is chosen on §2.4's
+  measurement, whether or not it changes.
+
+**Closes or narrows at G3, on the user's answers:** `[06m-calls-flagged-unconverged-within-their-request]`,
+`[07c-stopped-leaf-declaration-overstates]` and `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`,
+each by what the user decides `total_converged` means; and G2's L2, as reopened.
+
+**Recommended model:** **Opus**, for every agent.
+
+**Read first:**
+1. **The board's §3 entries,** with every narrowing:
+   - this prompt's: `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]` (with 07d's census cases),
+     `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]`, `[06m-calls-flagged-unconverged-within-their-request]`
+     and `[07c-stopped-leaf-declaration-overstates]`;
+   - beside them: `[07d-levin-own-declaration-understates-below-20pi]`,
+     `[07d-levin-declaration-at-making-understates-on-knotted-leaves]`, `[07d-cc-fallback-does-not-split-at-table-knots]`,
+     `[07d-high-v-levin-leaves-understate-far-below-budget]`, `[07d-v4-cannot-reference-high-v-levin-leaves]`,
+     `[07d-leaf-reference-understates-its-own-error]`, `[07d-f0-steps-where-the-nearest-table-node-switches]`,
+     `[06m-levin-floor-misses-node-rounding-far-from-the-origin]`,
+     `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]` and
+     `[06g-node-limited-stop-can-end-a-call-refinement-would-converge]`;
+   - §2.3, Gate G2 (Q4 (iii)–(v), Q5, L2, and §2.3.1, 06a's census), and §2's row for G3;
+   - the Decisions rows **G2**, **G2 L2, decided**, **G2 L2, reopened**, **06m results**, **07d Part A′ stop** and
+     **07d Part C**.
+2. **07d's prompt,** [`07d-six-pi-gate-and-cc-estimate.md`](07d-six-pi-gate-and-cc-estimate.md): §9.2–§9.4 (Part A′,
+   its leaf references v4 and the 48-point rule, its (K) and (KT) knot bisections and why they were not chosen);
+   and 07b's §0 and §1.1 (the rate rules, the first answer to an error the trust check cannot see).
+3. **`AdaptiveLevin/levin_quadrature.py`:**
+   - **the trust check:** `_check_leaf`, `_solve_halves`, `_trust_noise_yardstick`, `_leaf_rate_rule` and the
+     constants `_LEVIN_TRUST_MAX_RATIO`, `_LEVIN_EDGE_RATE_RATIO_MAX` and `_LEVIN_LEAF_RATE_RANGE_MAX`, with their
+     comments (the comment above `_LEVIN_TRUST_MAX_RATIO` names what the test cannot see);
+   - **the value returned:** `_set_value`, and why a trusted leaf returns $Q$ (06g);
+   - **the depth cap and convergence:** `DEFAULT_LEVIN_MAX_DEPTH`, the per-region acceptance test and its
+     length-share `local_atol`, `_split_could_meet_budget`, the node-limited stop, the chase stop and how
+     `converged` is formed;
+   - **the Levin solve:** `_adaptive_levin_subregion_impl` and its Chebyshev order (`chebyshev_order`, $N$).
+4. **07d's Part C records,** `docs/levin-phase-floor/07d/`: `refs7/` and `diag5/` (log, `out/classification.md`,
+   `out/leaves_diag5.json`, `out/replays/`, `orchestrator_check/`), `census/` (log, `out/scores/summary.json`,
+   `scripts/`), `review/` (`review.md`, `final/newly_unconverged.md`), and `KEPT_ON_MAC_STUDIO.md`.
+5. **07d's Part A′ records,** `docs/levin-phase-floor/07d/measurement-a2/`: `log.md`, `issues.md`, the leaf reference
+   scripts (`leafref_07d.py`'s v4 and the 48-point rule), `out/tables/t4b_routes_by_kind_knots.md`, and the
+   addendum's `out/dissect_b.md` and `out/edge_vp_add.json`.
+6. **For Part D:** 06a's census (`VERIFICATION.md` §6a, G2 §2.3.1), 06m's (§6m.3), 07's (§7.4), and
+   `QuadSourceIntegral.py`'s `compute_QuadSource_integral` and `phase_group_Levin_integral` (the per-call `atol`
+   share and `rtol`, and how `total_converged` is formed).
+
+**Gate (Part A):**
+- 07d's records (`657ae5eb`) and this prompt's commit are on `origin/handover-remedial`.
+- **The laptop:** the main checkout is clean. `runregistrykit list` shows nothing `running` or stale on either
+  machine.
+- **The code is 07d's:** `git diff --stat 2e6fee05 <dispatch SHA> -- AdaptiveLevin ComputeTargets LiouvilleGreen
+  tools` is empty.
+- **On the Mac Studio:**
+  - 07d's census checkpoint is `529ed915…`, and its run directory
+    `levin-phase-floor-07d-census-20261125T131837` matches the SHA-256 in 07d's `census/KEPT_ON_MAC_STUDIO.txt`;
+  - refs7's captures and inputs match `refs7/KEPT_ON_MAC_STUDIO.txt`; V93T10's replay records match Part A′'s
+    listing;
+  - A3 v2's scratch copy matches its certification;
+  - **the user has said the Mac Studio is free** of other projects' long runs.
+
+---
+
+## 0. What this prompt is
+
+### 0.1 The blind spot
+
+`_check_leaf` trusts a leaf from three of its own solves: the leaf's value $V_P$, its halves' sum, and its
+quarters' sum $Q$. With $\delta_1 = |V_P - (V_L+V_R)|$, $\delta_2 = |(V_L+V_R) - Q|$ and $r = \delta_2/\delta_1$, it
+trusts a leaf with $r < 1/4$ (or $r < 1$ at the noise level), declares $\max(\text{abserr}, \delta_1)/(1-r)$, and
+returns $Q$. The comment above `_LEVIN_TRUST_MAX_RATIO` says what this cannot see: **an error that the leaf, its
+halves and its quarters share.** 07b found such errors beside stationary-point windows and on leaves whose rate
+ranges widely, and answered them with the rate rules. What is left:
+- **R2-28** (07c): one depth-4 trusted leaf at 1.25 of its $e'$, the call 1.10–1.14 of its abserr under every code
+  since 07b. Levin solves at $N \pm 8$ on its pieces scatter at about the error's size.
+- **`R:a:W2-0-12977-5`** (07d's Part A′ addendum): $V_P$, the halves and three quarters share $-3.6$ to
+  $-4.0\times10^{-31}$; at $12\pi$ the fourth quarter goes to ${\rm CC}_{93}$, the check trusts the region at 0.12
+  of its true error, and the call is dishonest at 2.79. On 49 checks near the edge, $V_P$ is about 35× more accurate
+  than the $Q$ returned.
+- **07d's census** (refs7 and diag5): five calls converged at both codes and dishonest under 07d's, 1.68–4.18, and
+  two the other way, 3.79 under 07c's. On each, **one trusted Levin leaf carries the call's error**: depth 1–4,
+  $V/\pi$ 58–450, 79–178 table knots inside, $r$ 0.03–0.20, its true error 2.6–15× its declaration. Every Levin
+  sub-solve is bit-identical at the two codes. The codes differ only in which calls expose the leaf: an earlier stop
+  elsewhere in the call, or an accurate ${\rm CC}_{93}$ quarter at $9.20\pi$ or $9.95\pi$ that removes the dissent
+  which made 07c's check refuse.
+- **The knots, a correlation only:** across both codes, the 7 Levin leaves that understate on these calls all span
+  60 or more knots, and none of 249 spanning fewer than 20 does. No solve split at the knots was run.
+
+**What is not known:** how many census calls carry such a leaf; whether the shared error is the Chebyshev
+collocation failing to resolve the amplitudes' piecewise structure (which a solve at another order, or one split at
+the knots, would see) or something else; and what a trust test that sees it costs. 07d's (K) and (KT), a fallback
+bisection at the knot nearest the midpoint, made R2-28 honest and three other regression calls dishonest (1.19–1.56),
+cause unmeasured: a knot-aware rule must be scored on every referenced call, not only on the carriers.
+
+### 0.2 Why the blind spot comes first
+
+Part D's questions are answered by reading declared errors: whether a call at the cap would converge with more
+depth, whether a call within its request should be called converged, whether `1e-7` gives up accuracy that
+`1e-8` keeps. A trusted leaf that hides its error biases every one of those answers, and 07d's census shows it at
+census scale. So the fix is measured, chosen and run through a census first, and Part D reads that census.
+
+### 0.3 The fact-finding (G3)
+
+From G2 (§2.3), with 07's guard and every prompt since in place:
+- **Q4 (iii), the depth cap,** with L2 as reopened: is `DEFAULT_LEVIN_MAX_DEPTH = 20` a cost guard only; should
+  reaching it mark a call unconverged; should any call reach it at all. The experiment: the calls with a leaf at the
+  cap, re-run at caps 22, 24 and 28.
+- **Q4 (iv), the length-share `local_atol` branch** of the per-region acceptance test: whether it ever decides.
+- **Q4 (v), what `total_converged` means:** calls within their request flagged by an untrusted leaf at the cap
+  (06m's 114 and 07's 64); stopped leaves whose declaration overstates (07c); node-limited stops just over the
+  request; rows whose calls cancel, so that a row meets `rtol` per call and not against its own total; infinite
+  declared errors.
+- **Q5, `rtol`:** what `1e-7` gives up against `1e-8`, in accuracy against references and in the declared errors.
+
+Cost is not an argument either way (README §5 rule 4). Part D measures; the user decides at G3.
+
+### 0.4 What it does not do
+
+- **No integrand provider changes.** If the chosen fix needs the amplitude tables' knots, it takes them through a
+  generic argument of the integrator, supplied by the caller (§1's constraint), not by the integrator reading the
+  project's tables.
+- **No change to the Clenshaw–Curtis route** chosen in 07d (V93T10), except where §2's measurement shows a candidate
+  needs one; that is reported at the stop, not done.
+- **Part D changes no code** and moves no constant. The cap experiment runs the cap as a variant in the harness.
+- `[07d-v4-cannot-reference-high-v-levin-leaves]` is not fixed here. Leaves of $V/\pi \gtrsim 10^3$ are referenced
+  at call level only (§2.3).
+
+---
+
+## 1. The code (Part B)
+
+*Written at §2's stop, as §9's amendment, from the user's choice.* What is fixed now:
+- **The integrator stays generic** (this repository's practice: generic infrastructure never names a project's
+  tables): `levin_quadrature.py` names no project table. Anything the fix needs from the integrand (knots, a smoothness scale) arrives through an
+  argument of `adaptive_levin_sincos` and the driver, documented, defaulting to the current behaviour, and
+  `QuadSourceIntegral` supplies it.
+- **Every refusal or declaration change the fix makes is counted** in the result, as 07b's and 07d's counts are, and
+  the census records the counts on every call.
+- **Bit identity elsewhere:** a call in which the fix does not act equals 07d's code bit for bit.
+- **The constants' comments state their basis,** from §2's tables, conservatively (the campaign's practice: a
+  cut-off starts generous, with a stated basis).
+
+## 2. The measurement — Part A, on the Mac Studio, a planned stop
+
+Ray-free, no lock, in a worktree at the dispatch SHA. Records under `var/levin-phase-floor-08/measurement/`. Long
+steps are registered runs (`runregistrykit`), launched detached, projected first. Every call or leaf it replays at
+07d's code must reproduce 07d's census record (or Part A′'s replay record) bit for bit: one that does not is a stop.
+
+### 2.1 The calls
+
+- **The carriers:** R2-28 (`c-*-0-13757-5`, both rtols); `R:a:W2-0-12977-5`; refs7's seven (`h-1e-8-0-33853` #4,
+  `h-1e-8-0-12591` #5, `h-1e-8-3-37337` #1, `h-1e-7-0-12977` #3, `h-1e-8-0-33699` #4 and the control
+  `h-1e-8-3-13905` #2 and #3), with refs7's references and diag5's leaf references.
+- **The referenced sets,** for honesty under every variant: 07b's U4 190, 07c Part A's R4, R5 and R2-28, 07d Part A's
+  (Rt) and (Ra), 06b's 24 and the regression sets of Part A′'s table 7 (296 scored calls). Their references are
+  committed.
+- **New call references (Rb),** to measure the rate the census does not show: 30 census calls drawn with a seed
+  written first, from calls holding a trusted Levin leaf over 20 or more knots (§2.2's count), stratified by the
+  leaf's knot band and call kind; read by refs7's method (split FCC at r1 and r2, QAWO where its cost allows),
+  projected first. A call whose reference spread is not below a tenth of its abserr is reported, not scored.
+
+### 2.2 The count (B-C)
+
+Over 07d's census, from its region pickles (`regions_*.pkl`) and the objects of the scratch copy:
+- **every returned trusted Levin leaf** with its call, depth, span, $V/\pi$, $r$, $\delta_1$, its declaration and its
+  share of the call's abserr;
+- **the table knots inside it,** by `tools.filon_reference.production_edges` (Part A′'s reader), by kind; where the
+  reader cannot read a component (`[07d-knot-readers-miss-the-three-bessel-sine-component]`), the leaf is counted
+  as unread, not as knot-free;
+- **the tables:** trusted Levin leaves and the calls holding them, by knot band (0, 1–4, 5–19, 20–59, 60+), call
+  kind, $V/\pi$ band and rtol; the share of each call's abserr such leaves declare.
+
+First establish what the region pickles hold. If they do not hold a quantity this needs, say which, and project
+the cost of a census replay with a leaf instrument before running one.
+
+### 2.3 The mechanism (B-M), on a leaf sample
+
+**A leaf sample** of trusted Levin leaves from §2.2's population, drawn by stratum (knot band × call kind × $V/\pi$
+band, $V/\pi$ below $10^3$ where v4 can reference), in a seeded order fixed before any leaf is solved, filled leaf
+by leaf to **at least 40 scored leaves a stratum** or exhausted; every drawn leaf reported, scored or not. diag5's
+carrying leaves and the carriers' leaves are added, unstratified. Referenced by Part A′'s v4, with the 48-point
+composite Gauss–Legendre rule where v4 is undecided; a leaf whose reference does not settle is reported, not scored.
+
+On each scored leaf:
+1. **The levels' true errors:** $V_P$, $V_L+V_R$, $Q$, each against the reference; the shared part (the smallest of
+   the three in magnitude, signed) against $\delta_1$ and $\delta_2$; whether the three share a sign.
+2. **Order:** $V_P$, the halves and the quarters re-solved at Chebyshev order $N \pm 8$ and $2N$, each against the
+   reference. Whether the shared error moves with the order, and by how much against itself.
+3. **Knots:** the leaf solved as a sum of Levin solves on its knot intervals (and on groups of $m$ adjacent
+   intervals, $m$ at the agent's choice, stated), against the reference; and with the leaf split at the knot
+   nearest its midpoint, as 07d's (K) did.
+4. **Another method:** ${\rm CC}_{93}$, ${\rm CC}_{185}$ and the leaf's own composite Clenshaw–Curtis on its knot
+   intervals, where $V$ allows, against the reference.
+5. **The value returned:** which of $V_P$, $Q$ and ${\rm CC}_{93}$ is closest, by knot band
+   (`[07d-trusted-q-beats-cc93-on-knotted-group-leaves]`).
+
+**The question it answers:** whether the shared error is the collocation's failure to resolve piecewise structure,
+and which signal, computed from solves the driver could make, separates the leaves that understate from those that
+do not.
+
+### 2.4 The candidate signals (B-S)
+
+Each scored on §2.3's leaves for what it would detect (understating leaves it refuses) and what it costs (honest
+leaves it refuses, and the solves it adds):
+- **(SK) knots:** refuse trust on a Levin leaf spanning more than $K$ knots; $K$ chosen on the tables.
+- **(SN) order:** $\delta_N = |Q_N - Q_{N'}|$ for the $N'$ §2.3 item 2 supports; refuse when it exceeds the
+  declaration, or add it to the declaration.
+- **(SX) another method:** the difference between $Q$ and a Clenshaw–Curtis value of the leaf, where $V$ allows,
+  used as (SN).
+- **(SV) the value:** return $V_P$ or ${\rm CC}_{93}$ in place of $Q$ where §2.3 item 5 shows it closer, with the
+  declaration unchanged.
+- **Others at the agent's choice,** up to six signals in all, each with its basis.
+
+A signal is **qualified** if it detects every understating leaf of the sample and of the carriers, within a stated
+margin. If none qualifies, say so, with the best.
+
+### 2.5 The variants
+
+At most eight, each a copy of 07d's module changed only where marked, built from qualified signals (or the best,
+flagged), each run on every call of §2.1 at both rtols, with replay records kept:
+- the trust test or declaration of each qualified signal;
+- each with the value choice of (SV), where §2.3 item 5 supports it;
+- **for any variant that needs knots,** the harness supplies them from `production_edges` through the argument §1
+  requires; on calls whose knots it cannot read, the variant behaves as 07d's code, counted.
+
+**Scored, by 07's rule:** honest / dishonest / unconverged on every referenced call; the carriers; `converged`
+changes against 07d; regions and wall against 07d; the solves each adds. A variant **qualifies** if no referenced
+call that is honest or unconverged at 07d's code becomes dishonest under it, and every carrier is honest or
+unconverged.
+
+### 2.6 The tables, fixed before the run
+
+In `out/tables/`, their columns written into `state/` before any variant runs:
+1. B-C: trusted Levin leaves and calls by knot band, kind, $V/\pi$ band and rtol.
+2. B-M: per stratum, the levels' errors, the shared part against $\delta_1$, the order and knot re-solves, the
+   other method, the value closest.
+3. B-S: each signal's detections and false refusals, per stratum and on the carriers, with its added solves.
+4. The variants on every referenced call, on the carriers and on (Rb).
+5. The cost of each variant against 07d's, per call kind.
+
+### 2.7 Stop and report
+
+Report to the orchestrator with the tables, every deviation classified, and an `issues.md`. Do not choose. The
+user chooses at the stop, from the tables.
+
+## 3. Tests (Part B)
+
+*Written at §2's stop, as §9's amendment.* At least: a constructed integrand whose amplitude is piecewise
+polynomial with many knots in a leaf, on which 07d's code trusts a leaf that understates and the fix does not;
+the carriers' captured integrands (R2-28 and one of diag5's), each honest or unconverged; every call of a test where
+the fix does not act bit-identical to 07d's code; and the breakages §9 names, each caught.
+
+## 4. Records of the code (Part B)
+
+As 07d §4: the log `logs/08-trust-blind-spot-and-g3-fact-finding.md`, the code's records under
+`docs/levin-phase-floor/08/code/`, the board's row, and no issue moved in the code commit.
+
+## 5. Rehearsal R34 — on the Mac Studio, after the code commit is pushed
+
+As 07d §5, with:
+- records under `var/levin-phase-floor-08/rehearsal/`;
+- slug `r34-08`, `--prompt 08`, `--job-name levin-phase-floor-08`, and the fingerprint `1b332ffa…`; R33's command
+  line, as recorded in 07d's rehearsal (`out/r33_launch_check.txt`), with only the names changed.
+
+**The parent rehearsal is R33** (`levin-phase-floor-07d-r33-07d-20261125T024452`, `var/datastores/levin-phase-floor-07d-r33*`,
+kept), built at `80804e75`, whose code is `2e6fee05`'s. S0′ through the readers are 07d §5's items 1–6 with R33 for
+R32 and R34 for R33. **S3** reports every row whose new declaration is smaller and fails, with its calls' refusals.
+
+## 6. The census — on the Mac Studio, Ray-free, on A3 v2's scratch copy
+
+07d's census harness (`docs/levin-phase-floor/07d/census/scripts/`) is copied, changed where marked "prompt 08", and
+re-run at the code commit. The "before" is 07d's census (`levin-phase-floor-07d-census-20261125T131837`, checkpoint
+`529ed915…`). The harness records the fix's counts on every call, and the per-leaf records §2.2 needed if the region
+pickles did not hold them, so that Part D and later prompts can count without a replay.
+
+**Gate X0, before the run:** as 07d's Z0, with 07d for 07c: the parent's code is 07d's; the harness reproduces 07d's
+census at the parent on the 100 K0 units; the instrument changes nothing; the new code is deterministic; the
+projection from K0. Beyond 48 hours is a stop.
+
+**Predictions, fixed before the run,** copied unchanged into `state/predictions.md` with §9's additions:
+- **X1 — nothing else moves.** Every call in which the fix does not act equals 07d's call bit for bit in value,
+  abserr, `converged`, `num_regions` and maximum depth; every row all of whose calls are such equals 07d's totals.
+- **X2–X3, X5–X7:** as 07d's Z2–Z3 and Z5–Z7.
+- **X4 — honest where it is referenced:** every referenced call of §2.1, (Rb) and the carriers included, scored from
+  the census by 07's rule, honest or unconverged.
+- **X8 — the code is the chosen variant:** every census call Part A replayed equals the variant's replay record.
+- **X9 — the blind spot under the fix:** §2.2's count re-taken on this census; every trusted Levin leaf of the kind
+  the fix addresses is refused, re-declared or bounded as §9 states.
+
+**Descriptive, not scored:** as 07d's, against 07d's census; and where the fix acts, by knot band.
+
+## 7. Acceptance
+
+- **Part A:** §2.6's tables complete and its stop reached, every replay reproducing 07d's census.
+- **Part B:** §1 as amended; §3's tests passing and breakages caught; the seven roots rising only by the tests
+  added; the LiouvilleGreen draws with no new failure.
+- **Part C:** §5's S0′–S4 and §6's X0 hold; X1–X9 scored.
+- **Part D:** §10.6's tables complete, and the board's G3 write-up made.
+
+## 8. Stop conditions — stop and ask
+
+- A replay at 07d's code that does not reproduce its census record or replay record.
+- Part A's projection beyond 36 hours, before the rest runs.
+- **In Part A,** no signal qualifies on the carriers: report before scoring the variants.
+- **In Part B:** an acceptance test that cannot pass without a change outside §1 as amended; a LiouvilleGreen test
+  failing at the commit that passes at the parent; an output differing from the chosen variant's replay record on a
+  call the review replays.
+- **In Part C:** S0′ failing; the projection beyond 48 hours; a call X1 says is untouched differing from 07d's, or X8
+  failing, before anything else is scored; a lock held.
+- **In Part D:** the cap experiment's projection beyond 12 hours; a call that changes at cap 20 in the harness
+  against Part C's census (the harness is wrong).
+
+## 9. Amendments at §2's stop
+
+*Written by the orchestrator at §2.7's stop, from the user's words, quoted.*
+
+## 10. The fact-finding — Part D, on the Mac Studio, after Part C
+
+Ray-free, no lock, in a worktree at Part D's dispatch SHA, whose code is Part B's. Records under
+`var/levin-phase-floor-08/factfinding/`. The "before" is Part C's census. Every replay at cap 20 must equal Part C's
+census record bit for bit.
+
+### 10.1 The depth cap (D-cap), Q4 (iii) and L2
+
+- **The population:** every call of Part C's census with a returned leaf at `depth_max`, at both rtols, by kind
+  (untrusted at the cap, stopped, floor-limited, window piece), with its row.
+- **The experiment:** each re-run at caps 22, 24 and 28, the cap a harness variant, one registered run each,
+  projected first. Per call: `converged`, value, abserr, regions, depth reached, wall; the value moved against the
+  sum of the two abserrs.
+- **References:** for up to 30 of them, drawn with a seed written first, where the cap's runs disagree with each
+  other beyond their abserrs; scored at each cap.
+- **The question it answers:** does depth beyond 20 converge these calls, and is the answer it reaches honest; is a
+  leaf at the cap ever the only thing between a call and its request.
+
+### 10.2 The length-share `local_atol` (D-atol), Q4 (iv)
+
+- Read the per-region acceptance test and report, with its line, how `local_atol` is formed and where it is
+  compared.
+- Over Part C's census: for every call, whether the `atol` share ever exceeds `rtol`$|v|$ at any accepted region
+  (from the census records, or a replay with an instrument if they do not hold it, projected first), and on how
+  many calls it decides an acceptance.
+- **The question it answers:** whether the branch is dead in production, and if not, where it decides.
+
+### 10.3 What `total_converged` means (D-conv), Q4 (v)
+
+Every unconverged call and every row with `total_converged` false in Part C's census, classified:
+- error within the request, flagged by an untrusted leaf at the cap (06m's class);
+- error within the request, flagged by another rule (name it);
+- over the request: budget missed with a stopped leaf (07c's declaration, `[07c-stopped-leaf-declaration-overstates]`),
+  node-limited just over (`[06g-node-limited-stop-can-end-a-call-refinement-would-converge]`), floor-limited, other;
+- infinite declared error.
+
+For rows: `total_abserr/|total|` against `rtol`, with the rows whose calls cancel (the largest call's $|v|$ over
+$|{\rm total}|$), so that each call meets its request and the row does not
+(`[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`). For referenced calls, each class's honesty.
+
+**The question it answers:** what a consumer reading `total_converged`, or `total_abserr/|total|`, would keep and
+discard, and whether either says what the row met.
+
+### 10.4 `rtol` (D-rtol), Q5
+
+From Part C's census at both rtols:
+- per row, $|{\rm total}(10^{-7}) - {\rm total}(10^{-8})|$ against `total_abserr`$(10^{-7})$, by band and class;
+- every referenced call at both rtols, its ratio at each;
+- regions and wall at each rtol;
+- the rows where `1e-7`'s declared error exceeds `rtol`$|{\rm total}|$.
+
+**The question it answers:** what accuracy `1e-7` gives up against `1e-8`, measured against references, not against
+declarations alone.
+
+### 10.5 What it does not do
+
+It changes no code and recommends nothing in its own records. The orchestrator writes the G3 questions, with the
+evidence and its recommendation apart, as G2's §2.3 was.
+
+### 10.6 The tables, fixed before the run, and the report
+
+1. D-cap: the population by kind; each cap's outcome per call; references; cost.
+2. D-atol: the branch's reach.
+3. D-conv: the classes, for calls and rows; honesty per class; the cancelling rows.
+4. D-rtol: the row comparison, the referenced calls at both rtols, the cost.
+
+Report to the orchestrator with the tables, every deviation classified, and an `issues.md`. **Part D ends at G3.**
