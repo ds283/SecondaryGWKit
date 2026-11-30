@@ -1,0 +1,88 @@
+{
+ "tree": "h",
+ "name": "C00",
+ "units": [
+  {
+   "uid": "h-1e-7-0-12977",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "0-12977",
+   "names05": null,
+   "shard": 0,
+   "serial": 12977,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     3,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=914.24, z in (1.709e+09, 914.24), regime Gqr, group G+q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-12591",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-12591",
+   "names05": null,
+   "shard": 0,
+   "serial": 12591,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     5,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-33699",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-33699",
+   "names05": null,
+   "shard": 0,
+   "serial": 33699,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1.2098e+09, z in (5.2861e+10, 1.2098e+09), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-33853",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-33853",
+   "names05": null,
+   "shard": 0,
+   "serial": 33853,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r"
+    ]
+   ]
+  }
+ ],
+ "out_dir": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00",
+ "emit_fd": null,
+ "emit_file": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/emit.jsonl",
+ "rows_sha256": "aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417",
+ "w2_capture_sha256": null,
+ "variant": null
+}

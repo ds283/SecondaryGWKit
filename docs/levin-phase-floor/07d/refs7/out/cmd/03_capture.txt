@@ -1,0 +1,27 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/x1_capture_refs7.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/selection_refs7.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/capture_refs7.json --workers 6
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T13:21:13Z
+# ----
+# levin-phase-floor 07d refs7: the seven calls captured at h, variant None (06c X1 capture)
+# written 2026-11-26T13:21:13Z on mps026298.phys.susx.ac.uk
+# script x1_capture_refs7.py sha256 821ea18355f907aff00fe81f0bdc66d3595139d110dbb451cc01ac0f4c30f8d1
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/selection_refs7.json sha256 3ecf14b83886365e39cf99a4bf89834281c62fbf3a070eb8068f6a08830f06e8
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+C00: pid 68107
+C01: pid 68108
+exit codes {'C01': 0, 'C00': 0}
+captured and matching the census bit for bit: 7 of 7
+   h-1e-7-0-12977 3: matches True; error None; ray_initialized False
+   h-1e-8-0-12591 5: matches True; error None; ray_initialized False
+   h-1e-8-0-33699 4: matches True; error None; ray_initialized False
+   h-1e-8-0-33853 4: matches True; error None; ray_initialized False
+   h-1e-8-3-13905 2: matches True; error None; ray_initialized False
+   h-1e-8-3-13905 3: matches True; error None; ray_initialized False
+   h-1e-8-3-37337 1: matches True; error None; ray_initialized False
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/capture_refs7.json sha256 fb7db44aa0f3c2cc4d712952450f7a3bb67fdc1c216474bffe0d6c7841394964
+# ----
+# end 2026-11-26T13:24:18Z
+# exit 0

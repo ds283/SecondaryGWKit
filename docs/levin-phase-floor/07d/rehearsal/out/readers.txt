@@ -1,0 +1,92 @@
+=== extract_Gk_data: 2026-11-25 09:35:35 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_Gk_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_Gk_data/
+exit 0; wall 25 s; files written 360
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990  2026-11-25T02:45:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite
+  4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec  2026-11-25T03:12:40 25468928 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite
+  3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c  2026-11-25T03:12:40 25518080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite
+  65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7  2026-11-25T02:45:04 1077248 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite
+  fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9  2026-11-25T03:12:40 24866816 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+19:      Queue summary: 3 lookup (avg 962.1/sec)
+24:      Queue summary: 3 lookup (avg 985.3/sec)
+37:      Queue summary: 116 lookup (avg 10.63/sec)
+=== extract_GkWKB_data: 2026-11-25 09:36:01 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_GkWKB_data/
+exit 0; wall 42 s; files written 2436
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990  2026-11-25T02:45:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite
+  4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec  2026-11-25T03:12:40 25468928 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite
+  3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c  2026-11-25T03:12:40 25518080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite
+  65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7  2026-11-25T02:45:04 1077248 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite
+  fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9  2026-11-25T03:12:40 24866816 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+17:** reading run "default", the only run in this datastore (no --run-label given)
+26:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+31:      Queue summary: 3 lookup (avg 941.7/sec)
+36:      Queue summary: 3 lookup (avg 1035/sec)
+49:      Queue summary: 348 lookup (avg 11.9/sec)
+=== extract_GkSource_data: 2026-11-25 09:36:44 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkSource_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_GkSource_data/
+exit 0; wall 18 s; files written 186
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990  2026-11-25T02:45:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite
+  4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec  2026-11-25T03:12:40 25468928 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite
+  3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c  2026-11-25T03:12:40 25518080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite
+  65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7  2026-11-25T02:45:04 1077248 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite
+  fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9  2026-11-25T03:12:40 24866816 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+7:** reading run "default", the only run in this datastore (no --run-label given)
+16:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+21:      Queue summary: 3 lookup (avg 979.9/sec)
+26:      Queue summary: 3 lookup (avg 1004/sec)
+39:      Queue summary: 10 lookup (avg 108.6/min)
+=== extract_TkWKB_data: 2026-11-25 09:37:03 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_TkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_TkWKB_data/
+exit 0; wall 14 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990  2026-11-25T02:45:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite
+  4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec  2026-11-25T03:12:40 25468928 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite
+  3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c  2026-11-25T03:12:40 25518080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite
+  65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7  2026-11-25T02:45:04 1077248 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite
+  fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9  2026-11-25T03:12:40 24866816 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+7:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+27:      Queue summary: 3 lookup (avg 927.8/sec)
+32:      Queue summary: 3 lookup (avg 78.23/min)
+=== extract_tensor_source_data: 2026-11-25 09:37:18 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_tensor_source_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_tensor_source_data/
+exit 0; wall 13 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990  2026-11-25T02:45:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite
+  4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec  2026-11-25T03:12:40 25468928 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite
+  3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c  2026-11-25T03:12:40 25518080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite
+  65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7  2026-11-25T02:45:04 1077248 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite
+  fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9  2026-11-25T03:12:40 24866816 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+19:      Queue summary: 3 lookup (avg 818/sec)
+26:      Queue summary: 6 lookup (avg 158.5/min)
+=== extract_QuadSourceIntegral_data: 2026-11-25 09:37:32 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_QuadSourceIntegral_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_QuadSourceIntegral_data/
+exit 0; wall 15 s; files written 76
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990  2026-11-25T02:45:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite
+  4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec  2026-11-25T03:12:40 25468928 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite
+  3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c  2026-11-25T03:12:40 25518080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite
+  65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7  2026-11-25T02:45:04 1077248 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite
+  fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9  2026-11-25T03:12:40 24866816 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+19:      Queue summary: 3 lookup (avg 1122/sec)
+24:      Queue summary: 3 lookup (avg 1078/sec)
+31:      Queue summary: 24 lookup (avg 380.4/min)
+real 132.94
+user 35.07
+sys 13.97
+exit 0

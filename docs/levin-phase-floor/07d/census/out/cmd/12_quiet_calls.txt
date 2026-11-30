@@ -1,0 +1,21 @@
+$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/quiet_calls_07d.py out/z0/quiet_calls_07c_census.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:59:01Z
+# ----
+# levin-phase-floor 07d: Gate Z0 (3), 07c's census calls against the quiet pre-filter (descriptive)
+# written 2026-11-25T09:59:01Z on mps026298.phys.susx.ac.uk
+# script quiet_calls_07d.py sha256 614491ab2e01f23374a74a9d7a5241c34dd04080b41cd0773ae81110dffcb4ec
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/index_07c.json sha256 6746d80330096cfd555441751c39a5ecadab8c52160bb10186e089d7a91cae4a
+1e-7|analytic: {'V_below_10pi': 74487, 'passes': 31247, 'forced+window': 1324, 'forced+window+V_below_10pi': 358}
+1e-7|group: {'V_below_10pi': 32783, 'passes': 2574, 'forced+window+V_below_10pi': 1112, 'forced+window': 856}
+1e-8|analytic: {'V_below_10pi': 74487, 'passes': 31247, 'forced+window': 1324, 'forced+window+V_below_10pi': 358}
+1e-8|group: {'V_below_10pi': 32798, 'passes': 2559, 'forced+window+V_below_10pi': 1112, 'forced+window': 856}
+units by the number of calls failing the pre-filter: {0: 4430, 1: 20, 2: 160, 3: 914, 4: 268, 5: 254, 6: 162, 7: 126, 8: 430, 9: 190, 10: 534, 11: 456, 12: 24, 13: 1914, 14: 90, 15: 254, 16: 204, 17: 1262, 18: 346, 19: 1248, 20: 24, 21: 3473, 22: 111, 23: 1666}
+top units (passing, calls, unit): [(20, 23, 'h-1e-7-0-12669'), (20, 23, 'h-1e-7-0-12732'), (20, 23, 'h-1e-7-0-12848'), (20, 23, 'h-1e-7-0-12895'), (20, 23, 'h-1e-7-0-12919'), (20, 23, 'h-1e-7-0-14304'), (20, 23, 'h-1e-7-0-14528'), (20, 23, 'h-1e-7-0-1771'), (20, 23, 'h-1e-7-0-1944'), (20, 23, 'h-1e-7-0-1995')]
+wrote out/z0/quiet_calls_07c_census.json sha256 47a0292e8f2929eb448a7f0e5b44cd1aa84275db4396718e6b5818bf625cec8a
+# ----
+# end 2026-11-25T09:59:25Z
+# exit 0

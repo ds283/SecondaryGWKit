@@ -1,0 +1,174 @@
+{
+ "header": [
+  "# levin-phase-floor 07d: h against 07c's census (levin-phase-floor-07c-census-20261119T201419), mode calls",
+  "# written 2026-11-25T10:02:40Z on mps026298.phys.susx.ac.uk",
+  "# script compare_07d.py sha256 51df669f3759aca5ae9981f96742ab96acd47124a00f374a3d8ae9ebf183aea3",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/smoke/h/units.jsonl sha256 99dbe194482176900dafb360c1657ce3dba7ad438a937484393a068d95759bd5",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/index_07c.json sha256 6746d80330096cfd555441751c39a5ecadab8c52160bb10186e089d7a91cae4a",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/compare_k0.py sha256 85cf39b178e149614af23fa90b8d8bdb7ebc42e317fbc9b3c0f6f3ba532c19d7"
+ ],
+ "mode": "calls",
+ "run_dir": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/smoke/h",
+ "source": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/smoke/h/units.jsonl",
+ "source_sha256": "99dbe194482176900dafb360c1657ce3dba7ad438a937484393a068d95759bd5",
+ "run07": "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07c-census-20261119T201419",
+ "checkpoint07_sha256": "33d94ce21077cd23f29da65ef967b64676db6722c081b999946bbc91c822a38e",
+ "excluded_07": [
+  "cache_built",
+  "compute_time",
+  "elapsed",
+  "modules",
+  "pickle",
+  "pickle_length",
+  "pickle_offset",
+  "pickle_record_sha256",
+  "rebuild_s",
+  "route_06k",
+  "route_06l",
+  "rows_sha256",
+  "scripts_sha256",
+  "seconds",
+  "tree_head",
+  "tree_status_short",
+  "w2_capture_sha256",
+  "wall_s",
+  "worker",
+  "worker_pid",
+  "worker_tree",
+  "*_s"
+ ],
+ "set_aside_new_07a": [
+  "num_cc_gate_route_changes",
+  "num_cc_noise_set",
+  "num_cc_resampled",
+  "num_cc_solves"
+ ],
+ "records_skipped": [],
+ "n_units": 1,
+ "statuses": {
+  "done": 1
+ },
+ "unit_evidence_true_false": {
+  "lq_file_is_expected": [
+   1,
+   0
+  ],
+  "all_in_tree": [
+   1,
+   0
+  ],
+  "no_foreign": [
+   1,
+   0
+  ],
+  "variant_root_as_expected": [
+   1,
+   0
+  ]
+ },
+ "worker_evidence_all_hold": true,
+ "worker_evidence": {
+  "tree-1e-7-k0_101": {
+   "tree": "h",
+   "hello": true,
+   "levin_quadrature_sha256": "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd",
+   "lq_file": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/AdaptiveLevin/levin_quadrature.py",
+   "tree_file_is_h": true,
+   "all_in_tree": true,
+   "tree_head_clean": true,
+   "bye": true,
+   "ray_not_initialized": true,
+   "no_foreign_modules": true,
+   "lq_is_h": true,
+   "variant_none": true
+  }
+ },
+ "new_keys_in_07_records": 0,
+ "phase_span_keys": 0,
+ "summary": {
+  "by_class": {
+   "acted": 21
+  },
+  "by_class_rtol": {
+   "1e-7|group|acted": 5,
+   "1e-7|analytic|acted": 16
+  },
+  "equal_by_class": {
+   "acted": {
+    "equal": 0,
+    "differing": 21
+   }
+  },
+  "categories_by_class": {
+   "acted": {
+    "call+harness": 9,
+    "call": 12
+   }
+  },
+  "units": {
+   "A": {
+    "n_all_w1": 0,
+    "n_totals_equal": 0,
+    "n_whole_equal": 0,
+    "whole_categories": {}
+   }
+  },
+  "u1_equal_by_class": {
+   "1e-7|group|acted": {
+    "equal": 0,
+    "differing": 5
+   },
+   "1e-7|analytic|acted": {
+    "equal": 12,
+    "differing": 4
+   }
+  }
+ },
+ "problems": [],
+ "calls_jsonl": "state/smoke/compare_h_calls.calls.jsonl",
+ "calls_jsonl_sha256": "8a544cc136eec833895102c24e56d19bc1e2adf0677eea8b27d7ddc7ba0ac1af",
+ "units": [
+  {
+   "unit": "h-1e-7-0-12851",
+   "unit_07": "h-1e-7-0-12851",
+   "status": "done",
+   "rtol": "1e-7",
+   "status_07": "done",
+   "matched": true,
+   "total": [
+    "-0x1.be3841e76df78p-62",
+    "-0x1.be3841e8efde5p-62"
+   ],
+   "total_abserr": [
+    "0x1.db4157d0d2d1cp-86",
+    "0x1.d9ef78b2a30acp-86"
+   ],
+   "total_converged": [
+    true,
+    true
+   ],
+   "totals_equal": false,
+   "all_w1": {
+    "A": false
+   },
+   "ok": true,
+   "normalised": {},
+   "new_keys_in_07_records": 0,
+   "phase_span_keys": 0,
+   "post_unit": {
+    "n_solves": 968,
+    "n_route_differs": 4,
+    "n_lu_differs": 0,
+    "n_partition": 0
+   },
+   "evidence": {
+    "lq_file_is_expected": true,
+    "all_in_tree": true,
+    "no_foreign": true,
+    "variant_root_as_expected": true
+   }
+  }
+ ]
+}

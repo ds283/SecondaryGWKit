@@ -273,7 +273,12 @@ RayPoolKit's `docs/rehearsal-lock.md` at `v0.3.0`. This repository's values are
   `docs/levin-phase-floor/07c/`, and 07d's Part A `measurement/scripts/` (with everything under it:
   `calibration/`, `superseded/`, `variants/` and `from_07c_measurement/` with its own nested copies)
   and `measurement/orchestrator_check/`, and Part A′'s `measurement-a2/scripts/` (with its
-  `variants/`), `measurement-a2/addendum/scripts/` and `measurement-a2/orchestrator_check/`, under
+  `variants/`), `measurement-a2/addendum/scripts/` and `measurement-a2/orchestrator_check/`, and
+  Part C's `rehearsal/scripts/` (with its `capture/` and `gen/`), `census/scripts/` (with its
+  `calibration/` and `variants/`), `review/`'s `scripts/`, `stop1/scripts/`, `stop2/scripts/`,
+  `final/scripts/`, `rehearsal/scripts/` and `refs7/scripts/`, `refs7/scripts/` (with its
+  `calibration/`, `from_07d_measurement/` and `variants/`), `diag5/scripts/` (with its `from_*`
+  copies), `diag5/orchestrator_check/scripts/` and `laptop_rechecks/`, under
   `docs/levin-phase-floor/07d/`.
   Each is byte-identical to the run it records; the outputs of the first four, of 05's and 05a's
   `scripts/`, of A4's, of 06's, of 06a's, of B2's, of 06b's, of 06d's, of 06f's, of 06j's, of

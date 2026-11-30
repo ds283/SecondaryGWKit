@@ -1,0 +1,166 @@
+{
+ "header": [
+  "# levin-phase-floor 07d refs7: reference inputs (r7)",
+  "# written 2026-11-26T13:26:01Z on mps026298.phys.susx.ac.uk",
+  "# script refs_inputs_refs7.py sha256 ca1daa55ebef4bcf7ede4c4bfef430a7283444089dec7e5b40d6825538f8744b",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/selection_refs7.json sha256 3ecf14b83886365e39cf99a4bf89834281c62fbf3a070eb8068f6a08830f06e8"
+ ],
+ "inputs": {
+  "r7-h-1e-8-3-13905-g2": {
+   "sid": "h-1e-8-3-13905|g2",
+   "unit": "h-1e-8-3-13905",
+   "index": 2,
+   "rtol": 1e-08,
+   "route": "B",
+   "kind": "group",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-3-13905-g2.pkl",
+   "pickle_sha256": "512c44258c54a6ba00c61787363651608007ac380ed8b546d3cc8231abebb9b3",
+   "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G+q-r",
+   "features": {
+    "n_seg": 1422.0,
+    "span_q": 113160155.96617275,
+    "span_f": 113160155.96617275,
+    "D_q": 0.0,
+    "D_f": 0.0,
+    "n_nonmono": 0.0,
+    "n_steep": 0.0,
+    "n_split": 1422.0,
+    "D_nonmono": 0.0
+   }
+  },
+  "r7-h-1e-8-3-13905-g3": {
+   "sid": "h-1e-8-3-13905|g3",
+   "unit": "h-1e-8-3-13905",
+   "index": 3,
+   "rtol": 1e-08,
+   "route": "B",
+   "kind": "group",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-3-13905-g3.pkl",
+   "pickle_sha256": "14368c396b1f7d931a8a811cef3e9566902d399c2c8dd8689a3e2a68123ec2e5",
+   "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G-q+r",
+   "features": {
+    "n_seg": 1422.0,
+    "span_q": 113160155.96617275,
+    "span_f": 113160155.96617275,
+    "D_q": 0.0,
+    "D_f": 0.0,
+    "n_nonmono": 0.0,
+    "n_steep": 0.0,
+    "n_split": 1422.0,
+    "D_nonmono": 0.0
+   }
+  },
+  "r7-h-1e-8-0-33853-g4": {
+   "sid": "h-1e-8-0-33853|g4",
+   "unit": "h-1e-8-0-33853",
+   "index": 4,
+   "rtol": 1e-08,
+   "route": "B",
+   "kind": "group",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-0-33853-g4.pkl",
+   "pickle_sha256": "8aa98ffc61d08253c97f1391ba6ac53082025944e600b92f5e191146f3c4ff78",
+   "notify_label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r",
+   "features": {
+    "n_seg": 274.0,
+    "span_q": 1302.2453967425142,
+    "span_f": 1302.2453967425142,
+    "D_q": 0.0,
+    "D_f": 0.0,
+    "n_nonmono": 0.0,
+    "n_steep": 0.0,
+    "n_split": 274.0,
+    "D_nonmono": 0.0
+   }
+  },
+  "r7-h-1e-8-0-12591-g5": {
+   "sid": "h-1e-8-0-12591|g5",
+   "unit": "h-1e-8-0-12591",
+   "index": 5,
+   "rtol": 1e-08,
+   "route": "B",
+   "kind": "group",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-0-12591-g5.pkl",
+   "pickle_sha256": "e3acaae786ce886a774f5d87d93753c60ce849ea1779421d2e0a8c5e98f65091",
+   "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r",
+   "features": {
+    "n_seg": 414.0,
+    "span_q": 6022.437973767834,
+    "span_f": 6022.437973767834,
+    "D_q": 0.0,
+    "D_f": 0.0,
+    "n_nonmono": 0.0,
+    "n_steep": 0.0,
+    "n_split": 414.0,
+    "D_nonmono": 0.0
+   }
+  },
+  "r7-h-1e-8-3-37337-g1": {
+   "sid": "h-1e-8-3-37337|g1",
+   "unit": "h-1e-8-3-37337",
+   "index": 1,
+   "rtol": 1e-08,
+   "route": "B",
+   "kind": "group",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-3-37337-g1.pkl",
+   "pickle_sha256": "a34a316d75865e5d5f9e4800e1d259eb4e1b0e082d3aac39edda8bc2722b0f48",
+   "notify_label": "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q+r",
+   "features": {
+    "n_seg": 1544.0,
+    "span_q": 625703073.1672952,
+    "span_f": 625703073.1672952,
+    "D_q": 0.0,
+    "D_f": 0.0,
+    "n_nonmono": 0.0,
+    "n_steep": 0.0,
+    "n_split": 1544.0,
+    "D_nonmono": 0.0
+   }
+  },
+  "r7-h-1e-7-0-12977-g3": {
+   "sid": "h-1e-7-0-12977|g3",
+   "unit": "h-1e-7-0-12977",
+   "index": 3,
+   "rtol": 1e-07,
+   "route": "B",
+   "kind": "group",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-7-0-12977-g3.pkl",
+   "pickle_sha256": "7d93ac4a42d656949a1ca6d751ce5af81fb7d55ff2818f14558ac6aeee398cbe",
+   "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=914.24, z in (1.709e+09, 914.24), regime Gqr, group G+q+r",
+   "features": {
+    "n_seg": 1254.0,
+    "span_q": 49721425.366979055,
+    "span_f": 49721425.366979055,
+    "D_q": 0.0,
+    "D_f": 0.0,
+    "n_nonmono": 0.0,
+    "n_steep": 0.0,
+    "n_split": 1254.0,
+    "D_nonmono": 0.0
+   }
+  },
+  "r7-h-1e-8-0-33699-g4": {
+   "sid": "h-1e-8-0-33699|g4",
+   "unit": "h-1e-8-0-33699",
+   "index": 4,
+   "rtol": 1e-08,
+   "route": "B",
+   "kind": "group",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-0-33699-g4.pkl",
+   "pickle_sha256": "1868b0286875fcc25190ffc813d442473d28cfc6ff6a0cd3b05f889803d70cea",
+   "notify_label": "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1.2098e+09, z in (5.2861e+10, 1.2098e+09), regime Gqr, group G-q-r",
+   "features": {
+    "n_seg": 344.0,
+    "span_q": 1453.8139340307478,
+    "span_f": 1453.8139340307478,
+    "D_q": 0.0,
+    "D_f": 0.0,
+    "n_nonmono": 0.0,
+    "n_steep": 0.0,
+    "n_split": 344.0,
+    "D_nonmono": 0.0
+   }
+  }
+ }
+}

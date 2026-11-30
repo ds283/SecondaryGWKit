@@ -1,0 +1,75 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py run /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest.json 4 6 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T10:23:46Z
+# ----
+07c|h-1e-8-3-13905|g2|L003: v4 settled True pieces 90 7.7 s
+07d|h-1e-8-3-13905|g2|L011: v4 settled True pieces 90 8.0 s
+07d|h-1e-8-3-37337|g1|L017: ref48 settled False pieces 25 420.2 s
+07c|h-1e-8-3-13905|g2|L037: v4 settled True pieces 23 2.1 s
+07d|h-1e-8-0-33699|g4|L003: v4 settled True pieces 22 2.9 s
+07c|h-1e-7-0-12977|g3|L187: v4 settled True pieces 21 2.3 s
+07c|h-1e-7-0-12977|g3|L181: v4 settled True pieces 20 1.9 s
+07c|h-1e-8-0-33853|g4|L000: v4 settled True pieces 18 3.0 s
+07c|h-1e-8-0-12591|g5|L113: v4 settled True pieces 14 1.7 s
+07d|h-1e-8-0-12591|g5|L049: v4 settled True pieces 14 1.5 s
+07c|h-1e-8-3-37337|g1|L079: v4 settled True pieces 13 1.4 s
+07c|h-1e-8-0-33699|g4|L019: v4 settled True pieces 12 1.5 s
+07c|h-1e-8-3-13905|g2|L035: v4 settled True pieces 12 1.3 s
+07d|h-1e-8-3-13905|g2|L058: v4 settled True pieces 12 1.6 s
+07c|h-1e-7-0-12977|g3|L162: v4 settled True pieces 11 1.7 s
+07c|h-1e-8-0-33699|g4|L018: v4 settled True pieces 11 1.4 s
+07d|h-1e-8-0-33699|g4|L002: v4 settled True pieces 11 1.4 s
+07c|h-1e-8-0-33853|g4|L025: v4 settled True pieces 10 1.2 s
+07c|h-1e-8-0-33853|g4|L005: v4 settled True pieces 9 1.7 s
+07c|h-1e-8-0-33853|g4|L038: v4 settled True pieces 9 1.0 s
+07c|h-1e-8-3-13905|g2|L028: v4 settled True pieces 7 0.9 s
+07d|h-1e-8-3-13905|g2|L042: v4 settled True pieces 7 1.0 s
+07d|h-1e-8-3-37337|g1|L044: v4 settled True pieces 7 1.1 s
+07c|h-1e-8-0-33699|g4|L014: v4 settled True pieces 6 0.9 s
+07d|h-1e-7-0-12977|g3|L013: v4 settled True pieces 6 1.1 s
+07d|h-1e-8-3-13905|g2|L041: v4 settled True pieces 6 1.2 s
+07c|h-1e-8-0-33853|g4|L011: v4 settled True pieces 5 0.9 s
+07d|h-1e-8-0-12591|g5|L031: v4 settled True pieces 5 0.6 s
+07c|h-1e-7-0-12977|g3|L180: v4 settled True pieces 4 0.6 s
+07c|h-1e-8-3-13905|g2|L029: v4 settled True pieces 4 0.7 s
+07c|h-1e-8-3-37337|g1|L054: v4 settled True pieces 4 2.1 s
+07d|h-1e-8-3-13905|g2|L023: v4 settled True pieces 4 0.9 s
+07d|h-1e-8-3-37337|g1|L025: v4 settled True pieces 4 0.9 s
+07c|h-1e-7-0-12977|g3|L113: v4 settled True pieces 3 0.6 s
+07c|h-1e-7-0-12977|g3|L176: v4 settled True pieces 3 0.6 s
+07d|h-1e-7-0-12977|g3|L080: v4 settled True pieces 3 1.0 s
+07d|h-1e-8-3-37337|g1|L036: v4 settled True pieces 3 0.5 s
+07c|h-1e-7-0-12977|g3|L098: v4 settled True pieces 2 0.5 s
+07c|h-1e-7-0-12977|g3|L143: v4 settled True pieces 2 0.5 s
+07c|h-1e-8-0-12591|g5|L034: v4 settled True pieces 2 0.4 s
+07c|h-1e-8-0-12591|g5|L082: v4 settled True pieces 2 0.4 s
+07c|h-1e-8-3-37337|g1|L027: v4 settled True pieces 2 0.5 s
+07c|h-1e-8-3-37337|g1|L056: v4 settled True pieces 2 0.4 s
+07d|h-1e-7-0-12977|g3|L053: v4 settled True pieces 2 1.8 s
+07d|h-1e-7-0-12977|g3|L084: v4 settled True pieces 2 0.4 s
+07d|h-1e-7-0-12977|g3|L110: v4 settled True pieces 2 0.6 s
+07d|h-1e-8-0-12591|g5|L023: v4 settled True pieces 2 0.4 s
+07d|h-1e-8-3-13905|g2|L014: v4 settled True pieces 2 0.4 s
+07c|h-1e-7-0-12977|g3|L020: v4 settled True pieces 1 0.3 s
+07c|h-1e-7-0-12977|g3|L022: v4 settled True pieces 1 0.4 s
+07c|h-1e-7-0-12977|g3|L048: v4 settled True pieces 1 0.3 s
+07c|h-1e-7-0-12977|g3|L068: v4 settled True pieces 1 0.3 s
+07c|h-1e-7-0-12977|g3|L083: v4 settled True pieces 1 0.3 s
+07c|h-1e-7-0-12977|g3|L097: v4 settled True pieces 1 0.3 s
+07c|h-1e-7-0-12977|g3|L123: v4 settled True pieces 1 0.3 s
+07c|h-1e-7-0-12977|g3|L148: v4 settled True pieces 1 0.3 s
+07c|h-1e-8-0-12591|g5|L016: v4 settled True pieces 1 0.3 s
+07c|h-1e-8-0-12591|g5|L036: v4 settled True pieces 1 0.4 s
+07c|h-1e-8-0-12591|g5|L055: v4 settled True pieces 1 0.4 s
+07c|h-1e-8-0-12591|g5|L076: v4 settled True pieces 1 0.3 s
+07c|h-1e-8-0-12591|g5|L092: v4 settled True pieces 1 0.3 s
+07c|h-1e-8-3-37337|g1|L032: v4 settled True pieces 1 0.3 s
+07d|h-1e-7-0-12977|g3|L028: v4 settled True pieces 1 0.4 s
+07d|h-1e-7-0-12977|g3|L049: v4 settled True pieces 1 0.3 s
+07d|h-1e-7-0-12977|g3|L085: v4 settled True pieces 1 0.3 s
+07d|h-1e-8-0-12591|g5|L012: v4 settled True pieces 1 1.0 s
+# ----
+# end 2026-11-30T10:32:04Z
+# exit 0

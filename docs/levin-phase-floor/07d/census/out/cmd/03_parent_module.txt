@@ -1,0 +1,29 @@
+$ bash state/parent_module.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:51:51Z
+# ----
+== state/variants/levin_quadrature_parent.py
+-r--r--r-- 1 ds283 staff 349803 Nov 25 09:51 state/variants/levin_quadrature_parent.py
+d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6  state/variants/levin_quadrature_parent.py
+== git show ca1d8cfa / 67b5af74 / cc3368ce, sha256
+ca1d8cfa d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6  -
+67b5af74 d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6  -
+cc3368ce d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6  -
+== blob ids: the tree entries, and the file's (git hash-object, no -w)
+ca1d8cfa 0c4d1b30f64467ce14fda0541e78e10360418823
+67b5af74 0c4d1b30f64467ce14fda0541e78e10360418823
+cc3368ce 0c4d1b30f64467ce14fda0541e78e10360418823
+file 0c4d1b30f64467ce14fda0541e78e10360418823
+== 07c's census workers' module (07c's census log: d141a80b...)
+worker_1e-7-k0_101_hello.json
+worker_1e-7-k0_202_hello.json
+"levin_quadrature_sha256": "d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6"
+== cmp with git show 67b5af74 (byte-identical: no output, rc 0)
+rc 0
+== cmp with the tree's file (expected to differ)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/AdaptiveLevin/levin_quadrature.py state/variants/levin_quadrature_parent.py differ: char 6460, line 106
+rc 1
+# ----
+# end 2026-11-25T09:51:51Z
+# exit 0

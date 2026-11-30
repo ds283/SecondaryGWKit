@@ -1,0 +1,71 @@
+1c1
+< """[prompt 07c section 5 item 5 (S4), rehearsal agent, R32: 07b's rehearsal block_score_r31.py (fcb8b436), changed where marked "prompt 07c r32" (and the store tags shifted R30 -> R31, R31 -> R32 by scripts/gen/make_scores_07c.py): R32's block replays and blocks.json; R32's shard-serials; R31's block_scores.json (07b's rehearsal, read only, key R31) as context with R32_equals_R31. The integrand is still compared with R29's capture, on which the references were taken.]
+---
+> """[prompt 07d section 5 item 5 (S4), rehearsal agent, R33: 07c's rehearsal block_score_r32.py (6debd7ad), changed where marked "prompt 07d r33" (and the store tags shifted R31 -> R32, R32 -> R33 by scripts/gen/make_scores_07d.py): R33's block replays and blocks.json; R33's shard-serials; R32's block_scores.json (07c's rehearsal, read only, key R32) as context with R33_equals_R32. The integrand is still compared with R29's capture, on which the references were taken.]
+2a3,4
+> [prompt 07c section 5 item 5 (S4), rehearsal agent, R32: 07b's rehearsal block_score_r31.py (fcb8b436), changed where marked "prompt 07c r32" (and the store tags shifted R30 -> R31, R31 -> R32 by scripts/gen/make_scores_07c.py): R32's block replays and blocks.json; R32's shard-serials; R31's block_scores.json (07b's rehearsal, read only, key R31) as context with R32_equals_R31. The integrand is still compared with R29's capture, on which the references were taken.]
+> 
+29,30c31,32
+< Z = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/rehearsal")  # prompt 07c r32
+< Z31 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07b/rehearsal")  # prompt 07c r32: R31's scores, read only
+---
+> Z = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal")  # prompt 07d r33
+> Z32 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/rehearsal")  # prompt 07d r33: R32's scores, read only
+32,33c34,35
+< # (block, R32's shard-serial, R29's shard-serial)  prompt 07b r31
+< BLOCKS = [("J4", "0-10172", "0-157"), ("Y4", "0-10172", "0-157"), ("J4", "1-20068", "1-10283"), ("Y4", "1-20068", "1-10283")]  # prompt 07c r32: R32's serials
+---
+> # (block, R33's shard-serial, R29's shard-serial)  prompt 07b r31
+> BLOCKS = [("J4", "0-259", "0-157"), ("Y4", "0-259", "0-157"), ("J4", "1-20026", "1-10283"), ("Y4", "1-20026", "1-10283")]  # prompt 07d r33: R33's serials
+49,51c51,53
+<     s31p = Z31 / "out" / "block_scores.json"  # prompt 07b r31
+<     print(f"# input {s31p} sha256 {sha256(s31p)}")
+<     s31 = json.loads(s31p.read_text())["blocks"]  # prompt 07b r31
+---
+>     s32p = Z32 / "out" / "block_scores.json"  # prompt 07b r31
+>     print(f"# input {s32p} sha256 {sha256(s32p)}")
+>     s32 = json.loads(s32p.read_text())["blocks"]  # prompt 07b r31
+62c64
+<         print(f"#   tree of R32's replay: {h['header']['tree']} HEAD {h['header']['tree_head']} status {h['header']['tree_status_short']!r}; "
+---
+>         print(f"#   tree of R33's replay: {h['header']['tree']} HEAD {h['header']['tree_head']} status {h['header']['tree_status_short']!r}; "
+82c84
+<         c31 = [r for r in s31 if r["block"] == f"2pt5 {blk}" and r["key"] == b["key"]][0]  # prompt 07b r31
+---
+>         c32 = [r for r in s32 if r["block"] == f"2pt5 {blk}" and r["key"] == b["key"]][0]  # prompt 07b r31
+84c86
+<                "capture_reproduces_R32_store": b["reproduces_store"], "integrand_bit_identical_to_R29_capture": same,
+---
+>                "capture_reproduces_R33_store": b["reproduces_store"], "integrand_bit_identical_to_R29_capture": same,
+89c91
+<                "R32": {"value": h["capture_record"]["value"], "abserr": h["capture_record"]["abserr"],
+---
+>                "R33": {"value": h["capture_record"]["value"], "abserr": h["capture_record"]["abserr"],
+96,98c98,100
+<                "R32_equals_R28": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (ctx["R28"]["value"], ctx["R28"]["abserr"]),
+<                "context_R31": {k: c31["R31"][k] for k in ("value", "abserr", "regions", "ratio")},  # prompt 07b r31
+<                "R32_equals_R31": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (c31["R31"]["value"], c31["R31"]["abserr"]),  # prompt 07b r31
+---
+>                "R33_equals_R28": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (ctx["R28"]["value"], ctx["R28"]["abserr"]),
+>                "context_R32": {k: c32["R32"][k] for k in ("value", "abserr", "regions", "ratio")},  # prompt 07b r31
+>                "R33_equals_R32": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (c32["R32"]["value"], c32["R32"]["abserr"]),  # prompt 07b r31
+101c103
+<         print(f"\n{b['key']} 2pt5 {blk}: replay reproduces capture {row['replay_reproduces_capture']}, capture reproduces R32's store {row['capture_reproduces_R32_store']}; "
+---
+>         print(f"\n{b['key']} 2pt5 {blk}: replay reproduces capture {row['replay_reproduces_capture']}, capture reproduces R33's store {row['capture_reproduces_R33_store']}; "
+105,107c107,109
+<         print(f"  R32: value {row['R32']['value']} abserr {row['R32']['abserr']} regions {row['R32']['regions']} converged {row['R32']['converged']}: "
+<               f"|v - ref| {row['R32']['abs_v_minus_ref']} = {row['R32']['ratio']} x abserr ({'honest' if honest else 'NOT honest'}); "
+<               f"reference {row['reference']} ({row['reference_repr']}), stated error {row['stated_error']} = {row['R32']['stated_error_over_abserr']} x abserr32")  # prompt 07b r31
+---
+>         print(f"  R33: value {row['R33']['value']} abserr {row['R33']['abserr']} regions {row['R33']['regions']} converged {row['R33']['converged']}: "
+>               f"|v - ref| {row['R33']['abs_v_minus_ref']} = {row['R33']['ratio']} x abserr ({'honest' if honest else 'NOT honest'}); "
+>               f"reference {row['reference']} ({row['reference_repr']}), stated error {row['stated_error']} = {row['R33']['stated_error_over_abserr']} x abserr33")  # prompt 07b r31
+109c111
+<               + f"; R31 {row['context_R31']['ratio']} x abserr (regions {row['context_R31']['regions']}); R32 equals R28 bit for bit {row['R32_equals_R28']}; R32 equals R31 {row['R32_equals_R31']}")  # prompt 07b r31
+---
+>               + f"; R32 {row['context_R32']['ratio']} x abserr (regions {row['context_R32']['regions']}); R33 equals R28 bit for bit {row['R33_equals_R28']}; R33 equals R32 {row['R33_equals_R32']}")  # prompt 07b r31
+111c113
+<           f"{sum(r['num_guarded_regions'] == 0 for r in out)} of 4 guard no leaf; {sum(r['R32']['honest'] for r in out)} of 4 honest")  # prompt 07b r31
+---
+>           f"{sum(r['num_guarded_regions'] == 0 for r in out)} of 4 guard no leaf; {sum(r['R33']['honest'] for r in out)} of 4 honest")  # prompt 07b r31

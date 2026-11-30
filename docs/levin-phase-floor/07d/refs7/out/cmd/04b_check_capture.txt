@@ -1,0 +1,24 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/check_capture_refs7.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T13:25:15Z
+# ----
+h-1e-7-0-12977|g3        route B; equal {'value': True, 'abserr': True, 'converged': True, 'num_regions': True, 'max_depth': True, 'notify_label': True, 'x_span': True}; check True
+h-1e-8-0-12591|g5        route B; equal {'value': True, 'abserr': True, 'converged': True, 'num_regions': True, 'max_depth': True, 'notify_label': True, 'x_span': True}; check True
+h-1e-8-0-33699|g4        route B; equal {'value': True, 'abserr': True, 'converged': True, 'num_regions': True, 'max_depth': True, 'notify_label': True, 'x_span': True}; check True
+h-1e-8-0-33853|g4        route B; equal {'value': True, 'abserr': True, 'converged': True, 'num_regions': True, 'max_depth': True, 'notify_label': True, 'x_span': True}; check True
+h-1e-8-3-13905|g2        route B; equal {'value': True, 'abserr': True, 'converged': True, 'num_regions': True, 'max_depth': True, 'notify_label': True, 'x_span': True}; check True
+h-1e-8-3-13905|g3        route B; equal {'value': True, 'abserr': True, 'converged': True, 'num_regions': True, 'max_depth': True, 'notify_label': True, 'x_span': True}; check True
+h-1e-8-3-37337|g1        route B; equal {'value': True, 'abserr': True, 'converged': True, 'num_regions': True, 'max_depth': True, 'notify_label': True, 'x_span': True}; check True
+# levin-phase-floor 07d refs7: the captures checked against 07d's census
+# written 2026-11-26T13:25:17Z on mps026298.phys.susx.ac.uk
+# script check_capture_refs7.py sha256 69c906ee44c3a099272e393c4f6ae39abd946aaa84ecaaabd7cc19a2607a7a27
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/capture_refs7.json sha256 fb7db44aa0f3c2cc4d712952450f7a3bb67fdc1c216474bffe0d6c7841394964
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/census_calls_refs7.json sha256 3f40a3ca3160d326f8f513346b5e6586e16e2fe21f02d745ffb33e129201caa8
+all check: True; ray initialized: False
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/capture_check_refs7.json 48264e55e4e56db7b02958ecb7519f10167e03e636a37beed1d07f2e79a9c9fa
+# ----
+# end 2026-11-26T13:25:17Z
+# exit 0

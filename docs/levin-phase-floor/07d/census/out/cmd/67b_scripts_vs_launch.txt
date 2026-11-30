@@ -1,0 +1,11 @@
+$ sh -c cd\ scripts\ \&\&\ shasum\ -a\ 256\ -c\ ../state/scripts_sha256_at_census_launch.txt\ \|\ grep\ -v\ \':\ OK\'\ \;\ echo\;\ shasum\ -a\ 256\ -c\ ../state/scripts_sha256_at_census_launch.txt\ \|\ grep\ -c\ \':\ OK\'\;\ wc\ -l\ \<\ ../state/scripts_sha256_at_census_launch.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T12:10:38Z
+# ----
+
+255
+255
+# ----
+# end 2026-11-26T12:10:38Z
+# exit 0

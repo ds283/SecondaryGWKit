@@ -1,0 +1,28 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/refs_projection_refs7.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T13:26:31Z
+# ----
+# levin-phase-floor 07d refs7: the seven calls, projected
+# written 2026-11-26T13:26:31Z on mps026298.phys.susx.ac.uk
+# script refs_projection_refs7.py sha256 d4b69fed797866a0dab2d64fd9eeb6f25eeffe4bc403719ed21976feec3cf854
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/measurement/out/refs/refs_projection.json sha256 77effdb59cbc37b5094c9546b6f28412028e884f25c229bd53fbcb0cca7bd81f
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement/out/refs/costA.json sha256 e762816b187d4056fc8b9ea22f0dfa5b9ce323e5885ac2a40117ad0c80714065
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/inputs_r7.json sha256 bc1e43756e2d16cff57b1b9e7194ca8a6a96ee25cb7f84d18f0d96fe8ef9add6
+Route A wall per panel (largest measured): {'fcc_r1': 0.3542397153408577, 'fcc_r2': 0.11587378468054037, 'qawo_r1': 0.003688666969537735, 'qawo_r2': 0.0029488326981663704}
+r7-h-1e-8-3-37337-g1         B fccsplit_r1 105 fccsplit_r2 419 qawo_r1 50 qawo_r2 198 | 773 s; dropped [] (0 s)
+r7-h-1e-8-3-13905-g2         B fccsplit_r1 97 fccsplit_r2 386 qawo_r1 18 qawo_r2 53 | 554 s; dropped [] (0 s)
+r7-h-1e-8-3-13905-g3         B fccsplit_r1 97 fccsplit_r2 386 qawo_r1 18 qawo_r2 53 | 554 s; dropped [] (0 s)
+r7-h-1e-7-0-12977-g3         B fccsplit_r1 86 fccsplit_r2 340 qawo_r1 12 qawo_r2 33 | 471 s; dropped [] (0 s)
+r7-h-1e-8-0-12591-g5         B fccsplit_r1 28 fccsplit_r2 112 qawo_r1 3 qawo_r2 6 | 150 s; dropped [] (0 s)
+r7-h-1e-8-0-33699-g4         B fccsplit_r1 23 fccsplit_r2 93 qawo_r1 3 qawo_r2 5 | 125 s; dropped [] (0 s)
+r7-h-1e-8-0-33853-g4         B fccsplit_r1 19 fccsplit_r2 74 qawo_r1 2 qawo_r2 4 | 99 s; dropped [] (0 s)
+by set and route: {"r7|B": {"n": 7, "readings": 28, "wall_s": 2726.10711324716, "qawo_dropped": 0}}
+28 readings; job wall 2726 s (0.76 h); longest reading 419 s
+elapsed, 3 at once, x1.2: 1090 s = 0.30 h; with 07c's measured 0.65 on split FCC: 0.21 h
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/refs_projection_refs7.json sha256 12f6c44b5bd7cc51c8b88de05b3b26a651ce0ccb141e7af76993afdcba55281b
+# ----
+# end 2026-11-26T13:26:31Z
+# exit 0

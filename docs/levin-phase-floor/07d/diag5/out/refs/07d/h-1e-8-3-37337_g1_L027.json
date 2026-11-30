@@ -1,0 +1,61 @@
+{
+ "sigma_hat": 7.900709242899917e-36,
+ "v3_ref": "0x1.363bde79c5c93p-87",
+ "v3_eps_LS": "0x1.9b44a63053828p-127",
+ "v4": {
+  "ref": "0x1.363bde79c1a12p-87",
+  "eps_ref": "0x1.37afbdd898880p-125",
+  "settled": true,
+  "n_pieces": 4,
+  "n_unsettled_pieces": 0,
+  "panels_hist": {
+   "32": 2,
+   "64": 2
+  },
+  "unsettled_pieces": []
+ },
+ "wall_v3_s": 0.2532443340169266,
+ "wall_v4_s": 0.5344965000404045,
+ "evals_v3_v4": 12545,
+ "n_knots": 3,
+ "ref": "0x1.363bde79c1a12p-87",
+ "eps_ref": "0x1.37afbdd898880p-125",
+ "rule": "v4",
+ "evals": 12545,
+ "id": "07d|h-1e-8-3-37337|g1|L027",
+ "leaf": {
+  "code": "07d",
+  "unit": "h-1e-8-3-37337",
+  "index": 1,
+  "k": 27,
+  "start": "0x1.4e0527e91fde1p+4",
+  "end": "0x1.4e91ebc2d0bd6p+4",
+  "V": "0x1.74feb75700000p+5",
+  "type": "Levin",
+  "replay": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/replays/07d/h-1e-8-3-37337_g1.json",
+  "replay_sha256": "ecf08653b7b7b21a5264b227411b83157acf097018a420d8b28ce7662ec071b8",
+  "n_knots": 3,
+  "n_pieces": 4,
+  "edges_note": null
+ },
+ "wall_s": 0.7878047080012038,
+ "written": "2026-11-30T10:28:11Z",
+ "header": {
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py",
+  "script_sha256": "c1217e310f2141424340b398ad1c8a0ad0afe49e1c83e6b2de649547760a2059",
+  "leafref_v4_sha256": "f365923ca8c5665e10d25a75069556acb2c8f9d4c6f6cfe6f01963e2ebe904b1",
+  "ref48_add_sha256": "519493bec594b28a3f163bc150ba7bc90b10990fe611c6825f49d69ee11aabdc",
+  "rule_v4_sha256": "29114cfb552030e98a51be16c30547d17ff0cbce4bc11c2093ce018a95924e80",
+  "rule_48_sha256": "750ff1c3b84a788ac2846680117f641db74bb354c4bfa3aa2e8b7482f11d2048",
+  "module_sha256": "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd",
+  "tool_sha256": "d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be",
+  "plan": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest.json",
+  "plan_sha256": "a39f586d133b6fe3988f5a7743ba29e30fb83aaf1bd8ea67959e2e48f485361b",
+  "host": "mps026298.phys.susx.ac.uk",
+  "basis_unchanged": {
+   "_Basis_SinCos": true,
+   "_sample_vectorized": true,
+   "_detect_vectorized": true
+  }
+ }
+}

@@ -1,0 +1,29 @@
+1c1,3
+< """[prompt 07c section 5 rehearsal agent, R32: 07b's rehearsal copy (1c976bf8), changed where marked "prompt 07c r32": one tree, h (cc3368ce, code 67b5af74), reading R32; the parents assertion unchanged (the same depth).]
+---
+> """[prompt 07d section 5 rehearsal agent, R33: 07c's rehearsal copy (6b65f1a7), changed where marked "prompt 07d r33": one tree, h (80804e75, code 2e6fee05), reading R33; the parents assertion unchanged (the same depth).]
+> 
+> [prompt 07c section 5 rehearsal agent, R32: 07b's rehearsal copy (1c976bf8), changed where marked "prompt 07c r32": one tree, h (cc3368ce, code 67b5af74), reading R32; the parents assertion unchanged (the same depth).]
+319a322,329
+> # prompt 07d r33: R32's tree and store are kept above, by name, for the record; one tree, h, the worktree at Part C's
+> # dispatch SHA 80804e75 (code 2e6fee05, R33's tree), reading R33 through a directory of symbolic links in
+> # var/levin-phase-floor-07d/rehearsal/state/stores/r33 (as R32's), opened read-only
+> H07C_TREE, H07C_SHA = H_TREE, H_SHA  # prompt 07d r33: not used
+> H_TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7")  # prompt 07d r33
+> H_SHA = "80804e750add041405155ffda31b1d5bb7fa4346"  # prompt 07d r33 (code 2e6fee05)
+> TREES = {"h": (H_TREE, H_SHA)}  # prompt 07d r33
+> STORE_DIR_BY_TREE = {"h": MAIN / "var" / "levin-phase-floor-07d" / "rehearsal" / "state" / "stores" / "r33"}  # prompt 07d r33
+1c1,3
+< """[prompt 07c section 5 rehearsal agent, R32: 07b's rehearsal copy (2a253652), changed where marked "prompt 07c r32": each summarised call (group and other) gains ``chase_07c``, the result dict's num_chase_stops, num_chase_stopped_leaves and num_chase_noise_bisections (prompt 07c section 1.4), read after the timed section, beside refusals_07b. Nothing else changes.]
+---
+> """[prompt 07d section 5 rehearsal agent, R33: 07c's rehearsal copy (a5fdb18a), changed where marked "prompt 07d r33": each summarised call (group and other) gains ``cc_07d``, the result dict's num_cc_solves, num_cc_gate_route_changes, num_cc_noise_set and num_cc_resampled (prompt 07d section 1.4), read after the timed section, beside chase_07c; and route_07a's gate threshold is LQ.CC_GATE_PHASE_VARIATION where the module has it (SIX_PI where it does not). Nothing else changes.]
+> 
+> [prompt 07c section 5 rehearsal agent, R32: 07b's rehearsal copy (2a253652), changed where marked "prompt 07c r32": each summarised call (group and other) gains ``chase_07c``, the result dict's num_chase_stops, num_chase_stopped_leaves and num_chase_noise_bisections (prompt 07c section 1.4), read after the timed section, beside refusals_07b. Nothing else changes.]
+1711a1714,1716
+>     # prompt 07d r33: the four Clenshaw-Curtis counts (prompt 07d section 1.4), from the call's own result dict (None where absent)
+>     out["cc_07d"] = {k_: (int(res_[k_]) if k_ in res_ else None)
+>                      for k_ in ("num_cc_solves", "num_cc_gate_route_changes", "num_cc_noise_set", "num_cc_resampled")}
+1725c1730
+<     six = float(LQ_.SIX_PI)
+---
+>     six = float(LQ_.CC_GATE_PHASE_VARIATION if hasattr(LQ_, "CC_GATE_PHASE_VARIATION") else LQ_.SIX_PI)  # prompt 07d r33: the gate at 2e6fee05 (10 pi); SIX_PI where the module has no CC_GATE_PHASE_VARIATION

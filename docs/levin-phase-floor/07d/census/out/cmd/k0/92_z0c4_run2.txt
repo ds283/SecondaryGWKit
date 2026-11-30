@@ -1,0 +1,26 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/run_k0.py tree state/z0c4_units.json state/z0c4/run2 --workers 1 --tree h
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:25:56Z
+# ----
+# levin-phase-floor 07d: census units at the tree h under the variant tree, instrument_07a, instrument_07b and instrument_07c True
+# written 2026-11-25T10:25:56Z on mps026298.phys.susx.ac.uk
+# script run_k0.py sha256 ee34f6481b929c1542a45b8bf3a0e28724a074e908a68722778160334d6f3170
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input state/z0c4_units.json sha256 c15812a3f33d1aaaafe97f6da40eff6f7f920ea3682ce5220e72a5918623266d
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 at 80804e750add041405155ffda31b1d5bb7fa4346
+# 1 units in 1 workers: tree-1e-7-k0_101 (1)
+tree-1e-7-k0_101: pid 82077 (1 units)
+tree-1e-7-k0_101: exit 0 after 81.2 s
+exit codes {tree-1e-7-k0_101: 0}
+refused: []
+bye tree-1e-7-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 102, 'python': 265, 'scripts': 9, 'no file': 41, 'venv': 1438}
+units done 1 of 1; not done []; wall 82 s
+wrote state/z0c4/run2/units.jsonl sha256 959f0510d5d61a1d6c8484f07033f4ef0e864c44cb3a480afe4121dd0b74b5b1
+# ----
+# end 2026-11-25T10:27:19Z
+# exit 0

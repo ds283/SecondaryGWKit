@@ -1,0 +1,26 @@
+1c1
+< """Write a copy of store_value_diff's JSON (R31 against R32) with the job-name prefix of every
+---
+> """Write a copy of store_value_diff's JSON (R32 against R33) with the job-name prefix of every
+4c4
+< levin-phase-floor 07c, rehearsal agent, prompt 07c section 5 item 3 (R32 against R31); 07b rehearsal agent's script (bdc2d44d) with the two prefixes and this docstring changed.
+---
+> levin-phase-floor 07d, rehearsal agent, prompt 07d section 5 item 3 (R33 against R32); 07c rehearsal agent's script (93a0b27e) with the two prefixes and this docstring changed (prompt 07d).
+6,7c6,7
+< Why: R31 was built with `--job-name levin-phase-floor-07b` and R32 with
+< `--job-name levin-phase-floor-07c` (the brief's job name). main.py puts the job name at the head
+---
+> Why: R32 was built with `--job-name levin-phase-floor-07c` and R33 with
+> `--job-name levin-phase-floor-07d` (the brief's job name). main.py puts the job name at the head
+11,12c11,12
+< side `a` of every `label` entry of every class, the leading `levin-phase-floor-07b-` by
+< `levin-phase-floor-07c-`, asserting that `a` starts with the first and `b` with the second.
+---
+> side `a` of every `label` entry of every class, the leading `levin-phase-floor-07c-` by
+> `levin-phase-floor-07d-`, asserting that `a` starts with the first and `b` with the second.
+23,24c23,24
+< A_PREFIX = "levin-phase-floor-07b-"
+< B_PREFIX = "levin-phase-floor-07c-"
+---
+> A_PREFIX = "levin-phase-floor-07c-"  # prompt 07d
+> B_PREFIX = "levin-phase-floor-07d-"  # prompt 07d

@@ -1,0 +1,80 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/score_refs_rtra_07d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837 out/scores/z4c_scores.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T12:02:47Z
+# ----
+{
+ "n_partA_entries": 425,
+ "skipped_not_census": [
+  "R:r31"
+ ],
+ "z4c": {
+  "n": 120,
+  "by_set": {
+   "Rt~o": {
+    "honest": 30
+   },
+   "Ra": {
+    "honest": 30
+   },
+   "Rt": {
+    "honest": 30
+   },
+   "Ra~o": {
+    "honest": 30
+   }
+  },
+  "converged_dishonest": [],
+  "unconverged": {},
+  "not_scored": [],
+  "max_ratio_honest": 0.8878191275786466,
+  "route_changed": 94,
+  "acted": 98,
+  "n_distinct_census_calls": 120
+ },
+ "all_partA": {
+  "n": 424,
+  "by_set": {
+   "regression": {
+    "honest": 293,
+    "reported, not scored": 6,
+    "unconverged": 1
+   },
+   "regression R2-28": {
+    "converged and NOT honest": 4
+   },
+   "Rt~o": {
+    "honest": 30
+   },
+   "Ra": {
+    "honest": 30
+   },
+   "Rt": {
+    "honest": 30
+   },
+   "Ra~o": {
+    "honest": 30
+   }
+  },
+  "converged_dishonest": [
+   "R:a:R2-28",
+   "R:a:R2-28~o",
+   "R:c-1e-7-0-13757-5",
+   "R:c-1e-8-0-13757-5"
+  ],
+  "converged_dishonest_ratios": {
+   "R:a:R2-28": 1.1001226303133,
+   "R:a:R2-28~o": 1.1001240610671554,
+   "R:c-1e-7-0-13757-5": 1.1001226303133,
+   "R:c-1e-8-0-13757-5": 1.1001240610671554
+  },
+  "unconverged": {
+   "R:c-1e-8-3-13490-2": 0.003499618566522064
+  },
+  "max_ratio_honest": 0.9643988988343136
+ }
+}
+wrote out/scores/z4c_scores.json sha256 d6d702af2ac73bf1fa70ec92090ddee8dce4daa72b0ca9ffdae621e53c32d96c
+# ----
+# end 2026-11-26T12:02:52Z
+# exit 0

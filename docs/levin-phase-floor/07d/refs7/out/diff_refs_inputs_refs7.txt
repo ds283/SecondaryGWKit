@@ -1,0 +1,51 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/from_07d_measurement/refs_inputs_07d.py	2026-11-22 12:03:08
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/refs_inputs_refs7.py	2026-11-26 13:25:49
+@@ -1,4 +1,10 @@
+-"""levin-phase-floor prompt 07d Part A, section 2.6: the reference readings' inputs and their cost features, for a drawn set
++"""levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/refs_inputs_07d.py (a record; copied unchanged into
++scripts/from_07d_measurement/) copied, changed only where marked "refs7": each integrand's capture is its entry in
++out/capture_refs7.json (x1_capture_refs7.py's, checked against 07d's census) in place of Part A's replay manifest;
++the selection is state/selection_refs7.json (a list, each entry with ``sid``); Route B's features are
++refs_feats_refs7's (refs_feats_07d's, split_steep from leafref_refs7). The set name is ``r7``. 07d Part A's text follows.
++
++levin-phase-floor prompt 07d Part A, section 2.6: the reference readings' inputs and their cost features, for a drawn set
+ ((Ra) or (Rt)). New in 07d.
+ 
+ For each drawn integrand (its call's capture, the blob's SHA-256 checked) it writes the call's own pickle
+@@ -61,14 +67,13 @@
+         raise SystemExit(f"{out_p} exists")
+     (ROOT / "state" / "refs" / "inputs").mkdir(parents=True, exist_ok=True)
+     out_p.parent.mkdir(parents=True, exist_ok=True)
+-    from replay_07d import manifest
+     from tools.filon_reference import _make_state, route_of
+ 
+-    man = manifest()
+-    by_capture = {}
+-    for c in man.values():
+-        by_capture.setdefault(c["sha256"], c)
+-    sel = json.loads(sel_p.read_text())["selection"]
++    # refs7: the captures are x1_capture_refs7.py's (out/capture_refs7.json), each with its pickle's path, offset, length
++    # and SHA-256; Part A read its replay manifest (replay_07d.manifest) here
++    caps = json.loads((ROOT / "out" / "capture_refs7.json").read_text())  # refs7
++    man = {f"d:{c['sid']}": dict(c, path=str(Path(c['dir']) / c['pickle'])) for c in caps if c['capture_matches_census']}  # refs7
++    sel = json.loads(sel_p.read_text())  # refs7: a list (Part A: ["selection"])
+     rows = {}
+     for e in sel:
+         sid = e["sid"]
+@@ -97,14 +102,14 @@
+                 feat[f"panels_qawo_r{res}"] = qawo_panel_count(A, res)
+             feat["K_abs"] = abs(float(A.K_exact))
+         else:
+-            from refs_feats_07d import feats  # 07c's, copied (refs_projection_07c cannot be imported here)
++            from refs_feats_refs7 import feats  # refs7: refs_feats_07d's copy; 07c's, copied (refs_projection_07c cannot be imported here)
+ 
+             feat = {k: (float(v) if isinstance(v, (int, float)) else v) for k, v in feats(call).items()}
+         rows[key] = {"sid": sid, "unit": call["unit"], "index": call["index"], "rtol": call["rtol"], "route": route,
+                      "kind": "analytic" if route == "A" else "group", "pickle": str(pk), "pickle_sha256": c["sha256"],
+                      "notify_label": call["notify_label"], "features": feat}
+         print(key, route, feat, flush=True)
+-    hdr = header(Path(__file__).resolve(), f"levin-phase-floor 07d Part A: reference inputs ({set_})", [sel_p])
++    hdr = header(Path(__file__).resolve(), f"levin-phase-floor 07d refs7: reference inputs ({set_})", [sel_p])  # refs7: the title
+     out_p.write_text(json.dumps({"header": hdr, "inputs": rows}, indent=1))
+     print("wrote", out_p, sha256(out_p))
+ 

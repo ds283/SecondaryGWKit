@@ -1,0 +1,15 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/trajectory_diag5.py 07c /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/trajectory
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T10:43:29Z
+# ----
+h-1e-8-0-33853 #4 at 07c: REPRODUCES; pops 40; 0.9 s
+h-1e-8-0-12591 #5 at 07c: REPRODUCES; pops 184; 3.0 s
+h-1e-8-3-37337 #1 at 07c: REPRODUCES; pops 104; 1.8 s
+h-1e-7-0-12977 #3 at 07c: REPRODUCES; pops 252; 4.0 s
+h-1e-8-0-33699 #4 at 07c: REPRODUCES; pops 23; 0.5 s
+h-1e-8-3-13905 #2 at 07c: REPRODUCES; pops 43; 0.7 s
+6 of 6 reproduce
+# ----
+# end 2026-11-30T10:43:42Z
+# exit 0

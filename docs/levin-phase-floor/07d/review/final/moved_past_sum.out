@@ -1,0 +1,10 @@
+script a72aa00d1cf704ba5e5b0690af4df11221a136d3e141c68b10d7dd3644e3c653
+calls moved past the sum 7 converged under both 7
+   (2.2079006711056888, 'h-1e-8-3-13905', 'group', 3, True, True)
+   (2.2079006711056888, 'h-1e-8-3-13905', 'group', 2, True, True)
+   (2.1212932663827466, 'h-1e-8-0-33853', 'group', 4, True, True)
+   (1.471653872367056, 'h-1e-8-0-12591', 'group', 5, True, True)
+   (1.3539332479294761, 'h-1e-8-3-37337', 'group', 1, True, True)
+   (1.1408963550633615, 'h-1e-7-0-12977', 'group', 3, True, True)
+   (1.0246893167124442, 'h-1e-8-0-33699', 'group', 4, True, True)
+rows whose totals differ 13582 rows moved past 07c's total_abserr 14 largest [(1.110981233066882, '0-10462@1e-8'), (1.110981233066882, '0-10462@1e-7'), (1.0865019739841024, '1-20698@1e-8')]

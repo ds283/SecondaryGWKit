@@ -1,0 +1,6 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/summarise_07d.py out/scores/summary.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T12:05:26Z
+# ----
+# aborted by the agent at about 12:08:30Z (TaskStop): a per-unit set built inside a loop made the script quadratic; fixed and re-run as 55b

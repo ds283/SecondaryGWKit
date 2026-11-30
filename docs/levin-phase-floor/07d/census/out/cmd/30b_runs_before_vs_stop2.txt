@@ -1,0 +1,11 @@
+$ bash -c diff\ \<\(grep\ -E\ \'\^\[0-9a-f\]\{64\}\ \'\ out/runs_hashed_before.txt\ \|\ grep\ -v\ \'\ \ REH/\'\)\ \<\(grep\ -E\ \'\^\[0-9a-f\]\{64\}\ \'\ out/runs_hashed_stop2.txt\ \|\ grep\ -v\ \'\ \ REH/\'\)\ \&\&\ echo\ EQUAL-outside-the-rehearsal\;\ diff\ \<\(grep\ -E\ \'\^\[0-9a-f\]\{64\}\ \'\ out/runs_hashed_before.txt\ \|\ grep\ \'\ \ REH/\'\)\ \<\(grep\ -E\ \'\^\[0-9a-f\]\{64\}\ \'\ out/runs_hashed_stop2.txt\ \|\ grep\ \'\ \ REH/\'\)\ \|\ grep\ -c\ \'\^\[\<\>\]\'\;\ echo\ rehearsal-lines-differing-above
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:31:29Z
+# ----
+EQUAL-outside-the-rehearsal
+0
+rehearsal-lines-differing-above
+# ----
+# end 2026-11-25T10:31:30Z
+# exit 0

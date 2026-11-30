@@ -1,0 +1,245 @@
+1c1,12
+< """[prompt 07c section 5 rehearsal agent, R32: 07b's rehearsal replay07b_r31.py (ac7319ca), changed where marked
+---
+> """[prompt 07d section 5 rehearsal agent, R33: 07c's rehearsal replay07c_r32.py (a4addf1e), changed where marked
+> "prompt 07d r33" (and, throughout, the store tags shifted: R31 -> R32, R32 -> R33, r31 -> r32, r32 -> r33, in names, keys
+> and labels; by scripts/gen/make_replay07d_r33.py): one tree h (80804e75, code 2e6fee05) reading R33 (R32 read for the
+> record); the rows: EVERY R33 row, with every Levin record kept and checked bit for bit (an analytic block matched by more
+> than one call of its name, each equal to the record in every compared field, counted as reproduced and reported); the
+> records of interest as 07c's rule (out/qsi_records_r32_r33.csv: a Levin record whose |value_33 - value_32| exceeds
+> abserr_32 + abserr_33, exactly, or whose converged changed); the check also reports each call's Clenshaw-Curtis counts
+> (worker.py's cc_07d) and sums them over the replayed calls; the blockcheck compares each capture's blob with R32's
+> (state/inputs/ of 07c's rehearsal); refcapspec and refcapcheck capture the group calls of the records of interest and
+> check each capture against R33 (and its chase and cc counts against the replay's).]
+> 
+> [prompt 07c section 5 rehearsal agent, R32: 07b's rehearsal replay07b_r31.py (ac7319ca), changed where marked
+68,73c79,84
+< REH = MAIN / "var" / "levin-phase-floor-07c" / "rehearsal"  # prompt 07c r32
+< STORES = {"h": MAIN / "var" / "datastores" / "levin-phase-floor-07c-r32.sqlite"}  # prompt 07c r32
+< TAG = {"h": "R32"}  # prompt 07c r32
+< R31_STORE = MAIN / "var" / "datastores" / "levin-phase-floor-07b-r31.sqlite"  # prompt 07c r32: R31, the parent rehearsal, read for the record
+< R31_REH = MAIN / "var" / "levin-phase-floor-07b" / "rehearsal"  # prompt 07c r32: R31's block captures (read only)
+< W = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07c-cc3368c")  # prompt 07c r32
+---
+> REH = MAIN / "var" / "levin-phase-floor-07d" / "rehearsal"  # prompt 07d r33
+> STORES = {"h": MAIN / "var" / "datastores" / "levin-phase-floor-07d-r33.sqlite"}  # prompt 07d r33
+> TAG = {"h": "R33"}  # prompt 07d r33
+> R32_STORE = MAIN / "var" / "datastores" / "levin-phase-floor-07c-r32.sqlite"  # prompt 07d r33: R32, the parent rehearsal, read for the record
+> R32_REH = MAIN / "var" / "levin-phase-floor-07c" / "rehearsal"  # prompt 07d r33: R32's block captures (read only)
+> W = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7")  # prompt 07d r33
+147,149c158,160
+<     rec_csv = REH / "out" / "qsi_records_r31_r32.csv"  # prompt 07a r30
+<     ins = [v1_rows, rec_csv] + sorted(STORES["h"].parent.glob("levin-phase-floor-07c-r32*.sqlite")) + sorted(R31_STORE.parent.glob("levin-phase-floor-07b-r31*.sqlite"))  # prompt 07c r32
+<     lines = header(Path(__file__).resolve(), "prompt 07c r32: the rows to replay, the four-block rows and the records of interest", ins)
+---
+>     rec_csv = REH / "out" / "qsi_records_r32_r33.csv"  # prompt 07a r30
+>     ins = [v1_rows, rec_csv] + sorted(STORES["h"].parent.glob("levin-phase-floor-07d-r33*.sqlite")) + sorted(R32_STORE.parent.glob("levin-phase-floor-07c-r32*.sqlite"))  # prompt 07d r33
+>     lines = header(Path(__file__).resolve(), "prompt 07d r33: the rows to replay (every row), the four-block rows and the records of interest", ins)
+151c162
+<     data31 = read_store(R31_STORE)  # prompt 07a r30
+---
+>     data32 = read_store(R32_STORE)  # prompt 07a r30
+164,165c175,176
+<     # |value_32 - value_31| exceeds abserr_31 + abserr_32 (exactly, in Fractions of the stored doubles), and every Levin
+<     # record whose converged changed (out/qsi_records_r31_r32.csv)
+---
+>     # |value_33 - value_32| exceeds abserr_32 + abserr_33 (exactly, in Fractions of the stored doubles), and every Levin
+>     # record whose converged changed (out/qsi_records_r32_r33.csv)
+171c182
+<             if r_["converged_31"] != r_["converged_32"]:
+---
+>             if r_["converged_32"] != r_["converged_33"]:
+173,175c184,186
+<             if r_["value_31"] not in ("", "None") and r_["value_32"] not in ("", "None"):
+<                 v0, v1 = _F(float.fromhex(r_["value_31"])), _F(float.fromhex(r_["value_32"]))
+<                 if abs(v1 - v0) > _F(float.fromhex(r_["abserr_31"])) + _F(float.fromhex(r_["abserr_32"])):
+---
+>             if r_["value_32"] not in ("", "None") and r_["value_33"] not in ("", "None"):
+>                 v0, v1 = _F(float.fromhex(r_["value_32"])), _F(float.fromhex(r_["value_33"]))
+>                 if abs(v1 - v0) > _F(float.fromhex(r_["abserr_32"])) + _F(float.fromhex(r_["abserr_33"])):
+179c190
+<     for key in sorted(touched | set(p1_keys) | set(w.values()) | set(blk_keys) | chg_keys):
+---
+>     for key in sorted(data["h"]):  # prompt 07d r33: every row of R33 (07c: touched | P1 | w | block rows | interest)
+182c193,194
+<              "wid": [wid for wid, k in w.items() if k == key] or None, "block_row": key in blk_keys}
+---
+>              "wid": [wid for wid, k in w.items() if k == key] or None, "block_row": key in blk_keys,
+>              "replay_07d": True}  # prompt 07d r33: every row is replayed
+186,187c198,199
+<         e["R31"] = {k_: data31[key][k_] for k_ in ("shard", "serial", "k_exit_serial", "total", "total_abserr", "analytic_rad", "log10_rtol")}  # prompt 07a r30
+<         recs31 = {name: rec for _, name, rec, _ in levin_records(data31[key]["metadata"])}  # prompt 07a r30
+---
+>         e["R32"] = {k_: data32[key][k_] for k_ in ("shard", "serial", "k_exit_serial", "total", "total_abserr", "analytic_rad", "log10_rtol")}  # prompt 07a r30
+>         recs32 = {name: rec for _, name, rec, _ in levin_records(data32[key]["metadata"])}  # prompt 07a r30
+192a205
+>             keep = True  # prompt 07d r33: every Levin record of every row is kept and checked
+198c211
+<                                  "R32": fieldsof(rec), "R31": fieldsof(recs31[name])})  # prompt 07a r30
+---
+>                                  "R33": fieldsof(rec), "R32": fieldsof(recs32[name])})  # prompt 07a r30
+206c219
+<     print(f"records of interest (R32 vs R31) {len(changed)} in {len(chg_keys)} rows, all kept: {sum(1 for e in rows for r in e['records'] if r['changed_vs_r28'])}")
+---
+>     print(f"records of interest (R33 vs R32) {len(changed)} in {len(chg_keys)} rows, all kept: {sum(1 for e in rows for r in e['records'] if r['changed_vs_r28'])}")
+255c268
+<     for l in header(Path(__file__).resolve(), f"prompt 07c r32: run {spec['name']}", [Path(spec_path)]):
+---
+>     for l in header(Path(__file__).resolve(), f"prompt 07d r33: run {spec['name']}", [Path(spec_path)]):
+306c319
+<         es = [e for e in rows if e["touched"] or e["p1"] or e["wid"]]
+---
+>         es = [e for e in rows if e["touched"] or e["p1"] or e["wid"] or e.get("replay_07d")]  # prompt 07d r33: every row
+309c322
+<             ws[i % MAX_WORKERS].append(unit_spec("h", e["R32"]))  # prompt 07a r30
+---
+>             ws[i % MAX_WORKERS].append(unit_spec("h", e["R33"]))  # prompt 07a r30
+340c353
+<     lines = header(Path(__file__).resolve(), "prompt 07c r32: the replay checked against R32, record by record",
+---
+>     lines = header(Path(__file__).resolve(), "prompt 07d r33: the replay checked against R33, record by record",
+349c362
+<         if not (e["touched"] or e["p1"] or e["wid"]):
+---
+>         if not (e["touched"] or e["p1"] or e["wid"] or e.get("replay_07d")):  # prompt 07d r33: every row
+351c364
+<         uid = f"h-1e-7-{e['R32']['shard']}-{e['R32']['serial']}"  # prompt 07a r30
+---
+>         uid = f"h-1e-7-{e['R33']['shard']}-{e['R33']['serial']}"  # prompt 07a r30
+356,357c369,370
+<                   and u["result"]["total"]["hex"] == e["R32"]["total"]
+<                   and u["result"]["analytic_rad"]["hex"] == e["R32"]["analytic_rad"])  # prompt 07a r30
+---
+>                   and u["result"]["total"]["hex"] == e["R33"]["total"]
+>                   and u["result"]["analytic_rad"]["hex"] == e["R33"]["analytic_rad"])  # prompt 07a r30
+366c379
+<             if not (r["nonzero"] or r["kind"] == "group" or r.get("changed_vs_r28")):
+---
+>             if not (r["nonzero"] or r["kind"] == "group" or r.get("changed_vs_r28") or e.get("replay_07d")):  # prompt 07d r33: every record
+369c382
+<             want = r["R32"]  # prompt 07a r30
+---
+>             want = r["R33"]  # prompt 07a r30
+376c389,390
+<             c = cands[0] if len(cands) == 1 else None
+---
+>             c = cands[0] if (len(cands) == 1 or (len(cands) > 1 and r["kind"] == "analytic")) else None  # prompt 07d r33: an analytic
+>             # block matched by several calls of its name (each equal to the record in every compared field) is reproduced; counted below
+391c405,406
+<                            "chase_07c": (c or {}).get("chase_07c")})  # prompt 07c r32
+---
+>                            "chase_07c": (c or {}).get("chase_07c"),  # prompt 07c r32
+>                            "cc_07d": (c or {}).get("cc_07d")})  # prompt 07d r33
+427c442
+<         if not (e["touched"] or e["p1"] or e["wid"]):
+---
+>         if not (e["touched"] or e["p1"] or e["wid"] or e.get("replay_07d")):  # prompt 07d r33: every row
+429c444
+<         u, _, _ = units[f"h-1e-7-{e['R32']['shard']}-{e['R32']['serial']}"]
+---
+>         u, _, _ = units[f"h-1e-7-{e['R33']['shard']}-{e['R33']['serial']}"]
+445c460
+<         if not (e["touched"] or e["p1"] or e["wid"]):
+---
+>         if not (e["touched"] or e["p1"] or e["wid"] or e.get("replay_07d")):  # prompt 07d r33: every row
+447c462
+<         u, _, _ = units[f"h-1e-7-{e['R32']['shard']}-{e['R32']['serial']}"]
+---
+>         u, _, _ = units[f"h-1e-7-{e['R33']['shard']}-{e['R33']['serial']}"]
+463c478
+<         if not (e["touched"] or e["p1"] or e["wid"]):
+---
+>         if not (e["touched"] or e["p1"] or e["wid"] or e.get("replay_07d")):  # prompt 07d r33: every row
+465c480
+<         u, _, _ = units[f"h-1e-7-{e['R32']['shard']}-{e['R32']['serial']}"]
+---
+>         u, _, _ = units[f"h-1e-7-{e['R33']['shard']}-{e['R33']['serial']}"]
+477a493,515
+>     # prompt 07d r33: the four Clenshaw-Curtis counts (prompt 07d section 1.4) over every replayed call, by kind
+>     cc = Counter()
+>     for e in rows:
+>         if not (e["touched"] or e["p1"] or e["wid"] or e.get("replay_07d")):
+>             continue
+>         u, _, _ = units[f"h-1e-7-{e['R33']['shard']}-{e['R33']['serial']}"]
+>         for kind_, cl in (("group", u.get("calls") or []), ("other", u.get("other_calls") or [])):
+>             for c in cl:
+>                 cs = c.get("cc_07d") or {}
+>                 cc[(kind_, "calls")] += 1
+>                 if cs.get("num_cc_solves") is None:
+>                     cc[(kind_, "<no count>")] += 1
+>                     continue
+>                 for k_ in ("num_cc_solves", "num_cc_gate_route_changes", "num_cc_noise_set", "num_cc_resampled"):
+>                     cc[(kind_, k_)] += cs[k_]
+>                 cc[(kind_, "calls with a CC solve")] += cs["num_cc_solves"] > 0
+>                 cc[(kind_, "calls with a gate route change")] += cs["num_cc_gate_route_changes"] > 0
+>                 cc[(kind_, "calls with the noise term set")] += cs["num_cc_noise_set"] > 0
+>                 cc[(kind_, "calls resampled")] += cs["num_cc_resampled"] > 0
+>     print(f"Clenshaw-Curtis counts over the replayed calls: {dict(sorted(cc.items()))}")  # prompt 07d r33
+>     amb = [c for c in checks if c["n_candidates"] > 1]
+>     print(f"records matched by more than one call of their name (analytic blocks only are accepted so): {len(amb)}; "
+>           f"of them group records: {sum(1 for c in amb if not c['path'].startswith('analytic.'))}")  # prompt 07d r33
+481c519
+<         print(f"  {c['key']} {c['path']} {c['label']}: reproduces {c['reproduces']}; call index {c['index']}; refusals {c['refusals_07b']}; chase {c['chase_07c']}")  # prompt 07c r32
+---
+>         print(f"  {c['key']} {c['path']} {c['label']}: reproduces {c['reproduces']}; call index {c['index']}; refusals {c['refusals_07b']}; chase {c['chase_07c']}; cc {c['cc_07d']}")  # prompt 07d r33
+495c533
+<     lines = header(Path(__file__).resolve(), "prompt 07c r32: the four blocks at h, checked against R32, and each capture against R31's",
+---
+>     lines = header(Path(__file__).resolve(), "prompt 07d r33: the four blocks at h, checked against R33, and each capture against R32's",
+538,541c576,579
+<                     # prompt 07b r31: R31's capture of the same block (its h pickle), compared byte for byte
+<                     p31 = R31_REH / "state" / "inputs" / f"{blk}-h-{e['R31']['shard']}-{e['R31']['serial']}.pkl"
+<                     b31 = p31.read_bytes()
+<                     out.update(r31_pickle=str(p31), r31_sha256=hashlib.sha256(b31).hexdigest(), capture_equals_r31=(b31 == blob))
+---
+>                     # prompt 07b r31: R32's capture of the same block (its h pickle), compared byte for byte
+>                     p32 = R32_REH / "state" / "inputs" / f"{blk}-h-{e['R32']['shard']}-{e['R32']['serial']}.pkl"
+>                     b32 = p32.read_bytes()
+>                     out.update(r32_pickle=str(p32), r32_sha256=hashlib.sha256(b32).hexdigest(), capture_equals_r32=(b32 == blob))
+552c590
+<                       f"capture equals R31's {out.get('capture_equals_r31')}")
+---
+>                       f"capture equals R32's {out.get('capture_equals_r32')}")
+571c609
+<             uid = f"h-1e-7-{e['R32']['shard']}-{e['R32']['serial']}"
+---
+>             uid = f"h-1e-7-{e['R33']['shard']}-{e['R33']['serial']}"
+573c611
+<                 units[uid] = unit_spec("h", e["R32"], capture=[])
+---
+>                 units[uid] = unit_spec("h", e["R33"], capture=[])
+585c623
+<     """prompt 07b r31: each capture of a group record of interest, checked against R32's record (the captured call's
+---
+>     """prompt 07b r31: each capture of a group record of interest, checked against R33's record (the captured call's
+591c629
+<     lines = header(Path(__file__).resolve(), "prompt 07c r32: the captures of the group records of interest, checked against R32",
+---
+>     lines = header(Path(__file__).resolve(), "prompt 07d r33: the captures of the group records of interest, checked against R33",
+601c639
+<             uid = f"h-1e-7-{e['R32']['shard']}-{e['R32']['serial']}"
+---
+>             uid = f"h-1e-7-{e['R33']['shard']}-{e['R33']['serial']}"
+604c642
+<             want = r["R32"]
+---
+>             want = r["R33"]
+610c648
+<             out = {"key": e["key"], "record": r["path"], "label": r["label"], "uid": uid, "R32": want, "R31": r["R31"],
+---
+>             out = {"key": e["key"], "record": r["path"], "label": r["label"], "uid": uid, "R33": want, "R32": r["R32"],
+617a656
+>                            cc_07d=c.get("cc_07d"), replay_cc_07d=rc[0].get("cc_07d"),  # prompt 07d r33
+621c660,661
+<                       and c.get("chase_07c") == rc[0].get("chase_07c"))  # prompt 07c r32
+---
+>                       and c.get("chase_07c") == rc[0].get("chase_07c")  # prompt 07c r32
+>                       and c.get("cc_07d") == rc[0].get("cc_07d"))  # prompt 07d r33
+632c672
+<                     dst = REH / "state" / "inputs" / f"ref-{r['label']}-h-{e['R32']['shard']}-{e['R32']['serial']}-{c['index']}.pkl"
+---
+>                     dst = REH / "state" / "inputs" / f"ref-{r['label']}-h-{e['R33']['shard']}-{e['R33']['serial']}-{c['index']}.pkl"
+644c684
+<             print(f"{e['key']} {r['path']} {r['label']}: {'REPRODUCES' if ok else 'DOES NOT REPRODUCE'} R32's record; "
+---
+>             print(f"{e['key']} {r['path']} {r['label']}: {'REPRODUCES' if ok else 'DOES NOT REPRODUCE'} R33's record; "

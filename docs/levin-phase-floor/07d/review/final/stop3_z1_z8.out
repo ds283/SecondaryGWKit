@@ -1,0 +1,162 @@
+script d6a555683aea154aa801fb35a3283f75a272eb1cb27abb8b7fb2cf998e9d0931
+07d units 18560 sha256 4515eb511192afe9f4826dc6741ebeab29f3d16aec86fb89870cf96bcdceef82
+07c units 18560 sha256 df174c7f2d5659497e65040de6785e09847ea3fcd6ec9562cdb9ae6a40f165d1
+07b units 18560 sha256 7654ed52183fc90b24f5abcdd5c788f87ec43910e0560bded1592bd65d79aa80
+{
+ "script_sha256": "d6a555683aea154aa801fb35a3283f75a272eb1cb27abb8b7fb2cf998e9d0931",
+ "inputs": {
+  "07d": [
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/final/extract_07d.jsonl",
+   "4515eb511192afe9f4826dc6741ebeab29f3d16aec86fb89870cf96bcdceef82"
+  ],
+  "07c": [
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/review/final/extract_07c.jsonl",
+   "df174c7f2d5659497e65040de6785e09847ea3fcd6ec9562cdb9ae6a40f165d1"
+  ],
+  "07b": [
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/review/final/extract_07b.jsonl",
+   "7654ed52183fc90b24f5abcdd5c788f87ec43910e0560bded1592bd65d79aa80"
+  ]
+ },
+ "unit_sets_equal": true,
+ "status_not_done_07d": [],
+ "z1_by_class": {
+  "1e-7 analytic": {
+   "acted": 76234,
+   "acted_equal_five": 31256,
+   "untouched": 31182,
+   "untouched_equal": 31182
+  },
+  "1e-7 group": {
+   "acted": 34751,
+   "acted_equal_five": 0,
+   "untouched": 2574,
+   "untouched_equal": 2574
+  },
+  "1e-8 analytic": {
+   "acted": 76234,
+   "acted_equal_five": 30976,
+   "untouched": 31182,
+   "untouched_equal": 31182
+  },
+  "1e-8 group": {
+   "acted": 34766,
+   "acted_equal_five": 0,
+   "untouched": 2559,
+   "untouched_equal": 2559
+  }
+ },
+ "z1_untouched_total": 67497,
+ "z1_untouched_differing": [],
+ "z1_rows_all_untouched": 4430,
+ "z1_rows_all_untouched_totals_equal": 4430,
+ "z1_rows_all_untouched_totals_differ": [],
+ "z1_holds": true,
+ "units_with_call_key_mismatch": [],
+ "calls_label_differs_from_07c": [],
+ "calls_missing_a_count": 0,
+ "cc_counts_by_class": {
+  "1e-7 analytic": {
+   "num_cc_solves": 541088,
+   "num_cc_solves calls>0": 76234,
+   "num_cc_gate_route_changes": 102904,
+   "num_cc_gate_route_changes calls>0": 65828,
+   "num_cc_noise_set": 44230,
+   "num_cc_noise_set calls>0": 31295,
+   "num_cc_resampled": 0,
+   "num_cc_resampled calls>0": 0,
+   "calls": 107416
+  },
+  "1e-7 group": {
+   "num_cc_solves": 6074535,
+   "num_cc_solves calls>0": 34751,
+   "num_cc_gate_route_changes": 1065166,
+   "num_cc_gate_route_changes calls>0": 31364,
+   "num_cc_noise_set": 5568906,
+   "num_cc_noise_set calls>0": 34751,
+   "num_cc_resampled": 0,
+   "num_cc_resampled calls>0": 0,
+   "calls": 37325
+  },
+  "1e-8 analytic": {
+   "num_cc_solves": 541088,
+   "num_cc_solves calls>0": 76234,
+   "num_cc_gate_route_changes": 102904,
+   "num_cc_gate_route_changes calls>0": 65828,
+   "num_cc_noise_set": 44230,
+   "num_cc_noise_set calls>0": 31295,
+   "num_cc_resampled": 0,
+   "num_cc_resampled calls>0": 0,
+   "calls": 107416
+  },
+  "1e-8 group": {
+   "num_cc_solves": 6541390,
+   "num_cc_solves calls>0": 34766,
+   "num_cc_gate_route_changes": 1073006,
+   "num_cc_gate_route_changes calls>0": 31380,
+   "num_cc_noise_set": 5953220,
+   "num_cc_noise_set calls>0": 34766,
+   "num_cc_resampled": 0,
+   "num_cc_resampled calls>0": 0,
+   "calls": 37325
+  }
+ },
+ "converged_transitions": {
+  "07c": {
+   "1e-7 analytic": {
+    "True->True": 107416
+   },
+   "1e-7 group": {
+    "True->True": 37242,
+    "False->True": 82,
+    "True->False": 1
+   },
+   "1e-8 analytic": {
+    "True->True": 107416
+   },
+   "1e-8 group": {
+    "True->True": 37220,
+    "False->False": 6,
+    "True->False": 9,
+    "False->True": 90
+   }
+  },
+  "07b": {
+   "1e-7 analytic": {
+    "True->True": 107416
+   },
+   "1e-7 group": {
+    "True->True": 37145,
+    "False->True": 179,
+    "True->False": 1
+   },
+   "1e-8 analytic": {
+    "True->True": 107416
+   },
+   "1e-8 group": {
+    "True->True": 37124,
+    "False->False": 6,
+    "True->False": 9,
+    "False->True": 186
+   }
+  }
+ },
+ "z8": {
+  "records": 4219,
+  "equal": 4219,
+  "equal_and_acted": 3624,
+  "equal_and_untouched": 595,
+  "skipped_not_a_census_call r32:h-1e-7-3-122": 1
+ },
+ "z8_distinct_census_calls": 4204,
+ "z8_calls_with_several_records": 15,
+ "z8_calls_whose_records_differ": [],
+ "z8_failures": [],
+ "z8_holds": true,
+ "converged_list_lengths": {
+  "07c newly_unconverged": 10,
+  "07c newly_converged": 172,
+  "07b newly_unconverged": 10,
+  "07b newly_converged": 365
+ }
+}

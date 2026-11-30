@@ -1,0 +1,42 @@
+h-1e-7-0-12977#3 k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=914.24, z in (1.709e+09, 914.24), regime Gqr, group G+q+r
+   07 absent
+   07a  value -2.571996972753205e-24 abserr 2.001e-31 conv True  regions 182   cc None  (v-v07d)/e_own +2.219  (v-v07d)/(e_own+e07d) +1.141
+   07b  value -2.571996972753740e-24 abserr 2.001e-31 conv True  regions 189   cc None  (v-v07d)/e_own +2.219  (v-v07d)/(e_own+e07d) +1.141
+   07c  value -2.571996972753740e-24 abserr 2.001e-31 conv True  regions 189   cc None  (v-v07d)/e_own +2.219  (v-v07d)/(e_own+e07d) +1.141
+   07d  value -2.571997416726880e-24 abserr 1.891e-31 conv True  regions 132   cc 635  (v-v07d)/e_own +0.000  (v-v07d)/(e_own+e07d) +0.000
+h-1e-8-0-33699#4 k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1.2098e+09, z in (5.2861e+10, 1.2098e+09), regime Gqr, group G-q-r
+   07 absent
+   07a  value  2.891052344995724e-26 abserr 3.116e-34 conv True  regions 24    cc None  (v-v07d)/e_own -2.566  (v-v07d)/(e_own+e07d) -1.025
+   07b  value  2.891052344995724e-26 abserr 3.116e-34 conv True  regions 24    cc None  (v-v07d)/e_own -2.566  (v-v07d)/(e_own+e07d) -1.025
+   07c  value  2.891052344995724e-26 abserr 3.116e-34 conv True  regions 24    cc None  (v-v07d)/e_own -2.566  (v-v07d)/(e_own+e07d) -1.025
+   07d  value  2.891052424958921e-26 abserr 4.688e-34 conv True  regions 15    cc 79  (v-v07d)/e_own +0.000  (v-v07d)/(e_own+e07d) +0.000
+h-1e-8-0-33853#4 k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r
+   07 absent
+   07a  value -7.200639926157369e-25 abserr 6.127e-33 conv True  regions 41    cc None  (v-v07d)/e_own +4.310  (v-v07d)/(e_own+e07d) +2.121
+   07b  value -7.200639926157369e-25 abserr 6.127e-33 conv True  regions 41    cc None  (v-v07d)/e_own +4.310  (v-v07d)/(e_own+e07d) +2.121
+   07c  value -7.200639926157369e-25 abserr 6.127e-33 conv True  regions 41    cc None  (v-v07d)/e_own +4.310  (v-v07d)/(e_own+e07d) +2.121
+   07d  value -7.200640190266663e-25 abserr 6.323e-33 conv True  regions 16    cc 110  (v-v07d)/e_own +0.000  (v-v07d)/(e_own+e07d) +0.000
+h-1e-8-0-12591#5 k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r
+   07 absent
+   07a  value -1.064885462461860e-23 abserr 8.461e-32 conv True  regions 124   cc None  (v-v07d)/e_own -3.129  (v-v07d)/(e_own+e07d) -1.472
+   07b  value -1.064885462461860e-23 abserr 8.461e-32 conv True  regions 124   cc None  (v-v07d)/e_own -3.129  (v-v07d)/(e_own+e07d) -1.472
+   07c  value -1.064885462461860e-23 abserr 8.461e-32 conv True  regions 124   cc None  (v-v07d)/e_own -3.129  (v-v07d)/(e_own+e07d) -1.472
+   07d  value -1.064885435988902e-23 abserr 9.528e-32 conv True  regions 52    cc 290  (v-v07d)/e_own +0.000  (v-v07d)/(e_own+e07d) +0.000
+h-1e-8-3-37337#1 k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q+r
+   07 absent
+   07a  value  8.320054381424196e-26 abserr 1.168e-33 conv True  regions 74    cc None  (v-v07d)/e_own +2.480  (v-v07d)/(e_own+e07d) +1.355
+   07b  value  8.320054381585776e-26 abserr 1.170e-33 conv True  regions 87    cc None  (v-v07d)/e_own +2.477  (v-v07d)/(e_own+e07d) +1.354
+   07c  value  8.320054381585776e-26 abserr 1.170e-33 conv True  regions 87    cc None  (v-v07d)/e_own +2.477  (v-v07d)/(e_own+e07d) +1.354
+   07d  value  8.320054091770996e-26 abserr 9.703e-34 conv True  regions 55    cc 206  (v-v07d)/e_own +0.000  (v-v07d)/(e_own+e07d) +0.000
+h-1e-8-3-13905#2 k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G+q-r
+   07 absent
+   07a  value  1.010258193361804e-22 abserr 9.629e-31 conv True  regions 37    cc None  (v-v07d)/e_own +3.785  (v-v07d)/(e_own+e07d) +2.208
+   07b  value  1.010258193361804e-22 abserr 9.628e-31 conv True  regions 39    cc None  (v-v07d)/e_own +3.785  (v-v07d)/(e_own+e07d) +2.208
+   07c  value  1.010258193361804e-22 abserr 9.628e-31 conv True  regions 39    cc None  (v-v07d)/e_own +3.785  (v-v07d)/(e_own+e07d) +2.208
+   07d  value  1.010258156920572e-22 abserr 6.877e-31 conv True  regions 67    cc 318  (v-v07d)/e_own +0.000  (v-v07d)/(e_own+e07d) +0.000
+h-1e-8-3-13905#3 k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G-q+r
+   07 absent
+   07a  value  1.010258193361804e-22 abserr 9.629e-31 conv True  regions 37    cc None  (v-v07d)/e_own +3.785  (v-v07d)/(e_own+e07d) +2.208
+   07b  value  1.010258193361804e-22 abserr 9.628e-31 conv True  regions 39    cc None  (v-v07d)/e_own +3.785  (v-v07d)/(e_own+e07d) +2.208
+   07c  value  1.010258193361804e-22 abserr 9.628e-31 conv True  regions 39    cc None  (v-v07d)/e_own +3.785  (v-v07d)/(e_own+e07d) +2.208
+   07d  value  1.010258156920572e-22 abserr 6.877e-31 conv True  regions 67    cc 318  (v-v07d)/e_own +0.000  (v-v07d)/(e_own+e07d) +0.000

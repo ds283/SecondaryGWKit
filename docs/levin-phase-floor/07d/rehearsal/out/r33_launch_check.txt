@@ -1,0 +1,191 @@
+# host: mps026298.phys.susx.ac.uk
+# start: 2026-11-25T02:45:08Z
+# cwd: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# command:
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-07d/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+echo "== lock.log tail"; tail -3 $Z/state/lock.log
+echo "== registry list"; PYTHONPATH=$W $M/venv/bin/python -B -m runregistrykit list > $Z/out/r33_launch_registry_list.txt 2>&1; echo "exit $?"; grep -E "r33" $Z/out/r33_launch_registry_list.txt | cut -c1-200; grep "run(s) under" $Z/out/r33_launch_registry_list.txt
+R=$(ls -d $M/var/runs/levin-phase-floor-07d-r33-07d-* ); echo "== run dir $R"; ls -la $R
+echo "== status.json"; $M/venv/bin/python -I -B -c "import json,sys;s=json.load(open(sys.argv[1]));print(json.dumps({k:s[k] for k in s if k not in (\"fingerprint\",)},indent=1))" $R/status.json
+echo "== manifest (git, cwd, script, host)"; $M/venv/bin/python -I -B -c "import json,sys;m=json.load(open(sys.argv[1]));print(json.dumps({k:m[k] for k in m if k not in (\"argv\",\"distributions\",\"environment\",\"packages\")},indent=1)[:3000])" $R/manifest.json
+echo "== manifest argv"; $M/venv/bin/python -I -B -c "import json,sys;m=json.load(open(sys.argv[1]));print(json.dumps(m[\"argv\"],indent=1))" $R/manifest.json
+echo "== launch log"; cat $M/var/runs/levin-phase-floor-07d-r33.launch.log | cut -c1-200 | head -60
+echo "== stdout tail"; tail -5 $R/stdout.log | cut -c1-200; echo "== stderr size"; wc -c $R/stderr.log
+echo "== Traceback count"; grep -c Traceback $M/var/runs/levin-phase-floor-07d-r33.launch.log $R/stdout.log $R/stderr.log
+echo "== pids"; ps -o pid,ppid,etime,pcpu,command -p 49107,49111 | cut -c1-120
+echo "== R33 store files"; ls -la $M/var/datastores | grep 07d-r33
+echo "== W status --short --ignored"; git -C $W --no-optional-locks status --short --ignored; echo "(end)"
+echo "== M HEAD, status"; git -C $M --no-optional-locks rev-parse HEAD; git -C $M --no-optional-locks status --short; echo "(end)"
+# output:
+== lock.log tail
+## lock 4 2026-11-25T02:44:58Z: set-pid --project SecondaryGWKit --ray-temp-dir /tmp/ray-sgk 49111 (R33's driver; sh 49107)
+recorded pid 49111 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+exit 0
+== registry list
+exit 0
+   levin-phase-floor-07d-r33-07d-20261125T024452              running           -      17s  levin-phase-floor prompt 07d section 5 (Part C), R33 on the Mac Studio (mps026298; tree 80804e75 in the work
+111 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 1 alive, 110 finished; 0 with no host recorded.
+== run dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-07d-20261125T024452
+total 20
+drwxr-xr-x   6 ds283 staff  192 Nov 25 02:45 .
+drwxr-xr-x 149 ds283 staff 4768 Nov 25 02:44 ..
+-rw-r--r--   1 ds283 staff 5505 Nov 25 02:44 manifest.json
+-rw-r--r--   1 ds283 staff  311 Nov 25 02:45 status.json
+-rw-r--r--   1 ds283 staff    0 Nov 25 02:44 stderr.log
+-rw-r--r--   1 ds283 staff 4480 Nov 25 02:45 stdout.log
+== status.json
+{
+ "exit_code": null,
+ "heartbeat": "2026-11-25T02:45:06+00:00",
+ "host": {
+  "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+  "id": "d120d1cf03551e6f"
+ },
+ "pid": 49111,
+ "stage": "CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS",
+ "state": "running",
+ "units_done": 0,
+ "units_total": null
+}
+== manifest (git, cwd, script, host)
+{
+ "campaign": "levin-phase-floor",
+ "checkpoint": null,
+ "created": "2026-11-25T02:44:52+00:00",
+ "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7",
+ "expected_units": null,
+ "git_dirty": false,
+ "git_head": "80804e750add041405155ffda31b1d5bb7fa4346",
+ "heartbeat_means": "Refreshed when the pipeline writes a line to stdout, at most once per 30 s, and the line it came from is the `stage` in status.json. RayWorkPool prints only after ray.wait has returned completed work, so a fresh heartbeat means work completed recently -- stronger than 'the parent process is alive', and a parent blocked for ever inside ray.get prints nothing and goes stale. It does NOT mean any Ray actor is progressing, and the converse does not hold: a stage that prints nothing for longer than the staleness window (one long work item, a background-model build) is reported stale while it is legitimately working. Stale means go and look.",
+ "host": {
+  "id": "d120d1cf03551e6f",
+  "machine": "arm64",
+  "name": "mps026298.phys.susx.ac.uk",
+  "python": "3.13.16",
+  "release": "27.2.0",
+  "system": "Darwin"
+ },
+ "prompt": "07d",
+ "purpose": "levin-phase-floor prompt 07d section 5 (Part C), R33 on the Mac Studio (mps026298; tree 80804e75 in the worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7, Part C's dispatch SHA, whose code is the code commit 2e6fee05 (variant V93T10: the Clenshaw-Curtis fallback returns CC_{4N-3} with a nested estimate |CC_185 - CC_93| plus a noise term, and the gate at CC_GATE_PHASE_VARIATION = 10 pi), parent ca1d8cfa, levin_quadrature.py 90e2cd3a, QuadSourceIntegral.py 33cb161e; Python 3.13.16): rehearsal build at the code commit (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint must equal 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7 (R8's, R23-R32's); compared with the parent rehearsal R32 (levin-phase-floor-07c-r32-07c-20261119T140417, built at cc3368ce, code 67b5af74, whose build differs from the code commit's parent's only in CLAUDE.md), from which it should differ only inside QuadSourceIntegral",
+ "results": "var/datastores/levin-phase-floor-07d-r33.sqlite",
+ "results_store_id": null,
+ "run_id": "levin-phase-floor-07d-r33-07d-20261125T024452",
+ "scope": "REHEARSAL build, not A3 v2: main.py's own unfiltered QuadSourceIntegral work list at atol=1e-32 rtol=1e-07, 6 cpus, LambdaCDM, 3 log-spaced k over 100000-1e+06 /Mpc, zend 250, into levin-phase-floor-07d-r33.sqlite",
+ "script": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/RunDrivers/quadsource_atol_sweep.py",
+ "script_sha256": "b0135218ede395a56ad526a64427537cdebe5a1f34169885072378fd91d94f19",
+ "unit": null
+}
+== manifest argv
+[
+ "RunDrivers/quadsource_atol_sweep.py",
+ "--build",
+ "--rehearsal",
+ "--database",
+ "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite",
+ "--job-name",
+ "levin-phase-floor-07d",
+ "--atol",
+ "1e-32",
+ "--rtol",
+ "1e-7",
+ "--cpus",
+ "6",
+ "--register",
+ "r33-07d",
+ "--purpose",
+ "levin-phase-floor prompt 07d section 5 (Part C), R33 on the Mac Studio (mps026298; tree 80804e75 in the worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7, Part C's dispatch SHA, whose code is the code commit 2e6fee05 (variant V93T10: the Clenshaw-Curtis fallback returns CC_{4N-3} with a nested estimate |CC_185 - CC_93| plus a noise term, and the gate at CC_GATE_PHASE_VARIATION = 10 pi), parent ca1d8cfa, levin_quadrature.py 90e2cd3a, QuadSourceIntegral.py 33cb161e; Python 3.13.16): rehearsal build at the code commit (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint must equal 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7 (R8's, R23-R32's); compared with the parent rehearsal R32 (levin-phase-floor-07c-r32-07c-20261119T140417, built at cc3368ce, code 67b5af74, whose build differs from the code commit's parent's only in CLAUDE.md), from which it should differ only inside QuadSourceIntegral",
+ "--campaign",
+ "levin-phase-floor",
+ "--prompt",
+ "07d"
+]
+== launch log
+** quadsource_atol_sweep --build: registered as levin-phase-floor-07d-r33-07d-20261125T024452
+**   manifest /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-07d-20261125T024452/manifest.json
+**   list it with: ./venv/bin/python -m runregistrykit list
+** quadsource_atol_sweep: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_SOURCE_K_VALUES)' in main.py
+** quadsource_atol_sweep: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_RESPONSE_K_VALUES)' in main.py
+** quadsource_atol_sweep: replaced 1 occurrence of 'tol=DEFAULT_QUADRATURE_ATOL' in main.py
+** quadsource_atol_sweep: replaced 1 occurrence of 'tol=DEFAULT_QUADRATURE_RTOL' in main.py
+** quadsource_atol_sweep --build: atol=1e-32 rtol=1e-07
+** quadsource_atol_sweep --build: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite', '--job-name', 'levin-phase-floor-07d', '--
+** quadsource_atol_sweep --build: rehearsal scope, NOT A3 v2: k = [100000.0, 316227.7660168379, 1000000.0], zend 250
+** quadsource_atol_sweep --build: bootstrapping a local Ray instance (num_cpus=6, include_dashboard=False)
+2026-11-25 02:44:59,489	INFO worker.py:2033 -- Started a local Ray instance.
+>> Created sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite" with 4 shards
+
+** BUILD ARRAY OF WAVENUMBERS TO SAMPLE
+[36m(Datastore pid=49167)[0m @@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=49167)[0m |  Omega_m = 0.3111
+[36m(Datastore pid=49167)[0m |  Omega_cc = 0.6889
+[36m(Datastore pid=49167)[0m |  Omega_r = 9.139e-05
+[36m(Datastore pid=49167)[0m |  present-day energy density = 8.6e-24 g/m^3
+[36m(Datastore pid=49167)[0m |  matter-radiation equality at z = 3403
+[36m(Datastore pid=49167)[0m |  matter-Lambda equality at z = 0.3034
+[36m(Datastore pid=49171)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+T
+[36m(Datastore pid=49171)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+
+>> RUNNING PIPELINE FOR MODEL LambdaCDM
+
+** CALCULATE HORIZON EXIT TIMES FOR LambdaCDM SOURCE K-SAMPLE
+   -- ALL WORK ITEMS COMPLETE in time 0.442s
+      Queue summary: 3 lookup (avg 407.1/min), 3 compute (avg 407.1/min), 3 store (avg 407.1/min)
+
+** CALCULATE HORIZON EXIT TIMES FOR LambdaCDM RESPONSE K-SAMPLE
+   -- ALL WORK ITEMS COMPLETE in time 0.0136s
+      Queue summary: 3 lookup (avg 221.3/sec), 0 compute (avg 0/day), 0 store (avg 0/day)
+      (no compute items were evaluated - all assets read from datastore)
+
+** BUILDING ARRAY OF Z-VALUES AT WHICH TO SAMPLE
+   @@ earliest horizon exit/re-entry time is 1e+06/Mpc with z_exit=4.6349e+11
+   @@ the curvature criterion took 0.0431s over 3 wavenumbers in 2 sectors; the source grid carries 1159 samples against the 1144 a uniform 100 per decade of z would have given
+   @@ this run is named "default" (--run-label); its source grid was built by construction version 2 and tagged SourceRedshiftGrid_1159_7139cb9c
+
+** CALCULATING BACKGROUND LambdaCDM MODEL
+   @@ computed and stored new background solution in time 0.71s
+
+** BUILDING BESSEL FUNCTION SPLINES FOR LambdaCDM
+   @@ largest source k = 1e+06/Mpc, latest tau = 766.84 (for z=250), largest x=7.6684e+08, largest x +7.5% clearance=8.2436e+08
+   @@ constructed splines in time 0.00766s
+
+** CALCULATE NUMERICAL PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 0.969s
+      Queue summary: 3 lookup (avg 185.7/min), 3 compute (avg 185.7/min), 3 store (avg 185.7/min), 3 validation (avg 185.7/min)
+-- UNRESOLVED-OSCILLATION SUMMARY | matter transfer functions, numerical part
+|  no object reported unresolved oscillations (3 objects over 3 wavenumbers)
+
+** CALCULATE WKB PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 0.293s
+      Queue summary: 3 lookup (avg 10.24/sec), 3 compute (avg 10.24/sec), 3 store (avg 10.24/sec), 3 validation (avg 10.24/sec)
+
+** CALCULATE QUADRATIC SOURCE TERMS
+   -- ALL WORK ITEMS COMPLETE in time 0.982s
+== stdout tail
+** CALCULATE QUADRATIC SOURCE TERMS
+   -- ALL WORK ITEMS COMPLETE in time 0.982s
+      Queue summary: 6 lookup (avg 366.5/min), 6 compute (avg 366.5/min), 6 store (avg 366.5/min), 6 validation (avg 366.5/min)
+
+** CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS
+== stderr size
+0 /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-07d-20261125T024452/stderr.log
+== Traceback count
+/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33.launch.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-07d-20261125T024452/stdout.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-07d-20261125T024452/stderr.log:0
+== pids
+  PID  PPID ELAPSED  %CPU COMMAND
+49107     1   00:17   0.0 sh -c PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-8
+49111 49107   00:17  32.7 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/Mac
+== R33 store files
+-rw-r--r--  1 ds283 staff   1511424 Nov 25 02:45 levin-phase-floor-07d-r33-shard0000.sqlite
+-rw-r--r--  1 ds283 staff   1433600 Nov 25 02:45 levin-phase-floor-07d-r33-shard0001.sqlite
+-rw-r--r--  1 ds283 staff   1077248 Nov 25 02:45 levin-phase-floor-07d-r33-shard0002.sqlite
+-rw-r--r--  1 ds283 staff   1622016 Nov 25 02:45 levin-phase-floor-07d-r33-shard0003.sqlite
+-rw-r--r--  1 ds283 staff     36864 Nov 25 02:45 levin-phase-floor-07d-r33.sqlite
+== W status --short --ignored
+(end)
+== M HEAD, status
+28ebaf0743e0555fb2c4512ce714884005a60eff
+(end)
+# exit: 0
+# end: 2026-11-25T02:45:09Z

@@ -1,0 +1,25 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/from_07d_measurement/x1_capture_07d.py	2026-11-22 09:13:18
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/x1_capture_refs7.py	2026-11-26 13:21:05
+@@ -1,4 +1,12 @@
+-"""levin-phase-floor prompt 07d Part A: 07c Part A's scripts/x1_capture_07c.py (a record) copied, changed only where marked
++"""levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/x1_capture_07d.py (a record; copied unchanged into
++scripts/from_07d_measurement/) copied, changed only where marked "refs7" (its title). It runs from this records
++directory's scripts/, which hold 07d's census harness byte for byte (var/levin-phase-floor-07d/census/scripts/), so
++prov.TREES["h"] is this worktree at 80804e75 (07d's code, 2e6fee05, module 90e2cd3a...), the worker is 07d's census
++worker, and ROWS_JSON this directory's state/rows.json (aa523d28..., copied from 07d's census). The selection's census_*
++fields are 07d's census records (extract_refs7.py), so each capture is matched to 07d's census bit for bit. 07d Part A's
++text follows.
++
++levin-phase-floor prompt 07d Part A: 07c Part A's scripts/x1_capture_07c.py (a record) copied, changed only where marked
+ "prompt 07d" (its title, and units sharing a k_key run in one worker, at most 20; the parent variant is not used). It runs from this records directory's
+ scripts/, so prov.TREES["h"] is this worktree at 49ce9642 (07c's code) and ROWS_JSON this directory's state/rows.json
+ (aa523d28..., 07c's census copy). 07c Part A's text follows.
+@@ -94,7 +102,7 @@
+             raise SystemExit("the parent's module has another SHA-256")
+         vspec = {"name": "parent", "path": str(PARENT_VARIANT_07A.resolve()), "sha256": LQ_SHA256_07APARENT}
+     pre = "census07_" if vspec else "census_"  # prompt 07a: the census record the capture must match
+-    for l in header(Path(__file__).resolve(), f"levin-phase-floor 07d Part A: section 2.1, captured at h, variant {args.variant} (06c X1 capture)", [Path(args.selection), ROWS_JSON]):  # prompt 06g; prompt 07: the title; prompt 07b: the title; prompt 07c: the title; prompt 07d: the title
++    for l in header(Path(__file__).resolve(), f"levin-phase-floor 07d refs7: the seven calls captured at h, variant {args.variant} (06c X1 capture)", [Path(args.selection), ROWS_JSON]):  # prompt 06g; prompt 07: the title; prompt 07b: the title; prompt 07c: the title; prompt 07d: the title; refs7: the title
+         print(l)
+     sel = json.loads(Path(args.selection).read_text())
+     if sha256(ROWS_JSON) != RC.ROWS_SHA256:  # prompt 06g

@@ -1,0 +1,1 @@
+Reads refs7's captures and 07d's module; writes only var/levin-phase-floor-07d/diag5/out/refs_recheck/, out/cmd/diag5/, out/commands.log and the run directory. No store, no Ray.

@@ -1,0 +1,83 @@
+# host: mps026298.phys.susx.ac.uk
+# start: 2026-11-25T08:56:48Z
+# cwd: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# command:
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-07d/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+D=$M/var/runs/levin-phase-floor-07d-r33-replay-20261125T085632
+echo "== lock.log tail"; tail -3 $Z/state/lock.log
+echo "== registry"; PYTHONPATH=$W $M/venv/bin/python -B -m runregistrykit list > $Z/out/replay_launch_registry_list.txt 2>&1; echo "exit $?"; grep "r33-replay" $Z/out/replay_launch_registry_list.txt | cut -c1-160; grep "run(s) under" $Z/out/replay_launch_registry_list.txt
+echo "== run dir"; ls -la $D
+echo "== status.json"; cat $D/status.json; echo
+echo "== checkpoint.jsonl"; cat $D/checkpoint.jsonl 2>&1 | cut -c1-300
+echo "== stdout / stderr"; tail -5 $D/stdout.log | cut -c1-200; wc -c $D/stderr.log
+echo "== driver.log of the replay"; cat $Z/state/capture/replay/driver.log 2>&1 | cut -c1-200
+echo "== pids"; ps -o pid,ppid,etime,pcpu,command -p 66600,66603 | cut -c1-140; echo "== harness workers"; ps -Ao pid,ppid,etime,pcpu,command | grep "capture/worker.py" | grep -v grep | cut -c1-140
+echo "== W status --short --ignored"; git -C $W --no-optional-locks status --short --ignored; echo "(end)"
+echo "== Ray processes (any)"; ps -Ao pid,command | grep -iE "ray::|raylet|gcs_server" | grep -v grep | cut -c1-160; echo "(end)"
+# output:
+== lock.log tail
+## lock 7 2026-11-25T08:56:39Z: set-pid --project SecondaryGWKit --ray-temp-dir /tmp/ray-sgk 66603 (the r33-replay run's driver run_06j.py; sh 66600)
+recorded pid 66603 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+exit 0
+== registry
+exit 0
+   levin-phase-floor-07d-r33-replay-20261125T085632           running         0/8      17s  levin-phase-floor prompt 07d section 5 (Part C), the R33 rehearsal a
+112 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 1 alive, 111 finished; 0 with no host recorded.
+== run dir
+total 12
+drwxr-xr-x   6 ds283 staff  192 Nov 25 08:56 .
+drwxr-xr-x 150 ds283 staff 4800 Nov 25 08:56 ..
+-rw-r--r--   1 ds283 staff 4256 Nov 25 08:56 manifest.json
+-rw-r--r--   1 ds283 staff  279 Nov 25 08:56 status.json
+-rw-r--r--   1 ds283 staff    0 Nov 25 08:56 stderr.log
+-rw-r--r--   1 ds283 staff    0 Nov 25 08:56 stdout.log
+== status.json
+{
+  "exit_code": null,
+  "heartbeat": "2026-11-25T08:56:32+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 66603,
+  "stage": "01_replay_run started",
+  "state": "running",
+  "units_done": 0,
+  "units_total": 8
+}
+
+== checkpoint.jsonl
+cat: /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-replay-20261125T085632/checkpoint.jsonl: No such file or directory
+== stdout / stderr
+0 /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-replay-20261125T085632/stderr.log
+== driver.log of the replay
+2026-11-25T08:56:33Z # prompt 07d r33: run replay
+2026-11-25T08:56:33Z # written 2026-11-25T08:56:32Z on mps026298.phys.susx.ac.uk
+2026-11-25T08:56:33Z # script replay07d_r33.py sha256 62484f62b957b53c9ad1e09b86c4bfe7a1315c3caf7242e39849947fdaf18717
+2026-11-25T08:56:33Z # tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+2026-11-25T08:56:33Z # main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+2026-11-25T08:56:33Z # input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_spec.json sha256 5d8664542c477df9dd8b9b4e1593e3e36304838cbdce0127a15ea0b00b75fd
+2026-11-25T08:56:33Z 6 workers, 864 units, at most 6 at once
+2026-11-25T08:56:33Z start replay-h-0 (h, 144 units): pid 66612
+2026-11-25T08:56:33Z start replay-h-1 (h, 144 units): pid 66613
+2026-11-25T08:56:33Z start replay-h-2 (h, 144 units): pid 66614
+2026-11-25T08:56:33Z start replay-h-3 (h, 144 units): pid 66615
+2026-11-25T08:56:33Z start replay-h-4 (h, 144 units): pid 66616
+2026-11-25T08:56:33Z start replay-h-5 (h, 144 units): pid 66617
+== pids
+  PID  PPID ELAPSED  %CPU COMMAND
+66600     1   00:17   0.0 sh -c /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var
+66603 66600   00:17   0.0 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/
+== harness workers
+66612 66607       00:16  96.9 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Us
+66613 66607       00:16  96.2 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Us
+66614 66607       00:16  99.7 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Us
+66615 66607       00:16  97.3 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Us
+66616 66607       00:16  97.6 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Us
+66617 66607       00:16  97.5 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Us
+== W status --short --ignored
+(end)
+== Ray processes (any)
+(end)
+# exit: 0
+# end: 2026-11-25T08:56:49Z

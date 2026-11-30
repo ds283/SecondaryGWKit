@@ -1,0 +1,2821 @@
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/ast_check_07d.py scripts/ast_check_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/ast_check_07d.py	1970-01-01 01:00:00
++++ scripts/ast_check_07d.py	2026-11-25 09:53:25
+@@ -0,0 +1,101 @@
++"""levin-phase-floor prompt 07d section 6, Gate Z0's first clause (the census agent; new in 07d, after 07c's
++ast_check_07c.py, a record, not edited, whose form it keeps): is the parent's code 07c's (S0'), and with the parent's
++AdaptiveLevin/levin_quadrature.py installed in tree h, is the code that executes 07c's? Read only.
++
++1. S0': every file that differs between 07c's code commit 67b5af74 and 07d's code commit's parent ca1d8cfa outside docs/
++   and prompts/ (git diff --name-only), with what it is. Expected: CLAUDE.md alone (not code).
++2. Each .py file of (1), if any, at 67b5af74 and at ca1d8cfa (git show) parsed with ast, every docstring removed, and
++   ast.dump of the two compared (07c's method). Expected: none to check.
++3. Every file that differs between 07c's census tree cc3368ce and h (80804e75) outside docs/ and prompts/, with what it
++   is: levin_quadrature.py (replaced by the parent's file in the K0 run at the parent), a test module (never imported by
++   the harness), CLAUDE.md, or one of (2)'s AST-checked modules.
++4. Whether any code in h reads ``__doc__`` (a grep over the tree's .py files outside tests, docs and prompts).
++
++Which of these files the K0 workers actually loaded is z0a_imports_07d.py's (after the K0 run).
++Writes OUT_TXT (provenance header, then the findings). Exits 1 unless S0' lists only the expected files and every .py file
++of (2) is AST-equal.
++
++Usage: python -B ast_check_07d.py OUT_TXT
++"""
++
++import ast
++import hashlib
++import subprocess
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++from prov import CODE_SHA_07C, H07C_SHA, H_SHA, H_TREE, PARENT_SHA_07D, header, sha256  # noqa: E402
++
++EXPECTED_S0 = {"CLAUDE.md"}
++
++
++def git(*args):
++    return subprocess.run(["git", "--no-optional-locks", "-C", str(H_TREE), *args], capture_output=True, text=True,
++                          check=True).stdout
++
++
++def strip_docstrings(tree):
++    removed = []
++    for node in ast.walk(tree):
++        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
++            body = node.body
++            if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(
++                    body[0].value.value, str):
++                name = getattr(node, "name", "<module>")
++                removed.append((type(node).__name__, name, body[0].value.value))
++                node.body = body[1:] or [ast.Pass()]
++    return tree, removed
++
++
++def main():
++    out_p = Path(sys.argv[1])
++    lines = header(Path(__file__).resolve(), "levin-phase-floor 07d: Gate Z0 (1), the parent's code is 07c's (S0', AST check)")
++    ok = True
++    s0 = git("diff", "--name-only", CODE_SHA_07C, PARENT_SHA_07D, "--", ".", ":!docs", ":!prompts").split()
++    lines.append(f"# S0': git diff --name-only {CODE_SHA_07C[:8]} {PARENT_SHA_07D[:8]} -- . ':!docs' ':!prompts': {len(s0)} files")
++    for n in s0:
++        lines.append(f"  {n}: {'expected (CLAUDE.md, not code)' if n in EXPECTED_S0 else 'UNEXPECTED'}")
++    ok &= set(s0) <= EXPECTED_S0
++    lines.append(f"# S0' lists only CLAUDE.md: {set(s0) <= EXPECTED_S0}")
++    lines.append("# the build imports none of S0''s files: " + str(all(not n.endswith('.py') for n in s0)))
++    for m in sorted(n for n in s0 if n.endswith(".py")):
++        src_a = git("show", f"{CODE_SHA_07C}:{m}")
++        src_p = git("show", f"{PARENT_SHA_07D}:{m}")
++        ta, _ra = strip_docstrings(ast.parse(src_a))
++        tp, _rp = strip_docstrings(ast.parse(src_p))
++        eq = ast.dump(ta, include_attributes=False) == ast.dump(tp, include_attributes=False)
++        ok &= eq
++        lines.append(f"# {m}: AST without docstrings equal: {eq}")
++    names = git("diff", "--name-only", H07C_SHA, H_SHA, "--", ".", ":!docs", ":!prompts").split()
++    lines.append(f"# files differing between 07c's census tree {H07C_SHA[:8]} and h {H_SHA[:8]} outside docs/ and prompts/: "
++                 f"{len(names)}")
++    for n in names:
++        role = ("replaced in the K0 run at the parent by the parent's file (variant_loader); h's own at the code"
++                if n == "AdaptiveLevin/levin_quadrature.py"
++                else "a test module (not imported by the harness)" if "/tests/" in n
++                else "not code" if n == "CLAUDE.md"
++                else "docstrings only: AST checked above" if n in EXPECTED_S0 else "UNEXPECTED")
++        ok &= role != "UNEXPECTED"
++        lines.append(f"  {n}: {role}")
++    lq_p = git("show", f"{PARENT_SHA_07D}:AdaptiveLevin/levin_quadrature.py")
++    lq_b = git("show", f"{CODE_SHA_07C}:AdaptiveLevin/levin_quadrature.py")
++    lines.append(f"# AdaptiveLevin/levin_quadrature.py at {PARENT_SHA_07D[:8]} sha256 {hashlib.sha256(lq_p.encode()).hexdigest()}, "
++                 f"at {CODE_SHA_07C[:8]} {hashlib.sha256(lq_b.encode()).hexdigest()}: byte-identical {lq_p == lq_b}")
++    ok &= lq_p == lq_b
++    grep = subprocess.run(["grep", "-rn", "--include=*.py", "__doc__", "."], cwd=str(H_TREE), capture_output=True,
++                          text=True).stdout.splitlines()
++    grep = [g for g in grep if not g.startswith(("./docs/", "./prompts/")) and "/tests/" not in g]
++    lines.append(f"# '__doc__' read in h's .py files outside docs/, prompts/ and tests: {len(grep)} lines")
++    lines += [f"  {g}" for g in grep[:40]]
++    lines.append(f"# verdict: {'HOLDS' if ok else 'FAILS'}")
++    out_p.parent.mkdir(parents=True, exist_ok=True)
++    out_p.write_text("\n".join(lines) + "\n")
++    print("\n".join(lines))
++    print(f"wrote {out_p} sha256 {sha256(out_p)}")
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/census_projection_07d.py scripts/census_projection_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/census_projection_07d.py	1970-01-01 01:00:00
++++ scripts/census_projection_07d.py	2026-11-25 10:28:53
+@@ -0,0 +1,242 @@
++"""levin-phase-floor prompt 07d section 6 (and section 9.4.4): the census's wall-clock projection, from 07c's census and from
++Gate Z0's K0 units at h. Copied from 07c's census_projection_07c.py (a record, not edited), changed only where marked
++"prompt 07d": the "before" is 07c's census (prov.RUN07C, checkpoint 33d94ce2..., wall 43,080 s, 07c's census log), every
++"07b" below reads "07c" and every "07a" reads "07c"; 07c's shortfall replaces 07b's (07c's measured wall over its central
++projection, 43,080 / 43,311.8 = 0.995; it is below 1, so it is reported and also applied as max(1, it): a shortfall
++below 1 is never used to shrink the figure). Two figures are added (the dispatch: "the factor carried for any difference
++in conditions"):
++- ``conditions``: the K0 units' summed time at the parent (07c's code, run in this K0 run) over the same units' time in
++  07c's census, overall and by rtol. It measures how this run's conditions (machine load, the harness copy) differ from
++  the census's for the same code;
++- ``projection_central_conditions_corrected_s``: the central projection divided by that factor, the figure the change
++  alone would give under the census's own conditions. The verdict against 48 hours reads the larger of the two, and every
++  margin is taken uncorrected (pessimistic).
++The limit is 48 hours (07d section 6 and section 9.4.4). 07c's text follows.
++
++levin-phase-floor prompt 07c section 6 (and section 9.4): the census's wall-clock projection, from 07b's census and from
++Gate Y0's K0 units at h. Copied from 07b's census_projection_07b.py (a record, not edited), changed only where marked
++"prompt 07c": the "before" is 07b's census (prov.RUN07B, checkpoint 396784bc..., wall 45,016 s, 07b's census log), every
++"07a" below reads "07b", and one figure is added: 07b's own projection ran short by the ratio of its measured wall to its
++central projection (45,016 / 37,615.6 = 1.197; 07c section 9.4 and the dispatch: "state the projection with that
++margin"), so ``projection_central_x_07b_shortfall_s`` is the central projection times that ratio, and
++``projection_highest_x_07b_shortfall_s`` the highest margin's. The limit is 48 hours (07c section 6 and section 9.4).
++07b's text follows.
++
++levin-phase-floor prompt 07b section 6 (and section 9.4): the census's wall-clock projection, from 07a's census and from
++Gate U0's K0 units at h. New in 07b, after 07a's census_projection_07a.py (a record, not edited), whose unit time and
++class ratio it keeps, with a schedule simulation and stated margins added. Read only.
++
++- **A unit's time** t (07a's definition): ``wall_s`` plus every post-timed record's seconds (``scan_s``, ``scan_07_s``,
++  ``w3.seconds``, ``deep_lines.seconds``, ``cc_floor_s``, ``declared_06h_s``, ``checked_06g_s``,
++  ``analytic_06h.seconds``), each missing one counted 0. ``rebuild_s`` (the producers, unchanged by 07b) is kept apart.
++- **The ratio** rho(class) = sum over the class's K0 units of t at h / the same sum in 07a's census. Three classings:
++  (i) 07a's: (rtol, in the 720 or not); (ii) (rtol, k_key), the census's workers; (iii) one ratio for all.
++- **Model 1 (07a's form):** P1 = 07a's census wall x (sum over 07a's 18,560 units of rho x t, plus rebuild) / (sum of t,
++  plus rebuild), with classing (i).
++- **Model 2 (the schedule):** the census runs one worker per (rtol, k), 8 per rtol, 1,160 units each, at most six at
++  once, every 1e-7 worker before any 1e-8 worker, started in run_census.plan's order (all have 1,160 units, so by k_key)
++  as a slot frees. Each worker's duration is simulated as the sum of its units' rho x t plus their rebuild_s plus its
++  overhead in 07a (the worker's span in 07a, from its first unit's start to its last record, less its units' t and
++  rebuild_s). The simulation is checked first on 07a's own times (rho = 1) against 07a's measured wall (23,284 s); the
++  ratio of measured to simulated is applied as a calibration. Run under classings (i), (ii) and (iii).
++- **Margins:** (a) the overhead scaled by rho as well (pessimistic: pickling and JSON grow with regions); (b) rho at the
++  upper end of a bootstrap over the K0 units (2,000 resamples within each class, its 97.5th percentile, seed 7); (c) the
++  over-budget pass: every census unit whose rho x t exceeds 300 s re-runs at up to 3,600 s, added serially at the end
++  (pessimistic), counted from the largest per-unit K0 ratio applied to 07a's unit walls.
++Writes OUT_JSON and prints a summary. Usage: python -B census_projection_07b.py K0_H_DIR K0_PARENT_DIR OUT_JSON
++"""
++
++import datetime
++import json
++import random
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++from prov import CHECKPOINT07A_SHA256, H_TREE, RUN07A, header, sha256  # noqa: E402
++from prov import CHECKPOINT07B_SHA256, RUN07B  # noqa: E402  prompt 07c
++RUN07A, CHECKPOINT07A_SHA256 = RUN07B, CHECKPOINT07B_SHA256  # prompt 07c: the names kept, 07b's census read
++from prov import CHECKPOINT07C_SHA256, RUN07C  # noqa: E402  prompt 07d
++RUN07A, CHECKPOINT07A_SHA256 = RUN07C, CHECKPOINT07C_SHA256  # prompt 07d: the names kept, 07c's census read
++
++WALL_07A = 23284.0  # 07a's census wall (docs/levin-phase-floor/07a/census/log.md)
++WALL_07A = 45016.0  # prompt 07c: 07b's census wall (docs/levin-phase-floor/07b/census/log.md), the name kept
++SHORTFALL_07B = 45016.0 / 37615.55663062413  # prompt 07c: 07b's measured wall over its central projection
++WALL_07A = 43080.0  # prompt 07d: 07c's census wall (docs/levin-phase-floor/07c/census/log.md), the name kept
++SHORTFALL_07C = 43080.0 / 43311.82356403733  # prompt 07d: 07c's measured wall over its central projection (0.995)
++SHORTFALL_07B = max(1.0, SHORTFALL_07C)  # prompt 07d: the name kept; a shortfall below 1 is not used to shrink
++K0_UNITS = H_TREE / "docs" / "levin-phase-floor" / "06l" / "out" / "k0" / "units.json"
++LIMIT_S = 48 * 3600.0  # 07b section 9.4; prompt 07c: 07c section 9.4, the same
++
++
++def t_unit(d):
++    t = d.get("wall_s") or 0.0
++    for k in ("scan_s", "scan_07_s", "cc_floor_s", "declared_06h_s", "checked_06g_s"):
++        t += d.get(k) or 0.0
++    for k in ("w3", "deep_lines", "analytic_06h"):
++        t += (d.get(k) or {}).get("seconds") or 0.0
++    return t
++
++
++def iso(s):
++    return datetime.datetime.fromisoformat(s).timestamp()
++
++
++def simulate(workers_by_rtol, dur, slots=6):
++    """The census's schedule: per rtol, workers in order, each started as a slot frees; the next rtol after all end."""
++    t0 = 0.0
++    for rt in ("1e-7", "1e-8"):
++        free = [t0] * slots
++        ends = []
++        for w in workers_by_rtol[rt]:
++            i = min(range(slots), key=lambda j: free[j])
++            free[i] = free[i] + dur[w]
++            ends.append(free[i])
++        t0 = max(ends)
++    return t0
++
++
++def main():
++    h_dir, p_dir, out_p = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
++    ck = RUN07A / "checkpoint.jsonl"
++    hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d: the census's wall-clock projection",  # prompt 07d
++                 [ck, K0_UNITS, h_dir / "units.jsonl", p_dir / "units.jsonl"])
++    if sha256(ck) != CHECKPOINT07A_SHA256:
++        raise SystemExit("07c's checkpoint has another SHA-256")  # prompt 07d
++    k0 = {"h-" + u["uid"].split("-", 1)[1]: u for u in json.loads(K0_UNITS.read_text())["units"]}
++    rows720 = {u["row"] for u in k0.values() if u["in_720"]}
++    U = {}  # 07a's units: uid -> dict
++    with open(ck) as f:
++        for line in f:
++            r = json.loads(line)
++            d = r["data"]
++            U[r["unit"]] = {"t": t_unit(d), "rb": d.get("rebuild_s") or 0.0, "rtol": d["rtol"], "row": d["row"],
++                            "k": d["k_key"], "worker": d["worker"], "wall": d["wall_s"], "rec": iso(r["recorded"])}
++    # 07a's workers: order, span and overhead
++    workers = {}
++    for uid, u in U.items():
++        workers.setdefault(u["worker"], []).append(uid)
++    order = {rt: sorted([w for w in workers if w.startswith(rt + "-")]) for rt in ("1e-7", "1e-8")}
++    over = {}
++    span = {}
++    for w, uids in workers.items():
++        uids.sort(key=lambda x: U[x]["rec"])
++        first = U[uids[0]]
++        start = first["rec"] - first["t"] - first["rb"]
++        span[w] = U[uids[-1]]["rec"] - start
++        over[w] = span[w] - sum(U[x]["t"] + U[x]["rb"] for x in uids)
++    sim07a = simulate(order, {w: span[w] for w in workers})
++    calib = WALL_07A / sim07a
++
++    def load(dirp):
++        return {json.loads(l)["unit"]: json.loads(l)["data"] for l in open(dirp / "units.jsonl")}
++
++    H, P = load(h_dir), load(p_dir)
++    if set(H) != set(k0) or set(P) != set(k0):
++        raise SystemExit("the K0 runs do not hold K0's 100 units")
++    classings = {
++        "i_rtol_720": lambda uid: (U[uid]["rtol"], U[uid]["row"] in rows720),
++        "ii_rtol_k": lambda uid: (U[uid]["rtol"], U[uid]["k"]),
++        "iii_all": lambda uid: "all",
++    }
++    out = {"header": hdr, "wall_07a_s": WALL_07A, "limit_s": LIMIT_S, "n_units_07a": len(U),
++           "sum_t_07a_s": sum(u["t"] for u in U.values()), "sum_rebuild_07a_s": sum(u["rb"] for u in U.values()),
++           "workers_07a": {w: {"span_s": span[w], "overhead_s": over[w], "n": len(workers[w])} for w in sorted(workers)},
++           "schedule_check": {"simulated_07a_s": sim07a, "measured_07a_s": WALL_07A, "calibration": calib}}
++    per_unit = {uid: {"t_07a": U[uid]["t"], "t_h": t_unit(H[uid]), "t_parent": t_unit(P[uid]),
++                      "ratio_h": t_unit(H[uid]) / U[uid]["t"] if U[uid]["t"] > 0 else None,
++                      "wall_h": H[uid]["wall_s"], "wall_07a": U[uid]["wall"], "status_h": H[uid]["status"]}
++                for uid in sorted(k0)}
++    out["k0_units"] = per_unit
++    out["k0_sum_t"] = {"07a": sum(v["t_07a"] for v in per_unit.values()), "h": sum(v["t_h"] for v in per_unit.values()),
++                       "parent": sum(v["t_parent"] for v in per_unit.values())}
++    out["k0_max_wall_h_s"] = max(v["wall_h"] for v in per_unit.values())
++    rs = sorted(v["ratio_h"] for v in per_unit.values() if v["ratio_h"] is not None)
++    out["k0_unit_ratio_h"] = {"min": rs[0], "median": rs[len(rs) // 2], "max": rs[-1]}
++    rng = random.Random(7)
++    res = {}
++    for cname, cf in classings.items():
++        groups = {}
++        for uid in k0:
++            groups.setdefault(cf(uid), []).append(uid)
++        rho = {c: sum(per_unit[u]["t_h"] for u in us) / sum(per_unit[u]["t_07a"] for u in us) for c, us in groups.items()}
++        rho_p = {c: sum(per_unit[u]["t_parent"] for u in us) / sum(per_unit[u]["t_07a"] for u in us) for c, us in groups.items()}
++        boot = {}
++        for c, us in groups.items():
++            vals = []
++            for _ in range(2000):
++                smp = [rng.choice(us) for _ in us]
++                vals.append(sum(per_unit[u]["t_h"] for u in smp) / sum(per_unit[u]["t_07a"] for u in smp))
++            vals.sort()
++            boot[c] = vals[int(0.975 * len(vals))]
++
++        def rho_of(uid, table):
++            c = cf(uid)
++            if c in table:
++                return table[c]
++            return sum(per_unit[u]["t_h"] for u in k0) / sum(per_unit[u]["t_07a"] for u in k0)  # a class K0 lacks
++
++        def project(table, scale_overhead):
++            dur = {}
++            for w, uids in workers.items():
++                body = sum(U[x]["t"] * rho_of(x, table) + U[x]["rb"] for x in uids)
++                rw = (sum(U[x]["t"] * rho_of(x, table) for x in uids) / sum(U[x]["t"] for x in uids)) if scale_overhead else 1.0
++                dur[w] = body + over[w] * rw
++            return simulate(order, dur) * calib, dur
++
++        tot_t = sum(u["t"] for u in U.values())
++        rb = sum(u["rb"] for u in U.values())
++        p1 = WALL_07A * (sum(u["t"] * rho_of(x, rho) for x, u in U.items()) + rb) / (tot_t + rb)
++        p2, dur2 = project(rho, False)
++        p2a, _ = project(rho, True)
++        p2b, _ = project(boot, True)
++        res[cname] = {"rho_h": {str(c): v for c, v in rho.items()}, "rho_parent": {str(c): v for c, v in rho_p.items()},
++                      "rho_h_boot975": {str(c): v for c, v in boot.items()},
++                      "n_k0_by_class": {str(c): len(us) for c, us in groups.items()},
++                      "model1_07a_form_s": p1, "model2_schedule_s": p2, "model2_overhead_scaled_s": p2a,
++                      "model2_overhead_scaled_boot975_s": p2b,
++                      "model2_worker_durations_s": dur2}
++    out["projections"] = res
++    # (c) the over-budget pass, pessimistic: the largest K0 unit ratio applied to every 07a unit's wall
++    rmax = out["k0_unit_ratio_h"]["max"]
++    ob = [x for x, u in U.items() if u["wall"] * rmax > 300.0]
++    out["overbudget_pessimistic"] = {"ratio_applied": rmax, "n_units_over_300s": len(ob), "units": ob[:50],
++                                     "added_serial_s_at_3600_each": 3600.0 * len(ob)}
++    allp = [v for r in res.values() for k, v in r.items() if k.startswith("model") and isinstance(v, float)]
++    out["projection_central_s"] = res["i_rtol_720"]["model2_schedule_s"]
++    out["projection_highest_s"] = max(allp)
++    out["projection_highest_with_overbudget_s"] = max(allp) + out["overbudget_pessimistic"]["added_serial_s_at_3600_each"]
++    out["within_48h"] = out["projection_highest_with_overbudget_s"] < LIMIT_S
++    # prompt 07c: 07b's shortfall applied
++    out["shortfall_07b"] = SHORTFALL_07B
++    out["projection_central_x_07b_shortfall_s"] = out["projection_central_s"] * SHORTFALL_07B
++    out["projection_highest_x_07b_shortfall_s"] = out["projection_highest_with_overbudget_s"] * SHORTFALL_07B
++    out["within_48h_x_07b_shortfall"] = out["projection_highest_x_07b_shortfall_s"] < LIMIT_S
++    # prompt 07d: 07c's shortfall as measured, and the conditions factor (K0 at the parent over 07c's census, same units)
++    out["shortfall_07c_measured"] = SHORTFALL_07C
++    out["shortfall_applied"] = SHORTFALL_07B
++    cond = {"all": out["k0_sum_t"]["parent"] / out["k0_sum_t"]["07a"]}
++    for rt in ("1e-7", "1e-8"):
++        us = [u for u in k0 if U[u]["rtol"] == rt]
++        cond[rt] = sum(per_unit[u]["t_parent"] for u in us) / sum(per_unit[u]["t_07a"] for u in us)
++    out["conditions"] = cond
++    out["k0_h_over_parent"] = out["k0_sum_t"]["h"] / out["k0_sum_t"]["parent"]
++    out["k0_h_over_07c"] = out["k0_sum_t"]["h"] / out["k0_sum_t"]["07a"]
++    out["k0_wall_h_over_07c"] = sum(v["wall_h"] for v in per_unit.values()) / sum(v["wall_07a"] for v in per_unit.values())
++    out["k0_wall_parent_over_07c"] = sum(P[u]["wall_s"] for u in k0) / sum(U[u]["wall"] for u in k0)
++    out["projection_central_conditions_corrected_s"] = out["projection_central_s"] / cond["all"]
++    out["projection_verdict_s"] = max(out["projection_highest_x_07b_shortfall_s"], out["projection_highest_with_overbudget_s"])
++    out["within_48h_verdict"] = out["projection_verdict_s"] < LIMIT_S
++    out_p.parent.mkdir(parents=True, exist_ok=True)
++    out_p.write_text(json.dumps(out, indent=1, default=str))
++    summ = {k: v for k, v in out.items() if k not in ("header", "k0_units", "workers_07a", "projections")}
++    print(json.dumps(summ, indent=1, default=str))
++    for c, r in res.items():
++        print(c, json.dumps({k: v for k, v in r.items() if k != "model2_worker_durations_s"}, default=str))
++    print(f"wrote {out_p} sha256 {sha256(out_p)}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/compare_07d.py scripts/compare_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/compare_07d.py	1970-01-01 01:00:00
++++ scripts/compare_07d.py	2026-11-25 09:56:15
+@@ -0,0 +1,807 @@
++"""levin-phase-floor prompt 07d section 6: units run by this harness against 07c's census
++(levin-phase-floor-07c-census-20261119T201419, checkpoint 33d94ce2...), bit for bit, with only 07d's new keys set aside.
++Copied from 07c's compare_07c.py (a record, not edited), changed where marked "prompt 07d":
++- **the "before"** is 07c's census (prov.RUN07C, its index state/index_07c.json); its units carry the same names as this
++  harness's (``h-<rtol>-<shard>-<serial>``, tree ``h``), so nothing is normalised;
++- **the keys set aside** (NEW_KEYS_07A, the name kept; each one a key 07d's harness adds, worker.py "prompt 07d", none in
++  07c's records, checked on every unit: ``new_keys_in_07_records`` must be 0): the call summary's ``num_cc_solves``,
++  ``num_cc_gate_route_changes``, ``num_cc_noise_set`` and ``num_cc_resampled``. 07c's own new keys (the three stop
++  counts, ``chase_07c``, ``instrument_07c``) are in both records and compared;
++- **the evidence**: the parent's module is state/variants/levin_quadrature_parent.py (d141a80b..., 07c's), h's 90e2cd3a...;
++- **mode ``calls``** classes each call by 07d section 9.4.5's rule for Z1: ``untouched`` if num_cc_solves is 0,
++  ``acted`` otherwise, ``no_counts`` if any of the four counts is missing (a fault, reported; at 07c's code, the parent,
++  every count is absent). Per call it records Z1's five outputs at h and at 07c (value, abserr, converged, num_regions,
++  max_depth; floats by hex) and whether they are equal (``u1_equal``, the name kept), beside the whole call's diff by
++  category, the four counts and 07c's class of the call (``class_07c``, by its stop counts); and per unit whether all its
++  calls are untouched, and then whether ``total`` and ``total_abserr`` equal 07c's (hex);
++- **mode ``instr``** is 07c's: 07a's, 07b's and 07c's instruments on every call of the run ON and on none of the run OFF,
++  their keys set aside; the four counts (the code's outputs) are not set aside. 07d adds no instrument.
++(07c's text follows, unchanged; read 07b as 07c and 07c as 07d, and the classes of mode ``calls`` as above.)
++
++levin-phase-floor prompt 07c section 6: units run by this harness against 07b's census
++(levin-phase-floor-07b-census-20261117T010200, checkpoint 396784bc...), bit for bit, with only 07c's new keys set aside.
++Copied from 07b's compare_07b.py (a record, not edited), changed where marked "prompt 07c":
++- **the "before"** is 07b's census (prov.RUN07B, its index state/index_07b.json); its units carry the same names as this
++  harness's (``h-<rtol>-<shard>-<serial>``, tree ``h``), so nothing is normalised;
++- **the keys set aside** (NEW_KEYS_07A, the name kept; each one a key 07c's harness adds, worker.py "prompt 07c", none in
++  07b's records, checked on every unit: ``new_keys_in_07_records`` must be 0): the call summary's ``num_chase_stops``,
++  ``num_chase_stopped_leaves``, ``num_chase_noise_bisections`` and ``chase_07c``; the unit's ``instrument_07c``; the
++  pickle's ``chase_07c``. 07b's own new keys (the two refusal counts, ``rate_rule_07b``) are in both records and compared;
++- **the evidence**: the parent's module is state/variants/levin_quadrature_parent.py (8956c7b6..., 07b's), h's d141a80b...;
++- **mode ``calls``** classes each call by 07c section 9.5's rule for Y1: ``untouched`` if num_chase_stops is 0, ``acted``
++  otherwise, ``no_counts`` if a count is missing (a fault, reported). Per call it records Y1's five outputs at h and at 07b
++  (value, abserr, converged, num_regions, max_depth; floats by hex) and whether they are equal (``u1_equal``, the name
++  kept), beside the whole call's diff by category (07b's), the three counts and the stop instrument's summary; and per
++  unit whether all its calls are untouched, and then whether ``total`` and ``total_abserr`` equal 07b's (hex);
++- **mode ``instr``** also requires the stop's instrument on every call of the run ON (its counts equal to the result's)
++  and on none of the run OFF; the instruments' keys (07a's, 07b's and 07c's) are set aside, the three counts are not.
++(07b's text follows, unchanged; read 07a as 07b and 07b as 07c, and the classes of mode ``calls`` as above.)
++
++levin-phase-floor prompt 07b section 6: units run by this harness against 07a's census
++(levin-phase-floor-07a-census-20261112T132744, checkpoint 461df2ec...), bit for bit, with only 07b's new keys set aside.
++Copied from 07a's compare_07a.py (a record, not edited), changed where marked "prompt 07b":
++- **the "before"** is 07a's census (prov.RUN07A, its index state/index_07a.json); its units carry the same names as this
++  harness's (``h-<rtol>-<shard>-<serial>``, tree ``h``), so nothing is normalised (``normalised`` is recorded, empty);
++- **the keys set aside** (NEW_KEYS_07B; each one a key 07b's harness adds, worker.py "prompt 07b", none in 07a's records,
++  checked on every unit: ``new_keys_in_07a_records`` must be 0): the call summary's ``num_edge_rule_refusals``,
++  ``num_range_rule_refusals`` and ``rate_rule_07b``; the unit's ``instrument_07b``; the pickle's ``rate_rule_07b``.
++  07a's own new keys (``route_07a`` and the rest) are in both records and are compared;
++- **the evidence**: the parent's module is state/variants/levin_quadrature_parent.py (4ea1948b..., 07a's), h's 8956c7b6...;
++- **mode ``calls``** classes each call by 07b section 9.5's rule for U1: ``untouched`` if num_edge_rule_refusals +
++  num_range_rule_refusals is 0, ``acted`` otherwise (with ``edge`` and ``range`` apart), ``no_counts`` if a count is
++  missing (a fault, reported). Per call it records U1's five outputs at h and at 07a (value, abserr, converged,
++  num_regions, max_depth; floats by hex) and whether they are equal (``u1_equal``), beside the whole call's diff by
++  category (07a's: ``location``, ``harness``, ``call``; one more, ``oracle``, for the unit's LiouvilleGreen oracle,
++  ``analytic_rad`` and ``analytic_06h``, whose Levin calls are not among the recorded calls); and per unit whether all its
++  calls are untouched, and then whether ``total`` and ``total_abserr`` equal 07a's (hex);
++- **mode ``instr``** also requires the rate rules' instrument on every call of the run ON and on none of the run OFF.
++(07a's text follows, unchanged; read 07 as 07a, and the classes of mode ``calls`` as above.)
++
++levin-phase-floor prompt 07a section 6: units run by this harness against 07's census
++(levin-phase-floor-07-census-20261108T171137, checkpoint 03dfe786...), bit for bit, by 07's comparison with only 07a's
++new keys set aside. New in 07a, after 07's compare_07.py (a record, not edited), whose matching, evidence and diff it
++follows; the diff is compare_k0.diff (06l's, unchanged), and compare_k0's ``EXCLUDED`` (timing and provenance, 07's set;
++every key ending ``_s`` likewise) is extended at import by NEW_KEYS_07A below. 07's own new keys (``guard_07`` and the
++rest) are in both records and are compared. Read only.
++
++**The keys set aside, and why each** (NEW_KEYS_07A): every one is a key 07a's harness adds (worker.py, "prompt 07a");
++none occurs in 07's records (checked on every unit compared: ``new_keys_in_07_records`` must be 0).
++- ``route_07a`` (each call's summary; the pickle's per-call list): section 6's diagnostics;
++- ``route_07a_post`` (each call's summary; the pickle): the tally of this harness's own re-solves after the timed
++  section; ``route_07a_post_unit`` (unit): the same for 06h's analytic counterfactual;
++- ``instrument_07a`` (unit): whether the diagnostics ran.
++``phase_span`` (prompt 07a section 6: "the comparison with 07's census, which sets phase_span aside") is not a key of any
++record of 07's harness, at 07 or at h; every unit compared counts its occurrences as a dict key in both records
++(``phase_span_keys``: must be 0), so that setting it aside is shown to be vacuous rather than assumed.
++**Normalised, not excluded** (modes ``whole``, ``calls``): a unit run at h (``h-X``, tree ``h``) is compared under 07's
++names (``g-X``, ``g``), in the checkpoint record and the pickle.
++
++Modes:
++- ``whole RUN_DIR OUT_JSON``: Gate W0's second clause. Every unit of a run_k0.py run made in h with the parent's module
++  installed (variant ``parent``) compared whole with 07's unit. Module evidence: each unit's
++  ``AdaptiveLevin.levin_quadrature`` is the parent's file (state/variants/levin_quadrature_parent.py, 4e5da371...), counted
++  under the root ``variant``, every other module from h, none foreign; each worker's hello shows the variant installed and
++  bound (variant_loader's evidence all true, both production importers bound to it), the module's SHA-256 4e5da371..., h's
++  own file 4ea1948b... (not executed), h at its SHA and clean; each bye, no Ray.
++- ``calls RUN_DIR OUT_JSON``: per call, every Levin call (group ``calls`` and analytic ``other_calls``) of every unit of a
++  run at h (run_k0.py's ``units.jsonl``, or the census's ``checkpoint.jsonl``) against 07's call. Each call is classed:
++  - ``window``: a stationary-point window at 07 or at h (guard_07's ``n_windows`` > 0 in either record), with
++    ``window_both``, ``window_07_only`` and ``window_h_only`` apart;
++  - otherwise by section 6's diagnostics at h (route_07a): ``own`` if a solve of the class ``own`` (its span a region the
++    driver made) changed its C2 route or LU choice; ``aux_only`` if only solves of the auxiliary classes did (a trust-check
++    quarter, a comparison half, a fallback half, other); ``untouched`` if none did;
++  - ``no_diagnostics`` if route_07a is missing or in error at h (a fault of the harness, reported).
++  Every call is diffed against 07's on everything that belongs to it (compare_07.py's _call_parts: its summary, its
++  entries of the unit's ``scan``, ``deep_lines``, ``deep_lines_06e``, every pickle list entry carrying its index, and a
++  1e-7 group call's entry of the pickle's ``scan``), and each differing path is put in one category:
++  - ``location``: guard_07's ``location_skipped_phases``, ``unlocated_minima`` and ``n_unlocated_minima`` (summary and
++    pickle): the location's own report, which 07a section 1.1 item 1 changes (Rule A's entries carried a variation; 07a's
++    carry a reason, and a phase Rule A skipped is now scanned for minima);
++  - ``harness``: this harness's own re-solves after the timed section, which re-solve spans the driver may never have
++    visited, under h's routing: the summary's ``cc_floor`` and ``declared_06h``, the unit's ``deep_lines`` and
++    ``deep_lines_06e`` lines, the pickle's ``w3``, ``deep_lines``, ``deep_lines_06e``, ``cc_floor_terms`` and
++    ``declared_terms_06h``;
++  - ``call``: everything else (the call's value, abserr, converged, regions, leaves, its trust checks' and premise checks'
++    records, its guard_07 windows and counts, its scans, ...).
++  A unit all of whose calls are of the W1 classes under a reading is checked for ``result.total`` and
++  ``result.total_abserr`` (hex) under that reading, and is diffed whole with its differing paths categorised (the unit's
++  ``analytic_06h.parent_counterfactual`` and ``w3`` are ``harness``).
++  Writes OUT_JSON (provenance, counts by class and category, per-unit summaries) and OUT_JSON's ``.calls.jsonl`` beside it
++  (one line per call: unit, kind, index, class, windows at 07 and h, route_07a counts, the differing categories and the
++  first differing paths, and value, abserr and converged at 07 and at h, hex).
++- ``det RUN_DIR_A RUN_DIR_B OUT_JSON``: Gate W0's fourth clause. The units two run_k0.py runs share, compared whole with
++  compare_k0's EXCLUDED alone (timing and provenance): every key compared, 07a's included.
++- ``instr RUN_DIR_ON RUN_DIR_OFF OUT_JSON``: Gate W0's third clause. The units of a run with the diagnostics on and one
++  with them off, compared whole with compare_k0's EXCLUDED and NEW_KEYS_07A set aside; the run ON must carry route_07a on
++  every call and the run OFF on none.
++
++Floats are compared by bit pattern (``float.hex``; NaN by repr), arrays by dtype, shape and bytes. Prints a summary.
++Exits 1 unless every comparison the mode's verdict rests on is equal and every evidence check holds (``calls`` exits 0
++whatever the classes show: it describes, and the scoring reads it).
++
++Usage: PYTHONPATH=<tree h>:<scripts> python -B compare_07a.py whole|calls RUN_DIR OUT_JSON [--processes N]
++       PYTHONPATH=<tree h>:<scripts> python -B compare_07a.py det|instr RUN_DIR_A RUN_DIR_B OUT_JSON
++"""
++
++import argparse
++import hashlib
++import json
++import multiprocessing as mp
++import re
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++import compare_k0 as CK  # noqa: E402  (06l's, unchanged)
++from prov import (CHECKPOINT07_SHA256, H_TREE, LQ_SHA256_07AH, LQ_SHA256_07APARENT, PARENT_VARIANT_07A, RUN07,  # noqa: E402
++                  TREES, header, sha256)
++from prov import CHECKPOINT07A_SHA256, LQ_SHA256_07BH, LQ_SHA256_07BPARENT, PARENT_VARIANT_07B, RUN07A  # noqa: E402  prompt 07b
++from prov import CHECKPOINT07B_SHA256, LQ_SHA256_07CH, LQ_SHA256_07CPARENT, PARENT_VARIANT_07C, RUN07B  # noqa: E402  prompt 07c
++from prov import CHECKPOINT07C_SHA256, LQ_SHA256_07DH, LQ_SHA256_07DPARENT, PARENT_VARIANT_07D, RUN07C  # noqa: E402  prompt 07d
++
++# prompt 07b: the "before" is 07a's census; the module hashes and the parent variant are 07b's (the names below are
++# rebound so that 07a's code reads 07b's values)
++RUN07, CHECKPOINT07_SHA256 = RUN07A, CHECKPOINT07A_SHA256  # prompt 07b
++LQ_SHA256_07AH, LQ_SHA256_07APARENT, PARENT_VARIANT_07A = LQ_SHA256_07BH, LQ_SHA256_07BPARENT, PARENT_VARIANT_07B  # prompt 07b
++# prompt 07c: the "before" is 07b's census; the module hashes and the parent variant are 07c's
++RUN07, CHECKPOINT07_SHA256 = RUN07B, CHECKPOINT07B_SHA256  # prompt 07c
++LQ_SHA256_07AH, LQ_SHA256_07APARENT, PARENT_VARIANT_07A = LQ_SHA256_07CH, LQ_SHA256_07CPARENT, PARENT_VARIANT_07C  # prompt 07c
++# prompt 07d: the "before" is 07c's census; the module hashes and the parent variant are 07d's
++RUN07, CHECKPOINT07_SHA256 = RUN07C, CHECKPOINT07C_SHA256  # prompt 07d
++LQ_SHA256_07AH, LQ_SHA256_07APARENT, PARENT_VARIANT_07A = LQ_SHA256_07DH, LQ_SHA256_07DPARENT, PARENT_VARIANT_07D  # prompt 07d
++
++EXCLUDED_07 = frozenset(CK.EXCLUDED)  # 07's set (06m's), as compare_k0.py has it
++NEW_KEYS_07A = frozenset({"route_07a", "route_07a_post", "route_07a_post_unit", "instrument_07a"})
++NEW_KEYS_07A_ORIG = NEW_KEYS_07A  # prompt 07b: 07a's diagnostics' keys, in both records
++NEW_KEYS_07A = frozenset({"num_edge_rule_refusals", "num_range_rule_refusals", "rate_rule_07b", "instrument_07b"})  # prompt 07b: 07b's new keys (the name kept)
++# prompt 07b: mode instr sets aside the instruments' keys, 07a's and 07b's, but not the two counts (the code's outputs)
++INSTR_KEYS_07B = NEW_KEYS_07A_ORIG | frozenset({"rate_rule_07b", "instrument_07b"})
++# prompt 07c: 07c's new keys (the name NEW_KEYS_07A kept); mode instr sets aside the three instruments' keys, not the counts
++NEW_KEYS_07B_ORIG = NEW_KEYS_07A  # prompt 07c: 07b's keys, in both records
++NEW_KEYS_07A = frozenset({"num_chase_stops", "num_chase_stopped_leaves", "num_chase_noise_bisections", "chase_07c",
++                          "instrument_07c"})  # prompt 07c
++INSTR_KEYS_07B = INSTR_KEYS_07B | frozenset({"chase_07c", "instrument_07c"})  # prompt 07c (the name kept)
++# prompt 07d: 07d's new keys (the name NEW_KEYS_07A kept): the four counts; 07c's keys are in both records and compared.
++# Mode instr sets aside the three instruments' keys (07c's set, unchanged), not the counts
++NEW_KEYS_07C_ORIG = NEW_KEYS_07A  # prompt 07d: 07c's keys, in both records
++NEW_KEYS_07A = frozenset({"num_cc_solves", "num_cc_gate_route_changes", "num_cc_noise_set", "num_cc_resampled"})  # prompt 07d
++INDEX = HERE.parent / "state" / "index_07.json"
++INDEX = HERE.parent / "state" / "index_07a.json"  # prompt 07b: 07a's checkpoint
++INDEX = HERE.parent / "state" / "index_07b.json"  # prompt 07c: 07b's checkpoint
++INDEX = HERE.parent / "state" / "index_07c.json"  # prompt 07d: 07c's checkpoint
++ORACLE_RE = re.compile(r"analytic_rad|analytic_06h")  # prompt 07b: the unit's LiouvilleGreen oracle
++LOC_RE = re.compile(r"\.guard_07(\[\d+\])?\.(location_skipped_phases|unlocated_minima|n_unlocated_minima)\b")
++HARNESS_RE = re.compile(r"\.summary\[\d+\]\.(cc_floor|declared_06h)\b|\.data\.(deep_lines|deep_lines_06e)\b|"
++                        r"\.pickle\.(w3|deep_lines|deep_lines_06e|cc_floor_terms|declared_terms_06h)\b")
++UNIT_HARNESS_RE = re.compile(r"^data\.(analytic_06h\.parent_counterfactual|w3|deep_lines|deep_lines_06e)\b|"
++                             r"^data\.(calls|other_calls)\[\d+\]\.(cc_floor|declared_06h)\b|"
++                             r"^pickle\.(w3|deep_lines|deep_lines_06e|cc_floor_terms|declared_terms_06h)\b")
++UNIT_LOC_RE = re.compile(r"\.guard_07\.(location_skipped_phases|unlocated_minima|n_unlocated_minima)\b|"
++                         r"^pickle\.guard_07\[\d+\]\.(location_skipped_phases|unlocated_minima)\b")
++
++
++def set_excluded(with_new):
++    """compare_k0.excluded() reads compare_k0.EXCLUDED at call time."""
++    CK.EXCLUDED = set(EXCLUDED_07 | (NEW_KEYS_07A if with_new else frozenset()))
++
++
++def norm(p):
++    return re.sub(r"\[\d+\]", "[]", p)
++
++
++def span_key(x_span):
++    return tuple(e["hex"] if isinstance(e, dict) else float(e).hex() for e in x_span)
++
++
++def call_keys(d):
++    return [(kind, c["index"], c["notify_label"], span_key(c["x_span"]))
++            for kind, key in (("group", "calls"), ("analytic", "other_calls")) for c in d.get(key) or []]
++
++
++def region_keys(p):
++    return [(kind, r["index"], span_key(r["x_span"]))
++            for kind, key in (("group", "regions"), ("analytic", "other_regions")) for r in p.get(key) or []]
++
++
++def count_keys(x, names):
++    """How many times a name in names occurs as a dict key in x."""
++    n = 0
++    if isinstance(x, dict):
++        for k, v in x.items():
++            n += (k in names) + count_keys(v, names)
++    elif isinstance(x, (list, tuple)):
++        for v in x:
++            n += count_keys(v, names)
++    return n
++
++
++def load_07(ent):
++    with open(RUN07 / "checkpoint.jsonl", "rb") as f:
++        f.seek(ent["offset"])
++        line = f.read(ent["length"])
++    if hashlib.sha256(line).hexdigest() != ent["line_sha256"]:
++        raise SystemExit(f"07's checkpoint line sha256 differs at offset {ent['offset']}")
++    g = json.loads(line)["data"]
++    gp = ent["pickle"]
++    grec = CK.load_pickle(RUN07 / gp[0], gp[1], gp[2], gp[3])
++    return g, grec
++
++
++def load_mine(d, pdir):
++    return CK.load_pickle(Path(pdir) / d["pickle"], d["pickle_offset"], d["pickle_length"], d["pickle_record_sha256"])
++
++
++def uid_07(uid):
++    return uid  # prompt 07b: 07a's census names its units as this harness does (07a: "g-" + the rest)
++
++
++def by_index(lst):
++    out = {}
++    for e in lst or []:
++        if isinstance(e, dict) and "index" in e:
++            out.setdefault(e["index"], []).append(e)
++    return out
++
++
++def normalise(uid, d, prec):
++    """Copies of a unit's record and pickle record with h's unit and tree under 07's names."""
++    d2, prec2 = dict(d), dict(prec)
++    normalised = {}
++    for name, rec in (("data", d2), ("pickle", prec2)):
++        if rec.get("unit") == uid and uid != uid_07(uid):
++            rec["unit"] = uid_07(uid)
++            normalised[f"{name}.unit"] = [uid, uid_07(uid)]
++    if d2.get("tree") != "h":  # prompt 07b: 07a's tree name (07a: "g")
++        normalised["data.tree"] = [d2.get("tree"), "h"]
++        d2["tree"] = "h"
++    return d2, prec2, normalised
++
++
++def unit_evidence(d, variant):
++    mods = d.get("modules") or {}
++    lq_file = str(PARENT_VARIANT_07A.resolve()) if variant else str(H_TREE / "AdaptiveLevin" / "levin_quadrature.py")
++    roots = mods.get("counts_by_root") or {}
++    return {
++        "lq_file_is_expected": (mods.get("files") or {}).get("AdaptiveLevin.levin_quadrature") == lq_file,
++        "all_in_tree": bool(mods.get("all_in_tree")),
++        "no_foreign": not mods.get("foreign"),
++        "variant_root_as_expected": ("variant" in roots) == bool(variant),
++    }
++
++
++def one_whole(args):
++    """Mode whole: one unit (at the parent's module, in h) against 07's, whole (07a's new keys set aside)."""
++    uid, line, pdir, ent = args
++    set_excluded(True)
++    d = json.loads(line)["data"]
++    row = {"unit": uid, "unit_07": uid_07(uid), "status": d["status"]}
++    g, grec = load_07(ent)
++    row["status_07"] = g["status"]
++    if d["status"] != "done" or g["status"] != "done":
++        row.update(ok=False, differing=["status"], excl_present=[], excl_differing=[])
++        return row
++    prec = load_mine(d, pdir)
++    d2, prec2, normalised = normalise(uid, d, prec)
++    out = []
++    matched = call_keys(d2) == call_keys(g) and region_keys(prec2) == region_keys(grec)
++    if not matched:
++        out.append(("match", False, "calls or region records do not match"))
++    CK.diff(d2, g, "data", out)
++    CK.diff(prec2, grec, "pickle", out)
++    ev = unit_evidence(d, variant=True)
++    differing = sorted({p for p, e, _ in out if not e})
++    row.update(
++        ok=matched and not differing and all(ev.values()),
++        normalised=normalised,
++        differing=differing[:200],
++        detail=[list(x) for x in out if not x[1]][:50],
++        excl_differing=sorted({norm(p) for p, e, _ in out if e}),
++        new_keys_in_07_records=count_keys(g, NEW_KEYS_07A) + count_keys(grec, NEW_KEYS_07A),
++        phase_span_keys=count_keys(d, {"phase_span"}) + count_keys(prec, {"phase_span"}) + count_keys(g, {"phase_span"})
++        + count_keys(grec, {"phase_span"}),
++        n_calls=len(call_keys(d2)),
++        n_group_calls=sum(1 for k in call_keys(d2) if k[0] == "group"),
++        n_regions=len(region_keys(prec2)),
++        n_regions_returned=int(sum(len(r.get("start", [])) for r in (prec.get("regions") or []) + (prec.get("other_regions") or []))),
++        evidence=ev,
++    )
++    row["ok"] = row["ok"] and row["new_keys_in_07_records"] == 0 and row["phase_span_keys"] == 0
++    return row
++
++
++def _call_parts(d, prec, kind, i, pos):
++    """Everything that belongs to call i of a unit record d and its pickle record prec (compare_07.py's, unchanged)."""
++    key = "calls" if kind == "group" else "other_calls"
++    parts = {"summary": [c for c in (d.get(key) or []) if c["index"] == i], "data": {}, "pickle": {}}
++    parts["data"]["scan"] = [e for e in (d.get("scan") or []) if isinstance(e, dict) and e.get("index") == i]
++    for k in ("deep_lines", "deep_lines_06e"):
++        parts["data"][k] = {"lines": [e for e in ((d.get(k) or {}).get("lines") or []) if e.get("index") == i]}
++    for k in sorted(prec):
++        v = prec.get(k)
++        if k == "scan":
++            if kind == "group" and isinstance(v, list):
++                parts["pickle"]["scan"] = [v[pos]] if 0 <= pos < len(v) else ["<missing>"]
++            continue
++        if isinstance(v, list):
++            parts["pickle"][k] = by_index(v).get(i, [])
++    return parts
++
++
++def category(path):
++    if ORACLE_RE.search(path):  # prompt 07b
++        return "oracle"
++    if LOC_RE.search(path):
++        return "location"
++    if HARNESS_RE.search(path):
++        return "harness"
++    return "call"
++
++
++def unit_category(path):
++    if ORACLE_RE.search(path):  # prompt 07b
++        return "oracle"
++    if UNIT_LOC_RE.search(path):
++        return "location"
++    if UNIT_HARNESS_RE.search(path):
++        return "harness"
++    return "call"
++
++
++def fx_of(s, k):
++    v = s.get(k) if s else None
++    return v.get("hex") if isinstance(v, dict) else v
++
++
++def one_calls(args):
++    """Mode calls: every call against 07's, classed and diffed by category."""
++    uid, line, pdir, ent = args
++    set_excluded(True)
++    d = json.loads(line)["data"]
++    row = {"unit": uid, "unit_07": uid_07(uid), "status": d["status"], "rtol": d.get("rtol")}
++    g, grec = load_07(ent)
++    row["status_07"] = g["status"]
++    if d["status"] != "done" or g["status"] != "done":
++        row.update(ok=False, problem="status", calls=[])
++        return row
++    prec = load_mine(d, pdir)
++    d2, prec2, normalised = normalise(uid, d, prec)
++    ck_m, ck_g = call_keys(d2), call_keys(g)
++    row["matched"] = ck_m == ck_g and region_keys(prec2) == region_keys(grec)
++    if not row["matched"]:
++        row.update(ok=False, problem=f"calls {len(ck_m)}/{len(ck_g)} or region records do not match", calls=[])
++        return row
++    pos_of = {c["index"]: j for j, c in enumerate(d2.get("calls") or [])}
++    pos_of_g = {c["index"]: j for j, c in enumerate(g.get("calls") or [])}
++    calls = []
++    for kind, i, label, _span in ck_m:
++        key = "calls" if kind == "group" else "other_calls"
++        s = next(c for c in d2[key] if c["index"] == i)
++        s7 = next(c for c in g[key] if c["index"] == i)
++        g7h, g77 = s.get("guard_07") or {}, s7.get("guard_07") or {}
++        r7a = s.get("route_07a")
++        win07 = bool(g77.get("n_windows"))
++        winh = bool(g7h.get("n_windows"))
++        # prompt 07b: the class is U1's (section 9.5): untouched iff the two counts sum to 0
++        ne_, nr_ = s.get("num_edge_rule_refusals"), s.get("num_range_rule_refusals")
++        if ne_ is None or nr_ is None:
++            cls = "no_counts"
++        elif ne_ + nr_ == 0:
++            cls = "untouched"
++        elif ne_ > 0 and nr_ > 0:
++            cls = "acted_both"
++        elif ne_ > 0:
++            cls = "acted_edge"
++        else:
++            cls = "acted_range"
++        # prompt 07c: the class is Y1's (section 9.5): untouched iff num_chase_stops is 0; 07b's class kept as cls_07b
++        cls_07b = cls
++        ns_, nl_, nb_ = s.get("num_chase_stops"), s.get("num_chase_stopped_leaves"), s.get("num_chase_noise_bisections")
++        if ns_ is None or nl_ is None or nb_ is None:
++            cls = "no_counts"
++        elif ns_ == 0:
++            cls = "untouched"
++        else:
++            cls = "acted"
++        c07c = s.get("chase_07c")
++        # prompt 07d: the class is Z1's (section 9.4.5): untouched iff num_cc_solves is 0; 07c's class kept as cls_07c
++        cls_07c = cls
++        n4_ = [s.get(k_) for k_ in ("num_cc_solves", "num_cc_gate_route_changes", "num_cc_noise_set", "num_cc_resampled")]
++        if any(x_ is None for x_ in n4_):
++            cls = "no_counts"
++        elif n4_[0] == 0:
++            cls = "untouched"
++        else:
++            cls = "acted"
++        u1_keys = ("value", "abserr", "converged", "num_regions", "max_depth")
++        u1_h = [fx_of(s, k) for k in u1_keys]
++        u1_7a = [fx_of(s7, k) for k in u1_keys]
++        r7b = s.get("rate_rule_07b")
++        out = []
++        a = _call_parts(d2, prec2, kind, i, pos_of.get(i, -1))
++        b = _call_parts(g, grec, kind, i, pos_of_g.get(i, -1))
++        CK.diff(a, b, f"call[{kind}:{i}]", out)
++        diffs = sorted({p for p, e, _ in out if not e})
++        cats = {}
++        for p in diffs:
++            cats.setdefault(category(p), []).append(p)
++        post = s.get("route_07a_post") or {}
++        calls.append({
++            "kind": kind, "index": i, "label": label, "class": cls, "win07": win07, "winh": winh,
++            # prompt 07c: 07b's class, the three counts and the stop instrument's summary
++            "class_07b": cls_07b, "num_chase_stops": ns_, "num_chase_stopped_leaves": nl_,
++            # prompt 07d: 07c's class (by its stop counts) and the four counts
++            "class_07c": cls_07c, "num_cc_solves": n4_[0], "num_cc_gate_route_changes": n4_[1],
++            "num_cc_noise_set": n4_[2], "num_cc_resampled": n4_[3],
++            "num_chase_noise_bisections": nb_,
++            "chase_07c": None if not isinstance(c07c, dict) or "error" in c07c else {
++                k: c07c.get(k) for k in ("frame_found", "fail", "n_stopped", "n_unrecorded", "n_stopped_roots",
++                                        "n_counted", "counts_equal_result", "by_route", "by_depth", "n_not_returned",
++                                        "share_sum", "carrier")},
++            "chase_07c_error": isinstance(c07c, dict) and "error" in c07c,
++            # prompt 07b: the two counts, U1's five outputs and their equality, the instrument's counts
++            "num_edge_rule_refusals": ne_, "num_range_rule_refusals": nr_,
++            "u1_equal": u1_h == u1_7a, "u1_differing": [k for k, a_, b_ in zip(u1_keys, u1_h, u1_7a) if a_ != b_],
++            "rate_rule_07b": None if not isinstance(r7b, dict) or "error" in r7b else {
++                k: r7b.get(k) for k in ("n_evaluated", "n_unrecorded", "by_rule", "refused_by_depth", "n_depth_unknown",
++                                        "counts_equal_result")},
++            "rate_rule_07b_error": isinstance(r7b, dict) and "error" in r7b,
++            "untrusted": [s.get("num_untrusted_regions"), s7.get("num_untrusted_regions")],
++            "n_windows_07": g77.get("n_windows"), "n_windows_h": g7h.get("n_windows"),
++            "n_points_07": g77.get("n_points"), "n_points_h": g7h.get("n_points"),
++            "guarded_07": g77.get("num_guarded_regions"), "guarded_h": g7h.get("num_guarded_regions"),
++            "skipped_07": g77.get("location_skipped_phases"), "skipped_h": g7h.get("location_skipped_phases"),
++            "route": None if not isinstance(r7a, dict) or "error" in r7a else {
++                k: r7a[k] for k in ("n_solves", "n_route_differs", "n_lu_differs", "n_route_differs_own", "n_lu_differs_own",
++                                    "n_route_differs_aux", "n_lu_differs_aux", "differs_by_class",
++                                    "n_partition_nonforced", "n_cc_with_levin_half", "n_forced")},
++            "post_differs": {k: [v.get("n_route_differs"), v.get("n_lu_differs")] for k, v in post.items() if v},
++            "equal": not diffs,
++            "categories": sorted(cats),
++            "n_differing": {c_: len(v) for c_, v in cats.items()},
++            "first_differing": {c_: v[:6] for c_, v in cats.items()},
++            "value": [fx_of(s, "value"), fx_of(s7, "value")],
++            "abserr": [fx_of(s, "abserr"), fx_of(s7, "abserr")],
++            "converged": [s.get("converged"), s7.get("converged")],
++            "num_regions": [s.get("num_regions"), s7.get("num_regions")],
++            "max_depth": [s.get("max_depth"), s7.get("max_depth")],
++        })
++    # the unit, under each reading of W1: (A) every solve counts, (B) the own solves only
++    w1_classes = {"A": {"untouched"}, "B": {"untouched", "aux_only"}}
++    w1_classes = {"A": {"untouched"}}  # prompt 07b: U1's one reading (the counts)
++    t_m, t_g = d2.get("result") or {}, g.get("result") or {}
++    row["total"] = [fx_of(t_m, "total"), fx_of(t_g, "total")]
++    row["total_abserr"] = [fx_of(t_m, "total_abserr"), fx_of(t_g, "total_abserr")]
++    row["total_converged"] = [t_m.get("total_converged"), t_g.get("total_converged")]
++    row["totals_equal"] = row["total"][0] == row["total"][1] and row["total_abserr"][0] == row["total_abserr"][1]
++    row["all_w1"] = {r_: all(c["class"] in cl for c in calls) for r_, cl in w1_classes.items()}
++    if any(row["all_w1"].values()):  # prompt 07b: U1's one reading (07a: A or B)
++        out = []
++        CK.diff(d2, g, "data", out)
++        CK.diff(prec2, grec, "pickle", out)
++        diffs = sorted({p for p, e, _ in out if not e})
++        cats = {}
++        for p in diffs:
++            cats.setdefault(unit_category(p), []).append(p)
++        row["whole"] = {"equal": not diffs, "categories": sorted(cats), "n_differing": {c_: len(v) for c_, v in cats.items()},
++                        "first_differing": {c_: v[:8] for c_, v in cats.items()}}
++    row.update(
++        ok=True,
++        normalised=normalised,
++        new_keys_in_07_records=count_keys(g, NEW_KEYS_07A) + count_keys(grec, NEW_KEYS_07A),
++        phase_span_keys=count_keys(d, {"phase_span"}) + count_keys(prec, {"phase_span"}) + count_keys(g, {"phase_span"})
++        + count_keys(grec, {"phase_span"}),
++        post_unit=d.get("route_07a_post_unit") and {k: v for k, v in d["route_07a_post_unit"].items() if k != "changed"},
++        evidence=unit_evidence(d, variant=False),
++        calls=calls,
++    )
++    return row
++
++
++def worker_evidence(run_dir, variant):
++    out = {}
++    if (run_dir / "units.jsonl").exists():
++        for wdir in sorted(p for p in run_dir.iterdir() if p.is_dir()):
++            hello = bye = None
++            for line in open(wdir / "emit.jsonl"):
++                m = json.loads(line)
++                if m["kind"] == "hello":
++                    hello = m["evidence"]
++                elif m["kind"] == "bye":
++                    bye = m
++            out[wdir.name] = (hello, bye)
++    else:
++        for hp in sorted(run_dir.glob("worker_*_hello.json")):
++            name = hp.name[len("worker_"):-len("_hello.json")]
++            bp = run_dir / f"worker_{name}_bye.json"
++            out[name] = (json.loads(hp.read_text())["evidence"], json.loads(bp.read_text()) if bp.exists() else None)
++    checks = {}
++    for name, (h, b) in out.items():
++        tree = None if h is None else h.get("tree")
++        v = None if h is None else h.get("variant_06k")
++        c = {
++            "tree": tree,
++            "hello": h is not None,
++            "levin_quadrature_sha256": None if h is None else h.get("levin_quadrature_sha256"),
++            "lq_file": None if h is None else h["files"].get("AdaptiveLevin.levin_quadrature"),
++            "tree_file_is_h": h is not None and h.get("levin_quadrature_tree_file_sha256") == LQ_SHA256_07AH,
++            "all_in_tree": h is not None and bool(h.get("all_in_tree")),
++            "tree_head_clean": h is not None and tree in TREES and h.get("head") == TREES[tree][1]
++            and h.get("status_short", "x").strip() == "",
++            "bye": b is not None,
++            "ray_not_initialized": b is not None and b.get("ray_initialized") is False,
++            "no_foreign_modules": b is not None and not b.get("modules_foreign"),
++        }
++        if variant:
++            c["lq_is_parent"] = h is not None and h.get("levin_quadrature_sha256") == LQ_SHA256_07APARENT
++            c["variant_installed_and_bound"] = v is not None and v.get("path") == str(PARENT_VARIANT_07A.resolve()) and all(
++                v.get(k) for k in ("sys_modules_is_variant", "package_attribute_is_variant", "package_function_is_variants",
++                                   "QuadSourceIntegral_binds_variants", "three_bessel_integrals_binds_variants")) and \
++                v.get("sha256") == v.get("sha256_now") == LQ_SHA256_07APARENT
++            c["tree_lq_not_loaded"] = b is not None and not any(
++                f == str(H_TREE / "AdaptiveLevin" / "levin_quadrature.py") for _n, f in (b.get("modules_own_tree") or []))
++        else:
++            c["lq_is_h"] = h is not None and h.get("levin_quadrature_sha256") == LQ_SHA256_07AH
++            c["variant_none"] = h is not None and v is None
++        checks[name] = c
++    return checks
++
++
++def jobs_of(run_dir, idx):
++    src = run_dir / "units.jsonl"
++    k0 = src.exists()
++    if not k0:
++        src = run_dir / "checkpoint.jsonl"
++    jobs, seen, skipped = [], set(), []
++    with open(src, "rb") as f:
++        for line in f:
++            r = json.loads(line)
++            uid = r["unit"]
++            if not re.fullmatch(r"h-1e-[78]-\d+-\d+", uid):
++                skipped.append(uid)  # e.g. an over-budget pass's record, compared apart
++                continue
++            if uid in seen:
++                raise SystemExit(f"{uid} twice in {src}")
++            seen.add(uid)
++            if uid_07(uid) not in idx:
++                raise SystemExit(f"{uid_07(uid)} is not in 07's census")
++            pdir = run_dir / r["worker"] if k0 else run_dir
++            jobs.append((uid, line, str(pdir), idx[uid_07(uid)]))
++    return src, jobs, skipped
++
++
++def run_pair(a, mode):
++    """Modes det and instr: two run_k0.py runs, unit by unit, whole."""
++    set_excluded(False)
++    if mode == "instr":  # prompt 07b: the instruments' keys (07a: NEW_KEYS_07A)
++        CK.EXCLUDED = set(EXCLUDED_07 | INSTR_KEYS_07B)
++    ra, rb = Path(a.run_dir).resolve(), Path(a.run_dir_b).resolve()
++    title = ("Gate Z0 (4), determinism" if mode == "det" else "Gate Z0 (3), the instrument on against off")  # prompt 07d
++    hdr = header(Path(__file__).resolve(), f"levin-phase-floor 07d: {title}, {ra.name} against {rb.name}",  # prompt 07d
++                 [ra / "units.jsonl", rb / "units.jsonl", HERE / "compare_k0.py"])
++    for l in hdr:
++        print(l, flush=True)
++
++    def load(run):
++        recs = {}
++        for line in open(run / "units.jsonl", "rb"):
++            r = json.loads(line)
++            recs[r["unit"]] = (r["data"], load_mine(r["data"], run / r["worker"]))
++        return recs
++
++    A, B = load(ra), load(rb)
++    rows = []
++    for uid in sorted(set(A) | set(B)):
++        if uid not in A or uid not in B:
++            rows.append({"unit": uid, "ok": False, "differing": ["unit in one run only"]})
++            continue
++        (da, pa), (db, pb) = A[uid], B[uid]
++        out = []
++        CK.diff(da, db, "data", out)
++        CK.diff(pa, pb, "pickle", out)
++        differing = sorted({p for p, e, _ in out if not e})
++        cs_a = (da.get("calls") or []) + (da.get("other_calls") or [])
++        cs_b = (db.get("calls") or []) + (db.get("other_calls") or [])
++        g7 = [c.get("guard_07") for c in cs_a]
++        r7 = [c.get("route_07a") for c in cs_a]
++        ok = not differing and da["status"] == "done" and db["status"] == "done"
++        extra = {}
++        if mode == "instr":
++            extra["A_route_07a_on_every_call"] = bool(cs_a) and all(isinstance(c.get("route_07a"), dict) and "error" not in c["route_07a"] for c in cs_a)
++            extra["B_route_07a_on_no_call"] = all(c.get("route_07a") is None for c in cs_b) and db.get("instrument_07a") is False
++            ok = ok and extra["A_route_07a_on_every_call"] and extra["B_route_07a_on_no_call"] and da.get("instrument_07a") is True
++            # prompt 07b: the rate rules' instrument on every call of A (and its refusals equal to the counts), on none of B
++            extra["A_rate_rule_07b_on_every_call"] = bool(cs_a) and all(
++                isinstance(c.get("rate_rule_07b"), dict) and "error" not in c["rate_rule_07b"]
++                and c["rate_rule_07b"].get("counts_equal_result") is True for c in cs_a)
++            extra["B_rate_rule_07b_on_no_call"] = all(c.get("rate_rule_07b") is None for c in cs_b) and db.get("instrument_07b") is False
++            extra["refusals"] = [(c["index"], c.get("num_edge_rule_refusals"), c.get("num_range_rule_refusals")) for c in cs_a]
++            ok = ok and extra["A_rate_rule_07b_on_every_call"] and extra["B_rate_rule_07b_on_no_call"] and da.get("instrument_07b") is True
++            # prompt 07c: the stop's instrument on every call of A (its counts equal to the result's), on none of B
++            extra["A_chase_07c_on_every_call"] = bool(cs_a) and all(
++                isinstance(c.get("chase_07c"), dict) and "error" not in c["chase_07c"]
++                and c["chase_07c"].get("counts_equal_result") is True for c in cs_a)
++            extra["B_chase_07c_on_no_call"] = all(c.get("chase_07c") is None for c in cs_b) and db.get("instrument_07c") is False
++            extra["stops"] = [(c["index"], c.get("num_chase_stops"), c.get("num_chase_stopped_leaves"),
++                               c.get("num_chase_noise_bisections"), (c.get("chase_07c") or {}).get("n_stopped"))
++                              for c in cs_a]
++            ok = ok and extra["A_chase_07c_on_every_call"] and extra["B_chase_07c_on_no_call"] and da.get("instrument_07c") is True
++        rows.append({"unit": uid, "status": [da["status"], db["status"]], "ok": ok,
++                     "differing": differing[:200], "detail": [list(x) for x in out if not x[1]][:50],
++                     "excl_differing": sorted({norm(p) for p, e, _ in out if e}),
++                     "n_calls": len(g7), "n_calls_windowed": sum(1 for x in g7 if isinstance(x, dict) and x.get("n_windows")),
++                     "n_calls_route_changed": sum(1 for x in r7 if isinstance(x, dict) and (x.get("n_route_differs") or x.get("n_lu_differs"))),
++                     "route_changes": [(c["index"], c["route_07a"].get("n_route_differs"), c["route_07a"].get("n_lu_differs"),
++                                        c["route_07a"].get("own_differs"), c["route_07a"].get("aux_differs"))
++                                       for c in cs_a if isinstance(c.get("route_07a"), dict) and "error" not in c["route_07a"]
++                                       and (c["route_07a"].get("n_route_differs") or c["route_07a"].get("n_lu_differs"))],
++                     "windows": [(c["index"], c["guard_07"].get("n_windows"), c["guard_07"].get("n_points_by_kind"))
++                                 for c in cs_a if isinstance(c.get("guard_07"), dict) and c["guard_07"].get("n_windows")],
++                     "wall_s": [da.get("wall_s"), db.get("wall_s")],
++                     "refusals_07b": [(c["index"], c.get("num_edge_rule_refusals"), c.get("num_range_rule_refusals"))
++                                      for c in cs_a if (c.get("num_edge_rule_refusals") or 0) + (c.get("num_range_rule_refusals") or 0)],  # prompt 07b
++                     "stops_07c": [(c["index"], c.get("num_chase_stops"), c.get("num_chase_stopped_leaves"),
++                                    c.get("num_chase_noise_bisections"))
++                                   for c in cs_a if (c.get("num_chase_stops") or 0) or (c.get("num_chase_noise_bisections") or 0)],  # prompt 07c
++                     # prompt 07d: each call's four counts in both runs, and whether they are present
++                     "counts_07d": [(c["index"], c.get("num_cc_solves"), c.get("num_cc_gate_route_changes"),
++                                     c.get("num_cc_noise_set"), c.get("num_cc_resampled")) for c in cs_a],
++                     "counts_07d_b": [(c["index"], c.get("num_cc_solves"), c.get("num_cc_gate_route_changes"),
++                                       c.get("num_cc_noise_set"), c.get("num_cc_resampled")) for c in cs_b],
++                     "n_calls_acted_07d": sum(1 for c in cs_a if (c.get("num_cc_solves") or 0) > 0),
++                     **extra})
++    wev = {**{f"A:{k}": v for k, v in worker_evidence(ra, False).items()}, **{f"B:{k}": v for k, v in worker_evidence(rb, False).items()}}
++    wev_ok = bool(wev) and all(all(v for k, v in c.items() if k not in ("levin_quadrature_sha256", "lq_file", "tree")) for c in wev.values())
++    n_fail = sum(1 for r in rows if not r["ok"])
++    doc = {"header": hdr, "mode": mode, "excluded": sorted(CK.EXCLUDED) + ["*_s"], "n_units": len(rows),
++           "n_units_identical": len(rows) - n_fail, "worker_evidence_all_hold": wev_ok, "worker_evidence": wev, "units": rows}
++    Path(a.out_json).parent.mkdir(parents=True, exist_ok=True)
++    Path(a.out_json).write_text(json.dumps(doc, indent=1, default=str))
++    for r in rows:
++        print(f"{r['unit']}: {'IDENTICAL' if r['ok'] else 'DIFFERS'}; status {r.get('status')}; calls {r.get('n_calls')}; "
++              f"windowed {r.get('n_calls_windowed')} {r.get('windows')}; route-changed {r.get('n_calls_route_changed')} "
++              f"{r.get('route_changes')}; wall {r.get('wall_s')}; differing {r['differing'][:10]}; excluded keys differing "
++              f"{r.get('excl_differing')}" + (f"; on/off {r.get('A_route_07a_on_every_call')}/{r.get('B_route_07a_on_no_call')}" if mode == "instr" else "")
++              + (f"; chase_07c on/off {r.get('A_chase_07c_on_every_call')}/{r.get('B_chase_07c_on_no_call')}" if mode == "instr" else "")
++              + f"; stops (index, stops, stopped leaves, counted) {r.get('stops_07c')}"  # prompt 07c
++              + f"; calls acted (num_cc_solves > 0) {r.get('n_calls_acted_07d')} of {r.get('n_calls')}")  # prompt 07d
++    print(f"worker evidence all hold {wev_ok}")
++    print(f"wrote {a.out_json} sha256 {sha256(a.out_json)}")
++    return 0 if n_fail == 0 and wev_ok else 1
++
++
++CLASSES = ("untouched", "aux_only", "own", "window_both", "window_07_only", "window_h_only", "no_diagnostics")
++CLASSES = ("untouched", "acted_edge", "acted_range", "acted_both", "no_counts")  # prompt 07b
++CLASSES = ("untouched", "acted", "no_counts")  # prompt 07c
++CLASSES = ("untouched", "acted", "no_counts")  # prompt 07d: Z1's, by num_cc_solves
++
++
++def summarise_calls(rows):
++    s = {"by_class": {}, "by_class_rtol": {}, "equal_by_class": {}, "categories_by_class": {}, "units": {}}
++    for r in rows:
++        for c in r.get("calls") or []:
++            k = c["class"]
++            s["by_class"][k] = s["by_class"].get(k, 0) + 1
++            kr = f"{r['rtol']}|{c['kind']}|{k}"
++            s["by_class_rtol"][kr] = s["by_class_rtol"].get(kr, 0) + 1
++            e = s["equal_by_class"].setdefault(k, {"equal": 0, "differing": 0})
++            e["equal" if c["equal"] else "differing"] += 1
++            u = s.setdefault("u1_equal_by_class", {}).setdefault(kr, {"equal": 0, "differing": 0})  # prompt 07b
++            u["equal" if c["u1_equal"] else "differing"] += 1
++            key = "+".join(c["categories"]) or "none"
++            cc = s["categories_by_class"].setdefault(k, {})
++            cc[key] = cc.get(key, 0) + 1
++    for reading in ("A",):  # prompt 07b: U1's one reading (07a: "A", "B")
++        all_ = [r for r in rows if (r.get("all_w1") or {}).get(reading)]
++        s["units"][reading] = {"n_all_w1": len(all_), "n_totals_equal": sum(1 for r in all_ if r["totals_equal"]),
++                               "n_whole_equal": sum(1 for r in all_ if (r.get("whole") or {}).get("equal")),
++                               "whole_categories": {}}
++        for r in all_:
++            key = "+".join((r.get("whole") or {}).get("categories") or []) or "none"
++            s["units"][reading]["whole_categories"][key] = s["units"][reading]["whole_categories"].get(key, 0) + 1
++    return s
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("mode", choices=("whole", "calls", "det", "instr"))
++    ap.add_argument("run_dir")
++    ap.add_argument("rest", nargs="+")
++    ap.add_argument("--processes", type=int, default=1)
++    a = ap.parse_args()
++    if a.processes > 6:
++        raise SystemExit("at most six processes")
++    if a.mode in ("det", "instr"):
++        if len(a.rest) != 2:
++            raise SystemExit(f"{a.mode} RUN_DIR_A RUN_DIR_B OUT_JSON")
++        a.run_dir_b, a.out_json = a.rest
++        return run_pair(a, a.mode)
++    if len(a.rest) != 1:
++        raise SystemExit(f"{a.mode} RUN_DIR OUT_JSON")
++    a.out_json = a.rest[0]
++    set_excluded(True)
++    run_dir = Path(a.run_dir).resolve()
++    idx_doc = json.loads(INDEX.read_text())
++    if idx_doc["checkpoint_sha256"] != CHECKPOINT07_SHA256:
++        raise SystemExit("the index is not of 07's checkpoint")
++    src, jobs, skipped = jobs_of(run_dir, idx_doc["units"])
++    hdr = header(Path(__file__).resolve(), f"levin-phase-floor 07d: {run_dir.name} against 07c's census ({RUN07.name}), "  # prompt 07d
++                 f"mode {a.mode}", [src, INDEX, HERE / "compare_k0.py"])
++    for l in hdr:
++        print(l, flush=True)
++    print(f"# {len(jobs)} units to compare ({len(skipped)} other records skipped: {skipped[:10]}), {a.processes} "
++          f"process(es); excluded: 07's {sorted(EXCLUDED_07)} and every key ending _s; set aside as new: "
++          f"{sorted(NEW_KEYS_07A)} (prompt 07d: 07d's)", flush=True)
++    fn = one_whole if a.mode == "whole" else one_calls
++    if a.processes > 1:
++        with mp.get_context("spawn").Pool(a.processes) as pool:
++            rows = list(pool.imap(fn, jobs, chunksize=8))
++    else:
++        rows = [fn(j) for j in jobs]
++    variant = a.mode == "whole"
++    wev = worker_evidence(run_dir, variant)
++    wev_ok = bool(wev) and all(all(v for k, v in c.items() if k not in ("levin_quadrature_sha256", "lq_file", "tree")) for c in wev.values())
++    ev_tot = {}
++    for r in rows:
++        for k, v in (r.get("evidence") or {}).items():
++            ev_tot.setdefault(k, [0, 0])[0 if v else 1] += 1
++    doc = {"header": hdr, "mode": a.mode, "run_dir": str(run_dir), "source": str(src), "source_sha256": sha256(src),
++           "run07": str(RUN07), "checkpoint07_sha256": CHECKPOINT07_SHA256,
++           "excluded_07": sorted(EXCLUDED_07) + ["*_s"], "set_aside_new_07a": sorted(NEW_KEYS_07A),
++           "records_skipped": skipped, "n_units": len(rows),
++           "statuses": {s: sum(1 for r in rows if r["status"] == s) for s in sorted({r["status"] for r in rows})},
++           "unit_evidence_true_false": ev_tot, "worker_evidence_all_hold": wev_ok, "worker_evidence": wev,
++           "new_keys_in_07_records": sum(r.get("new_keys_in_07_records", 0) or 0 for r in rows),
++           "phase_span_keys": sum(r.get("phase_span_keys", 0) or 0 for r in rows)}
++    out_p = Path(a.out_json)
++    out_p.parent.mkdir(parents=True, exist_ok=True)
++    if a.mode == "whole":
++        n_fail = sum(1 for r in rows if not r["ok"])
++        inv = {}
++        for r in rows:
++            for p in r.get("excl_differing", []):
++                inv[p] = inv.get(p, 0) + 1
++        tot = {k: sum(r.get(k, 0) or 0 for r in rows) for k in ("n_calls", "n_group_calls", "n_regions", "n_regions_returned")}
++        doc.update(n_units_equal=len(rows) - n_fail, n_units_differing=n_fail, totals=tot,
++                   excluded_keys_differing_units=dict(sorted(inv.items())),
++                   first_differing_units=[r for r in rows if not r["ok"]][:20],
++                   units=[{k: v for k, v in r.items() if k != "detail"} | ({"detail": r.get("detail")} if not r["ok"] else {})
++                          for r in rows])
++        out_p.write_text(json.dumps(doc, indent=1, default=str))
++        for r in [r for r in rows if not r["ok"]][:20]:
++            print(f"DIFFERS {r['unit']}: {r['differing'][:10]}", flush=True)
++        print(f"units {len(rows)}; equal {len(rows) - n_fail}; differing {n_fail}; statuses {doc['statuses']}")
++        print(f"totals {tot}; new keys in 07's records {doc['new_keys_in_07_records']}; phase_span keys {doc['phase_span_keys']}")
++        print(f"unit evidence (true, false): {ev_tot}")
++        print(f"worker evidence: {len(wev)} workers, all hold {wev_ok}; levin_quadrature sha256 "
++              f"{sorted({str(c['levin_quadrature_sha256']) for c in wev.values()})}")
++        print(f"excluded keys differing (path: units): {doc['excluded_keys_differing_units']}")
++        print(f"wrote {out_p} sha256 {sha256(out_p)}")
++        return 0 if n_fail == 0 and wev_ok and doc["new_keys_in_07_records"] == 0 else 1
++    # calls
++    calls_p = out_p.with_name(out_p.name.replace(".json", "") + ".calls.jsonl")
++    with open(calls_p, "w") as fc:
++        for r in rows:
++            for c in r.get("calls") or []:
++                fc.write(json.dumps({"unit": r["unit"], "rtol": r["rtol"], **c}, default=str) + "\n")
++    summ = summarise_calls(rows)
++    problems = [{k: r.get(k) for k in ("unit", "status", "status_07", "problem")} for r in rows if not r.get("ok")]
++    doc.update(summary=summ, problems=problems, calls_jsonl=str(calls_p), calls_jsonl_sha256=sha256(calls_p),
++               units=[{k: v for k, v in r.items() if k != "calls"} for r in rows])
++    out_p.write_text(json.dumps(doc, indent=1, default=str))
++    print(f"units {len(rows)}; problems {len(problems)} {problems[:5]}; statuses {doc['statuses']}")
++    print(f"calls by class: {summ['by_class']}")
++    print(f"equal by class: {summ['equal_by_class']}")
++    print(f"U1's five outputs equal by rtol|kind|class: {json.dumps(summ.get('u1_equal_by_class'))}")  # prompt 07b
++    print(f"differing categories by class: {json.dumps(summ['categories_by_class'])}")
++    print(f"units all of W1's classes, reading A (every solve) / B (own solves): {json.dumps(summ['units'])}")
++    print(f"new keys in 07's records {doc['new_keys_in_07_records']}; phase_span keys {doc['phase_span_keys']}")
++    print(f"unit evidence (true, false): {ev_tot}")
++    print(f"worker evidence: {len(wev)} workers, all hold {wev_ok}")
++    print(f"wrote {calls_p} sha256 {sha256(calls_p)}")
++    print(f"wrote {out_p} sha256 {sha256(out_p)}")
++    return 0 if not problems and wev_ok and doc["new_keys_in_07_records"] == 0 else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/hash_runs_07d.py scripts/hash_runs_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/hash_runs_07d.py	1970-01-01 01:00:00
++++ scripts/hash_runs_07d.py	2026-11-25 09:52:24
+@@ -0,0 +1,131 @@
++"""levin-phase-floor prompt 07d section 6 (the census agent): 07c's census run directory, 07c's K0 run directory, 07c's
++census working records, Part A′'s V93T10 replay records (Z8's) and 07d's Part A, Part A′ and rehearsal records, hashed,
++read only. New in 07d, after 07c's hash_runs_07c.py (a record, not edited), whose form it keeps; every difference from
++it is "prompt 07d".
++
++- **07c's census run directory** (prov.RUN07C): every file, against 07c's KEPT_ON_MAC_STUDIO.txt (in the tree h,
++  docs/levin-phase-floor/07c/census/), section "run directory var/runs/levin-phase-floor-07c-census-20261119T201419/":
++  149 files listed, every one present with its SHA-256 and size, none unlisted; the checkpoint's SHA-256 33d94ce2...;
++  16 region pickles.
++- **07c's K0 run directory** (prov.RUN07C_K0): against the same file's section for it (5 files).
++- **07c's census working records** (prov.REC07C): every file hashed; the pickles, files over 2 MB and raw streams listed
++  in 07c's KEPT_ON_MAC_STUDIO.txt (its first section, 95 files) present with their SHA-256 and size. Among them
++  out/stop3/compare_census_calls.calls.jsonl (the prompt's gate).
++- **Part A′'s V93T10 replay records** (prov.REPLAYS_V93T10): every file against
++  docs/levin-phase-floor/07d/measurement-a2/KEPT_REPLAYS_ON_MAC_STUDIO/V93T10.txt (4,220 files), none unlisted.
++- **07d's Part A, Part A′ and rehearsal records** (var/levin-phase-floor-07d/measurement/, measurement-a2/, rehearsal/):
++  every file hashed (no list to check against; before and after are compared). The rehearsal's are hashed for the
++  record; a difference there is reported, not a verdict of this script.
++
++Writes OUT_TXT (header, one line per file: sha256, size, path) and prints the verdicts. Exits 1 unless every check holds.
++Usage: python -B hash_runs_07d.py LABEL OUT_TXT
++"""
++
++import os
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++from prov import (CHECKPOINT07C_SHA256, H_TREE, MAIN, REC07C, REPLAYS_V93T10, REPLAYS_V93T10_LIST, RUN07C,  # noqa: E402
++                  RUN07C_K0, header, sha256)
++
++KEPT07C = H_TREE / "docs" / "levin-phase-floor" / "07c" / "census" / "KEPT_ON_MAC_STUDIO.txt"
++REC07D = MAIN / "var" / "levin-phase-floor-07d"
++OTHERS = (("PARTA", REC07D / "measurement"), ("PARTA2", REC07D / "measurement-a2"), ("REH", REC07D / "rehearsal"))
++
++
++def hash_dir(root, rel_to):
++    out = {}
++    for r, _dirs, files in os.walk(root):
++        for name in files:
++            p = Path(r) / name
++            out[str(p.relative_to(rel_to))] = (sha256(p), p.stat().st_size)
++    return dict(sorted(out.items()))
++
++
++def kept07c(section_marker):
++    want = {}
++    sec = False
++    for line in KEPT07C.read_text().splitlines():
++        if line.startswith("## "):
++            sec = section_marker in line
++            continue
++        if sec and line and not line.startswith("#"):
++            sha, size, rel = line.split(None, 2)
++            want[rel] = (sha, int(size))
++    return want
++
++
++def kept_replays():
++    want = {}
++    for line in REPLAYS_V93T10_LIST.read_text().splitlines():
++        if line and not line.startswith("#"):
++            sha, size, rel = line.split(None, 2)
++            want[rel] = (sha, int(size))
++    return want
++
++
++def main():
++    label, out_p = sys.argv[1], Path(sys.argv[2])
++    lines = header(Path(__file__).resolve(),
++                   f"levin-phase-floor 07d: 07c's census and K0 run directories and working records, Part A′'s V93T10 "
++                   f"replays, and 07d's Part A, Part A′ and rehearsal records, {label}", [KEPT07C, REPLAYS_V93T10_LIST])
++    ok = True
++    verdicts = []
++    for run, n_want, n_pkl_want in ((RUN07C, 149, 16), (RUN07C_K0, 5, 0)):
++        kept = kept07c(f"run directory var/runs/{run.name}/")
++        got = hash_dir(run, run.parent)
++        lines.append(f"# {run}: {len(got)} files, {sum(s for _, s in got.values())} bytes")
++        for rel, (sha, size) in got.items():
++            lines.append(f"{sha}  {size}  {rel}")
++        if run == RUN07C:
++            ck = got.get(f"{run.name}/checkpoint.jsonl", (None, None))[0]
++            verdicts.append(f"{run.name}: checkpoint sha256 {ck} {'EQUAL' if ck == CHECKPOINT07C_SHA256 else 'DIFFERS FROM'} "
++                            f"{CHECKPOINT07C_SHA256}")
++            ok &= ck == CHECKPOINT07C_SHA256
++        n_pkl = sum(1 for r in got if Path(r).name.startswith("regions_") and r.endswith(".pkl"))
++        verdicts.append(f"{run.name}: {n_pkl} region pickles")
++        ok &= n_pkl == n_pkl_want
++        bad = [r for r, v in kept.items() if got.get(r) != v]
++        extra = sorted(set(got) - set(kept))
++        verdicts.append(f"{run.name}: against 07c's KEPT_ON_MAC_STUDIO.txt: {len(kept)} listed, {len(got)} present, "
++                        f"{len(bad)} differing or missing {bad[:5]}, {len(extra)} not listed {extra[:5]}")
++        ok &= not bad and not extra and len(kept) == n_want
++    kept_r = kept07c("under var/levin-phase-floor-07c/census/")
++    got_r = hash_dir(REC07C, REC07C)
++    lines.append(f"# {REC07C}: {len(got_r)} files, {sum(s for _, s in got_r.values())} bytes")
++    for rel, (sha, size) in got_r.items():
++        lines.append(f"{sha}  {size}  REC07C/{rel}")
++    bad_r = [r for r, v in kept_r.items() if got_r.get(r) != v]
++    gate_f = "out/stop3/compare_census_calls.calls.jsonl"
++    verdicts.append(f"{REC07C}: against 07c's KEPT_ON_MAC_STUDIO.txt (pickles, files over 2 MB, raw streams): "
++                    f"{len(kept_r)} listed, {len(bad_r)} differing or missing {bad_r[:5]}; {len(got_r)} files hashed in all; "
++                    f"{gate_f} listed {gate_f in kept_r} and equal {gate_f in kept_r and got_r.get(gate_f) == kept_r[gate_f]}")
++    ok &= not bad_r and len(kept_r) == 95 and gate_f in kept_r
++    kept_v = kept_replays()
++    got_v = hash_dir(REPLAYS_V93T10, MAIN)
++    lines.append(f"# {REPLAYS_V93T10}: {len(got_v)} files, {sum(s for _, s in got_v.values())} bytes")
++    for rel, (sha, size) in got_v.items():
++        lines.append(f"{sha}  {size}  {rel}")
++    bad_v = [r for r, v in kept_v.items() if got_v.get(r) != v]
++    extra_v = sorted(set(got_v) - set(kept_v))
++    verdicts.append(f"{REPLAYS_V93T10}: against KEPT_REPLAYS_ON_MAC_STUDIO/V93T10.txt: {len(kept_v)} listed, {len(got_v)} "
++                    f"present, {len(bad_v)} differing or missing {bad_v[:5]}, {len(extra_v)} not listed {extra_v[:5]}")
++    ok &= not bad_v and not extra_v and len(kept_v) == 4220
++    for tag, root in OTHERS:
++        got_a = hash_dir(root, root)
++        lines.append(f"# {root}: {len(got_a)} files, {sum(s for _, s in got_a.values())} bytes")
++        for rel, (sha, size) in got_a.items():
++            lines.append(f"{sha}  {size}  {tag}/{rel}")
++        verdicts.append(f"{root}: {len(got_a)} files hashed (compared before against after)")
++    lines += ["# " + v for v in verdicts] + [f"# verdict: {'ALL HOLD' if ok else 'A CHECK FAILS'}"]
++    out_p.parent.mkdir(parents=True, exist_ok=True)
++    out_p.write_text("\n".join(lines) + "\n")
++    print("\n".join(l for l in lines if l.startswith("#")))
++    print(f"wrote {out_p} sha256 {sha256(out_p)}")
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/index_07c_07d.py scripts/index_07c_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/index_07c_07d.py	1970-01-01 01:00:00
++++ scripts/index_07c_07d.py	2026-11-25 09:53:52
+@@ -0,0 +1,118 @@
++"""levin-phase-floor prompt 07d section 6: an index of 07c's census checkpoint (07d's "before"), read only. Copied from
++07c's census scripts/index_07b_07c.py (a record, not edited), changed only where marked "prompt 07d": the run is 07c's
++census (prov.RUN07C), its checkpoint SHA-256 33d94ce2... (prov.CHECKPOINT07C_SHA256), and the title. 07c's text follows.
++
++levin-phase-floor prompt 07c section 6: an index of 07b's census checkpoint (07c's "before"), read only. Copied from
++07b's census scripts/index_07a_07b.py (a record, not edited), changed only where marked "prompt 07c": the run is 07b's
++census (prov.RUN07B), its checkpoint SHA-256 396784bc... (prov.CHECKPOINT07B_SHA256), and the title. 07b's text follows.
++
++levin-phase-floor prompt 07b section 6: an index of 07a's census checkpoint (07b's "before"), read only. Copied from
++07a's census scripts/index_07_07a.py (a record, not edited), changed only where marked "prompt 07b": the run is 07a's
++census (prov.RUN07A), its checkpoint SHA-256 461df2ec... (prov.CHECKPOINT07A_SHA256), and the title. 07a's text follows.
++
++levin-phase-floor prompt 07a section 6: an index of 07's census checkpoint (07a's "before"), read only. Copied from
++07's census scripts/index_06m_07.py (a record, not edited), changed only where marked "prompt 07a": the run is 07's census
++(prov.RUN07), its checkpoint SHA-256 03dfe786... (prov.CHECKPOINT07_SHA256), and the title; each unit also records,
++per call, its guard_07 window and location counts, for the classing (n_windows, n_points, num_guarded_regions,
++location_skipped_phases). 07's text follows.
++
++levin-phase-floor prompt 07 section 6: an index of 06m's census checkpoint (07's "before"), read only. Copied from
++06m's census scripts/index_routeB_06m.py (a record, not edited), changed only where marked "prompt 07": the run is
++06m's census (prov.RUN06M), its checkpoint SHA-256 ea5bc3ab... (prov.CHECKPOINT06M_SHA256), and the title. 06m's text
++follows.
++
++levin-phase-floor prompt 06m section 5: an index of route B's census checkpoint (06l's, the "before"), read only.
++Copied from 06l's scripts/index_06g.py (a record, not edited), changed only where marked "prompt 06m": the run is
++route B's census (prov.RUN06L_B), its checkpoint SHA-256 5cb3d3c0... (prov.CHECKPOINT06L_B_SHA256), and the title.
++06l's state/index_06g.json was deleted on 2026-11-05 (06l's KEPT_ON_MAC_STUDIO.md), and no index of route B's checkpoint
++is kept; this one is built from the kept checkpoint. 06l's text follows.
++
++levin-phase-floor prompt 06k: an index of 06g's census checkpoint, read only. New in 06k.
++
++One pass over var/runs/levin-phase-floor-06g-census-20261101T114315/checkpoint.jsonl (its SHA-256
++checked against 03adcbba... first). Per unit: its byte offset and length in the file, the line's
++SHA-256, the record's status, worker, wall_s, rebuild_s, recorded time, the number of group and
++other calls, the number of unconverged group calls, and the region-pickle pointer. Writes OUT_JSON.
++Usage: python -B index_06g.py OUT_JSON
++"""
++
++import hashlib
++import json
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++import refs_common as RC  # noqa: E402
++from prov import CHECKPOINT06L_B_SHA256, RUN06L_B, header  # noqa: E402  prompt 06m
++from prov import CHECKPOINT06M_SHA256, RUN06M  # noqa: E402  prompt 07
++from prov import CHECKPOINT07_SHA256, RUN07  # noqa: E402  prompt 07a
++from prov import CHECKPOINT07A_SHA256, RUN07A  # noqa: E402  prompt 07b
++from prov import CHECKPOINT07B_SHA256, RUN07B  # noqa: E402  prompt 07c
++from prov import CHECKPOINT07C_SHA256, RUN07C  # noqa: E402  prompt 07d
++
++CHECKPOINT06G_SHA256 = "03adcbba8a78d82d9d6b899b8eee8b9ae1659763f52deb066d2840af3d82c0fa"
++
++
++def main():
++    out_p = Path(sys.argv[1])
++    run = RUN07C  # prompt 07d (07c: RUN07B); prompt 07c (07b: RUN07A; 07a: RUN07; 07: RUN06M; 06m: RUN06L_B; 06l: RC.census_run_06g())
++    ck = run / "checkpoint.jsonl"
++    hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d: an index of 07c's census checkpoint", [ck])  # prompt 07d  # prompt 07c  # prompt 07b  # prompt 07a  # prompt 06l: the title (06k: 06k); prompt 06m: the title
++    for l in hdr:
++        print(l)
++    if RC.sha256(ck) != CHECKPOINT07C_SHA256:  # prompt 07d (07c: CHECKPOINT07B_SHA256); prompt 07c (07b: CHECKPOINT07A_SHA256; 07a: CHECKPOINT07_SHA256; 07: CHECKPOINT06M_SHA256; 06m: CHECKPOINT06L_B_SHA256)
++        raise SystemExit("07c's checkpoint sha256 differs")  # prompt 07d
++    units = {}
++    off = 0
++    with open(ck, "rb") as f:
++        for line in f:
++            r = json.loads(line)
++            d = r["data"]
++            uid = r["unit"]
++            if uid in units:
++                raise SystemExit(f"{uid} recorded twice")
++            units[uid] = {
++                "offset": off,
++                "length": len(line),
++                "line_sha256": hashlib.sha256(line).hexdigest(),
++                "recorded": r.get("recorded"),
++                "status": d.get("status"),
++                "worker": d.get("worker"),
++                "rtol": d.get("rtol"),
++                "row": d.get("row"),
++                "k_key": d.get("k_key"),
++                "wall_s": d.get("wall_s"),
++                "rebuild_s": d.get("rebuild_s"),
++                "n_group_calls": len(d.get("calls") or []),
++                "n_other_calls": len(d.get("other_calls") or []),
++                "n_group_unconverged": sum(1 for c in (d.get("calls") or []) if not c.get("converged")),
++                "n_cache_built": len(d.get("cache_built") or []),
++                "pickle": [d.get("pickle"), d.get("pickle_offset"), d.get("pickle_length"), d.get("pickle_record_sha256")],
++                # prompt 07a: per call, 07's guard_07 counts: [kind, index, n_windows, n_points, num_guarded_regions,
++                # num_guard_at_depth_max, location_skipped_phases]
++                "guard_07": [[kind, c.get("index"), (c.get("guard_07") or {}).get("n_windows"),
++                              (c.get("guard_07") or {}).get("n_points"), (c.get("guard_07") or {}).get("num_guarded_regions"),
++                              (c.get("guard_07") or {}).get("num_guard_at_depth_max"),
++                              (c.get("guard_07") or {}).get("location_skipped_phases")]
++                             for kind, key in (("group", "calls"), ("analytic", "other_calls")) for c in d.get(key) or []],
++            }
++            off += len(line)
++    doc = {"header": hdr, "checkpoint": str(ck), "checkpoint_sha256": CHECKPOINT07C_SHA256,  # prompt 07d
++           "n_units": len(units), "units": units}
++    out_p.parent.mkdir(parents=True, exist_ok=True)
++    out_p.write_text(json.dumps(doc))
++    walls = sorted(u["wall_s"] for u in units.values() if u["wall_s"] is not None)
++    st = {}
++    for u in units.values():
++        st[u["status"]] = st.get(u["status"], 0) + 1
++    print(f"units {len(units)}; statuses {st}; wall_s max {walls[-1]:.1f} p99 {walls[int(0.99 * len(walls))]:.1f} "
++          f"median {walls[len(walls) // 2]:.2f} sum {sum(walls):.0f}")
++    rb = sorted((u["rebuild_s"] or 0.0) for u in units.values())
++    print(f"rebuild_s max {rb[-1]:.1f} p99 {rb[int(0.99 * len(rb))]:.2f} median {rb[len(rb) // 2]:.3f} sum {sum(rb):.0f}")
++    print(f"wrote {out_p} sha256 {RC.sha256(out_p)}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/launch_07d.py scripts/launch_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/launch_07d.py	1970-01-01 01:00:00
++++ scripts/launch_07d.py	2026-11-25 10:00:41
+@@ -0,0 +1,464 @@
++"""levin-phase-floor prompt 07d section 6: write Gate Z0's plan and launch 06j's driver run_06j.py (07c's copy, unchanged)
++on it as one registered, detached run (campaign levin-phase-floor, prompt 07d, slug k0). Copied from 07c's census
++launch_07c.py (a record, not edited), with its plan replaced, each change marked "prompt 07d". The launch itself is 07c's,
++unchanged. 07d section 6 takes no new reference.
++
++Plan ``k0`` (Gate Z0, slug ``k0``), stage by stage, each stage after the one before, never more than six computing
++processes:
++1. ``k0_run_parent``: 06k's 100 K0 units (docs/levin-phase-floor/06l/out/k0/units.json, in the tree h) run by run_k0.py in
++   the tree h with the parent's module installed (variant ``parent``: state/variants/levin_quadrature_parent.py, git show
++   ca1d8cfa:..., d141a80b..., byte-identical to 07c's census module), the diagnostics on, six workers, into
++   state/k0/parent (stop_on_fail);
++2. ``k0_compare_parent``: compare_07d.py ``whole`` against 07c's census into out/k0/compare_z0b.json (Z0's second clause);
++3. ``k0_run_h``: the same 100 units at h (h's own module, 90e2cd3a..., code 2e6fee05's), six workers, into state/k0/h:
++   the census's own unit timings at h for its cost projection, and the unit the third clause chooses;
++4. ``k0_compare_h``: compare_07d.py ``calls`` against 07c's census into out/k0/compare_k0_h_calls.json (descriptive: Z1's
++   classing on those units, before the census);
++5. ``z0_select``: select_z0_units_07d.py on state/k0/h: the units of the third and fourth clauses, by the rule in its
++   docstring (state/z0c3_units.json, state/z0c4_units.json);
++6. ``z0c3_run``: Z0's third clause, the two units (one where the change acts, h-1e-7-0-12851, fixed by name; one where it
++   does not, chosen from the K0 units at h) run at h with the instruments on and, at the same time in fresh workers, off,
++   into state/z0c3/on and state/z0c3/off (at most four workers);
++7. ``z0c3_compare``: compare_07d.py ``instr`` on the two into out/z0c3/compare_instr.json;
++8. ``z0c4_run``: Z0's fourth clause, the unit where the change acts run at h twice, in two fresh workers at once, into
++   state/z0c4/run1 and state/z0c4/run2;
++9. ``z0c4_compare``: compare_07d.py ``det`` on the two into out/z0c4/compare_det.json.
++
++(07c's text follows, unchanged.)
++
++levin-phase-floor prompt 07c section 6: write Gate Y0's plan and launch 06j's driver run_06j.py (07b's copy, unchanged)
++on it as one registered, detached run (campaign levin-phase-floor, prompt 07c, slug k0). Copied from 07b's census
++launch_07b.py (a record, not edited), with its plan replaced, each change marked "prompt 07c". The launch itself is 07b's,
++unchanged. 07c section 6 takes no new reference.
++
++Plan ``k0`` (Gate Y0, slug ``k0``), stage by stage, each stage after the one before, never more than six computing
++processes:
++1. ``k0_run_parent``: 06k's 100 K0 units (docs/levin-phase-floor/06l/out/k0/units.json, in the tree h) run by run_k0.py in
++   the tree h with the parent's module installed (variant ``parent``: state/variants/levin_quadrature_parent.py, git show
++   cff4237f:..., 8956c7b6..., byte-identical to 07b's census module), the diagnostics on, six workers, into
++   state/k0/parent (stop_on_fail);
++2. ``k0_compare_parent``: compare_07c.py ``whole`` against 07b's census into out/k0/compare_y0b.json (Y0's second clause);
++3. ``k0_run_h``: the same 100 units at h (h's own module, d141a80b..., code 67b5af74's), six workers, into state/k0/h:
++   the census's own unit timings at h for its cost projection, and the unit the third clause chooses;
++4. ``k0_compare_h``: compare_07c.py ``calls`` against 07b's census into out/k0/compare_k0_h_calls.json (descriptive: Y1's
++   classing on those units, before the census);
++5. ``y0_select``: select_y0_units_07c.py on state/k0/h: the units of the third and fourth clauses, by the rule in its
++   docstring (state/y0c3_units.json, state/y0c4_units.json);
++6. ``y0c3_run``: Y0's third clause, the two units (one where the fix acts, h-1e-8-0-33929, fixed by name; one where it
++   does not, chosen from the K0 units at h) run at h with the instruments on and, at the same time in fresh workers, off,
++   into state/y0c3/on and state/y0c3/off (at most four workers);
++7. ``y0c3_compare``: compare_07c.py ``instr`` on the two into out/y0c3/compare_instr.json;
++8. ``y0c4_run``: Y0's fourth clause, the unit where the fix acts run at h twice, in two fresh workers at once, into
++   state/y0c4/run1 and state/y0c4/run2;
++9. ``y0c4_compare``: compare_07c.py ``det`` on the two into out/y0c4/compare_det.json.
++
++(07b's text follows, unchanged; its plan is replaced by the plan above.)
++
++levin-phase-floor prompt 07b section 6: write Gate U0's plan and launch 06j's driver run_06j.py (07a's copy, unchanged)
++on it as one registered, detached run (campaign levin-phase-floor, prompt 07b, slug k0). Copied from 07a's census
++launch_07a.py (a record, not edited), with its plan replaced, each change marked "prompt 07b". The launch itself is 07a's,
++unchanged. 07a's plan ``references`` is not offered (07b section 6 takes no new reference).
++
++Plan ``k0`` (Gate U0, slug ``k0``), stage by stage, each stage after the one before, never more than six computing
++processes:
++1. ``k0_run_parent``: 06k's 100 K0 units (docs/levin-phase-floor/06l/out/k0/units.json, in the tree h) run by run_k0.py in
++   the tree h with the parent's module installed (variant ``parent``: state/variants/levin_quadrature_parent.py, git show
++   7b82a0cd:..., 4ea1948b..., byte-identical to 07a's census module), the diagnostics on, six workers, into
++   state/k0/parent (stop_on_fail);
++2. ``k0_compare_parent``: compare_07b.py ``whole`` against 07a's census into out/k0/compare_u0b.json (U0's second clause);
++3. ``k0_run_h``: the same 100 units at h (h's own module, 8956c7b6..., code 5e19c4b6's), six workers, into state/k0/h:
++   the census's own unit timings at h for its cost projection, and the unit the third clause chooses;
++4. ``k0_compare_h``: compare_07b.py ``calls`` against 07a's census into out/k0/compare_k0_h_calls.json (descriptive: U1's
++   classing on those units, before the census);
++5. ``u0_select``: select_u0_units_07b.py on state/k0/h: the units of the third and fourth clauses, by the rule in its
++   docstring (state/u0c3_units.json, state/u0c4_units.json);
++6. ``u0c3_run``: U0's third clause, the two units (one where the fix acts, h-1e-8-3-14501, fixed by name; one where it
++   does not, chosen from the K0 units at h) run at h with the instruments on and, at the same time in fresh workers, off,
++   into state/u0c3/on and state/u0c3/off (at most four workers);
++7. ``u0c3_compare``: compare_07b.py ``instr`` on the two into out/u0c3/compare_instr.json;
++8. ``u0c4_run``: U0's fourth clause, the unit where the fix acts run at h twice, in two fresh workers at once, into
++   state/u0c4/run1 and state/u0c4/run2;
++9. ``u0c4_compare``: compare_07b.py ``det`` on the two into out/u0c4/compare_det.json.
++
++(07a's text follows, unchanged; its plans are replaced by the plan above.)
++
++levin-phase-floor prompt 07a section 6: write Gate W0's plan and launch 06j's driver run_06j.py (07's copy, unchanged) on
++it as one registered, detached run (campaign levin-phase-floor, prompt 07a, slug k0). Copied from 07's census
++launch_07.py (a record, not edited), with its plans replaced, each change marked "prompt 07a". The launch itself is 07's
++(06m's, 06l's, 06k's), unchanged: ``runregistrykit.begin`` first (manifest, script run_06j.py), then
++``nohup sh -c '<driver>; exit $?'`` in a new session, stdin from /dev/null, stdout and stderr into the run directory, the
++sh pid recorded with ``Run.heartbeat(pid=...)``; the driver replaces it with its own.
++
++Plan ``k0`` (Gate W0, slug ``k0``), stage by stage, each stage after the one before, never more than six computing
++processes:
++1. ``k0_run_parent``: 06k's 100 K0 units (docs/levin-phase-floor/06l/out/k0/units.json, in the tree h) run by run_k0.py in
++   the tree h with the parent's module installed (variant ``parent``: state/variants/levin_quadrature_parent.py, git show
++   dadd63a0:..., 4e5da371..., byte-identical to 07's census tree e182bc7a's), the diagnostics on, six workers, into
++   state/k0/parent (stop_on_fail: if the run itself fails, nothing further runs);
++2. ``k0_compare_parent``: compare_07a.py ``whole`` against 07's census into out/k0/compare_w0b.json (W0's second clause);
++3. ``k0_run_h``: the same 100 units at h (h's own module, 4ea1948b..., code 1ec734d7's), six workers, into state/k0/h:
++   the census's own unit timings at h for its cost projection, and the units the third clause chooses from;
++4. ``k0_compare_h``: compare_07a.py ``calls`` against 07's census into out/k0/compare_k0_h_calls.json (descriptive: the
++   classing of section 6's comparison on those units, before the census);
++5. ``w0_select``: select_w0_units_07a.py on state/k0/h: the units of the third and fourth clauses, by the rule in its
++   docstring (state/w0c3_units.json, state/w0c4_units.json);
++6. ``w0c3_run``: W0's third clause, the two units (one with a window, one with a route change) run at h with the
++   diagnostics on and, at the same time in fresh workers, off, into state/w0c3/on and state/w0c3/off (at most four
++   workers);
++7. ``w0c3_compare``: compare_07a.py ``instr`` on the two into out/w0c3/compare_instr.json;
++8. ``w0c4_run``: W0's fourth clause, the window unit run at h twice, in two fresh workers at once, into state/w0c4/run1
++   and state/w0c4/run2;
++9. ``w0c4_compare``: compare_07a.py ``det`` on the two into out/w0c4/compare_det.json.
++
++Plan ``references`` (the user's references at the W5 stop, state/ruling_w5.md item 2; slug ``references``), as 07's plan
++``references`` (launch_07.py, the user's ruling at 07's stop 4): one stage, one reading at a time (each reading's tool runs
++six worker processes), FCC r1 and r2 on each of the four calls of out/refs/inputs.json, QAWO r1 and r2 on those whose QAWO
++readings project at 30 minutes or less (out/refs/refs_projection.json, its ``readings``), each call's readings in the
++tool's own order, the calls cheapest first, each reading by 06g's one_reading.py (unchanged) in its own process,
++PYTHONPATH the tree h then this directory, into out/refs/readings/<sid>-<impl>-r<res>.json; run_06j.py's run backstop
++as 07's (report past 30 minutes, stop at a projected finish of 48 h).
++
++Usage (from var/levin-phase-floor-07a/census/): python -B scripts/launch_07a.py k0|references
++"""
++
++import json
++import os
++import shlex
++import subprocess
++import sys
++from pathlib import Path
++
++import runregistrykit
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parent
++sys.path.insert(0, str(HERE))
++import refs_common as RC  # noqa: E402
++from prov import (A3V2_DIGEST, CHECKPOINT07_SHA256, H_SHA, H_TREE, LQ_SHA256_07AH, LQ_SHA256_07APARENT,  # noqa: E402
++                  PARENT_VARIANT_07A, RUN07, sha256)
++from prov import CHECKPOINT07A_SHA256, LQ_SHA256_07BH, LQ_SHA256_07BPARENT, PARENT_VARIANT_07B, RUN07A  # noqa: E402  prompt 07b
++from prov import CHECKPOINT07B_SHA256, LQ_SHA256_07CH, LQ_SHA256_07CPARENT, PARENT_VARIANT_07C, RUN07B  # noqa: E402  prompt 07c
++from prov import CHECKPOINT07C_SHA256, LQ_SHA256_07DH, LQ_SHA256_07DPARENT, PARENT_VARIANT_07D, RUN07C  # noqa: E402  prompt 07d
++
++PYTHON = str(RC.PYTHON)
++TREE = str(H_TREE)  # prompt 07a
++SCRIPTS = str(HERE)
++SCRIPT = HERE / "run_06j.py"
++K0_UNITS = H_TREE / "docs" / "levin-phase-floor" / "06l" / "out" / "k0" / "units.json"  # prompt 07a: in the tree h
++
++
++def py(script, *args):
++    return [PYTHON, "-B", str(HERE / script), *[str(a) for a in args]]
++
++
++def plan_k0_07a():  # prompt 07a (07b: not used; kept for the record)
++    return {"label": "k0", "stages": [
++        {"name": "k0_run_parent", "max_parallel": 1, "stop_on_fail": True, "jobs": [
++            {"name": "41_k0_run_parent", "pythonpath": TREE,
++             "argv": py("run_k0.py", "parent", K0_UNITS, "state/k0/parent", "--workers", 6, "--tree", "h")}]},
++        {"name": "k0_compare_parent", "max_parallel": 1, "jobs": [
++            {"name": "51_k0_compare_parent_whole", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/parent/units.jsonl",
++             "argv": py("compare_07a.py", "whole", "state/k0/parent", "out/k0/compare_w0b.json", "--processes", 6)}]},
++        {"name": "k0_run_h", "max_parallel": 1, "jobs": [
++            {"name": "61_k0_run_h", "pythonpath": TREE,
++             "argv": py("run_k0.py", "tree", K0_UNITS, "state/k0/h", "--workers", 6, "--tree", "h")}]},
++        {"name": "k0_compare_h", "max_parallel": 1, "jobs": [
++            {"name": "71_k0_compare_h_calls", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/h/units.jsonl",
++             "argv": py("compare_07a.py", "calls", "state/k0/h", "out/k0/compare_k0_h_calls.json", "--processes", 6)}]},
++        {"name": "w0_select", "max_parallel": 1, "jobs": [
++            {"name": "75_w0_select", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/h/units.jsonl",
++             "argv": py("select_w0_units_07a.py", "state/k0/h")}]},
++        {"name": "w0c3_run", "max_parallel": 2, "jobs": [
++            {"name": "81_w0c3_on", "pythonpath": TREE, "requires": "state/w0c3_units.json",
++             "argv": py("run_k0.py", "tree", "state/w0c3_units.json", "state/w0c3/on", "--workers", 2, "--tree", "h")},
++            {"name": "82_w0c3_off", "pythonpath": TREE, "requires": "state/w0c3_units.json",
++             "argv": py("run_k0.py", "tree", "state/w0c3_units.json", "state/w0c3/off", "--workers", 2, "--tree", "h",
++                        "--no-instrument")}]},
++        {"name": "w0c3_compare", "max_parallel": 1, "jobs": [
++            {"name": "85_w0c3_compare_instr", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/w0c3/off/units.jsonl",
++             "argv": py("compare_07a.py", "instr", "state/w0c3/on", "state/w0c3/off", "out/w0c3/compare_instr.json")}]},
++        {"name": "w0c4_run", "max_parallel": 2, "jobs": [
++            {"name": "91_w0c4_run1", "pythonpath": TREE, "requires": "state/w0c4_units.json",
++             "argv": py("run_k0.py", "tree", "state/w0c4_units.json", "state/w0c4/run1", "--workers", 1, "--tree", "h")},
++            {"name": "92_w0c4_run2", "pythonpath": TREE, "requires": "state/w0c4_units.json",
++             "argv": py("run_k0.py", "tree", "state/w0c4_units.json", "state/w0c4/run2", "--workers", 1, "--tree", "h")}]},
++        {"name": "w0c4_compare", "max_parallel": 1, "jobs": [
++            {"name": "95_w0c4_compare_det", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/w0c4/run2/units.jsonl",
++             "argv": py("compare_07a.py", "det", "state/w0c4/run1", "state/w0c4/run2", "out/w0c4/compare_det.json")}]},
++    ]}
++
++
++def plan_k0():  # prompt 07b
++    return {"label": "k0", "stages": [
++        {"name": "k0_run_parent", "max_parallel": 1, "stop_on_fail": True, "jobs": [
++            {"name": "41_k0_run_parent", "pythonpath": TREE,
++             "argv": py("run_k0.py", "parent", K0_UNITS, "state/k0/parent", "--workers", 6, "--tree", "h")}]},
++        {"name": "k0_compare_parent", "max_parallel": 1, "jobs": [
++            {"name": "51_k0_compare_parent_whole", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/parent/units.jsonl",
++             "argv": py("compare_07b.py", "whole", "state/k0/parent", "out/k0/compare_u0b.json", "--processes", 6)}]},
++        {"name": "k0_run_h", "max_parallel": 1, "jobs": [
++            {"name": "61_k0_run_h", "pythonpath": TREE,
++             "argv": py("run_k0.py", "tree", K0_UNITS, "state/k0/h", "--workers", 6, "--tree", "h")}]},
++        {"name": "k0_compare_h", "max_parallel": 1, "jobs": [
++            {"name": "71_k0_compare_h_calls", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/h/units.jsonl",
++             "argv": py("compare_07b.py", "calls", "state/k0/h", "out/k0/compare_k0_h_calls.json", "--processes", 6)}]},
++        {"name": "u0_select", "max_parallel": 1, "jobs": [
++            {"name": "75_u0_select", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/h/units.jsonl",
++             "argv": py("select_u0_units_07b.py", "state/k0/h")}]},
++        {"name": "u0c3_run", "max_parallel": 2, "jobs": [
++            {"name": "81_u0c3_on", "pythonpath": TREE, "requires": "state/u0c3_units.json",
++             "argv": py("run_k0.py", "tree", "state/u0c3_units.json", "state/u0c3/on", "--workers", 2, "--tree", "h")},
++            {"name": "82_u0c3_off", "pythonpath": TREE, "requires": "state/u0c3_units.json",
++             "argv": py("run_k0.py", "tree", "state/u0c3_units.json", "state/u0c3/off", "--workers", 2, "--tree", "h",
++                        "--no-instrument")}]},
++        {"name": "u0c3_compare", "max_parallel": 1, "jobs": [
++            {"name": "85_u0c3_compare_instr", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/u0c3/off/units.jsonl",
++             "argv": py("compare_07b.py", "instr", "state/u0c3/on", "state/u0c3/off", "out/u0c3/compare_instr.json")}]},
++        {"name": "u0c4_run", "max_parallel": 2, "jobs": [
++            {"name": "91_u0c4_run1", "pythonpath": TREE, "requires": "state/u0c4_units.json",
++             "argv": py("run_k0.py", "tree", "state/u0c4_units.json", "state/u0c4/run1", "--workers", 1, "--tree", "h")},
++            {"name": "92_u0c4_run2", "pythonpath": TREE, "requires": "state/u0c4_units.json",
++             "argv": py("run_k0.py", "tree", "state/u0c4_units.json", "state/u0c4/run2", "--workers", 1, "--tree", "h")}]},
++        {"name": "u0c4_compare", "max_parallel": 1, "jobs": [
++            {"name": "95_u0c4_compare_det", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/u0c4/run2/units.jsonl",
++             "argv": py("compare_07b.py", "det", "state/u0c4/run1", "state/u0c4/run2", "out/u0c4/compare_det.json")}]},
++    ]}
++
++
++def plan_k0_07c():  # prompt 07c
++    return {"label": "k0", "stages": [
++        {"name": "k0_run_parent", "max_parallel": 1, "stop_on_fail": True, "jobs": [
++            {"name": "41_k0_run_parent", "pythonpath": TREE,
++             "argv": py("run_k0.py", "parent", K0_UNITS, "state/k0/parent", "--workers", 6, "--tree", "h")}]},
++        {"name": "k0_compare_parent", "max_parallel": 1, "jobs": [
++            {"name": "51_k0_compare_parent_whole", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/parent/units.jsonl",
++             "argv": py("compare_07c.py", "whole", "state/k0/parent", "out/k0/compare_y0b.json", "--processes", 6)}]},
++        {"name": "k0_run_h", "max_parallel": 1, "jobs": [
++            {"name": "61_k0_run_h", "pythonpath": TREE,
++             "argv": py("run_k0.py", "tree", K0_UNITS, "state/k0/h", "--workers", 6, "--tree", "h")}]},
++        {"name": "k0_compare_h", "max_parallel": 1, "jobs": [
++            {"name": "71_k0_compare_h_calls", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/h/units.jsonl",
++             "argv": py("compare_07c.py", "calls", "state/k0/h", "out/k0/compare_k0_h_calls.json", "--processes", 6)}]},
++        {"name": "y0_select", "max_parallel": 1, "jobs": [
++            {"name": "75_y0_select", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/h/units.jsonl",
++             "argv": py("select_y0_units_07c.py", "state/k0/h")}]},
++        {"name": "y0c3_run", "max_parallel": 2, "jobs": [
++            {"name": "81_y0c3_on", "pythonpath": TREE, "requires": "state/y0c3_units.json",
++             "argv": py("run_k0.py", "tree", "state/y0c3_units.json", "state/y0c3/on", "--workers", 2, "--tree", "h")},
++            {"name": "82_y0c3_off", "pythonpath": TREE, "requires": "state/y0c3_units.json",
++             "argv": py("run_k0.py", "tree", "state/y0c3_units.json", "state/y0c3/off", "--workers", 2, "--tree", "h",
++                        "--no-instrument")}]},
++        {"name": "y0c3_compare", "max_parallel": 1, "jobs": [
++            {"name": "85_y0c3_compare_instr", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/y0c3/off/units.jsonl",
++             "argv": py("compare_07c.py", "instr", "state/y0c3/on", "state/y0c3/off", "out/y0c3/compare_instr.json")}]},
++        {"name": "y0c4_run", "max_parallel": 2, "jobs": [
++            {"name": "91_y0c4_run1", "pythonpath": TREE, "requires": "state/y0c4_units.json",
++             "argv": py("run_k0.py", "tree", "state/y0c4_units.json", "state/y0c4/run1", "--workers", 1, "--tree", "h")},
++            {"name": "92_y0c4_run2", "pythonpath": TREE, "requires": "state/y0c4_units.json",
++             "argv": py("run_k0.py", "tree", "state/y0c4_units.json", "state/y0c4/run2", "--workers", 1, "--tree", "h")}]},
++        {"name": "y0c4_compare", "max_parallel": 1, "jobs": [
++            {"name": "95_y0c4_compare_det", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/y0c4/run2/units.jsonl",
++             "argv": py("compare_07c.py", "det", "state/y0c4/run1", "state/y0c4/run2", "out/y0c4/compare_det.json")}]},
++    ]}
++
++
++def plan_k0_07d():  # prompt 07d
++    return {"label": "k0", "stages": [
++        {"name": "k0_run_parent", "max_parallel": 1, "stop_on_fail": True, "jobs": [
++            {"name": "41_k0_run_parent", "pythonpath": TREE,
++             "argv": py("run_k0.py", "parent", K0_UNITS, "state/k0/parent", "--workers", 6, "--tree", "h")}]},
++        {"name": "k0_compare_parent", "max_parallel": 1, "jobs": [
++            {"name": "51_k0_compare_parent_whole", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/parent/units.jsonl",
++             "argv": py("compare_07d.py", "whole", "state/k0/parent", "out/k0/compare_z0b.json", "--processes", 6)}]},
++        {"name": "k0_run_h", "max_parallel": 1, "jobs": [
++            {"name": "61_k0_run_h", "pythonpath": TREE,
++             "argv": py("run_k0.py", "tree", K0_UNITS, "state/k0/h", "--workers", 6, "--tree", "h")}]},
++        {"name": "k0_compare_h", "max_parallel": 1, "jobs": [
++            {"name": "71_k0_compare_h_calls", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/h/units.jsonl",
++             "argv": py("compare_07d.py", "calls", "state/k0/h", "out/k0/compare_k0_h_calls.json", "--processes", 6)}]},
++        {"name": "z0_select", "max_parallel": 1, "jobs": [
++            {"name": "75_z0_select", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/k0/h/units.jsonl",
++             "argv": py("select_z0_units_07d.py", "state/k0/h")}]},
++        {"name": "z0c3_run", "max_parallel": 2, "jobs": [
++            {"name": "81_z0c3_on", "pythonpath": TREE, "requires": "state/z0c3_units.json",
++             "argv": py("run_k0.py", "tree", "state/z0c3_units.json", "state/z0c3/on", "--workers", 2, "--tree", "h")},
++            {"name": "82_z0c3_off", "pythonpath": TREE, "requires": "state/z0c3_units.json",
++             "argv": py("run_k0.py", "tree", "state/z0c3_units.json", "state/z0c3/off", "--workers", 2, "--tree", "h",
++                        "--no-instrument")}]},
++        {"name": "z0c3_compare", "max_parallel": 1, "jobs": [
++            {"name": "85_z0c3_compare_instr", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/z0c3/off/units.jsonl",
++             "argv": py("compare_07d.py", "instr", "state/z0c3/on", "state/z0c3/off", "out/z0c3/compare_instr.json")}]},
++        {"name": "z0c4_run", "max_parallel": 2, "jobs": [
++            {"name": "91_z0c4_run1", "pythonpath": TREE, "requires": "state/z0c4_units.json",
++             "argv": py("run_k0.py", "tree", "state/z0c4_units.json", "state/z0c4/run1", "--workers", 1, "--tree", "h")},
++            {"name": "92_z0c4_run2", "pythonpath": TREE, "requires": "state/z0c4_units.json",
++             "argv": py("run_k0.py", "tree", "state/z0c4_units.json", "state/z0c4/run2", "--workers", 1, "--tree", "h")}]},
++        {"name": "z0c4_compare", "max_parallel": 1, "jobs": [
++            {"name": "95_z0c4_compare_det", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": "state/z0c4/run2/units.jsonl",
++             "argv": py("compare_07d.py", "det", "state/z0c4/run1", "state/z0c4/run2", "out/z0c4/compare_det.json")}]},
++    ]}
++
++
++BACKSTOP_S = 172800.0  # prompt 07a: as 07's references run
++
++
++def plan_references():  # prompt 07a: the user's references (state/ruling_w5.md item 2)
++    inputs = json.loads((ROOT / "out" / "refs" / "inputs.json").read_text())["inputs"]
++    proj = json.loads((ROOT / "out" / "refs" / "refs_projection.json").read_text())["calls"]
++    if set(inputs) != set(proj) or len(inputs) != 4:
++        raise SystemExit("the inputs and the projection do not name the same four calls")
++    cost = {s: sum(proj[s]["projection"][f"{i}_r{r}"]["with_margin_s"] for i, r in proj[s]["readings"]) for s in proj}
++    (ROOT / "out" / "refs" / "readings").mkdir(parents=True, exist_ok=True)
++    jobs = []
++    for sid in sorted(proj, key=lambda s: (cost[s], s)):
++        e = inputs[sid]
++        for impl, res in proj[sid]["readings"]:
++            jobs.append({"name": f"{sid}-{impl}-r{res}", "pythonpath": f"{TREE}:{SCRIPTS}", "requires": e["path"],
++                         "projected_s": proj[sid]["projection"][f"{impl}_r{res}"]["with_margin_s"],
++                         "argv": py("one_reading.py", e["path"], impl, res, f"out/refs/readings/{sid}-{impl}-r{res}.json",
++                                    "--sid", sid, "--unit", e["unit"], "--index", e["index"], "--rtol", e["rtol"],
++                                    "--workers", 6)})
++    return {"label": "references", "backstop_s": BACKSTOP_S, "check_after_s": 1800.0,
++            "stages": [{"name": "readings", "max_parallel": 1, "jobs": jobs}]}
++
++
++PURPOSES = {  # prompt 07a
++    "k0": ("levin-phase-floor prompt 07a section 6 on the Mac Studio (mps026298; Python 3.13.16): Gate W0's second, third "
++           f"and fourth clauses. (2) In the worktree {TREE} (h, at Part C's dispatch SHA {H_SHA[:8]}, code 1ec734d7's) with "
++           f"the parent's AdaptiveLevin/levin_quadrature.py installed in place of h's by variant_loader (git show dadd63a0, "
++           f"sha256 {LQ_SHA256_07APARENT[:8]}, byte-identical to 07's census tree e182bc7a's; {PARENT_VARIANT_07A}): 06k's "
++           f"100 K0 census units (docs/levin-phase-floor/06l/out/k0/units.json, sha256 {sha256(K0_UNITS)[:8]}) re-run with "
++           "07's census harness as changed for 07a, then each unit compared bit for bit with 07's census "
++           f"({RUN07.name}, checkpoint {CHECKPOINT07_SHA256[:8]}) with 07a's new keys set aside. Then the same 100 units "
++           f"at h (levin_quadrature.py {LQ_SHA256_07AH[:8]}) for the census's cost projection, compared call by call with "
++           "07's; (3) one unit with a window (z12's row, h-1e-8-1-2174) and one with a route change (chosen from the K0 "
++           "units at h by select_w0_units_07a.py's rule) run at h with section 6's diagnostics on and off, compared bit "
++           "for bit; and (4) the window unit run twice at h in two fresh workers and compared bit for bit. Every unit "
++           f"reads 06's certified scratch copy of A3 v2 read-only (fingerprint {A3V2_DIGEST[:8]}) on a stand-in "
++           "ShardedPool, 300 s per unit. No census. At most six computing processes; Ray-free, no lock, no store built, "
++           "nothing written in a tree"),
++}
++PURPOSES["references"] = (  # prompt 07a
++    "levin-phase-floor prompt 07a section 6 on the Mac Studio (mps026298; Python 3.13.16): the user's references at the W5 "
++    "stop (state/ruling_w5.md: 'Yes, W5 gated only, and take references for both calls'), by 07's V4 method: "
++    "tools/filon_reference.py's readings (d37e633b, as 07's) of rows 3-678 and 1-34599, group calls 2 (G+q-r) and 3 (G-q+r), "
++    "captured at h and checked bit for bit against 07a's census and, with the parent's module, against 07's "
++    "(out/refs/check_captures_h.json, out/refs/check_captures_07.json; one integrand per row and index, the same at both "
++    "rtols, out/refs/integrands.json); FCC r1 and r2 on all four, QAWO r1 and r2 where projected at 30 minutes or less "
++    "(out/refs/refs_projection.json, 737 s in all with margin); one reading at a time, six worker processes each, one "
++    "process per reading (06g's one_reading.py); stopped only at a projected finish of 48 h. Ray-free, no store opened, "
++    "nothing written in a tree")
++PURPOSES = {  # prompt 07b
++    "k0": ("levin-phase-floor prompt 07b section 6 on the Mac Studio (mps026298; Python 3.13.16): Gate U0's second, third "
++           f"and fourth clauses. (2) In the worktree {TREE} (h, at Part C's dispatch SHA {H_SHA[:8]}, code 5e19c4b6's) with "
++           f"the parent's AdaptiveLevin/levin_quadrature.py installed in place of h's by variant_loader (git show 7b82a0cd, "
++           f"sha256 {LQ_SHA256_07BPARENT[:8]}, byte-identical to 07a's census module; {PARENT_VARIANT_07B}): 06k's "
++           f"100 K0 census units (docs/levin-phase-floor/06l/out/k0/units.json, sha256 {sha256(K0_UNITS)[:8]}) re-run with "
++           "07a's census harness as changed for 07b, then each unit compared bit for bit with 07a's census "
++           f"({RUN07A.name}, checkpoint {CHECKPOINT07A_SHA256[:8]}) with 07b's new keys set aside. Then the same 100 units "
++           f"at h (levin_quadrature.py {LQ_SHA256_07BH[:8]}) for the census's cost projection, compared call by call with "
++           "07a's; (3) one unit where the fix acts (h-1e-8-3-14501, fixed by name) and one where it does not (chosen from "
++           "the K0 units at h by select_u0_units_07b.py's rule) run at h with the instruments on and off, compared bit for "
++           "bit; and (4) the first unit run twice at h in two fresh workers and compared bit for bit. Every unit reads 06's "
++           f"certified scratch copy of A3 v2 read-only (fingerprint {A3V2_DIGEST[:8]}) on a stand-in ShardedPool, 300 s per "
++           "unit. No census. At most six computing processes; Ray-free, no lock, no store built, nothing written in a tree"),
++}
++SCOPES = {  # prompt 07a
++    "k0": ("docs/levin-phase-floor/06l/out/k0/units.json (100 units, in the tree h, read only), state/w0c3_units.json (2 "
++           "units) and state/w0c4_units.json (1 unit), the last two written by the run's stage 5; outputs under "
++           "var/levin-phase-floor-07a/census/: state/k0/parent, state/k0/h, state/w0c3/on, state/w0c3/off, state/w0c4/run1, "
++           "state/w0c4/run2, out/k0/, out/w0c3/, out/w0c4/, out/cmd/k0"),
++}
++
++SCOPES["references"] = ("4 captured calls (out/refs/inputs.json), up to 16 readings; outputs out/refs/readings/, "  # prompt 07a
++                         "out/cmd/references")
++SCOPES = {  # prompt 07b
++    "k0": ("docs/levin-phase-floor/06l/out/k0/units.json (100 units, in the tree h, read only), state/u0c3_units.json (2 "
++           "units) and state/u0c4_units.json (1 unit), the last two written by the run's stage 5; outputs under "
++           "var/levin-phase-floor-07b/census/: state/k0/parent, state/k0/h, state/u0c3/on, state/u0c3/off, state/u0c4/run1, "
++           "state/u0c4/run2, out/k0/, out/u0c3/, out/u0c4/, out/cmd/k0"),
++}
++PURPOSES = {  # prompt 07c
++    "k0": ("levin-phase-floor prompt 07c section 6 on the Mac Studio (mps026298; Python 3.13.16): Gate Y0's second, third "
++           f"and fourth clauses. (2) In the worktree {TREE} (h, at Part C's dispatch SHA {H_SHA[:8]}, code 67b5af74's) with "
++           f"the parent's AdaptiveLevin/levin_quadrature.py installed in place of h's by variant_loader (git show cff4237f, "
++           f"sha256 {LQ_SHA256_07CPARENT[:8]}, byte-identical to 07b's census module; {PARENT_VARIANT_07C}): 06k's "
++           f"100 K0 census units (docs/levin-phase-floor/06l/out/k0/units.json, sha256 {sha256(K0_UNITS)[:8]}) re-run with "
++           "07b's census harness as changed for 07c, then each unit compared bit for bit with 07b's census "
++           f"({RUN07B.name}, checkpoint {CHECKPOINT07B_SHA256[:8]}) with 07c's new keys set aside. Then the same 100 units "
++           f"at h (levin_quadrature.py {LQ_SHA256_07CH[:8]}) for the census's cost projection, compared call by call with "
++           "07b's; (3) one unit where the fix acts (h-1e-8-0-33929, fixed by name) and one where it does not (chosen from "
++           "the K0 units at h by select_y0_units_07c.py's rule) run at h with the instruments on and off, compared bit for "
++           "bit; and (4) the first unit run twice at h in two fresh workers and compared bit for bit. Every unit reads 06's "
++           f"certified scratch copy of A3 v2 read-only (fingerprint {A3V2_DIGEST[:8]}) on a stand-in ShardedPool, 300 s per "
++           "unit. No census. At most six computing processes; Ray-free, no lock, no store built, nothing written in a tree"),
++}
++SCOPES = {  # prompt 07c
++    "k0": ("docs/levin-phase-floor/06l/out/k0/units.json (100 units, in the tree h, read only), state/y0c3_units.json (2 "
++           "units) and state/y0c4_units.json (1 unit), the last two written by the run's stage 5; outputs under "
++           "var/levin-phase-floor-07c/census/: state/k0/parent, state/k0/h, state/y0c3/on, state/y0c3/off, state/y0c4/run1, "
++           "state/y0c4/run2, out/k0/, out/y0c3/, out/y0c4/, out/cmd/k0"),
++}
++PURPOSES = {  # prompt 07d
++    "k0": ("levin-phase-floor prompt 07d section 6 (Part C, the census agent) on the Mac Studio (mps026298; Python 3.13.16): "
++           f"Gate Z0's second, third and fourth clauses. (2) In the worktree {TREE} (h, at Part C's dispatch SHA {H_SHA[:8]}, "
++           f"code 2e6fee05's, variant V93T10) with the parent's AdaptiveLevin/levin_quadrature.py installed in place of h's by "
++           f"variant_loader (git show ca1d8cfa, sha256 {LQ_SHA256_07DPARENT[:8]}, byte-identical to 07c's census module; "
++           f"{PARENT_VARIANT_07D}): 06k's 100 K0 census units (docs/levin-phase-floor/06l/out/k0/units.json, sha256 "
++           f"{sha256(K0_UNITS)[:8]}) re-run with 07c's census harness as changed for 07d, then each unit compared bit for "
++           f"bit with 07c's census ({RUN07C.name}, checkpoint {CHECKPOINT07C_SHA256[:8]}) with 07d's four new count keys "
++           f"set aside. Then the same 100 units at h (levin_quadrature.py {LQ_SHA256_07DH[:8]}) for the census's cost "
++           "projection, compared call by call with 07c's; (3) one unit where the change acts (h-1e-7-0-12851, fixed by "
++           "name) and one where it does not (chosen from the K0 units at h by select_z0_units_07d.py's rule) run at h with "
++           "the instruments on and off, compared bit for bit; and (4) the first unit run twice at h in two fresh workers "
++           "and compared bit for bit. Every unit reads 06's certified scratch copy of A3 v2 read-only (fingerprint "
++           f"{A3V2_DIGEST[:8]}) on a stand-in ShardedPool, 300 s per unit. No census. At most six computing processes; "
++           "Ray-free, no lock, no store built, nothing written in a tree"),
++}
++SCOPES = {  # prompt 07d
++    "k0": ("docs/levin-phase-floor/06l/out/k0/units.json (100 units, in the tree h, read only), state/z0c3_units.json (2 "
++           "units) and state/z0c4_units.json (1 unit), the last two written by the run's stage 5; outputs under "
++           "var/levin-phase-floor-07d/census/: state/k0/parent, state/k0/h, state/z0c3/on, state/z0c3/off, state/z0c4/run1, "
++           "state/z0c4/run2, out/k0/, out/z0c3/, out/z0c4/, out/cmd/k0"),
++}
++HEARTBEAT_MEANS = ("Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each "
++                   "command's start and end, and every 60 s by a thread of the driver while its process lives.")
++
++
++def main():
++    label = sys.argv[1] if len(sys.argv) > 1 else None
++    if label not in PURPOSES:
++        raise SystemExit(f"usage: launch_07d.py {'|'.join(PURPOSES)}")  # prompt 07d
++    plan = {"k0": plan_k0_07d}[label]()  # prompt 07a; prompt 07b: k0 only; prompt 07c: 07c's plan; prompt 07d: 07d's
++    plan_p = ROOT / "state" / f"plan_{label}.json"
++    if plan_p.exists():
++        raise SystemExit(f"{plan_p} exists; not overwritten")
++    plan_p.write_text(json.dumps(plan, indent=1))
++    n = sum(len(st["jobs"]) for st in plan["stages"])
++    argv = [PYTHON, "-B", str(SCRIPT), "--run-dir", "<run dir>", "--plan", str(plan_p)]
++    run = runregistrykit.begin(
++        campaign="levin-phase-floor", prompt="07d", slug=label, purpose=PURPOSES[label], argv=argv, cwd=str(ROOT),  # prompt 07b; prompt 07d: "07d"
++        script=str(SCRIPT), unit="commands", expected_units=n, checkpoint=True, results=None, scope=SCOPES[label],
++        heartbeat_means=HEARTBEAT_MEANS)
++    env = dict(os.environ)
++    env.pop("PYTHONPATH", None)
++    env["PYTHONDONTWRITEBYTECODE"] = "1"
++    stdout = open(run.stdout_path, "ab")
++    stderr = open(run.stderr_path, "ab")
++    command = " ".join(shlex.quote(a) for a in [PYTHON, "-B", str(SCRIPT), "--run-dir", run.path, "--plan", str(plan_p)]) + "; exit $?"
++    child = subprocess.Popen(["nohup", "sh", "-c", command], cwd=str(ROOT), env=env, stdin=subprocess.DEVNULL,
++                             stdout=stdout, stderr=stderr, start_new_session=True, close_fds=True)
++    stdout.close()
++    stderr.close()
++    run.heartbeat(pid=child.pid, stage="launched (detached sh started)")
++    print(f"run id      {run.id}")
++    print(f"run dir     {run.path}")
++    print(f"plan        {plan_p} ({n} commands)")
++    print(f"sh pid      {child.pid}")
++    print(f"command     {command}")
++    print(f"launcher    pid {os.getpid()}, exiting without waiting")
++
++
++if __name__ == "__main__":
++    main()
++    sys.exit(0)
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/launch_census_07d.py scripts/launch_census_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/launch_census_07d.py	1970-01-01 01:00:00
++++ scripts/launch_census_07d.py	2026-11-25 10:32:03
+@@ -0,0 +1,153 @@
++"""levin-phase-floor prompt 07d section 6: the census at 07d's code. Copied from 07c's census launch_census_07c.py (a
++record, not edited), changed only where marked "prompt 07d": the module checked is h's (90e2cd3a..., code 2e6fee05's,
++variant V93T10), the prompt is 07d, the purpose names 07d's tree, code commit, harness (07c's, with 07d's four counts),
++its over-budget pass, its backstop (48 h) and its before (07c's census); the launcher refuses if a 07d census run is
++``running``. The launch is 07c's, unchanged. Usage (from var/levin-phase-floor-07d/census/): python -B
++scripts/launch_census_07d.py PROJECTION_S HIGHEST_S
++07c's text follows.
++
++levin-phase-floor prompt 07c section 6: the census at 07c's code. Copied from 07b's census launch_census_07b.py (a
++record, not edited), changed only where marked "prompt 07c": the module checked is h's (d141a80b..., code 67b5af74's),
++the prompt is 07c, the purpose names 07c's tree, code commit, harness (07b's, with 07c's three counts and stop
++instrument), its over-budget pass, its backstop (48 h) and its before (07b's census); the projection's highest margin is
++given on the command line; the launcher refuses if a 07c census run is ``running``, and its scripts' SHA-256 are written
++first to state/scripts_sha256_at_census_launch.txt. The launch is 07b's, unchanged. Usage (from
++var/levin-phase-floor-07c/census/): python -B scripts/launch_census_07c.py PROJECTION_S HIGHEST_S
++07b's text follows.
++
++levin-phase-floor prompt 07b section 6: the census at 07b's code. Copied from 07a's census launch_census_07a.py (a
++record, not edited), changed only where marked "prompt 07b": the module checked is h's (8956c7b6..., code 5e19c4b6's),
++the prompt is 07b, the purpose names 07b's tree, its harness (07a's, with 07b's two counts and rate-rule instrument), its
++over-budget pass, its backstop (48 h) and its before (07a's census), the launcher refuses if a 07b census run is
++``running``, and its scripts' SHA-256 are written first to state/scripts_sha256_at_census_launch.txt. The launch is 07a's,
++unchanged. Usage (from var/levin-phase-floor-07b/census/): python -B scripts/launch_census_07b.py PROJECTION_S
++07a's text follows.
++
++levin-phase-floor prompt 07a section 6: the census h. Copied from 07's census launch_census_07.py (a record, not
++edited), changed only where marked "prompt 07a": the module checked is h's (4ea1948b..., code 1ec734d7's), the prompt is
++07a, the purpose names 07a's tree, its harness (07's, with section 6's diagnostics), its over-budget pass and its before
++(07's census), the launcher refuses if a 07a census run is ``running``, and its scripts' SHA-256 are written first to
++state/scripts_sha256_at_census_launch.txt. The launch is 07's, unchanged. Usage (from var/levin-phase-floor-07a/census/):
++python -B scripts/launch_census_07a.py PROJECTION_S
++07's text follows.
++
++levin-phase-floor prompt 07 section 6: the census g. Copied from 06m's census launch_census_06m.py (a record, not
++edited), changed only where marked "prompt 07": the module checked is g's (4e5da371...), the prompt is 07, the purpose
++names 07's tree, its harness, its over-budget pass and its before (06m's census), and the launcher refuses if a 07
++census run is ``running``. The launch is 06m's, unchanged. Usage (from var/levin-phase-floor-07/census/):
++python -B scripts/launch_census_07.py PROJECTION_S
++06m's text follows.
++
++levin-phase-floor prompt 06m section 5: the census m. Copied from 06l's launch_census_06l.py (a record, not
++edited), changed only where marked "prompt 06m": no variant (run_census.py is given no --variant, so every worker runs
++the tree's own module, checked here to be 06m's beaf0e23...); the prompt is 06m and the slug ``census``; the purpose
++names 06m's tree; the launcher refuses if a 06m census run is ``running``.
++Usage (from var/levin-phase-floor-06m/census/): python -B scripts/launch_census_06m.py PROJECTION_S
++06l's text follows.
++
++levin-phase-floor prompt 06l section 3 (Part C): copied from 06k's launch_census_06k.py (a record; its copy is in
++state/scripts_06k_reference/), changed only where marked "prompt 06l": the one route is routeB, the prompt is 06l, the
++purpose names 06l's tree and variant, and the launcher refuses if any 06l census run is ``running``.
++Usage (from var/levin-phase-floor-06l/): python -B scripts/launch_census_06l.py routeB PROJECTION_S
++06k's text follows.
++
++levin-phase-floor prompt 06k section 3 (Part C): launch one route's census as a registered, detached run
++(campaign levin-phase-floor, prompt 06k, slug census-<route>). New in 06k, after 06g's census scripts/launch.py:
++``runregistrykit.begin`` first (manifest, script run_census.py), then ``nohup sh -c '<driver>; exit $?'`` in a
++new session, stdin from /dev/null, stdout and stderr into the run directory, the sh pid recorded with
++``Run.heartbeat(pid=...)``; the driver (run_census.py --run-dir RUN --variant ROUTE --projection-s P) replaces
++it with its own. One census at a time: the launcher refuses if a 06k census run is ``running``.
++
++Usage (from var/levin-phase-floor-06k/): python -B scripts/launch_census_06k.py ROUTE PROJECTION_S
++"""
++
++import json
++import os
++import shlex
++import subprocess
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++from prov import A3V2_DIGEST, G_SHA, G_TREE, LQ_SHA256_06M, PYTHON, WIDER, sha256  # noqa: E402  prompt 06m: LQ_SHA256_06M
++from prov import CHECKPOINT06M_SHA256, LQ_SHA256_07G, RUN06M  # noqa: E402  prompt 07
++from prov import CHECKPOINT07_SHA256, H_SHA, H_TREE, LQ_SHA256_07AH, RUN07  # noqa: E402  prompt 07a
++from prov import CHECKPOINT07A_SHA256, LQ_SHA256_07BH, RUN07A  # noqa: E402  prompt 07b
++from prov import CHECKPOINT07B_SHA256, CODE_SHA_07C, LQ_SHA256_07CH, RUN07B  # noqa: E402  prompt 07c
++from prov import CHECKPOINT07C_SHA256, CODE_SHA_07D, LQ_SHA256_07DH, RUN07C  # noqa: E402  prompt 07d
++
++import runregistrykit  # noqa: E402
++
++SCRIPT = HERE / "run_census.py"
++ROWS = WIDER / "state" / "rows.json"
++N_ROWS = len(json.loads(ROWS.read_text())["rows"])
++ROUTES_06K = {"route1": "route 1 (the noise clause compares delta1 with nu1 = phi_P + phi_L + phi_R)",
++          "route2": "route 2 (where rule (b) finds a leaf untrusted, rule (b) on the values corrected by -E)",
++          "route2lit": "route 2 literal (every checked leaf decided and declared by rule (b) on the values corrected by -E)",
++          "route3": "route 3 (at each stop test the untrusted refinable leaves whose D sum to at most 1e-3 of the request are left)"}
++
++
++ROUTES = {"routeB": "route B"}  # prompt 06l (kept for the record; not used at 06m)
++
++
++def main():  # prompt 06m: no variant; the slug is census; 06m's purpose
++    if len(sys.argv) != 3:
++        raise SystemExit("usage: launch_census_07d.py PROJECTION_S HIGHEST_S")  # prompt 07d
++    proj = float(sys.argv[1])
++    highest = float(sys.argv[2])  # prompt 07c
++    for r in runregistrykit.list_runs():
++        rid = getattr(r, "id", None) or (r.get("id") if isinstance(r, dict) else str(r))
++        state = getattr(r, "state", None) or (r.get("state") if isinstance(r, dict) else None)
++        if "07d-census" in str(rid) and state == "running":  # prompt 07d
++            raise SystemExit(f"a 07d census is running: {rid}")  # prompt 07d
++    lq = H_TREE / "AdaptiveLevin" / "levin_quadrature.py"  # prompt 07a
++    if sha256(lq) != LQ_SHA256_07DH:  # prompt 07d
++        raise SystemExit(f"{lq} is not 07d's module (2e6fee05's)")  # prompt 07d
++    sh_p = WIDER / "state" / "scripts_sha256_at_census_launch.txt"  # prompt 07a: the scripts as launched
++    if sh_p.exists():
++        raise SystemExit(f"{sh_p} exists; not overwritten")
++    sh_p.write_text("".join(f"{sha256(p)}  {p.name}\n" for p in sorted(HERE.glob("*.py")) + sorted(HERE.glob("*.sh"))))
++    expected = 2 * N_ROWS
++    purpose = (f"levin-phase-floor prompt 07d section 6 (Part C, the census agent) on the Mac Studio (mps026298; Python "  # prompt 07d
++               f"3.13.16): the census at 07d's code (variant V93T10: CC_93 returned with |CC_185 - CC_93| plus a noise term, "
++               f"the gate at 10 pi; code commit {CODE_SHA_07D[:8]}), 07c's census re-run with no variant installed (the "
++               f"tree's own AdaptiveLevin/levin_quadrature.py, sha256 {LQ_SHA256_07DH[:8]}), every A3 v2 QuadSourceIntegral "
++               f"row ({N_ROWS}) at rtol 1e-7 and 1e-8, Ray-free, no lock, with 07c's census harness as changed for 07d (each "
++               f"call's num_cc_solves, num_cc_gate_route_changes, num_cc_noise_set and num_cc_resampled; 07a's diagnostics, "
++               f"07b's rate-rule instrument and 07c's stop instrument kept). Tree h: the worktree {H_TREE} at Part C's "
++               f"dispatch SHA {H_SHA[:8]}, clean. It reads, read-only, 06's certified scratch copy of A3 v2 (fingerprint "
++               f"{A3V2_DIGEST[:8]}) on a stand-in ShardedPool. One worker per k per rtol, at most six at once; 300 s per unit, "
++               f"then 06a's over-budget pass (each unit over budget re-run once at 3,600 s, after both sets, recorded as "
++               f"<uid>/overbudget-3600). Projected {proj:.0f} s (highest margin {highest:.0f} s); past the projection the "
++               f"progress and projected finish are reported every 10 min, and the run is stopped only if the projection "
++               f"counting the units in flight is 48 h or more. The before is 07c's census ({RUN07C.name}, checkpoint "
++               f"{CHECKPOINT07C_SHA256[:8]}, 43,080 s). Its checkpoint and region records are prompt 08's before")
++    scope = (f"all {N_ROWS} QuadSourceIntegral rows (state/rows.json, sha256 aa523d28) at 1e-7 and 1e-8 at the tree h, no "
++             "variant; no store write, no Ray, no lock, nothing written in the tree; then 06a's over-budget pass")  # prompt 07d
++    beat = ("Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each worker's "
++            "start and every ten units' records, and every 60 s by a thread of the driver while its process lives.")
++    run = runregistrykit.begin(campaign="levin-phase-floor", prompt="07d", slug="census", purpose=purpose,  # prompt 07d
++                               argv=[str(PYTHON), "-B", str(SCRIPT), "--run-dir", "<run dir>",
++                                     "--projection-s", str(proj)],
++                               cwd=str(WIDER), script=str(SCRIPT), unit="units", expected_units=expected, checkpoint=True,
++                               results=None, scope=scope, heartbeat_means=beat)
++    env = dict(os.environ)
++    env.pop("PYTHONPATH", None)
++    env["PYTHONDONTWRITEBYTECODE"] = "1"
++    stdout = open(run.stdout_path, "ab")
++    stderr = open(run.stderr_path, "ab")
++    command = " ".join(shlex.quote(a) for a in [str(PYTHON), "-B", str(SCRIPT), "--run-dir", run.path,
++                                                  "--projection-s", str(proj)]) + "; exit $?"
++    child = subprocess.Popen(["nohup", "sh", "-c", command], cwd=str(WIDER), env=env, stdin=subprocess.DEVNULL,
++                             stdout=stdout, stderr=stderr, start_new_session=True, close_fds=True)
++    stdout.close()
++    stderr.close()
++    run.heartbeat(pid=child.pid, stage="launched (detached sh started)")
++    print(f"run id      {run.id}\nrun dir     {run.path}\nexpected    {expected} units\nscript      {SCRIPT} sha256 {sha256(SCRIPT)}")
++    print(f"module      {lq} sha256 {sha256(lq)} (no variant)\nsh pid      {child.pid}\ncommand     {command}\nlauncher    pid {os.getpid()}, exiting without waiting")
++
++
++if __name__ == "__main__":
++    main()
++    sys.exit(0)
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/prov.py scripts/prov.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/prov.py	2026-11-25 02:08:33
++++ scripts/prov.py	2026-11-25 09:51:48
+@@ -1,4 +1,20 @@
+-"""levin-phase-floor prompt 07c section 6 (07b's census re-run at 07c's code commit 67b5af74, Ray-free, on the Mac Studio):
++"""levin-phase-floor prompt 07d section 6 (07c's census re-run at 07d's code commit 2e6fee05, Ray-free, on the Mac Studio):
++copied from 07c's census ``scripts/prov.py`` (docs/levin-phase-floor/07c/census/scripts/prov.py, a record, not edited),
++changed only in its tree and its paths, each change marked "prompt 07d":
++- one tree, ``h``: Part C's dispatch SHA ``80804e75`` (the worktree
++  ``/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7``), whose code is the code commit ``2e6fee05``'s
++  (``git diff --stat 2e6fee05 80804e75 -- . ':!docs' ':!prompts'`` is empty; variant V93T10). There is no parent
++  worktree: Gate Z0's K0 run "at the parent" runs in h with the parent's ``AdaptiveLevin/levin_quadrature.py``
++  (``ca1d8cfa``'s, byte-identical to ``67b5af74``'s, 07c's census module, ``d141a80b...``) installed in place of h's by
++  ``variant_loader.py``, from ``state/variants/levin_quadrature_parent.py``. 07c's tree (removed) is kept below by name,
++  not used;
++- the records directory is var/levin-phase-floor-07d/census/ (the same depth as 07c's);
++- 07c's census (the "before"), by run directory and checkpoint SHA-256, read only; and Part A′'s V93T10 replay records
++  (Z8), read only.
++
++(07c's text follows, unchanged.)
++
++levin-phase-floor prompt 07c section 6 (07b's census re-run at 07c's code commit 67b5af74, Ray-free, on the Mac Studio):
+ copied from 07b's census ``scripts/prov.py`` (docs/levin-phase-floor/07b/census/scripts/prov.py, a record, not edited),
+ changed only in its tree and its paths, each change marked "prompt 07c":
+ - one tree, ``h``: Part C's dispatch SHA ``cc3368ce`` (the worktree
+@@ -465,6 +481,27 @@
+ STORE_DIR_BY_TREE = {"h": COPY_DIR}  # prompt 07a: the one tree reads the copy
+ STORE_DIR_BY_TREE = {"h": COPY_DIR}  # prompt 07b: the one tree reads the copy (unchanged)
+ STORE_DIR_BY_TREE = {"h": COPY_DIR}  # prompt 07c: the one tree reads the copy (unchanged)
++# prompt 07d: 07c's tree is kept above, by name, for the record (not used); the one tree of 07d section 6
++H07C_TREE, H07C_SHA = H_TREE, H_SHA  # prompt 07d: 07c's census tree (cc3368ce, removed), not used
++H_TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7")  # prompt 07d
++H_SHA = "80804e750add041405155ffda31b1d5bb7fa4346"  # prompt 07d: Part C's dispatch SHA; code = 2e6fee05's
++CODE_SHA_07D = "2e6fee05606b3d3097b2ac95a01f4e6d038e1cb6"  # prompt 07d: 07d's code commit (V93T10), for the record
++PARENT_SHA_07D = "ca1d8cfa86896565017e50b9e2acc61a7cb8e92e"  # prompt 07d: its parent, whose code is 07c's (67b5af74)
++LQ_SHA256_07DH = "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd"  # prompt 07d: h's module (2e6fee05's)
++LQ_SHA256_07DPARENT = LQ_SHA256_07CH  # prompt 07d: ca1d8cfa's module = 67b5af74's (d141a80b...), installed as the variant
++LQ_BLOB_07DPARENT = "0c4d1b30f64467ce14fda0541e78e10360418823"  # prompt 07d: its git blob at ca1d8cfa and 67b5af74
++PARENT_VARIANT_07D = WIDER / "state" / "variants" / "levin_quadrature_parent.py"  # prompt 07d: git show ca1d8cfa:...
++TREES = {"h": (H_TREE, H_SHA)}  # prompt 07d: one tree
++# prompt 07d: 07c's census (the "before") and K0 run, and 07c's census working records, read only
++RUN07C = MAIN / "var" / "runs" / "levin-phase-floor-07c-census-20261119T201419"  # prompt 07d
++CHECKPOINT07C_SHA256 = "33d94ce21077cd23f29da65ef967b64676db6722c081b999946bbc91c822a38e"  # prompt 07d
++REC07C = MAIN / "var" / "levin-phase-floor-07c" / "census"  # prompt 07d: 07c's working records, read only
++RUN07C_K0 = MAIN / "var" / "runs" / "levin-phase-floor-07c-k0-20261119T151009"  # prompt 07d: 07c's K0 run, read only
++# prompt 07d: Part A′'s V93T10 replay records (Z8), read only, and their list (in the tree h)
++REPLAYS_V93T10 = MAIN / "var" / "levin-phase-floor-07d" / "measurement-a2" / "out" / "replays" / "V93T10"  # prompt 07d
++REPLAYS_V93T10_LIST = (H_TREE / "docs" / "levin-phase-floor" / "07d" / "measurement-a2" / "KEPT_REPLAYS_ON_MAC_STUDIO"
++                       / "V93T10.txt")  # prompt 07d
++STORE_DIR_BY_TREE = {"h": COPY_DIR}  # prompt 07d: the one tree reads the copy (unchanged)
+ 
+ 
+ def sha256(path):
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/quiet_calls_07d.py scripts/quiet_calls_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/quiet_calls_07d.py	1970-01-01 01:00:00
++++ scripts/quiet_calls_07d.py	2026-11-25 09:58:57
+@@ -0,0 +1,86 @@
++"""levin-phase-floor prompt 07d section 6, Gate Z0's third clause, descriptive: how many of 07c's census calls pass
++select_quiet_07d.py's pre-filter (a necessary condition for a call to be predicted untouched at 07d's code), and how they
++fall in units. New in 07d, after select_quiet_07d.py found no candidate unit (out/cmd/11). Read only; checkpoint
++summaries only (no pickle).
++
++Per call (group and analytic), the pre-filter's tests, each counted where it fails: ``route_07a`` missing or in error;
++``n_forced`` > 0 (a window piece or a guarded leaf: always Clenshaw-Curtis); ``n_no_build`` > 0; ``guard_07.n_windows``
++> 0; the decision-0 solve closest to 6 pi (``min_margin_6pi_same``) with V below 10 pi. Writes OUT_JSON; prints the counts
++by rtol and kind, and the units with the most calls that pass.
++Usage: PYTHONPATH=<tree h>:<scripts> python -B quiet_calls_07d.py OUT_JSON
++"""
++
++import json
++import math
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++from prov import CHECKPOINT07C_SHA256, RUN07C, header, sha256  # noqa: E402
++from select_quiet_07d import TEN_PI, fval  # noqa: E402
++
++INDEX = HERE.parent / "state" / "index_07c.json"
++
++
++def why(c):
++    r = c.get("route_07a")
++    if not isinstance(r, dict) or "error" in r:
++        return "no_route_07a"
++    out = []
++    if r.get("n_forced"):
++        out.append("forced")
++    if r.get("n_no_build"):
++        out.append("no_build")
++    if (c.get("guard_07") or {}).get("n_windows"):
++        out.append("window")
++    m = r.get("min_margin_6pi_same")
++    if m is not None and not (fval(m.get("V")) >= TEN_PI):
++        out.append("V_below_10pi")
++    return "+".join(out) or "passes"
++
++
++def main():
++    out_p = Path(sys.argv[1])
++    ck = RUN07C / "checkpoint.jsonl"
++    hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d: Gate Z0 (3), 07c's census calls against the quiet "
++                 "pre-filter (descriptive)", [INDEX])
++    for l in hdr:
++        print(l, flush=True)
++    idx = json.loads(INDEX.read_text())
++    if idx["checkpoint_sha256"] != CHECKPOINT07C_SHA256:
++        raise SystemExit("the index is not of 07c's checkpoint")
++    by = {}
++    units = []
++    with open(ck, "rb") as f:
++        for uid, ent in idx["units"].items():
++            f.seek(ent["offset"])
++            d = json.loads(f.read(ent["length"]))["data"]
++            n_pass = n = 0
++            for kind, key in (("group", "calls"), ("analytic", "other_calls")):
++                for c in d.get(key) or []:
++                    w = why(c)
++                    k = f"{d.get('rtol')}|{kind}"
++                    by.setdefault(k, {})
++                    by[k][w] = by[k].get(w, 0) + 1
++                    n += 1
++                    n_pass += w == "passes"
++            units.append((n_pass, n, uid))
++    units.sort(key=lambda t: (-t[0], t[1], t[2]))
++    hist = {}
++    for p, n, _u in units:
++        hist[n - p] = hist.get(n - p, 0) + 1
++    doc = {"header": hdr, "by_rtol_kind_reason": by, "units_by_calls_failing": dict(sorted(hist.items())),
++           "top_units": units[:50]}
++    out_p.parent.mkdir(parents=True, exist_ok=True)
++    out_p.write_text(json.dumps(doc, indent=1))
++    for k, v in sorted(by.items()):
++        print(f"{k}: {dict(sorted(v.items(), key=lambda kv: -kv[1]))}")
++    print(f"units by the number of calls failing the pre-filter: {doc['units_by_calls_failing']}")
++    print(f"top units (passing, calls, unit): {units[:10]}")
++    print(f"wrote {out_p} sha256 {sha256(out_p)}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/run_census.py scripts/run_census.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/run_census.py	2026-11-25 02:08:33
++++ scripts/run_census.py	2026-11-25 10:03:03
+@@ -1,4 +1,10 @@
+ """
++levin-phase-floor prompt 07d section 6: 07c's census run_census.py (docs/levin-phase-floor/07c/census/scripts/run_census.py,
++a record, not edited), changed only in this paragraph (prompt 07d): the tree ``h`` is 07d's (prov.TREES), and every worker
++runs 07a's diagnostics, 07b's rate-rule instrument and 07c's stop instrument, and records 07d's four counts (worker.py's
++defaults). The backstop is 07c's, a projected wall of 48 hours (07d section 6 and section 9.4.4's limit). 07c's text
++follows.
++
+ levin-phase-floor prompt 07c section 6: 07b's census run_census.py (docs/levin-phase-floor/07b/census/scripts/run_census.py,
+ a record, not edited), changed only in this paragraph (prompt 07c): the tree ``h`` is 07c's (prov.TREES), and every worker
+ runs 07a's diagnostics, 07b's rate-rule instrument and 07c's stop instrument (worker.py's defaults). The backstop is 07b's,
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/run_k0.py scripts/run_k0.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/run_k0.py	2026-11-25 02:08:33
++++ scripts/run_k0.py	2026-11-25 09:55:34
+@@ -1,4 +1,11 @@
+-"""levin-phase-floor prompt 07c section 6, Gate Y0: copied from 07b's census scripts/run_k0.py (a record, not edited),
++"""levin-phase-floor prompt 07d section 6, Gate Z0: copied from 07c's census scripts/run_k0.py (a record, not edited),
++changed only where marked "prompt 07d": the one tree is ``h`` (07d's; the default); the variant ``parent`` is the parent's
++module, prov.PARENT_VARIANT_07D (state/variants/levin_quadrature_parent.py, git show ca1d8cfa:..., its SHA-256 checked
++against prov.LQ_SHA256_07DPARENT, 07c's census module d141a80b...), installed by variant_loader in place of h's module
++(Gate Z0's K0 run); ``--no-instrument`` is 07c's, unchanged (07d adds no instrument: its four counts are the code's
++own); the title names 07d. 07c's text follows.
++
++levin-phase-floor prompt 07c section 6, Gate Y0: copied from 07b's census scripts/run_k0.py (a record, not edited),
+ changed only where marked "prompt 07c": the one tree is ``h`` (07c's; the default); the variant ``parent`` is the parent's
+ module, prov.PARENT_VARIANT_07C (state/variants/levin_quadrature_parent.py, git show cff4237f:..., its SHA-256 checked
+ against prov.LQ_SHA256_07CPARENT, 07b's census module 8956c7b6...), installed by variant_loader in place of h's module
+@@ -63,6 +70,7 @@
+ from prov import LQ_SHA256_07APARENT, PARENT_VARIANT_07A  # noqa: E402  prompt 07a
+ from prov import LQ_SHA256_07BPARENT, PARENT_VARIANT_07B  # noqa: E402  prompt 07b
+ from prov import LQ_SHA256_07CPARENT, PARENT_VARIANT_07C  # noqa: E402  prompt 07c
++from prov import LQ_SHA256_07DPARENT, PARENT_VARIANT_07D  # noqa: E402  prompt 07d
+ import refs_common as RC  # noqa: E402
+ import run_census as RCN  # noqa: E402
+ 
+@@ -74,11 +82,11 @@
+ def variant_spec(name):
+     if name == "tree":
+         return None
+-    if name == "parent":  # prompt 07a: the parent's module, from state/variants/, its SHA-256 checked; prompt 07c: 07c's
+-        got = sha256(PARENT_VARIANT_07C)
+-        if got != LQ_SHA256_07CPARENT:
+-            raise SystemExit(f"{PARENT_VARIANT_07C} has sha256 {got}, not the parent's {LQ_SHA256_07CPARENT}")
+-        return {"name": name, "path": str(PARENT_VARIANT_07C.resolve()), "sha256": got}
++    if name == "parent":  # prompt 07a: the parent's module, from state/variants/, its SHA-256 checked; prompt 07d: 07d's
++        got = sha256(PARENT_VARIANT_07D)  # prompt 07d
++        if got != LQ_SHA256_07DPARENT:  # prompt 07d
++            raise SystemExit(f"{PARENT_VARIANT_07D} has sha256 {got}, not the parent's {LQ_SHA256_07DPARENT}")  # prompt 07d
++        return {"name": name, "path": str(PARENT_VARIANT_07D.resolve()), "sha256": got}  # prompt 07d
+     p = HERE / "variants" / f"levin_quadrature_{name}.py"
+     return {"name": name, "path": str(p.resolve()), "sha256": sha256(p)}
+ 
+@@ -98,7 +106,7 @@
+         raise SystemExit(f"PYTHONPATH must be the tree {args.tree}")
+     vspec = variant_spec(args.variant)
+     inputs = [Path(args.units_json), RC.ROWS] + ([Path(vspec["path"])] if vspec else [])
+-    for l in header(Path(__file__).resolve(), f"levin-phase-floor 07c: census units at the tree {args.tree} under the variant {args.variant}, instrument_07a, instrument_07b and instrument_07c {not args.no_instrument}", inputs):  # prompt 07: the title (06m: 06m; 06l: 06l)
++    for l in header(Path(__file__).resolve(), f"levin-phase-floor 07d: census units at the tree {args.tree} under the variant {args.variant}, instrument_07a, instrument_07b and instrument_07c {not args.no_instrument}", inputs):  # prompt 07d: the title (07c: 07c); prompt 07: the title (06m: 06m; 06l: 06l)
+         print(l)
+     if sha256(RC.ROWS) != RC.ROWS_SHA256:
+         raise SystemExit("rows.json sha256 differs")
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/select_quiet_07d.py scripts/select_quiet_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/select_quiet_07d.py	1970-01-01 01:00:00
++++ scripts/select_quiet_07d.py	2026-11-25 09:58:00
+@@ -0,0 +1,141 @@
++"""levin-phase-floor prompt 07d section 6, Gate Z0's third clause: candidates for the unit where the change does not act,
++chosen from 07c's census by a rule fixed before any is run (this docstring). New in 07d. Read only, except the one file it
++writes.
++
++Why from 07c's census and not from the K0 units (07c's select_y0_units_07c.py chose its quiet unit from K0 at h): 07d's
++change acts in a call iff it makes a Clenshaw-Curtis solve (section 1.4), and on Part A′'s replays 3,625 of 4,220 calls
++make one. Every K0 unit holds 5-7 group calls and about 16 analytic calls; read from 07c's K0 run at h (the same code
++paths up to the gate), 368 of its 2,110 calls make no Clenshaw-Curtis solve and have no solve with V below 10 pi, and no
++K0 unit is such in every call. So the quiet unit is taken from 07c's census, predicted from 07c's own records, and then
++verified at h by the clause's own runs (compare_07d.py ``instr`` prints each unit's calls with num_cc_solves > 0; if the
++chosen unit has one, the clause is not met and the agent stops).
++
++**The prediction.** A call of 07c's census is predicted untouched at 07d's code if, in 07a's diagnostics of the call
++(the pickle's ``route_07a`` record, one entry per solve the call made through ``_adaptive_levin_subregion``, every
++caller's): no solve is forced (flag bit 0: a window piece or a guarded leaf, which goes to Clenshaw-Curtis whatever V),
++no solve went to Clenshaw-Curtis (flag bit 4, ``is_direct``), no solve has more than one build (flag bit 6), and every
++solve's V (its build's raw phase variation, the quantity the gate reads) is finite and at least 10 pi. Then at 07d's code
++every gate decision of the call is the Levin solve, as at 07c, so the call makes the same solves and no Clenshaw-Curtis
++solve: num_cc_solves is 0. A unit is a candidate if it is ``done`` and every one of its Levin calls (group and analytic)
++is predicted untouched.
++
++**Pre-filter** (from the checkpoint summaries alone, to read few pickles): every call's ``route_07a`` summary has
++``n_forced`` 0 and ``n_no_build`` 0, ``guard_07.n_windows`` 0, and its ``min_margin_6pi_same`` V at least 10 pi (or
++absent). Then the pickle's per-solve record decides.
++
++**The order** of the candidates: the most Levin calls with num_chase_noise_bisections > 0 at 07c (07c's stop counted a
++bisection: its instrument's pass-through runs), then the most Levin calls, then the most group calls, then the least
++07c census wall, then the unit name. The first is the quiet unit of Z0 (3); the list is kept.
++
++Writes OUT_JSON (provenance, the rule, the counts, every candidate with its calls). Exits 1 if there is no candidate.
++Usage: PYTHONPATH=<tree h>:<scripts> python -B select_quiet_07d.py OUT_JSON
++"""
++
++import json
++import math
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++import compare_k0 as CK  # noqa: E402  (06l's, unchanged)
++from prov import CHECKPOINT07C_SHA256, RUN07C, header, sha256  # noqa: E402
++
++TEN_PI = 10.0 * math.pi
++INDEX = HERE.parent / "state" / "index_07c.json"
++
++
++def fval(x):
++    if isinstance(x, dict):
++        return float.fromhex(x["hex"]) if "hex" in x else float(x.get("repr"))
++    return None if x is None else float(x)
++
++
++def prefilter(d):
++    calls = (d.get("calls") or []) + (d.get("other_calls") or [])
++    if not calls:
++        return False
++    for c in calls:
++        r = c.get("route_07a")
++        if not isinstance(r, dict) or "error" in r:
++            return False
++        if r.get("n_forced") != 0 or r.get("n_no_build") != 0:
++            return False
++        if (c.get("guard_07") or {}).get("n_windows"):
++            return False
++        m = r.get("min_margin_6pi_same")
++        if m is not None and not (fval(m.get("V")) >= TEN_PI):
++            return False
++    return True
++
++
++def main():
++    out_p = Path(sys.argv[1])
++    ck = RUN07C / "checkpoint.jsonl"
++    hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d: Gate Z0 (3), candidates for the unit where the change "
++                 "does not act, from 07c's census", [INDEX])
++    for l in hdr:
++        print(l, flush=True)
++    idx = json.loads(INDEX.read_text())
++    if idx["checkpoint_sha256"] != CHECKPOINT07C_SHA256:
++        raise SystemExit("the index is not of 07c's checkpoint")
++    n_units = n_pre = 0
++    cands = []
++    with open(ck, "rb") as f:
++        for uid, ent in idx["units"].items():
++            if ent["status"] != "done":
++                continue
++            n_units += 1
++            f.seek(ent["offset"])
++            line = f.read(ent["length"])
++            d = json.loads(line)["data"]
++            if not prefilter(d):
++                continue
++            n_pre += 1
++            p = ent["pickle"]
++            prec = CK.load_pickle(RUN07C / p[0], p[1], p[2], p[3])
++            recs = {e["index"]: e.get("record") for e in prec.get("route_07a") or [] if isinstance(e, dict)}
++            calls = (d.get("calls") or []) + (d.get("other_calls") or [])
++            ok = True
++            detail = []
++            for c in calls:
++                rec = recs.get(c["index"])
++                if rec is None:
++                    ok = False
++                    break
++                flags = [int(x) for x in rec["flags"]]
++                V = [float(v) for v in rec["V"]]
++                nb = [int(x) for x in rec["n_builds"]]
++                if any(fl & 1 for fl in flags) or any(fl & 16 for fl in flags) or any(fl & 64 for fl in flags) \
++                        or any(n != 1 for n in nb) or any(not (v >= TEN_PI) for v in V):
++                    ok = False
++                    break
++                detail.append({"index": c["index"], "label": c.get("notify_label"), "n_solves": len(V),
++                               "V_min": min(V) if V else None, "num_chase_noise_bisections": c.get("num_chase_noise_bisections"),
++                               "num_chase_stops": c.get("num_chase_stops"), "converged": c.get("converged"),
++                               "num_regions": c.get("num_regions")})
++            if not ok:
++                continue
++            n_counted = sum(1 for x in detail if (x["num_chase_noise_bisections"] or 0) > 0)
++            cands.append({"unit": uid, "n_calls": len(detail), "n_group_calls": len(d.get("calls") or []),
++                          "n_counted": n_counted, "wall_s_07c": ent["wall_s"], "calls": detail})
++    cands.sort(key=lambda c: (-c["n_counted"], -c["n_calls"], -c["n_group_calls"], c["wall_s_07c"], c["unit"]))
++    doc = {"header": hdr, "rule": __doc__.split("Writes ")[0].strip(), "checkpoint": str(ck),
++           "checkpoint_sha256": CHECKPOINT07C_SHA256, "n_units_done": n_units, "n_prefiltered": n_pre,
++           "n_candidates": len(cands), "quiet_unit": cands[0]["unit"] if cands else None, "candidates": cands}
++    out_p.parent.mkdir(parents=True, exist_ok=True)
++    if out_p.exists():
++        raise SystemExit(f"{out_p} exists; not overwritten")
++    out_p.write_text(json.dumps(doc, indent=1))
++    print(f"07c census units done {n_units}; pre-filtered {n_pre}; candidates {len(cands)}")
++    for c in cands[:10]:
++        print(f"  {c['unit']}: {c['n_calls']} Levin calls ({c['n_group_calls']} group), {c['n_counted']} with a counted "
++              f"bisection at 07c, wall at 07c {c['wall_s_07c']:.2f} s, min V/pi "
++              f"{min(x['V_min'] for x in c['calls']) / math.pi:.2f}")
++    print(f"quiet unit {doc['quiet_unit']}")
++    print(f"wrote {out_p} sha256 {sha256(out_p)}")
++    return 0 if cands else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/select_z0_units_07d.py scripts/select_z0_units_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/select_z0_units_07d.py	1970-01-01 01:00:00
++++ scripts/select_z0_units_07d.py	2026-11-25 10:00:02
+@@ -0,0 +1,111 @@
++"""levin-phase-floor prompt 07d section 6, Gate Z0's third and fourth clauses: the units, chosen by a rule fixed before
++any is run (this docstring; new in 07d, after 07c's select_y0_units_07c.py, a record, not edited, whose form it keeps;
++every difference from it is "prompt 07d"). Read only, except the two units files it writes.
++
++- **The unit where the change acts** (clauses 3 and 4): row 0-12851 at 1e-7, ``g-1e-7-0-12851`` (run at h as
++  ``h-1e-7-0-12851``), fixed by name. Its analytic call #20 is ``d:h-1e-7-0-12851|a20``, one of the four calls Part B's
++  review replayed at the code commit (07d section 9.4.5's table): a call of Part A's (Ra) whose region route changed
++  (Levin to Clenshaw-Curtis at 6 pi <= V < 10 pi), so num_cc_solves and num_cc_gate_route_changes are expected positive
++  there. Chosen as the cheapest of the units holding one of the four review calls at 07c's census (5.79 s; R2-28's unit
++  h-1e-7-0-13757 9.02 s, the W2 call's h-1e-7-0-12977 10.9 s, h-1e-7-0-12661 7.33 s). That the change acts in it at
++  h (some call's num_cc_solves > 0) is read from the clause runs' own records (compare_07d.py prints each unit's acted
++  calls); if it does not act, the clause is not met and the agent stops.
++- **The unit where the change does not act** (clause 3). 07d's change acts in a call iff the call makes a
++  Clenshaw-Curtis solve, and no unit of 07c's census is predicted untouched in every Levin call: select_quiet_07d.py
++  (out/cmd/11) found no candidate among 18,560 units, and quiet_calls_07d.py (out/cmd/12) shows that no unit with a Levin
++  call passes even the necessary pre-filter in every call (at most 20 of 23 calls). So the rule is:
++  1. if some K0 unit at h (K0_H_DIR/units.jsonl, recorded ``done``, with at least one Levin call, not the unit above)
++     has num_cc_solves 0 in every Levin call, the one with the most Levin calls in which 07c's stop counted a bisection
++     (num_chase_noise_bisections > 0), then the most Levin calls, then the most group calls, then the first in 06k's K0
++     order (07c's rule, by 07d's counts);
++  2. otherwise, the K0 unit at h with the most Levin calls untouched (num_cc_solves 0), then the most untouched calls
++     with a counted bisection, then the fewest Levin calls the change acts in, then the most group calls, then the first
++     in 06k's K0 order. Clause 3 is then read on that unit as a whole and, for "where it does not act", on its
++     untouched calls (each must be identical with the instruments on and off, as the whole unit must).
++  A call whose four counts are missing at h is a fault: the script exits 1 and writes nothing.
++
++Writes state/z0c3_units.json (the two units) and state/z0c4_units.json (the unit where the change acts), in run_k0.py's
++form ({"units": [{"uid": "g-..."}]}, the K0 list's names), each with this rule's basis; prints the choice.
++
++Usage: python -B select_z0_units_07d.py K0_H_DIR
++"""
++
++import json
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++from prov import H_TREE, WIDER, header, sha256  # noqa: E402
++
++K0_UNITS = H_TREE / "docs" / "levin-phase-floor" / "06l" / "out" / "k0" / "units.json"
++ACTS_UNIT = "g-1e-7-0-12851"  # prompt 07d
++COUNTS = ("num_cc_solves", "num_cc_gate_route_changes", "num_cc_noise_set", "num_cc_resampled")  # prompt 07d
++
++
++def main():
++    k0_dir = Path(sys.argv[1])
++    src = k0_dir / "units.jsonl"
++    hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d: Gate Z0's clause 3 and 4 units", [K0_UNITS, src])
++    for l in hdr:
++        print(l)
++    order = [u["uid"] for u in json.loads(K0_UNITS.read_text())["units"]]
++    recs = {}
++    for line in open(src):
++        r = json.loads(line)
++        recs["g-" + r["unit"].split("-", 1)[1]] = r["data"]
++    full, partial = [], []
++    for pos, uid in enumerate(order):
++        if uid == ACTS_UNIT or uid not in recs or recs[uid]["status"] != "done":
++            continue
++        d = recs[uid]
++        cs = (d.get("calls") or []) + (d.get("other_calls") or [])
++        if not cs:
++            continue
++        if any(c.get(k) is None for c in cs for k in COUNTS):
++            raise SystemExit(f"{uid}: a call has no counts")
++        unt = [c for c in cs if c["num_cc_solves"] == 0]
++        n_counted = sum(1 for c in unt if (c.get("num_chase_noise_bisections") or 0) > 0)
++        if len(unt) == len(cs):
++            full.append((-n_counted, -len(cs), -len(d.get("calls") or []), pos, uid))
++        partial.append((-len(unt), -n_counted, len(cs) - len(unt), -len(d.get("calls") or []), pos, uid))
++    full.sort()
++    partial.sort()
++    n_with_call = len(partial)
++    print(f"K0 units at h with a Levin call (not the acts unit): {n_with_call}; untouched in every call: {len(full)}")
++    if full:
++        quiet_unit, reading = full[0][4], "1: untouched in every Levin call"
++    elif partial and partial[0][0] < 0:
++        quiet_unit, reading = partial[0][5], "2: the most Levin calls untouched (no K0 unit is untouched in every call)"
++    else:
++        print("no K0 unit at h has an untouched Levin call: nothing written")
++        return 1
++    d = recs[quiet_unit]
++    basis = {"rule": __doc__.split("Writes ")[0].strip(), "header": hdr, "acts_unit": ACTS_UNIT, "quiet_unit": quiet_unit,
++             "reading": reading,
++             "quiet_unit_calls": [(c["index"], c["notify_label"], *[c.get(k) for k in COUNTS], c.get("num_chase_stops"),
++                                   c.get("num_chase_noise_bisections"), c.get("num_regions"))
++                                  for c in (d.get("calls") or []) + (d.get("other_calls") or [])],
++             "candidates_full": [c[4] for c in full],
++             "candidates_partial_top": [{"unit": c[5], "untouched": -c[0], "untouched_with_counted_bisection": -c[1],
++                                         "acted": c[2]} for c in partial[:20]],
++             "acted_units": sorted(u for u in recs if any((c.get("num_cc_solves") or 0) > 0 for c in
++                                                         (recs[u].get("calls") or []) + (recs[u].get("other_calls") or [])))}
++    p3 = WIDER / "state" / "z0c3_units.json"
++    p4 = WIDER / "state" / "z0c4_units.json"
++    for p in (p3, p4):
++        if p.exists():
++            raise SystemExit(f"{p} exists; not overwritten")
++    p3.write_text(json.dumps({"basis": basis, "units": [{"uid": ACTS_UNIT}, {"uid": quiet_unit}]}, indent=1))
++    p4.write_text(json.dumps({"basis": basis, "units": [{"uid": ACTS_UNIT}]}, indent=1))
++    n_unt = sum(1 for c in basis["quiet_unit_calls"] if c[2] == 0)
++    print(f"acts unit {ACTS_UNIT}; quiet unit {quiet_unit} by reading {reading}: {len(basis['quiet_unit_calls'])} Levin "
++          f"calls, {n_unt} untouched (num_cc_solves 0)")
++    print(f"K0 units at h where the change acts: {len(basis['acted_units'])}")
++    print(f"wrote {p3} sha256 {sha256(p3)}")
++    print(f"wrote {p4} sha256 {sha256(p4)}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/worker.py scripts/worker.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/worker.py	2026-11-25 02:08:33
++++ scripts/worker.py	2026-11-25 09:55:10
+@@ -1,4 +1,23 @@
+ """
++levin-phase-floor prompt 07d section 6: 07c's census worker (docs/levin-phase-floor/07c/census/scripts/worker.py, a record,
++byte-identical to the copy that ran on the Mac Studio), changed only where marked "prompt 07d"; no computed value changes,
++and no key 07c recorded changes (every addition is a new key), so that 07c's comparison applies with the new keys set
++aside:
++- **the tree** ``h`` (prov.TREES: the worktree at Part C's dispatch SHA 80804e75, code 2e6fee05's, variant V93T10); 07c's
++  tree is kept in prov.py by name, not used;
++- **the four counts** (07d section 1.4 and section 9.4.5, Z1): each call's result keys ``num_cc_solves``,
++  ``num_cc_gate_route_changes``, ``num_cc_noise_set`` and ``num_cc_resampled``, recorded on every call in the call's
++  summary as returned. Where the module has none (the parent, 07c's code) each is recorded as None: absent, never 0,
++  since 0 would read as untouched. 07c's three counts and 07b's two are kept;
++- **the tree evidence** also records the module's 07d markers (``CC_GATE_PHASE_VARIATION`` and the constants beside it,
++  ``_cc_own_noise``, and whether ``SIX_PI`` is still a name of the module);
++- **the gate's threshold read by 07a's route tally** (``SIX_07A``, the name kept): the module's
++  ``CC_GATE_PHASE_VARIATION`` (10 pi) where it has one, ``SIX_PI`` (6 pi) where it has not (07c's code, the parent).
++  07d's code removes the name ``SIX_PI``; the tally reads the threshold the module's gate reads.
++No instrument is added: the four counts are the code's own.
++
++(07c's text follows, unchanged.)
++
+ levin-phase-floor prompt 07c section 6: 07b's census worker (docs/levin-phase-floor/07b/census/scripts/worker.py, a record,
+ byte-identical to the copy that ran on the Mac Studio), changed only where marked "prompt 07c"; no computed value changes,
+ and no key 07b recorded changes (every addition is a new key), so that 07b's comparison applies with the new keys set
+@@ -781,6 +800,14 @@
+         "levin_has_chase_at_noise_level_07c": hasattr(lq, "_chase_at_noise_level"),
+         "levin_chase_noise_factor_07c": getattr(lq, "_LEVIN_CHASE_NOISE_FACTOR", None),
+         "levin_chase_stop_limit_07c": getattr(lq, "_LEVIN_CHASE_STOP_LIMIT", None),
++        # prompt 07d: the gate at 10 pi, the CC_{4N-3} fallback and its noise term (present at h, absent at the parent)
++        "levin_cc_gate_phase_variation_07d": getattr(lq, "CC_GATE_PHASE_VARIATION", None),
++        "levin_cc_gate_former_phase_variation_07d": getattr(lq, "_CC_GATE_FORMER_PHASE_VARIATION", None),
++        "levin_cc_own_noise_kappa_07d": getattr(lq, "_CC_OWN_NOISE_KAPPA", None),
++        "levin_cc_own_noise_tail_fallback_07d": getattr(lq, "_CC_OWN_NOISE_TAIL_FALLBACK", None),
++        "levin_cc_standard_chop_tol_07d": getattr(lq, "_CC_STANDARD_CHOP_TOL", None),
++        "levin_has_cc_own_noise_07d": hasattr(lq, "_cc_own_noise"),
++        "levin_has_six_pi_07d": hasattr(lq, "SIX_PI"),
+     }
+ 
+ 
+@@ -1778,6 +1805,12 @@
+     out["num_chase_stops"] = _int(call["result"].get("num_chase_stops"))
+     out["num_chase_stopped_leaves"] = _int(call["result"].get("num_chase_stopped_leaves"))
+     out["num_chase_noise_bisections"] = _int(call["result"].get("num_chase_noise_bisections"))
++    # prompt 07d: the fix's four counts, on every call, as the result returns them (None, absent, where the module has
++    # none: the parent; never 0, which would read as untouched)
++    out["num_cc_solves"] = _int(call["result"].get("num_cc_solves"))
++    out["num_cc_gate_route_changes"] = _int(call["result"].get("num_cc_gate_route_changes"))
++    out["num_cc_noise_set"] = _int(call["result"].get("num_cc_noise_set"))
++    out["num_cc_resampled"] = _int(call["result"].get("num_cc_resampled"))
+     return out
+ 
+ 
+@@ -2507,7 +2540,9 @@
+     # attribute), installed with the others; each records on the solve being made (holder["r07a_stack"]) and returns
+     # exactly what it is given
+     INSTR_07A = bool(spec.get("instrument_07a", True))
+-    SIX_07A = float(LQ.SIX_PI)
++    # prompt 07d: the gate's threshold, CC_GATE_PHASE_VARIATION (10 pi) where the module has it (07d's code, which removes
++    # SIX_PI), SIX_PI (6 pi) where it has not (07c's code: the parent); 07c: float(LQ.SIX_PI)
++    SIX_07A = float(LQ.CC_GATE_PHASE_VARIATION if hasattr(LQ, "CC_GATE_PHASE_VARIATION") else LQ.SIX_PI)  # prompt 07d
+     LU_07A = float(LQ._LEVIN_DIRECT_SOLVE_PHASE_SPAN)
+     BLD_CLASS_07A = LQ._Basis_SinCos
+     orig_bld_07a = BLD_CLASS_07A.__dict__["build_Levin_data"]
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/write_predictions_07d.py scripts/write_predictions_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/write_predictions_07d.py	1970-01-01 01:00:00
++++ scripts/write_predictions_07d.py	2026-11-25 10:30:33
+@@ -0,0 +1,168 @@
++"""levin-phase-floor prompt 07d section 6: write state/predictions.md, after Gate Z0 and before the census is launched.
++New in 07d, after 07c's write_predictions_07c.py (a record, not edited), whose method it keeps with one change: each block
++of the prompt is copied **by line range** of the prompt file in the tree h (the dispatch: "each giving the prompt's line
++range it came from"), and its first and last lines are checked against fixed strings, so that a range that has moved is
++refused. After writing, every block is checked to be a substring of the prompt and of the written file. Part 5 is this
++agent's reading of each rule, labelled as such; part 6 states Gate Z0 and the projection as they stood, read from their
++output files. Refuses to overwrite; the file is made read-only.
++
++Usage: python -B write_predictions_07d.py OUT_MD
++"""
++
++import json
++import os
++import stat
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++from prov import H_TREE, WIDER, header, sha256  # noqa: E402
++
++PROMPT = H_TREE / "prompts" / "levin-phase-floor" / "07d-six-pi-gate-and-cc-estimate.md"
++BLOCKS = [  # (name, title, first line, last line (1-based, inclusive), first line starts with, last line starts with)
++    ("s6", "Prompt §6, the predictions and the descriptive items", 736, 761,
++     "**Predictions, fixed before the run** (README §5 rule 3)", "- regions and cost against 07c's."),
++    ("s945", "Prompt §9.4.5, the additions to §5's and §6's predictions (with Part B's review table)", 1162, 1199,
++     "#### 9.4.5 Additions to §5's and §6's predictions", "The second and third are also scored against their references."),
++    ("s947", "Prompt §9.4.7, the stops added (for reference; not predictions)", 1236, 1240,
++     "#### 9.4.7 Stops added (into §8)", "- **In Part C:** Z8 failing, before anything else is scored."),
++    ("s8", "Prompt §8, Part C's stops (for reference; not predictions)", 782, 786,
++     "- **In Part C:**", "  - a lock held."),
++]
++
++OWN = r"""
++## 5. How each rule is read (this agent's readings, fixed here before the census; not the prompt's text)
++
++Throughout: a census call is named by its unit `h-<rtol>-<shard>-<serial>`, its kind (group, in the unit's `calls`; or
++analytic, in `other_calls`) and its index; 07c's census call is the one of the same name in
++`levin-phase-floor-07c-census-20261119T201419` (checkpoint `33d94ce2…`). Floats are compared by `float.hex`; ratios are
++computed in exact `Fraction`s from the hex values and the references' decimal strings (and, where a copied 07c scorer
++computes them in mpmath, both are reported). "Unconverged" is the call's `converged` false. A unit not `done` in either
++census is listed and not compared. Every copied reader that hard-codes the gate's $6\pi$ reads $10\pi$
++(`CC_GATE_PHASE_VARIATION`) on this census and $6\pi$ on 07c's; each such change is marked "prompt 07d".
++
++- **Z1.** A call is untouched iff `num_cc_solves` is 0 (§9.4.5), as the call's result returns it; the census records the
++  four counts on every call, and a missing count is a fault, reported. Each untouched call is compared with 07c's call in
++  value, abserr, `converged`, `num_regions` and `max_depth`. A "row all of whose calls are such" is read as a unit (one
++  row at one rtol) every one of whose Levin calls, group and analytic, is untouched (K0 at h had none with a Levin call,
++  so this clause may be vacuous; the number is reported); it is compared with 07c's unit in `result.total` and
++  `result.total_abserr`. **Holds** if every untouched call is equal in all five at both rtols and every such unit is
++  equal in both totals. Beside it, descriptive: each untouched call's whole record diffed against 07c's by category
++  (compare_07d.py mode `calls`). In K0 at h every untouched call's record differs from 07c's only in the harness's own
++  `route_07a.min_margin_6pi_same.margin` (07a's diagnostic, whose margin is now taken from the gate's threshold,
++  $10\pi$); that is not one of Z1's outputs and is reported, not scored. **Stop** (§8): any untouched call differing in
++  the five, before anything else is scored.
++- **Z8.** The records are every file of Part A′'s `var/levin-phase-floor-07d/measurement-a2/out/replays/V93T10/`
++  (4,220, as listed with SHA-256 in `KEPT_REPLAYS_ON_MAC_STUDIO/V93T10.txt`), less any record that is not of a census
++  call (`R:r31`, R31's rehearsal row, which carries no `max_depth`), each record's census call by Part A′'s own mapping of
++  its id; the mapping is checked by the record's `census` field equalling 07c's census call in its outputs. The replay
++  record is the file's `replay`. **Holds** if every record equals its census call here in value and abserr (hex),
++  `converged`, `num_regions` and `max_depth`. **Stop** (§9.4.7): any failure, before anything else is scored. If the
++  population is not 4,205 distinct census calls, the count is reported with the reason.
++- **Z2, Z3, Z5** as 07c's census scored Y2, Y3 and Y5 (07a's W2, W3 and W5; score_07c.py copied), Z5 at
++  `CC_GATE_PHASE_VARIATION` ($10\pi$) on gated solves only (07a's W5 ruling), the forced solves' count descriptive; Z3
++  unchanged (Rule A reads no threshold).
++- **Z4.** Every scoring set is scored from this census against its reference by 07's rule, with 07c's census as the
++  other code: a call is scored if its reference's stated error is at most min(abserr)/100 over this census's and 07c's
++  census's abserr for the call (the form 07c's Y4 used, one code on), otherwise reported and not scored; a scored call is
++  honest iff $|v - {\rm ref}| \le$ abserr; a call unconverged here counts as "unconverged".
++  - (a) **07b's U4's 190** and (b) **07c Part A's R4, R5 and R2-28**, as 07c's census scored them for Y4 (a) and (b),
++    with this census in place of 07c's and 07c's census as the other code.
++  - (c) **07d Part A's (Rt) and (Ra)**: every call those sets reference, on Part A's reference and stated error, each
++    reference's census call by Part A's (and Part A′'s) mappings; the referenced calls Part A′ also scored are scored
++    once here.
++  - **Holds** if every scored call is honest or unconverged, except R2-28: its census calls `c-1e-7-0-13757-5` and
++    `c-1e-8-0-13757-5` and its scorings in (a) (`R2-28`, `R2-28~o`), predicted converged and dishonest at 1.10 of the
++    abserr (§9.4.5), each reported with its ratio against `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`; they do
++    not fail Z4. Any other scored call converged and dishonest fails Z4. `R:a:W2-0-12977-5` is reported against its
++    predicted 0.0498. Nothing is attributed (the dispatch: Part B's log Observations 1–6 and 8, the P2 tests and the
++    three-Bessel honesty drop are not this agent's).
++- **Z6.** 06b's 24 calls against $S_{10}$ by 06b's rule, as 07c scored Y6: scored if $|S_9 - S_{10}| \le$
++  abserr/100; honest iff $|v - S_{10}| \le$ abserr; **holds** if every one is honest or unconverged.
++- **Z7.** $r_g$ over 07's 2,484 pairs, by 07c's xcheck copied with this census and 07c's census as the before;
++  **holds** if every pair has $r_g \le 1$ or a member unconverged.
++- **`converged` changes are descriptive, never a stop** (the dispatch). Each newly unconverged call (converged at 07c,
++  unconverged here) is listed with its abserr against its request and its four counts; an unconverged call passes Z4, Z6
++  and Z7.
++- **The projection** (§6, §9.4.4): within 48 hours at its highest margin, from K0 at h.
++- **Descriptive** (§6 and §9.4.5), not scored: the four counts by kind, 07c's class of the call (its stop counts),
++  window, the 720, band, $k$ and rtol; route changes (Levin → Clenshaw–Curtis only: `num_cc_gate_route_changes`; any
++  region a copied reader finds moving the other way is listed); `converged` against 07c's and 07b's in each direction,
++  with the calls listed; rows with a leaf at depth 20; the abserr ratio against 07c's, untouched and acted calls apart;
++  values moved past **the sum** $|v_{07d} - v_{07c}| > {\rm abserr}_{07d} + {\rm abserr}_{07c}$ in exact arithmetic,
++  never each separately; chase stops, stopped leaves and their declarations against 07c's (the stop instrument
++  `chase_07c`); window stops against 07c's; regions and cost against 07c's.
++"""
++
++
++def z0_status():
++    def load(p):
++        return json.loads((WIDER / p).read_text())
++
++    out = ["", "## 6. Gate Z0 and the projection as they stood when this file was written", ""]
++    w = load("out/k0/compare_z0b.json")
++    out.append(f"- **Z0 (2)**: {w['n_units_equal']} of {w['n_units']} K0 units at the parent equal to 07c's census "
++               f"(the four new keys set aside, none in 07c's records: {w['new_keys_in_07_records']}); worker evidence all "
++               f"hold {w['worker_evidence_all_hold']} (`out/k0/compare_z0b.json`).")
++    i = load("out/z0c3/compare_instr.json")
++    for u in i["units"]:
++        a = u["counts_07d"]
++        out.append(f"- **Z0 (3)** `{u['unit']}`: {'IDENTICAL' if u['ok'] else 'DIFFERS'} with the instruments on and "
++                   f"off; {len(a)} Levin calls, {sum(1 for x in a if x[1] > 0)} acted, "
++                   f"{sum(1 for x in a if x[1] == 0)} untouched (`out/z0c3/compare_instr.json`).")
++    d = load("out/z0c4/compare_det.json")
++    for u in d["units"]:
++        out.append(f"- **Z0 (4)** `{u['unit']}` run twice: {'IDENTICAL' if u['ok'] else 'DIFFERS'} "
++                   f"(`out/z0c4/compare_det.json`).")
++    p = load("out/census_projection.json")
++    out.append(f"- **The projection**: central {p['projection_central_s']:.0f} s, highest margin "
++               f"{p['projection_highest_with_overbudget_s']:.0f} s, against the limit {p['limit_s']:.0f} s; conditions "
++               f"factor (K0 at the parent over 07c's census) {p['conditions']['all']:.4f} (`out/census_projection.json`).")
++    out.append("")
++    return out
++
++
++def main():
++    out_p = Path(sys.argv[1])
++    if out_p.exists():
++        raise SystemExit(f"{out_p} exists; not overwritten")
++    text = PROMPT.read_text()
++    lines = text.splitlines(keepends=True)
++    hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d: section 6's predictions, fixed before the census",
++                 [PROMPT])
++    doc = ["# levin-phase-floor 07d, Part C: the census's predictions (README §5 rule 3)", ""]
++    doc += hdr + [""]
++    doc.append("Parts 1–4 are the prompt's text, copied unchanged by line range; parts 5 and 6 are this agent's.")
++    doc.append("")
++    blocks = []
++    for n, (name, title, a, b, first, last) in enumerate(BLOCKS, 1):
++        blk = "".join(lines[a - 1:b])
++        bl = blk.splitlines()
++        if not bl[0].startswith(first) or not bl[-1].startswith(last):
++            raise SystemExit(f"{name}: lines {a}-{b} do not open with {first!r} and close with {last!r}")
++        if text.count(blk) != 1:
++            raise SystemExit(f"{name}: the block does not occur exactly once in the prompt")
++        blocks.append((name, blk))
++        doc += [f"## {n}. {title}", "",
++                f"(`prompts/levin-phase-floor/07d-six-pi-gate-and-cc-estimate.md` lines {a}–{b}, at h `80804e75`, copied "
++                "unchanged between the two marker lines.)", "", "<!-- begin verbatim -->"]
++        doc.append(blk.rstrip("\n"))
++        doc += ["<!-- end verbatim -->", ""]
++    body = "\n".join(doc) + "\n" + OWN + "\n".join(z0_status()) + "\n"
++    out_p.write_text(body)
++    written = out_p.read_text()
++    for name, blk in blocks:
++        ok = blk.rstrip("\n") in written and blk in text
++        print(f"{name}: substring of the prompt and of the file: {ok}; first line {blk.splitlines()[0][:80]!r}; last line "
++              f"{blk.splitlines()[-1][:80]!r}")
++        if not ok:
++            raise SystemExit(f"{name}: not copied verbatim")
++    os.chmod(out_p, stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
++    st = out_p.stat()
++    print(f"wrote {out_p} sha256 {sha256(out_p)}; mode {oct(st.st_mode & 0o777)}; mtime_ns {st.st_mtime_ns}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff -ruN /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/z0a_imports_07d.py scripts/z0a_imports_07d.py
+--- /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts/z0a_imports_07d.py	1970-01-01 01:00:00
++++ scripts/z0a_imports_07d.py	2026-11-25 09:53:31
+@@ -0,0 +1,68 @@
++"""levin-phase-floor prompt 07d section 6, Gate Z0's first clause, the files loaded: new in 07d, after 07c's
++y0a_imports_07c.py (a record, not edited), whose test it keeps. The K0 run at the parent (in h, 80804e75, with ca1d8cfa's
++module installed) executes 07c's code if: no file of h the K0 workers loaded differs between the parent ca1d8cfa and h
++(levin_quadrature.py is replaced, and so is not loaded from h); h's own AdaptiveLevin/levin_quadrature.py is not among the
++files loaded; the variant loaded is the parent's file (d141a80b..., 07c's census module); and no file the K0 workers
++loaded differs between 07c's census tree cc3368ce and h, but levin_quadrature.py (replaced) (out/z0/z0a_ast.txt: S0'
++lists CLAUDE.md alone). Read only.
++
++Usage: python -B z0a_imports_07d.py RUN_K0_DIR OUT_TXT
++"""
++import json
++import subprocess
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++from prov import H07C_SHA, H_SHA, H_TREE, LQ_SHA256_07DPARENT, PARENT_SHA_07D, PARENT_VARIANT_07D, header, sha256  # noqa: E402
++
++
++def git_names(a, b):
++    return subprocess.run(["git", "--no-optional-locks", "-C", str(H_TREE), "diff", "--name-only", a, b, "--", ".",
++                           ":!docs", ":!prompts"], capture_output=True, text=True, check=True).stdout.split()
++
++
++def main():
++    run_dir, out_p = Path(sys.argv[1]), Path(sys.argv[2])
++    files = set()
++    variants = set()
++    n_workers = 0
++    for wdir in sorted(p for p in run_dir.iterdir() if p.is_dir()):
++        for line in open(wdir / "emit.jsonl"):
++            m = json.loads(line)
++            if m["kind"] == "bye":
++                n_workers += 1
++                for _name, f in m["modules_own_tree"]:
++                    files.add(str(Path(f).resolve().relative_to(H_TREE)))
++            if m["kind"] == "hello":
++                v = m["evidence"].get("variant_06k") or {}
++                variants.add((v.get("path"), v.get("sha256_now")))
++    diff_ph = git_names(PARENT_SHA_07D, H_SHA)
++    diff_b = git_names(H07C_SHA, H_SHA)
++    loaded = files | {"main.py"}
++    inter_ph = sorted(set(diff_ph) & loaded)
++    inter_b = sorted(set(diff_b) & loaded)
++    lq_loaded = "AdaptiveLevin/levin_quadrature.py" in files
++    variant_ok = variants == {(str(PARENT_VARIANT_07D.resolve()), LQ_SHA256_07DPARENT)}
++    ok = not inter_ph and not inter_b and not lq_loaded and variant_ok and n_workers > 0
++    lines = header(Path(__file__).resolve(), "levin-phase-floor 07d: Gate Z0 (1), the files of h the K0 workers loaded",
++                   [PARENT_VARIANT_07D])
++    lines.append(f"# workers with a bye: {n_workers}; distinct files of h loaded: {len(files)}")
++    lines.append(f"# variants installed (path, sha256 at hello): {sorted(variants)}; the parent's: {variant_ok}")
++    lines.append(f"# h's own AdaptiveLevin/levin_quadrature.py among the files loaded: {lq_loaded}")
++    lines.append(f"# git diff --name-only {PARENT_SHA_07D[:8]} {H_SHA[:8]} -- . ':!docs' ':!prompts': {diff_ph}")
++    lines.append(f"# files both changed (parent to h) and loaded: {inter_ph} (none expected: levin_quadrature.py is replaced)")
++    lines.append(f"# git diff --name-only {H07C_SHA[:8]} {H_SHA[:8]} -- . ':!docs' ':!prompts' (07c's census tree to h): "
++                 f"{diff_b}; loaded among them: {inter_b} (none expected)")
++    lines.append(f"# verdict: {'HOLDS (the code the K0 workers executed is the parent code, and the parent is 07cs)' if ok else 'FAILS'}")
++    lines += sorted(files)
++    out_p.parent.mkdir(parents=True, exist_ok=True)
++    out_p.write_text("\n".join(lines) + "\n")
++    print("\n".join(l for l in lines if l.startswith("#")))
++    print(f"wrote {out_p} sha256 {sha256(out_p)}")
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())

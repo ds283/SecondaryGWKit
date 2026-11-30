@@ -1,0 +1,14 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/launch_07d.py k0
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:04:20Z
+# ----
+run id      levin-phase-floor-07d-k0-20261125T100420
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-k0-20261125T100420
+plan        /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/plan_k0.json (11 commands)
+sh pid      80345
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/run_06j.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-k0-20261125T100420 --plan /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/plan_k0.json; exit $?
+launcher    pid 80341, exiting without waiting
+# ----
+# end 2026-11-25T10:04:20Z
+# exit 0

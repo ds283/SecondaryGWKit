@@ -1,0 +1,6 @@
+run id      levin-phase-floor-07d-r33-replay-20261125T085632
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-replay-20261125T085632
+plan        /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/plan_r33-replay.json (8 commands)
+sh pid      66600
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/run_06j.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-replay-20261125T085632 --plan /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/plan_r33-replay.json; exit $?
+launcher    pid 66596, exiting without waiting

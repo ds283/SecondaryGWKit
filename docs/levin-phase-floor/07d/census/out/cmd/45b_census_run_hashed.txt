@@ -1,0 +1,11 @@
+$ sh -c cd\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs\ \&\&\ find\ levin-phase-floor-07d-census-20261125T131837\ levin-phase-floor-07d-k0-20261125T100420\ -type\ f\ \|\ LC_ALL=C\ sort\ \|\ xargs\ shasum\ -a\ 256\ \>\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/out/census_run_files.sha256\;\ wc\ -l\ \<\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/out/census_run_files.sha256\;\ grep\ checkpoint.jsonl\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/out/census_run_files.sha256
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T11:52:06Z
+# ----
+154
+529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215  levin-phase-floor-07d-census-20261125T131837/checkpoint.jsonl
+cf33de5c7d2dc069fbcee96f89a67730e51cb4ea3bb085034c7d909fabcc4aed  levin-phase-floor-07d-k0-20261125T100420/checkpoint.jsonl
+# ----
+# end 2026-11-26T11:52:39Z
+# exit 0

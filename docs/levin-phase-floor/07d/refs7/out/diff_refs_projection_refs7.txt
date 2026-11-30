@@ -1,0 +1,58 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/from_07d_measurement/refs_projection_07d.py	2026-11-22 12:05:00
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/refs_projection_refs7.py	2026-11-26 13:26:30
+@@ -1,4 +1,11 @@
+-"""levin-phase-floor prompt 07d Part A, section 2.6: project (Ra)'s and (Rt)'s reference readings before any is taken.
++"""levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/refs_projection_07d.py (a record; copied unchanged into
++scripts/from_07d_measurement/) copied, changed only where marked "refs7": its model is unchanged, read from the same
++files, read only: 07c Part A's out/refs/refs_projection.json (Route B's split-FCC and QAWO fits) and 07d Part A's
++out/refs/costA.json (Route A's per-panel wall, read only for its form: the seven calls are all Route B). MEAS07C is
++named here (07d's census prov.py, copied into this directory, does not define it). The inputs are out/refs/inputs_r7.json
++alone; the output is out/refs/refs_projection_refs7.json; the title names refs7. 07d Part A's text follows.
++
++levin-phase-floor prompt 07d Part A, section 2.6: project (Ra)'s and (Rt)'s reference readings before any is taken.
+ New in 07d, after 07c Part A's refs_projection_07c.py (its arithmetic kept).
+ 
+ **Route B** (group calls): 07c's model, read from 07c Part A's out/refs/refs_projection.json (read only, SHA-256 in the
+@@ -23,8 +30,11 @@
+ HERE = Path(__file__).resolve().parent
+ ROOT = HERE.parent
+ sys.path.insert(0, str(HERE))
+-from prov import MEAS07C, header, sha256  # noqa: E402
++from prov import MAIN, header, sha256  # noqa: E402  refs7: MEAS07C is named below
+ 
++MEAS07C = MAIN / "var" / "levin-phase-floor-07c" / "measurement"  # refs7: as 07d Part A's prov.py names it
++MEAS07D = MAIN / "var" / "levin-phase-floor-07d" / "measurement"  # refs7: 07d Part A's records, read only
++
+ P07C = MEAS07C / "out" / "refs" / "refs_projection.json"
+ MARGIN_A = 1.5
+ QAWO_CAP_S = 1800.0
+@@ -34,17 +44,17 @@
+ 
+ 
+ def main():
+-    out = ROOT / "out" / "refs" / "refs_projection_07d.json"
++    out = ROOT / "out" / "refs" / "refs_projection_refs7.json"  # refs7
+     if out.exists():
+         raise SystemExit(f"{out} exists")
+     p7 = json.loads(P07C.read_text())
+     fit, qfits = {int(k): v for k, v in p7["split_fit"].items()}, p7["qawo_fits"]
+-    cost_p = ROOT / "out" / "refs" / "costA.json"
++    cost_p = MEAS07D / "out" / "refs" / "costA.json"  # refs7: Part A's, read only
+     cost = json.loads(cost_p.read_text())["rows"]
+     perA = {k: max(r["per_panel_s"][k] for r in cost.values()) for k in ("fcc_r1", "fcc_r2", "qawo_r1", "qawo_r2")}
+     srcs = [P07C, cost_p]
+     calls = {}
+-    for s in ("ra", "rt"):
++    for s in ("r7",):  # refs7 (Part A: ("ra", "rt"))
+         p = ROOT / "out" / "refs" / f"inputs_{s}.json"
+         srcs.append(p)
+         for key, e in json.loads(p.read_text())["inputs"].items():
+@@ -86,7 +96,7 @@
+         b["readings"] += len(c["readings"])
+         b["wall_s"] += c["wall_s"]
+         b["qawo_dropped"] += len(c["dropped"])
+-    hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d Part A: (Ra) and (Rt), projected", srcs)
++    hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d refs7: the seven calls, projected", srcs)  # refs7: the title
+     doc = {"header": hdr, "per_panel_A_s": perA, "margin_A": MARGIN_A, "split_fit_07c": fit, "qawo_fits_07a": qfits,
+            "calls": calls, "by_set_route": by, "job_wall_s": job, "longest_reading_s": longest, "parallel": PARALLEL,
+            "census_margin": CENSUS_MARGIN, "elapsed_projection_s": elapsed, "measured_margin_07c": MEASURED_07C,

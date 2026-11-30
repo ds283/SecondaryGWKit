@@ -1,0 +1,11 @@
+lock: HELD (/Users/ds283/.raypoolkit/rehearsal-lock)
+    project: SecondaryGWKit
+    purpose: levin-phase-floor prompt 07d section 5 (Part C): rehearsal R33 on the Mac Studio (mps026298; worktree 80804e75, code commit 2e6fee05 (V93T10), parent ca1d8cfa), fingerprint 1b332ffa required; then R33 against R32, S3, S1, S2, S4 and the readers
+    acquired: 2026-11-25T02:44:32+00:00
+    host: mps026298
+    ray_temp_dir: /tmp/ray-sgk
+    ray_address: in-process
+    pid: 49111
+owner pid 49111: NOT alive
+Ray processes of /tmp/ray-sgk: none
+exit 0

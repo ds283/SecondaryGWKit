@@ -1,0 +1,15 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/replay_diag5.py 07c /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/replays
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T10:07:48Z
+# ----
+h-1e-8-0-33853 #4 at 07c: REPRODUCES; value -0x1.bdb2b1ad9b004p-81 abserr 0x1.fd09d60581e4bp-108 conv True regions 41 depth 7 counts [None, None, None, None] region keys 26; solves 327; join failures 0; assembly value True abserr True; 0.9 s
+h-1e-8-0-12591 #5 at 07c: REPRODUCES; value -0x1.9bf525e9ccd6ep-77 abserr 0x1.b74d1bc80dc44p-104 conv True regions 124 depth 15 counts [None, None, None, None] region keys 26; solves 991; join failures 0; assembly value True abserr True; 2.9 s
+h-1e-8-3-37337 #1 at 07c: REPRODUCES; value 0x1.9bfd382489154p-84 abserr 0x1.84de7ce4e1274p-110 conv True regions 87 depth 12 counts [None, None, None, None] region keys 26; solves 695; join failures 0; assembly value True abserr True; 1.7 s
+h-1e-7-0-12977 #3 at 07c: REPRODUCES; value -0x1.8dff4c0ce5298p-79 abserr 0x1.03b150ac64cb7p-102 conv True regions 189 depth 16 counts [None, None, None, None] region keys 26; solves 1511; join failures 0; assembly value True abserr True; 3.9 s
+h-1e-8-0-33699 #4 at 07c: REPRODUCES; value 0x1.1e50e282cf57ep-85 abserr 0x1.9e2be65876238p-112 conv True regions 24 depth 7 counts [None, None, None, None] region keys 26; solves 191; join failures 0; assembly value True abserr True; 0.5 s
+h-1e-8-3-13905 #2 at 07c: REPRODUCES; value 0x1.e887e82148a04p-74 abserr 0x1.38753eeca2280p-100 conv True regions 39 depth 10 counts [None, None, None, None] region keys 26; solves 311; join failures 0; assembly value True abserr True; 0.7 s
+6 of 6 reproduce their census record at 07c
+# ----
+# end 2026-11-30T10:08:01Z
+# exit 0

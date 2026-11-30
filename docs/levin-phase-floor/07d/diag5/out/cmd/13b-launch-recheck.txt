@@ -1,0 +1,14 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/launch_diag5.py diag5 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_run_diag5_recheck.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/purpose_diag5_recheck.txt /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/scope_diag5_recheck.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T10:54:07Z
+# ----
+run id      levin-phase-floor-07d-diag5-20261130T105407
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-diag5-20261130T105407
+plan        /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_run_diag5_recheck.json (6 commands)
+sh pid      71224
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/run_07d.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-diag5-20261130T105407 --plan /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_run_diag5_recheck.json; exit $?
+launcher    pid 71220, exiting without waiting
+# ----
+# end 2026-11-30T10:54:07Z
+# exit 0

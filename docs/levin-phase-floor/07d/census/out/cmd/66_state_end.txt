@@ -1,0 +1,18 @@
+$ sh -c git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7\ status\ --short\ --ignored\ \|\ wc\ -l\;\ echo\ tree-clean-check-end\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7\ rev-parse\ HEAD\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ rev-parse\ HEAD\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ status\ --short\ \|\ wc\ -l\;\ echo\ main-clean-check-end\;\ find\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7\ -name\ __pycache__\ -not\ -path\ \'\*/.git/\*\'\ \|\ wc\ -l\;\ echo\ pycache-check-end\;\ shasum\ -a\ 256\ state/predictions.md\;\ ls\ -la\ state/predictions.md
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T12:10:32Z
+# ----
+0
+tree-clean-check-end
+80804e750add041405155ffda31b1d5bb7fa4346
+28ebaf0743e0555fb2c4512ce714884005a60eff
+0
+main-clean-check-end
+0
+pycache-check-end
+4a79e565b7f491f58d21bb46395e88464330daa31197667bd669f00bcb16778c  state/predictions.md
+-r--r--r-- 1 ds283 staff 13943 Nov 25 10:30 state/predictions.md
+# ----
+# end 2026-11-26T12:10:32Z
+# exit 0

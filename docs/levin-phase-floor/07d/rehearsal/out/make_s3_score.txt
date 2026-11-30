@@ -1,0 +1,13 @@
+body line 9: 2: from tabulate_qsi_r32_r33 import read  # noqa: E402
+body line 22: 2: tq = Path(__file__).resolve().parent / "tabulate_qsi_r32_r33.py"
+body line 38: 2: t32, t33 = A[key]["total"], B[key]["total"]
+body line 39: 2: e32, e33 = A[key]["total_abserr"], B[key]["total_abserr"]
+body line 40: 4: if not all(isinstance(x, float) and math.isfinite(x) for x in (e32, e33, t32, t33)):
+body line 41: 4: not_finite.append((key, e32, e33, t32, t33))
+body line 44: 2: d = abs(Fraction(t33) - Fraction(t32))
+body line 45: 2: s = Fraction(e32) + Fraction(e33)
+body line 48: 8: named.append({"key": list(key), "ratio": float(d / s) if s else 0.0, "within_bound": ok, "t32": t32.hex(), "t33": t33.hex(), "e32": e32.hex(), "e33": 
+body line 52: 4: worst = (r, key, t32.hex(), t33.hex(), e32.hex(), e33.hex())
+body line 59: 4: print(f"largest |total_33 - total_32| / (abserr_32 + abserr_33): {worst[0]!r} at {worst[1]}; total {worst[2]} -> {worst[3]}, abserr {worst[4]} / {wors
+body line 61: 6: print(f"  section 9.5's named row {x['key']}: |d|/(e32 + e33) {x['ratio']!r}, within the bound {x['within_bound']}; total {x['t32']} -> {x['t33']}, ab
+tag shifts 42

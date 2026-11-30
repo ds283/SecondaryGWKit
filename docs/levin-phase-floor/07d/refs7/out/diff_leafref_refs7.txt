@@ -1,0 +1,31 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/from_07d_measurement/leafref_07d.py	2026-11-22 12:02:50
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/leafref_refs7.py	2026-11-26 13:25:30
+@@ -1,4 +1,9 @@
+-"""levin-phase-floor prompt 07d Part A, section 2.6: 07c Part A's scripts/leafref_07c.py (copied unchanged into
++"""levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/leafref_07d.py (a record; copied unchanged into
++scripts/from_07d_measurement/) copied, changed only where marked "refs7": TREE is this worktree (80804e75, 07d's code),
++since Part A's worktree (49ce9642) has been removed; its tools/filon_reference.py is the same file (d37e633b...,
++checked, as before); and the worker's loader module is this one, leafref_refs7. 07d Part A's text follows.
++
++levin-phase-floor prompt 07d Part A, section 2.6: 07c Part A's scripts/leafref_07c.py (copied unchanged into
+ scripts/from_07c_measurement/, sha256 ee9762e1dd7d3bbdf20a1ddcac7e003dab2217c4e28c5650a259c878098c27be) copied, changed only where marked "prompt 07d": TREE is this Part's
+ worktree (49ce9642, code 07c's 67b5af74), whose tools/filon_reference.py is the same file (d37e633b..., checked); and the
+ worker's loader module is this one, leafref_07d. 07c's text follows.
+@@ -51,7 +56,7 @@
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+-TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-49ce964")  # prompt 07d (07c: -lpf07c-2fd979f)
++TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7")  # refs7 (Part A: -lpf07d-49ce964, removed); prompt 07d (07c: -lpf07c-2fd979f)
+ TOOL = TREE / "tools" / "filon_reference.py"
+ TOOL_SHA = "d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be"  # 07's readings' tool, unchanged
+ 
+@@ -186,7 +191,7 @@
+     doc = {"header": hdr, "sid": spec["sid"], "n_points": len(points), "n_production_edges": len(prod), "n_edges": len(edges),
+            "n_tables": n_tables, "split_ratio": a.split_ratio, "n_split_edges": n_split, "pieces": [{"lo": edges[p].hex(), "hi": edges[q].hex(), "n_segments": q - p} for p, q in pieces],
+            "readings": {}}
+-    call_source = ("leafref_07d", "load_call", src_args)  # prompt 07d: this module.  # prompt 07c v2: this module (v1 named 07b's, not on the path)
++    call_source = ("leafref_refs7", "load_call", src_args)  # refs7: this module.  # prompt 07d: this module.  # prompt 07c v2: this module (v1 named 07b's, not on the path)
+     for res in a.res:
+         t0 = time.perf_counter()
+         jobs, owner = [], []

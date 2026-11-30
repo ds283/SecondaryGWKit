@@ -1,0 +1,13 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/write_predictions_07d.py state/predictions.md
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:30:34Z
+# ----
+s6: substring of the prompt and of the file: True; first line '**Predictions, fixed before the run** (README §5 rule 3), copied unchanged into '; last line "- regions and cost against 07c's."
+s945: substring of the prompt and of the file: True; first line "#### 9.4.5 Additions to §5's and §6's predictions"; last line 'The second and third are also scored against their references.'
+s947: substring of the prompt and of the file: True; first line '#### 9.4.7 Stops added (into §8)'; last line '- **In Part C:** Z8 failing, before anything else is scored.'
+s8: substring of the prompt and of the file: True; first line '- **In Part C:**'; last line '  - a lock held.'
+wrote state/predictions.md sha256 4a79e565b7f491f58d21bb46395e88464330daa31197667bd669f00bcb16778c; mode 0o444; mtime_ns 1795602634442465990
+# ----
+# end 2026-11-25T10:30:34Z
+# exit 0

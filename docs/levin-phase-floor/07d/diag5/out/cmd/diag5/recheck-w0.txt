@@ -1,0 +1,13 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py run /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_recheck.json 0 6 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T10:54:07Z
+# ----
+07c|h-1e-8-3-37337|g1|L007: v4 settled True pieces 192 16.9 s
+07c|h-1e-8-3-13905|g2|L001: v4 settled True pieces 90 8.1 s
+07d|h-1e-7-0-12977|g3|L002: v4 settled True pieces 80 7.0 s
+07d|h-1e-7-0-12977|g3|L033: v4 settled True pieces 40 3.4 s
+# ----
+# end 2026-11-30T10:54:46Z
+# exit 0

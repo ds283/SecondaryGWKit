@@ -1,0 +1,86 @@
+[
+ {
+  "unit": "h-1e-8-3-13905",
+  "index": 2,
+  "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G+q-r",
+  "census_value": "0x1.e887e6f9a3260p-74",
+  "census_abserr": "0x1.be5096fecf417p-101",
+  "census_num_regions": 67,
+  "census_max_depth": 11,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "sid": "h-1e-8-3-13905|g2"
+ },
+ {
+  "unit": "h-1e-8-3-13905",
+  "index": 3,
+  "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G-q+r",
+  "census_value": "0x1.e887e6f9a3260p-74",
+  "census_abserr": "0x1.be5096fecf417p-101",
+  "census_num_regions": 67,
+  "census_max_depth": 11,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "sid": "h-1e-8-3-13905|g3"
+ },
+ {
+  "unit": "h-1e-8-0-33853",
+  "index": 4,
+  "notify_label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r",
+  "census_value": "-0x1.bdb2b2bfdf4b6p-81",
+  "census_abserr": "0x1.06a6579589f22p-107",
+  "census_num_regions": 16,
+  "census_max_depth": 6,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "sid": "h-1e-8-0-33853|g4"
+ },
+ {
+  "unit": "h-1e-8-0-12591",
+  "index": 5,
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r",
+  "census_value": "-0x1.9bf5253dfb17cp-77",
+  "census_abserr": "0x1.eeb8161fb8f0cp-104",
+  "census_num_regions": 52,
+  "census_max_depth": 10,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "sid": "h-1e-8-0-12591|g5"
+ },
+ {
+  "unit": "h-1e-8-3-37337",
+  "index": 1,
+  "notify_label": "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q+r",
+  "census_value": "0x1.9bfd3733c44bcp-84",
+  "census_abserr": "0x1.42727ca32dfedp-110",
+  "census_num_regions": 55,
+  "census_max_depth": 10,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "sid": "h-1e-8-3-37337|g1"
+ },
+ {
+  "unit": "h-1e-7-0-12977",
+  "index": 3,
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=914.24, z in (1.709e+09, 914.24), regime Gqr, group G+q+r",
+  "census_value": "-0x1.8dff508d83ed0p-79",
+  "census_abserr": "0x1.eae4048e0b65bp-103",
+  "census_num_regions": 132,
+  "census_max_depth": 14,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "sid": "h-1e-7-0-12977|g3"
+ },
+ {
+  "unit": "h-1e-8-0-33699",
+  "index": 4,
+  "notify_label": "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1.2098e+09, z in (5.2861e+10, 1.2098e+09), regime Gqr, group G-q-r",
+  "census_value": "0x1.1e50e307abecfp-85",
+  "census_abserr": "0x1.378e5290e784ep-111",
+  "census_num_regions": 15,
+  "census_max_depth": 5,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "sid": "h-1e-8-0-33699|g4"
+ }
+]

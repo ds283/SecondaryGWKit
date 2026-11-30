@@ -1,0 +1,24 @@
+# 2026-11-25T09:46:38Z
+## R32 against protected_expected
+/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32-shard0000.sqlite: OK
+/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32-shard0001.sqlite: OK
+/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32-shard0002.sqlite: OK
+/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32-shard0003.sqlite: OK
+/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32.sqlite: OK
+## R33
+4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec  /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite
+3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c  /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite
+65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7  /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite
+fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9  /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite
+e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990  /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite
+## worktree
+80804e750add041405155ffda31b1d5bb7fa4346
+## registry
+   handover-06-resumed-c-20261022T200159                      done              -  33d 14h  handover prompt 06, R4 on the Mac Studio (mps026298; tree 3152af9; datastorekit 0.5.0 f47b9a2, raypoolkit 0.2.0 eaef0ce6, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py b2fa4ef1): third launch of the resumed rehearsal build, --resume, run to done; the resumed store must end equal to 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete
+   handover-06-resumed-b-20261022T200009                      killed            -  33d 14h  handover prompt 06, R4 on the Mac Studio (mps026298; tree 3152af9; datastorekit 0.5.0 f47b9a2, raypoolkit 0.2.0 eaef0ce6, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py b2fa4ef1): second launch of the resumed rehearsal build, --resume, to be killed by SIGTERM in CALCULATE QUADRATIC SOURCE INTEGRALS; the resumed store must end equal to 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS
+   handover-06-resumed-a-20261022T195718                      killed            -  33d 14h  handover prompt 06, R4 on the Mac Studio (mps026298; tree 3152af9; datastorekit 0.5.0 f47b9a2, raypoolkit 0.2.0 eaef0ce6, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py b2fa4ef1): first launch of the resumed rehearsal build (same scope as reference), to be killed by SIGTERM in CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT; the resumed store must end equal to 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT
+   handover-06-reference-20261022T195228                      done              -  33d 14h  handover prompt 06, R4 on the Mac Studio (mps026298; tree 3152af9; datastorekit 0.5.0 f47b9a2, raypoolkit 0.2.0 eaef0ce6, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py b2fa4ef1): reference rehearsal build (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint must equal 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete
+
+112 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 112 finished; 0 with no host recorded.
+## newer than dispatch marker, outside allowed
+end

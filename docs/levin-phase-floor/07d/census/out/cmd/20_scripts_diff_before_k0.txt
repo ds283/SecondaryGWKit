@@ -1,0 +1,24 @@
+$ sh -c diff\ -ruN\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts\ scripts\ \>\ out/scripts_diff_before_k0.txt\;\ echo\ diff\ rc\ \$\?\;\ grep\ -c\ \'\^diff\ \'\ out/scripts_diff_before_k0.txt\;\ grep\ \'\^diff\ \'\ out/scripts_diff_before_k0.txt\ \|\ sed\ \'s\|.\*scripts/\|\|\'\;\ shasum\ -a\ 256\ out/scripts_diff_before_k0.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:04:12Z
+# ----
+diff rc 1
+13
+ast_check_07d.py
+compare_07d.py
+hash_runs_07d.py
+index_07c_07d.py
+launch_07d.py
+prov.py
+quiet_calls_07d.py
+run_census.py
+run_k0.py
+select_quiet_07d.py
+select_z0_units_07d.py
+worker.py
+z0a_imports_07d.py
+a6356dcf9ce544b320992060a7b5f4141e6d8109ac2af529ad5533ef47c1115a  out/scripts_diff_before_k0.txt
+# ----
+# end 2026-11-25T10:04:12Z
+# exit 0

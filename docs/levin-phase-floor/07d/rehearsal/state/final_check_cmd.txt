@@ -1,0 +1,15 @@
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-07d/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+cd $M
+echo "== R29, R30, R31, R32 (final)"; shasum -a 256 var/datastores/levin-phase-floor-07-r29.sqlite var/datastores/levin-phase-floor-07-r29-shard000?.sqlite var/datastores/levin-phase-floor-07a-r30.sqlite var/datastores/levin-phase-floor-07a-r30-shard000?.sqlite var/datastores/levin-phase-floor-07b-r31.sqlite var/datastores/levin-phase-floor-07b-r31-shard000?.sqlite var/datastores/levin-phase-floor-07c-r32.sqlite var/datastores/levin-phase-floor-07c-r32-shard000?.sqlite > $Z/state/stores_sha256_final.txt; cmp $Z/state/stores_sha256_before.txt $Z/state/stores_sha256_final.txt && echo "R29, R30, R31, R32 unchanged (20 files)"
+echo "== R32 (final) against 07c's KEPT"; grep 07c-r32 $Z/state/stores_sha256_final.txt | tee $Z/state/r32_store_sha256_final.txt | sort -k2 | diff - $Z/state/r32_kept_expected.txt && echo "R32 equal to 07c rehearsal/KEPT_ON_MAC_STUDIO.txt (5 files), as before"; ls -la var/datastores | grep -E "07c-r32"
+echo "== R32 run dir"; shasum -a 256 var/runs/levin-phase-floor-07c-r32-07c-20261119T140417/* var/runs/levin-phase-floor-07c-r32.launch.log | cmp - $Z/state/r32_rundir_sha256_before.txt && echo "R32 run dir unchanged"
+echo "== R33 (final)"; shasum -a 256 var/datastores/levin-phase-floor-07d-r33.sqlite var/datastores/levin-phase-floor-07d-r33-shard000?.sqlite | tee $Z/state/r33_store_sha256_final.txt | cmp - $Z/state/r33_store_sha256_after_build.txt && echo "R33 unchanged since its build"; ls -la var/datastores | grep -E "07d-r33"
+echo "== A3 v2"; shasum -a 256 var/datastores/handover-A3-v2-lambdacdm* | cmp - $Z/state/a3v2_sha256_before.txt && echo "A3 v2 unchanged"
+echo "== protected listing: lines differing before -> end"; diff $Z/state/protected_listing_before.txt $Z/state/protected_listing_end.txt | grep -E "^[<>]" | sed -E "s/^([<>]) [0-9]+ [0-9]+ /\1 /" | sed -E "s#^([<>]) (var/[^/]+/[^/]+).*#\1 \2#" | sort | uniq -c; echo "(end)"
+echo "== registry"; PYTHONPATH=$W $M/venv/bin/python -B -m runregistrykit list > $Z/out/final_registry_list.txt 2>&1; echo "exit $?"; grep -E "07d-r33" $Z/out/final_registry_list.txt | cut -c1-110; grep "run(s) under" $Z/out/final_registry_list.txt
+echo "== lock dir"; ls -la ~/.raypoolkit
+echo "== Ray processes (any)"; ps -Ao pid,command | grep -iE "ray::|raylet|gcs_server" | grep -v grep | cut -c1-160; echo "(end)"
+echo "== harness processes"; ps -Ao pid,command | grep -E "levin-phase-floor-07d/rehearsal" | grep -v grep | cut -c1-160; echo "(end)"
+echo "== worktree"; git -C $W --no-optional-locks rev-parse HEAD; git -C $W --no-optional-locks status --short --ignored; echo "(end)"; command find $W -newer $Z/state/r33_launch_marker -not -path "*/.git/*" | head; echo "(end newer)"
+echo "== main checkout"; git -C $M --no-optional-locks rev-parse HEAD; git -C $M --no-optional-locks status --short; echo "(end)"
+echo "== pycache in records"; command find $Z -name __pycache__ | head; echo "(end)"

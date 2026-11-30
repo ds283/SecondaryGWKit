@@ -1,0 +1,22 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/from_07d_measurement/refs_feats_07d.py	2026-11-22 12:03:08
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/refs_feats_refs7.py	2026-11-26 13:25:30
+@@ -1,5 +1,9 @@
+-"""levin-phase-floor prompt 07d Part A, section 2.6: Route B's projection features, 07c Part A's model inputs. New in 07d.
++"""levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/refs_feats_07d.py (a record; copied unchanged into
++scripts/from_07d_measurement/) copied, changed only where marked "refs7": ``split_steep`` is imported from
++leafref_refs7 (leafref_07d's copy, whose split_steep is unchanged). 07d Part A's text follows.
+ 
++levin-phase-floor prompt 07d Part A, section 2.6: Route B's projection features, 07c Part A's model inputs. New in 07d.
++
+ ``features`` is 07's (07c Part A's copy scripts/from_07c_measurement/refs_projection_07.py, sha256
+ 8d9a5b856108a47825618f8bb4bb230fec4fe16eba74f8803cb9ca641ec6d65b) and ``feats`` is 07c's (its refs_projection_07c.py, sha256
+ 3706a4b457f8037f37f347c7ba35a5cca0287914efc4be7d686adfe962c06d29), both copied verbatim: those modules cannot be imported here,
+@@ -9,7 +13,7 @@
+ 
+ import numpy as np
+ 
+-from leafref_07d import split_steep
++from leafref_refs7 import split_steep  # refs7 (Part A: leafref_07d)
+ 
+ SPLIT = 1.8
+ 

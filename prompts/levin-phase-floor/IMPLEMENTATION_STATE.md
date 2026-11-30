@@ -213,6 +213,7 @@ records in `docs/levin-phase-floor/NN/` ·
 | **07d Part A stop** | **Part A's stop: no choice yet; a second measurement, Part A′, on the user's word** (2026-11-22). On the user's word that the Mac Studio was free (*"The Mac Studio is free now; dispatch 07d's Part A"*), Part A ran there on 2026-11-22 in the worktree `SecondaryGWKit-lpf07d-49ce964` at `49ce9642` (code `67b5af74`), Ray-free, with no lock, and stopped at §2.8 with 19 deviations (1, 4, 6, 11 and 19 unintended drift). Every replay reproduced 07c's census. **D-N:** the group integrands' scatter is `theta_mod_2pi`'s, node-independent ($\sigma/|g|$ median $2.75\times10^{-12}$; analytic $5.6\times10^{-15}$), and undeclared. **D-E:** the tree's pair understates on 114 of 928 scored leaves (68 knots, 46 noise, 32 of them window pieces); nest3N4, $|{\rm CC}_{93} - {\rm CC}_{47}| + 4 s_{\rm own}$ with $\sigma_{\rm own}$ from the leaf's own coefficient plateau, understates on none. **D-T:** the Levin route understated in every band, so no $T < 20\pi$ was bounded on both sides; only ET20 qualified, vacuously. The orchestrator's §A.3 checks agreed with every re-drawn selection, replay and score, and found three things: the v3 leaf reference understates its error on knotted leaves (its own composite Gauss–Legendre reference, 8 to 256 panels a piece, disagrees beyond $\epsilon_{\rm ref}$); D-T's Levin halves and quarters ran without the gate, as §2.4's wording said, though the tree sends them through it; and table 3's `levin_tc` leaves out the floor. Under those, the 14 trusted Levin understatements that survive re-referencing are accounted for: six analytic leaves bounded by their floor, three group leaves in a configuration the tree does not run. Asked to explain, then: *"if we are going to estimate the CC quadrature on the CC93 rule, we should check whether it is better to return that value rather than CC47"*, whether to bisect at the knots, and whether *"the 6pi gate is in fact somewhat too small"*. From Part A's leaf records the orchestrator found ${\rm CC}_{93}$ closer than ${\rm CC}_{47}$ on most leaves, nest3N4 bounding it loosely, and the knots deciding between the routes on group leaves ($V_P$ worse than ${\rm CC}_{93}$ on 332 of 335 with 5+ knots, better on 6 of 20 with none). It proposed five items: the threshold re-measured with the Levin route as the tree runs it, ${\rm CC}_{93}$ as the value with declarations of its own error, the routes by call kind and knots, the knots by type with a bisection at a knot, and the cost of each route. The user: *"I'd like all 5 in the amendment, unless there is a reason not to."* So prompt §9.1–§9.3 add **Part A′**, and the orchestrator note §A′; §2.4's Rule A sentence and §A.0's are corrected (Rule A reads no threshold since 07a). Part A's records are in `docs/levin-phase-floor/07d/measurement/` (8,072 files, each checked by SHA-256), with the orchestrator's checks in `orchestrator_check/`; the agent's 246 kept files and all seven variant-replay folders (29,459 files, 0.73 GB) stay on the Mac Studio, listed in `KEPT_ON_MAC_STUDIO.txt` and `KEPT_REPLAYS_ON_MAC_STUDIO/`. No issue moves until 07d's records commit. On the user's word (*"Yes, copy back, commit and push; the Mac Studio is free, so you are safe to dispatch"*) this is committed and Part A′ dispatched |
 | **07d Part A′ stop** | **Part A′'s stop: the fix is V93T10, ${\rm CC}_{93}$ with a noise term and the gate at $10\pi$; the trust check's blind spot goes to 08; ten issues open** (2026-11-24). Part A′ ran on the Mac Studio on 2026-11-23 in the worktree `SecondaryGWKit-lpf07d-c2c57a3` at `c2c57a36` (code `67b5af74`), Ray-free, with no lock, and stopped at its planned stop with 18 deviations (8 unintended drift). Its reproduction of `_check_leaf` matched the tree on 488 of 488 leaves. **The references:** v4 understates its own error where $\hat\sigma$ is large, settling one doubling early; the four leaves that made table 4 fail at $4\pi$, $6\pi$, $16\pi$ and $20\pi$ are bounded or undecided on a 48-point Gauss–Legendre reference. **The estimate:** pair93, $\max(|{\rm CC}_{185}-{\rm CC}_{93}|, \text{floor}_{93}) + 4 s_{\rm own,93}$, understates on no settled leaf; the tree's ${\rm CC}_{47}$ declaration on 74 of 899. **Table 4 at $10\pi$:** no understating leaf on either side, for either call kind. **Table 7** (417 scored; honest / dishonest / unconverged): tree 410/4/3; V93T8 and V93T10 412/4/1 and qualify, the four dishonest being R2-28's; V93, V93tail and G fail (c) at $6\pi$; V93T12 makes `R:a:W2-0-12977-5` dishonest at 2.79; K and KT make three calls dishonest. The orchestrator's §A′.3 checks agreed with the agent. The user: *"I can't see a reason to believe that the `8pi`, `10pi` and `12pi` windows will be always safe, while `6pi`, `16pi` and `20pi` have understated errors. [...] my guess is that we have to accept a small number of understated errors [...] My guess is `V93T10` is everything is otherwise equal, since there seems some merit in sending slightly larger regions to CC. For now I'm happy to do a short run to settle the near-edge leaves."* The addendum ran on 2026-11-24 (6 deviations, 2 unintended drift). It found no understating near-edge leaf under the ${\rm CC}_{93}$ fallback at $6$–$12\pi$, and dissected the W2 call: a region whose $V_P$, halves and quarters share an error is trusted once one quarter goes to ${\rm CC}_{93}$. Asked whether $12\pi$ is then better than $10\pi$, the orchestrator answered no: raising the gate can remove the dissent that refuses such a region, which happened twice at $12\pi$ and never at $10\pi$. The user: *"Go with V93T10, and put the blind spot in 08"*. So §1, §3 and §9.4 specify V93T10: `CC_GATE_PHASE_VARIATION` $= 10\pi$, $\kappa = 4$, 0.907× the tree's regions and 2.32× its wall on 4,220 replayed calls, the census projected at about 28 h. Z1 counts a call untouched by `num_cc_solves`, R2-28 is predicted dishonest at 1.10, and Z8 checks the census against the replays. `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]` is narrowed and assigned to 08. On the orchestrator's proposed rulings on Part A's, Part A′'s and the addendum's issues, the user: *"I am happy with your proposed rulings, so open them in this commit"*. So ten issues open, one of them assigned to 08 with the blind spot. Six other items are folded into existing issues as evidence: Part A's items 2–4 and Part A′'s item 4 into the Clenshaw–Curtis estimate and noise issues, which close or narrow at 07d's records commit, and Part A′'s item 5 and the addendum's item 3 into R2-28's. Three are dropped: Part A's items 8 (a method note) and 9 (corrected in §9.1), and Part A′'s item 8 (variants not chosen). Part A′'s and the addendum's records are in `docs/levin-phase-floor/07d/measurement-a2/`: 4,866 files, each checked by SHA-256, with the orchestrator's checks rebuilt into `orchestrator_check/` and re-run equal. The replays (38,088 files, 1.15 GB) stay on the Mac Studio, listed in `KEPT_REPLAYS_ON_MAC_STUDIO/`. This commit is Part B's dispatch SHA |
 | **07d Part B lands** | **Part B's code lands as reviewed; Part C's dispatch written** (2026-11-25). The orchestrator's review of the code commit `2e6fee05` (the orchestrator note's §B) passed every check: scope (only §B's paths, nothing under `var/`, no file over 1 MB); by AST with docstrings removed against `ca1d8cfa`, only the gate, `_adaptive_levin_subregion_cc` and `_adaptive_levin`'s counts changed, `SIX_PI` removed and `CC_GATE_PHASE_VARIATION`, four constants and four helpers added, with `_roundoff_floor`, `_levin_G0_G1`, the trust yardstick, `_leaf_rate_rule` and its constants, the chase stop, the location, the windows, the LU threshold, $\Lambda_c$, the depth limit and `adaptive_levin_sincos` unchanged, and nothing under `ComputeTargets/` or `LiouvilleGreen/`; the construction read against §1 as amended; the seven roots 151, 781, 39, 156, 280, 127, 64, all OK; breakages (i), (ii), (iii) and (v) re-applied, failing 20, 12, 3 and 4 tests as the log records; §9.4.5's four calls replayed at the commit from hashed copies of their captures, each equal to V93T10's replay record in `float.hex`, counts included (R2-28 converged and dishonest at 1.100, as predicted; `R:a:W2-0-12977-5` honest at 0.0498; `d:h-1e-7-0-12851|a20` honest at 0.0726; `d:h-1e-7-0-12661|a11` untouched and equal to 07c's census); the records. Put to the user with the review: about thirty existing tests now certify their mechanisms on 07c's rule through `cc_rule_07c()`; the three-Bessel draws' converged-and-dishonest results rise from 422 to 533 with errors unchanged, under `[09-abserr-does-not-bound-phase-spline-floor]`; 73 draw calls converged → unconverged at rtol $10^{-10}$, all budget misses, and 35 the reverse. On the user's word: *"Yes, push it and write Part C's dispatch"*. So `2e6fee05` was pushed and the orchestrator note's §C.5 written: S0′ holds by inspection (between `67b5af74` and `ca1d8cfa` only `CLAUDE.md`); the census harness's copy reads `CC_GATE_PHASE_VARIATION` where 07c's read `SIX_PI` (the log's Observations 7) and records the four counts; §C.0 was re-checked read-only on the Mac Studio (R32's store, 07c's census run directory, the scratch copy and V93T10's replay records by SHA-256, 4,379 files OK; the lock free; nothing running). Part C waits on the user's word |
+| **07d Part C** | **07d's records land: R33 and the census hold every rule; five unreferenced census calls are dishonest under 07d, diagnosed as the Levin trust check's blind spot, which is 08's; three issues close, one narrows, one opens** (2026-11-30). Part C was dispatched on the user's word (*"The Mac Studio is free; dispatch Part C"*), at `80804e75` (code `2e6fee05`), through a Mac Studio orchestrator session in the worktree `SecondaryGWKit-lpf07d-80804e7`, with planned stops 1, 2 and 3; its review records went under `var/levin-phase-floor-07d/review/` (*"Yes, it can write its review records there"*). At stop 1 (R33 had held S0′ and the fingerprint; the dispatch had named the wrong launcher, and R33 ran with R32's command line) *"Yes, continue the rehearsal agent through S1–S4 and release"*. At stop 2 (Z0 held; projection 81,345 s): no unit with a Levin call is untouched in every call, so Z0 (3)'s quiet unit was read as the K0 unit with the most untouched calls, `h-1e-7-2-1634`, identical with the instrument on and off; the user: *"Yes, accept the Z0(3) reading and launch the census"*. At stop 3 (the census done in 79,457 s) *"Yes, go ahead with Z1 and Z8, then scoring"*. The review passed; Z1–Z8 hold. On the orchestrator's report and its question at §C.4, the user: *"Yes, go ahead with §C.4. The noise term was intended to model sources of error in the integrand that were not captured any other way?"* (it is: `theta_mod_2pi`'s undeclared scatter, read from the leaf's own coefficient plateau, which also reads structure or a truncation tail). The copy and the re-checks agreed with the agents; seven group calls had moved past the sum of the two codes' abserrs, unreferenced, the earlier censuses giving one value and 07d the other. The user: *"Yes, if it's short, take references for the seven calls now. Otherwise those issue rulings look good."* refs7 (17 min) decided all seven: 07d dishonest on five converged calls (1.68–4.18), 07c on two (3.79). Offered a diagnosis, a commit with the failure recorded, or a revert, the user: *"Yes, please diagnose the five calls before the records commit"*. diag5 found on each of the five one trusted coarse Levin leaf (79–137 knots, 2.6–15× its declaration) hiding an error its solve, halves and quarters share, every Levin sub-solve bit-identical at both codes; 07d changes which calls expose it (an earlier stop, or an accurate ${\rm CC}_{93}$ quarter at $9.20\pi$ and $9.95\pi$ letting the trust check pass); its Clenshaw–Curtis leaves and the assembly are cleared. On the orchestrator's proposals: *"Yes, those rulings can stand. Please proceed as you describe."* So: no revert, V93T10 unchanged; `[07-c2-gate-threshold-was-never-measured]`, `[06d-cc-nested-estimate-measures-the-coarse-rule]` and `[07c-chase-stop-acts-on-unreferenced-analytic-calls]` close; `[07c-integrand-noise-above-the-cc-floor]` narrows to the declared phase error; `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]` (08's) gains diag5's cases, the $10\pi$ correction and the knot correlation, diag5's two proposed trust-check issues folded into it, and 08 counts the census calls with a trusted knot-dense Levin leaf; `[07c-stopped-leaf-declaration-overstates]` and `[06g-node-limited-stop-can-end-a-call-refinement-would-converge]` gain the census's newly unconverged calls; `[07d-v4-cannot-reference-high-v-levin-leaves]` opens, not assigned; the agents' other items are recorded in the log, not opened. R29–R33 are kept, with 07a's, 07b's, 07c's and 07d's census run directories (07d's is 08's "before") and A3 v2's scratch copy |
 | **06b close** | **06b's records land; its header issue stays open** (2026-10-28). The Mac Studio review stopped on check 10 alone (the census log has no What shipped section, and its deviation 19, no over-budget pass, is unclassified): *"If the only issue is that the agent didn't say whether anything went over budget, then I don't care. Just accept it."* `[07-roundoff-exit-assumes-bisection-cannot-help]`: *"seems that we should keep it open until we've fixed W2 at least."* W2's failure is opened as `[06b-moved-calls-declare-less-than-their-error]`. W4's three depth-20 calls narrow `[06b-premise-check-can-chase-a-flat-residual-to-depth-max]`: *"If we already have this on the board, there's no need to duplicate."* Not opened: C3 (06a's stationary-point calls moving, *"07 will presumably validate with its reference values"*), C4 (the analytic blocks as where the exit fired, *"more a downstream consequence of another issue"*), N1 (the exit now dead on the rehearsal scope, *"not actually a problem"*) and N2 (the analytic blocks' flags not stored, *"not a problem unless we need them later"*). The analytic-block reading of W1 and W4 had been accepted before the launch: *"For 06b, that reading is reasonable."* |
 | **06c stall rule** | **Three failed splits in a row, and an infinite parent never counts as failed** (2026-10-28), after 06c's Part A stopped before committing: two in a row at $\rho = \tfrac12$ stalled `test_levin_quadrature`'s SincIntegral at depth 2, unconverged and dishonest (true error $6.55\times10^{-6}$, declared $4.85\times10^{-6}$), and stalled the stationary-phase oracle, whose $x = 0.5$ is a node with an infinite floor. Of the measured forms the user chose (b): *"Can we try (b)"*; then, on (b2): *"Then it sounds that b2 would likely work effectively in prouction when the stationary phase point is cut out. Would you agree?"* and *"Yes, please do that"*: adopt (b2), add census prediction X6 (no call 06b reported converged has a stalled leaf), and allow 06b test 3's `num_phase_limited_regions == 0` to change. A tuned $\rho$ (0.75) was not taken. The margin is thin: three-in-a-row stalls SincIntegral at $\rho \le 0.30$. 06c §8 |
 | **06c stall withdrawn** | **The stall rule leaves 06c; re-measure after 07** (2026-10-28). Part A stopped a second time: (b2) stalls on lines through a stationary point, where Levin leaves' error estimates rise under bisection until the fallback takes over (about depth 5–6), giving true errors $6.5\times10^3$–$9\times10^{11}$ × the request where the parent's were 0.02–315 ×, and one dishonest result ($c = 10^5$, $x_s = 0.382$: true $4.3\times10^{-3}$, declared $4.1\times10^{-3}$), reproduced by the orchestrator. The global budget without a stall rule reproduces the parent on the converged cases. The user: *"(A). Let's remeasure the stall question after 07"*. A residual flat in $h$, or a request that cannot be met, is chased to `depth_max`: a cost in work, not in honesty. 06c §8; `[06b-premise-check-can-chase-a-flat-residual-to-depth-max]` |
@@ -281,7 +282,7 @@ Q1–Q4, are in README §6.3.
 | 07a | [The window's early stop and the phase variation](07a-window-stop-and-phase-variation.md) | `[07-iroff1-window-stop-can-leave-a-call-dishonest]`: a window stopped by §1.3's `iroff1` while its leaves still fall, the fix chosen at a planned stop after replays of V4's 25 captures, the cross-check's two pairs and the 396 class-(c) captures at variants of the stop; and O9 of `[07-c2-gate-threshold-was-never-measured]`: a phase located unless its rate is identically zero, the C2 gate and the LU choice on $|\theta(b) - \theta(a)|$ where $\theta$ is monotone, the node-partition sum where not (Decisions, **07 results**, **07a**). R30 against R29; 07's census re-run, scored W0–W6, which becomes 08's "before" | measurement on the Mac Studio; code on the laptop; R30 and the census on the Mac Studio | Opus | ✍️ 2026-11-10, with its orchestrator note; §9 amended 2026-11-12 at Part A's stop; §10 amended 2026-11-12 at Part B's stop | ✅ 2026-11-13. **Part C** on the Mac Studio, 2026-11-12, through an orchestrator session there, from the worktree `SecondaryGWKit-lpf07a-4bf50d3` at `4bf50d34` (code `1ec734d7`), with planned stops 1, 2 and 3 and a fourth at scoring on W5's wording (Decisions, **07a Part C**). **R30** `levin-phase-floor-07a-r30-07a-20261112T113806`, `1b332ffa…`: S0′, S1 (12 of 12, worst 0.218), S2 (0.020, 0.263), S3 (0 violations) and S4 (R29's four guarded blocks each locate and guard nothing, honest at 4.4e-5 to 6.2e-4) hold; outside `QuadSourceIntegral` 360,462 rows identical; 380 of 864 QSI rows moved, the largest 0.047 of R29's abserr, no `total_converged` change; 49 records moved in abserr alone, each through one auxiliary trust-check solve's route or LU change. **The census** `levin-phase-floor-07a-census-20261112T132744` (checkpoint `461df2ec…`, 18,560 of 18,560, 23,284 s against 07's 22,708 s, none over budget), the "before" of 08: **W0–W3 hold**; W1 on the user's readings (258,824 untouched calls equal 07's in their outputs); **W5 holds** on gated solves (18,236 forced solves take the node-partition sum, descriptive); **W4 and W6 fail as predicted** (v08 3.16, v09 2.21, v12 3.08, v17 2.38, v22 2.53; `3-14501` 1.385, `3-35006` 1.084); **W7 fails, not predicted**: 25 lone-`G` minima-window calls at `1e-8`, whose window stopped at 07 and no longer stops, move by 0.0066–0.145 of abserr, `converged` unchanged. No `converged` flag changes anywhere; 10,014 C2 decisions change, all to Clenshaw–Curtis, and 14,545 LU decisions, all to least squares. References on the user's word: `1-34599`, dishonest at 07 (4.03×), honest at 07a (0.020, 0.015) after an own route change; `3-678` honest at 0.491 of an abserr 11× smaller. The Mac Studio review passed every §C.2 check; on the laptop the copy (781 + 15 files) was checked by SHA-256 and W4, S1 and two rehearsal rows re-checked exactly. Deviations 21 (rehearsal) and 29 (census), all classified and accepted. Narrowed `[07-iroff1-window-stop-can-leave-a-call-dishonest]` (to W7's 25) and `[07-c2-gate-threshold-was-never-measured]` (O9 removed); opened `[07a-trust-check-auxiliary-route-moves-the-declared-error]`. Before: Part A done 2026-11-12 (Decisions, **07a Part A**). **Part B, the code, committed 2026-11-12 on the laptop as `1ec734d7`, reviewed by the orchestrator in §B.3's eight checks and pushed on the user's word (Decisions, **07a Part B lands**): dispatched at `a9f6abc3` (07's code), stopped before its commit on LiouvilleGreen's `test_the_raw_phase_is_never_evaluated` and resumed on §10 at `dadd63a0` (Decisions, **07a Part B stop**). §1.1: a phase located unless its rate is zero at every finite scan sample (`location_skipped_phases` entry `{"phase", "reason": "zero_rate"}`); $V$ from the raw phase ($|\theta(b)-\theta(a)|$ where $\theta'$ has no strict sign change on the nodes, the node-partition sum where it has) for the gate, the LU choice and `phase_span`. §1.2: Part A's variant (d), `dqage`'s count (the skip on dqk21's resasc, raw estimates, the value test at $\min(10^{-5},{\rm rtol})$), bit-identical to Part A's reference on eight window problems. §10: the LiouvilleGreen test rewritten as `test_the_raw_phase_enters_no_value_or_error` ($\theta + C$, $C = 10^6 + 0.5$: value, abserr and every region's route and LU choice unchanged), two LiouvilleGreen docstrings corrected (AST unchanged). Tests: `test_levin_phase_variation.py` (tests 1–4, 7, 8), test 13 rewritten (test 5 its (b)), test 14 (a), (b), (d) and 14 (c) in 10 (b); three existing assertions changed (13 (a), (b), (d)); breakages (i)–(x) caught. AdaptiveLevin 107 → 116, the other six roots equal (LiouvilleGreen 156, one test renamed). LiouvilleGreen draws: no new failure; 2,973 of 2,973 calls with no window and no changed region bit-identical; 434 regions change route, all to Clenshaw–Curtis, 771 their LU choice; 3 calls converged → unconverged at $6\pi$ (on `[07-c2-gate-threshold-was-never-measured]`). Part C was dispatched from the orchestrator note's §C.5 | code `1ec734d7`; records in the records commit | [log](logs/07a-window-stop-and-phase-variation.md) |
 | 07b | [The Levin leaf beside a window, and how honest the census is](07b-levin-leaf-beside-a-window.md) | `[07a-levin-leaf-beside-a-window-understates-its-error]`: why a trusted Levin leaf touching a window understates (a common error, a pre-asymptotic ratio, or the inputs), measured on V4's five and controls with references on each leaf, its halves and quarters; candidate fixes scored as variants; the fix chosen at a planned stop. With it, `[06b-moved-calls-declare-less-than-their-error]` re-scored and tested for the same mechanism, and references taken once (R1: 30 class-(c) rows; R2: 30 calls at random from the whole census; R3: targeted calls for W7, auxiliary routes, own route changes and the two pairs). R31 against R30; 07a's census re-run, scored U0–U7, which becomes 08's "before" (Decisions, **07b**) | measurement on the Mac Studio; code on the laptop; R31 and the census on the Mac Studio | Opus | ✍️ 2026-11-13, with its orchestrator note; §2.7 (the extension of Part A) 2026-11-15; §1, §3 and §9 (the fix, variant (h)) 2026-11-16; §10 2026-11-16 at Part B's stop | ✅ 2026-11-18. **Part C** on the Mac Studio, 2026-11-16 to 2026-11-18, through an orchestrator session there, from the worktree `SecondaryGWKit-lpf07b-0a103b5` at `0a103b5a` (code `5e19c4b6`), with planned stops 1, 2 and 3 (Decisions, **07b Part C**). **R31** `levin-phase-floor-07b-r31-07b-20261116T191849`, `1b332ffa…`: S0′, S1 (12 of 12, worst 0.067), S2 (0.0202, 0.111), S3 (0 violations, largest 0.128) and S4 hold; outside `QuadSourceIntegral` 360,462 rows identical; 569 of 864 QSI rows moved, the largest 0.278 of R30's abserr; one record unconverged (2 → 143 regions); the seven group records past both errors referenced, R30 understating in all seven (2.91–59.3), R31 honest (0.0014–0.298). **The census** `levin-phase-floor-07b-census-20261117T010200` (checkpoint `396784bc…`, 18,560 of 18,560, 45,016 s against 07a's 23,284 s, none over budget), 08's "before": **U0–U8 hold**; U1 on 60,160 untouched calls (20.8 %); U4 on 190 referenced calls, none converged and dishonest (V4's five at 0.0011–0.044; R2-28 unconverged at 1.107, as predicted); U6 24 of 24 honest; U7 $r_g \le 1$ on all 2,484 pairs; U8 187 of 187. The rules act in 229,322 calls (range 782,001 refusals, edge 868 in 674 `G+q+r` calls); 198 group calls newly unconverged and 5 newly converged; regions 2.08×. The Mac Studio review passed every §C.2 check; on the laptop the copy (763 + 20 files) was checked by SHA-256 and U4, U6 and two rehearsal rows re-checked. Deviations 26 (rehearsal) and 23 (census), all classified and accepted. Closed `[07a-levin-leaf-beside-a-window-understates-its-error]`, `[06b-moved-calls-declare-less-than-their-error]`, `[07-iroff1-window-stop-can-leave-a-call-dishonest]` and `[07a-trust-check-auxiliary-route-moves-the-declared-error]`; narrowed the chase and assigned it to 07c; opened `[07b-large-raw-phase-calls-can-be-marginally-dishonest]`. Before: ⏸ **Part A** stopped at §2.6 on 2026-11-14 on the Mac Studio, in `SecondaryGWKit-lpf07b-436ed5d` at `436ed5d4`; only (f) qualifies; the extension §2.7 chosen (Decisions, **07b Part A stop**). **The extension** stopped on 2026-11-16; the fix is variant (h), §1, §3 and §9 written, Part A's records in `docs/levin-phase-floor/07b/measurement/` (Decisions, **07b extension stop**). **Part B** dispatched at `c768c4ad`, stopped before its commit on a LiouvilleGreen test's premise; §10 written (Decisions, **07b Part B stop**). **Part B, the code, committed 2026-11-16 on the laptop as `5e19c4b6`, reviewed by the orchestrator and pushed on the user's word (Decisions, **07b Part B lands**)**, resumed on §10 at `7b82a0cd`: §1.1–§1.5 in `AdaptiveLevin/levin_quadrature.py` (`_leaf_rate_rule`, `_LEVIN_EDGE_RATE_RATIO_MAX = 2.0`, `_LEVIN_LEAF_RATE_RANGE_MAX = 10.0`, `converged` unchanged, `num_edge_rule_refusals` and `num_range_rule_refusals`), equal to (h) bit for bit on 22 test calls and 4,320 LiouvilleGreen draw calls. Tests: `test_levin_rate_rules.py`, 13 ((a) eight; (b) the edge mechanism and (c) the range mechanism, converged and dishonest at the parent at 7.62 and 102.8 times their abserr, honest and converged at the commit; (d); (e) two); breakages (i)–(vi) caught, (ii) also by the LiouvilleGreen test. Existing assertions changed where the range rule acts: `test_levin_trust_yardstick` test 2 and `test_levin_leaf_values` test 1 (si_1000_exp, 6 refusals), `test_levin_roundoff_exit` test 1 (9 refusals, 9 floor-limited leaves); under §10, `test_three_bessel`'s tenfold improvement restated as a stall (spread 1.04); none converged → unconverged. AdaptiveLevin 116 → 129, the other six roots equal to their baselines. LiouvilleGreen draws: no new failure; 509 of 509 untouched calls bit-identical; the range rule acts in 3,811 calls (no edge refusal), no `converged` change, regions 1.92×. Part C was dispatched from the orchestrator note's §C.5 | code `5e19c4b6`; records in the records commit | [log](logs/07b-levin-leaf-beside-a-window.md) |
 | 07c | [The chase below a refused leaf, and the Clenshaw–Curtis estimate](07c-chase-below-a-refused-leaf.md) | `[07b-rate-range-rule-chases-noise-leaves-beyond-the-window-stop]`: below a leaf 07b's rate rules refuse, noise-level trust checks bisect to the depth cap (198 census calls newly unconverged, 103 integrands); the chase measured at census scale and a stop that reaches the leaves made after it scored as variants; with it `[06d-cc-nested-estimate-measures-the-coarse-rule]`, a sharper Clenshaw–Curtis estimate measured on a stratified sample of the census's leaves and scored as a candidate fix; references for about 30 chase integrands (R4) and about 30 of the 306 unreferenced calls past both errors (R5, item 6); the fix chosen at a planned stop. R32 against R31; 07b's census re-run, which becomes 07d's "before" (Decisions, **07b Part C**, **07c**) | measurement on the Mac Studio; code on the laptop; R32 and the census on the Mac Studio | Opus | ✍️ 2026-11-18, with its orchestrator note; §1, §3 and §9 (the fix, variant (S)) 2026-11-19 | ✅ 2026-11-20. **Part C** on the Mac Studio, 2026-11-19 to 2026-11-20, through an orchestrator session there, from the worktree `SecondaryGWKit-lpf07c-cc3368c` at `cc3368ce` (code `67b5af74`), with planned stops 1, 2 and 3 (Decisions, **07c Part C**). **R32** `levin-phase-floor-07c-r32-07c-20261119T140417`, `1b332ffa…`: S0′, S1 (12 of 12, worst 0.067), S2 (0.0202, 0.111), S3 (0 violations, largest 5.25e-6) and S4 hold; outside `QuadSourceIntegral` 360,462 rows identical; 305 of 864 QSI rows moved, the largest 1.05e-5 of R31's abserr; `total_converged` 1 up, 0 down; R31's unconverged record converged at 86 regions, honest at 0.053. **The census** `levin-phase-floor-07c-census-20261119T201419` (checkpoint `33d94ce2…`, 18,560 of 18,560, 43,080 s, 0.957 of 07b's, none over budget), 07d's "before": **Y0–Y9 hold** (Y9 on the user's reading of a call with no depth-20 leaf); Y1 on 207,310 untouched calls; Y4 on 312 scorings, converged and dishonest only R2-28 at 1.1434, as predicted, R4 58 of 60 converged (07b 2), R5 60 of 60 honest; Y6 24 of 24 honest; Y7 $r_g \le 1$ on all 2,484 pairs; Y8 453 of 453; Y9 none of 178 unconverged calls with a depth-20 leaf below a refused leaf, of 07b's 198 only §9.5's five unconverged. The stop acts in 82,172 calls (57,659 analytic), 977,289 stopped leaves; 193 group calls newly converged, none newly unconverged; regions 0.917×. The Mac Studio review passed every §C.2 check; on the laptop the copy (688 + 15 files) was checked by SHA-256 and Y4, Y6 and two rehearsal rows re-checked. Deviations 28 (rehearsal) and 23 (census), all classified and accepted. Closed `[07b-rate-range-rule-chases-noise-leaves-beyond-the-window-stop]`; narrowed `[06d-cc-nested-estimate-measures-the-coarse-rule]` and `[07-c2-gate-threshold-was-never-measured]`; opened `[07c-chase-stop-acts-on-unreferenced-analytic-calls]`, `[07c-stopped-leaf-declaration-overstates]` and `[07c-integrand-noise-above-the-cc-floor]`. Before: ⏸ **Part A** ran on the Mac Studio from 2026-11-18 in `SecondaryGWKit-lpf07c-2fd979f` at `2fd979fd` and stopped at §2.7 on 2026-11-19; extended on R2-28; the fix is variant (S), §1, §3 and §9 written, Part A's records in `docs/levin-phase-floor/07c/measurement/` (Decisions, **07c Part A stop**). **Part B, the code, committed 2026-11-19 on the laptop on `cff4237f` as `67b5af74`, reviewed by the orchestrator and pushed on the user's word (Decisions, **07c Part B lands**):** §1.1–§1.5 in `AdaptiveLevin/levin_quadrature.py` (the stop below a refused leaf: `_chase_at_noise_level`, `_LEVIN_CHASE_NOISE_FACTOR = 4.0`, `_LEVIN_CHASE_STOP_LIMIT = 6`, `converged` unchanged, `num_chase_stops`, `num_chase_stopped_leaves` and `num_chase_noise_bisections`), equal to (S) bit for bit, counts included, on 29 test calls and 4,320 LiouvilleGreen draw calls. Tests: `test_levin_chase_stop.py`, 12 ((a) four; (b) a chase on a noisy synthetic integrand, unconverged at the parent with its 6 depth-20 leaves below the refused leaf, converged and honest at the commit (2.3e-5 of its abserr); (c) three; (d); (e); (f) two); breakages (i)–(vii) each caught by the test §3 names. Existing assertions changed where the stop acts: `test_levin_trust_yardstick` test 2 (the three counts admitted; si_1000_exp one stop) and `test_levin_roundoff_exit` test 1 (phase-limited leaves 9 → 11). AdaptiveLevin 129 → 141, the other six roots equal to their baselines. LiouvilleGreen draws: no new failure; 1,269 of 1,269 untouched calls bit-identical; the stop acts in 3,051 calls; **26 calls converged → unconverged** (on their budget, no leaf untrusted; the log's Observations 5). Part C was dispatched from the orchestrator note's §C.5 | code `67b5af74`; records in the records commit | [log](logs/07c-chase-below-a-refused-leaf.md) |
-| 07d | [The $6\pi$ gate, the Clenshaw–Curtis estimate and the integrand's noise](07d-six-pi-gate-and-cc-estimate.md) | `[07-c2-gate-threshold-was-never-measured]`, with `[06d-cc-nested-estimate-measures-the-coarse-rule]` and `[07c-integrand-noise-above-the-cc-floor]` (the threshold is chosen against the estimate on both sides of it), and `[07c-chase-stop-acts-on-unreferenced-analytic-calls]`'s references. Part A measures the integrand's noise, the Clenshaw–Curtis estimate against the true error on leaves filled to 40 scored a stratum, and both routes on leaves in bands of $V$ to $20\pi$, solved both ways; scores estimates and thresholds as variants; references (Rt) and (Ra); a planned stop where the user chooses. R33 against R32; 07c's census re-run, which becomes 08's "before". After 07c, before 08 (Decisions, **07b Part C**, **07d**) | Mac Studio (measurement), laptop (code), Mac Studio (R33, census) | Opus | ✍️ 2026-11-21, with [its orchestrator note](orchestrator/prompt-07d.md); §9.1–§9.3, Part A′, 2026-11-22; §9.4 with §1 and §3, V93T10, 2026-11-24 | ⏸ **Part A** ran on the Mac Studio on 2026-11-22 at `49ce9642` (code `67b5af74`) and stopped at §2.8; its records are in `docs/levin-phase-floor/07d/measurement/` (Decisions, **07d Part A stop**). **Part A′** ran there on 2026-11-23 at `c2c57a36`, with an addendum on 2026-11-24; its records are in `docs/levin-phase-floor/07d/measurement-a2/`. The fix is variant V93T10 (Decisions, **07d Part A′ stop**). **Part B, the code, is `2e6fee05`, committed 2026-11-24 on the laptop on `ca1d8cfa`, reviewed and pushed 2026-11-25 (Decisions, **07d Part B lands**):** §1.1–§1.5 in `AdaptiveLevin/levin_quadrature.py` (the Clenshaw–Curtis rule returns ${\rm CC}_{4N-3}$ and declares $|{\rm CC}_{8N-7} - {\rm CC}_{4N-3}|$ plus $4 s_{\rm own}$ on its estimate and both floors; `CC_GATE_PHASE_VARIATION = 10π`; `num_cc_solves`, `num_cc_gate_route_changes`, `num_cc_noise_set` and `num_cc_resampled`), equal to V93T10 bit for bit, counts included, on 35 driver calls, 14 single solves and 4,320 LiouvilleGreen draw calls. Tests: `test_levin_cc_estimate.py`, 10; breakages (i)–(vi) each caught; 30 existing tests in 11 modules changed, most run on 07c's code path (`cc_rule_07c()`), one call converged → unconverged (honest). AdaptiveLevin 141 → 151, the other six roots equal to their baselines. LiouvilleGreen draws: no new failure; 42 of 42 untouched calls bit-identical; 73 calls converged → unconverged and 35 the reverse (07c's 26 among them); three-Bessel results honest 654 → 547, their errors unchanged (the log's Observations 2). Part C's dispatch is [the orchestrator note](orchestrator/prompt-07d.md)'s §C.5; Part C waits on the user's word that the Mac Studio is free | code `2e6fee05`; records in the records commit | [log](logs/07d-six-pi-gate-and-cc-estimate.md) |
+| 07d | [The $6\pi$ gate, the Clenshaw–Curtis estimate and the integrand's noise](07d-six-pi-gate-and-cc-estimate.md) | `[07-c2-gate-threshold-was-never-measured]`, with `[06d-cc-nested-estimate-measures-the-coarse-rule]` and `[07c-integrand-noise-above-the-cc-floor]` (the threshold is chosen against the estimate on both sides of it), and `[07c-chase-stop-acts-on-unreferenced-analytic-calls]`'s references. Part A measures the integrand's noise, the Clenshaw–Curtis estimate against the true error on leaves filled to 40 scored a stratum, and both routes on leaves in bands of $V$ to $20\pi$, solved both ways; scores estimates and thresholds as variants; references (Rt) and (Ra); a planned stop where the user chooses. R33 against R32; 07c's census re-run, which becomes 08's "before". After 07c, before 08 (Decisions, **07b Part C**, **07d**) | Mac Studio (measurement), laptop (code), Mac Studio (R33, census) | Opus | ✍️ 2026-11-21, with [its orchestrator note](orchestrator/prompt-07d.md); §9.1–§9.3, Part A′, 2026-11-22; §9.4 with §1 and §3, V93T10, 2026-11-24 | ✅ 2026-11-30. **Part A** ran on the Mac Studio on 2026-11-22 at `49ce9642` (code `67b5af74`) and stopped at §2.8; its records are in `docs/levin-phase-floor/07d/measurement/` (Decisions, **07d Part A stop**). **Part A′** ran there on 2026-11-23 at `c2c57a36`, with an addendum on 2026-11-24; its records are in `docs/levin-phase-floor/07d/measurement-a2/`. The fix is variant V93T10 (Decisions, **07d Part A′ stop**). **Part B, the code, is `2e6fee05`, committed 2026-11-24 on the laptop on `ca1d8cfa`, reviewed and pushed 2026-11-25 (Decisions, **07d Part B lands**):** §1.1–§1.5 in `AdaptiveLevin/levin_quadrature.py` (the Clenshaw–Curtis rule returns ${\rm CC}_{4N-3}$ and declares $|{\rm CC}_{8N-7} - {\rm CC}_{4N-3}|$ plus $4 s_{\rm own}$ on its estimate and both floors; `CC_GATE_PHASE_VARIATION = 10π`; `num_cc_solves`, `num_cc_gate_route_changes`, `num_cc_noise_set` and `num_cc_resampled`), equal to V93T10 bit for bit, counts included, on 35 driver calls, 14 single solves and 4,320 LiouvilleGreen draw calls. Tests: `test_levin_cc_estimate.py`, 10; breakages (i)–(vi) each caught; 30 existing tests in 11 modules changed, most run on 07c's code path (`cc_rule_07c()`), one call converged → unconverged (honest). AdaptiveLevin 141 → 151, the other six roots equal to their baselines. LiouvilleGreen draws: no new failure; 42 of 42 untouched calls bit-identical; 73 calls converged → unconverged and 35 the reverse (07c's 26 among them); three-Bessel results honest 654 → 547, their errors unchanged (the log's Observations 2). Part C's dispatch is [the orchestrator note](orchestrator/prompt-07d.md)'s §C.5. **Part C** on the Mac Studio, 2026-11-25 to 2026-11-30, through an orchestrator session there, from the worktree `SecondaryGWKit-lpf07d-80804e7` at `80804e75` (code `2e6fee05`), with planned stops 1, 2 and 3 (Decisions, **07d Part C**). **R33** `levin-phase-floor-07d-r33-07d-20261125T024452`, `1b332ffa…`: S0′, S1 (12 of 12, worst 0.0586), S2 (0.0186, 0.167), S3 (0 violations, largest 0.0369) and S4 hold; outside `QuadSourceIntegral` 360,462 rows identical; 659 of 864 QSI rows moved, every row with a Levin call; `total_converged` 862 → 864; the stage 2.27× R32's. **The census** `levin-phase-floor-07d-census-20261125T131837` (checkpoint `529ed915…`, 18,560 of 18,560, 79,457 s, 1.84× 07c's, none over budget), 08's "before": **Z0–Z8 hold** (Z0 (3) on the user's reading of the quiet unit); Z1 on 67,497 untouched calls; Z4 on 432 scorings, converged and dishonest only R2-28 at 1.1001, as predicted, (Rt)/(Ra) 120 of 120 honest; Z5 at $10\pi$; Z6 24 of 24 honest; Z7 all 2,484 pairs; Z8 4,204 calls. The change acts in 76.7 % of calls; 172 group calls newly converged and 10 newly unconverged (178 → 16); the noise term sets 84.8 % of Clenshaw–Curtis declarations and overstates up to 57,180×. **§9.4.5's expectation that calls not replayed rest on Part A′ fails:** references (refs7) on the seven calls that moved past the sum of the two codes' abserrs find 07d dishonest on five converged calls (1.68–4.18) and 07c on two (3.79); the diagnosis (diag5) finds on each a trusted coarse Levin leaf over 79–137 table knots hiding an error shared by its solve, halves and quarters, every Levin sub-solve bit-identical at both codes, the Clenshaw–Curtis leaves and the assembly cleared: `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`, 08's. The Mac Studio review passed every §C.2 check; on the laptop the copy (2,163 records, 34 run files) was checked by SHA-256 and Z4, Z6 and two rehearsal rows re-checked from the copies, every figure equal to the agents'. No revert; V93T10 stands | code `2e6fee05`; records in the records commit | [log](logs/07d-six-pi-gate-and-cc-estimate.md) |
 | 08 | Fact-finding for layer 3 and `rtol` | G2's Q4 (iii)–(v) and Q5, measured with 07's guard in place: the depth cap, with the depth-cap experiment and G2's L2 reopened (whether any call should reach the cap; Decisions, **G2 L2, reopened**), the dead `local_atol` branch, what `total_converged` means (with `[06m-calls-flagged-unconverged-within-their-request]`), and `rtol`; the trust check's blind spot, `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]` with `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]` (Decisions, **07d Part A′ stop**) | Mac Studio | Opus | ⬜ not written | ⬜ | — | — |
 
 **Legend.** ✍️ written · ⏸ held, with what it waits on · ⬜ not yet · 🟡 partly landed, with what is pending · ✅ landed · ⛔ stopped and superseded.
@@ -841,63 +842,6 @@ regions harder.
   question recorded on 2026-10-29. 06m's noise clause has entered the trust check since; whether it
   answers that question is not re-scored here. The user: *"Yes, close the four issues."*
 
-- **[06d-cc-nested-estimate-measures-the-coarse-rule]** *(opened 2026-10-30 by the orchestrator,
-  from 07's leaf study)* — `_adaptive_levin_subregion_cc` returns CC₃₁'s value with
-  $|{\rm CC}_{31} - {\rm CC}_{16}|$ as its estimate, which is CC₁₆'s error.
-  - **Where seen.** At a $6\pi$ phase span CC₁₆'s error is $2.7\times10^{-6}$ against CC₃₁'s
-    $5.4\times10^{-17}$; at $3\pi$, $1.4\times10^{-10}$ against $3.4\times10^{-17}$. On 07's stuck
-    cases, leaves just under the gate declare $10^{-11}$–$10^{-10}$ against true errors near
-    $10^{-16}$ (`docs/levin-phase-floor/06e/investigations/07-leaves/out/tables.md`, the decomposition tables).
-
-  **Impact:** honest, and refined further than needed; reached mostly by leaves chased under the
-  $6\pi$ gate by the end-node offset, so 06e should make it rare. Not measured after 06e.
-
-  **Next step:** measure how often it binds after 06e and 07, before any remedy.
-
-  **Assigned (2026-11-18): prompt 07c** (Decisions, **07b Part C**), as a candidate fix for
-  `[07b-rate-range-rule-chases-noise-leaves-beyond-the-window-stop]`: most of that chase's depth-20
-  leaves are Clenshaw–Curtis leaves whose estimate sat above their floor (07b's Part A, X3). The
-  threshold it bears on is `[07-c2-gate-threshold-was-never-measured]`'s, assigned to 07d. The
-  user: *"Go with (a)"*.
-
-  **Narrowed 2026-11-20 by prompt 07c** (Decisions, **07c Part C**; `VERIFICATION.md` §7c; Part A's D2,
-  `docs/levin-phase-floor/07c/measurement/out/d2/d2_table.md`). The fix chosen, (S), includes no
-  sharper estimate, so the issue stays open with D2's measurement.
-  - **The pair is now CC₂₄/CC₄₇** at the order in use; the fallback declares
-    $\max(|{\rm CC}_{47} - {\rm CC}_{24}|, \text{floor})$.
-  - **It can understate, not only overstate.** On a stratified sample of the census's leaves (25 a
-    group stratum), the true error exceeds that declaration on 3–18 of 25: the gate's quarters by
-    $V/6\pi$ 3, 11, 7 and 5, the chase 5, window pieces 18.
-  - **No candidate bounds CC₄₇'s true error on every leaf:** minimum ratios to the true error the
-    pair 0.0199, a third nested rule 0.00408, the coefficient tails 0.199 (sum of four) and 0.118
-    (largest of four, doubled). On the 176 truncation-dominated chase leaves every candidate
-    understates (the pair's median 0.23).
-  - **And it still overstates near $6\pi$:** on 07c's test (b) two stopped Clenshaw–Curtis leaves
-    declare $2.1\times10^{-10}$ and $2.6\times10^{-10}$, their CC₂₄ error, against a call's true error
-    of $1.4\times10^{-14}$ (07c's Part B log, Observations 4).
-  - 06d's quoted $2.7\times10^{-6}$ against $5.4\times10^{-17}$ at $6\pi$ names no case in the records
-    (Part A's `issues.md` item 5); its own table reproduces.
-
-  **Next step:** an estimate that bounds CC₄₇'s error, with the noise in the integrand's samples
-  (`[07c-integrand-noise-above-the-cc-floor]`) taken into account. Not assigned.
-
-  **Assigned (2026-11-21): prompt 07d** (Decisions, **07d**; [`07d-six-pi-gate-and-cc-estimate.md`](07d-six-pi-gate-and-cc-estimate.md) §2.3), with the
-  threshold it bears on and the noise term. The threshold is chosen against this estimate on both sides
-  of it, so the estimate is fixed first. The user: *"Yes, write 07d on that scope"*.
-
-  **Evidence added (2026-11-24), from 07d's Part A and Part A′** (Part A `issues.md` item 2, Part A′
-  `issues.md` item 4; the user: *"I am happy with your proposed rulings, so open them in this
-  commit"*). The tree's declaration $\max(|{\rm CC}_{47}-{\rm CC}_{24}|, \text{floor})$ understates,
-  all on group leaves:
-  - on Part A's v3 reference, on 114 of 928 scored leaves: 68 by table knots and 46 by noise, 32 of
-    those window pieces (`docs/levin-phase-floor/07d/measurement/out/tables/d_e.md`);
-  - on Part A′'s v4, on 74 of 899: 55 by knots and 19 by an error common to ${\rm CC}_{24}$ and
-    ${\rm CC}_{47}$, every one still understating on the 48-point reference
-    (`docs/levin-phase-floor/07d/measurement-a2/out/tables/t2_de_v4.md`).
-
-  07d's fix, V93T10, replaces the declaration with pair93 on ${\rm CC}_{93}$. This issue closes or
-  narrows in 07d's records commit, as 07d's header says.
-
 - **[06c-census-budget-is-not-enforced-inside-a-levin-call]** *(opened 2026-10-30 from 06c's
   census, its C5)* — the census harness's per-unit budget (300 s) is checked only at the next
   `PrimitivePhase.theta_mod_2pi` entry past the deadline (04's I9), which a long Levin call never
@@ -1040,6 +984,12 @@ regions harder.
   (`0-12783` #4, `0-33997` #4, `2-34662` #2), each just above its request, and none at `1e-7`.
   Every other convergence V8 loses is rule (b)'s
   (`[06g-slow-leaves-at-half-cost-convergence-outside-stationary-points]`).
+
+  **Evidence added (2026-11-30), from 07d's census** (`docs/levin-phase-floor/07d/review/final/newly_unconverged.md`):
+  three group calls converged at 07c end node-limited at 07d at 1.0002–1.0006 of the request, the signed
+  node-error term tipping them over: `h-1e-8-0-12720` #4, `h-1e-8-1-10926` #6 and `h-1e-8-3-38017` #4,
+  on trees the $10\pi$ gate reshaped
+  (28–72 route changes a call). None is referenced.
 
 - **[06m-calls-flagged-unconverged-within-their-request]** *(opened 2026-11-06 by the orchestrator
   on the user's word, from prompt 06m's census, as its header proposed)* — after route B, some
@@ -1210,137 +1160,6 @@ regions harder.
   **Next step:** act if a caller produces one: a test with a partly flat phase, exact and noisy,
   then a rule for both.
 
-- **[07-c2-gate-threshold-was-never-measured]** *(opened 2026-11-08 by the orchestrator on the
-  user's word, from 07's Part B stop 1)* — the C2 gate sends a region whose phase span is below
-  `SIX_PI` to the Clenshaw–Curtis pair, and the Levin solve takes the rest. $6\pi$ predates the
-  campaigns (the original code sent such a region to `scipy.quad`); the user: *"This was never
-  measured; I just made it up by guessing a value that wouldn't be "too" oscillatory that CC doesn't
-  handle it, but also wouldn't require refinement down to a single 2pi phase change. In reality I
-  expect CC can handle more than 3 oscillation cycles."*
-  - **What is known.** The 2026-09 audit (`docs/adaptive-levin-audit-2026-09.md` §2.2, at the order
-    then in use) measured the fine rule accurate to $3\times10^{-14}$ at $6\pi$ and $3\times10^{-9}$
-    at $10\pi$, and said the threshold "could also be raised". At order 16 CC₃₁'s true error at
-    $6\pi$ is $5.4\times10^{-17}$ against an estimate $|{\rm CC}_{31} - {\rm CC}_{16}|$ of
-    $2.7\times10^{-6}$ (`[06d-cc-nested-estimate-measures-the-coarse-rule]`). So above the gate it is
-    the estimate, not the rule, that forces refinement.
-  - **Below the gate** the Levin solve is badly conditioned on weakly oscillatory regions, and its
-    eq. (151) floor grows as $1/G_0$; lowering the threshold is not free either.
-  - Related: `[03-fallback-cost-on-difference-groups]` (levin-refactor) names raising `SIX_PI` as
-    the lever on the gate's cost.
-  - **Narrowed 2026-11-08** (07 §10's code `adffa21b`, its log's O9; added on the user's word:
-    *"Yes, please add O9 to the 6pi gate issue."*): **the gate's span estimate is not the phase's
-    total variation.** The gate takes $\overline{|\theta'|}$ on a region's 16 Chebyshev nodes times
-    its width. The nodes crowd towards the ends, so where $|\theta'|$ is largest at the ends the
-    estimate runs high. On test 13 (b), $\theta = 35(x - x_0)^2$ on $[0, 1]$, the root leaf reads
-    23.69 against a true $V = 18.475$ (0.98 of $6\pi$). So a phase that Rule A leaves unlocated,
-    being below $6\pi$ by the scan's estimate, can still reach the Levin solve. There the nodal
-    guard caught its root, as §10 intends; it would miss a pair of sign changes between two
-    adjacent nodes of such a region. No production phase is known to fall in that band. A
-    measurement of the gate should take its estimate with it: what it reads against the true
-    variation, and whether the gate should use the scan's estimate where location has one.
-
-  **Impact:** cost, as far as is known: the Clenshaw–Curtis estimate is conservative and the Levin
-  side carries its floor, so neither side is known to be dishonest. Rule A (07 §10) is tied to the
-  constant by name, so it follows any change.
-
-  **Next step:** after 07, on the user's word (*"We'll deal with this afterwards"*): measure, on
-  production calls, CC₃₁'s true error and its estimate against phase span, and the Levin solve's
-  error and floor against it, with a sharper Clenshaw–Curtis estimate as one option; then choose
-  the threshold.
-
-  **Narrowed 2026-11-10** (07's Part B; added on the user's word, *"I think so"*): **O9 occurs in
-  production.**
-  - **R29** (`docs/levin-phase-floor/07/rehearsal/r29/`): 4 analytic `2pt5` J4 and Y4 blocks, at
-    $(3.162\times10^5)^3$, $z = 1.329\times10^9$, and $(10^6)^3$, $z = 4.018\times10^9$. Rule A skips
-    the phase ($V$ = 15.113 and 15.896), while the gate's estimate on the root leaf reads 19.160 and
-    20.196, so the root leaf goes to the Levin solve and the nodal guard catches its root. All three
-    stores are honest on all four against references with stated errors at least 1,990× below every
-    abserr (at most $6.2\times10^{-4}$ of abserr); R29's J4 declarations are 19× and 11× R27's.
-  - **07's census** (`docs/levin-phase-floor/07/census/`, `VERIFICATION.md` §7.4): 28 guarded
-    analytic calls, J4 and Y4 in 7 rows at both rtols, $V$ 15.60–18.58; each guard caught one leaf,
-    which was bisected, and all 28 converged. A further 154 analytic calls at `1e-7` have a skipped
-    phase and a scan sign change that the gate routed to Clenshaw–Curtis, unguarded.
-
-  **Assigned (2026-11-10): prompt 07a**, for O9 (Decisions, **07 results**): one consistent estimate
-  of a phase's variation for the gate and Rule A. The user: *"I agree we fix the early roundoff stop
-  and the O9 problem. These are issues where the problem and the fix are both clear."* Whether $6\pi$
-  itself is right stays in this issue, for 07a's writing to settle or pass on.
-
-  **Evidence added 2026-11-12** (07a's Part B, the LiouvilleGreen draws under O9's $V$; on the
-  user's word, *"Option 1, and record the 6π finding on that issue"*): **once the gate reads the
-  true variation, $6\pi$ looks high for Clenshaw–Curtis at tight tolerances.** Three calls inside
-  passing tests go from converged to unconverged at rtol $10^{-10}$, with no window. In each, one
-  region whose $V$ is just below $6\pi$ goes to Clenshaw–Curtis, where 07's estimate sent it to the
-  Levin solve, and Clenshaw–Curtis's floor sums above the request:
-  - seed 3 `test_YJJ` call 4, region [1.76079, 2.16501]: $V$ 18.832, estimate 18.914; regions
-    11 → 42; abserr $5.38\times10^{-13}$ → $1.39\times10^{-12}$;
-  - seed 8 `test_JJJ` call 4, [1.0055, 1.83755]: $V$ 18.725, estimate 19.065; 17 → 45;
-    $2.41\times10^{-12}$ → $4.64\times10^{-12}$;
-  - seed 17 `test_JJJ` call 11, [2.75185, 3.14675]: $V$ 18.816, estimate 18.892; 9 → 27;
-    $1.04\times10^{-12}$ → $5.67\times10^{-12}$.
-
-  Each value moves by at most $8.1\times10^{-3}$ of the parent's abserr; nothing is dishonest. Records:
-  `docs/levin-phase-floor/07a/code/out/lg_draws_changes.txt` (07a §10.4). 07a's census lists every
-  such call in production (its §6, descriptive).
-
-  **Narrowed (2026-11-13) by 07a's Part C** (on the user's word: *"Yes to 1–4; keep R29 for now;
-  make the records commit."*). **O9 is fixed and leaves this issue:** with $V$ from the raw phase,
-  W3 (every phase with something to locate is located) and W5 (no Clenshaw–Curtis region with a
-  half sent to Levin, no gated solve taking the node-partition sum, no guarded region) hold over
-  the whole census, and R29's four guarded blocks locate and guard nothing in R30 (S4). What stays
-  is whether $6\pi$ is right. The census's evidence (`docs/levin-phase-floor/07a/census/`,
-  `VERIFICATION.md` §7a):
-  - **Every changed gate decision went to Clenshaw–Curtis:** 10,014 solves, 07's estimate over $V$
-    1.00001–2.29; and every changed LU decision to least squares, 14,545 solves. No call lost
-    convergence for it: §10.4's list is empty, and no `converged` flag changed anywhere. The
-    smallest unchanged-route margin to $6\pi$ is $4.8\times10^{-8}$ rad (a trust-check quarter of
-    `*-1-14543`), to $20\pi$ $3.0\times10^{-4}$.
-  - **`1-34599`** (`G+q-r` and `G-q+r`, both rtols): at 07, a converged call with no window was
-    4.03× its declared error from the reference. Its Levin solve on a region with $V$ just under
-    $6\pi$, which 07's estimate sent to Levin, goes to Clenshaw–Curtis at 07a (regions 6 → 16 and
-    17), and 07a is honest at 0.020 and 0.015 (references by 07's V4 method, the readings' spread
-    at most $1.3\times10^{-6}$ of the abserr; `census/out/refs/report.md`). So **a Levin solve just
-    below $6\pi$ was dishonest**, and regions just above $6\pi$ still go to Levin.
-  - **How many own-class calls are like it is not measured:** 5,314 own-class calls moved, with no
-    reference beyond `1-34599`.
-
-  **Next step**, revised: the measurement above, now on the true variation, includes the Levin
-  solve's honesty just above $6\pi$, and references for a sample of own-class calls whose route
-  changed.
-
-  **Evidence added 2026-11-18** (07b; Decisions, **07b Part C**).
-  - Part A's references for three own-class calls whose route changed at 07a (`1-35188` g0,
-    `2-21454` a3, `3-1011` a18; R3-own, both rtols) are honest at 07a and at 07b, at most 0.033 of
-    abserr. `1-34599` is honest at 07b (0.019 at `1e-7`, 0.014 at `1e-8`).
-  - **The gate meets the chase.** Of (f)'s 4,374 depth-20 leaves, 3,961 are the gate's
-    Clenshaw–Curtis leaves; in 4,009 of their bisections the leaf's estimate sat above its floor, so
-    the round-off exit was not considered (07b's Part A, X3). That estimate is CC₁₆'s error
-    (`[06d-cc-nested-estimate-measures-the-coarse-rule]`).
-  - Both pressures on $6\pi$ run through that estimate: above the gate it forces refinement where
-    CC₃₁ is accurate, and just below it at tight tolerances Clenshaw–Curtis's summed floor exceeds
-    the request (07a's three draw calls).
-
-  **Assigned (2026-11-18)**, on the user's option (a) (Decisions, **07b Part C**): a sharper
-  Clenshaw–Curtis estimate to prompt **07c**, as a candidate fix for
-  `[07b-rate-range-rule-chases-noise-leaves-beyond-the-window-stop]`; the threshold itself to a
-  prompt **07d**, after 07c and before 08: Clenshaw–Curtis's true error and estimate, and the Levin
-  solve's error and honesty, against the true phase variation on production calls, with references
-  for a sample of own-class calls whose route changed. The user: *"Go with (a); make the records
-  commit, then write 07c"*.
-
-  **Narrowed 2026-11-20 by prompt 07c** (Decisions, **07c Part C**; Part A's D2,
-  `docs/levin-phase-floor/07c/measurement/out/d2/d2_table.md`): the fallback's declaration against
-  CC₄₇'s true error, by the gate leaf's $V/6\pi$ (group leaves, quarters below 1/4, 1/4–1/2, 1/2–3/4
-  and 3/4–1; 11, 16, 15 and 14 of 25 resolved). The pair's ratio to the true error has median 0.72,
-  0.65, 0.60 and 3.17, and is below 1 on 8, 12, 11 and 5 leaves; the true error exceeds the
-  declaration on 3, 11, 7 and 5 of 25. So the overstatement that was this issue's reason to raise the
-  threshold shows only in the top quarter, and below it the pair understates as often as not. The
-  threshold stays 07d's.
-
-  **07d written (2026-11-21)** (Decisions, **07d**; [`07d-six-pi-gate-and-cc-estimate.md`](07d-six-pi-gate-and-cc-estimate.md)): the threshold is chosen in §2.4
-  after the noise (§2.2) and the estimate (§2.3) are measured, each route scored on leaves in bands of
-  $V$ from below $6\pi$ to $20\pi$, solved both ways. The user: *"Yes, write 07d on that scope"*.
-
 - **[07-equal-momenta-difference-group-beats-at-zero-frequency]** *(opened 2026-11-08 by the
   orchestrator on the user's word, from 07's Part B stop 1)* — where $G$ is smooth and $T_q$, $T_r$
   oscillate, the source splits into groups with phases $\theta_q \pm \theta_r$. On $q = r$ the
@@ -1464,31 +1283,34 @@ regions harder.
   $V_P$ is the better value, with `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]`. The user: *"Go
   with V93T10, and put the blind spot in 08"*.
 
-- **[07c-chase-stop-acts-on-unreferenced-analytic-calls]** *(opened 2026-11-20 by the orchestrator on
-  the user's word, from 07c's census agent's `issues.md` item 1 and the Mac Studio review's observation
-  1)* — 07c's chase stop acts mostly on analytic calls and on Levin leaves, beyond the basis its
-  constants were chosen on, where almost nothing is referenced.
-  - **Where seen** (07c's census, `docs/levin-phase-floor/07c/census/out/scores/summary.json`). The stop
-    acts in 82,172 of 289,482 calls, 57,659 of them analytic (429,832 stopped Levin leaves in them).
-    Of the 977,289 stopped leaves, 630,595 are Levin leaves, mostly at depths 3–4, 413,499 of those
-    untrusted.
-  - **The basis did not reach it.** 07c §9.3 chose $C = 4$ and the limit 6 on D1's group-call chase,
-    where a Levin leaf was rarely at the noise level (2,460 of 15,445) and the analytic calls had no
-    chase in the sample.
-  - **What is known:** no analytic call is unconverged, and every referenced analytic call is honest;
-    but those are only 07b's R2 (21 analytic) and R3's.
+  **Evidence added (2026-11-30), from 07d's Part C** (Decisions, **07d Part C**; `VERIFICATION.md` §7d.5;
+  `docs/levin-phase-floor/07d/refs7/` and `diag5/`). **The blind spot at census scale.** Seven census
+  calls moved past the sum of 07c's and 07d's abserrs; references (refs7) decide all seven. 07d
+  understates on five, each converged at both codes and honest at 07c: `h-1e-8-0-33853` #4 (4.18),
+  `h-1e-8-3-37337` #1 (2.99), `h-1e-8-0-12591` #5 (2.87), `h-1e-7-0-12977` #3 (2.35) and
+  `h-1e-8-0-33699` #4 (1.68). 07c understates on `h-1e-8-3-13905` #2 and #3 (3.79), where 07d is honest.
+  diag5 replayed the six at both codes and referenced all 841 returned leaves:
+  - **On each, one trusted coarse Levin leaf carries the call's error:** depth 1–4, $V/\pi$ 58–344, 79–137
+    amplitude-table knots inside, $r$ 0.03–0.20, true error 2.6–15× its $D$, a share 0.967–1.004. Its
+    solve, halves and quarters carry errors of one size and mostly one sign, so $\delta_1$ and $\delta_2$
+    are 10–15× smaller than the shared error. Every Levin sub-solve involved is bit-identical at the two
+    codes; 07c's tree covers the same span with 5–22 leaves at depths 3–10. The control is the mirror
+    image: 07c's leaf over 178 knots, 9.9×.
+  - **The code changes which calls expose it,** not the leaf. On 33853, 12591 and 33699 07d's other
+    leaves meet the request before the leaf is bisected. On 37337 and 12977 the leaf's last quarter
+    ($V = 9.20\pi$, $9.95\pi$) now goes to ${\rm CC}_{93}$, which is accurate, and the check trusts the
+    leaf that 07c's inaccurate Levin quarter made it refuse. Part A′'s addendum saw this at $12\pi$, and
+    07d §9.4.5 said $10\pi$ did not reproduce it; the census shows it does.
+  - **The knots, a correlation:** all 7 Levin leaves that understate on these calls, across both codes,
+    hold 60 or more knots; none of 249 with fewer than 20 does. No solve split at the knots was run.
+  - **Not closed:** the full per-leaf sum on 37337, 12977 and the control, whose leaves of $V/\pi$
+    $10^3$–$1.6\times10^8$ v4 cannot reference (`[07d-v4-cannot-reference-high-v-levin-leaves]`).
 
-  **Impact:** unknown; a stopped leaf declares as the tree would at `depth_max`, and that declaration
-  is scored on analytic calls only through a few dozen references.
-
-  **Next step:** a reference sample of analytic calls the stop acts in, stratified by the carrying
-  stopped leaf's route, trust and share of the call's abserr. Not assigned. The user: *"Yes, those
-  rulings stand"*.
-
-  **Assigned (2026-11-21): prompt 07d** (Decisions, **07d**; [`07d-six-pi-gate-and-cc-estimate.md`](07d-six-pi-gate-and-cc-estimate.md) §2.6, (Ra)): about 30
-  analytic calls the stop acts in, stratified as above, scored at 07c's code and under every variant.
-  Many stopped leaves are Clenshaw–Curtis leaves, whose declaration is 07d's estimate. The user:
-  *"Yes, write 07d on that scope"*.
+  diag5's proposed `[07d-levin-trust-blind-to-shared-error]` and `[07d-cc-quarter-flips-levin-trust]` are
+  this issue and are folded into it. **For 08,** besides the fix: count the census calls (07d's census,
+  08's "before") that carry a trusted Levin leaf over a knot-dense span, from the census records, and score
+  any fix on these six calls and R2-28. 07d's code is not reverted: the same change corrects the control
+  and 172 unconverged calls. The user: *"Yes, those rulings can stand"*.
 
 - **[07c-stopped-leaf-declaration-overstates]** *(opened 2026-11-20 by the orchestrator on the user's
   word, from 07c's census agent's `issues.md` item 2, the Mac Studio review's observation 2 and 07c's
@@ -1514,6 +1336,11 @@ regions harder.
   costs accuracy claims and `converged`, not honesty, so it does not come before 08's measurements.
   07d reports what its estimate does to stopped Clenshaw–Curtis leaves (its §2.7 table 5) and does not
   fix it. The user: *"Yes, write 07d on that scope"*.
+
+  **Evidence added (2026-11-30), from 07d's census** (`docs/levin-phase-floor/07d/review/final/newly_unconverged.md`):
+  `h-1e-8-1-11248` #4 (G+q−r) is converged at 07c and unconverged at 07d at 5.46× its request, its abserr
+  carried 0.899 by one chase-stopped trusted Clenshaw–Curtis leaf at depth 9 declaring
+  $\max(\text{residual}, \delta_1)/(1-r)$ with $r = 0.99974$, 4.9× the request on its own.
 
 - **[07c-integrand-noise-above-the-cc-floor]** *(opened 2026-11-20 by the orchestrator on the user's
   word, from 07c's Part A `issues.md` items 1 and 3 and its Part B log, Observations 2)* — the
@@ -1556,6 +1383,28 @@ regions harder.
   07d's fix adds a noise term, $4 s_{\rm own}$, read from the leaf's own Chebyshev coefficients. A
   declared phase error for group calls, from the composition that forms `theta_mod_2pi`, is not in it.
   This issue closes or narrows in 07d's records commit.
+
+  **Narrowed 2026-11-30 by prompt 07d** (Decisions, **07d Part C**; `VERIFICATION.md` §7d). V93T10, code
+  `2e6fee05`, adds $4 s_{\rm own}$ to the Clenshaw–Curtis estimate and to both floors, $s_{\rm own}$ read
+  from the leaf's own Chebyshev coefficients (`standardChop`'s plateau, or the last 8 where it finds none).
+  In 07d's census (`levin-phase-floor-07d-census-20261125T131837`) the declarations are honest where
+  referenced (Z4 432 scorings, converged and dishonest only R2-28, which is not this issue's; Z6 24 of 24;
+  diag5: 160 of 163 Clenshaw–Curtis leaves bounded on six calls, the 80 route-changed ones all), and the
+  noise term sets the declaration on 84.8 % of 13,698,101 Clenshaw–Curtis solves. **What remains:**
+  - **the sampled term overstates:** acted group calls' abserr is median 1.02× 07c's, p99 41×, maximum
+    57,180× (`h-1e-7-2-33388` #0); 38 calls above 1,000×. It reads whatever stops the coefficients
+    decaying, structure across table knots or a truncation tail where there is no plateau, as well as
+    noise (Part A's item 5; Part B's log, Observations 6);
+  - **it costs convergence:** six group calls newly unconverged in the census have every leaf
+    floor-limited under it (`0-14051` #6 at both rtols; at `1e-8`, `0-14312` #5, `0-12660` #0,
+    `0-12858` #0 and `0-33925` #0; declarations on
+    unchanged Clenshaw–Curtis intervals up 3.5–8.5×; `docs/levin-phase-floor/07d/review/final/newly_unconverged.md`);
+  - **the declared phase error** for group calls, from the composition that forms `theta_mod_2pi`, which
+    the sampled term stands in for, is not written.
+
+  **Next step:** a declared phase error for group calls, measured against the scatter (Part A's
+  `d_n.md`), to replace or bound the sampled term; then the overstatement and the six calls re-scored.
+  Not assigned. The user: *"Yes, those rulings can stand"*.
 
 - **[07d-levin-own-declaration-understates-below-20pi]** *(opened 2026-11-24 by the orchestrator on
   the user's word, from 07d's Part A `issues.md` item 1)* — the Levin route's own declaration, before
@@ -1687,6 +1536,23 @@ regions harder.
 
   **Next step:** this campaign, for the reference rule any re-run uses: settle on a stricter rule where
   $\hat\sigma$ is large, and cross-check with a second rule. Not assigned.
+
+- **[07d-v4-cannot-reference-high-v-levin-leaves]** *(opened 2026-11-30 by the orchestrator on the
+  user's word, from 07d's diag5 `log.md`, proposed issue 3)* — Part A′'s leaf reference v4, and its
+  48-point Gauss–Legendre rule, cannot reference a Levin leaf whose phase variation is large: their
+  stated error exceeds the call's error.
+  - **Where seen** (`docs/levin-phase-floor/07d/diag5/`). On `h-1e-8-3-37337` #1, `h-1e-7-0-12977` #3
+    and `h-1e-8-3-13905` #2, leaves of $V/\pi$ $10^3$ to $1.6\times10^8$, identical at 07c and 07d,
+    carry stated reference errors up to $4\times10^{-23}$, far above the calls' errors. So the sum of
+    leaf errors cannot be checked against the call's there; only the leaves that differ between the
+    codes can.
+
+  **Impact:** no verdict is wrong; a leaf-level account of a call with high-$V$ leaves is incomplete.
+
+  **Next step:** a per-leaf reference by `tools.filon_reference` (Route A or B, as Part A′'s
+  addendum's A.3 used per call), whose cost does not grow with $V$ as panel rules do; with
+  `[07d-route-a-qawo-cost-scales-with-k-and-span]` for Route A. Not assigned. The user: *"Yes, those
+  rulings can stand"*.
 
 - **[07d-levin-declaration-at-making-understates-on-knotted-leaves]** *(opened 2026-11-24 by the
   orchestrator on the user's word, from 07d's Part A′ `issues.md` item 6)* — on the visited band, the
@@ -1869,6 +1735,244 @@ regions harder.
 01 confirms whether it reaches A3 v2, and narrows it there.
 
 ## 4. Resolved issues
+
+- **[07-c2-gate-threshold-was-never-measured]** *(opened 2026-11-08 by the orchestrator on the
+  user's word, from 07's Part B stop 1)* — the C2 gate sends a region whose phase span is below
+  `SIX_PI` to the Clenshaw–Curtis pair, and the Levin solve takes the rest. $6\pi$ predates the
+  campaigns (the original code sent such a region to `scipy.quad`); the user: *"This was never
+  measured; I just made it up by guessing a value that wouldn't be "too" oscillatory that CC doesn't
+  handle it, but also wouldn't require refinement down to a single 2pi phase change. In reality I
+  expect CC can handle more than 3 oscillation cycles."*
+  - **What is known.** The 2026-09 audit (`docs/adaptive-levin-audit-2026-09.md` §2.2, at the order
+    then in use) measured the fine rule accurate to $3\times10^{-14}$ at $6\pi$ and $3\times10^{-9}$
+    at $10\pi$, and said the threshold "could also be raised". At order 16 CC₃₁'s true error at
+    $6\pi$ is $5.4\times10^{-17}$ against an estimate $|{\rm CC}_{31} - {\rm CC}_{16}|$ of
+    $2.7\times10^{-6}$ (`[06d-cc-nested-estimate-measures-the-coarse-rule]`). So above the gate it is
+    the estimate, not the rule, that forces refinement.
+  - **Below the gate** the Levin solve is badly conditioned on weakly oscillatory regions, and its
+    eq. (151) floor grows as $1/G_0$; lowering the threshold is not free either.
+  - Related: `[03-fallback-cost-on-difference-groups]` (levin-refactor) names raising `SIX_PI` as
+    the lever on the gate's cost.
+  - **Narrowed 2026-11-08** (07 §10's code `adffa21b`, its log's O9; added on the user's word:
+    *"Yes, please add O9 to the 6pi gate issue."*): **the gate's span estimate is not the phase's
+    total variation.** The gate takes $\overline{|\theta'|}$ on a region's 16 Chebyshev nodes times
+    its width. The nodes crowd towards the ends, so where $|\theta'|$ is largest at the ends the
+    estimate runs high. On test 13 (b), $\theta = 35(x - x_0)^2$ on $[0, 1]$, the root leaf reads
+    23.69 against a true $V = 18.475$ (0.98 of $6\pi$). So a phase that Rule A leaves unlocated,
+    being below $6\pi$ by the scan's estimate, can still reach the Levin solve. There the nodal
+    guard caught its root, as §10 intends; it would miss a pair of sign changes between two
+    adjacent nodes of such a region. No production phase is known to fall in that band. A
+    measurement of the gate should take its estimate with it: what it reads against the true
+    variation, and whether the gate should use the scan's estimate where location has one.
+
+  **Impact:** cost, as far as is known: the Clenshaw–Curtis estimate is conservative and the Levin
+  side carries its floor, so neither side is known to be dishonest. Rule A (07 §10) is tied to the
+  constant by name, so it follows any change.
+
+  **Next step:** after 07, on the user's word (*"We'll deal with this afterwards"*): measure, on
+  production calls, CC₃₁'s true error and its estimate against phase span, and the Levin solve's
+  error and floor against it, with a sharper Clenshaw–Curtis estimate as one option; then choose
+  the threshold.
+
+  **Narrowed 2026-11-10** (07's Part B; added on the user's word, *"I think so"*): **O9 occurs in
+  production.**
+  - **R29** (`docs/levin-phase-floor/07/rehearsal/r29/`): 4 analytic `2pt5` J4 and Y4 blocks, at
+    $(3.162\times10^5)^3$, $z = 1.329\times10^9$, and $(10^6)^3$, $z = 4.018\times10^9$. Rule A skips
+    the phase ($V$ = 15.113 and 15.896), while the gate's estimate on the root leaf reads 19.160 and
+    20.196, so the root leaf goes to the Levin solve and the nodal guard catches its root. All three
+    stores are honest on all four against references with stated errors at least 1,990× below every
+    abserr (at most $6.2\times10^{-4}$ of abserr); R29's J4 declarations are 19× and 11× R27's.
+  - **07's census** (`docs/levin-phase-floor/07/census/`, `VERIFICATION.md` §7.4): 28 guarded
+    analytic calls, J4 and Y4 in 7 rows at both rtols, $V$ 15.60–18.58; each guard caught one leaf,
+    which was bisected, and all 28 converged. A further 154 analytic calls at `1e-7` have a skipped
+    phase and a scan sign change that the gate routed to Clenshaw–Curtis, unguarded.
+
+  **Assigned (2026-11-10): prompt 07a**, for O9 (Decisions, **07 results**): one consistent estimate
+  of a phase's variation for the gate and Rule A. The user: *"I agree we fix the early roundoff stop
+  and the O9 problem. These are issues where the problem and the fix are both clear."* Whether $6\pi$
+  itself is right stays in this issue, for 07a's writing to settle or pass on.
+
+  **Evidence added 2026-11-12** (07a's Part B, the LiouvilleGreen draws under O9's $V$; on the
+  user's word, *"Option 1, and record the 6π finding on that issue"*): **once the gate reads the
+  true variation, $6\pi$ looks high for Clenshaw–Curtis at tight tolerances.** Three calls inside
+  passing tests go from converged to unconverged at rtol $10^{-10}$, with no window. In each, one
+  region whose $V$ is just below $6\pi$ goes to Clenshaw–Curtis, where 07's estimate sent it to the
+  Levin solve, and Clenshaw–Curtis's floor sums above the request:
+  - seed 3 `test_YJJ` call 4, region [1.76079, 2.16501]: $V$ 18.832, estimate 18.914; regions
+    11 → 42; abserr $5.38\times10^{-13}$ → $1.39\times10^{-12}$;
+  - seed 8 `test_JJJ` call 4, [1.0055, 1.83755]: $V$ 18.725, estimate 19.065; 17 → 45;
+    $2.41\times10^{-12}$ → $4.64\times10^{-12}$;
+  - seed 17 `test_JJJ` call 11, [2.75185, 3.14675]: $V$ 18.816, estimate 18.892; 9 → 27;
+    $1.04\times10^{-12}$ → $5.67\times10^{-12}$.
+
+  Each value moves by at most $8.1\times10^{-3}$ of the parent's abserr; nothing is dishonest. Records:
+  `docs/levin-phase-floor/07a/code/out/lg_draws_changes.txt` (07a §10.4). 07a's census lists every
+  such call in production (its §6, descriptive).
+
+  **Narrowed (2026-11-13) by 07a's Part C** (on the user's word: *"Yes to 1–4; keep R29 for now;
+  make the records commit."*). **O9 is fixed and leaves this issue:** with $V$ from the raw phase,
+  W3 (every phase with something to locate is located) and W5 (no Clenshaw–Curtis region with a
+  half sent to Levin, no gated solve taking the node-partition sum, no guarded region) hold over
+  the whole census, and R29's four guarded blocks locate and guard nothing in R30 (S4). What stays
+  is whether $6\pi$ is right. The census's evidence (`docs/levin-phase-floor/07a/census/`,
+  `VERIFICATION.md` §7a):
+  - **Every changed gate decision went to Clenshaw–Curtis:** 10,014 solves, 07's estimate over $V$
+    1.00001–2.29; and every changed LU decision to least squares, 14,545 solves. No call lost
+    convergence for it: §10.4's list is empty, and no `converged` flag changed anywhere. The
+    smallest unchanged-route margin to $6\pi$ is $4.8\times10^{-8}$ rad (a trust-check quarter of
+    `*-1-14543`), to $20\pi$ $3.0\times10^{-4}$.
+  - **`1-34599`** (`G+q-r` and `G-q+r`, both rtols): at 07, a converged call with no window was
+    4.03× its declared error from the reference. Its Levin solve on a region with $V$ just under
+    $6\pi$, which 07's estimate sent to Levin, goes to Clenshaw–Curtis at 07a (regions 6 → 16 and
+    17), and 07a is honest at 0.020 and 0.015 (references by 07's V4 method, the readings' spread
+    at most $1.3\times10^{-6}$ of the abserr; `census/out/refs/report.md`). So **a Levin solve just
+    below $6\pi$ was dishonest**, and regions just above $6\pi$ still go to Levin.
+  - **How many own-class calls are like it is not measured:** 5,314 own-class calls moved, with no
+    reference beyond `1-34599`.
+
+  **Next step**, revised: the measurement above, now on the true variation, includes the Levin
+  solve's honesty just above $6\pi$, and references for a sample of own-class calls whose route
+  changed.
+
+  **Evidence added 2026-11-18** (07b; Decisions, **07b Part C**).
+  - Part A's references for three own-class calls whose route changed at 07a (`1-35188` g0,
+    `2-21454` a3, `3-1011` a18; R3-own, both rtols) are honest at 07a and at 07b, at most 0.033 of
+    abserr. `1-34599` is honest at 07b (0.019 at `1e-7`, 0.014 at `1e-8`).
+  - **The gate meets the chase.** Of (f)'s 4,374 depth-20 leaves, 3,961 are the gate's
+    Clenshaw–Curtis leaves; in 4,009 of their bisections the leaf's estimate sat above its floor, so
+    the round-off exit was not considered (07b's Part A, X3). That estimate is CC₁₆'s error
+    (`[06d-cc-nested-estimate-measures-the-coarse-rule]`).
+  - Both pressures on $6\pi$ run through that estimate: above the gate it forces refinement where
+    CC₃₁ is accurate, and just below it at tight tolerances Clenshaw–Curtis's summed floor exceeds
+    the request (07a's three draw calls).
+
+  **Assigned (2026-11-18)**, on the user's option (a) (Decisions, **07b Part C**): a sharper
+  Clenshaw–Curtis estimate to prompt **07c**, as a candidate fix for
+  `[07b-rate-range-rule-chases-noise-leaves-beyond-the-window-stop]`; the threshold itself to a
+  prompt **07d**, after 07c and before 08: Clenshaw–Curtis's true error and estimate, and the Levin
+  solve's error and honesty, against the true phase variation on production calls, with references
+  for a sample of own-class calls whose route changed. The user: *"Go with (a); make the records
+  commit, then write 07c"*.
+
+  **Narrowed 2026-11-20 by prompt 07c** (Decisions, **07c Part C**; Part A's D2,
+  `docs/levin-phase-floor/07c/measurement/out/d2/d2_table.md`): the fallback's declaration against
+  CC₄₇'s true error, by the gate leaf's $V/6\pi$ (group leaves, quarters below 1/4, 1/4–1/2, 1/2–3/4
+  and 3/4–1; 11, 16, 15 and 14 of 25 resolved). The pair's ratio to the true error has median 0.72,
+  0.65, 0.60 and 3.17, and is below 1 on 8, 12, 11 and 5 leaves; the true error exceeds the
+  declaration on 3, 11, 7 and 5 of 25. So the overstatement that was this issue's reason to raise the
+  threshold shows only in the top quarter, and below it the pair understates as often as not. The
+  threshold stays 07d's.
+
+  **07d written (2026-11-21)** (Decisions, **07d**; [`07d-six-pi-gate-and-cc-estimate.md`](07d-six-pi-gate-and-cc-estimate.md)): the threshold is chosen in §2.4
+  after the noise (§2.2) and the estimate (§2.3) are measured, each route scored on leaves in bands of
+  $V$ from below $6\pi$ to $20\pi$, solved both ways. The user: *"Yes, write 07d on that scope"*.
+
+  **Closed 2026-11-30 by prompt 07d** (Decisions, **07d Part C**; `VERIFICATION.md` §7d). The threshold
+  was measured (Part A's D-T; Part A′'s table 4 at $6$–$12\pi$, no understating leaf at $10\pi$ on either
+  side for either call kind) and chosen: `CC_GATE_PHASE_VARIATION` $= 10\pi$, code `2e6fee05`. In 07d's
+  census Z5 holds at $10\pi$ (no gated solve with a Levin half, no unforced partition, no guarded region),
+  2,343,980 regions in 194,400 calls change route Levin → Clenshaw–Curtis, and the 80 route-changed
+  Clenshaw–Curtis leaves of diag5's six calls are all bounded. The gate's one adverse effect seen, an
+  accurate ${\rm CC}_{93}$ quarter letting the Levin trust check pass a leaf that hides a shared error, is
+  `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`'s. The user: *"Yes, those rulings can stand"*.
+
+- **[06d-cc-nested-estimate-measures-the-coarse-rule]** *(opened 2026-10-30 by the orchestrator,
+  from 07's leaf study)* — `_adaptive_levin_subregion_cc` returns CC₃₁'s value with
+  $|{\rm CC}_{31} - {\rm CC}_{16}|$ as its estimate, which is CC₁₆'s error.
+  - **Where seen.** At a $6\pi$ phase span CC₁₆'s error is $2.7\times10^{-6}$ against CC₃₁'s
+    $5.4\times10^{-17}$; at $3\pi$, $1.4\times10^{-10}$ against $3.4\times10^{-17}$. On 07's stuck
+    cases, leaves just under the gate declare $10^{-11}$–$10^{-10}$ against true errors near
+    $10^{-16}$ (`docs/levin-phase-floor/06e/investigations/07-leaves/out/tables.md`, the decomposition tables).
+
+  **Impact:** honest, and refined further than needed; reached mostly by leaves chased under the
+  $6\pi$ gate by the end-node offset, so 06e should make it rare. Not measured after 06e.
+
+  **Next step:** measure how often it binds after 06e and 07, before any remedy.
+
+  **Assigned (2026-11-18): prompt 07c** (Decisions, **07b Part C**), as a candidate fix for
+  `[07b-rate-range-rule-chases-noise-leaves-beyond-the-window-stop]`: most of that chase's depth-20
+  leaves are Clenshaw–Curtis leaves whose estimate sat above their floor (07b's Part A, X3). The
+  threshold it bears on is `[07-c2-gate-threshold-was-never-measured]`'s, assigned to 07d. The
+  user: *"Go with (a)"*.
+
+  **Narrowed 2026-11-20 by prompt 07c** (Decisions, **07c Part C**; `VERIFICATION.md` §7c; Part A's D2,
+  `docs/levin-phase-floor/07c/measurement/out/d2/d2_table.md`). The fix chosen, (S), includes no
+  sharper estimate, so the issue stays open with D2's measurement.
+  - **The pair is now CC₂₄/CC₄₇** at the order in use; the fallback declares
+    $\max(|{\rm CC}_{47} - {\rm CC}_{24}|, \text{floor})$.
+  - **It can understate, not only overstate.** On a stratified sample of the census's leaves (25 a
+    group stratum), the true error exceeds that declaration on 3–18 of 25: the gate's quarters by
+    $V/6\pi$ 3, 11, 7 and 5, the chase 5, window pieces 18.
+  - **No candidate bounds CC₄₇'s true error on every leaf:** minimum ratios to the true error the
+    pair 0.0199, a third nested rule 0.00408, the coefficient tails 0.199 (sum of four) and 0.118
+    (largest of four, doubled). On the 176 truncation-dominated chase leaves every candidate
+    understates (the pair's median 0.23).
+  - **And it still overstates near $6\pi$:** on 07c's test (b) two stopped Clenshaw–Curtis leaves
+    declare $2.1\times10^{-10}$ and $2.6\times10^{-10}$, their CC₂₄ error, against a call's true error
+    of $1.4\times10^{-14}$ (07c's Part B log, Observations 4).
+  - 06d's quoted $2.7\times10^{-6}$ against $5.4\times10^{-17}$ at $6\pi$ names no case in the records
+    (Part A's `issues.md` item 5); its own table reproduces.
+
+  **Next step:** an estimate that bounds CC₄₇'s error, with the noise in the integrand's samples
+  (`[07c-integrand-noise-above-the-cc-floor]`) taken into account. Not assigned.
+
+  **Assigned (2026-11-21): prompt 07d** (Decisions, **07d**; [`07d-six-pi-gate-and-cc-estimate.md`](07d-six-pi-gate-and-cc-estimate.md) §2.3), with the
+  threshold it bears on and the noise term. The threshold is chosen against this estimate on both sides
+  of it, so the estimate is fixed first. The user: *"Yes, write 07d on that scope"*.
+
+  **Evidence added (2026-11-24), from 07d's Part A and Part A′** (Part A `issues.md` item 2, Part A′
+  `issues.md` item 4; the user: *"I am happy with your proposed rulings, so open them in this
+  commit"*). The tree's declaration $\max(|{\rm CC}_{47}-{\rm CC}_{24}|, \text{floor})$ understates,
+  all on group leaves:
+  - on Part A's v3 reference, on 114 of 928 scored leaves: 68 by table knots and 46 by noise, 32 of
+    those window pieces (`docs/levin-phase-floor/07d/measurement/out/tables/d_e.md`);
+  - on Part A′'s v4, on 74 of 899: 55 by knots and 19 by an error common to ${\rm CC}_{24}$ and
+    ${\rm CC}_{47}$, every one still understating on the 48-point reference
+    (`docs/levin-phase-floor/07d/measurement-a2/out/tables/t2_de_v4.md`).
+
+  07d's fix, V93T10, replaces the declaration with pair93 on ${\rm CC}_{93}$. This issue closes or
+  narrows in 07d's records commit, as 07d's header says.
+
+  **Closed 2026-11-30 by prompt 07d** (Decisions, **07d Part C**; `VERIFICATION.md` §7d). The fallback
+  now returns ${\rm CC}_{93}$ and declares $\max(|{\rm CC}_{185}-{\rm CC}_{93}|, \text{floor}_{93}) +
+  4 s_{\rm own}$ (V93T10, code `2e6fee05`), an estimate of the returned rule against a finer one. Part
+  A′'s pair93 understated on no settled leaf. In 07d's census Z4 holds on 432 scorings (converged and
+  dishonest only R2-28, a Levin leaf's) and Z6 on 24 of 24; diag5 found 160 of 163 Clenshaw–Curtis
+  leaves bounded on its six calls, the worst route-changed one at 0.62. The overstatement the noise term
+  brings is `[07c-integrand-noise-above-the-cc-floor]`'s. The user: *"Yes, those rulings can stand"*.
+
+- **[07c-chase-stop-acts-on-unreferenced-analytic-calls]** *(opened 2026-11-20 by the orchestrator on
+  the user's word, from 07c's census agent's `issues.md` item 1 and the Mac Studio review's observation
+  1)* — 07c's chase stop acts mostly on analytic calls and on Levin leaves, beyond the basis its
+  constants were chosen on, where almost nothing is referenced.
+  - **Where seen** (07c's census, `docs/levin-phase-floor/07c/census/out/scores/summary.json`). The stop
+    acts in 82,172 of 289,482 calls, 57,659 of them analytic (429,832 stopped Levin leaves in them).
+    Of the 977,289 stopped leaves, 630,595 are Levin leaves, mostly at depths 3–4, 413,499 of those
+    untrusted.
+  - **The basis did not reach it.** 07c §9.3 chose $C = 4$ and the limit 6 on D1's group-call chase,
+    where a Levin leaf was rarely at the noise level (2,460 of 15,445) and the analytic calls had no
+    chase in the sample.
+  - **What is known:** no analytic call is unconverged, and every referenced analytic call is honest;
+    but those are only 07b's R2 (21 analytic) and R3's.
+
+  **Impact:** unknown; a stopped leaf declares as the tree would at `depth_max`, and that declaration
+  is scored on analytic calls only through a few dozen references.
+
+  **Next step:** a reference sample of analytic calls the stop acts in, stratified by the carrying
+  stopped leaf's route, trust and share of the call's abserr. Not assigned. The user: *"Yes, those
+  rulings stand"*.
+
+  **Assigned (2026-11-21): prompt 07d** (Decisions, **07d**; [`07d-six-pi-gate-and-cc-estimate.md`](07d-six-pi-gate-and-cc-estimate.md) §2.6, (Ra)): about 30
+  analytic calls the stop acts in, stratified as above, scored at 07c's code and under every variant.
+  Many stopped leaves are Clenshaw–Curtis leaves, whose declaration is 07d's estimate. The user:
+  *"Yes, write 07d on that scope"*.
+
+  **Closed 2026-11-30 by prompt 07d** (Decisions, **07d Part C**; `VERIFICATION.md` §7d), on its
+  condition in 07d's header: every referenced (Ra) analytic call the stop acts in is honest or
+  unconverged at 07c's code (Part A's table, 60 of 60 honest, largest 0.423) and in 07d's census (Z4 (c),
+  60 of 60 honest; with (Rt) 120 of 120, largest 0.888). 43 of the 46 (Ra) and (Rt) Route A readings rest
+  on FCC alone (`[07d-route-a-qawo-cost-scales-with-k-and-span]`). The user: *"Yes, those rulings can
+  stand"*.
 
 - **[07-roundoff-exit-assumes-bisection-cannot-help]** *(opened 2026-10-28 by the orchestrator,
   from 07's Part A stop 2)* — `_adaptive_levin` accepts a region as round-off-limited

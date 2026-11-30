@@ -1,0 +1,6946 @@
+{
+ "script_sha256": "d6a555683aea154aa801fb35a3283f75a272eb1cb27abb8b7fb2cf998e9d0931",
+ "inputs": {
+  "07d": [
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/final/extract_07d.jsonl",
+   "4515eb511192afe9f4826dc6741ebeab29f3d16aec86fb89870cf96bcdceef82"
+  ],
+  "07c": [
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/review/final/extract_07c.jsonl",
+   "df174c7f2d5659497e65040de6785e09847ea3fcd6ec9562cdb9ae6a40f165d1"
+  ],
+  "07b": [
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/review/final/extract_07b.jsonl",
+   "7654ed52183fc90b24f5abcdd5c788f87ec43910e0560bded1592bd65d79aa80"
+  ]
+ },
+ "unit_sets_equal": true,
+ "status_not_done_07d": [],
+ "z1_by_class": {
+  "1e-7 analytic": {
+   "acted": 76234,
+   "acted_equal_five": 31256,
+   "untouched": 31182,
+   "untouched_equal": 31182
+  },
+  "1e-7 group": {
+   "acted": 34751,
+   "acted_equal_five": 0,
+   "untouched": 2574,
+   "untouched_equal": 2574
+  },
+  "1e-8 analytic": {
+   "acted": 76234,
+   "acted_equal_five": 30976,
+   "untouched": 31182,
+   "untouched_equal": 31182
+  },
+  "1e-8 group": {
+   "acted": 34766,
+   "acted_equal_five": 0,
+   "untouched": 2559,
+   "untouched_equal": 2559
+  }
+ },
+ "z1_untouched_total": 67497,
+ "z1_untouched_differing": [],
+ "z1_rows_all_untouched": 4430,
+ "z1_rows_all_untouched_totals_equal": 4430,
+ "z1_rows_all_untouched_totals_differ": [],
+ "z1_holds": true,
+ "units_with_call_key_mismatch": [],
+ "calls_label_differs_from_07c": [],
+ "calls_missing_a_count": 0,
+ "cc_counts_by_class": {
+  "1e-7 analytic": {
+   "num_cc_solves": 541088,
+   "num_cc_solves calls>0": 76234,
+   "num_cc_gate_route_changes": 102904,
+   "num_cc_gate_route_changes calls>0": 65828,
+   "num_cc_noise_set": 44230,
+   "num_cc_noise_set calls>0": 31295,
+   "num_cc_resampled": 0,
+   "num_cc_resampled calls>0": 0,
+   "calls": 107416
+  },
+  "1e-7 group": {
+   "num_cc_solves": 6074535,
+   "num_cc_solves calls>0": 34751,
+   "num_cc_gate_route_changes": 1065166,
+   "num_cc_gate_route_changes calls>0": 31364,
+   "num_cc_noise_set": 5568906,
+   "num_cc_noise_set calls>0": 34751,
+   "num_cc_resampled": 0,
+   "num_cc_resampled calls>0": 0,
+   "calls": 37325
+  },
+  "1e-8 analytic": {
+   "num_cc_solves": 541088,
+   "num_cc_solves calls>0": 76234,
+   "num_cc_gate_route_changes": 102904,
+   "num_cc_gate_route_changes calls>0": 65828,
+   "num_cc_noise_set": 44230,
+   "num_cc_noise_set calls>0": 31295,
+   "num_cc_resampled": 0,
+   "num_cc_resampled calls>0": 0,
+   "calls": 107416
+  },
+  "1e-8 group": {
+   "num_cc_solves": 6541390,
+   "num_cc_solves calls>0": 34766,
+   "num_cc_gate_route_changes": 1073006,
+   "num_cc_gate_route_changes calls>0": 31380,
+   "num_cc_noise_set": 5953220,
+   "num_cc_noise_set calls>0": 34766,
+   "num_cc_resampled": 0,
+   "num_cc_resampled calls>0": 0,
+   "calls": 37325
+  }
+ },
+ "converged_transitions": {
+  "07c": {
+   "1e-7 analytic": {
+    "True->True": 107416
+   },
+   "1e-7 group": {
+    "True->True": 37242,
+    "False->True": 82,
+    "True->False": 1
+   },
+   "1e-8 analytic": {
+    "True->True": 107416
+   },
+   "1e-8 group": {
+    "True->True": 37220,
+    "False->False": 6,
+    "True->False": 9,
+    "False->True": 90
+   }
+  },
+  "07b": {
+   "1e-7 analytic": {
+    "True->True": 107416
+   },
+   "1e-7 group": {
+    "True->True": 37145,
+    "False->True": 179,
+    "True->False": 1
+   },
+   "1e-8 analytic": {
+    "True->True": 107416
+   },
+   "1e-8 group": {
+    "True->True": 37124,
+    "False->False": 6,
+    "True->False": 9,
+    "False->True": 186
+   }
+  }
+ },
+ "converged_lists": {
+  "07c newly_unconverged": [
+   [
+    "h-1e-8-0-12660",
+    [
+     "group",
+     0
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=5.2699e+05, z in (1.6391e+16, 5.406e+09), regime G, group G",
+    "0x1.40a82fc6595ebp-104",
+    "0x1.966e0223f62a4p-105",
+    "0x1.36462970f2641p-78",
+    {
+     "num_cc_solves": 753,
+     "num_cc_gate_route_changes": 1,
+     "num_cc_noise_set": 433,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-12720",
+    [
+     "group",
+     4
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.032e+05, z in (1.709e+09, 3.032e+05), regime Gqr, group G+q-r",
+    "0x1.c79ab48f7e0adp-108",
+    "0x1.c339904e01f55p-108",
+    "0x1.533fea49afe80p-81",
+    {
+     "num_cc_solves": 582,
+     "num_cc_gate_route_changes": 72,
+     "num_cc_noise_set": 479,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-12858",
+    [
+     "group",
+     0
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=19117, z in (1.6391e+16, 5.406e+09), regime G, group G",
+    "0x1.4224d5e42f076p-104",
+    "0x1.96e8b210d1ba7p-105",
+    "0x1.40a276b9d8692p-78",
+    {
+     "num_cc_solves": 737,
+     "num_cc_gate_route_changes": 1,
+     "num_cc_noise_set": 430,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-7-0-14051",
+    [
+     "group",
+     6
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=100.19, z in (1.709e+09, 100.19), regime Gqr, group G-q-r",
+    "0x1.94541d2514d9ep-109",
+    "0x1.a5f1844e6326ap-110",
+    "0x1.5b014f4a40400p-87",
+    {
+     "num_cc_solves": 1928,
+     "num_cc_gate_route_changes": 216,
+     "num_cc_noise_set": 1668,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-14051",
+    [
+     "group",
+     6
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=100.19, z in (1.709e+09, 100.19), regime Gqr, group G-q-r",
+    "0x1.943c4397b00fcp-109",
+    "0x1.a5f1844e6326ap-110",
+    "0x1.5b014f4a26800p-87",
+    {
+     "num_cc_solves": 1928,
+     "num_cc_gate_route_changes": 216,
+     "num_cc_noise_set": 1668,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-14312",
+    [
+     "group",
+     5
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=6.3166, z in (1.709e+09, 6.3166), regime Gqr, group G-q+r",
+    "0x1.a442295a431dfp-109",
+    "0x1.4e4f977cfef3ap-109",
+    "0x1.f2c9040daf040p-83",
+    {
+     "num_cc_solves": 3483,
+     "num_cc_gate_route_changes": 267,
+     "num_cc_noise_set": 2896,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-33925",
+    [
+     "group",
+     0
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.5249e+07, z in (1.6391e+16, 5.406e+09), regime G, group G",
+    "0x1.402e9f21abdbfp-104",
+    "0x1.6aff1deb4120fp-105",
+    "-0x1.1f4cdfd1e1d0fp-78",
+    {
+     "num_cc_solves": 757,
+     "num_cc_gate_route_changes": 1,
+     "num_cc_noise_set": 433,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-1-10926",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=6.9604e+08, z in (5.406e+09, 6.9604e+08), regime Gqr, group G-q-r",
+    "0x1.af719e3178509p-112",
+    "0x1.730db92e5c56fp-112",
+    "0x1.41574b3009ca0p-85",
+    {
+     "num_cc_solves": 162,
+     "num_cc_gate_route_changes": 28,
+     "num_cc_noise_set": 159,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-1-11248",
+    [
+     "group",
+     4
+    ],
+    "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=4.3885e+07, z in (1.709e+09, 4.3885e+07), regime Gqr, group G+q-r",
+    "0x1.a4db88e3ff98dp-109",
+    "0x1.1d006e0b18763p-111",
+    "0x1.201712996ff2cp-85",
+    {
+     "num_cc_solves": 1891,
+     "num_cc_gate_route_changes": 222,
+     "num_cc_noise_set": 1618,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-3-38017",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=8.3275, z in (1.6711e+10, 8.3275), regime Gqr, group G-q-r",
+    "0x1.9c29b179e1bd6p-109",
+    "0x1.929b522be443bp-109",
+    "-0x1.33044cf5e8a1cp-82",
+    {
+     "num_cc_solves": 370,
+     "num_cc_gate_route_changes": 51,
+     "num_cc_noise_set": 337,
+     "num_cc_resampled": 0
+    }
+   ]
+  ],
+  "07c newly_converged": [
+   [
+    "h-1e-7-0-12780",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.3232e+05, z in (1.709e+09, 1.3232e+05), regime Gqr, group G+q+r",
+    81,
+    14,
+    106,
+    20
+   ],
+   [
+    "h-1e-8-0-12780",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.3232e+05, z in (1.709e+09, 1.3232e+05), regime Gqr, group G+q+r",
+    84,
+    14,
+    114,
+    20
+   ],
+   [
+    "h-1e-7-0-13772",
+    [
+     "group",
+     1
+    ],
+    "k=3.14e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G+q+r",
+    76,
+    16,
+    125,
+    20
+   ],
+   [
+    "h-1e-8-0-13772",
+    [
+     "group",
+     1
+    ],
+    "k=3.14e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G+q+r",
+    76,
+    16,
+    125,
+    20
+   ],
+   [
+    "h-1e-7-0-14277",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G+q-r",
+    56,
+    13,
+    76,
+    20
+   ],
+   [
+    "h-1e-7-0-14277",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G-q+r",
+    56,
+    13,
+    76,
+    20
+   ],
+   [
+    "h-1e-8-0-14277",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G+q-r",
+    62,
+    13,
+    78,
+    20
+   ],
+   [
+    "h-1e-8-0-14277",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G-q+r",
+    62,
+    13,
+    78,
+    20
+   ],
+   [
+    "h-1e-7-0-14381",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3.09e+06/Mpc, r=3.05e+07/Mpc @ z_response=0.30208, z in (5.2861e+10, 0.30208), regime Gqr, group G+q-r",
+    143,
+    15,
+    159,
+    20
+   ],
+   [
+    "h-1e-8-0-14381",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3.09e+06/Mpc, r=3.05e+07/Mpc @ z_response=0.30208, z in (5.2861e+10, 0.30208), regime Gqr, group G+q-r",
+    144,
+    15,
+    160,
+    20
+   ],
+   [
+    "h-1e-7-0-1867",
+    [
+     "group",
+     4
+    ],
+    "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=1205.3, z in (5.406e+09, 1205.3), regime Gqr, group G-q-r",
+    100,
+    14,
+    130,
+    20
+   ],
+   [
+    "h-1e-8-0-1867",
+    [
+     "group",
+     4
+    ],
+    "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=1205.3, z in (5.406e+09, 1205.3), regime Gqr, group G-q-r",
+    106,
+    14,
+    149,
+    20
+   ],
+   [
+    "h-1e-8-0-1891",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=2761.8, z in (1.709e+09, 2761.8), regime Gqr, group G+q+r",
+    117,
+    12,
+    149,
+    20
+   ],
+   [
+    "h-1e-7-0-1965",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.7e+06/Mpc, r=3.05e+07/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    122,
+    13,
+    256,
+    20
+   ],
+   [
+    "h-1e-8-0-1965",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.7e+06/Mpc, r=3.05e+07/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    121,
+    13,
+    255,
+    20
+   ],
+   [
+    "h-1e-7-0-1966",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.7e+06/Mpc, r=3.05e+07/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G-q+r",
+    70,
+    13,
+    117,
+    20
+   ],
+   [
+    "h-1e-8-0-1966",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.7e+06/Mpc, r=3.05e+07/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G-q+r",
+    70,
+    13,
+    117,
+    20
+   ],
+   [
+    "h-1e-7-0-2008",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    94,
+    15,
+    183,
+    20
+   ],
+   [
+    "h-1e-7-0-2008",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    94,
+    15,
+    183,
+    20
+   ],
+   [
+    "h-1e-8-0-2008",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    99,
+    15,
+    183,
+    20
+   ],
+   [
+    "h-1e-8-0-2008",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    99,
+    15,
+    183,
+    20
+   ],
+   [
+    "h-1e-7-0-2272",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G+q-r",
+    60,
+    12,
+    79,
+    20
+   ],
+   [
+    "h-1e-7-0-2272",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G-q+r",
+    60,
+    12,
+    79,
+    20
+   ],
+   [
+    "h-1e-8-0-2272",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G+q-r",
+    56,
+    12,
+    75,
+    20
+   ],
+   [
+    "h-1e-8-0-2272",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G-q+r",
+    56,
+    12,
+    75,
+    20
+   ],
+   [
+    "h-1e-7-0-2309",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G+q-r",
+    97,
+    13,
+    118,
+    20
+   ],
+   [
+    "h-1e-7-0-2309",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q+r",
+    97,
+    13,
+    118,
+    20
+   ],
+   [
+    "h-1e-8-0-2309",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G+q-r",
+    95,
+    13,
+    116,
+    20
+   ],
+   [
+    "h-1e-8-0-2309",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q+r",
+    95,
+    13,
+    116,
+    20
+   ],
+   [
+    "h-1e-7-0-33995",
+    [
+     "group",
+     5
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=4.809e+06, z in (1.709e+09, 4.809e+06), regime Gqr, group G-q+r",
+    166,
+    11,
+    239,
+    13
+   ],
+   [
+    "h-1e-7-0-38451",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G+q-r",
+    105,
+    13,
+    175,
+    20
+   ],
+   [
+    "h-1e-7-0-38451",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G-q+r",
+    105,
+    13,
+    175,
+    20
+   ],
+   [
+    "h-1e-8-0-38451",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G+q-r",
+    102,
+    13,
+    172,
+    20
+   ],
+   [
+    "h-1e-8-0-38451",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G-q+r",
+    102,
+    13,
+    172,
+    20
+   ],
+   [
+    "h-1e-7-0-38454",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G+q+r",
+    81,
+    12,
+    110,
+    20
+   ],
+   [
+    "h-1e-8-0-38454",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G+q+r",
+    92,
+    12,
+    127,
+    20
+   ],
+   [
+    "h-1e-7-0-38999",
+    [
+     "group",
+     1
+    ],
+    "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.1, z in (1.6711e+10, 0.1), regime Gqr, group G+q+r",
+    150,
+    19,
+    238,
+    20
+   ],
+   [
+    "h-1e-8-0-38999",
+    [
+     "group",
+     1
+    ],
+    "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.1, z in (1.6711e+10, 0.1), regime Gqr, group G+q+r",
+    159,
+    19,
+    245,
+    20
+   ],
+   [
+    "h-1e-7-1-11117",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.0377e+08, z in (5.169e+11, 3.0377e+08), regime Gqr, group G+q+r",
+    103,
+    13,
+    123,
+    20
+   ],
+   [
+    "h-1e-8-1-11117",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.0377e+08, z in (5.169e+11, 3.0377e+08), regime Gqr, group G+q+r",
+    103,
+    13,
+    123,
+    20
+   ],
+   [
+    "h-1e-7-1-11221",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=4.809e+06, z in (5.1721e+12, 4.809e+06), regime Gqr, group G+q-r",
+    90,
+    14,
+    78,
+    20
+   ],
+   [
+    "h-1e-7-1-11221",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=4.809e+06, z in (5.1721e+12, 4.809e+06), regime Gqr, group G-q+r",
+    90,
+    14,
+    78,
+    20
+   ],
+   [
+    "h-1e-8-1-11221",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=4.809e+06, z in (5.1721e+12, 4.809e+06), regime Gqr, group G+q-r",
+    90,
+    14,
+    78,
+    20
+   ],
+   [
+    "h-1e-8-1-11221",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=4.809e+06, z in (5.1721e+12, 4.809e+06), regime Gqr, group G-q+r",
+    90,
+    14,
+    78,
+    20
+   ],
+   [
+    "h-1e-7-1-11282",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.1019e+07, z in (1.6721e+11, 1.1019e+07), regime Gqr, group G+q-r",
+    84,
+    12,
+    105,
+    20
+   ],
+   [
+    "h-1e-7-1-11282",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.1019e+07, z in (1.6721e+11, 1.1019e+07), regime Gqr, group G-q+r",
+    84,
+    12,
+    105,
+    20
+   ],
+   [
+    "h-1e-8-1-11282",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.1019e+07, z in (1.6721e+11, 1.1019e+07), regime Gqr, group G+q-r",
+    84,
+    12,
+    105,
+    20
+   ],
+   [
+    "h-1e-8-1-11282",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.1019e+07, z in (1.6721e+11, 1.1019e+07), regime Gqr, group G-q+r",
+    84,
+    12,
+    105,
+    20
+   ],
+   [
+    "h-1e-8-1-14233",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.30208, z in (1.6711e+10, 0.30208), regime Gqr, group G+q+r",
+    118,
+    16,
+    145,
+    20
+   ],
+   [
+    "h-1e-7-1-14235",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=6.3166, z in (5.169e+11, 6.3166), regime Gqr, group G+q+r",
+    129,
+    15,
+    157,
+    20
+   ],
+   [
+    "h-1e-8-1-14235",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=6.3166, z in (5.169e+11, 6.3166), regime Gqr, group G+q+r",
+    125,
+    15,
+    153,
+    20
+   ],
+   [
+    "h-1e-8-1-1750",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=526.01, z in (1.6711e+10, 526.01), regime Gqr, group G+q+r",
+    117,
+    14,
+    181,
+    20
+   ],
+   [
+    "h-1e-7-1-2136",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=3.6343, z in (5.2861e+10, 3.6343), regime Gqr, group G+q+r",
+    120,
+    14,
+    160,
+    20
+   ],
+   [
+    "h-1e-8-1-2136",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=3.6343, z in (5.2861e+10, 3.6343), regime Gqr, group G+q+r",
+    118,
+    14,
+    158,
+    20
+   ],
+   [
+    "h-1e-7-1-2160",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.30208, z in (5.2861e+10, 0.30208), regime Gqr, group G+q+r",
+    110,
+    13,
+    154,
+    20
+   ],
+   [
+    "h-1e-8-1-2160",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.30208, z in (5.2861e+10, 0.30208), regime Gqr, group G+q+r",
+    109,
+    13,
+    153,
+    20
+   ],
+   [
+    "h-1e-8-1-2229",
+    [
+     "group",
+     4
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=2.091, z in (5.406e+09, 2.091), regime Gqr, group G+q-r",
+    104,
+    14,
+    135,
+    16
+   ],
+   [
+    "h-1e-7-1-34611",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q-r",
+    62,
+    13,
+    102,
+    20
+   ],
+   [
+    "h-1e-7-1-34611",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    62,
+    13,
+    102,
+    20
+   ],
+   [
+    "h-1e-8-1-34611",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q-r",
+    67,
+    13,
+    117,
+    20
+   ],
+   [
+    "h-1e-8-1-34611",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    67,
+    13,
+    117,
+    20
+   ],
+   [
+    "h-1e-7-1-35176",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G-q-r",
+    79,
+    11,
+    157,
+    20
+   ],
+   [
+    "h-1e-8-1-35176",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G-q-r",
+    85,
+    11,
+    171,
+    20
+   ],
+   [
+    "h-1e-7-1-35408",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G-q-r",
+    50,
+    12,
+    60,
+    20
+   ],
+   [
+    "h-1e-8-1-35408",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G-q-r",
+    60,
+    12,
+    69,
+    20
+   ],
+   [
+    "h-1e-7-1-37614",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    122,
+    14,
+    255,
+    20
+   ],
+   [
+    "h-1e-7-1-37614",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    122,
+    14,
+    255,
+    20
+   ],
+   [
+    "h-1e-8-1-37614",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    123,
+    14,
+    259,
+    20
+   ],
+   [
+    "h-1e-8-1-37614",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    123,
+    14,
+    259,
+    20
+   ],
+   [
+    "h-1e-7-1-37619",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=10.979, z in (5.2861e+10, 10.979), regime Gqr, group G+q+r",
+    105,
+    13,
+    150,
+    20
+   ],
+   [
+    "h-1e-8-1-37619",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=10.979, z in (5.2861e+10, 10.979), regime Gqr, group G+q+r",
+    102,
+    13,
+    147,
+    20
+   ],
+   [
+    "h-1e-7-2-1337",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G+q-r",
+    86,
+    13,
+    245,
+    20
+   ],
+   [
+    "h-1e-8-2-1337",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G+q-r",
+    86,
+    13,
+    245,
+    20
+   ],
+   [
+    "h-1e-7-2-1565",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G+q-r",
+    65,
+    12,
+    104,
+    20
+   ],
+   [
+    "h-1e-8-2-1565",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G+q-r",
+    65,
+    12,
+    104,
+    20
+   ],
+   [
+    "h-1e-7-2-21646",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=3.0377e+08, z in (5.169e+11, 3.0377e+08), regime Gqr, group G+q+r",
+    81,
+    13,
+    110,
+    20
+   ],
+   [
+    "h-1e-8-2-21646",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=3.0377e+08, z in (5.169e+11, 3.0377e+08), regime Gqr, group G+q+r",
+    81,
+    13,
+    110,
+    20
+   ],
+   [
+    "h-1e-7-2-21740",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5949e+09, z in (5.1721e+12, 1.5949e+09), regime Gqr, group G+q-r",
+    44,
+    11,
+    70,
+    20
+   ],
+   [
+    "h-1e-7-2-21740",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5949e+09, z in (5.1721e+12, 1.5949e+09), regime Gqr, group G-q+r",
+    44,
+    11,
+    70,
+    20
+   ],
+   [
+    "h-1e-8-2-21740",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5949e+09, z in (5.1721e+12, 1.5949e+09), regime Gqr, group G+q-r",
+    44,
+    11,
+    70,
+    20
+   ],
+   [
+    "h-1e-8-2-21740",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5949e+09, z in (5.1721e+12, 1.5949e+09), regime Gqr, group G-q+r",
+    44,
+    11,
+    70,
+    20
+   ],
+   [
+    "h-1e-7-2-21962",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=3.6477e+06, z in (1.6351e+12, 3.6477e+06), regime Gqr, group G-q-r",
+    96,
+    14,
+    111,
+    20
+   ],
+   [
+    "h-1e-8-2-21962",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=3.6477e+06, z in (1.6351e+12, 3.6477e+06), regime Gqr, group G-q-r",
+    96,
+    14,
+    111,
+    20
+   ],
+   [
+    "h-1e-7-2-34464",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    37,
+    12,
+    66,
+    20
+   ],
+   [
+    "h-1e-8-2-34464",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    37,
+    12,
+    66,
+    20
+   ],
+   [
+    "h-1e-7-2-34702",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G+q+r",
+    79,
+    13,
+    85,
+    20
+   ],
+   [
+    "h-1e-8-2-34702",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G+q+r",
+    80,
+    13,
+    87,
+    20
+   ],
+   [
+    "h-1e-7-2-34708",
+    [
+     "group",
+     2
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G+q-r",
+    84,
+    15,
+    127,
+    20
+   ],
+   [
+    "h-1e-7-2-34708",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    84,
+    15,
+    127,
+    20
+   ],
+   [
+    "h-1e-8-2-34708",
+    [
+     "group",
+     2
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G+q-r",
+    84,
+    15,
+    127,
+    20
+   ],
+   [
+    "h-1e-8-2-34708",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    84,
+    15,
+    127,
+    20
+   ],
+   [
+    "h-1e-7-2-34824",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=9.85e+05/Mpc, r=3.09e+06/Mpc @ z_response=4.7913, z in (1.6711e+10, 4.7913), regime Gqr, group G-q-r",
+    119,
+    14,
+    166,
+    20
+   ],
+   [
+    "h-1e-8-2-34824",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=9.85e+05/Mpc, r=3.09e+06/Mpc @ z_response=4.7913, z in (1.6711e+10, 4.7913), regime Gqr, group G-q-r",
+    118,
+    14,
+    165,
+    20
+   ],
+   [
+    "h-1e-7-2-34832",
+    [
+     "group",
+     5
+    ],
+    "k=3.09e+06/Mpc, q=1e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G-q+r",
+    66,
+    13,
+    106,
+    20
+   ],
+   [
+    "h-1e-8-2-34832",
+    [
+     "group",
+     5
+    ],
+    "k=3.09e+06/Mpc, q=1e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G-q+r",
+    66,
+    13,
+    106,
+    20
+   ],
+   [
+    "h-1e-7-2-35010",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.85e+05/Mpc, r=3.09e+06/Mpc @ z_response=2.7567, z in (1.6711e+10, 2.7567), regime Gqr, group G+q-r",
+    57,
+    9,
+    76,
+    20
+   ],
+   [
+    "h-1e-8-2-35010",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.85e+05/Mpc, r=3.09e+06/Mpc @ z_response=2.7567, z in (1.6711e+10, 2.7567), regime Gqr, group G+q-r",
+    57,
+    9,
+    76,
+    20
+   ],
+   [
+    "h-1e-7-2-35058",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G-q-r",
+    61,
+    13,
+    138,
+    20
+   ],
+   [
+    "h-1e-8-2-35058",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G-q-r",
+    60,
+    13,
+    137,
+    20
+   ],
+   [
+    "h-1e-7-3-1260",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G+q-r",
+    52,
+    13,
+    91,
+    20
+   ],
+   [
+    "h-1e-7-3-1260",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G-q+r",
+    52,
+    13,
+    91,
+    20
+   ],
+   [
+    "h-1e-8-3-1260",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G+q-r",
+    62,
+    13,
+    102,
+    20
+   ],
+   [
+    "h-1e-8-3-1260",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G-q+r",
+    62,
+    13,
+    102,
+    20
+   ],
+   [
+    "h-1e-7-3-13524",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G+q-r",
+    122,
+    13,
+    165,
+    20
+   ],
+   [
+    "h-1e-7-3-13524",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q+r",
+    122,
+    13,
+    165,
+    20
+   ],
+   [
+    "h-1e-8-3-13524",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G+q-r",
+    122,
+    13,
+    165,
+    20
+   ],
+   [
+    "h-1e-8-3-13524",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q+r",
+    122,
+    13,
+    165,
+    20
+   ],
+   [
+    "h-1e-8-3-13615",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=526.01, z in (1.709e+09, 526.01), regime Gqr, group G+q-r",
+    233,
+    13,
+    332,
+    19
+   ],
+   [
+    "h-1e-8-3-13615",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=526.01, z in (1.709e+09, 526.01), regime Gqr, group G-q+r",
+    233,
+    13,
+    332,
+    19
+   ],
+   [
+    "h-1e-7-3-13617",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q-r",
+    129,
+    13,
+    201,
+    20
+   ],
+   [
+    "h-1e-7-3-13617",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    129,
+    13,
+    201,
+    20
+   ],
+   [
+    "h-1e-8-3-13617",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q-r",
+    134,
+    13,
+    215,
+    20
+   ],
+   [
+    "h-1e-8-3-13617",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    134,
+    13,
+    215,
+    20
+   ],
+   [
+    "h-1e-7-3-13832",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    114,
+    14,
+    142,
+    20
+   ],
+   [
+    "h-1e-7-3-13832",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    109,
+    14,
+    181,
+    20
+   ],
+   [
+    "h-1e-8-3-13832",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    114,
+    14,
+    142,
+    20
+   ],
+   [
+    "h-1e-8-3-13832",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    108,
+    14,
+    180,
+    20
+   ],
+   [
+    "h-1e-7-3-13904",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q-r",
+    57,
+    13,
+    83,
+    20
+   ],
+   [
+    "h-1e-8-3-13904",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q-r",
+    57,
+    13,
+    83,
+    20
+   ],
+   [
+    "h-1e-7-3-13905",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G+q+r",
+    147,
+    12,
+    212,
+    20
+   ],
+   [
+    "h-1e-8-3-13905",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G+q+r",
+    155,
+    12,
+    232,
+    20
+   ],
+   [
+    "h-1e-7-3-13910",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    100,
+    13,
+    142,
+    20
+   ],
+   [
+    "h-1e-7-3-13910",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    100,
+    13,
+    142,
+    20
+   ],
+   [
+    "h-1e-8-3-13910",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q+r",
+    113,
+    14,
+    159,
+    20
+   ],
+   [
+    "h-1e-8-3-13910",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    110,
+    13,
+    154,
+    20
+   ],
+   [
+    "h-1e-8-3-13910",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    110,
+    13,
+    154,
+    20
+   ],
+   [
+    "h-1e-7-3-14103",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=25.156, z in (1.709e+09, 25.156), regime Gqr, group G+q+r",
+    94,
+    13,
+    121,
+    20
+   ],
+   [
+    "h-1e-8-3-14103",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=25.156, z in (1.709e+09, 25.156), regime Gqr, group G+q+r",
+    102,
+    13,
+    137,
+    20
+   ],
+   [
+    "h-1e-7-3-14147",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=6.3166, z in (5.169e+11, 6.3166), regime Gqr, group G+q+r",
+    64,
+    15,
+    99,
+    20
+   ],
+   [
+    "h-1e-8-3-14147",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=6.3166, z in (5.169e+11, 6.3166), regime Gqr, group G+q+r",
+    64,
+    15,
+    99,
+    20
+   ],
+   [
+    "h-1e-7-3-14493",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G+q+r",
+    154,
+    15,
+    171,
+    20
+   ],
+   [
+    "h-1e-8-3-14493",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G+q+r",
+    152,
+    15,
+    169,
+    20
+   ],
+   [
+    "h-1e-7-3-2326",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=0.22914, z in (1.709e+09, 0.22914), regime Gqr, group G+q+r",
+    103,
+    14,
+    146,
+    20
+   ],
+   [
+    "h-1e-8-3-2326",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=0.22914, z in (1.709e+09, 0.22914), regime Gqr, group G+q+r",
+    109,
+    14,
+    148,
+    20
+   ],
+   [
+    "h-1e-7-3-2348",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G+q-r",
+    80,
+    14,
+    99,
+    20
+   ],
+   [
+    "h-1e-7-3-2348",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q+r",
+    80,
+    14,
+    99,
+    20
+   ],
+   [
+    "h-1e-8-3-2348",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G+q-r",
+    89,
+    14,
+    108,
+    20
+   ],
+   [
+    "h-1e-8-3-2348",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q+r",
+    89,
+    14,
+    108,
+    20
+   ],
+   [
+    "h-1e-7-3-34402",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.6711e+10, 14500), regime Gqr, group G+q-r",
+    103,
+    13,
+    114,
+    20
+   ],
+   [
+    "h-1e-7-3-34402",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.6711e+10, 14500), regime Gqr, group G-q+r",
+    103,
+    13,
+    114,
+    20
+   ],
+   [
+    "h-1e-8-3-34402",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.6711e+10, 14500), regime Gqr, group G+q-r",
+    108,
+    13,
+    122,
+    20
+   ],
+   [
+    "h-1e-8-3-34402",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.6711e+10, 14500), regime Gqr, group G-q+r",
+    108,
+    13,
+    122,
+    20
+   ],
+   [
+    "h-1e-8-3-34417",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G-q-r",
+    161,
+    14,
+    271,
+    16
+   ],
+   [
+    "h-1e-7-3-34738",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G+q-r",
+    68,
+    13,
+    120,
+    20
+   ],
+   [
+    "h-1e-7-3-34738",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    68,
+    13,
+    120,
+    20
+   ],
+   [
+    "h-1e-8-3-34738",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G+q-r",
+    69,
+    13,
+    120,
+    20
+   ],
+   [
+    "h-1e-8-3-34738",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    69,
+    13,
+    120,
+    20
+   ],
+   [
+    "h-1e-7-3-34923",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.6343, z in (5.406e+09, 3.6343), regime Gqr, group G+q-r",
+    69,
+    14,
+    96,
+    20
+   ],
+   [
+    "h-1e-7-3-34923",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.6343, z in (5.406e+09, 3.6343), regime Gqr, group G-q+r",
+    69,
+    14,
+    96,
+    20
+   ],
+   [
+    "h-1e-8-3-34923",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.6343, z in (5.406e+09, 3.6343), regime Gqr, group G+q-r",
+    84,
+    14,
+    115,
+    20
+   ],
+   [
+    "h-1e-8-3-34923",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.6343, z in (5.406e+09, 3.6343), regime Gqr, group G-q+r",
+    84,
+    14,
+    115,
+    20
+   ],
+   [
+    "h-1e-7-3-34962",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G+q-r",
+    36,
+    13,
+    57,
+    20
+   ],
+   [
+    "h-1e-7-3-34962",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G-q+r",
+    36,
+    13,
+    57,
+    20
+   ],
+   [
+    "h-1e-8-3-34962",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G+q-r",
+    35,
+    13,
+    56,
+    20
+   ],
+   [
+    "h-1e-8-3-34962",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G-q+r",
+    35,
+    13,
+    56,
+    20
+   ],
+   [
+    "h-1e-8-3-35036",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=0.17381, z in (1.709e+09, 0.17381), regime Gqr, group G-q-r",
+    156,
+    14,
+    152,
+    14
+   ],
+   [
+    "h-1e-7-3-37322",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q-r",
+    101,
+    14,
+    118,
+    20
+   ],
+   [
+    "h-1e-7-3-37322",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G-q+r",
+    101,
+    14,
+    118,
+    20
+   ],
+   [
+    "h-1e-8-3-37322",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q-r",
+    98,
+    14,
+    115,
+    20
+   ],
+   [
+    "h-1e-8-3-37322",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G-q+r",
+    98,
+    14,
+    115,
+    20
+   ],
+   [
+    "h-1e-7-3-37324",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    79,
+    13,
+    128,
+    20
+   ],
+   [
+    "h-1e-8-3-37324",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    86,
+    13,
+    135,
+    20
+   ],
+   [
+    "h-1e-7-3-38023",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=132.08, z in (1.6711e+10, 132.08), regime Gqr, group G-q-r",
+    100,
+    13,
+    140,
+    20
+   ],
+   [
+    "h-1e-8-3-38023",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=132.08, z in (1.6711e+10, 132.08), regime Gqr, group G-q-r",
+    102,
+    13,
+    145,
+    20
+   ],
+   [
+    "h-1e-7-3-38435",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G+q-r",
+    114,
+    14,
+    164,
+    20
+   ],
+   [
+    "h-1e-7-3-38435",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G-q+r",
+    114,
+    14,
+    164,
+    20
+   ],
+   [
+    "h-1e-8-3-38435",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G+q-r",
+    113,
+    14,
+    163,
+    20
+   ],
+   [
+    "h-1e-8-3-38435",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G-q+r",
+    113,
+    14,
+    163,
+    20
+   ],
+   [
+    "h-1e-7-3-38439",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.2031, z in (1.6721e+11, 1.2031), regime Gqr, group G+q+r",
+    135,
+    14,
+    183,
+    20
+   ],
+   [
+    "h-1e-8-3-38439",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.2031, z in (1.6721e+11, 1.2031), regime Gqr, group G+q+r",
+    134,
+    14,
+    182,
+    20
+   ],
+   [
+    "h-1e-7-3-38904",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=1e+05/Mpc, r=9.7e+06/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G-q+r",
+    84,
+    15,
+    135,
+    20
+   ],
+   [
+    "h-1e-8-3-38904",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=1e+05/Mpc, r=9.7e+06/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G-q+r",
+    85,
+    15,
+    136,
+    20
+   ]
+  ],
+  "07b newly_unconverged": [
+   [
+    "h-1e-8-0-12660",
+    [
+     "group",
+     0
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=5.2699e+05, z in (1.6391e+16, 5.406e+09), regime G, group G",
+    "0x1.40a82fc6595ebp-104",
+    "0x1.966e0223f62a4p-105",
+    "0x1.36462970f2641p-78",
+    {
+     "num_cc_solves": 753,
+     "num_cc_gate_route_changes": 1,
+     "num_cc_noise_set": 433,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-12720",
+    [
+     "group",
+     4
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.032e+05, z in (1.709e+09, 3.032e+05), regime Gqr, group G+q-r",
+    "0x1.c79ab48f7e0adp-108",
+    "0x1.c339904e01f55p-108",
+    "0x1.533fea49afe80p-81",
+    {
+     "num_cc_solves": 582,
+     "num_cc_gate_route_changes": 72,
+     "num_cc_noise_set": 479,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-12858",
+    [
+     "group",
+     0
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=19117, z in (1.6391e+16, 5.406e+09), regime G, group G",
+    "0x1.4224d5e42f076p-104",
+    "0x1.96e8b210d1ba7p-105",
+    "0x1.40a276b9d8692p-78",
+    {
+     "num_cc_solves": 737,
+     "num_cc_gate_route_changes": 1,
+     "num_cc_noise_set": 430,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-7-0-14051",
+    [
+     "group",
+     6
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=100.19, z in (1.709e+09, 100.19), regime Gqr, group G-q-r",
+    "0x1.94541d2514d9ep-109",
+    "0x1.a5f05e59ce7fep-110",
+    "0x1.5b014f4a40400p-87",
+    {
+     "num_cc_solves": 1928,
+     "num_cc_gate_route_changes": 216,
+     "num_cc_noise_set": 1668,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-14051",
+    [
+     "group",
+     6
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=100.19, z in (1.709e+09, 100.19), regime Gqr, group G-q-r",
+    "0x1.943c4397b00fcp-109",
+    "0x1.a5f05e59ce7fep-110",
+    "0x1.5b014f4a26800p-87",
+    {
+     "num_cc_solves": 1928,
+     "num_cc_gate_route_changes": 216,
+     "num_cc_noise_set": 1668,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-14312",
+    [
+     "group",
+     5
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=6.3166, z in (1.709e+09, 6.3166), regime Gqr, group G-q+r",
+    "0x1.a442295a431dfp-109",
+    "0x1.4e4f977cfef3ap-109",
+    "0x1.f2c9040daf040p-83",
+    {
+     "num_cc_solves": 3483,
+     "num_cc_gate_route_changes": 267,
+     "num_cc_noise_set": 2896,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-0-33925",
+    [
+     "group",
+     0
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.5249e+07, z in (1.6391e+16, 5.406e+09), regime G, group G",
+    "0x1.402e9f21abdbfp-104",
+    "0x1.6aff1deb4120fp-105",
+    "-0x1.1f4cdfd1e1d0fp-78",
+    {
+     "num_cc_solves": 757,
+     "num_cc_gate_route_changes": 1,
+     "num_cc_noise_set": 433,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-1-10926",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=6.9604e+08, z in (5.406e+09, 6.9604e+08), regime Gqr, group G-q-r",
+    "0x1.af719e3178509p-112",
+    "0x1.730db92e5c56fp-112",
+    "0x1.41574b3009ca0p-85",
+    {
+     "num_cc_solves": 162,
+     "num_cc_gate_route_changes": 28,
+     "num_cc_noise_set": 159,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-1-11248",
+    [
+     "group",
+     4
+    ],
+    "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=4.3885e+07, z in (1.709e+09, 4.3885e+07), regime Gqr, group G+q-r",
+    "0x1.a4db88e3ff98dp-109",
+    "0x1.245f05104deb1p-111",
+    "0x1.201712996ff2cp-85",
+    {
+     "num_cc_solves": 1891,
+     "num_cc_gate_route_changes": 222,
+     "num_cc_noise_set": 1618,
+     "num_cc_resampled": 0
+    }
+   ],
+   [
+    "h-1e-8-3-38017",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=8.3275, z in (1.6711e+10, 8.3275), regime Gqr, group G-q-r",
+    "0x1.9c29b179e1bd6p-109",
+    "0x1.929b522be443bp-109",
+    "-0x1.33044cf5e8a1cp-82",
+    {
+     "num_cc_solves": 370,
+     "num_cc_gate_route_changes": 51,
+     "num_cc_noise_set": 337,
+     "num_cc_resampled": 0
+    }
+   ]
+  ],
+  "07b newly_converged": [
+   [
+    "h-1e-7-0-12688",
+    [
+     "group",
+     1
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.9973e+05, z in (5.1721e+12, 3.9973e+05), regime Gqr, group G+q+r",
+    73,
+    12,
+    118,
+    20
+   ],
+   [
+    "h-1e-8-0-12688",
+    [
+     "group",
+     1
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.9973e+05, z in (5.1721e+12, 3.9973e+05), regime Gqr, group G+q+r",
+    73,
+    12,
+    118,
+    20
+   ],
+   [
+    "h-1e-7-0-12710",
+    [
+     "group",
+     5
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.2075e+06, z in (1.709e+09, 1.2075e+06), regime Gqr, group G-q+r",
+    81,
+    13,
+    225,
+    20
+   ],
+   [
+    "h-1e-8-0-12710",
+    [
+     "group",
+     5
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.2075e+06, z in (1.709e+09, 1.2075e+06), regime Gqr, group G-q+r",
+    85,
+    13,
+    233,
+    20
+   ],
+   [
+    "h-1e-7-0-12723",
+    [
+     "group",
+     5
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.7445e+05, z in (1.709e+09, 1.7445e+05), regime Gqr, group G-q+r",
+    71,
+    12,
+    88,
+    20
+   ],
+   [
+    "h-1e-8-0-12723",
+    [
+     "group",
+     5
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.7445e+05, z in (1.709e+09, 1.7445e+05), regime Gqr, group G-q+r",
+    77,
+    12,
+    102,
+    20
+   ],
+   [
+    "h-1e-7-0-12748",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=3.14e+05/Mpc, r=3.05e+07/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G-q+r",
+    77,
+    11,
+    203,
+    20
+   ],
+   [
+    "h-1e-8-0-12748",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=3.14e+05/Mpc, r=3.05e+07/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G-q+r",
+    77,
+    11,
+    203,
+    20
+   ],
+   [
+    "h-1e-7-0-12780",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.3232e+05, z in (1.709e+09, 1.3232e+05), regime Gqr, group G+q+r",
+    81,
+    14,
+    106,
+    20
+   ],
+   [
+    "h-1e-8-0-12780",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.3232e+05, z in (1.709e+09, 1.3232e+05), regime Gqr, group G+q+r",
+    84,
+    14,
+    114,
+    20
+   ],
+   [
+    "h-1e-7-0-13757",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=100.19, z in (1.6711e+10, 100.19), regime Gqr, group G-q+r",
+    92,
+    12,
+    296,
+    20
+   ],
+   [
+    "h-1e-7-0-13757",
+    [
+     "group",
+     6
+    ],
+    "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=100.19, z in (1.6711e+10, 100.19), regime Gqr, group G-q-r",
+    69,
+    12,
+    148,
+    20
+   ],
+   [
+    "h-1e-8-0-13757",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=100.19, z in (1.6711e+10, 100.19), regime Gqr, group G-q+r",
+    92,
+    12,
+    297,
+    20
+   ],
+   [
+    "h-1e-8-0-13757",
+    [
+     "group",
+     6
+    ],
+    "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=100.19, z in (1.6711e+10, 100.19), regime Gqr, group G-q-r",
+    69,
+    12,
+    148,
+    20
+   ],
+   [
+    "h-1e-7-0-13763",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=14.474, z in (5.169e+11, 14.474), regime Gqr, group G+q-r",
+    79,
+    13,
+    193,
+    20
+   ],
+   [
+    "h-1e-7-0-13763",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=14.474, z in (5.169e+11, 14.474), regime Gqr, group G-q+r",
+    79,
+    13,
+    193,
+    20
+   ],
+   [
+    "h-1e-8-0-13763",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=14.474, z in (5.169e+11, 14.474), regime Gqr, group G+q-r",
+    79,
+    13,
+    193,
+    20
+   ],
+   [
+    "h-1e-8-0-13763",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=14.474, z in (5.169e+11, 14.474), regime Gqr, group G-q+r",
+    79,
+    13,
+    193,
+    20
+   ],
+   [
+    "h-1e-7-0-13772",
+    [
+     "group",
+     1
+    ],
+    "k=3.14e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G+q+r",
+    76,
+    16,
+    125,
+    20
+   ],
+   [
+    "h-1e-8-0-13772",
+    [
+     "group",
+     1
+    ],
+    "k=3.14e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G+q+r",
+    76,
+    16,
+    125,
+    20
+   ],
+   [
+    "h-1e-7-0-13774",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q-r",
+    26,
+    10,
+    92,
+    20
+   ],
+   [
+    "h-1e-8-0-13774",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q-r",
+    26,
+    10,
+    92,
+    20
+   ],
+   [
+    "h-1e-7-0-14277",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G+q-r",
+    56,
+    13,
+    77,
+    20
+   ],
+   [
+    "h-1e-7-0-14277",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G-q+r",
+    56,
+    13,
+    77,
+    20
+   ],
+   [
+    "h-1e-8-0-14277",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G+q-r",
+    62,
+    13,
+    79,
+    20
+   ],
+   [
+    "h-1e-8-0-14277",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G-q+r",
+    62,
+    13,
+    79,
+    20
+   ],
+   [
+    "h-1e-7-0-14381",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3.09e+06/Mpc, r=3.05e+07/Mpc @ z_response=0.30208, z in (5.2861e+10, 0.30208), regime Gqr, group G+q-r",
+    143,
+    15,
+    159,
+    20
+   ],
+   [
+    "h-1e-8-0-14381",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3.09e+06/Mpc, r=3.05e+07/Mpc @ z_response=0.30208, z in (5.2861e+10, 0.30208), regime Gqr, group G+q-r",
+    144,
+    15,
+    160,
+    20
+   ],
+   [
+    "h-1e-7-0-1859",
+    [
+     "group",
+     6
+    ],
+    "k=3.05e+07/Mpc, q=3.14e+05/Mpc, r=3.05e+07/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    30,
+    12,
+    48,
+    20
+   ],
+   [
+    "h-1e-8-0-1859",
+    [
+     "group",
+     6
+    ],
+    "k=3.05e+07/Mpc, q=3.14e+05/Mpc, r=3.05e+07/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    30,
+    12,
+    49,
+    20
+   ],
+   [
+    "h-1e-7-0-1862",
+    [
+     "group",
+     1
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q+r",
+    80,
+    13,
+    158,
+    20
+   ],
+   [
+    "h-1e-8-0-1862",
+    [
+     "group",
+     1
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q+r",
+    90,
+    13,
+    158,
+    20
+   ],
+   [
+    "h-1e-7-0-1864",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=229.56, z in (5.1721e+12, 229.56), regime Gqr, group G+q-r",
+    80,
+    12,
+    128,
+    20
+   ],
+   [
+    "h-1e-7-0-1864",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=229.56, z in (5.1721e+12, 229.56), regime Gqr, group G-q+r",
+    80,
+    12,
+    128,
+    20
+   ],
+   [
+    "h-1e-8-0-1864",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=229.56, z in (5.1721e+12, 229.56), regime Gqr, group G+q-r",
+    80,
+    12,
+    128,
+    20
+   ],
+   [
+    "h-1e-8-0-1864",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=229.56, z in (5.1721e+12, 229.56), regime Gqr, group G-q+r",
+    80,
+    12,
+    128,
+    20
+   ],
+   [
+    "h-1e-7-0-1867",
+    [
+     "group",
+     4
+    ],
+    "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=1205.3, z in (5.406e+09, 1205.3), regime Gqr, group G-q-r",
+    100,
+    14,
+    130,
+    20
+   ],
+   [
+    "h-1e-8-0-1867",
+    [
+     "group",
+     4
+    ],
+    "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=1205.3, z in (5.406e+09, 1205.3), regime Gqr, group G-q-r",
+    106,
+    14,
+    149,
+    20
+   ],
+   [
+    "h-1e-7-0-1888",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G+q-r",
+    72,
+    13,
+    169,
+    20
+   ],
+   [
+    "h-1e-7-0-1888",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q+r",
+    72,
+    13,
+    169,
+    20
+   ],
+   [
+    "h-1e-8-0-1888",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G+q-r",
+    72,
+    13,
+    169,
+    20
+   ],
+   [
+    "h-1e-8-0-1888",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q+r",
+    72,
+    13,
+    169,
+    20
+   ],
+   [
+    "h-1e-7-0-1891",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=2761.8, z in (1.709e+09, 2761.8), regime Gqr, group G+q+r",
+    102,
+    12,
+    129,
+    20
+   ],
+   [
+    "h-1e-8-0-1891",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=2761.8, z in (1.709e+09, 2761.8), regime Gqr, group G+q+r",
+    117,
+    12,
+    149,
+    20
+   ],
+   [
+    "h-1e-7-0-1965",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.7e+06/Mpc, r=3.05e+07/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    122,
+    13,
+    256,
+    20
+   ],
+   [
+    "h-1e-8-0-1965",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.7e+06/Mpc, r=3.05e+07/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    121,
+    13,
+    256,
+    20
+   ],
+   [
+    "h-1e-7-0-1966",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.7e+06/Mpc, r=3.05e+07/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G-q+r",
+    70,
+    13,
+    117,
+    20
+   ],
+   [
+    "h-1e-8-0-1966",
+    [
+     "group",
+     5
+    ],
+    "k=3.05e+07/Mpc, q=9.7e+06/Mpc, r=3.05e+07/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G-q+r",
+    70,
+    13,
+    117,
+    20
+   ],
+   [
+    "h-1e-7-0-2008",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    94,
+    15,
+    183,
+    20
+   ],
+   [
+    "h-1e-7-0-2008",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    94,
+    15,
+    183,
+    20
+   ],
+   [
+    "h-1e-8-0-2008",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    99,
+    15,
+    183,
+    20
+   ],
+   [
+    "h-1e-8-0-2008",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    99,
+    15,
+    183,
+    20
+   ],
+   [
+    "h-1e-7-0-2272",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G+q-r",
+    60,
+    12,
+    79,
+    20
+   ],
+   [
+    "h-1e-7-0-2272",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G-q+r",
+    60,
+    12,
+    79,
+    20
+   ],
+   [
+    "h-1e-8-0-2272",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G+q-r",
+    56,
+    12,
+    75,
+    20
+   ],
+   [
+    "h-1e-8-0-2272",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G-q+r",
+    56,
+    12,
+    75,
+    20
+   ],
+   [
+    "h-1e-7-0-2309",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G+q-r",
+    97,
+    13,
+    118,
+    20
+   ],
+   [
+    "h-1e-7-0-2309",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q+r",
+    97,
+    13,
+    118,
+    20
+   ],
+   [
+    "h-1e-8-0-2309",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G+q-r",
+    95,
+    13,
+    116,
+    20
+   ],
+   [
+    "h-1e-8-0-2309",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q+r",
+    95,
+    13,
+    116,
+    20
+   ],
+   [
+    "h-1e-7-0-33929",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=7.6274e+07, z in (5.169e+11, 7.6274e+07), regime Gqr, group G+q-r",
+    35,
+    14,
+    40,
+    20
+   ],
+   [
+    "h-1e-7-0-33929",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=7.6274e+07, z in (5.169e+11, 7.6274e+07), regime Gqr, group G-q+r",
+    35,
+    14,
+    40,
+    20
+   ],
+   [
+    "h-1e-8-0-33929",
+    [
+     "group",
+     2
+    ],
+    "k=3.05e+07/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=7.6274e+07, z in (5.169e+11, 7.6274e+07), regime Gqr, group G+q-r",
+    35,
+    14,
+    40,
+    20
+   ],
+   [
+    "h-1e-8-0-33929",
+    [
+     "group",
+     3
+    ],
+    "k=3.05e+07/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=7.6274e+07, z in (5.169e+11, 7.6274e+07), regime Gqr, group G-q+r",
+    35,
+    14,
+    40,
+    20
+   ],
+   [
+    "h-1e-7-0-33952",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.3287e+07, z in (5.1721e+12, 3.3287e+07), regime Gqr, group G-q-r",
+    78,
+    13,
+    157,
+    20
+   ],
+   [
+    "h-1e-8-0-33952",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.3287e+07, z in (5.1721e+12, 3.3287e+07), regime Gqr, group G-q-r",
+    78,
+    13,
+    157,
+    20
+   ],
+   [
+    "h-1e-7-0-33995",
+    [
+     "group",
+     5
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=4.809e+06, z in (1.709e+09, 4.809e+06), regime Gqr, group G-q+r",
+    166,
+    11,
+    239,
+    13
+   ],
+   [
+    "h-1e-8-0-33997",
+    [
+     "group",
+     4
+    ],
+    "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.6477e+06, z in (5.406e+09, 3.6477e+06), regime Gqr, group G-q-r",
+    136,
+    12,
+    246,
+    13
+   ],
+   [
+    "h-1e-7-0-34920",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=0.69219, z in (5.1721e+12, 0.69219), regime Gqr, group G-q-r",
+    79,
+    13,
+    148,
+    20
+   ],
+   [
+    "h-1e-8-0-34920",
+    [
+     "group",
+     4
+    ],
+    "k=3.05e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=0.69219, z in (5.1721e+12, 0.69219), regime Gqr, group G-q-r",
+    79,
+    13,
+    148,
+    20
+   ],
+   [
+    "h-1e-7-0-38346",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.6343, z in (5.1721e+12, 3.6343), regime Gqr, group G+q-r",
+    78,
+    14,
+    99,
+    20
+   ],
+   [
+    "h-1e-7-0-38346",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.6343, z in (5.1721e+12, 3.6343), regime Gqr, group G-q+r",
+    78,
+    14,
+    99,
+    20
+   ],
+   [
+    "h-1e-8-0-38346",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.6343, z in (5.1721e+12, 3.6343), regime Gqr, group G+q-r",
+    79,
+    14,
+    100,
+    20
+   ],
+   [
+    "h-1e-8-0-38346",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.6343, z in (5.1721e+12, 3.6343), regime Gqr, group G-q+r",
+    79,
+    14,
+    100,
+    20
+   ],
+   [
+    "h-1e-7-0-38451",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G+q-r",
+    105,
+    13,
+    175,
+    20
+   ],
+   [
+    "h-1e-7-0-38451",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G-q+r",
+    105,
+    13,
+    175,
+    20
+   ],
+   [
+    "h-1e-8-0-38451",
+    [
+     "group",
+     2
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G+q-r",
+    102,
+    13,
+    175,
+    20
+   ],
+   [
+    "h-1e-8-0-38451",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G-q+r",
+    102,
+    13,
+    175,
+    20
+   ],
+   [
+    "h-1e-7-0-38454",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G+q+r",
+    81,
+    12,
+    120,
+    20
+   ],
+   [
+    "h-1e-8-0-38454",
+    [
+     "group",
+     3
+    ],
+    "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G+q+r",
+    92,
+    12,
+    137,
+    20
+   ],
+   [
+    "h-1e-7-0-38945",
+    [
+     "group",
+     4
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5861, z in (5.1721e+12, 1.5861), regime Gqr, group G-q-r",
+    92,
+    13,
+    145,
+    20
+   ],
+   [
+    "h-1e-8-0-38945",
+    [
+     "group",
+     4
+    ],
+    "k=3.14e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5861, z in (5.1721e+12, 1.5861), regime Gqr, group G-q-r",
+    92,
+    13,
+    144,
+    20
+   ],
+   [
+    "h-1e-7-0-38999",
+    [
+     "group",
+     1
+    ],
+    "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.1, z in (1.6711e+10, 0.1), regime Gqr, group G+q+r",
+    150,
+    19,
+    238,
+    20
+   ],
+   [
+    "h-1e-8-0-38999",
+    [
+     "group",
+     1
+    ],
+    "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.1, z in (1.6711e+10, 0.1), regime Gqr, group G+q+r",
+    159,
+    19,
+    245,
+    20
+   ],
+   [
+    "h-1e-7-1-11117",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.0377e+08, z in (5.169e+11, 3.0377e+08), regime Gqr, group G+q+r",
+    103,
+    13,
+    123,
+    20
+   ],
+   [
+    "h-1e-8-1-11117",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.0377e+08, z in (5.169e+11, 3.0377e+08), regime Gqr, group G+q+r",
+    103,
+    13,
+    123,
+    20
+   ],
+   [
+    "h-1e-7-1-11189",
+    [
+     "group",
+     1
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.3287e+07, z in (5.1721e+12, 3.3287e+07), regime Gqr, group G+q+r",
+    102,
+    13,
+    149,
+    20
+   ],
+   [
+    "h-1e-7-1-11189",
+    [
+     "group",
+     4
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.3287e+07, z in (5.1721e+12, 3.3287e+07), regime Gqr, group G-q-r",
+    91,
+    12,
+    123,
+    20
+   ],
+   [
+    "h-1e-8-1-11189",
+    [
+     "group",
+     1
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.3287e+07, z in (5.1721e+12, 3.3287e+07), regime Gqr, group G+q+r",
+    102,
+    13,
+    149,
+    20
+   ],
+   [
+    "h-1e-8-1-11189",
+    [
+     "group",
+     4
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.3287e+07, z in (5.1721e+12, 3.3287e+07), regime Gqr, group G-q-r",
+    91,
+    12,
+    123,
+    20
+   ],
+   [
+    "h-1e-7-1-11221",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=4.809e+06, z in (5.1721e+12, 4.809e+06), regime Gqr, group G+q-r",
+    90,
+    14,
+    78,
+    20
+   ],
+   [
+    "h-1e-7-1-11221",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=4.809e+06, z in (5.1721e+12, 4.809e+06), regime Gqr, group G-q+r",
+    90,
+    14,
+    78,
+    20
+   ],
+   [
+    "h-1e-8-1-11221",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=4.809e+06, z in (5.1721e+12, 4.809e+06), regime Gqr, group G+q-r",
+    90,
+    14,
+    78,
+    20
+   ],
+   [
+    "h-1e-8-1-11221",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=4.809e+06, z in (5.1721e+12, 4.809e+06), regime Gqr, group G-q+r",
+    90,
+    14,
+    78,
+    20
+   ],
+   [
+    "h-1e-7-1-11282",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.1019e+07, z in (1.6721e+11, 1.1019e+07), regime Gqr, group G+q-r",
+    84,
+    12,
+    105,
+    20
+   ],
+   [
+    "h-1e-7-1-11282",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.1019e+07, z in (1.6721e+11, 1.1019e+07), regime Gqr, group G-q+r",
+    84,
+    12,
+    105,
+    20
+   ],
+   [
+    "h-1e-8-1-11282",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.1019e+07, z in (1.6721e+11, 1.1019e+07), regime Gqr, group G+q-r",
+    84,
+    12,
+    105,
+    20
+   ],
+   [
+    "h-1e-8-1-11282",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.1019e+07, z in (1.6721e+11, 1.1019e+07), regime Gqr, group G-q+r",
+    84,
+    12,
+    105,
+    20
+   ],
+   [
+    "h-1e-7-1-14041",
+    [
+     "group",
+     4
+    ],
+    "k=9.56e+07/Mpc, q=3.09e+06/Mpc, r=9.56e+07/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    79,
+    12,
+    200,
+    20
+   ],
+   [
+    "h-1e-8-1-14041",
+    [
+     "group",
+     4
+    ],
+    "k=9.56e+07/Mpc, q=3.09e+06/Mpc, r=9.56e+07/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    79,
+    12,
+    199,
+    20
+   ],
+   [
+    "h-1e-8-1-14233",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.30208, z in (1.6711e+10, 0.30208), regime Gqr, group G+q+r",
+    118,
+    16,
+    149,
+    20
+   ],
+   [
+    "h-1e-7-1-14235",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=6.3166, z in (5.169e+11, 6.3166), regime Gqr, group G+q+r",
+    129,
+    15,
+    157,
+    20
+   ],
+   [
+    "h-1e-8-1-14235",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=6.3166, z in (5.169e+11, 6.3166), regime Gqr, group G+q+r",
+    125,
+    15,
+    156,
+    20
+   ],
+   [
+    "h-1e-7-1-14242",
+    [
+     "group",
+     2
+    ],
+    "k=9.56e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G+q-r",
+    121,
+    14,
+    123,
+    20
+   ],
+   [
+    "h-1e-7-1-14242",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G-q+r",
+    121,
+    14,
+    123,
+    20
+   ],
+   [
+    "h-1e-8-1-14242",
+    [
+     "group",
+     2
+    ],
+    "k=9.56e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G+q-r",
+    122,
+    14,
+    124,
+    20
+   ],
+   [
+    "h-1e-8-1-14242",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G-q+r",
+    122,
+    14,
+    124,
+    20
+   ],
+   [
+    "h-1e-7-1-14245",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.39825, z in (5.169e+11, 0.39825), regime Gqr, group G-q+r",
+    39,
+    13,
+    80,
+    20
+   ],
+   [
+    "h-1e-8-1-14245",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.39825, z in (5.169e+11, 0.39825), regime Gqr, group G-q+r",
+    39,
+    13,
+    80,
+    20
+   ],
+   [
+    "h-1e-8-1-1750",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=526.01, z in (1.6711e+10, 526.01), regime Gqr, group G+q+r",
+    117,
+    14,
+    181,
+    20
+   ],
+   [
+    "h-1e-7-1-1755",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q+r",
+    102,
+    12,
+    176,
+    20
+   ],
+   [
+    "h-1e-8-1-1755",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q+r",
+    102,
+    12,
+    176,
+    20
+   ],
+   [
+    "h-1e-7-1-1759",
+    [
+     "group",
+     4
+    ],
+    "k=9.56e+07/Mpc, q=3.09e+06/Mpc, r=9.56e+07/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q-r",
+    50,
+    13,
+    92,
+    20
+   ],
+   [
+    "h-1e-7-1-1759",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=3.09e+06/Mpc, r=9.56e+07/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G-q+r",
+    81,
+    13,
+    113,
+    20
+   ],
+   [
+    "h-1e-8-1-1759",
+    [
+     "group",
+     4
+    ],
+    "k=9.56e+07/Mpc, q=3.09e+06/Mpc, r=9.56e+07/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q-r",
+    50,
+    13,
+    93,
+    20
+   ],
+   [
+    "h-1e-8-1-1759",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=3.09e+06/Mpc, r=9.56e+07/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G-q+r",
+    82,
+    13,
+    114,
+    20
+   ],
+   [
+    "h-1e-7-1-1761",
+    [
+     "group",
+     6
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=693.47, z in (1.6721e+11, 693.47), regime Gqr, group G-q-r",
+    61,
+    12,
+    114,
+    20
+   ],
+   [
+    "h-1e-8-1-1761",
+    [
+     "group",
+     6
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=693.47, z in (1.6721e+11, 693.47), regime Gqr, group G-q-r",
+    61,
+    12,
+    113,
+    20
+   ],
+   [
+    "h-1e-7-1-1762",
+    [
+     "group",
+     1
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q+r",
+    82,
+    12,
+    169,
+    20
+   ],
+   [
+    "h-1e-8-1-1762",
+    [
+     "group",
+     1
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q+r",
+    82,
+    12,
+    167,
+    20
+   ],
+   [
+    "h-1e-7-1-1841",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=3.14e+05/Mpc, r=9.56e+07/Mpc @ z_response=1205.3, z in (5.406e+09, 1205.3), regime Gqr, group G-q+r",
+    77,
+    12,
+    131,
+    20
+   ],
+   [
+    "h-1e-8-1-1841",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=3.14e+05/Mpc, r=9.56e+07/Mpc @ z_response=1205.3, z in (5.406e+09, 1205.3), regime Gqr, group G-q+r",
+    77,
+    12,
+    131,
+    20
+   ],
+   [
+    "h-1e-7-1-2113",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=25.156, z in (5.2861e+10, 25.156), regime Gqr, group G+q+r",
+    173,
+    14,
+    239,
+    20
+   ],
+   [
+    "h-1e-8-1-2113",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=25.156, z in (5.2861e+10, 25.156), regime Gqr, group G+q+r",
+    170,
+    14,
+    236,
+    20
+   ],
+   [
+    "h-1e-7-1-2136",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=3.6343, z in (5.2861e+10, 3.6343), regime Gqr, group G+q+r",
+    120,
+    14,
+    160,
+    20
+   ],
+   [
+    "h-1e-8-1-2136",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=3.6343, z in (5.2861e+10, 3.6343), regime Gqr, group G+q+r",
+    118,
+    14,
+    158,
+    20
+   ],
+   [
+    "h-1e-7-1-2160",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.30208, z in (5.2861e+10, 0.30208), regime Gqr, group G+q+r",
+    110,
+    13,
+    164,
+    20
+   ],
+   [
+    "h-1e-8-1-2160",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.30208, z in (5.2861e+10, 0.30208), regime Gqr, group G+q+r",
+    109,
+    13,
+    163,
+    20
+   ],
+   [
+    "h-1e-7-1-2217",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=0.69219, z in (5.1721e+12, 0.69219), regime Gqr, group G+q+r",
+    99,
+    13,
+    184,
+    20
+   ],
+   [
+    "h-1e-8-1-2217",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=0.69219, z in (5.1721e+12, 0.69219), regime Gqr, group G+q+r",
+    99,
+    13,
+    184,
+    20
+   ],
+   [
+    "h-1e-8-1-2229",
+    [
+     "group",
+     4
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=2.091, z in (5.406e+09, 2.091), regime Gqr, group G+q-r",
+    104,
+    14,
+    135,
+    16
+   ],
+   [
+    "h-1e-7-1-2367",
+    [
+     "group",
+     1
+    ],
+    "k=9.56e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.22914, z in (1.6351e+12, 0.22914), regime Gqr, group G+q+r",
+    106,
+    13,
+    161,
+    20
+   ],
+   [
+    "h-1e-8-1-2367",
+    [
+     "group",
+     1
+    ],
+    "k=9.56e+07/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.22914, z in (1.6351e+12, 0.22914), regime Gqr, group G+q+r",
+    106,
+    13,
+    163,
+    20
+   ],
+   [
+    "h-1e-7-1-34529",
+    [
+     "group",
+     2
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G+q-r",
+    88,
+    12,
+    149,
+    20
+   ],
+   [
+    "h-1e-7-1-34529",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q+r",
+    88,
+    12,
+    149,
+    20
+   ],
+   [
+    "h-1e-7-1-34529",
+    [
+     "group",
+     4
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q-r",
+    74,
+    13,
+    166,
+    20
+   ],
+   [
+    "h-1e-8-1-34529",
+    [
+     "group",
+     2
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G+q-r",
+    88,
+    12,
+    148,
+    20
+   ],
+   [
+    "h-1e-8-1-34529",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q+r",
+    88,
+    12,
+    148,
+    20
+   ],
+   [
+    "h-1e-8-1-34529",
+    [
+     "group",
+     4
+    ],
+    "k=9.56e+07/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q-r",
+    74,
+    13,
+    166,
+    20
+   ],
+   [
+    "h-1e-7-1-34534",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=229.56, z in (5.169e+11, 229.56), regime Gqr, group G+q+r",
+    64,
+    12,
+    117,
+    20
+   ],
+   [
+    "h-1e-8-1-34534",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=3.05e+07/Mpc, r=9.56e+07/Mpc @ z_response=229.56, z in (5.169e+11, 229.56), regime Gqr, group G+q+r",
+    64,
+    12,
+    117,
+    20
+   ],
+   [
+    "h-1e-7-1-34557",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=229.56, z in (1.6721e+11, 229.56), regime Gqr, group G+q+r",
+    61,
+    11,
+    124,
+    20
+   ],
+   [
+    "h-1e-8-1-34557",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=229.56, z in (1.6721e+11, 229.56), regime Gqr, group G+q+r",
+    61,
+    11,
+    124,
+    20
+   ],
+   [
+    "h-1e-7-1-34587",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=526.01, z in (1.6721e+11, 526.01), regime Gqr, group G-q+r",
+    97,
+    13,
+    203,
+    20
+   ],
+   [
+    "h-1e-8-1-34587",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=526.01, z in (1.6721e+11, 526.01), regime Gqr, group G-q+r",
+    97,
+    13,
+    203,
+    20
+   ],
+   [
+    "h-1e-7-1-34591",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G+q+r",
+    60,
+    12,
+    84,
+    20
+   ],
+   [
+    "h-1e-7-1-34591",
+    [
+     "group",
+     4
+    ],
+    "k=9.85e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q-r",
+    55,
+    13,
+    82,
+    20
+   ],
+   [
+    "h-1e-8-1-34591",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G+q+r",
+    60,
+    12,
+    84,
+    20
+   ],
+   [
+    "h-1e-8-1-34591",
+    [
+     "group",
+     4
+    ],
+    "k=9.85e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q-r",
+    55,
+    13,
+    82,
+    20
+   ],
+   [
+    "h-1e-7-1-34606",
+    [
+     "group",
+     6
+    ],
+    "k=9.56e+07/Mpc, q=3.09e+06/Mpc, r=9.56e+07/Mpc @ z_response=526.01, z in (5.2861e+10, 526.01), regime Gqr, group G-q-r",
+    56,
+    12,
+    92,
+    20
+   ],
+   [
+    "h-1e-8-1-34606",
+    [
+     "group",
+     6
+    ],
+    "k=9.56e+07/Mpc, q=3.09e+06/Mpc, r=9.56e+07/Mpc @ z_response=526.01, z in (5.2861e+10, 526.01), regime Gqr, group G-q-r",
+    56,
+    12,
+    92,
+    20
+   ],
+   [
+    "h-1e-7-1-34607",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=9.85e+05/Mpc, r=9.56e+07/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q+r",
+    103,
+    12,
+    185,
+    20
+   ],
+   [
+    "h-1e-8-1-34607",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=9.85e+05/Mpc, r=9.56e+07/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q+r",
+    103,
+    12,
+    185,
+    20
+   ],
+   [
+    "h-1e-7-1-34611",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q-r",
+    62,
+    13,
+    102,
+    20
+   ],
+   [
+    "h-1e-7-1-34611",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    62,
+    13,
+    102,
+    20
+   ],
+   [
+    "h-1e-8-1-34611",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q-r",
+    67,
+    13,
+    117,
+    20
+   ],
+   [
+    "h-1e-8-1-34611",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    67,
+    13,
+    117,
+    20
+   ],
+   [
+    "h-1e-7-1-34774",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    75,
+    12,
+    128,
+    20
+   ],
+   [
+    "h-1e-8-1-34774",
+    [
+     "group",
+     5
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    75,
+    12,
+    128,
+    20
+   ],
+   [
+    "h-1e-7-1-35176",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G-q-r",
+    79,
+    11,
+    157,
+    20
+   ],
+   [
+    "h-1e-8-1-35176",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G-q-r",
+    85,
+    11,
+    171,
+    20
+   ],
+   [
+    "h-1e-7-1-35408",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G+q+r",
+    78,
+    12,
+    107,
+    20
+   ],
+   [
+    "h-1e-7-1-35408",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G-q-r",
+    50,
+    12,
+    60,
+    20
+   ],
+   [
+    "h-1e-8-1-35408",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G+q+r",
+    87,
+    12,
+    120,
+    20
+   ],
+   [
+    "h-1e-8-1-35408",
+    [
+     "group",
+     6
+    ],
+    "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G-q-r",
+    60,
+    12,
+    69,
+    20
+   ],
+   [
+    "h-1e-7-1-37614",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    122,
+    14,
+    255,
+    20
+   ],
+   [
+    "h-1e-7-1-37614",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    122,
+    14,
+    255,
+    20
+   ],
+   [
+    "h-1e-8-1-37614",
+    [
+     "group",
+     2
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    123,
+    14,
+    259,
+    20
+   ],
+   [
+    "h-1e-8-1-37614",
+    [
+     "group",
+     3
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    123,
+    14,
+    259,
+    20
+   ],
+   [
+    "h-1e-7-1-37619",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=10.979, z in (5.2861e+10, 10.979), regime Gqr, group G+q+r",
+    105,
+    13,
+    150,
+    20
+   ],
+   [
+    "h-1e-8-1-37619",
+    [
+     "group",
+     1
+    ],
+    "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=10.979, z in (5.2861e+10, 10.979), regime Gqr, group G+q+r",
+    102,
+    13,
+    147,
+    20
+   ],
+   [
+    "h-1e-7-1-37672",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G+q+r",
+    42,
+    12,
+    96,
+    20
+   ],
+   [
+    "h-1e-8-1-37672",
+    [
+     "group",
+     3
+    ],
+    "k=9.56e+07/Mpc, q=9.7e+06/Mpc, r=9.56e+07/Mpc @ z_response=10.979, z in (1.6721e+11, 10.979), regime Gqr, group G+q+r",
+    42,
+    12,
+    96,
+    20
+   ],
+   [
+    "h-1e-7-2-1289",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.9152e+07, z in (5.1721e+12, 1.9152e+07), regime Gqr, group G-q-r",
+    55,
+    12,
+    143,
+    20
+   ],
+   [
+    "h-1e-8-2-1289",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.9152e+07, z in (5.1721e+12, 1.9152e+07), regime Gqr, group G-q-r",
+    55,
+    12,
+    143,
+    20
+   ],
+   [
+    "h-1e-7-2-1337",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G+q-r",
+    86,
+    13,
+    245,
+    20
+   ],
+   [
+    "h-1e-8-2-1337",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.2075e+06, z in (5.406e+09, 1.2075e+06), regime Gqr, group G+q-r",
+    86,
+    13,
+    245,
+    20
+   ],
+   [
+    "h-1e-7-2-13634",
+    [
+     "group",
+     1
+    ],
+    "k=3.09e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G+q+r",
+    82,
+    12,
+    133,
+    20
+   ],
+   [
+    "h-1e-8-2-13634",
+    [
+     "group",
+     1
+    ],
+    "k=3.09e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G+q+r",
+    82,
+    12,
+    133,
+    20
+   ],
+   [
+    "h-1e-7-2-1370",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5919e+06, z in (5.1721e+12, 1.5919e+06), regime Gqr, group G+q-r",
+    76,
+    12,
+    156,
+    20
+   ],
+   [
+    "h-1e-7-2-1370",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5919e+06, z in (5.1721e+12, 1.5919e+06), regime Gqr, group G-q+r",
+    76,
+    12,
+    156,
+    20
+   ],
+   [
+    "h-1e-8-2-1370",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5919e+06, z in (5.1721e+12, 1.5919e+06), regime Gqr, group G+q-r",
+    76,
+    12,
+    156,
+    20
+   ],
+   [
+    "h-1e-8-2-1370",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5919e+06, z in (5.1721e+12, 1.5919e+06), regime Gqr, group G-q+r",
+    76,
+    12,
+    156,
+    20
+   ],
+   [
+    "h-1e-7-2-1375",
+    [
+     "group",
+     4
+    ],
+    "k=3e+08/Mpc, q=3.09e+06/Mpc, r=3e+08/Mpc @ z_response=5.2699e+05, z in (5.2861e+10, 5.2699e+05), regime Gqr, group G+q-r",
+    34,
+    13,
+    92,
+    20
+   ],
+   [
+    "h-1e-8-2-1375",
+    [
+     "group",
+     4
+    ],
+    "k=3e+08/Mpc, q=3.09e+06/Mpc, r=3e+08/Mpc @ z_response=5.2699e+05, z in (5.2861e+10, 5.2699e+05), regime Gqr, group G+q-r",
+    34,
+    13,
+    92,
+    20
+   ],
+   [
+    "h-1e-7-2-14011",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G+q-r",
+    31,
+    13,
+    59,
+    20
+   ],
+   [
+    "h-1e-7-2-14011",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q+r",
+    31,
+    13,
+    59,
+    20
+   ],
+   [
+    "h-1e-8-2-14011",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G+q-r",
+    31,
+    13,
+    59,
+    20
+   ],
+   [
+    "h-1e-8-2-14011",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q+r",
+    31,
+    13,
+    59,
+    20
+   ],
+   [
+    "h-1e-7-2-1483",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=1e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.3232e+05, z in (1.709e+09, 1.3232e+05), regime Gqr, group G-q-r",
+    85,
+    12,
+    122,
+    20
+   ],
+   [
+    "h-1e-8-2-1483",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=1e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.3232e+05, z in (1.709e+09, 1.3232e+05), regime Gqr, group G-q-r",
+    85,
+    12,
+    122,
+    20
+   ],
+   [
+    "h-1e-7-2-1565",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G+q-r",
+    65,
+    12,
+    104,
+    20
+   ],
+   [
+    "h-1e-8-2-1565",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G+q-r",
+    65,
+    12,
+    104,
+    20
+   ],
+   [
+    "h-1e-7-2-2079",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.09e+06/Mpc, r=3e+08/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q+r",
+    77,
+    12,
+    145,
+    20
+   ],
+   [
+    "h-1e-8-2-2079",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.09e+06/Mpc, r=3e+08/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q+r",
+    77,
+    12,
+    146,
+    20
+   ],
+   [
+    "h-1e-7-2-21646",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=3.0377e+08, z in (5.169e+11, 3.0377e+08), regime Gqr, group G+q+r",
+    81,
+    13,
+    110,
+    20
+   ],
+   [
+    "h-1e-8-2-21646",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=3.0377e+08, z in (5.169e+11, 3.0377e+08), regime Gqr, group G+q+r",
+    81,
+    13,
+    110,
+    20
+   ],
+   [
+    "h-1e-7-2-21740",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5949e+09, z in (5.1721e+12, 1.5949e+09), regime Gqr, group G+q-r",
+    44,
+    11,
+    70,
+    20
+   ],
+   [
+    "h-1e-7-2-21740",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5949e+09, z in (5.1721e+12, 1.5949e+09), regime Gqr, group G-q+r",
+    44,
+    11,
+    70,
+    20
+   ],
+   [
+    "h-1e-8-2-21740",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5949e+09, z in (5.1721e+12, 1.5949e+09), regime Gqr, group G+q-r",
+    44,
+    11,
+    70,
+    20
+   ],
+   [
+    "h-1e-8-2-21740",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5949e+09, z in (5.1721e+12, 1.5949e+09), regime Gqr, group G-q+r",
+    44,
+    11,
+    70,
+    20
+   ],
+   [
+    "h-1e-7-2-21893",
+    [
+     "group",
+     1
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.9152e+07, z in (5.1721e+12, 1.9152e+07), regime Gqr, group G+q+r",
+    67,
+    12,
+    124,
+    20
+   ],
+   [
+    "h-1e-8-2-21893",
+    [
+     "group",
+     1
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.9152e+07, z in (5.1721e+12, 1.9152e+07), regime Gqr, group G+q+r",
+    67,
+    12,
+    124,
+    20
+   ],
+   [
+    "h-1e-7-2-21962",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=3.6477e+06, z in (1.6351e+12, 3.6477e+06), regime Gqr, group G-q-r",
+    96,
+    14,
+    111,
+    20
+   ],
+   [
+    "h-1e-8-2-21962",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=3.6477e+06, z in (1.6351e+12, 3.6477e+06), regime Gqr, group G-q-r",
+    96,
+    14,
+    111,
+    20
+   ],
+   [
+    "h-1e-7-2-2303",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=0.39825, z in (5.169e+11, 0.39825), regime Gqr, group G+q+r",
+    67,
+    15,
+    90,
+    20
+   ],
+   [
+    "h-1e-8-2-2303",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=0.39825, z in (5.169e+11, 0.39825), regime Gqr, group G+q+r",
+    67,
+    15,
+    90,
+    20
+   ],
+   [
+    "h-1e-7-2-2331",
+    [
+     "group",
+     4
+    ],
+    "k=3e+08/Mpc, q=9.7e+06/Mpc, r=3e+08/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G+q-r",
+    62,
+    12,
+    133,
+    20
+   ],
+   [
+    "h-1e-7-2-2331",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=9.7e+06/Mpc, r=3e+08/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G-q-r",
+    53,
+    12,
+    83,
+    20
+   ],
+   [
+    "h-1e-8-2-2331",
+    [
+     "group",
+     4
+    ],
+    "k=3e+08/Mpc, q=9.7e+06/Mpc, r=3e+08/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G+q-r",
+    62,
+    12,
+    133,
+    20
+   ],
+   [
+    "h-1e-8-2-2331",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=9.7e+06/Mpc, r=3e+08/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G-q-r",
+    53,
+    12,
+    83,
+    20
+   ],
+   [
+    "h-1e-7-2-34463",
+    [
+     "group",
+     2
+    ],
+    "k=3.09e+06/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q-r",
+    87,
+    13,
+    113,
+    20
+   ],
+   [
+    "h-1e-7-2-34463",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G-q+r",
+    87,
+    13,
+    113,
+    20
+   ],
+   [
+    "h-1e-8-2-34463",
+    [
+     "group",
+     2
+    ],
+    "k=3.09e+06/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q-r",
+    87,
+    13,
+    113,
+    20
+   ],
+   [
+    "h-1e-8-2-34463",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G-q+r",
+    87,
+    13,
+    113,
+    20
+   ],
+   [
+    "h-1e-7-2-34464",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G+q+r",
+    66,
+    15,
+    89,
+    20
+   ],
+   [
+    "h-1e-7-2-34464",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    37,
+    12,
+    66,
+    20
+   ],
+   [
+    "h-1e-8-2-34464",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G+q+r",
+    67,
+    15,
+    90,
+    20
+   ],
+   [
+    "h-1e-8-2-34464",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    37,
+    12,
+    66,
+    20
+   ],
+   [
+    "h-1e-7-2-34564",
+    [
+     "group",
+     1
+    ],
+    "k=3.09e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q+r",
+    105,
+    13,
+    163,
+    20
+   ],
+   [
+    "h-1e-7-2-34564",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G-q-r",
+    53,
+    12,
+    78,
+    20
+   ],
+   [
+    "h-1e-8-2-34564",
+    [
+     "group",
+     1
+    ],
+    "k=3.09e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q+r",
+    105,
+    13,
+    163,
+    20
+   ],
+   [
+    "h-1e-8-2-34564",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G-q-r",
+    53,
+    12,
+    78,
+    20
+   ],
+   [
+    "h-1e-7-2-34573",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=9.7e+06/Mpc, r=3e+08/Mpc @ z_response=526.01, z in (1.6721e+11, 526.01), regime Gqr, group G+q+r",
+    45,
+    12,
+    69,
+    20
+   ],
+   [
+    "h-1e-8-2-34573",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=9.7e+06/Mpc, r=3e+08/Mpc @ z_response=526.01, z in (1.6721e+11, 526.01), regime Gqr, group G+q+r",
+    45,
+    12,
+    69,
+    20
+   ],
+   [
+    "h-1e-7-2-34655",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=9.7e+06/Mpc, r=3e+08/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q-r",
+    46,
+    11,
+    183,
+    20
+   ],
+   [
+    "h-1e-8-2-34655",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=9.7e+06/Mpc, r=3e+08/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q-r",
+    46,
+    11,
+    183,
+    20
+   ],
+   [
+    "h-1e-7-2-34702",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G+q+r",
+    79,
+    13,
+    87,
+    20
+   ],
+   [
+    "h-1e-8-2-34702",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G+q+r",
+    80,
+    13,
+    89,
+    20
+   ],
+   [
+    "h-1e-7-2-34708",
+    [
+     "group",
+     2
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G+q-r",
+    84,
+    15,
+    127,
+    20
+   ],
+   [
+    "h-1e-7-2-34708",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    84,
+    15,
+    127,
+    20
+   ],
+   [
+    "h-1e-8-2-34708",
+    [
+     "group",
+     2
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G+q-r",
+    84,
+    15,
+    127,
+    20
+   ],
+   [
+    "h-1e-8-2-34708",
+    [
+     "group",
+     3
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    84,
+    15,
+    127,
+    20
+   ],
+   [
+    "h-1e-7-2-34824",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=9.85e+05/Mpc, r=3.09e+06/Mpc @ z_response=4.7913, z in (1.6711e+10, 4.7913), regime Gqr, group G-q-r",
+    119,
+    14,
+    168,
+    20
+   ],
+   [
+    "h-1e-8-2-34824",
+    [
+     "group",
+     6
+    ],
+    "k=3.09e+06/Mpc, q=9.85e+05/Mpc, r=3.09e+06/Mpc @ z_response=4.7913, z in (1.6711e+10, 4.7913), regime Gqr, group G-q-r",
+    118,
+    14,
+    167,
+    20
+   ],
+   [
+    "h-1e-7-2-34832",
+    [
+     "group",
+     5
+    ],
+    "k=3.09e+06/Mpc, q=1e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G-q+r",
+    66,
+    13,
+    106,
+    20
+   ],
+   [
+    "h-1e-8-2-34832",
+    [
+     "group",
+     5
+    ],
+    "k=3.09e+06/Mpc, q=1e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G-q+r",
+    66,
+    13,
+    106,
+    20
+   ],
+   [
+    "h-1e-7-2-35010",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.85e+05/Mpc, r=3.09e+06/Mpc @ z_response=2.7567, z in (1.6711e+10, 2.7567), regime Gqr, group G+q-r",
+    57,
+    9,
+    76,
+    20
+   ],
+   [
+    "h-1e-8-2-35010",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.85e+05/Mpc, r=3.09e+06/Mpc @ z_response=2.7567, z in (1.6711e+10, 2.7567), regime Gqr, group G+q-r",
+    57,
+    9,
+    76,
+    20
+   ],
+   [
+    "h-1e-7-2-35058",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G-q-r",
+    61,
+    13,
+    138,
+    20
+   ],
+   [
+    "h-1e-8-2-35058",
+    [
+     "group",
+     4
+    ],
+    "k=3.09e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G-q-r",
+    60,
+    13,
+    137,
+    20
+   ],
+   [
+    "h-1e-7-2-36987",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G+q+r",
+    87,
+    12,
+    180,
+    20
+   ],
+   [
+    "h-1e-7-2-36987",
+    [
+     "group",
+     5
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q+r",
+    65,
+    12,
+    102,
+    20
+   ],
+   [
+    "h-1e-7-2-36987",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q-r",
+    65,
+    12,
+    130,
+    20
+   ],
+   [
+    "h-1e-8-2-36987",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G+q+r",
+    87,
+    12,
+    180,
+    20
+   ],
+   [
+    "h-1e-8-2-36987",
+    [
+     "group",
+     5
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q+r",
+    65,
+    12,
+    102,
+    20
+   ],
+   [
+    "h-1e-8-2-36987",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q-r",
+    65,
+    12,
+    131,
+    20
+   ],
+   [
+    "h-1e-7-2-36995",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q-r",
+    55,
+    12,
+    115,
+    20
+   ],
+   [
+    "h-1e-7-2-36995",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G-q+r",
+    55,
+    12,
+    115,
+    20
+   ],
+   [
+    "h-1e-8-2-36995",
+    [
+     "group",
+     2
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q-r",
+    55,
+    12,
+    115,
+    20
+   ],
+   [
+    "h-1e-8-2-36995",
+    [
+     "group",
+     3
+    ],
+    "k=3e+08/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G-q+r",
+    55,
+    12,
+    115,
+    20
+   ],
+   [
+    "h-1e-7-2-38300",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G-q-r",
+    70,
+    13,
+    123,
+    20
+   ],
+   [
+    "h-1e-8-2-38300",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=3.05e+07/Mpc, r=3e+08/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G-q-r",
+    70,
+    13,
+    123,
+    20
+   ],
+   [
+    "h-1e-7-2-39046",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=9.56e+07/Mpc, r=3e+08/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q-r",
+    68,
+    13,
+    144,
+    20
+   ],
+   [
+    "h-1e-8-2-39046",
+    [
+     "group",
+     6
+    ],
+    "k=3e+08/Mpc, q=9.56e+07/Mpc, r=3e+08/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q-r",
+    67,
+    13,
+    143,
+    20
+   ],
+   [
+    "h-1e-7-3-1224",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.3287e+07, z in (5.1721e+12, 3.3287e+07), regime Gqr, group G+q+r",
+    100,
+    12,
+    157,
+    20
+   ],
+   [
+    "h-1e-8-3-1224",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=3.3287e+07, z in (5.1721e+12, 3.3287e+07), regime Gqr, group G+q+r",
+    100,
+    12,
+    157,
+    20
+   ],
+   [
+    "h-1e-7-3-1260",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G+q-r",
+    52,
+    13,
+    91,
+    20
+   ],
+   [
+    "h-1e-7-3-1260",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G-q+r",
+    52,
+    13,
+    91,
+    20
+   ],
+   [
+    "h-1e-8-3-1260",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G+q-r",
+    62,
+    13,
+    102,
+    20
+   ],
+   [
+    "h-1e-8-3-1260",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G-q+r",
+    62,
+    13,
+    102,
+    20
+   ],
+   [
+    "h-1e-7-3-13524",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G+q-r",
+    122,
+    13,
+    165,
+    20
+   ],
+   [
+    "h-1e-7-3-13524",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q+r",
+    122,
+    13,
+    165,
+    20
+   ],
+   [
+    "h-1e-8-3-13524",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G+q-r",
+    122,
+    13,
+    165,
+    20
+   ],
+   [
+    "h-1e-8-3-13524",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1589, z in (5.1721e+12, 1589), regime Gqr, group G-q+r",
+    122,
+    13,
+    165,
+    20
+   ],
+   [
+    "h-1e-8-3-13615",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=526.01, z in (1.709e+09, 526.01), regime Gqr, group G+q-r",
+    233,
+    13,
+    332,
+    19
+   ],
+   [
+    "h-1e-8-3-13615",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=526.01, z in (1.709e+09, 526.01), regime Gqr, group G-q+r",
+    233,
+    13,
+    332,
+    19
+   ],
+   [
+    "h-1e-7-3-13617",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q-r",
+    129,
+    13,
+    201,
+    20
+   ],
+   [
+    "h-1e-7-3-13617",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    129,
+    13,
+    201,
+    20
+   ],
+   [
+    "h-1e-8-3-13617",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G+q-r",
+    134,
+    13,
+    215,
+    20
+   ],
+   [
+    "h-1e-8-3-13617",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    134,
+    13,
+    215,
+    20
+   ],
+   [
+    "h-1e-7-3-13620",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q-r",
+    86,
+    12,
+    120,
+    20
+   ],
+   [
+    "h-1e-8-3-13620",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q-r",
+    86,
+    12,
+    120,
+    20
+   ],
+   [
+    "h-1e-7-3-13832",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    114,
+    14,
+    142,
+    20
+   ],
+   [
+    "h-1e-7-3-13832",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    109,
+    14,
+    197,
+    20
+   ],
+   [
+    "h-1e-8-3-13832",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    114,
+    14,
+    142,
+    20
+   ],
+   [
+    "h-1e-8-3-13832",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    108,
+    14,
+    197,
+    20
+   ],
+   [
+    "h-1e-7-3-13904",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q-r",
+    57,
+    13,
+    83,
+    20
+   ],
+   [
+    "h-1e-8-3-13904",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q-r",
+    57,
+    13,
+    83,
+    20
+   ],
+   [
+    "h-1e-7-3-13905",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G+q+r",
+    147,
+    12,
+    212,
+    20
+   ],
+   [
+    "h-1e-8-3-13905",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G+q+r",
+    155,
+    12,
+    232,
+    20
+   ],
+   [
+    "h-1e-7-3-13910",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q+r",
+    106,
+    14,
+    155,
+    20
+   ],
+   [
+    "h-1e-7-3-13910",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    100,
+    13,
+    142,
+    20
+   ],
+   [
+    "h-1e-7-3-13910",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    100,
+    13,
+    142,
+    20
+   ],
+   [
+    "h-1e-8-3-13910",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q+r",
+    113,
+    14,
+    159,
+    20
+   ],
+   [
+    "h-1e-8-3-13910",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G+q-r",
+    110,
+    13,
+    154,
+    20
+   ],
+   [
+    "h-1e-8-3-13910",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=43.723, z in (5.2861e+10, 43.723), regime Gqr, group G-q+r",
+    110,
+    13,
+    154,
+    20
+   ],
+   [
+    "h-1e-7-3-14103",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=25.156, z in (1.709e+09, 25.156), regime Gqr, group G+q+r",
+    94,
+    13,
+    121,
+    20
+   ],
+   [
+    "h-1e-8-3-14103",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=25.156, z in (1.709e+09, 25.156), regime Gqr, group G+q+r",
+    102,
+    13,
+    137,
+    20
+   ],
+   [
+    "h-1e-7-3-14147",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=6.3166, z in (5.169e+11, 6.3166), regime Gqr, group G+q+r",
+    64,
+    15,
+    99,
+    20
+   ],
+   [
+    "h-1e-8-3-14147",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=6.3166, z in (5.169e+11, 6.3166), regime Gqr, group G+q+r",
+    64,
+    15,
+    99,
+    20
+   ],
+   [
+    "h-1e-7-3-14493",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G+q+r",
+    154,
+    15,
+    178,
+    20
+   ],
+   [
+    "h-1e-8-3-14493",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=0.17381, z in (1.6721e+11, 0.17381), regime Gqr, group G+q+r",
+    152,
+    15,
+    176,
+    20
+   ],
+   [
+    "h-1e-7-3-2326",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=0.22914, z in (1.709e+09, 0.22914), regime Gqr, group G+q+r",
+    103,
+    14,
+    146,
+    20
+   ],
+   [
+    "h-1e-8-3-2326",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=0.22914, z in (1.709e+09, 0.22914), regime Gqr, group G+q+r",
+    109,
+    14,
+    148,
+    20
+   ],
+   [
+    "h-1e-7-3-2348",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G+q-r",
+    80,
+    14,
+    107,
+    20
+   ],
+   [
+    "h-1e-7-3-2348",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q+r",
+    80,
+    14,
+    107,
+    20
+   ],
+   [
+    "h-1e-8-3-2348",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G+q-r",
+    89,
+    14,
+    108,
+    20
+   ],
+   [
+    "h-1e-8-3-2348",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=0.30208, z in (1.6351e+12, 0.30208), regime Gqr, group G-q+r",
+    89,
+    14,
+    108,
+    20
+   ],
+   [
+    "h-1e-7-3-34214",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5919e+06, z in (5.1721e+12, 1.5919e+06), regime Gqr, group G+q-r",
+    74,
+    12,
+    93,
+    20
+   ],
+   [
+    "h-1e-7-3-34214",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5919e+06, z in (5.1721e+12, 1.5919e+06), regime Gqr, group G-q+r",
+    74,
+    12,
+    93,
+    20
+   ],
+   [
+    "h-1e-8-3-34214",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5919e+06, z in (5.1721e+12, 1.5919e+06), regime Gqr, group G+q-r",
+    74,
+    12,
+    93,
+    20
+   ],
+   [
+    "h-1e-8-3-34214",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=1.5919e+06, z in (5.1721e+12, 1.5919e+06), regime Gqr, group G-q+r",
+    74,
+    12,
+    93,
+    20
+   ],
+   [
+    "h-1e-7-3-34230",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=9.1593e+05, z in (1.6711e+10, 9.1593e+05), regime Gqr, group G+q+r",
+    63,
+    14,
+    147,
+    20
+   ],
+   [
+    "h-1e-8-3-34230",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=9.1593e+05, z in (1.6711e+10, 9.1593e+05), regime Gqr, group G+q+r",
+    69,
+    14,
+    157,
+    20
+   ],
+   [
+    "h-1e-7-3-34339",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=10999, z in (5.2861e+10, 10999), regime Gqr, group G+q-r",
+    79,
+    12,
+    146,
+    20
+   ],
+   [
+    "h-1e-8-3-34339",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=3.09e+06/Mpc, r=9.7e+06/Mpc @ z_response=10999, z in (5.2861e+10, 10999), regime Gqr, group G+q-r",
+    79,
+    12,
+    146,
+    20
+   ],
+   [
+    "h-1e-7-3-34402",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.6711e+10, 14500), regime Gqr, group G+q-r",
+    103,
+    13,
+    114,
+    20
+   ],
+   [
+    "h-1e-7-3-34402",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.6711e+10, 14500), regime Gqr, group G-q+r",
+    103,
+    13,
+    114,
+    20
+   ],
+   [
+    "h-1e-8-3-34402",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.6711e+10, 14500), regime Gqr, group G+q-r",
+    108,
+    13,
+    122,
+    20
+   ],
+   [
+    "h-1e-8-3-34402",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.6711e+10, 14500), regime Gqr, group G-q+r",
+    108,
+    13,
+    122,
+    20
+   ],
+   [
+    "h-1e-8-3-34417",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=8342.9, z in (5.406e+09, 8342.9), regime Gqr, group G-q-r",
+    161,
+    14,
+    271,
+    16
+   ],
+   [
+    "h-1e-7-3-34738",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G+q-r",
+    68,
+    13,
+    120,
+    20
+   ],
+   [
+    "h-1e-7-3-34738",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    68,
+    13,
+    120,
+    20
+   ],
+   [
+    "h-1e-8-3-34738",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G+q-r",
+    69,
+    13,
+    120,
+    20
+   ],
+   [
+    "h-1e-8-3-34738",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=14.474, z in (1.6721e+11, 14.474), regime Gqr, group G-q+r",
+    69,
+    13,
+    120,
+    20
+   ],
+   [
+    "h-1e-7-3-34756",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=8.3275, z in (5.169e+11, 8.3275), regime Gqr, group G+q+r",
+    148,
+    13,
+    228,
+    20
+   ],
+   [
+    "h-1e-8-3-34756",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=8.3275, z in (5.169e+11, 8.3275), regime Gqr, group G+q+r",
+    146,
+    13,
+    226,
+    20
+   ],
+   [
+    "h-1e-7-3-34863",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G+q-r",
+    78,
+    13,
+    128,
+    20
+   ],
+   [
+    "h-1e-7-3-34863",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G-q+r",
+    78,
+    13,
+    128,
+    20
+   ],
+   [
+    "h-1e-8-3-34863",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G+q-r",
+    77,
+    13,
+    129,
+    20
+   ],
+   [
+    "h-1e-8-3-34863",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.2031, z in (1.6351e+12, 1.2031), regime Gqr, group G-q+r",
+    77,
+    13,
+    129,
+    20
+   ],
+   [
+    "h-1e-7-3-34923",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.6343, z in (5.406e+09, 3.6343), regime Gqr, group G+q-r",
+    69,
+    14,
+    97,
+    20
+   ],
+   [
+    "h-1e-7-3-34923",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.6343, z in (5.406e+09, 3.6343), regime Gqr, group G-q+r",
+    69,
+    14,
+    97,
+    20
+   ],
+   [
+    "h-1e-8-3-34923",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.6343, z in (5.406e+09, 3.6343), regime Gqr, group G+q-r",
+    84,
+    14,
+    115,
+    20
+   ],
+   [
+    "h-1e-8-3-34923",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.6343, z in (5.406e+09, 3.6343), regime Gqr, group G-q+r",
+    84,
+    14,
+    115,
+    20
+   ],
+   [
+    "h-1e-7-3-34962",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G+q-r",
+    36,
+    13,
+    58,
+    20
+   ],
+   [
+    "h-1e-7-3-34962",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G-q+r",
+    36,
+    13,
+    58,
+    20
+   ],
+   [
+    "h-1e-8-3-34962",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G+q-r",
+    35,
+    13,
+    56,
+    20
+   ],
+   [
+    "h-1e-8-3-34962",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=0.39825, z in (5.2861e+10, 0.39825), regime Gqr, group G-q+r",
+    35,
+    13,
+    56,
+    20
+   ],
+   [
+    "h-1e-7-3-35033",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G+q+r",
+    51,
+    13,
+    76,
+    20
+   ],
+   [
+    "h-1e-7-3-35033",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G+q-r",
+    40,
+    13,
+    84,
+    20
+   ],
+   [
+    "h-1e-7-3-35033",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G-q+r",
+    40,
+    13,
+    84,
+    20
+   ],
+   [
+    "h-1e-8-3-35033",
+    [
+     "group",
+     1
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G+q+r",
+    52,
+    13,
+    77,
+    20
+   ],
+   [
+    "h-1e-8-3-35033",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G+q-r",
+    40,
+    13,
+    82,
+    20
+   ],
+   [
+    "h-1e-8-3-35033",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=2.091, z in (5.1721e+12, 2.091), regime Gqr, group G-q+r",
+    40,
+    13,
+    82,
+    20
+   ],
+   [
+    "h-1e-8-3-35036",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=0.17381, z in (1.709e+09, 0.17381), regime Gqr, group G-q-r",
+    156,
+    14,
+    153,
+    14
+   ],
+   [
+    "h-1e-7-3-37317",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=9.85e+05/Mpc, r=9.7e+06/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    71,
+    15,
+    113,
+    20
+   ],
+   [
+    "h-1e-8-3-37317",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=9.85e+05/Mpc, r=9.7e+06/Mpc @ z_response=398.99, z in (1.6711e+10, 398.99), regime Gqr, group G-q+r",
+    71,
+    15,
+    113,
+    20
+   ],
+   [
+    "h-1e-7-3-37322",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q-r",
+    101,
+    14,
+    118,
+    20
+   ],
+   [
+    "h-1e-7-3-37322",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G-q+r",
+    101,
+    14,
+    118,
+    20
+   ],
+   [
+    "h-1e-8-3-37322",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G+q-r",
+    98,
+    14,
+    115,
+    20
+   ],
+   [
+    "h-1e-8-3-37322",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=693.47, z in (5.1721e+12, 693.47), regime Gqr, group G-q+r",
+    98,
+    14,
+    115,
+    20
+   ],
+   [
+    "h-1e-7-3-37324",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    79,
+    13,
+    128,
+    20
+   ],
+   [
+    "h-1e-8-3-37324",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=229.56, z in (5.406e+09, 229.56), regime Gqr, group G-q-r",
+    86,
+    13,
+    135,
+    20
+   ],
+   [
+    "h-1e-7-3-37347",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G+q-r",
+    64,
+    13,
+    116,
+    20
+   ],
+   [
+    "h-1e-7-3-37347",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q+r",
+    64,
+    13,
+    116,
+    20
+   ],
+   [
+    "h-1e-8-3-37347",
+    [
+     "group",
+     2
+    ],
+    "k=1e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G+q-r",
+    64,
+    13,
+    116,
+    20
+   ],
+   [
+    "h-1e-8-3-37347",
+    [
+     "group",
+     3
+    ],
+    "k=1e+05/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=4800.1, z in (5.169e+11, 4800.1), regime Gqr, group G-q+r",
+    64,
+    13,
+    116,
+    20
+   ],
+   [
+    "h-1e-7-3-37356",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G+q-r",
+    69,
+    13,
+    94,
+    20
+   ],
+   [
+    "h-1e-7-3-37356",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q+r",
+    69,
+    13,
+    94,
+    20
+   ],
+   [
+    "h-1e-8-3-37356",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G+q-r",
+    69,
+    13,
+    94,
+    20
+   ],
+   [
+    "h-1e-8-3-37356",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=174.13, z in (5.1721e+12, 174.13), regime Gqr, group G-q+r",
+    69,
+    13,
+    94,
+    20
+   ],
+   [
+    "h-1e-7-3-38023",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=132.08, z in (1.6711e+10, 132.08), regime Gqr, group G-q-r",
+    100,
+    13,
+    140,
+    20
+   ],
+   [
+    "h-1e-8-3-38023",
+    [
+     "group",
+     4
+    ],
+    "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=132.08, z in (1.6711e+10, 132.08), regime Gqr, group G-q-r",
+    102,
+    13,
+    145,
+    20
+   ],
+   [
+    "h-1e-7-3-38238",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.5861, z in (1.6351e+12, 1.5861), regime Gqr, group G-q-r",
+    77,
+    13,
+    126,
+    20
+   ],
+   [
+    "h-1e-8-3-38238",
+    [
+     "group",
+     4
+    ],
+    "k=9.7e+06/Mpc, q=9.56e+07/Mpc, r=9.56e+07/Mpc @ z_response=1.5861, z in (1.6351e+12, 1.5861), regime Gqr, group G-q-r",
+    77,
+    13,
+    124,
+    20
+   ],
+   [
+    "h-1e-7-3-38435",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G+q-r",
+    114,
+    14,
+    164,
+    20
+   ],
+   [
+    "h-1e-7-3-38435",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G-q+r",
+    114,
+    14,
+    164,
+    20
+   ],
+   [
+    "h-1e-8-3-38435",
+    [
+     "group",
+     2
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G+q-r",
+    113,
+    14,
+    164,
+    20
+   ],
+   [
+    "h-1e-8-3-38435",
+    [
+     "group",
+     3
+    ],
+    "k=9.7e+06/Mpc, q=3.05e+07/Mpc, r=3.05e+07/Mpc @ z_response=3.6343, z in (5.169e+11, 3.6343), regime Gqr, group G-q+r",
+    113,
+    14,
+    164,
+    20
+   ],
+   [
+    "h-1e-7-3-38439",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.2031, z in (1.6721e+11, 1.2031), regime Gqr, group G+q+r",
+    135,
+    14,
+    186,
+    20
+   ],
+   [
+    "h-1e-8-3-38439",
+    [
+     "group",
+     1
+    ],
+    "k=9.7e+06/Mpc, q=9.7e+06/Mpc, r=9.7e+06/Mpc @ z_response=1.2031, z in (1.6721e+11, 1.2031), regime Gqr, group G+q+r",
+    134,
+    14,
+    185,
+    20
+   ],
+   [
+    "h-1e-7-3-38904",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=1e+05/Mpc, r=9.7e+06/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G-q+r",
+    84,
+    15,
+    135,
+    20
+   ],
+   [
+    "h-1e-8-3-38904",
+    [
+     "group",
+     5
+    ],
+    "k=9.7e+06/Mpc, q=1e+05/Mpc, r=9.7e+06/Mpc @ z_response=1.2031, z in (1.709e+09, 1.2031), regime Gqr, group G-q+r",
+    85,
+    15,
+    136,
+    20
+   ]
+  ]
+ },
+ "z8": {
+  "records": 4219,
+  "equal": 4219,
+  "equal_and_acted": 3624,
+  "equal_and_untouched": 595,
+  "skipped_not_a_census_call r32:h-1e-7-3-122": 1
+ },
+ "z8_distinct_census_calls": 4204,
+ "z8_calls_with_several_records": 15,
+ "z8_calls_whose_records_differ": [],
+ "z8_failures": [],
+ "z8_holds": true
+}

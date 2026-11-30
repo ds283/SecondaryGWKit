@@ -1,0 +1,25 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/hashes_refs7.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T13:19:33Z
+# ----
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0000.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0001.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0002.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0003.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite: OK
+shasum: WARNING: 1 line is improperly formatted
+copy check exit 0
+529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/checkpoint.jsonl
+33d94ce21077cd23f29da65ef967b64676db6722c081b999946bbc91c822a38e  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07c-census-20261119T201419/checkpoint.jsonl
+expected 07d 529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215
+expected 07c 33d94ce21077cd23f29da65ef967b64676db6722c081b999946bbc91c822a38e
+90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/AdaptiveLevin/levin_quadrature.py
+d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/tools/filon_reference.py
+worktree HEAD 80804e750add041405155ffda31b1d5bb7fa4346
+worktree status --short --ignored: []
+main HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff branch handover-remedial
+main status --short: []
+# ----
+# end 2026-11-26T13:19:57Z
+# exit 0

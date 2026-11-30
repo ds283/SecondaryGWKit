@@ -1,0 +1,16 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/launch_census_07d.py 81345 86663
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T13:18:37Z
+# ----
+run id      levin-phase-floor-07d-census-20261125T131837
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837
+expected    18560 units
+script      /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/run_census.py sha256 ecc4ac66806cd0277f8d70913dd84492e24855586b756f9ef01125adf0abbb67
+module      /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/AdaptiveLevin/levin_quadrature.py sha256 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd (no variant)
+sh pid      80378
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/run_census.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837 --projection-s 81345.0; exit $?
+launcher    pid 80373, exiting without waiting
+# ----
+# end 2026-11-25T13:18:37Z
+# exit 0

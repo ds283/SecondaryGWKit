@@ -1,0 +1,6 @@
+0-33853@1e-8 #4 n07d/07c 16/41 sum-value -1.1e-40/-2.3e-41 dissect-resid 9.2e-41 (dv -2.641e-32) | 07d Levin d1 tr1 r 0.030 be 2.374e-33 | other 22 d[4, 5, 6] tiles True | share 1.0000 |move|/be 11.1 other be 3.92e-33
+0-12591@1e-8 #5 n07d/07c 52/124 sum-value -5.6e-40/-3.9e-40 dissect-resid 1.6e-40 (dv 2.647e-31) | 07d Levin d2 tr1 r 0.124 be 4.009e-32 | other 10 d[5, 6] tiles True | share 1.0000 |move|/be 6.6 other be 3.65e-32
+3-37337@1e-8 #1 n07d/07c 55/87 sum-value 4.5e-42/2.2e-41 dissect-resid 1.7e-41 (dv -2.898e-33) | 07d Levin d4 tr1 r 0.053 be 3.268e-34 | other 9 d[6, 7, 8, 9] tiles True | share 1.0013 |move|/be 8.88 other be 7.77e-34
+0-12977@1e-7 #3 n07d/07c 132/189 sum-value 7.3e-40/-2.7e-39 dissect-resid -3.4e-39 (dv -4.44e-31) | 07d Levin d4 tr1 r 0.041 be 2.965e-32 | other 17 d[6, 7, 9, 10] tiles True | share 1.0000 |move|/be 15 other be 4.17e-32
+0-33699@1e-8 #4 n07d/07c 15/24 sum-value -1.8e-42/-3.6e-43 dissect-resid 1.4e-42 (dv 7.996e-34) | 07d Levin d2 tr1 r 0.204 be 3.059e-34 | other 5 d[3, 5] tiles True | share 1.0001 |move|/be 2.61 other be 1.38e-34
+3-13905@1e-8 #2 n07d/07c 67/39 sum-value 8.3e-40/-7.8e-39 dissect-resid -8.6e-39 (dv -3.644e-30) | 07c Levin d3 tr1 r 0.120 be 3.678e-31 | other 28 d[7, 8, 9, 10] tiles True | share 1.0000 |move|/be 9.91 other be 3.94e-31

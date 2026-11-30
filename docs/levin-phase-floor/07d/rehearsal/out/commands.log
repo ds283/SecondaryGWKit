@@ -1,0 +1,323 @@
+# Every command of the rehearsal agent for R33 (levin-phase-floor 07d, prompt section 5, Part C), verbatim or by its exact form, in order. Outputs are in the files named.
+# Main checkout M=/Users/ds283/Documents/Code/SecondaryGWKit at 28ebaf07 (branch handover-remedial; not moved; no tree runs there). Worktree W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7, detached at the dispatch SHA 80804e75 (code commit 2e6fee05, variant V93T10; its parent ca1d8cfa); nothing written in it.
+# Z = $M/var/levin-phase-floor-07d/rehearsal. Every Python command: cwd W, $M/venv/bin/python -B, PYTHONPATH=W (a stdlib-only reader may add -I, noted). The interactive shell is zsh; multi-line commands run under sh via rec.sh or bash -c.
+## --- turn 1 (dispatch: the gate and R33's launch) ---
+## read: CLAUDE.md; W/prompts/levin-phase-floor/README.md section 5 (5.1); W/prompts/levin-phase-floor/07d-six-pi-gate-and-cc-estimate.md header, sections 5, 6, 7, 8, 9.4 (9.4.1, 9.4.5-9.4.7); 07c-chase-below-a-refused-leaf.md section 5; 07b-levin-leaf-beside-a-window.md section 5; 07a-window-stop-and-phase-variation.md section 5; 07-stationary-point-guard.md section 5 ("with 06m's command line"); W/docs/levin-phase-floor/07c/rehearsal/{out/commands.log, scripts/rec.sh, scripts/s0prime.py, scripts/protected_listing.sh, state/gate_cmd.txt, state/stores_before_cmd.txt, state/r32_launch_check_cmd.txt, state/purpose_r32.txt, state/launch_r32.txt, state/lock.log, state/protected_paths.txt, state/stores_sha256_final.txt, state/r32_store_sha256_final.txt, KEPT_ON_MAC_STUDIO.txt (grep)}; R32's manifest argv (read only); W/RunDrivers/quadsource_atol_sweep.py (grep of its --build/--rehearsal/scoped driver lines)
+## survey (read only, printed): hostname mps026298.phys.susx.ac.uk; 02:42:21Z; W HEAD 80804e75, status --short --ignored empty; M HEAD 28ebaf07, status --short empty; M/var/levin-phase-floor-07d holds measurement/, measurement-a2/ and review/ (no rehearsal); no 07d-r33 store; no r33 run
+## mkdir -p Z/out Z/scripts Z/state; sed of W/docs/levin-phase-floor/07c/rehearsal/scripts/rec.sh (R=...07c/rehearsal -> R=...07d/rehearsal) -> Z/scripts/rec.sh (de6e5b04; source 43c59f3b, equal to the var copy); diff -> Z/out/rec_sh.diff
+## Write Z/state/gate_cmd.txt (after 07c's, 07d's commits and paths); (cwd W) Z/scripts/rec.sh 00-gate "$(cat Z/state/gate_cmd.txt)" -> out/00-gate.txt   # exit 0: W 80804e75 clean --ignored; M 28ebaf07 handover-remedial clean; 2e6fee05^ = ca1d8cfa; S0prime stat as section 5 item 1 writes it (67b5af74 ca1d8cfa): CLAUDE.md only; code commit ca1d8cfa..2e6fee05 outside docs/prompts: levin_quadrature.py and 13 AdaptiveLevin tests; 2e6fee05..80804e75: empty; cc3368ce..80804e75 under the build's paths: empty; levin_quadrature.py 90e2cd3a, QuadSourceIntegral.py 33cb161e, launcher b0135218, main.py a5d47f5f, store_value_diff.py 7997af85 (the last four R32's tree's); CC_GATE_PHASE_VARIATION = 10 pi (no top-level SIX_PI); auth_token 600; ~/.raypoolkit empty; no old lock; no Ray process
+## python -I -B heredoc (seven asserted single replacements: docstring, W, DISPATCH, the commits, LQ_SHA, each marked "prompt 07d") on W/docs/levin-phase-floor/07c/rehearsal/scripts/s0prime.py (17f73ca4) -> Z/scripts/s0prime.py (06e90fbf); diff -> Z/out/s0prime.diff
+## (cwd W) PYTHONPATH=W M/venv/bin/python -B Z/scripts/s0prime.py Z/out/s0prime.json > Z/out/s0prime.txt 2>&1; echo "exit $?" >> Z/out/s0prime.txt   # exit 0: S0prime HOLDS (CLAUDE.md only; nothing the build imports); tree clauses hold; s0prime.json 9dd5618b
+## (cwd W) PYTHONPATH=W M/venv/bin/python -B -m runregistrykit list > Z/out/01-registry-list.txt 2>&1   # exit 0: 110 runs, 110 finished; nothing running or stale
+## lock 1 (look): (cwd W) echo header >> Z/state/lock.log; PYTHONPATH=W M/venv/bin/python -B -m raypoolkit.rehearsal_lock status --ray-temp-dir /tmp/ray-sgk --ray-address in-process >> Z/state/lock.log 2>&1; echo "exit $?" >> Z/state/lock.log   -> free; Ray processes none; exit 0
+## lock 2 (look): (cwd W) echo header >> Z/state/lock.log; PYTHONPATH=W M/venv/bin/python -B -m raypoolkit.rehearsal_lock ray-processes --ray-temp-dir /tmp/ray-sgk >> Z/state/lock.log 2>&1; echo "exit $?" >> Z/state/lock.log   -> nothing listed, exit 0
+## Write Z/state/protected_paths.txt (07d measurement/, measurement-a2/ and review/; var/levin-phase-floor-07c/, -07b/, -07a/, -07/; 06's a3v2_copy/; every var/runs/levin-phase-floor-07* entry: 62 paths); sed of 07c's protected_listing.sh -> Z/scripts/protected_listing.sh (path; R32's store added); diff -> Z/out/protected_listing.diff
+## Z/scripts/protected_listing.sh Z/state/protected_listing_before.txt   # 131,734 lines
+## Write Z/state/stores_before_cmd.txt; (cwd W) Z/scripts/rec.sh 02-stores-before "$(cat Z/state/stores_before_cmd.txt)" -> out/02-stores-before.txt, state/stores_sha256_before.txt, state/r32_store_sha256_before.txt, state/a3v2_sha256_before.txt, state/r32_rundir_sha256_before.txt   # exit 0: R32 equal to 07c's KEPT (5 files, primary 4dd39837); A3 v2 equal to 07c rehearsal's record; R32 done, exit 0, 1b332ffa; R32's manifest argv printed (R33's command line is R32's but for --database, --job-name, --register, --purpose, --prompt). Two of its comparisons were loosely posed (07c's stores_sha256_final.txt holds R29-R31 only, so the diff lists R32's five lines; the KEPT grep caught a directory header line) and are made exact in 02b:
+## Write Z/state/stores_before_recheck_cmd.txt; (cwd W) Z/scripts/rec.sh 02b-stores-before-recheck "$(cat ...)" -> out/02b-stores-before-recheck.txt   # exit 0: R29, R30, R31 equal to 07c's stores_sha256_final.txt (15 files); R32 equal to 07c's r32_store_sha256_final.txt (5 files); R32's run directory and launch log equal to 07c's KEPT (5 files)
+## lock 3: (cwd W) echo header >> Z/state/lock.log; PYTHONPATH=W M/venv/bin/python -B -m raypoolkit.rehearsal_lock acquire --project SecondaryGWKit --purpose "levin-phase-floor prompt 07d section 5 (Part C): rehearsal R33 on the Mac Studio (mps026298; worktree 80804e75, code commit 2e6fee05 (V93T10), parent ca1d8cfa), fingerprint 1b332ffa required; then R33 against R32, S3, S1, S2, S4 and the readers" --ray-temp-dir /tmp/ray-sgk --ray-address in-process >> Z/state/lock.log 2>&1; echo "exit $?" >> Z/state/lock.log   -> acquired 02:44:31Z, exit 0
+## Write Z/state/purpose_r33.txt (989 characters); ls of var/datastores and var/runs: no 07d-r33 entry
+## touch Z/state/r33_launch_marker; R33 launch (cwd W; zsh; PURPOSE_R33="$(cat Z/state/purpose_r33.txt)" first). R32's command line (its manifest argv) but for --database, --job-name, --register, --purpose, --prompt (deviation 1: the launcher is RunDrivers/quadsource_atol_sweep.py --build --rehearsal, as R32's, which runs main.py under RunDrivers/scoped_pipeline_run.py's machinery):
+cd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 && nohup sh -c "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B -u RunDrivers/quadsource_atol_sweep.py \
+    --build --rehearsal \
+    --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite \
+    --job-name levin-phase-floor-07d --atol 1e-32 --rtol 1e-7 --cpus 6 \
+    --register r33-07d --purpose \"\$0\" --campaign levin-phase-floor --prompt 07d; \
+  echo \"** driver exit status \$?\"" "$PURPOSE_R33" \
+  > /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33.launch.log 2>&1 &
+SHPID=$!; echo "sh pid $SHPID launched $(date -u +%Y-%m-%dT%H:%M:%SZ)" > Z/state/launch_r33.txt; disown
+##   result: sh pid 49107, 02:44:51Z; pgrep -P 49107 -> 49111 (driver)
+## lock 4: (cwd W) echo header >> Z/state/lock.log; PYTHONPATH=W M/venv/bin/python -B -m raypoolkit.rehearsal_lock set-pid --project SecondaryGWKit --ray-temp-dir /tmp/ray-sgk 49111 >> Z/state/lock.log 2>&1; echo "exit $?" >> Z/state/lock.log   -> recorded pid 49111, exit 0
+## Write Z/state/r33_launch_check_cmd.txt; (cwd W) Z/scripts/rec.sh r33_launch_check "$(cat Z/state/r33_launch_check_cmd.txt)" -> out/r33_launch_check.txt, out/r33_launch_registry_list.txt (R33 levin-phase-floor-07d-r33-07d-20261125T024452 running, 111 runs: 1 alive, 110 finished; status running pid 49111 heartbeat 02:45:06Z stage "CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS"; manifest git_head 80804e75 git_dirty false, cwd W, created 02:44:52Z, launcher b0135218, host release 27.2.0 (R32's manifest: 27.0.0); Ray started 02:44:59 (local), store with 4 shards; Traceback 0; stderr empty; both pids alive; W clean (status --short --ignored empty); M 28ebaf07 clean)
+## --- end of turn 1 (R33 running; driver 49111, sh 49107; lock held) ---
+## --- turn 2 (resumed: R33's driver 49111 exited; status done, exit 0, 1b332ffa..., taken 03:12:41Z at 80804e75, per the orchestrator; deviation 1 accepted as STRUCTURALLY REQUIRED) ---
+## Write Z/state/r33_end_check_cmd.txt (after 07c's r32_end_check_cmd.txt); (cwd W) Z/scripts/rec.sh r33_end_check "$(cat Z/state/r33_end_check_cmd.txt)" -> out/r33_end_check.txt, out/r33_status.json (copy), out/r33_end_registry_list.txt, state/r33_store_sha256_after_build.txt, state/stores_sha256_after_build.txt   # exit 0: done, exit 0, heartbeat 03:12:43Z; digest 1b332ffa True; problems {}; taken at 80804e75, git_dirty false; classes equal R32's (21 classes; QSI 864, 8913eda5); created 02:44:52Z; launcher b0135218; 49111 and 49107 gone; "** driver exit status 0"; Traceback/WARNING/ERROR 0 in the launch log, stdout and stderr; QSI stage 25m 41.4s; 111 runs all finished; W clean, nothing newer than the launch marker; M clean; R29, R30, R31, R32, R32's run directory and A3 v2 unchanged; no Ray process
+## (cwd W) PYTHONPATH=W /usr/bin/time -p M/venv/bin/python -B -m runregistrykit store fingerprint M/var/datastores/levin-phase-floor-07d-r33.sqlite > Z/out/r33_fingerprint_own.txt 2>&1; echo "exit $?" >> ...   # exit 0, 3.81 s: digest 1b332ffa..., format 6; "recorded: none recorded (the sidecar is absent)"; no --write. R33 re-hashed -> state/r33_store_sha256_after_fingerprint.txt, cmp equal to after_build
+## bash -c process substitution: diff of the stage lines of R32's and R33's stdout.log -> Z/out/stage_timings_r32_r33.diff (QSI 11m 19s -> 25m 41.4s; GkNumeric 29.4 s -> 21.1 s; others within 9 s); shasum + ls -la of R32 and R33 -> Z/state/store_sha256_before_diff.txt; shasum of 07c's four comparison scripts, docs copy against var copy: equal
+## (cwd W) /usr/bin/time -p env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=W M/venv/bin/python -B -m tools.store_value_diff M/var/datastores/levin-phase-floor-07c-r32.sqlite M/var/datastores/levin-phase-floor-07d-r33.sqlite --json > Z/out/store_value_diff_r32_r33.json 2> Z/out/store_value_diff_r32_r33.json.stderr; echo "exit $?" >> ...stderr   # exit 1 (differences), 15.7 s, 27e70d02; W clean after
+## cp W/docs/levin-phase-floor/07c/rehearsal/scripts/classify_non_qsi.py Z/scripts/ (26690e61, unchanged)
+## python -I -B heredoc (five asserted single replacements: prefixes 07b- -> 07c-, 07c- -> 07d-, docstring; marked "prompt 07d") on 07c's normalise_jobname_labels.py (93a0b27e) -> Z/scripts/normalise_jobname_labels.py (b3c03bb0); diff -> Z/out/normalise_jobname_labels.diff
+## (cwd W) PYTHONPATH=W M/venv/bin/python -B Z/scripts/normalise_jobname_labels.py Z/out/store_value_diff_r32_r33.json Z/out/store_value_diff_r32_r33.labels_normalised.json > Z/out/normalise_jobname_labels.txt 2>&1   # exit 0; 6012 labels; output 8d8cce61
+## (cwd W) a loop over the raw and normalised JSON: a shell-written header (script sha, input sha, W HEAD), then PYTHONPATH=W M/venv/bin/python -B Z/scripts/classify_non_qsi.py <json> >> Z/out/classify_non_qsi_r32_r33[_labels_normalised].txt 2> ....stderr; echo "exit $?" >> ...   # raw: exit 1, 5148 UNCLASSIFIED, all `label` (3+3+1368+3477+291+6), stderr empty. Normalised: the loop named the input store_value_diff_r32_r33_labels_normalised.json (underscore; the file is ...r32_r33.labels_normalised.json): FileNotFoundError traceback in the stderr, exit 1, no classification (deviation 3). Its stderr, printed before it was overwritten: "FileNotFoundError: [Errno 2] No such file or directory: '.../out/store_value_diff_r32_r33_labels_normalised.json'"
+## (cwd W) the normalised run alone, with the right path; the header, output and stderr files overwritten   # exit 0, stderr empty: 0 UNCLASSIFIED, every value table identical (1159+1478+2209+35874+147642+169653+2447 = 360,462 value-table rows), no row in one store only; differences outside QSI: timing, label, rho_reuse (GkWKBIntegration 32 rows), parents_digest (GkSource 291)
+## Write Z/scripts/gen/make_tabulate_qsi_r32_r33.py (after 07c's make_tabulate_qsi_r31_r32.py; the regex 3([12]) shifted simultaneously; every shifted line printed); python -I -B run on 07c's tabulate_qsi_r31_r32.py (8e0c91a7) -> Z/scripts/tabulate_qsi_r32_r33.py (986e27b5; generator 2dccbfe6), 72 tag shifts (as 07c's), each audited a tag (out/make_tabulate_qsi_r32_r33.txt); parses; diff -> Z/out/tabulate_qsi_r32_r33.diff
+## (cwd W) PYTHONPATH=W M/venv/bin/python -B Z/scripts/tabulate_qsi_r32_r33.py M/var/datastores/levin-phase-floor-07c-r32.sqlite M/var/datastores/levin-phase-floor-07d-r33.sqlite Z/out/store_value_diff_r32_r33.json Z/out/qsi_rows_r32_r33.csv Z/out/qsi_records_r32_r33.csv > Z/out/qsi_tabulation_r32_r33.txt 2> ...stderr   # exit 0, stderr empty: 205 unmoved, 659 moved; total moved 571, total_abserr 573, analytic_rad 593; total_converged 2 up / 0 down; rows 9f7bb495, records 35264b8b
+## Write Z/scripts/gen/make_qsi_summary_r32_r33.py (after 07c's); python -I -B run on 07c's qsi_summary_r31_r32.py (907b9950) -> Z/scripts/qsi_summary_r32_r33.py (ddeef93f; generator a2fe739b), 161 tag shifts (as 07c's), audited (out/make_qsi_summary_r32_r33.txt); diff -> Z/out/qsi_summary_r32_r33.diff
+## (cwd W) PYTHONPATH=W M/venv/bin/python -B Z/scripts/qsi_summary_r32_r33.py Z/out/qsi_rows_r32_r33.csv Z/out/qsi_records_r32_r33.csv > Z/out/qsi_summary_r32_r33.txt 2>&1   # exit 0 (4,535 lines)
+## lock 5 (look): (cwd W) echo header >> Z/state/lock.log; ... ray-processes --ray-temp-dir /tmp/ray-sgk >> Z/state/lock.log 2>&1; echo "exit $?" >> ...   -> nothing listed, exit 0
+## lock 6 (look): (cwd W) echo header >> ...; ... status --ray-temp-dir /tmp/ray-sgk --ray-address in-process >> ...   -> HELD by SecondaryGWKit, owner 49111 not alive, Ray processes none, exit 0
+## Z/scripts/protected_listing.sh Z/state/protected_listing_stop1.txt   # 131,734 lines; equal to before
+## Write Z/state/stop1_check_cmd.txt; (cwd W) Z/scripts/rec.sh stop1_check "$(cat Z/state/stop1_check_cmd.txt)" -> out/stop1_check.txt, out/stop1_registry_list.txt, state/store_sha256_after_diff.txt (R32 and R33 byte-identical before and after the comparisons; R33 equal to its after-build hashes; R29-R32, R32's run directory and A3 v2 unchanged; protected listing: no line differs; W clean, nothing newer; M clean; 111 runs all finished; no Ray process; lock owner file SecondaryGWKit pid 49111; no __pycache__ in the records)
+## --- end of turn 2: STOP 1 (lock held; S3, S1, S2, S4, any replay and the readers not run) ---
+## --- turn 3 (resumed: the user's word at stop 1, "Yes, continue the rehearsal agent through S1-S4 and release"; deviation 1 accepted as STRUCTURALLY REQUIRED, deviations 2-4 as classified) ---
+## read: W/docs/levin-phase-floor/07c/rehearsal/{log.md, scripts/gen/make_s3_score.py, scripts/s3_score.py, scripts/gen/make_scores_07c.py, scripts/s1_score_r32.py, scripts/gen/edit_harness_07c.py, out/harness_edits_07c.diff, scripts/gen/make_replay07c_r32.py, scripts/capture/replay07c_r32.py (whole), scripts/capture/prov.py lines 270-368, scripts/capture/worker.py lines 1690-1790, scripts/launch_r32.py, state/plan_r32-replay.json (head)}; git diff ca1d8cfa 2e6fee05 of levin_quadrature.py's top-level names (only SIX_PI removed) and hunk list (printed, not saved); W/scripts' grep of LQ attributes the harness reads (all present at 2e6fee05 but SIX_PI)
+## Write Z/scripts/gen/make_s3_score.py; python -I -B run on 07c's s3_score.py (8355d776) -> Z/scripts/s3_score.py (a2cacabd; 42 tag shifts; additions (a) smaller declarations, (b) every Levin record). (cwd W) PYTHONPATH=W M/venv/bin/python -B Z/scripts/s3_score.py R32 R33 > Z/out/s3_scores.txt   # exit 0: S3 HOLDS, 864 scored, 0 violations; (b) group 3105 scored, 0 beyond; analytic blocks 10072 not scored (no stored value). Kept as out/s3_scores.first_run.{txt,json} (deviation 5)
+## The generator rewritten with (c) the analytic sum (analytic_rad against analytic.abserr) -> Z/scripts/s3_score.py (79c636083; generator b5e0b252; 42 tag shifts, every shifted line a tag: out/make_s3_score.txt); diff -> Z/out/s3_score.diff. (cwd W) PYTHONPATH=W M/venv/bin/python -B Z/scripts/s3_score.py M/var/datastores/levin-phase-floor-07c-r32.sqlite M/var/datastores/levin-phase-floor-07d-r33.sqlite > Z/out/s3_scores.txt 2>&1; echo "exit $?" >> ...   # exit 0: S3 HOLDS: 864 scored, 571 moved, 0 violations, largest 0.03686893089771816 at (1e6, 1e5, 1e6; z 2284.25); (a) 229 rows with a smaller declaration, 0 failing; (b) 3105 group records, 0 beyond e32 + e33 (largest 0.737), 1453 smaller; analytic blocks not scored (10072; value not stored); (c) 864 analytic sums, 0 beyond (largest 5.50e-4); s3_scores.json e7254eaf
+## mkdir Z/scripts/capture; cp -p of 07c's var copy of scripts/capture/* (equal to its docs copy) -> Z/scripts/capture/; shasum -> Z/state/capture_harness_r32_sha256.txt
+## Write Z/scripts/gen/edit_harness_07d.py (f15b5b12); python -I -B run: asserted replacements in prov.py (tree h = W at 80804e75; STORE_DIR_BY_TREE h -> state/stores/r33; docstring) -> 2ad0f6e7, and worker.py (cc_07d; route_07a's threshold CC_GATE_PHASE_VARIATION where present, SIX_PI otherwise; docstring) -> 856ff14d; diff -> Z/out/harness_edits_07d.diff; both parse
+## mkdir Z/state/stores/r33; symbolic links handover-A3-v2-lambdacdm*.sqlite and levin-phase-floor-07d-r33-shard000?.sqlite -> R33's files (as R32's); R33's shards table read (mode=ro, printed)
+## (read only, printed) python -I -B preview of the replay driver's tag shift: 81 shifts, the lines holding store tags and paths listed
+## Write Z/scripts/gen/make_replay07d_r33.py (541c590e); python -I -B run -> Z/scripts/capture/replay07d_r33.py (62484f62; 81 tag shifts; asserted replacements: paths, every row and every record replayed and checked, analytic blocks matched by several calls accepted and counted, cc_07d carried and summed) -> out/make_replay07d_r33.txt; diff against 07c's -> Z/out/replay07d_r33.diff; parses; a read-only grep of residual 07c tags (printed): only docstrings and R32's parent paths
+## (cwd W) PYTHONPATH=W M/venv/bin/python -B Z/scripts/capture/replay07d_r33.py rows Z/state/replay_rows.json > Z/out/replay_rows.txt 2>&1   # exit 0: 864 rows (touched 203, located 202, P1 2, w 12, block rows 2); 2 records of interest in 2 rows (converged changed); 13,177 records (444 nonzero: group 44, analytic 400); 90aae30e
+## (cwd W) for s in replay blocks1: ... replay07d_r33.py spec $s Z/state/replay_rows.json Z/state/${s}_spec.json | tee Z/out/specs.txt   # replay: 864 units, 6 workers x 144 (5d866454); blocks1: 2 units h-1e-7-0-259, h-1e-7-1-20026 (R33's block serials)
+## pilot: touch Z/state/blocks1_marker; (cwd W) PYTHONPATH=W /usr/bin/time -p M/venv/bin/python -B Z/scripts/capture/replay07d_r33.py run Z/state/blocks1_spec.json > Z/out/blocks1_run.txt 2>&1   # exit 0, 70.9 s, 1 worker rc 0; W clean after
+## (cwd W) PYTHONPATH=W:Z/scripts/capture M/venv/bin/python -B heredoc (read only) -> Z/out/blocks1_pilot_look.txt: Ray not initialised; cc_07d, chase_07c, refusals_07b, route_07a and guard_07 in all 42 calls; no diagnostic error; both rows' total and analytic_rad equal R33's; each 2pt5 J4/Y4 block matched by exactly one call; every call made a CC solve (365 and 357 solves; 30 and 33 gate route changes)
+## cp -p 07c's var copy of run_06j.py -> Z/scripts/run_06j.py (6227aea4, unchanged, equal to its docs copy); python -I -B heredoc of asserted replacements on 07c's launch_r32.py (145c59c8) -> Z/scripts/launch_r33.py (0f4e8fad; plan r33-replay; prompt 07d); diff -> Z/out/launch_r33.diff; parses
+## (cwd W) PYTHONPATH=W M/venv/bin/python -B -m runregistrykit list > Z/out/replay_prelaunch_registry_list.txt   # 111 runs, 111 finished
+## touch Z/state/replay_launch_marker; (cwd W) PYTHONPATH=W M/venv/bin/python -B Z/scripts/launch_r33.py r33-replay > Z/state/launch_replay.txt 2>&1   # exit 0: run levin-phase-floor-07d-r33-replay-20261125T085632, sh 66600, plan state/plan_r33-replay.json (8 commands); pgrep -P 66600 -> 66603 (run_06j.py)
+## lock 7: (cwd W) echo header >> Z/state/lock.log; PYTHONPATH=W M/venv/bin/python -B -m raypoolkit.rehearsal_lock set-pid --project SecondaryGWKit --ray-temp-dir /tmp/ray-sgk 66603 >> Z/state/lock.log 2>&1; echo "exit $?" >> ...   -> recorded pid 66603, exit 0
+## Write Z/state/replay_launch_check_cmd.txt; (cwd W) Z/scripts/rec.sh replay_launch_check "$(cat ...)" -> Z/out/replay_launch_check.txt, Z/out/replay_launch_registry_list.txt (running 0/8, pid 66603, heartbeat 08:56:32Z, stage "01_replay_run started"; the replay's driver.log: 6 workers x 144 units, pids 66612-66617 at ~97% CPU; stderr empty; W clean; no Ray process)
+## --- end of turn 3 part 1 (the r33-replay run running, sh 66600, driver 66603; lock held; S3 scored; S1, S2, S4 wait on the replay) ---
+=================== r33-replay/01_replay_run (out/cmd/r33-replay/01_replay_run.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/capture/replay07d_r33.py run /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_spec.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T08:56:32Z
+# ----
+2026-11-25T08:56:33Z # prompt 07d r33: run replay
+2026-11-25T08:56:33Z # written 2026-11-25T08:56:32Z on mps026298.phys.susx.ac.uk
+2026-11-25T08:56:33Z # script replay07d_r33.py sha256 62484f62b957b53c9ad1e09b86c4bfe7a1315c3caf7242e39849947fdaf18717
+2026-11-25T08:56:33Z # tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+2026-11-25T08:56:33Z # main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+2026-11-25T08:56:33Z # input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_spec.json sha256 5d8664542c477df9dd8b9b4e1593e3e36304838cbdce0127a15ea0b00b75fdc4
+2026-11-25T08:56:33Z 6 workers, 864 units, at most 6 at once
+2026-11-25T08:56:33Z start replay-h-0 (h, 144 units): pid 66612
+2026-11-25T08:56:33Z start replay-h-1 (h, 144 units): pid 66613
+2026-11-25T08:56:33Z start replay-h-2 (h, 144 units): pid 66614
+2026-11-25T08:56:33Z start replay-h-3 (h, 144 units): pid 66615
+2026-11-25T08:56:33Z start replay-h-4 (h, 144 units): pid 66616
+2026-11-25T08:56:33Z start replay-h-5 (h, 144 units): pid 66617
+2026-11-25T09:25:49Z end replay-h-5: rc 0 after 1755.9 s
+2026-11-25T09:28:08Z end replay-h-4: rc 0 after 1895.2 s
+2026-11-25T09:29:06Z end replay-h-3: rc 0 after 1953.8 s
+2026-11-25T09:29:59Z end replay-h-0: rc 0 after 2006.2 s
+2026-11-25T09:30:15Z end replay-h-1: rc 0 after 2022.3 s
+2026-11-25T09:30:25Z end replay-h-2: rc 0 after 2032.4 s
+2026-11-25T09:30:26Z done in 2033.4 s; return codes {0: 6}
+# ----
+# end 2026-11-25T09:30:26Z
+# exit 0
+=================== r33-replay/02_replay_check (out/cmd/r33-replay/02_replay_check.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/capture/replay07d_r33.py check /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/replay /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/replay_calls.csv
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:30:27Z
+# ----
+# prompt 07d r33: the replay checked against R33, record by record
+# written 2026-11-25T09:30:28Z on mps026298.phys.susx.ac.uk
+# script replay07d_r33.py sha256 62484f62b957b53c9ad1e09b86c4bfe7a1315c3caf7242e39849947fdaf18717
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json sha256 90aae30e89115e76b74e40bf5dd087a911ab72de30a14a5034734072f4fc96cc
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/replay/replay-h-0/emit.jsonl sha256 82ff3a4218839c979d01de4e010b8c8e0516b3bd171820bf17f8451196f21ec1
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/replay/replay-h-1/emit.jsonl sha256 e817414a7ba0ca3bb272085764b7423d9b51d26f628d10c5ff73ebbced83cf78
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/replay/replay-h-2/emit.jsonl sha256 962efbd62e3afbdc9712c8584bbc2a4fd7442aa77b768e8dcbb3712d34992954
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/replay/replay-h-3/emit.jsonl sha256 6ebc2f121add39767b4b14be3d66f1b29110f92c72cc24c8a25e08923f8458b3
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/replay/replay-h-4/emit.jsonl sha256 381067f60f751499b633b9a5b08c34bf0414cd46b6dcb9ef9f988d4cec42afb5
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/replay/replay-h-5/emit.jsonl sha256 2312ea641ee59fc9c36f62dff94dee0adfb31bbbe77d61fd62fed9ebb72cd8e4
+records checked 13177; reproduce bit for bit 13177; not 0
+workers' ray_initialized at exit: {'False': 864}
+route_07a over 13177 replayed calls (solve caller || class: solves):
+  Levin left-comparison region || LU differs | not returned: 262
+  Levin left-comparison region || LU differs | returned: 133
+  Levin left-comparison region || route differs | not returned: 8
+  Levin left-comparison region || route differs | returned: 212
+  Levin left-comparison region || same | not returned: 20954
+  Levin left-comparison region || same | returned: 6947
+  Levin right-comparison region || LU differs | not returned: 35
+  Levin right-comparison region || LU differs | returned: 76
+  Levin right-comparison region || route differs | not returned: 11
+  Levin right-comparison region || route differs | returned: 39
+  Levin right-comparison region || same | not returned: 23439
+  Levin right-comparison region || same | returned: 4916
+  Levin subregion || LU differs | not returned: 49
+  Levin subregion || LU differs | returned: 46
+  Levin subregion || route differs | not returned: 373
+  Levin subregion || route differs | returned: 62
+  Levin subregion || same | not returned: 10459
+  Levin subregion || same | returned: 2186
+  left half of fallback region || route differs | not returned: 371
+  left half of fallback region || same | not returned: 17924
+  left half of fallback region || same | returned: 4999
+  right half of fallback region || route differs | not returned: 3
+  right half of fallback region || route differs | returned: 3
+  right half of fallback region || same | not returned: 16356
+  right half of fallback region || same | returned: 6932
+  stationary-point window piece || same | not returned: 268
+  stationary-point window piece || same | returned: 867
+  trust check: a quarter || LU differs | not returned: 357
+  trust check: a quarter || LU differs | returned: 165
+  trust check: a quarter || route differs | not returned: 356
+  trust check: a quarter || route differs | returned: 159
+  trust check: a quarter || same | not returned: 1179224
+  trust check: a quarter || same | returned: 155827
+refusals over the replayed calls ({'group': 3105, 'other': 10072}): {('group', 'calls acted'): 1123, ('group', 'calls with an edge refusal'): 0, ('group', 'edge'): 0, ('group', 'range'): 1781, ('other', 'calls acted'): 8039, ('other', 'calls with an edge refusal'): 0, ('other', 'edge'): 0, ('other', 'range'): 20431}
+chase stops over the replayed calls: {('group', 'calls with a chase stop'): 393, ('group', 'calls with a rate-rule refusal'): 1123, ('group', 'num_chase_noise_bisections'): 4657, ('group', 'num_chase_stopped_leaves'): 8104, ('group', 'num_chase_stops'): 409, ('other', 'calls with a chase stop'): 763, ('other', 'calls with a rate-rule refusal'): 8039, ('other', 'num_chase_noise_bisections'): 24513, ('other', 'num_chase_stopped_leaves'): 5115, ('other', 'num_chase_stops'): 765}
+Clenshaw-Curtis counts over the replayed calls: {('group', 'calls'): 3105, ('group', 'calls resampled'): 0, ('group', 'calls with a CC solve'): 3091, ('group', 'calls with a gate route change'): 2830, ('group', 'calls with the noise term set'): 3085, ('group', 'num_cc_gate_route_changes'): 89036, ('group', 'num_cc_noise_set'): 513022, ('group', 'num_cc_resampled'): 0, ('group', 'num_cc_solves'): 568477, ('other', 'calls'): 10072, ('other', 'calls resampled'): 0, ('other', 'calls with a CC solve'): 9808, ('other', 'calls with a gate route change'): 8040, ('other', 'calls with the noise term set'): 3282, ('other', 'num_cc_gate_route_changes'): 13149, ('other', 'num_cc_noise_set'): 4256, ('other', 'num_cc_resampled'): 0, ('other', 'num_cc_solves'): 78415}
+records matched by more than one call of their name (analytic blocks only are accepted so): 0; of them group records: 0
+the records of interest: 2; reproduced 2
+  [316227.7660168379, 316227.7660168379, 316227.7660168379, 573.1146466584687] WKB_Levin.subintervals[1].groups[3] G-q-r: reproduces True; call index 4; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 2}; chase {'num_chase_stops': 0, 'num_chase_stopped_leaves': 0, 'num_chase_noise_bisections': 5}; cc {'num_cc_solves': 151, 'num_cc_gate_route_changes': 31, 'num_cc_noise_set': 126, 'num_cc_resampled': 0}
+  [1000000.0, 316227.7660168379, 1000000.0, 434.65132503921666] WKB_Levin.subintervals[2].groups[3] G-q-r: reproduces True; call index 6; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 3}; chase {'num_chase_stops': 1, 'num_chase_stopped_leaves': 10, 'num_chase_noise_bisections': 11}; cc {'num_cc_solves': 331, 'num_cc_gate_route_changes': 53, 'num_cc_noise_set': 303, 'num_cc_resampled': 0}
+calls with a phase skipped (location_skipped_phases non-empty) in the replayed rows: 26
+  [100000.0, 100000.0, 100000.0, 1329131612.3012946] 291e+09, z in (1.7126e+09, 1.3291e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 1329131612.3012946] 3291e+09, z in (5.421e+09, 1.3291e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 1752542211.3413053] 7525e+09, z in (5.421e+09, 1.7525e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 2310835265.753073] 3108e+09, z in (5.421e+09, 2.3108e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 3046979177.3866296] 3.047e+09, z in (5.421e+09, 3.047e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 4017630440.8276954] 0176e+09, z in (5.421e+09, 4.0176e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 5297494147.272005] 2975e+09, z in (5.421e+09, 5.2975e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 1329131612.3012946] 291e+09, z in (1.7159e+10, 1.3291e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 1752542211.3413053] 525e+09, z in (1.7159e+10, 1.7525e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 2310835265.753073] 108e+09, z in (1.7159e+10, 2.3108e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 3046979177.3866296] .047e+09, z in (1.7159e+10, 3.047e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 4017630440.8276954] 176e+09, z in (1.7159e+10, 4.0176e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 5297494147.272005] 975e+09, z in (1.7159e+10, 5.2975e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 6985073578.494601] 851e+09, z in (1.7159e+10, 6.9851e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 9210251401.997091] 103e+09, z in (1.7159e+10, 9.2103e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 12144285945.556408] 144e+10, z in (1.7159e+10, 1.2144e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 13627426843.66573] 627e+10, z in (1.7159e+10, 1.3627e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 316227.7660168379, 316227.7660168379, 4017630440.8276954] 0176e+09, z in (5.421e+09, 4.3052e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 316227.7660168379, 316227.7660168379, 5297494147.272005] 2975e+09, z in (5.421e+09, 5.2975e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 4017630440.8276954] 176e+09, z in (1.7159e+10, 4.3052e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 5297494147.272005] 975e+09, z in (1.7159e+10, 5.2975e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 6985073578.494601] 851e+09, z in (1.7159e+10, 6.9851e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 9210251401.997091] 103e+09, z in (1.7159e+10, 9.2103e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 12144285945.556408] 144e+10, z in (1.7159e+10, 1.2144e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 13627426843.66573] 627e+10, z in (1.7159e+10, 1.3627e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [1000000.0, 1000000.0, 1000000.0, 13627426843.66573] 627e+10, z in (1.7159e+10, 1.3627e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/replay_calls.csv sha256 04a369b366b0d75571f9f29e9ad8dccfddd5d5fff5c5c661a33c58e09bd2a664 (13177 lines) and /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/replay_calls.checks.json sha256 9cb6c011397c05f9f85a1c4cfdf6d7dd95bcd8bb17b5010e034ccabf42ac533f
+# ----
+# end 2026-11-25T09:30:30Z
+# exit 0
+=================== r33-replay/03_blocks2_spec (out/cmd/r33-replay/03_blocks2_spec.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/capture/replay07d_r33.py spec blocks2 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/blocks2_spec.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:30:30Z
+# ----
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/blocks2_spec.json sha256 b4f1f0157b2182c9408c44d02ad494dc9634e9eb34b62841157e19d4182d295d: 2 units
+# ----
+# end 2026-11-25T09:30:31Z
+# exit 0
+=================== r33-replay/04_blocks2_run (out/cmd/r33-replay/04_blocks2_run.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/capture/replay07d_r33.py run /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/blocks2_spec.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:30:31Z
+# ----
+2026-11-25T09:30:32Z # prompt 07d r33: run blocks2
+2026-11-25T09:30:32Z # written 2026-11-25T09:30:31Z on mps026298.phys.susx.ac.uk
+2026-11-25T09:30:32Z # script replay07d_r33.py sha256 62484f62b957b53c9ad1e09b86c4bfe7a1315c3caf7242e39849947fdaf18717
+2026-11-25T09:30:32Z # tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+2026-11-25T09:30:32Z # main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+2026-11-25T09:30:32Z # input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/blocks2_spec.json sha256 b4f1f0157b2182c9408c44d02ad494dc9634e9eb34b62841157e19d4182d295d
+2026-11-25T09:30:32Z 1 workers, 2 units, at most 6 at once
+2026-11-25T09:30:32Z start blocks2-h (h, 2 units): pid 75289
+2026-11-25T09:31:35Z end blocks2-h: rc 0 after 63.3 s
+2026-11-25T09:31:36Z done in 64.3 s; return codes {0: 1}
+# ----
+# end 2026-11-25T09:31:36Z
+# exit 0
+=================== r33-replay/05_blockcheck (out/cmd/r33-replay/05_blockcheck.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/capture/replay07d_r33.py blockcheck /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/blocks.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:31:37Z
+# ----
+# prompt 07d r33: the four blocks at h, checked against R33, and each capture against R32's
+# written 2026-11-25T09:31:37Z on mps026298.phys.susx.ac.uk
+# script replay07d_r33.py sha256 62484f62b957b53c9ad1e09b86c4bfe7a1315c3caf7242e39849947fdaf18717
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json sha256 90aae30e89115e76b74e40bf5dd087a911ab72de30a14a5034734072f4fc96cc
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/blocks1/blocks1-h/emit.jsonl sha256 13fb778d8f962611cf00b35ab582c108a64e3cf9a3f50c11dd696386383d533d
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/blocks2/blocks2-h/emit.jsonl sha256 32274f00c179574c53a124b5a67608e42ef672ad9cdfd46e58e3441d1ebe165d
+[316227.7660168379, 316227.7660168379, 316227.7660168379, 1329131612.3012946] J4 h (R33): REPRODUCES the store's record (pass 1 and 2); value -0x1.9017c8e4681e6p-30 abserr 0x1.64a597d1dd4e0p-66 regions 6; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/J4-h-0-259.pkl; capture equals R32's False
+[316227.7660168379, 316227.7660168379, 316227.7660168379, 1329131612.3012946] Y4 h (R33): REPRODUCES the store's record (pass 1 and 2); value 0x1.2018ed31b447cp-27 abserr 0x1.7b0e2604309afp-66 regions 4; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/Y4-h-0-259.pkl; capture equals R32's False
+[1000000.0, 1000000.0, 1000000.0, 4017630440.8276954] J4 h (R33): REPRODUCES the store's record (pass 1 and 2); value -0x1.e6f859d2f7c5ap-33 abserr 0x1.0994e54628306p-68 regions 6; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/J4-h-1-20026.pkl; capture equals R32's False
+[1000000.0, 1000000.0, 1000000.0, 4017630440.8276954] Y4 h (R33): REPRODUCES the store's record (pass 1 and 2); value 0x1.9714e016a7980p-30 abserr 0x1.0a3ecdaed167cp-68 regions 10; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/Y4-h-1-20026.pkl; capture equals R32's False
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/blocks.json sha256 0238791cc57d6cc6dc60d0a6c9d285e9148b335e88ae567eb46bebc2ae31cac3; all reproduce: True
+# ----
+# end 2026-11-25T09:31:38Z
+# exit 0
+=================== r33-replay/06_refcap_spec (out/cmd/r33-replay/06_refcap_spec.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/capture/replay07d_r33.py refcapspec /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/refcap_spec.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:31:38Z
+# ----
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/refcap_spec.json sha256 f5b3464b3e441dd429370f86b0525aa08a68a98576a32b8cc795a2e6e9c60749: 2 units, 2 captures
+# ----
+# end 2026-11-25T09:31:39Z
+# exit 0
+=================== r33-replay/07_refcap_run (out/cmd/r33-replay/07_refcap_run.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/capture/replay07d_r33.py run /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/refcap_spec.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:31:39Z
+# ----
+2026-11-25T09:31:40Z # prompt 07d r33: run refcap
+2026-11-25T09:31:40Z # written 2026-11-25T09:31:39Z on mps026298.phys.susx.ac.uk
+2026-11-25T09:31:40Z # script replay07d_r33.py sha256 62484f62b957b53c9ad1e09b86c4bfe7a1315c3caf7242e39849947fdaf18717
+2026-11-25T09:31:40Z # tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+2026-11-25T09:31:40Z # main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+2026-11-25T09:31:40Z # input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/refcap_spec.json sha256 f5b3464b3e441dd429370f86b0525aa08a68a98576a32b8cc795a2e6e9c60749
+2026-11-25T09:31:40Z 2 workers, 2 units, at most 6 at once
+2026-11-25T09:31:40Z start refcap-h-0 (h, 1 units): pid 75341
+2026-11-25T09:31:40Z start refcap-h-1 (h, 1 units): pid 75342
+2026-11-25T09:32:30Z end refcap-h-0: rc 0 after 50.5 s
+2026-11-25T09:32:32Z end refcap-h-1: rc 0 after 52.5 s
+2026-11-25T09:32:33Z done in 53.5 s; return codes {0: 2}
+# ----
+# end 2026-11-25T09:32:33Z
+# exit 0
+=================== r33-replay/08_refcapcheck (out/cmd/r33-replay/08_refcapcheck.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/capture/replay07d_r33.py refcapcheck /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/refcap.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:32:34Z
+# ----
+# prompt 07d r33: the captures of the group records of interest, checked against R33
+# written 2026-11-25T09:32:35Z on mps026298.phys.susx.ac.uk
+# script replay07d_r33.py sha256 62484f62b957b53c9ad1e09b86c4bfe7a1315c3caf7242e39849947fdaf18717
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json sha256 90aae30e89115e76b74e40bf5dd087a911ab72de30a14a5034734072f4fc96cc
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/refcap/refcap-h-0/emit.jsonl sha256 aa1018d752a04a44e7d5fdbe39924ecbab80a575a96215b1808933088786e38d
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/refcap/refcap-h-1/emit.jsonl sha256 4694518ed3311db1b4eca1e8ec5f50dc569a92a7a59eee40a78b883ebfc8cded
+[316227.7660168379, 316227.7660168379, 316227.7660168379, 573.1146466584687] WKB_Levin.subintervals[1].groups[3] G-q-r: REPRODUCES R33's record; value 0x1.27c30c5992e7dp-78 abserr 0x1.3516d64eb4b51p-102 regions 56 converged True; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 2}; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/ref-G-q-r-h-0-238-4.pkl
+[1000000.0, 316227.7660168379, 1000000.0, 434.65132503921666] WKB_Levin.subintervals[2].groups[3] G-q-r: REPRODUCES R33's record; value 0x1.668549ce456a8p-85 abserr 0x1.72f9a66e96c79p-109 regions 84 converged True; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 3}; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/ref-G-q-r-h-1-20165-6.pkl
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/refcap.json sha256 ce0e66cfd6e9d40519c5b6ae60b677d056e917b52839ba866ea958ec1995b2bd; all reproduce: True
+# ----
+# end 2026-11-25T09:32:36Z
+# exit 0
+## --- turn 3 part 2 (resumed: the r33-replay run's driver 66603 exited about 09:32:37Z; done, exit 0, 8 of 8, stderr empty, per the orchestrator) ---
+## cp of the r33-replay run's status.json -> Z/out/r33-replay_status.json; read the eight outputs under Z/out/cmd/r33-replay/ (printed): 13,177 of 13,177 records reproduce R33 bit for bit, Ray uninitialised in 864 workers, 0 records matched by more than one call; blockcheck: 4 of 4 reproduce (passes 1 and 2), each capture's blob differs from R32's; refcapcheck: 2 of 2 reproduce R33's record
+## Write Z/scripts/gen/make_scores_07d.py; python -I -B run -> Z/out/make_scores_07d.txt: s1_score_r33.py (d91c180b; 49 tag shifts), s2_score_r33.py (d3686f96; 37), block_score_r33.py (cfb752b5; 46), block_reference_r30.py (f5ec8773; one change, its --reference branch's gate threshold) from 07c's (var copies equal to the docs copies, printed); every shifted line printed, each a tag
+## a zsh for-loop over "a b" pairs with `set -- $p` (no word splitting in zsh) failed: four diffs with wrong arguments and an empty Z/out/.diff (deviation 13); re-made with a:b pairs -> Z/out/{s1_score_r33,s2_score_r33,block_score_r33,block_reference_r30}.diff, each script parses; Z/out/.diff removed
+## sed of 07c's run_block_reference_r32.sh -> Z/scripts/run_block_reference_r33.sh (paths, tree, docstring); diff -> Z/out/run_block_reference_r33.diff
+## (cwd W) bash Z/scripts/run_block_reference_r33.sh > Z/out/block_reference_run.txt 2>&1   # exit 0; four exit 0, 09:35:12-09:35:17Z; each replay reproduces its capture; Ray not initialised; levin_quadrature 90e2cd3a; W clean after
+## (cwd W) for s in s1_score_r33 s2_score_r33 block_score_r33: PYTHONPATH=W M/venv/bin/python -B Z/scripts/$s.py > Z/out/{s1_scores,s2_scores,block_scores}.txt 2>&1   # each exit 0: S1 HOLDS (12/12 locate, 12/12 honest, largest 0.0586 w06; 0 equal R32); S2 HOLDS (0.0186, 0.167); S4 HOLDS (4/4)
+## cp -p 07c's run_readers_worktree.sh (ec96cf09, unchanged); R33 hashes + ls -la -> Z/state/r33_store_sha256_before_reads.txt (equal to after-build); touch Z/state/readers_marker
+## readers (lock held; cwd W): READERS_TREE=W READERS_PYTHON=M/venv/bin/python /usr/bin/time -p bash Z/scripts/run_readers_worktree.sh M/var/datastores/levin-phase-floor-07d-r33.sqlite Z/extract > Z/out/readers.txt 2>&1   # exit 0, 132.9 s; 6 / 6 exit 0, each store-identical
+## sed of 07c's readers_check_cmd.txt -> Z/state/readers_check_cmd.txt; (cwd W) Z/scripts/rec.sh readers_check ... -> Z/out/readers_check.txt (R33 identical; 6 exits 0; 0 Tracebacks; six shard-count warnings, two MatplotlibDeprecationWarnings, and six UserWarnings from extract_GkWKB_data's plot_Gk (three "no positive values ... log-scaled", three "no artists with labels"), not seen in 07-07c's readers; extract 175M, 3118 files, none over 2 MB; W clean, nothing newer; no Ray process)
+## grep of every reader log's warnings -> Z/out/readers_warnings.txt; (read only, printed) grep of 07's, R29's, 07a's, 07b's, 07c's extract logs for "no positive values": 0 in each
+## Write Z/scripts/cc_counts_r33.py; (cwd W) PYTHONPATH=W M/venv/bin/python -B Z/scripts/cc_counts_r33.py > Z/out/cc_counts.txt 2>&1   # exit 0: every call's four counts from out/replay_calls.checks.json; the 205 unmoved rows have no Levin call; every row with a Levin call moved; group 568,477 CC solves, 89,036 route changes, 513,022 noise set, 0 resampled; analytic 78,415 / 13,149 / 4,256 / 0; cc_counts_rows.csv 5aa09804
+## (cwd W) PYTHONPATH=W:Z/scripts/capture M/venv/bin/python -B heredoc (read only) -> Z/out/replay_row_totals_look.txt: every replayed unit's total, total_abserr and analytic_rad equal to R33's in float.hex, 864 of 864 (the record check covers only rows with a Levin record; 205 have none); Ray uninitialised in 864
+## lock 8 (look): ... ray-processes --ray-temp-dir /tmp/ray-sgk >> Z/state/lock.log   -> nothing listed, exit 0
+## lock 9: (cwd W) echo header >> Z/state/lock.log; PYTHONPATH=W M/venv/bin/python -B -m raypoolkit.rehearsal_lock release --project SecondaryGWKit --ray-temp-dir /tmp/ray-sgk >> Z/state/lock.log 2>&1; echo "exit $?" >> ...   -> released 09:39:23Z, exit 0
+## lock 10 (look): ... status --ray-temp-dir /tmp/ray-sgk --ray-address in-process >> ...   -> free; Ray processes none; exit 0
+## lock 11 (look): ... ray-processes --ray-temp-dir /tmp/ray-sgk >> ...   -> nothing listed, exit 0
+## Z/scripts/protected_listing.sh Z/state/protected_listing_end.txt   # 131,746 lines; differs from before only by 12 lines under var/levin-phase-floor-07d/review/ (the orchestrator's)
+## Write Z/state/final_check_cmd.txt; (cwd W) Z/scripts/rec.sh final_check ... -> Z/out/final_check.txt, Z/out/final_registry_list.txt, Z/state/stores_sha256_final.txt, Z/state/r32_store_sha256_final.txt, Z/state/r33_store_sha256_final.txt (R29, R30, R31, R32 equal to before; R32 equal to 07c's KEPT; R32's run directory unchanged; R33 equal to after-build; A3 v2 unchanged; 112 runs all finished; ~/.raypoolkit empty; no Ray or harness process; W 80804e75 clean, nothing newer; M 28ebaf07 clean; no __pycache__)
+## find of pickles and files over 2 MB under Z (outside extract/), the run directories and the store, with shasum and /usr/bin/stat -f %z (a first attempt with the GNU stat on PATH printed file-system information instead of sizes; printed only) -> Z/KEPT_ON_MAC_STUDIO.txt
+## Write Z/{log.md, verification.md, issues.md}
+## --- end of turn 3 ---

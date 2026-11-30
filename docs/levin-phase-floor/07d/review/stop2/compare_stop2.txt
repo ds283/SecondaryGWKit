@@ -1,0 +1,40 @@
+## parent re-runs vs 07c census
+script 6c1bea21d8186aab45358d86b2b5b72fbc82cc9ff407c596f29ab713b29d073b
+A /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/ck07c_lines.jsonl b5cdfbf3aa7fe9d38533ff10b86d47a78cb6c8707c5faf0f675f07f8f462e744
+B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/parent/units.jsonl 273d6563d5848b7b05649076b4a8f1c31edd9b18ab755438d41d6df1306c72c7
+1e-7-3-1040 calls A 18 B 18 keys equal True differing 0 totals equal True (present True ) B acted 0 B untouched 0 untouched differing 0 A counts [('absent', 'absent', 'absent', 'absent')]
+1e-8-0-12617 calls A 23 B 23 keys equal True differing 0 totals equal True (present True ) B acted 0 B untouched 0 untouched differing 0 A counts [('absent', 'absent', 'absent', 'absent')]
+## h1 vs h2
+script 6c1bea21d8186aab45358d86b2b5b72fbc82cc9ff407c596f29ab713b29d073b
+A /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/h1/units.jsonl c877f55d0dbd8b28289d74ded9ced39eb17a53c0528d09f816164868da7f1eea
+B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/h2/units.jsonl 963d077be16d8b9df5e253b71f5a81d89f43c4c5194b42a37c2e7c92d524aebf
+1e-8-0-13772 calls A 21 B 21 keys equal True differing 0 totals equal True (present True ) B acted 17 B untouched 4 untouched differing 0 A counts [(0, 0, 0, 0), (1, 1, 0, 0), (1, 1, 1, 0)]
+## h1 vs agent's K0 at h
+0
+script 6c1bea21d8186aab45358d86b2b5b72fbc82cc9ff407c596f29ab713b29d073b
+A /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/k0h_13772.jsonl e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/h1/units.jsonl c877f55d0dbd8b28289d74ded9ced39eb17a53c0528d09f816164868da7f1eea
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/scripts/compare_stop2.py", line 38, in <module>
+    ca, cb = calls(A[u]), calls(B[u])
+                   ~^^^
+KeyError: '1e-8-0-13772'
+## 07c census vs h1 (the change acting)
+script 6c1bea21d8186aab45358d86b2b5b72fbc82cc9ff407c596f29ab713b29d073b
+A /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/ck07c_lines.jsonl b5cdfbf3aa7fe9d38533ff10b86d47a78cb6c8707c5faf0f675f07f8f462e744
+B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/h1/units.jsonl c877f55d0dbd8b28289d74ded9ced39eb17a53c0528d09f816164868da7f1eea
+1e-8-0-13772 calls A 21 B 21 keys equal True differing 9 totals equal False (present True ) B acted 17 B untouched 4 untouched differing 0 A counts [('absent', 'absent', 'absent', 'absent')]
+   diff ('calls', 0) A ('-0x1.1b70cd6c5420bp-81', '0x1.fd0b148de3e44p-109', True, 30, 9) B ('-0x1.1b70cd6c69547p-81', '0x1.45edcb16245d3p-108', True, 16, 8) B counts (127, 0, 122, 0)
+   diff ('calls', 1) A ('-0x1.47f71e421c353p-88', '0x1.31403427c61ccp-112', False, 125, 20) B ('-0x1.47f71e6bcb658p-88', '0x1.89fd4fdefacbcp-112', True, 76, 16) B counts (333, 64, 294, 0)
+   diff ('calls', 2) A ('-0x1.bd7be845806c4p-83', '0x1.1059cfdf05430p-110', True, 36, 9) B ('-0x1.bd7be845924c1p-83', '0x1.f6425f3b7d35cp-110', True, 36, 9) B counts (124, 30, 123, 0)
+   diff ('calls', 3) A ('-0x1.bd7be845806c4p-83', '0x1.1059cfdf05430p-110', True, 36, 9) B ('-0x1.bd7be845924c1p-83', '0x1.f6425f3b7d35cp-110', True, 36, 9) B counts (124, 30, 123, 0)
+   diff ('calls', 4) A ('0x1.b424d13a4a1d5p-88', '0x1.98fe4ddc4efb1p-113', True, 67, 14) B ('0x1.b424d13a409bbp-88', '0x1.4312a7ad0dce7p-112', True, 51, 12) B counts (155, 53, 146, 0)
+   diff ('other_calls', 7) A ('0x1.07611950f5732p-33', '0x1.778cd9c4cd9e3p-61', True, 14, 4) B ('0x1.07611950f5735p-33', '0x1.c06ce73fc20c4p-77', True, 14, 4) B counts (9, 1, 0, 0)
+   diff ('other_calls', 8) A ('0x1.66391554f03bfp-35', '0x1.d0170ac6edaaep-77', True, 15, 4) B ('0x1.66391554f0405p-35', '0x1.8b310a363a193p-77', True, 14, 4) B counts (9, 1, 0, 0)
+   diff ('other_calls', 9) A ('0x1.07611950f5732p-33', '0x1.778cd9c4cd9e3p-61', True, 14, 4) B ('0x1.07611950f5735p-33', '0x1.c06ce73fc20c4p-77', True, 14, 4) B counts (9, 1, 0, 0)
+   diff ('other_calls', 10) A ('0x1.66391554f03bfp-35', '0x1.d0170ac6edaaep-77', True, 15, 4) B ('0x1.66391554f0405p-35', '0x1.8b310a363a193p-77', True, 14, 4) B counts (9, 1, 0, 0)
+## h1 vs agent's K0 at h (corrected unit name; the first attempt grepped tree-… and found nothing)
+script 6c1bea21d8186aab45358d86b2b5b72fbc82cc9ff407c596f29ab713b29d073b
+A /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/k0h_13772.jsonl 6f31d916a677bb2d196c0348f13e30350cd22f71d81077c90925f7bdac6fd8bc
+B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/stop2/h1/units.jsonl c877f55d0dbd8b28289d74ded9ced39eb17a53c0528d09f816164868da7f1eea
+1e-8-0-13772 calls A 21 B 21 keys equal True differing 0 totals equal True (present True ) B acted 17 B untouched 4 untouched differing 0 A counts [(0, 0, 0, 0), (1, 1, 0, 0), (1, 1, 1, 0)]

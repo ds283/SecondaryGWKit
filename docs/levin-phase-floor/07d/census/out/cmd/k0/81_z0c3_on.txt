@@ -1,0 +1,29 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/run_k0.py tree state/z0c3_units.json state/z0c3/on --workers 2 --tree h
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:24:28Z
+# ----
+# levin-phase-floor 07d: census units at the tree h under the variant tree, instrument_07a, instrument_07b and instrument_07c True
+# written 2026-11-25T10:24:29Z on mps026298.phys.susx.ac.uk
+# script run_k0.py sha256 ee34f6481b929c1542a45b8bf3a0e28724a074e908a68722778160334d6f3170
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input state/z0c3_units.json sha256 ed994ae2ae0a1e0bfa63a09eb4f9a572ba81e1427717c4a6f4ab384255903a89
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 at 80804e750add041405155ffda31b1d5bb7fa4346
+# 2 units in 2 workers: tree-1e-7-k0_101 (1), tree-1e-7-k2_302 (1)
+tree-1e-7-k0_101: pid 82009 (1 units)
+tree-1e-7-k2_302: pid 82011 (1 units)
+tree-1e-7-k2_302: exit 0 after 78.2 s
+tree-1e-7-k0_101: exit 0 after 83.7 s
+exit codes {tree-1e-7-k0_101: 0, tree-1e-7-k2_302: 0}
+refused: []
+bye tree-1e-7-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 102, 'python': 265, 'scripts': 9, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 102, 'python': 265, 'scripts': 9, 'no file': 41, 'venv': 1438}
+units done 2 of 2; not done []; wall 84 s
+wrote state/z0c3/on/units.jsonl sha256 259e456c3f66bd1bcb794f110ab6fc958487b94859ff26bb743e99452b07ec77
+# ----
+# end 2026-11-25T10:25:54Z
+# exit 0

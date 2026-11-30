@@ -1,0 +1,18 @@
+{
+ "header": [
+  "# levin-phase-floor 07d: Gate Z0 (3), candidates for the unit where the change does not act, from 07c's census",
+  "# written 2026-11-25T09:58:07Z on mps026298.phys.susx.ac.uk",
+  "# script select_quiet_07d.py sha256 e9fa47c8300ea860a947ca840b20a2db11c474ef1f432f4131b05bdaa5583ceb",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/index_07c.json sha256 6746d80330096cfd555441751c39a5ecadab8c52160bb10186e089d7a91cae4a"
+ ],
+ "rule": "levin-phase-floor prompt 07d section 6, Gate Z0's third clause: candidates for the unit where the change does not act,\nchosen from 07c's census by a rule fixed before any is run (this docstring). New in 07d. Read only, except the one file it\nwrites.\n\nWhy from 07c's census and not from the K0 units (07c's select_y0_units_07c.py chose its quiet unit from K0 at h): 07d's\nchange acts in a call iff it makes a Clenshaw-Curtis solve (section 1.4), and on Part A\u2032's replays 3,625 of 4,220 calls\nmake one. Every K0 unit holds 5-7 group calls and about 16 analytic calls; read from 07c's K0 run at h (the same code\npaths up to the gate), 368 of its 2,110 calls make no Clenshaw-Curtis solve and have no solve with V below 10 pi, and no\nK0 unit is such in every call. So the quiet unit is taken from 07c's census, predicted from 07c's own records, and then\nverified at h by the clause's own runs (compare_07d.py ``instr`` prints each unit's calls with num_cc_solves > 0; if the\nchosen unit has one, the clause is not met and the agent stops).\n\n**The prediction.** A call of 07c's census is predicted untouched at 07d's code if, in 07a's diagnostics of the call\n(the pickle's ``route_07a`` record, one entry per solve the call made through ``_adaptive_levin_subregion``, every\ncaller's): no solve is forced (flag bit 0: a window piece or a guarded leaf, which goes to Clenshaw-Curtis whatever V),\nno solve went to Clenshaw-Curtis (flag bit 4, ``is_direct``), no solve has more than one build (flag bit 6), and every\nsolve's V (its build's raw phase variation, the quantity the gate reads) is finite and at least 10 pi. Then at 07d's code\nevery gate decision of the call is the Levin solve, as at 07c, so the call makes the same solves and no Clenshaw-Curtis\nsolve: num_cc_solves is 0. A unit is a candidate if it is ``done`` and every one of its Levin calls (group and analytic)\nis predicted untouched.\n\n**Pre-filter** (from the checkpoint summaries alone, to read few pickles): every call's ``route_07a`` summary has\n``n_forced`` 0 and ``n_no_build`` 0, ``guard_07.n_windows`` 0, and its ``min_margin_6pi_same`` V at least 10 pi (or\nabsent). Then the pickle's per-solve record decides.\n\n**The order** of the candidates: the most Levin calls with num_chase_noise_bisections > 0 at 07c (07c's stop counted a\nbisection: its instrument's pass-through runs), then the most Levin calls, then the most group calls, then the least\n07c census wall, then the unit name. The first is the quiet unit of Z0 (3); the list is kept.",
+ "checkpoint": "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07c-census-20261119T201419/checkpoint.jsonl",
+ "checkpoint_sha256": "33d94ce21077cd23f29da65ef967b64676db6722c081b999946bbc91c822a38e",
+ "n_units_done": 18560,
+ "n_prefiltered": 0,
+ "n_candidates": 0,
+ "quiet_unit": null,
+ "candidates": []
+}

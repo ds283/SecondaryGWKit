@@ -1,0 +1,11 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/kept_refs7.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T13:48:38Z
+# ----
+kept 12 files; copy back 408 files
+KEPT_ON_MAC_STUDIO.txt 08128ee7277b0136cb1244c653ca4c72e4ea4890921db5a060cf68520a7ce323 1891
+COPY_BACK.txt 155e2e49e0c3ff6cac116a70aa17783a124efc1d6d63fd5081dfa37e735a0191 54634
+# ----
+# end 2026-11-26T13:48:38Z
+# exit 0

@@ -1,0 +1,56 @@
+$ sh -c cat\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/status.json\;\ echo\;\ ls\ -la\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837\;\ ps\ -o\ pid\,ppid\,etime\,command\ -p\ 80378\;\ echo\ children\;\ pgrep\ -P\ 80378\;\ echo\ stdout\;\ tail\ -5\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/stdout.log\;\ echo\ stderr\;\ wc\ -c\ \<\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/stderr.log\;\ echo\ worktree-lines\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7\ status\ --short\ --ignored\ \|\ wc\ -l
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T13:18:41Z
+# ----
+{
+  "exit_code": null,
+  "heartbeat": "2026-11-25T13:18:37+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 80383,
+  "stage": "started worker 1e-7-k2_302 (1160 units)",
+  "state": "running",
+  "units_done": 0,
+  "units_total": 18560
+}
+
+total 1668
+drwxr-xr-x  19 ds283 staff    608 Nov 25 13:18 .
+drwxr-xr-x 152 ds283 staff   4864 Nov 25 13:18 ..
+-rw-r--r--   1 ds283 staff   4362 Nov 25 13:18 manifest.json
+-rw-r--r--   1 ds283 staff 278446 Nov 25 13:18 spec_1e-7-k0_101.json
+-rw-r--r--   1 ds283 staff 278329 Nov 25 13:18 spec_1e-7-k0_202.json
+-rw-r--r--   1 ds283 staff 278357 Nov 25 13:18 spec_1e-7-k1_102.json
+-rw-r--r--   1 ds283 staff 278583 Nov 25 13:18 spec_1e-7-k1_301.json
+-rw-r--r--   1 ds283 staff 275733 Nov 25 13:18 spec_1e-7-k2_2.json
+-rw-r--r--   1 ds283 staff 278016 Nov 25 13:18 spec_1e-7-k2_302.json
+-rw-r--r--   1 ds283 staff    301 Nov 25 13:18 status.json
+-rw-r--r--   1 ds283 staff      0 Nov 25 13:18 stderr.log
+-rw-r--r--   1 ds283 staff   2354 Nov 25 13:18 stdout.log
+-rw-r--r--   1 ds283 staff   7295 Nov 25 13:18 worker_1e-7-k0_101_hello.json
+-rw-r--r--   1 ds283 staff   6990 Nov 25 13:18 worker_1e-7-k0_101.log
+-rw-r--r--   1 ds283 staff      0 Nov 25 13:18 worker_1e-7-k0_202.log
+-rw-r--r--   1 ds283 staff      0 Nov 25 13:18 worker_1e-7-k1_102.log
+-rw-r--r--   1 ds283 staff      0 Nov 25 13:18 worker_1e-7-k1_301.log
+-rw-r--r--   1 ds283 staff      0 Nov 25 13:18 worker_1e-7-k2_2.log
+-rw-r--r--   1 ds283 staff      0 Nov 25 13:18 worker_1e-7-k2_302.log
+  PID  PPID ELAPSED COMMAND
+80378     1   00:04 sh -c /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/run_census.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837 --projection-s 81345.0; exit $?
+children
+80383
+stdout
+# worker 1e-7-k0_202 pid 80388 (1160 units)
+# worker 1e-7-k1_102 pid 80389 (1160 units)
+# worker 1e-7-k1_301 pid 80390 (1160 units)
+# worker 1e-7-k2_2 pid 80391 (1160 units)
+# worker 1e-7-k2_302 pid 80392 (1160 units)
+stderr
+0
+worktree-lines
+0
+# ----
+# end 2026-11-25T13:18:41Z
+# exit 0

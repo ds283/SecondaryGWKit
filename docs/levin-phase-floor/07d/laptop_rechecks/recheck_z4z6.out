@@ -1,0 +1,6 @@
+Z4 (c): census record (Mac Studio checkpoint, read-only) vs Part A's committed reference (07d/measurement/out/tables/scores_07d.json)
+ d:h-1e-7-1-35390|a15 set Rt: value -0x1.1c2eddd2c1994p-38 abserr 0x1.5b5275f6de90cp-77 converged True ratio 0.8878191275786466; agent 0.8878191275786466; value/abserr equal agent's: True; ratio equal: True
+ d:h-1e-7-2-1701|a17 set Ra: value -0x1.00e7491a39f26p-47 abserr 0x1.a4920628cc98fp-84 converged True ratio 0.42263142561884104; agent 0.42263142561884104; value/abserr equal agent's: True; ratio equal: True
+Z6: census record vs 06b's committed S10 (06b/census/out/w2_reference.json)
+ b-1e-7-3-37351#1 (06b unit b-1e-7-3-37351): value 0x1.9dff254e81cf6p-81 abserr 0x1.48e5e6ff7f4dbp-104 converged True ratio 0.9636913238050835; agent 0.9636913238050835; value/abserr equal agent's: True; ratio equal: True
+ b-1e-7-2-14345#3 (06b unit b-1e-7-2-14345): value 0x1.2a87205d57011p-86 abserr 0x1.16971949915b3p-110 converged True ratio 0.8416090206237642; agent 0.8416090206237642; value/abserr equal agent's: True; ratio equal: True

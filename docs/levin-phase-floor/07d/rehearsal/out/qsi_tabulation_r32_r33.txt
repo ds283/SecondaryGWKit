@@ -1,0 +1,139 @@
+# script /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/tabulate_qsi_r32_r33.py sha256 986e27b5aaca1f79283e00b6238d25f5b769c114f6acf401c6ad10c2f7894008
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32-shard0000.sqlite sha256 4f557b5edb0b6d9d8352d9ae0ac5c218084b472d104c295cc5d428b193964bd4
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32-shard0001.sqlite sha256 d4b3a6e6fa41237c2b3e874e88b37e32f4df31a895d8f46bea447c71069fd50f
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32-shard0002.sqlite sha256 55fcaba7c5a3b51950247cee85cef237ef38914f92b96ce53733f0390db2fc2f
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32-shard0003.sqlite sha256 f78b4b42ebc389ad9359237d98895ec221ede19d7351048300f26e1ebaeb413a
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32.sqlite sha256 4dd398374ebe3051de925220f39dc04d2b9c6a30d5adf88febd8fede32e08b13
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite sha256 4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite sha256 3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite sha256 65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite sha256 fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite sha256 e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/store_value_diff_r32_r33.json sha256 27e70d02a73a1e3587b11c8d514806d31d3bfd1d53d0c9d1296229c1a28da2af
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# tree /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 status --short --ignored ''
+# run levin-phase-floor-07c-r32-07c-20261119T140417: state done exit 0 fingerprint 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7 taken at cc3368ce69d42fd6871d6264fd30efa65dd00cea
+# run levin-phase-floor-07d-r33-07d-20261125T024452: state done exit 0 fingerprint 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7 taken at 80804e750add041405155ffda31b1d5bb7fa4346
+# this script imports no tree code; it reads the stores with sqlite3 mode=ro and the tool's JSON
+A = R32 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32.sqlite: 864 rows, 48 columns
+B = R33 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite: 864 rows, 48 columns
+columns equal: True; key sets equal: True (0 only in A, 0 only in B)
+tool: QuadSourceIntegral identical 0, differ 864, only_in_a 0, only_in_b 0, unmatched 0, columns only in a/b []/[]
+tool: column total: {'count': 571, 'max_abs_delta': 1.4765311258977925e-21, 'max_rel_delta': 3.1544249250948853e-07}
+tool: column total_abserr: {'count': 573, 'max_abs_delta': 2.4546989962925453e-19, 'max_rel_delta': 5.168446607955945}
+tool: column analytic_rad: {'count': 593, 'max_abs_delta': 6.058451752097371e-26, 'max_rel_delta': 1.0125398410986043e-10}
+tool: column WKB_Levin: {'count': 573, 'max_abs_delta': 1.4765311258977925e-21, 'max_rel_delta': 3.43274869468159e-07}
+tool: column WKB_Levin_num_regions: {'count': 563}
+tool: column WKB_Levin_max_depth: {'count': 462}
+rows compared: 864; tolerance mismatches 0
+R32: sums of the four counts, group records {'stationary_points': 44, 'window_pieces': 562, 'guarded_regions': 0, 'guard_at_depth_max': 0}; analytic blocks {'stationary_points': 400, 'window_pieces': 2515, 'guarded_regions': 0, 'guard_at_depth_max': 0}
+R32: rows with a located point 202, a window piece 202, a guarded region 0, a guard at depth_max 0
+R33: sums of the four counts, group records {'stationary_points': 44, 'window_pieces': 273, 'guarded_regions': 0, 'guard_at_depth_max': 0}; analytic blocks {'stationary_points': 400, 'window_pieces': 1902, 'guarded_regions': 0, 'guard_at_depth_max': 0}
+R33: rows with a located point 202, a window piece 202, a guarded region 0, a guard at depth_max 0
+
+UNMOVED rows (only timing and label differ): 205
+MOVED rows (a value, counter or guard field differs): 659; by kind present: {'value': 659, 'counter': 612, 'guard': 192}
+  fields differing (kind, path with indices folded: rows):
+    counter col:WKB_Levin_evaluations: 564
+    counter col:WKB_Levin_max_depth: 462
+    counter col:WKB_Levin_num_regions: 563
+    counter col:WKB_Levin_simple_regions: 563
+    counter meta:WKB_Levin.subintervals[i].groups[i].evaluations: 2827
+    counter meta:WKB_Levin.subintervals[i].groups[i].regions: 2826
+    counter meta:WKB_Levin.subintervals[i].groups[i].simple_regions: 2794
+    counter meta:analytic.0pt5.Levin.J1_data.regions: 185
+    counter meta:analytic.0pt5.Levin.J2_data.regions: 334
+    counter meta:analytic.0pt5.Levin.J3_data.regions: 236
+    counter meta:analytic.0pt5.Levin.J4_data.regions: 366
+    counter meta:analytic.0pt5.Levin.Y1_data.regions: 182
+    counter meta:analytic.0pt5.Levin.Y2_data.regions: 359
+    counter meta:analytic.0pt5.Levin.Y3_data.regions: 268
+    counter meta:analytic.0pt5.Levin.Y4_data.regions: 367
+    counter meta:analytic.2pt5.Levin.J1_data.regions: 51
+    counter meta:analytic.2pt5.Levin.J2_data.regions: 122
+    counter meta:analytic.2pt5.Levin.J3_data.regions: 115
+    counter meta:analytic.2pt5.Levin.J4_data.regions: 194
+    counter meta:analytic.2pt5.Levin.Y1_data.regions: 39
+    counter meta:analytic.2pt5.Levin.Y2_data.regions: 120
+    counter meta:analytic.2pt5.Levin.Y3_data.regions: 114
+    counter meta:analytic.2pt5.Levin.Y4_data.regions: 94
+    guard meta:WKB_Levin.subintervals[i].groups[i].window_pieces: 42
+    guard meta:analytic.2pt5.Levin.J4_data.window_pieces: 164
+    guard meta:analytic.2pt5.Levin.Y4_data.window_pieces: 59
+    value col:WKB_Levin: 573
+    value col:analytic_rad: 593
+    value col:total: 571
+    value col:total_abserr: 573
+    value col:total_converged: 2
+    value col:total_phase_limited: 28
+    value meta:WKB_Levin.abserr: 573
+    value meta:WKB_Levin.converged: 2
+    value meta:WKB_Levin.phase_limited: 28
+    value meta:WKB_Levin.subintervals[i].abserr: 1295
+    value meta:WKB_Levin.subintervals[i].converged: 2
+    value meta:WKB_Levin.subintervals[i].groups[i].abserr: 3091
+    value meta:WKB_Levin.subintervals[i].groups[i].converged: 2
+    value meta:WKB_Levin.subintervals[i].groups[i].phase_limited: 145
+    value meta:WKB_Levin.subintervals[i].groups[i].value: 3089
+    value meta:WKB_Levin.subintervals[i].phase_limited: 59
+    value meta:WKB_Levin.subintervals[i].value: 1295
+    value meta:analytic.0pt5.Levin.J1_data.abserr: 339
+    value meta:analytic.0pt5.Levin.J1_data.phase_limited: 28
+    value meta:analytic.0pt5.Levin.J2_data.abserr: 617
+    value meta:analytic.0pt5.Levin.J2_data.phase_limited: 27
+    value meta:analytic.0pt5.Levin.J3_data.abserr: 511
+    value meta:analytic.0pt5.Levin.J3_data.phase_limited: 20
+    value meta:analytic.0pt5.Levin.J4_data.abserr: 581
+    value meta:analytic.0pt5.Levin.J4_data.phase_limited: 49
+    value meta:analytic.0pt5.Levin.Y1_data.abserr: 340
+    value meta:analytic.0pt5.Levin.Y1_data.phase_limited: 32
+    value meta:analytic.0pt5.Levin.Y2_data.abserr: 617
+    value meta:analytic.0pt5.Levin.Y2_data.phase_limited: 54
+    value meta:analytic.0pt5.Levin.Y3_data.abserr: 519
+    value meta:analytic.0pt5.Levin.Y3_data.phase_limited: 50
+    value meta:analytic.0pt5.Levin.Y4_data.abserr: 576
+    value meta:analytic.0pt5.Levin.Y4_data.phase_limited: 48
+    value meta:analytic.2pt5.Levin.J1_data.abserr: 150
+    value meta:analytic.2pt5.Levin.J1_data.phase_limited: 22
+    value meta:analytic.2pt5.Levin.J2_data.abserr: 238
+    value meta:analytic.2pt5.Levin.J2_data.phase_limited: 21
+    value meta:analytic.2pt5.Levin.J3_data.abserr: 177
+    value meta:analytic.2pt5.Levin.J3_data.phase_limited: 23
+    value meta:analytic.2pt5.Levin.J4_data.abserr: 351
+    value meta:analytic.2pt5.Levin.J4_data.phase_limited: 88
+    value meta:analytic.2pt5.Levin.Y1_data.abserr: 152
+    value meta:analytic.2pt5.Levin.Y1_data.phase_limited: 27
+    value meta:analytic.2pt5.Levin.Y2_data.abserr: 224
+    value meta:analytic.2pt5.Levin.Y2_data.phase_limited: 23
+    value meta:analytic.2pt5.Levin.Y3_data.abserr: 170
+    value meta:analytic.2pt5.Levin.Y3_data.phase_limited: 19
+    value meta:analytic.2pt5.Levin.Y4_data.abserr: 353
+    value meta:analytic.2pt5.Levin.Y4_data.phase_limited: 65
+    value meta:analytic.abserr: 647
+  Levin records differing in a non-timing field, by (kind, label/block): {('analytic', '0pt5.Levin.J1_data'): 343, ('analytic', '0pt5.Levin.J2_data'): 617, ('analytic', '0pt5.Levin.J3_data'): 512, ('analytic', '0pt5.Levin.J4_data'): 581, ('analytic', '0pt5.Levin.Y1_data'): 343, ('analytic', '0pt5.Levin.Y2_data'): 617, ('analytic', '0pt5.Levin.Y3_data'): 522, ('analytic', '0pt5.Levin.Y4_data'): 578, ('analytic', '2pt5.Levin.J1_data'): 162, ('analytic', '2pt5.Levin.J2_data'): 241, ('analytic', '2pt5.Levin.J3_data'): 185, ('analytic', '2pt5.Levin.J4_data'): 356, ('analytic', '2pt5.Levin.Y1_data'): 172, ('analytic', '2pt5.Levin.Y2_data'): 232, ('analytic', '2pt5.Levin.Y3_data'): 177, ('analytic', '2pt5.Levin.Y4_data'): 359, ('group', 'G'): 543, ('group', 'G+q+r'): 529, ('group', 'G+q-r'): 527, ('group', 'G+r'): 191, ('group', 'G-q+r'): 528, ('group', 'G-q-r'): 526, ('group', 'G-r'): 191, ('group', 'q+r'): 26, ('group', 'q-r'): 26, ('group', 'r'): 4}
+  ... by (kind, field): {('analytic', 'abserr'): 5915, ('analytic', 'phase_limited'): 596, ('analytic', 'regions'): 3146, ('analytic', 'window_pieces'): 223, ('group', 'abserr'): 3091, ('group', 'converged'): 2, ('group', 'evaluations'): 2827, ('group', 'phase_limited'): 145, ('group', 'regions'): 2826, ('group', 'simple_regions'): 2794, ('group', 'value'): 3089, ('group', 'window_pieces'): 42}
+
+ALL ROWS: total bit-identical 293 / 864; total_abserr 291; analytic_rad 271; analytic.abserr 217; total_converged 862
+WKB_Levin_num_regions summed: R32 144531, R33 121084; unconverged group calls: R32 2, R33 0; rows at max depth 20: R32 5, R33 0
+moved rows whose total differs: 571; whose total_abserr differs: 573; whose analytic_rad differs: 593
+  largest abs_dtotal_over_abserr32: 0.06958544249004148 at (1000000.0, 100000.0, 1000000.0, 2284.251956909201); total 0x1.13f1e5527d61cp-67 -> 0x1.13f1e5288db07p-67, abserr 0x1.2d545d00aac1cp-90 -> 0x1.0b645012ade80p-90
+  largest abs_dtotal_over_abserr33: 0.07841731119201796 at (1000000.0, 100000.0, 1000000.0, 2284.251956909201); total 0x1.13f1e5527d61cp-67 -> 0x1.13f1e5288db07p-67, abserr 0x1.2d545d00aac1cp-90 -> 0x1.0b645012ade80p-90
+  largest s3_abs_dtotal_over_sum_abserr: 0.03686893089771816 at (1000000.0, 100000.0, 1000000.0, 2284.251956909201); total 0x1.13f1e5527d61cp-67 -> 0x1.13f1e5288db07p-67, abserr 0x1.2d545d00aac1cp-90 -> 0x1.0b645012ade80p-90
+  largest abs_drad_over_abserr32: 0.0012281467088386502 at (316227.7660168379, 100000.0, 316227.7660168379, 1329131612.3012946); total -0x1.079d77b1a396cp-43 -> -0x1.079d77b055247p-43, abserr 0x1.ed5ecab9025c2p-66 -> 0x1.22723df756527p-65
+  largest abs_drad_over_abserr33: 0.001240590887994428 at (316227.7660168379, 100000.0, 316227.7660168379, 83186.04960494472); total -0x1.bf7e1e8e0f73dp-57 -> -0x1.bf7e1e8dfb402p-57, abserr 0x1.be7a365d1f59dp-80 -> 0x1.e494408aea47ap-80
+  moved rows with |dtotal|/abserr32 > 1: 0; > abserr33: 0; > abserr32+abserr33: 0
+  moved rows with regions changed: 563; max depth changed: 462
+  among moved rows, R32: with a located point 202, a window piece 202, a guarded region 0, total_converged 657 of 659
+  among moved rows, R33: with a located point 202, a window piece 202, a guarded region 0, total_converged 659 of 659
+
+total_converged: R32 862, R33 864
+total_converged changes: unconverged -> converged 2; converged -> unconverged 0
+  unconverged -> converged: (316227.7660168379, 316227.7660168379, 316227.7660168379, 573.1146466584687) total 0x1.016381442212ep-63 -> 0x1.0163814689787p-63, abserr 0x1.7550187df77cap-87 -> 0x1.dc3643fdfa79ap-88, regions 272 -> 264, max depth 20 -> 14
+  unconverged -> converged: (1000000.0, 316227.7660168379, 1000000.0, 434.65132503921666) total -0x1.4c0c78ab377d2p-69 -> -0x1.4c0c78a93d8cfp-69, abserr 0x1.15b485c604ae2p-92 -> 0x1.3e7be9512dac1p-92, regions 430 -> 366, max depth 20 -> 13
+group-record converged changes: up 2, down 0
+  group up: (316227.7660168379, 316227.7660168379, 316227.7660168379, 573.1146466584687) WKB_Levin.subintervals[1].groups[3]
+  group up: (1000000.0, 316227.7660168379, 1000000.0, 434.65132503921666) WKB_Levin.subintervals[2].groups[3]
+analytic-block converged changes: up 0, down 0
+analytic.converged changes: 0
+# wrote 659 rows to /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/qsi_rows_r32_r33.csv sha256 9f7bb495f2e052778cd5f24054accf1547fc8d6eb20e6b6fd2e20edf7b94349d
+# wrote 9088 rows to /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/qsi_records_r32_r33.csv sha256 35264b8b1c35ebbcc9c891f9e84db8d287f32b5b8857ed1f697d906f1e026194

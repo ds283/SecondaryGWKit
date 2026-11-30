@@ -1,0 +1,8 @@
+script 439b50f7581e742d4d2347e40f8daecf931c6fa381b088513623bf6f9149807a
+store rows 864
+units 864 status Counter({'done': 864}) keys equal to store True
+tree heads {"80804e750add041405155ffda31b1d5bb7fa4346 ''": 864}
+rows: total, total_abserr, analytic_rad, total_converged equal to store: 864 of 864 bad []
+group records {'n': 3105, 'ok': 3105, 'multi': 0, 'twins': 710} analytic blocks {'n': 10072, 'ok': 10072, 'multi': 0} unmatched/ambiguous 0 []
+group cc sums {'num_cc_solves': 568477, 'num_cc_gate_route_changes': 89036, 'num_cc_noise_set': 513022, 'num_cc_resampled': 0} calls with count > 0 {'num_cc_solves': 3091, 'num_cc_gate_route_changes': 2830, 'num_cc_noise_set': 3085, 'num_cc_resampled': 0}
+analytic cc sums {'num_cc_solves': 78415, 'num_cc_gate_route_changes': 13149, 'num_cc_noise_set': 4256, 'num_cc_resampled': 0} calls with count > 0 {'num_cc_solves': 9808, 'num_cc_gate_route_changes': 8040, 'num_cc_noise_set': 3282, 'num_cc_resampled': 0}

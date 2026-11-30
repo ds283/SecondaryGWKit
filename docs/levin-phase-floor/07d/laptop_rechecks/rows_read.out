@@ -1,0 +1,30 @@
+{
+ "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07c-r32.sqlite": {
+  "(1000000.0, 100000.0, 1000000.0, 2284.251956909201)": {
+   "total": "0x1.13f1e5527d61cp-67",
+   "total_abserr": "0x1.2d545d00aac1cp-90",
+   "total_converged": 1,
+   "total_phase_limited": 1
+  },
+  "(100000.0, 100000.0, 100000.0, 1752542211.3413053)": {
+   "total": "-0x1.4412cacca8d4dp-37",
+   "total_abserr": "0x1.eb9ad6bbdb4a6p-61",
+   "total_converged": 1,
+   "total_phase_limited": 0
+  }
+ },
+ "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite": {
+  "(1000000.0, 100000.0, 1000000.0, 2284.251956909201)": {
+   "total": "0x1.13f1e5288db07p-67",
+   "total_abserr": "0x1.0b645012ade80p-90",
+   "total_converged": 1,
+   "total_phase_limited": 1
+  },
+  "(100000.0, 100000.0, 100000.0, 1752542211.3413053)": {
+   "total": "-0x1.4412cacca8d4dp-37",
+   "total_abserr": "0x1.eb9ad6bbdb4a6p-61",
+   "total_converged": 1,
+   "total_phase_limited": 0
+  }
+ }
+}

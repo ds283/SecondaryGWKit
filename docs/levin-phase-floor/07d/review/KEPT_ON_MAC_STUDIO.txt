@@ -1,0 +1,37 @@
+# levin-phase-floor 07d Part C, orchestrator's review: files kept on the Mac Studio, not copied back to git.
+# Directory: /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/ (Mac Studio). Written 2026-11-26T12:26:54Z.
+# Why each stays:
+#  - final/extract_07d.jsonl, final/index07d.json: my compact extract and byte index of 07d's census checkpoint (which stays
+#    here); regenerable by final/scripts/{build_index,extract}.py; useless without the checkpoint.
+#  - stop1/svd_r32_r33.json: tools.store_value_diff R32 R33 --json (42 MB); its reading is in stop1/ and rehearsal/notes.md.
+#  - checks/extra_{before,stop2,stop3}.sha256: hash listings of 80,983 protected files, byte-identical to one another;
+#    the summaries and check files that are copied back record the result.
+#  - stop2/{h1,h2,parent}/ worker outputs (pickles among them) and stop2/ck07c_lines.jsonl: raw re-run records and 07c
+#    checkpoint lines; stop2/compare_stop2.txt (copied back) records the comparison.
+# sha256  bytes  path
+4515eb511192afe9f4826dc6741ebeab29f3d16aec86fb89870cf96bcdceef82  196563703  final/extract_07d.jsonl
+14787a9c84508b88aedb4056564e58c4a0821ddff190f13af181362dc3fc9946  1941762  final/index07d.json
+27e70d02a73a1e3587b11c8d514806d31d3bfd1d53d0c9d1296229c1a28da2af  42657672  stop1/svd_r32_r33.json
+92698168c45d76123e088817d9dba76d077f6222d61095befe42e63d101bb69a  15490892  checks/extra_before.sha256
+92698168c45d76123e088817d9dba76d077f6222d61095befe42e63d101bb69a  15490892  checks/extra_stop2.sha256
+92698168c45d76123e088817d9dba76d077f6222d61095befe42e63d101bb69a  15490892  checks/extra_stop3.sha256
+b5cdfbf3aa7fe9d38533ff10b86d47a78cb6c8707c5faf0f675f07f8f462e744  710551  stop2/ck07c_lines.jsonl
+8e4beb7f89bac3a2d1bc07fa1d92de293242ff33893eff0115a461a1b8279f1b  272820  stop2/h1/tree-1e-8-k0_101/emit.jsonl
+62bec4fac4c2abc328f0da81c7af6823eb2052434dd72a393b4a5a8d286a60a7  534284  stop2/h1/tree-1e-8-k0_101/regions_tree-1e-8-k0_101.pkl
+5f28fcb6ee2823cdd42789503a731daab3900144142aa8b0e34497b8f12b5911  772  stop2/h1/tree-1e-8-k0_101/spec.json
+e890c627487ea116295ebcc6e9e68871b0b963224d509a299dc4124f4958c791  8891  stop2/h1/tree-1e-8-k0_101/worker.log
+c877f55d0dbd8b28289d74ded9ced39eb17a53c0528d09f816164868da7f1eea  246704  stop2/h1/units.jsonl
+790e12c796347ce5d43d42fe72bfbfd72cf0d7679eb40b86e31bfaf6c636c18d  272814  stop2/h2/tree-1e-8-k0_101/emit.jsonl
+4d9b06db8256fa2e355eb8a06a62696a7b5cbfaf31a2314815a4f3c3048509e1  534284  stop2/h2/tree-1e-8-k0_101/regions_tree-1e-8-k0_101.pkl
+290041eb98c3c62596193b2db240fb2b4c5131f7ccf8185388a28eeff8223e9b  772  stop2/h2/tree-1e-8-k0_101/spec.json
+411c1f17722c7eaf717aad28c132be859455be18fee1975087fe553c29ddde1c  8892  stop2/h2/tree-1e-8-k0_101/worker.log
+963d077be16d8b9df5e253b71f5a81d89f43c4c5194b42a37c2e7c92d524aebf  246696  stop2/h2/units.jsonl
+8fe9d066d39abd0e9c3f23c2e84bc38c9f473920e8807ddf4e1ae15b707a94d5  225451  stop2/parent/parent-1e-7-k3_1/emit.jsonl
+318f2b897553dacb917e63fb2aa6c9d0737a2d4b79a750cae4139d1a1642ea61  127281  stop2/parent/parent-1e-7-k3_1/regions_parent-1e-7-k3_1.pkl
+e1fe9eed8cae050444d8c3380242e6dcc1153497be92d65042d86588ba64b021  1003  stop2/parent/parent-1e-7-k3_1/spec.json
+deaa12a1cb0ee2dd2f726e5326a13915bc308b727fbf91507d8a9916236f836f  10895  stop2/parent/parent-1e-7-k3_1/worker.log
+8f05cb9416df15bc1933363c38f236ba98d9a7e0d2fe31bd4ab7d6832413af53  286696  stop2/parent/parent-1e-8-k0_202/emit.jsonl
+688b1439d666fcfe6d2e6e08a74a873f2412f437b0535f1f188bf5f3989a09f1  565991  stop2/parent/parent-1e-8-k0_202/regions_parent-1e-8-k0_202.pkl
+0211050ff0fa84e6c37a4b5e5f395ab6a1c34cab882f469af728e3d79288812a  1016  stop2/parent/parent-1e-8-k0_202/spec.json
+493e26fc11411140142c6a50119b54d064f8f51d492986baafe9b00a8cd153d6  9649  stop2/parent/parent-1e-8-k0_202/worker.log
+273d6563d5848b7b05649076b4a8f1c31edd9b18ab755438d41d6df1306c72c7  457723  stop2/parent/units.jsonl

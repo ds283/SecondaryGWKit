@@ -1,0 +1,133 @@
+1c1
+< """S3 -- consistency (prompt 07c section 5 item 4), R32 against R31, over every QuadSourceIntegral row.
+---
+> """S3 -- consistency (prompt 07d section 5 item 4), R33 against R32, over every QuadSourceIntegral row.
+3,5c3,6
+< levin-phase-floor 07c, rehearsal agent, R32. 07b's rehearsal agent's s3_score.py (f6396428...), with the store tags
+< 30 -> 31 and 31 -> 32 and the reader's module (tabulate_qsi_r31_r32.py) changed, section 9.5's named row added, and
+< this docstring (by gen/make_s3_score.py). Reads both stores with sqlite mode=ro through tabulate_qsi_r31_r32.py's
+---
+> levin-phase-floor 07d, rehearsal agent, R33. 07c's rehearsal agent's s3_score.py (8355d776...), with the store tags
+> 31 -> 32 and 32 -> 33 and the reader's module (tabulate_qsi_r32_r33.py) changed, 07c's section 9.5 named row removed
+> (07d's section 9 names no row: "S3 is scored as written", section 9.4.5), three additions marked "prompt 07d", and
+> this docstring (by gen/make_s3_score.py). Reads both stores with sqlite mode=ro through tabulate_qsi_r32_r33.py's
+7,11c8,14
+< |total_32 - total_31| <= total_abserr_31 + total_abserr_32, or is one section 9 predicts to move further. Section 9.5
+< names one row, R31's record G+q+r at (k, q, r) = (1e5, 1e6, 1e6), z = 144627.7 (predicted to converge at 86
+< regions, with total_converged possibly false -> true); it is listed whether or not it is beyond the bound. Holds if no
+< row other than a named one violates it. Evaluated exactly, in fractions.Fraction on the doubles (no rounding); the
+< ratio |d|/(e31 + e32) is printed as a float.
+---
+> |total_33 - total_32| <= total_abserr_32 + total_abserr_33, or is one section 9 predicts to move further (none).
+> Holds if no row violates it. Evaluated exactly, in fractions.Fraction on the doubles (no rounding); the ratio
+> |d|/(e32 + e33) is printed as a float.
+> Additions (prompt 07d): (a) section 5 item 4 -- the rows whose new declaration is smaller (e33 < e32), counted, and
+> any of them that fails listed; (b) the same rule on every Levin record of every row, with value and abserr (an
+> analytic block's value is not stored: not scored); (c) analytic_rad against analytic.abserr, exactly. (b) and (c)
+> are descriptive beside the row-level verdict, which is S3's.
+13c16
+<     python -B s3_score.py <R31 primary> <R32 primary>
+---
+>     python -B s3_score.py <R32 primary> <R33 primary>
+23c26
+< from tabulate_qsi_r31_r32 import read  # noqa: E402
+---
+> from tabulate_qsi_r32_r33 import read, fields, levin_records  # noqa: E402  (prompt 07d: fields, levin_records)
+30c33
+< NAMED = {(100000.0, 1000000.0, 1000000.0, 144627.70674226896)}  # prompt 07c section 9.5 (S3's named row)
+---
+> NAMED = set()  # prompt 07d: section 9 names no row (07c's section 9.5 row removed)
+36c39
+<     tq = Path(__file__).resolve().parent / "tabulate_qsi_r31_r32.py"
+---
+>     tq = Path(__file__).resolve().parent / "tabulate_qsi_r32_r33.py"
+48a52,55
+>     smaller, smaller_fail = 0, []  # prompt 07d (a)
+>     rec_n, rec_smaller, rec_not_scored = {"group": 0, "analytic": 0}, {"group": 0, "analytic": 0}, {"group": 0, "analytic": 0}  # prompt 07d (b)
+>     rec_viol, rec_worst = [], {"group": None, "analytic": None}  # prompt 07d (b)
+>     an_n, an_worst, an_viol, an_not = 0, None, [], []  # prompt 07d (c)
+52,55c59,62
+<         t31, t32 = A[key]["total"], B[key]["total"]
+<         e31, e32 = A[key]["total_abserr"], B[key]["total_abserr"]
+<         if not all(isinstance(x, float) and math.isfinite(x) for x in (e31, e32, t31, t32)):
+<             not_finite.append((key, e31, e32, t31, t32))
+---
+>         t32, t33 = A[key]["total"], B[key]["total"]
+>         e32, e33 = A[key]["total_abserr"], B[key]["total_abserr"]
+>         if not all(isinstance(x, float) and math.isfinite(x) for x in (e32, e33, t32, t33)):
+>             not_finite.append((key, e32, e33, t32, t33))
+58,59c65,66
+<         d = abs(Fraction(t32) - Fraction(t31))
+<         s = Fraction(e31) + Fraction(e32)
+---
+>         d = abs(Fraction(t33) - Fraction(t32))
+>         s = Fraction(e32) + Fraction(e33)
+62c69
+<             named.append({"key": list(key), "ratio": float(d / s) if s else 0.0, "within_bound": ok, "t31": t31.hex(), "t32": t32.hex(), "e31": e31.hex(), "e32": e32.hex()})
+---
+>             named.append({"key": list(key), "ratio": float(d / s) if s else 0.0, "within_bound": ok, "t32": t32.hex(), "t33": t33.hex(), "e32": e32.hex(), "e33": e33.hex()})
+66c73
+<             worst = (r, key, t31.hex(), t32.hex(), e31.hex(), e32.hex())
+---
+>             worst = (r, key, t32.hex(), t33.hex(), e32.hex(), e33.hex())
+68a76,112
+>         if Fraction(e33) < Fraction(e32):  # prompt 07d (a): the new declaration is smaller
+>             smaller += 1
+>             if not ok:
+>                 smaller_fail.append({"key": list(key), "ratio": r, "t32": t32.hex(), "t33": t33.hex(), "e32": e32.hex(), "e33": e33.hex()})
+>         # prompt 07d (b): every Levin record of the row, exactly
+>         _, ma, _ = fields(A[key])
+>         _, mb, _ = fields(B[key])
+>         ra_, rb_ = levin_records(ma), levin_records(mb)
+>         assert [x[1] for x in ra_] == [x[1] for x in rb_], key
+>         for (kind, name, xa), (_, _, xb) in zip(ra_, rb_):
+>             va, vb, ea, eb = xa.get("value"), xb.get("value"), xa.get("abserr"), xb.get("abserr")
+>             if not all(isinstance(x, float) and math.isfinite(x) for x in (va, vb, ea, eb)):
+>                 rec_not_scored[kind] += 1
+>                 continue
+>             rec_n[kind] += 1
+>             dr = abs(Fraction(vb) - Fraction(va))
+>             sr = Fraction(ea) + Fraction(eb)
+>             rr = float(dr / sr) if sr else (0.0 if dr == 0 else math.inf)
+>             if rec_worst[kind] is None or rr > rec_worst[kind][0]:
+>                 rec_worst[kind] = (rr, list(key), name, xa.get("label"), va.hex(), vb.hex(), ea.hex(), eb.hex())
+>             if Fraction(eb) < Fraction(ea):
+>                 rec_smaller[kind] += 1
+>             if dr > sr:
+>                 rec_viol.append({"key": list(key), "record": name, "label": xa.get("label"), "ratio": rr, "v32": va.hex(), "v33": vb.hex(), "e32": ea.hex(), "e33": eb.hex(), "smaller_declaration": Fraction(eb) < Fraction(ea)})
+>         # prompt 07d (c): the analytic sum, analytic_rad against analytic.abserr
+>         ra2, rb2 = A[key]["analytic_rad"], B[key]["analytic_rad"]
+>         ea2, eb2 = (ma.get("analytic") or {}).get("abserr"), (mb.get("analytic") or {}).get("abserr")
+>         if all(isinstance(x, float) and math.isfinite(x) for x in (ra2, rb2, ea2, eb2)):
+>             an_n += 1
+>             d2, s2 = abs(Fraction(rb2) - Fraction(ra2)), Fraction(ea2) + Fraction(eb2)
+>             r2 = float(d2 / s2) if s2 else (0.0 if d2 == 0 else math.inf)
+>             if an_worst is None or r2 > an_worst[0]:
+>                 an_worst = (r2, list(key), ra2.hex(), rb2.hex(), ea2.hex(), eb2.hex())
+>             if d2 > s2:
+>                 an_viol.append({"key": list(key), "ratio": r2})
+>         else:
+>             an_not.append(list(key))
+73c117
+<     print(f"largest |total_32 - total_31| / (abserr_31 + abserr_32): {worst[0]!r} at {worst[1]}; total {worst[2]} -> {worst[3]}, abserr {worst[4]} / {worst[5]}")
+---
+>     print(f"largest |total_33 - total_32| / (abserr_32 + abserr_33): {worst[0]!r} at {worst[1]}; total {worst[2]} -> {worst[3]}, abserr {worst[4]} / {worst[5]}")
+75c119,130
+<         print(f"  section 9.5's named row {x['key']}: |d|/(e31 + e32) {x['ratio']!r}, within the bound {x['within_bound']}; total {x['t31']} -> {x['t32']}, abserr {x['e31']} / {x['e32']}")
+---
+>         print(f"  section 9.5's named row {x['key']}: |d|/(e32 + e33) {x['ratio']!r}, within the bound {x['within_bound']}; total {x['t32']} -> {x['t33']}, abserr {x['e32']} / {x['e33']}")
+>     print(f"prompt 07d (a): rows whose new declaration is smaller (e33 < e32): {smaller}; of them failing S3: {len(smaller_fail)}")
+>     for x in smaller_fail:
+>         print(f"  smaller and failing: {x}")
+>     print(f"prompt 07d (b): Levin records scored {rec_n}; not scored (no finite stored value) {rec_not_scored}; with a smaller declaration {rec_smaller}; beyond e32 + e33: {len(rec_viol)}")
+>     for kind in ("group", "analytic"):
+>         print(f"  largest |v33 - v32| / (e32 + e33), {kind}: {rec_worst[kind]}")
+>     for x in rec_viol:
+>         print(f"  record beyond its bound: {x}")
+>     print(f"prompt 07d (c): analytic sums scored {an_n}; not scored {len(an_not)}; beyond analytic.abserr_32 + _33: {len(an_viol)}; largest {an_worst}")
+>     for x in an_viol:
+>         print(f"  analytic sum beyond its bound: {x}")
+78c133
+<     dst.write_text(json.dumps({"holds": viol == 0, "rows_scored": scored, "violations": viol, "moved": rows, "named_9_5": named}, indent=1))
+---
+>     dst.write_text(json.dumps({"holds": viol == 0, "rows_scored": scored, "violations": viol, "moved": rows, "named": named, "smaller_declaration_rows": smaller, "smaller_declaration_failing": smaller_fail, "records_scored": rec_n, "records_not_scored": rec_not_scored, "records_smaller_declaration": rec_smaller, "records_beyond_bound": rec_viol, "records_worst": rec_worst, "analytic_sums_scored": an_n, "analytic_sums_not_scored": an_not, "analytic_sums_beyond_bound": an_viol, "analytic_sums_worst": an_worst}, indent=1))

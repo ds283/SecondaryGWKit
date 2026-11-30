@@ -1,0 +1,40 @@
+# script /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/block_score_r33.py sha256 cfb752b5ae8ed949c2a2725b0c83de71e247a48bc2664bb735a6a7a936705a40
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/blocks.json sha256 0238791cc57d6cc6dc60d0a6c9d285e9148b335e88ae567eb46bebc2ae31cac3
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07/rehearsal/r29/out/block_scores.json sha256 42f49e87374f6282774a00d2819e388377a6699643a1d5924da50379a8bcaccb
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/rehearsal/out/block_scores.json sha256 62606c249eed5afc3c464d00426d942d60486956babe3eddcf9d8760b439062b
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/block_reference/J4-h-0-259.json sha256 b2dfb726a5f6114d56ba9021bfb0ca69450de7c8616a7f9f5e92006dd75c6cc8
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07/rehearsal/r29/out/block_reference/J4-g-0-157.json sha256 66de1ca653529ad7b1e1fb02c33e1920342201588aa6039e1d795de6caf160da
+#   tree of R33's replay: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 status ''; levin_quadrature 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/J4-h-0-259.pkl sha256 c8413051ba963c43d105ea850b18366a9027b79f1d714bc8e88fa8642595c269
+
+[316227.7660168379, 316227.7660168379, 316227.7660168379, 1329131612.3012946] 2pt5 J4: replay reproduces capture True, capture reproduces R33's store True; integrand bit-identical to R29's capture at 1001 points True; x_span and kw equal True
+  located [{'x': '-0x1.523259af83ecdp+3', 'kind': 'root', 'found_as': 'root', 'phase': 0}] (reference root -0x1.523259af83ecdp+3; |dx| 0.0 against one spacing 0.0007954: within); guarded regions 0; skipped phases []
+  R33: value -0x1.9017c8e4681e6p-30 abserr 0x1.64a597d1dd4e0p-66 regions 6 converged True: |v - ref| 2.48154e-24 = 0.000131433 x abserr (honest); reference -0x1.9017c8e4681f2p-30 (-1.4555295242531946e-09), stated error 9.512577044359818e-24 = 0.0005038 x abserr33
+  context (R29's scores): R27 7.41531e-5 x abserr (regions 1); R28 4.3663e-5 x abserr (regions 14); R29 1.4979e-6 x abserr (regions 2); R32 4.3663e-5 x abserr (regions 14); R33 equals R28 bit for bit False; R33 equals R32 False
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/block_reference/Y4-h-0-259.json sha256 cbd875c4f8409debc1b4c713128bba518937eaa312ad70c117131a0d4efb6b59
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07/rehearsal/r29/out/block_reference/Y4-g-0-157.json sha256 5654988cb6ee4c907eef71830519dd5ec91d1648787fbd173d33374205c4c56c
+#   tree of R33's replay: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 status ''; levin_quadrature 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/Y4-h-0-259.pkl sha256 24bcc2f13cd02a186002d709b7b7f0b2346f0bfd799cdcfc2d7546914c652af0
+
+[316227.7660168379, 316227.7660168379, 316227.7660168379, 1329131612.3012946] 2pt5 Y4: replay reproduces capture True, capture reproduces R33's store True; integrand bit-identical to R29's capture at 1001 points True; x_span and kw equal True
+  located [{'x': '-0x1.523259af83ecdp+3', 'kind': 'root', 'found_as': 'root', 'phase': 0}] (reference root -0x1.523259af83ecdp+3; |dx| 0.0 against one spacing 0.0007954: within); guarded regions 0; skipped phases []
+  R33: value 0x1.2018ed31b447cp-27 abserr 0x1.7b0e2604309afp-66 regions 4 converged True: |v - ref| 8.27181e-24 = 0.000412209 x abserr (honest); reference 0x1.2018ed31b4477p-27 (8.384736991010429e-09), stated error 6.617444900424222e-24 = 0.0003298 x abserr33
+  context (R29's scores): R27 1.55145e-5 x abserr (regions 1); R28 0.000580725 x abserr (regions 4); R29 0.00036671 x abserr (regions 3); R32 0.000580725 x abserr (regions 4); R33 equals R28 bit for bit False; R33 equals R32 False
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/block_reference/J4-h-1-20026.json sha256 645fa8518dcfd61c960206d472e1d1ff7e193362db3829932672cdfa13e0151c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07/rehearsal/r29/out/block_reference/J4-g-1-10283.json sha256 6a705bae55f500858082d9340c6029e0afbb0e9dfb4c57283a2cc6c1f5b6b5d0
+#   tree of R33's replay: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 status ''; levin_quadrature 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/J4-h-1-20026.pkl sha256 df31600c5b5b338fad22a38794cfad62e0c73ad7bc55a31cb0fbc75e453b385d
+
+[1000000.0, 1000000.0, 1000000.0, 4017630440.8276954] 2pt5 J4: replay reproduces capture True, capture reproduces R33's store True; integrand bit-identical to R29's capture at 1001 points True; x_span and kw equal True
+  located [{'x': '-0x1.7709bd26ee970p+3', 'kind': 'root', 'found_as': 'root', 'phase': 0}] (reference root -0x1.7709bd26ee970p+3; |dx| 0.0 against one spacing 0.0008064: within); guarded regions 0; skipped phases []
+  R33: value -0x1.e6f859d2f7c5ap-33 abserr 0x1.0994e54628306p-68 regions 6 converged True: |v - ref| 7.75482e-26 = 2.20624e-5 x abserr (honest); reference -0x1.e6f859d2f7c57p-33 (-2.2144837230684548e-10), stated error 4.911384887033602e-25 = 0.0001397 x abserr33
+  context (R29's scores): R27 0.00010206 x abserr (regions 1); R28 0.000206301 x abserr (regions 6); R29 3.14814e-6 x abserr (regions 2); R32 0.000206301 x abserr (regions 6); R33 equals R28 bit for bit False; R33 equals R32 False
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/block_reference/Y4-h-1-20026.json sha256 0ef6c8fda3d817d68d831891f079122926d167a74962896915e9c5689f87346b
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07/rehearsal/r29/out/block_reference/Y4-g-1-10283.json sha256 a107c6491c4b5dd987538c467105034cfebc3f48a64f57e50a8330f87f288162
+#   tree of R33's replay: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 status ''; levin_quadrature 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/Y4-h-1-20026.pkl sha256 774e5b611eed630a0a91a7f43520b5402568c6541588e2fbcc5dab47eba8c5ad
+
+[1000000.0, 1000000.0, 1000000.0, 4017630440.8276954] 2pt5 Y4: replay reproduces capture True, capture reproduces R33's store True; integrand bit-identical to R29's capture at 1001 points True; x_span and kw equal True
+  located [{'x': '-0x1.7709bd26ee970p+3', 'kind': 'root', 'found_as': 'root', 'phase': 0}] (reference root -0x1.7709bd26ee970p+3; |dx| 0.0 against one spacing 0.0008064: within); guarded regions 0; skipped phases []
+  R33: value 0x1.9714e016a7980p-30 abserr 0x1.0a3ecdaed167cp-68 regions 10 converged True: |v - ref| 1.65436e-24 = 0.000469492 x abserr (honest); reference 0x1.9714e016a7978p-30 (1.4809540309909523e-09), stated error 1.2407709188295415e-24 = 0.0003521 x abserr33
+  context (R29's scores): R27 0.0 x abserr (regions 1); R28 0.000616817 x abserr (regions 13); R29 5.08661e-5 x abserr (regions 3); R32 0.000616817 x abserr (regions 13); R33 equals R28 bit for bit False; R33 equals R32 False
+
+S4 HOLDS: 4 of 4 locate their root; 4 of 4 guard no leaf; 4 of 4 honest
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/block_scores.json sha256 05c2f1fc79c21c250965b6dbfc19327a49869ce90561503a4a0782a0e6a62951
+block_score_r33 exit 0

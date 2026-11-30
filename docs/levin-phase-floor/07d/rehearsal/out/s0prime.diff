@@ -1,0 +1,37 @@
+1,2c1,2
+< """levin-phase-floor 07c Part C, prompt section 5 item 1 (S0'), and the tree's code clauses. After 07b's rehearsal's
+< s0prime.py (f7e33882), rewritten for 07c's S0', which has no AST clause.
+---
+> """levin-phase-floor 07d Part C, prompt section 5 item 1 (S0'), and the tree's code clauses. Prompt 07d: after 07c's
+> rehearsal's s0prime.py (17f73ca4), with 07d's commits; the logic is unchanged.
+4,5c4,5
+< S0' as written: ``git diff --stat 5e19c4b6 <code commit's parent> -- . ':!docs' ':!prompts'`` lists nothing the build
+< imports. The code commit is 67b5af74; its parent is read from git (expected cff4237f). "Nothing the build imports" is
+---
+> S0' as written: ``git diff --stat 67b5af74 <code commit's parent> -- . ':!docs' ':!prompts'`` lists nothing the build
+> imports. The code commit is 2e6fee05; its parent is read from git (expected ca1d8cfa). "Nothing the build imports" is
+11c11
+< and prompts (expected empty); R31's tree 0a103b5a to the dispatch under ComputeTargets, ObjectFactories,
+---
+> and prompts (expected empty); R32's tree cc3368ce to the dispatch under ComputeTargets, ObjectFactories,
+13c13
+< the tree's levin_quadrature.py (expected d141a80b...).
+---
+> the tree's levin_quadrature.py (expected 90e2cd3a...).
+28,34c28,35
+< W = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07c-cc3368c")
+< DISPATCH = "cc3368ce69d42fd6871d6264fd30efa65dd00cea"
+< CODE07B = "5e19c4b6"
+< CODE07C = "67b5af74"
+< PARENT_EXPECTED = "cff4237f"
+< R31_TREE = "0a103b5a"
+< LQ_SHA = "d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6"
+---
+> W = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7")  # prompt 07d
+> DISPATCH = "80804e750add041405155ffda31b1d5bb7fa4346"  # prompt 07d
+> # prompt 07d: the parent rehearsal's code (R32, 67b5af74) and 07d's code commit (2e6fee05); the names are kept.
+> CODE07B = "67b5af74"
+> CODE07C = "2e6fee05"
+> PARENT_EXPECTED = "ca1d8cfa"
+> R31_TREE = "cc3368ce"  # prompt 07d: R32's tree
+> LQ_SHA = "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd"  # prompt 07d

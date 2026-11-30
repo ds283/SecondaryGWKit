@@ -1,0 +1,239 @@
+# script /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/cc_counts_r33.py sha256 cdc3897a91c796dcbd0678821a14a8f10c2e9ce4dcaf13e67718681f370294a5
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/replay_calls.checks.json sha256 9cb6c011397c05f9f85a1c4cfdf6d7dd95bcd8bb17b5010e034ccabf42ac533f
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/qsi_rows_r32_r33.csv sha256 9f7bb495f2e052778cd5f24054accf1547fc8d6eb20e6b6fd2e20edf7b94349d
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json sha256 90aae30e89115e76b74e40bf5dd087a911ab72de30a14a5034734072f4fc96cc
+calls checked {'group': 3105, 'analytic': 10072}; rows with a check 659 of 864; moved rows 659
+moved rows (659):
+  group: {'num_cc_solves': 568477, 'num_cc_gate_route_changes': 89036, 'num_cc_noise_set': 513022, 'num_cc_resampled': 0, 'calls': 3105, 'calls with a CC solve': 3091, 'calls with a route change': 2830}
+  analytic: {'num_cc_solves': 78415, 'num_cc_gate_route_changes': 13149, 'num_cc_noise_set': 4256, 'num_cc_resampled': 0, 'calls': 10072, 'calls with a CC solve': 9808, 'calls with a route change': 8040}
+unmoved rows (205):
+  group: {}
+  analytic: {}
+rows in which no call made a Clenshaw-Curtis solve: 205; of them moved: 0
+  (100000.0, 100000.0, 100000.0, 65310552410.31254): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 86116001519.90446): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 113549272576.74269): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 136537314340.17569): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 180032891091.9707): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 237384498381.01367): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 313006138655.06433): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 412717947060.3096): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 544194131647.3301): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 717553610228.9155): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 946138801596.3158): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 1247542509890.6924): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 1644961935139.4211): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 2168984019866.9587): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 2859939538989.6943): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 3771007112896.242): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 4972306040615.67): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 6556292953410.651): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 8644877636216.41): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 11398805678180.879): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 15030030077533.42): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 19818023967543.55): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 26131289954316.84): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 34455721508607.04): moved False; calls group 0, analytic 0
+  (100000.0, 100000.0, 100000.0, 45431999214511.16): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 65310552410.31254): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 86116001519.90446): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 113549272576.74269): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 136537314340.17569): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 180032891091.9707): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 237384498381.01367): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 313006138655.06433): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 412717947060.3096): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 544194131647.3301): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 717553610228.9155): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 946138801596.3158): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 1247542509890.6924): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 1644961935139.4211): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 2168984019866.9587): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 2859939538989.6943): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 3771007112896.242): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 4972306040615.67): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 6556292953410.651): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 8644877636216.41): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 11398805678180.879): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 15030030077533.42): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 19818023967543.55): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 26131289954316.84): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 34455721508607.04): moved False; calls group 0, analytic 0
+  (100000.0, 316227.7660168379, 316227.7660168379, 45431999214511.16): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 65310552410.31254): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 86116001519.90446): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 113549272576.74269): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 136537314340.17569): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 180032891091.9707): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 237384498381.01367): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 313006138655.06433): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 412717947060.3096): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 544194131647.3301): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 717553610228.9155): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 946138801596.3158): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 1247542509890.6924): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 1644961935139.4211): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 2168984019866.9587): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 2859939538989.6943): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 3771007112896.242): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 4972306040615.67): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 6556292953410.651): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 8644877636216.41): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 11398805678180.879): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 15030030077533.42): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 19818023967543.55): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 26131289954316.84): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 34455721508607.04): moved False; calls group 0, analytic 0
+  (100000.0, 1000000.0, 1000000.0, 45431999214511.16): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 65310552410.31254): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 86116001519.90446): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 113549272576.74269): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 136537314340.17569): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 180032891091.9707): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 237384498381.01367): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 313006138655.06433): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 412717947060.3096): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 544194131647.3301): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 717553610228.9155): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 946138801596.3158): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 1247542509890.6924): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 1644961935139.4211): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 2168984019866.9587): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 2859939538989.6943): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 3771007112896.242): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 4972306040615.67): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 6556292953410.651): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 8644877636216.41): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 11398805678180.879): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 15030030077533.42): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 19818023967543.55): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 26131289954316.84): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 34455721508607.04): moved False; calls group 0, analytic 0
+  (316227.7660168379, 100000.0, 316227.7660168379, 45431999214511.16): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 180032891091.9707): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 237384498381.01367): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 313006138655.06433): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 412717947060.3096): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 544194131647.3301): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 717553610228.9155): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 946138801596.3158): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 1247542509890.6924): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 1644961935139.4211): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 2168984019866.9587): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 2859939538989.6943): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 3771007112896.242): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 4972306040615.67): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 6556292953410.651): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 8644877636216.41): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 11398805678180.879): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 15030030077533.42): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 19818023967543.55): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 26131289954316.84): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 34455721508607.04): moved False; calls group 0, analytic 0
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 45431999214511.16): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 180032891091.9707): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 237384498381.01367): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 313006138655.06433): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 412717947060.3096): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 544194131647.3301): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 717553610228.9155): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 946138801596.3158): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 1247542509890.6924): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 1644961935139.4211): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 2168984019866.9587): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 2859939538989.6943): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 3771007112896.242): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 4972306040615.67): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 6556292953410.651): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 8644877636216.41): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 11398805678180.879): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 15030030077533.42): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 19818023967543.55): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 26131289954316.84): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 34455721508607.04): moved False; calls group 0, analytic 0
+  (316227.7660168379, 1000000.0, 1000000.0, 45431999214511.16): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 65310552410.31254): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 86116001519.90446): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 113549272576.74269): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 136537314340.17569): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 180032891091.9707): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 237384498381.01367): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 313006138655.06433): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 412717947060.3096): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 544194131647.3301): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 717553610228.9155): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 946138801596.3158): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 1247542509890.6924): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 1644961935139.4211): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 2168984019866.9587): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 2859939538989.6943): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 3771007112896.242): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 4972306040615.67): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 6556292953410.651): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 8644877636216.41): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 11398805678180.879): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 15030030077533.42): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 19818023967543.55): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 26131289954316.84): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 34455721508607.04): moved False; calls group 0, analytic 0
+  (1000000.0, 100000.0, 1000000.0, 45431999214511.16): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 180032891091.9707): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 237384498381.01367): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 313006138655.06433): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 412717947060.3096): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 544194131647.3301): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 717553610228.9155): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 946138801596.3158): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 1247542509890.6924): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 1644961935139.4211): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 2168984019866.9587): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 2859939538989.6943): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 3771007112896.242): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 4972306040615.67): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 6556292953410.651): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 8644877636216.41): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 11398805678180.879): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 15030030077533.42): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 19818023967543.55): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 26131289954316.84): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 34455721508607.04): moved False; calls group 0, analytic 0
+  (1000000.0, 316227.7660168379, 1000000.0, 45431999214511.16): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 544194131647.3301): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 717553610228.9155): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 946138801596.3158): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 1247542509890.6924): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 1644961935139.4211): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 2168984019866.9587): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 2859939538989.6943): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 3771007112896.242): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 4972306040615.67): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 6556292953410.651): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 8644877636216.41): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 11398805678180.879): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 15030030077533.42): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 19818023967543.55): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 26131289954316.84): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 34455721508607.04): moved False; calls group 0, analytic 0
+  (1000000.0, 1000000.0, 1000000.0, 45431999214511.16): moved False; calls group 0, analytic 0
+rows by (moved?, has a call with no CC solve): {('moved', False): 575, ('moved', True): 84, ('unmoved', False): 205}
+by (k, q, r): rows, moved, then the group and analytic sums over all its rows (solves / route changes / noise set / resampled)
+  ('1e+05', '1e+05', '1e+05'): rows 96, moved 71; group 48929/8382/44866/0; analytic 11068/1345/286/0
+  ('1e+05', '3.162e+05', '3.162e+05'): rows 96, moved 71; group 52960/8683/48004/0; analytic 6827/1405/257/0
+  ('1e+05', '1e+06', '1e+06'): rows 96, moved 71; group 58367/9455/51836/0; analytic 5298/1190/276/0
+  ('3.162e+05', '1e+05', '3.162e+05'): rows 96, moved 71; group 66358/9516/60275/0; analytic 7477/1646/560/0
+  ('3.162e+05', '3.162e+05', '3.162e+05'): rows 96, moved 75; group 65015/10479/58137/0; analytic 13647/1456/498/0
+  ('3.162e+05', '1e+06', '1e+06'): rows 96, moved 75; group 59778/10423/54721/0; analytic 7298/1521/428/0
+  ('1e+06', '1e+05', '1e+06'): rows 96, moved 71; group 76993/9805/68901/0; analytic 3912/1278/599/0
+  ('1e+06', '3.162e+05', '1e+06'): rows 96, moved 75; group 72526/10664/65633/0; analytic 7919/1744/790/0
+  ('1e+06', '1e+06', '1e+06'): rows 96, moved 79; group 67551/11629/60649/0; analytic 14969/1564/562/0
+rows whose total_converged changed: 2
+  (316227.7660168379, 316227.7660168379, 316227.7660168379, 573.1146466584687): total_converged False -> True; e32 0x1.7550187df77cap-87 e33 0x1.dc3643fdfa79ap-88; S3 ratio 0.003932; group calls 5 (CC solves 1192, route changes 194, noise set 938, resampled 0); analytic calls 16 (CC solves 182, route changes 22, noise set 7, resampled 0)
+  (1000000.0, 316227.7660168379, 1000000.0, 434.65132503921666): total_converged False -> True; e32 0x1.15b485c604ae2p-92 e33 0x1.3e7be9512dac1p-92; S3 ratio 0.001657; group calls 7 (CC solves 1541, route changes 209, noise set 1383, resampled 0); analytic calls 16 (CC solves 96, route changes 20, noise set 5, resampled 0)
+moved rows whose new declaration is smaller (e33 < e32): 229; summed counts, group {'num_cc_solves': 229808, 'num_cc_gate_route_changes': 35809, 'num_cc_noise_set': 207750, 'calls': 1226, 'calls with a CC solve': 1220, 'calls with a route change': 1114}; analytic {'num_cc_solves': 28812, 'num_cc_gate_route_changes': 5113, 'num_cc_noise_set': 1652, 'calls': 3648, 'calls with a CC solve': 3516, 'calls with a route change': 3129}
+the five moved rows with the largest |dtotal|/(e32 + e33):
+  (1000000.0, 100000.0, 1000000.0, 2284.251956909201): total_converged True -> True; e32 0x1.2d545d00aac1cp-90 e33 0x1.0b645012ade80p-90; S3 ratio 0.03687; group calls 7 (CC solves 1871, route changes 187, noise set 1474, resampled 0); analytic calls 16 (CC solves 56, route changes 23, noise set 10, resampled 0)
+  (100000.0, 316227.7660168379, 316227.7660168379, 579784350.3262237): total_converged True -> True; e32 0x1.a86b30a02d6d8p-68 e33 0x1.f4d6bc328b5d7p-68; S3 ratio 0.02944; group calls 5 (CC solves 240, route changes 21, noise set 234, resampled 0); analytic calls 16 (CC solves 98, route changes 20, noise set 3, resampled 0)
+  (1000000.0, 100000.0, 1000000.0, 251450.49749164292): total_converged True -> True; e32 0x1.2b59a30f34b41p-83 e33 0x1.3d94ed6a4333cp-83; S3 ratio 0.02794; group calls 7 (CC solves 762, route changes 79, noise set 664, resampled 0); analytic calls 16 (CC solves 40, route changes 12, noise set 11, resampled 0)
+  (1000000.0, 1000000.0, 1000000.0, 1752542211.3413053): total_converged True -> True; e32 0x1.8c87ca61a650bp-72 e33 0x1.835124fa84493p-72; S3 ratio 0.02691; group calls 5 (CC solves 294, route changes 32, noise set 291, resampled 0); analytic calls 16 (CC solves 208, route changes 22, noise set 9, resampled 0)
+  (1000000.0, 100000.0, 1000000.0, 579784350.3262237): total_converged True -> True; e32 0x1.7170e1c5631a4p-72 e33 0x1.170963ed2af59p-72; S3 ratio 0.02653; group calls 7 (CC solves 855, route changes 74, noise set 744, resampled 0); analytic calls 16 (CC solves 70, route changes 30, noise set 13, resampled 0)
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/cc_counts_rows.csv sha256 5aa098045caaf666fa548e6effb45c56469eaaf6450515e6855cf346645731e4

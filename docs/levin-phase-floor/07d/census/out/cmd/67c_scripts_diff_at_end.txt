@@ -1,0 +1,11 @@
+$ sh -c diff\ -ruN\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/07c/census/scripts\ scripts\ \>\ out/scripts_diff_at_end.txt\;\ echo\ diff\ rc\ \$\?\;\ grep\ -c\ \'\^diff\ \'\ out/scripts_diff_at_end.txt\;\ shasum\ -a\ 256\ out/scripts_diff_at_end.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T12:13:28Z
+# ----
+diff rc 1
+26
+22edab5689e5d98b5a7d916e98962f54149483f5200fbdab0aa2ebf17b7fbf88  out/scripts_diff_at_end.txt
+# ----
+# end 2026-11-26T12:13:29Z
+# exit 0

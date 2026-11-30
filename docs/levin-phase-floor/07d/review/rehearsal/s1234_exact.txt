@@ -1,0 +1,31 @@
+script d0245a6701cf294acfa429b3e1c8552151be319e7b44b2617d25305b80050209
+input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/s1_scores.json 88ee3216dec0a26cd115f4e970a0f0da37d0acc46bcb3b7b05d0c567797d76bb
+input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/s2_scores.json 7d93a3e478d9f0fdc23f166ae55f9b117a0b3dd31f09f9600af3d89acf328d63
+input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/block_scores.json 05c2f1fc79c21c250965b6dbfc19327a49869ce90561503a4a0782a0e6a62951
+input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/rehearsal/out/s1_scores.json a056bd90fda28619aa5786394b3ebb52440baabe4279a2f101ac430eb3b4190a
+input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/rehearsal/out/s2_scores.json d2d15163be33dc8fface425b7a07a3f96afa6e0ac0c182b2db1b04db7fbd9124
+input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/rehearsal/out/block_scores.json 62606c249eed5afc3c464d00426d942d60486956babe3eddcf9d8760b439062b
+input /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/06g/references/out/scores_stage3/scores.json 73c18680d266b1a0fdf11123c104d20e822658047dd7c36e1c814db9ffcad912
+S3 rows 864 finite in both 864 total moved 571 violations 0 smaller declaration 229; largest ratio 0.0368689309 at k,q,r,z = [1000000.0, 100000.0, 1000000.0, 2284.251956909201]
+S3 group records 3105 value moved 3089 violations 0 smaller declaration 1453; largest ratio 0.737152091 at [316227.7660168379, 1000000.0, 1000000.0, 36497363.44985227] subinterval 1 group G-q-r
+S1 w00 ratio 0.00080121 (agent 0.00080121) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 293, 'num_cc_gate_route_changes': 55, 'num_cc_noise_set': 268, 'num_cc_resampled': 0}
+S1 w01 ratio 0.000245618 (agent 0.000245618) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 185, 'num_cc_gate_route_changes': 31, 'num_cc_noise_set': 158, 'num_cc_resampled': 0}
+S1 w02 ratio 2.20769e-05 (agent 2.20769e-5) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 337, 'num_cc_gate_route_changes': 76, 'num_cc_noise_set': 304, 'num_cc_resampled': 0}
+S1 w03 ratio 0.0243557 (agent 0.0243557) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 808, 'num_cc_gate_route_changes': 70, 'num_cc_noise_set': 563, 'num_cc_resampled': 0}
+S1 w04 ratio 0.011902 (agent 0.011902) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 706, 'num_cc_gate_route_changes': 78, 'num_cc_noise_set': 477, 'num_cc_resampled': 0}
+S1 w05 ratio 0.000169189 (agent 0.000169189) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 226, 'num_cc_gate_route_changes': 32, 'num_cc_noise_set': 183, 'num_cc_resampled': 0}
+S1 w06 ratio 0.0586253 (agent 0.0586253) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 103, 'num_cc_gate_route_changes': 16, 'num_cc_noise_set': 99, 'num_cc_resampled': 0}
+S1 w07 ratio 3.92993e-05 (agent 3.92993e-5) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 315, 'num_cc_gate_route_changes': 70, 'num_cc_noise_set': 295, 'num_cc_resampled': 0}
+S1 w08 ratio 0.000456025 (agent 0.000456025) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 221, 'num_cc_gate_route_changes': 68, 'num_cc_noise_set': 217, 'num_cc_resampled': 0}
+S1 w09 ratio 0.000420618 (agent 0.000420618) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 213, 'num_cc_gate_route_changes': 62, 'num_cc_noise_set': 202, 'num_cc_resampled': 0}
+S1 w10 ratio 0.0478257 (agent 0.0478257) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 285, 'num_cc_gate_route_changes': 62, 'num_cc_noise_set': 241, 'num_cc_resampled': 0}
+S1 w11 ratio 0.00150026 (agent 0.00150026) conv True loc True equals R33 store record True equal_R32 False (agent False) cc {'num_cc_solves': 195, 'num_cc_gate_route_changes': 50, 'num_cc_noise_set': 177, 'num_cc_resampled': 0}
+S1 holds True worst 0.0586253253586558
+S2 row1 ratio 0.0185882 (agent 0.0185882) loc True ref equal to 07c's True ref in p1_row1.json True R33 store group matched ['G+q+r']
+S2 row2 ratio 0.166822 (agent 0.166822) loc True ref equal to 07c's True ref in p1_row2.json True R33 store group matched ['G+q+r']
+S2 holds True
+S4 2pt5 J4 z 1.32913e+09 ratio 0.000131433 (agent 0.000131433) loc True guarded 0 abserr/converged/regions equal R33 store True ref equal to 07c's True ref in R29 file ['J4-g-0-157.json']
+S4 2pt5 Y4 z 1.32913e+09 ratio 0.000412209 (agent 0.000412209) loc True guarded 0 abserr/converged/regions equal R33 store True ref equal to 07c's True ref in R29 file ['Y4-g-0-157.json']
+S4 2pt5 J4 z 4.01763e+09 ratio 2.20624e-05 (agent 2.20624e-5) loc True guarded 0 abserr/converged/regions equal R33 store True ref equal to 07c's True ref in R29 file ['J4-g-1-10283.json']
+S4 2pt5 Y4 z 4.01763e+09 ratio 0.000469492 (agent 0.000469492) loc True guarded 0 abserr/converged/regions equal R33 store True ref equal to 07c's True ref in R29 file ['Y4-g-1-10283.json']
+S4 holds True

@@ -1,0 +1,1 @@
+sh $R/scripts/hash_protected.sh stop2  880.81s user 351.69s system 70% cpu 29:04.37 total

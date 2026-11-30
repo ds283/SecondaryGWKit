@@ -1,0 +1,16 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/refs_inputs_refs7.py r7 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/selection_refs7.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T13:25:54Z
+# ----
+r7-h-1e-8-3-13905-g2 B {'n_seg': 1422.0, 'span_q': 113160155.96617275, 'span_f': 113160155.96617275, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1422.0, 'D_nonmono': 0.0}
+r7-h-1e-8-3-13905-g3 B {'n_seg': 1422.0, 'span_q': 113160155.96617275, 'span_f': 113160155.96617275, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1422.0, 'D_nonmono': 0.0}
+r7-h-1e-8-0-33853-g4 B {'n_seg': 274.0, 'span_q': 1302.2453967425142, 'span_f': 1302.2453967425142, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 274.0, 'D_nonmono': 0.0}
+r7-h-1e-8-0-12591-g5 B {'n_seg': 414.0, 'span_q': 6022.437973767834, 'span_f': 6022.437973767834, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 414.0, 'D_nonmono': 0.0}
+r7-h-1e-8-3-37337-g1 B {'n_seg': 1544.0, 'span_q': 625703073.1672952, 'span_f': 625703073.1672952, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1544.0, 'D_nonmono': 0.0}
+r7-h-1e-7-0-12977-g3 B {'n_seg': 1254.0, 'span_q': 49721425.366979055, 'span_f': 49721425.366979055, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1254.0, 'D_nonmono': 0.0}
+r7-h-1e-8-0-33699-g4 B {'n_seg': 344.0, 'span_q': 1453.8139340307478, 'span_f': 1453.8139340307478, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 344.0, 'D_nonmono': 0.0}
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/inputs_r7.json bc1e43756e2d16cff57b1b9e7194ca8a6a96ee25cb7f84d18f0d96fe8ef9add6
+# ----
+# end 2026-11-26T13:26:01Z
+# exit 0

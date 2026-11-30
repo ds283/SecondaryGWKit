@@ -1,0 +1,12 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/refs_projection_refs7.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T13:26:25Z
+# ----
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/refs_projection_refs7.py", line 99
+    hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d refs7: the seven calls, projected"  # refs7: the title, srcs)
+                ^
+SyntaxError: '(' was never closed
+# ----
+# end 2026-11-26T13:26:25Z
+# exit 1

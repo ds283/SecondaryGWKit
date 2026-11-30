@@ -1,0 +1,14 @@
+# levin-phase-floor 07d refs7: kept on the Mac Studio (every pickle and every file over 2 MB)
+# SHA-256  size (bytes)  path (relative to the main checkout)
+72515657fe8bf0019978d804f95925c9fda5d61b08110062095ba738bc3bcf17  5250505  var/levin-phase-floor-07d/refs7/state/capture/C00/inputs_C00.pkl
+a6629f60ee41ddbb7c665e09dce54c596662980418c6ad66fabdab463ef1f509  1753777  var/levin-phase-floor-07d/refs7/state/capture/C00/regions_C00.pkl
+d1835a9f67dc65772dece07bcbb8a6c052980597b2e00e9a6586b2ba8f72d158  4042226  var/levin-phase-floor-07d/refs7/state/capture/C01/inputs_C01.pkl
+6156cc7874ac821c6b72660b7cfa37438553f667ec3f75c3e5cdfb145a36b0e6  1175876  var/levin-phase-floor-07d/refs7/state/capture/C01/regions_C01.pkl
+7d93ac4a42d656949a1ca6d751ce5af81fb7d55ff2818f14558ac6aeee398cbe  1339081  var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-7-0-12977-g3.pkl
+e3acaae786ce886a774f5d87d93753c60ce849ea1779421d2e0a8c5e98f65091  1305285  var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-0-12591-g5.pkl
+1868b0286875fcc25190ffc813d442473d28cfc6ff6a0cd3b05f889803d70cea  1311401  var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-0-33699-g4.pkl
+8aa98ffc61d08253c97f1391ba6ac53082025944e600b92f5e191146f3c4ff78  1294738  var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-0-33853-g4.pkl
+512c44258c54a6ba00c61787363651608007ac380ed8b546d3cc8231abebb9b3  1345271  var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-3-13905-g2.pkl
+14368c396b1f7d931a8a811cef3e9566902d399c2c8dd8689a3e2a68123ec2e5  1345271  var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-3-13905-g3.pkl
+a34a316d75865e5d5f9e4800e1d259eb4e1b0e082d3aac39edda8bc2722b0f48  1351684  var/levin-phase-floor-07d/refs7/state/refs/inputs/r7-h-1e-8-3-37337-g1.pkl
+aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417  7796457  var/levin-phase-floor-07d/refs7/state/rows.json

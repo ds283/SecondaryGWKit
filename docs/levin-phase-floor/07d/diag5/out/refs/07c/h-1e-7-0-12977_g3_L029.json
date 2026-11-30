@@ -1,0 +1,89 @@
+{
+ "sigma_hat": 3.142801132967296e-33,
+ "v3_ref": "0x1.db8b347b0cd60p-85",
+ "v3_eps_LS": "0x1.062006bfebfcfp-118",
+ "v4": {
+  "ref": "0x1.db8b347b70938p-85",
+  "eps_ref": "0x1.dd76b962fa6adp-117",
+  "settled": false,
+  "n_pieces": 3,
+  "n_unsettled_pieces": 1,
+  "panels_hist": {
+   "32": 2,
+   "512": 1
+  },
+  "unsettled_pieces": [
+   {
+    "a": 14.902330377714113,
+    "b": 14.913471757875502,
+    "n": 512,
+    "D": 5.3330250151387866e-36,
+    "c": 6.013464609319121e-37
+   }
+  ]
+ },
+ "wall_v3_s": 0.351930332952179,
+ "wall_v4_s": 1.6058830000692979,
+ "evals_v3_v4": 31167,
+ "n_knots": 2,
+ "ref48": {
+  "levels": {
+   "512": {
+    "I": "0x1.db8b347b2eca3p-85",
+    "sum_w2": 1.4282298676025296e-08
+   },
+   "1024": {
+    "I": "0x1.db8b347b20b59p-85",
+    "sum_w2": 7.141149338012649e-09
+   }
+  },
+  "finest": 1024,
+  "ref48": "0x1.db8b347b20b59p-85",
+  "change": 3.3103252533849907e-37,
+  "noise": 5.311668394185831e-37,
+  "eps48": "0x1.256428580223ep-120",
+  "dominant": "noise",
+  "moving_at_2048": null,
+  "wall_s": 21.254801915958524
+ },
+ "ref": "0x1.db8b347b20b59p-85",
+ "eps_ref": "0x1.256428580223ep-120",
+ "rule": "ref48",
+ "evals": 252351,
+ "id": "07c|h-1e-7-0-12977|g3|L029",
+ "leaf": {
+  "code": "07c",
+  "unit": "h-1e-7-0-12977",
+  "index": 3,
+  "k": 29,
+  "start": "0x1.dc541ef71f98cp+3",
+  "end": "0x1.dd3b291fbca32p+3",
+  "V": "0x1.4bb6291000000p+8",
+  "type": "Levin",
+  "replay": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/replays/07c/h-1e-7-0-12977_g3.json",
+  "replay_sha256": "32b0fe336d2b5c95f399268aa43d70ac644c8e4efeeb1369fd9e06d05c49bf16",
+  "n_knots": 2,
+  "n_pieces": 3,
+  "edges_note": null
+ },
+ "wall_s": 23.212677957955748,
+ "written": "2026-11-30T10:25:19Z",
+ "header": {
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py",
+  "script_sha256": "c1217e310f2141424340b398ad1c8a0ad0afe49e1c83e6b2de649547760a2059",
+  "leafref_v4_sha256": "f365923ca8c5665e10d25a75069556acb2c8f9d4c6f6cfe6f01963e2ebe904b1",
+  "ref48_add_sha256": "519493bec594b28a3f163bc150ba7bc90b10990fe611c6825f49d69ee11aabdc",
+  "rule_v4_sha256": "29114cfb552030e98a51be16c30547d17ff0cbce4bc11c2093ce018a95924e80",
+  "rule_48_sha256": "750ff1c3b84a788ac2846680117f641db74bb354c4bfa3aa2e8b7482f11d2048",
+  "module_sha256": "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd",
+  "tool_sha256": "d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be",
+  "plan": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest.json",
+  "plan_sha256": "a39f586d133b6fe3988f5a7743ba29e30fb83aaf1bd8ea67959e2e48f485361b",
+  "host": "mps026298.phys.susx.ac.uk",
+  "basis_unchanged": {
+   "_Basis_SinCos": true,
+   "_sample_vectorized": true,
+   "_detect_vectorized": true
+  }
+ }
+}

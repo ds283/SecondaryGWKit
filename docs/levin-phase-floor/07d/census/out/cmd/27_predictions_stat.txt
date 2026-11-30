@@ -1,0 +1,11 @@
+$ sh -c shasum\ -a\ 256\ state/predictions.md\;\ ls\ -la\ state/predictions.md\;\ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python\ -B\ -c\ \"import\ os\,datetime\;s=os.stat\(\'state/predictions.md\'\)\;print\(\'mtime_ns\'\,s.st_mtime_ns\,datetime.datetime.fromtimestamp\(s.st_mtime\,datetime.timezone.utc\).isoformat\(\)\)\"
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:30:38Z
+# ----
+4a79e565b7f491f58d21bb46395e88464330daa31197667bd669f00bcb16778c  state/predictions.md
+-r--r--r-- 1 ds283 staff 13943 Nov 25 10:30 state/predictions.md
+mtime_ns 1795602634442465990 2026-11-25T10:30:34.442466+00:00
+# ----
+# end 2026-11-25T10:30:38Z
+# exit 0

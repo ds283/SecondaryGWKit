@@ -1,0 +1,15 @@
+rows past 07c's total_abserr 14 ; past the sum 0 []
+  move/e07c 1.1110  move/(e07c+e07d) 0.0132  e07d/e07c 82.905  0-10462@1e-8
+  move/e07c 1.1110  move/(e07c+e07d) 0.0132  e07d/e07c 82.905  0-10462@1e-7
+  move/e07c 1.0865  move/(e07c+e07d) 0.0107  e07d/e07c 100.429  1-20698@1e-8
+  move/e07c 1.0865  move/(e07c+e07d) 0.0107  e07d/e07c 100.429  1-20698@1e-7
+  move/e07c 1.0627  move/(e07c+e07d) 0.0111  e07d/e07c 95.132  1-20637@1e-8
+  move/e07c 1.0627  move/(e07c+e07d) 0.0111  e07d/e07c 95.132  1-20637@1e-7
+  move/e07c 1.0550  move/(e07c+e07d) 0.0111  e07d/e07c 94.233  1-20709@1e-8
+  move/e07c 1.0550  move/(e07c+e07d) 0.0111  e07d/e07c 94.233  1-20709@1e-7
+  move/e07c 1.0547  move/(e07c+e07d) 0.0111  e07d/e07c 94.260  1-20667@1e-8
+  move/e07c 1.0547  move/(e07c+e07d) 0.0111  e07d/e07c 94.260  1-20667@1e-7
+  move/e07c 1.0163  move/(e07c+e07d) 0.1378  e07d/e07c 6.377  3-553@1e-8
+  move/e07c 1.0163  move/(e07c+e07d) 0.1378  e07d/e07c 6.377  3-553@1e-7
+  move/e07c 1.0049  move/(e07c+e07d) 0.1459  e07d/e07c 5.888  2-21650@1e-8
+  move/e07c 1.0049  move/(e07c+e07d) 0.1459  e07d/e07c 5.888  2-21650@1e-7

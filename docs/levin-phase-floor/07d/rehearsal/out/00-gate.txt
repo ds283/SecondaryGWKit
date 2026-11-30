@@ -1,0 +1,141 @@
+# host: mps026298.phys.susx.ac.uk
+# start: 2026-11-25T02:42:44Z
+# cwd: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# command:
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-07d/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+echo "== hostname"; hostname
+echo "== main checkout HEAD / branch / status --short"; git -C $M --no-optional-locks rev-parse HEAD; git -C $M --no-optional-locks rev-parse --abbrev-ref HEAD; git -C $M --no-optional-locks status --short; echo "(end)"
+echo "== worktree HEAD / status --short --ignored"; git -C $W --no-optional-locks rev-parse HEAD; git -C $W --no-optional-locks status --short --ignored; echo "(end)"
+echo "== worktree log -6"; git -C $W --no-optional-locks log --oneline -6
+echo "== 2e6fee05 and its parent"; git -C $W --no-optional-locks rev-parse 2e6fee05 2e6fee05^
+echo "== S0prime (section 5 item 1 as written): git diff --stat 67b5af74 ca1d8cfa -- . :!docs :!prompts"; git -C $W --no-optional-locks diff --stat 67b5af74 ca1d8cfa -- . ":!docs" ":!prompts"; echo "(end S0prime)"
+echo "== code commit: git diff --stat ca1d8cfa 2e6fee05 -- . :!docs :!prompts"; git -C $W --no-optional-locks diff --stat ca1d8cfa 2e6fee05 -- . ":!docs" ":!prompts"
+echo "== after the code commit: git diff --stat 2e6fee05 80804e75 -- . :!docs :!prompts"; git -C $W --no-optional-locks diff --stat 2e6fee05 80804e75 -- . ":!docs" ":!prompts"; echo "(end)"
+echo "== cc3368ce (R32 tree)..80804e75 outside docs/prompts"; git -C $W --no-optional-locks diff --stat cc3368ce 80804e75 -- . ":!docs" ":!prompts"; echo "(end)"
+echo "== cc3368ce..80804e75 under ComputeTargets ObjectFactories LiouvilleGreen RunDrivers main.py tools config CosmologyModels requirements.txt"; git -C $W --no-optional-locks diff --stat cc3368ce 80804e75 -- ComputeTargets ObjectFactories LiouvilleGreen RunDrivers main.py tools config CosmologyModels requirements.txt; echo "(end)"
+echo "== key file hashes in the worktree"; cd $W && shasum -a 256 AdaptiveLevin/levin_quadrature.py ComputeTargets/QuadSourceIntegral.py RunDrivers/quadsource_atol_sweep.py RunDrivers/scoped_pipeline_run.py main.py tools/store_value_diff.py
+echo "== the gate constants"; grep -n "^SIX_PI\|^CC_GATE_PHASE_VARIATION\|^_CC_GATE_FORMER_PHASE_VARIATION\|^_CC_OWN_NOISE_KAPPA\|^_CC_OWN_NOISE_TAIL_FALLBACK\|^_CC_STANDARD_CHOP_TOL" $W/AdaptiveLevin/levin_quadrature.py
+echo "== worktree list"; git -C $W --no-optional-locks worktree list
+echo "== python"; $M/venv/bin/python -B -c "import sys; print(sys.version)"
+echo "== auth token"; ls -l ~/.ray/auth_token
+echo "== lock dir"; ls -la ~/.raypoolkit; ls -d ~/ScienceData/.rehearsal-lock 2>&1
+echo "== load / disk"; uptime; df -h $M | tail -1
+echo "== R31/R32/R33 stores"; ls -l $M/var/datastores/ | grep -E "07b-r31|07c-r32|07d-r33"
+echo "== runs named r33"; ls $M/var/runs | grep -E "r33" ; echo "(end)"
+echo "== var/levin-phase-floor-07d"; ls -la $M/var/levin-phase-floor-07d
+echo "== ray processes on the machine (any temp dir)"; ps -Ao pid,command | grep -iE "ray::|raylet|gcs_server" | grep -v grep | cut -c1-160; echo "(end)"
+# output:
+== hostname
+mps026298.phys.susx.ac.uk
+== main checkout HEAD / branch / status --short
+28ebaf0743e0555fb2c4512ce714884005a60eff
+handover-remedial
+(end)
+== worktree HEAD / status --short --ignored
+80804e750add041405155ffda31b1d5bb7fa4346
+(end)
+== worktree log -6
+80804e75 Write levin-phase-floor 07d's Part C dispatch
+2e6fee05 Return CC_{4N-3} with a nested estimate and a noise term, gate at 10 pi
+ca1d8cfa Choose V93T10 for levin-phase-floor 07d and open Part A' issues
+c2c57a36 Amend levin-phase-floor 07d with a second measurement, Part A'
+49ce9642 Write levin-phase-floor prompt 07d and its orchestrator note
+74ebb54f Reference B2's together 1e8 cell and find the commit that raised its cost
+== 2e6fee05 and its parent
+2e6fee05606b3d3097b2ac95a01f4e6d038e1cb6
+ca1d8cfa86896565017e50b9e2acc61a7cb8e92e
+== S0prime (section 5 item 1 as written): git diff --stat 67b5af74 ca1d8cfa -- . :!docs :!prompts
+ CLAUDE.md | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+(end S0prime)
+== code commit: git diff --stat ca1d8cfa 2e6fee05 -- . :!docs :!prompts
+ AdaptiveLevin/levin_quadrature.py                 | 746 ++++++++++++++++------
+ AdaptiveLevin/tests/test_levin_cc_estimate.py     | 665 +++++++++++++++++++
+ AdaptiveLevin/tests/test_levin_cc_floor.py        |  40 +-
+ AdaptiveLevin/tests/test_levin_chase_stop.py      |  70 +-
+ AdaptiveLevin/tests/test_levin_end_nodes.py       |  31 +-
+ AdaptiveLevin/tests/test_levin_global_budget.py   |  18 +
+ AdaptiveLevin/tests/test_levin_leaf_values.py     |  30 +-
+ AdaptiveLevin/tests/test_levin_node_sum.py        |  34 +-
+ AdaptiveLevin/tests/test_levin_phase_variation.py |  32 +-
+ AdaptiveLevin/tests/test_levin_quadrature.py      |  17 +-
+ AdaptiveLevin/tests/test_levin_rate_rules.py      | 100 ++-
+ AdaptiveLevin/tests/test_levin_roundoff_exit.py   | 193 +++---
+ AdaptiveLevin/tests/test_levin_stationary.py      |  54 +-
+ AdaptiveLevin/tests/test_levin_trust_yardstick.py |  76 ++-
+ 14 files changed, 1716 insertions(+), 390 deletions(-)
+== after the code commit: git diff --stat 2e6fee05 80804e75 -- . :!docs :!prompts
+(end)
+== cc3368ce (R32 tree)..80804e75 outside docs/prompts
+ AdaptiveLevin/levin_quadrature.py                 | 746 ++++++++++++++++------
+ AdaptiveLevin/tests/test_levin_cc_estimate.py     | 665 +++++++++++++++++++
+ AdaptiveLevin/tests/test_levin_cc_floor.py        |  40 +-
+ AdaptiveLevin/tests/test_levin_chase_stop.py      |  70 +-
+ AdaptiveLevin/tests/test_levin_end_nodes.py       |  31 +-
+ AdaptiveLevin/tests/test_levin_global_budget.py   |  18 +
+ AdaptiveLevin/tests/test_levin_leaf_values.py     |  30 +-
+ AdaptiveLevin/tests/test_levin_node_sum.py        |  34 +-
+ AdaptiveLevin/tests/test_levin_phase_variation.py |  32 +-
+ AdaptiveLevin/tests/test_levin_quadrature.py      |  17 +-
+ AdaptiveLevin/tests/test_levin_rate_rules.py      | 100 ++-
+ AdaptiveLevin/tests/test_levin_roundoff_exit.py   | 193 +++---
+ AdaptiveLevin/tests/test_levin_stationary.py      |  54 +-
+ AdaptiveLevin/tests/test_levin_trust_yardstick.py |  76 ++-
+ CLAUDE.md                                         |  12 +-
+ 15 files changed, 1725 insertions(+), 393 deletions(-)
+(end)
+== cc3368ce..80804e75 under ComputeTargets ObjectFactories LiouvilleGreen RunDrivers main.py tools config CosmologyModels requirements.txt
+(end)
+== key file hashes in the worktree
+90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  AdaptiveLevin/levin_quadrature.py
+33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  ComputeTargets/QuadSourceIntegral.py
+b0135218ede395a56ad526a64427537cdebe5a1f34169885072378fd91d94f19  RunDrivers/quadsource_atol_sweep.py
+7ce24a33e605de1b9fc16d1e21e366a3946de8f221f5de0fb50f7d6b222dc186  RunDrivers/scoped_pipeline_run.py
+a5d47f5f71755b4abf1af5645b679baa1bcf2da25f98f6800df2728c0b85f4d4  main.py
+7997af85f080ba0783ce6fd2c78280c9c9835a30362bad268f82655937e5c630  tools/store_value_diff.py
+== the gate constants
+340:CC_GATE_PHASE_VARIATION = 10.0 * np.pi
+346:_CC_GATE_FORMER_PHASE_VARIATION = 6.0 * np.pi
+368:_CC_OWN_NOISE_KAPPA = 4.0
+369:_CC_STANDARD_CHOP_TOL = 2.0**-52
+370:_CC_OWN_NOISE_TAIL_FALLBACK = 8
+== worktree list
+/Users/ds283/Documents/Code/SecondaryGWKit                28ebaf07 [handover-remedial]
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 80804e75 (detached HEAD)
+== python
+3.13.16 (main, Oct  3 2026, 08:14:15) [Clang 21.0.0 (clang-2100.3.34.2)]
+== auth token
+-rw------- 1 ds283 staff 64 Oct 25 16:26 /Users/ds283/.ray/auth_token
+== lock dir
+total 0
+drwxr-xr-x   2 ds283 staff   64 Nov 22 08:51 .
+drwxr-x--- 166 ds283 staff 5312 Nov 25 02:30 ..
+ls: cannot access '/Users/ds283/ScienceData/.rehearsal-lock': No such file or directory
+== load / disk
+ 2:42  up 1 day, 16:28, 1 user, load averages: 3.63 3.31 4.34
+/dev/disk3s3s1  927G  816G  112G  88% /
+== R31/R32/R33 stores
+-rw-r--r-- 1 ds283 staff  25513984 Nov 16 19:32 levin-phase-floor-07b-r31-shard0000.sqlite
+-rw-r--r-- 1 ds283 staff  25554944 Nov 16 19:32 levin-phase-floor-07b-r31-shard0001.sqlite
+-rw-r--r-- 1 ds283 staff   1077248 Nov 16 19:19 levin-phase-floor-07b-r31-shard0002.sqlite
+-rw-r--r-- 1 ds283 staff  24895488 Nov 16 19:32 levin-phase-floor-07b-r31-shard0003.sqlite
+-rw-r--r-- 1 ds283 staff     36864 Nov 16 19:19 levin-phase-floor-07b-r31.sqlite
+-rw-r--r-- 1 ds283 staff  25518080 Nov 19 14:17 levin-phase-floor-07c-r32-shard0000.sqlite
+-rw-r--r-- 1 ds283 staff  25452544 Nov 19 14:17 levin-phase-floor-07c-r32-shard0001.sqlite
+-rw-r--r-- 1 ds283 staff   1077248 Nov 19 14:04 levin-phase-floor-07c-r32-shard0002.sqlite
+-rw-r--r-- 1 ds283 staff  24924160 Nov 19 14:17 levin-phase-floor-07c-r32-shard0003.sqlite
+-rw-r--r-- 1 ds283 staff     36864 Nov 19 14:04 levin-phase-floor-07c-r32.sqlite
+== runs named r33
+(end)
+== var/levin-phase-floor-07d
+total 0
+drwxr-xr-x  6 ds283 staff 192 Nov 25 02:42 .
+drwxr-xr-x 20 ds283 staff 640 Nov 22 09:04 ..
+drwxr-xr-x  9 ds283 staff 288 Nov 22 13:02 measurement
+drwxr-xr-x 10 ds283 staff 320 Nov 24 11:14 measurement-a2
+drwxr-xr-x  5 ds283 staff 160 Nov 25 02:42 rehearsal
+drwxr-xr-x  7 ds283 staff 224 Nov 25 02:12 review
+== ray processes on the machine (any temp dir)
+(end)
+# exit: 0
+# end: 2026-11-25T02:42:45Z

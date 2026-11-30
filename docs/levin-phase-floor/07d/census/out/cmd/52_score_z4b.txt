@@ -1,0 +1,40 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/score_refs_partA_07d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837 out/scores/z4b_scores.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T12:02:03Z
+# ----
+{
+ "n": 122,
+ "by_set": {
+  "R4": {
+   "honest": 59,
+   "unconverged": 1
+  },
+  "R2-28": {
+   "converged and NOT honest": 2
+  },
+  "R5": {
+   "honest": 60
+  }
+ },
+ "converged_dishonest": [
+  "c-1e-7-0-13757-5",
+  "c-1e-8-0-13757-5"
+ ],
+ "converged_dishonest_ratios": {
+  "c-1e-7-0-13757-5": 1.1001226303133,
+  "c-1e-8-0-13757-5": 1.1001240610671554
+ },
+ "converged_dishonest_other_than_r2_28": [],
+ "unconverged": {
+  "c-1e-8-3-13490-2": 0.003499618566522064
+ },
+ "not_scored": [],
+ "max_ratio_honest": 0.5302116722155671,
+ "n_distinct_census_calls": 122,
+ "verdict_equals_partA_S": 121
+}
+wrote out/scores/z4b_scores.json sha256 d99a3a8a9c6f56542e637821be1f31d4ed310eb1d5900a192eb0bd5548658a8f
+# ----
+# end 2026-11-26T12:02:11Z
+# exit 0

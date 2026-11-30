@@ -1,0 +1,11 @@
+# read-only look at the blocks1 pilot (prompt 07d r33); units ['h-1e-7-0-259', 'h-1e-7-1-20026']
+h-1e-7-0-259 status done ray_initialized False
+  calls 21 keys present {'cc_07d': 21, 'chase_07c': 21, 'refusals_07b': 21, 'route_07a': 21, 'guard_07': 21} diagnostic errors {} cc sums {'num_cc_solves': 365, 'num_cc_gate_route_changes': 30, 'num_cc_noise_set': 193, 'num_cc_resampled': 0, 'calls with a CC solve': 21}
+  row total equal True analytic_rad equal True
+   J4 2pt5 hits 1 [(19, '-0x1.9017c8e4681e6p-30', '0x1.64a597d1dd4e0p-66', {'num_cc_solves': 44, 'num_cc_gate_route_changes': 0, 'num_cc_noise_set': 0, 'num_cc_resampled': 0})]
+   Y4 2pt5 hits 1 [(20, '0x1.2018ed31b447cp-27', '0x1.7b0e2604309afp-66', {'num_cc_solves': 28, 'num_cc_gate_route_changes': 0, 'num_cc_noise_set': 0, 'num_cc_resampled': 0})]
+h-1e-7-1-20026 status done ray_initialized False
+  calls 21 keys present {'cc_07d': 21, 'chase_07c': 21, 'refusals_07b': 21, 'route_07a': 21, 'guard_07': 21} diagnostic errors {} cc sums {'num_cc_solves': 357, 'num_cc_gate_route_changes': 33, 'num_cc_noise_set': 134, 'num_cc_resampled': 0, 'calls with a CC solve': 21}
+  row total equal True analytic_rad equal True
+   J4 2pt5 hits 1 [(19, '-0x1.e6f859d2f7c5ap-33', '0x1.0994e54628306p-68', {'num_cc_solves': 44, 'num_cc_gate_route_changes': 0, 'num_cc_noise_set': 0, 'num_cc_resampled': 0})]
+   Y4 2pt5 hits 1 [(20, '0x1.9714e016a7980p-30', '0x1.0a3ecdaed167cp-68', {'num_cc_solves': 76, 'num_cc_gate_route_changes': 0, 'num_cc_noise_set': 0, 'num_cc_resampled': 0})]

@@ -1,0 +1,4 @@
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json 90aae30e89115e76b74e40bf5dd087a911ab72de30a14a5034734072f4fc96cc
+units 864; rows 864; rows with no Levin record 205; row total (and analytic_rad, total_abserr where the unit records them) equal to R33's in float.hex: 864 of 864
+unit result keys: ['WKB_Levin', 'WKB_Levin_data', 'analytic_rad', 'compute_time', 'numeric_quad', 'total', 'total_abserr', 'total_converged', 'total_phase_limited']
+ray_initialized at exit: {'False': 864}

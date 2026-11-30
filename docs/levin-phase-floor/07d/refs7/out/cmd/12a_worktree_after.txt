@@ -1,0 +1,10 @@
+$ /bin/sh -c git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7\ status\ --short\ --ignored\;\ echo\ \"worktree\ \[\$\(git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7\ rev-parse\ HEAD\)\]\ status\ above\ \(empty\ =\ clean\)\"\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ status\ --short\;\ echo\ \"main\ \[\$\(git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ rev-parse\ HEAD\)\]\ status\ above\"
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T13:49:13Z
+# ----
+worktree [80804e750add041405155ffda31b1d5bb7fa4346] status above (empty = clean)
+main [28ebaf0743e0555fb2c4512ce714884005a60eff] status above
+# ----
+# end 2026-11-26T13:49:13Z
+# exit 0

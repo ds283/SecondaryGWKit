@@ -1,0 +1,6 @@
+expected-4379 exit 0
+lines not OK: 0
+07c census run dir files on disk: 149
+V93T10 replay files on disk: 4220
+extra files hashed: 80983
+done 2026-11-25T02:40:39Z

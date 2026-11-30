@@ -1,0 +1,116 @@
+$ bash scripts/hashes_diag5.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T11:15:33Z
+# ----
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0000.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0001.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0002.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0003.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite: OK
+shasum: WARNING: 1 line is improperly formatted
+copy check exit 0
+529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/checkpoint.jsonl
+33d94ce21077cd23f29da65ef967b64676db6722c081b999946bbc91c822a38e  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07c-census-20261119T201419/checkpoint.jsonl
+expected 07d 529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215
+expected 07c 33d94ce21077cd23f29da65ef967b64676db6722c081b999946bbc91c822a38e
+90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/AdaptiveLevin/levin_quadrature.py
+d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/tools/filon_reference.py
+5b2d78eeceeefbb2ad57942e4481922f600034a5bc430b3076b86e98f2f69a34  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/regions_1e-8-k0_101.pkl
+76b87d928099aae3460d16321a315bcefbe7e74fc6fbe1a5d818263edb718301  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/regions_1e-8-k3_1.pkl
+62c40a41f664834264b20eaa44081fd23807295c1ff87d0ff7c5730fee786628  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/regions_1e-7-k0_101.pkl
+c69b7140efe20f40891d8fa523c3214a9d0c0847b579b1e7c1f2d4361769d9d5  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07c-census-20261119T201419/regions_1e-8-k0_101.pkl
+f4a5e9757ee66c070b23a663c2d7eccca64a243683bcff175ca0e6e96fbe28cb  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07c-census-20261119T201419/regions_1e-8-k3_1.pkl
+b91a163b539ef6ac13bcbcbe8a5377c5ccdc7637e88f07df2f7b7e9d929b3d90  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07c-census-20261119T201419/regions_1e-7-k0_101.pkl
+14787a9c84508b88aedb4056564e58c4a0821ddff190f13af181362dc3fc9946  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/final/index07d.json
+dbc5b855bbc3d1a4c16e908042aaf2bd09d3034a74ab40a8e2f901d992a4cdda  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/review/final/index07c.json
+651cde3afa52ca93c07b8e58210797aef62ec77de71a69d4e29ec62691643dd7  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/emit.jsonl
+72515657fe8bf0019978d804f95925c9fda5d61b08110062095ba738bc3bcf17  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/inputs_C00.pkl
+a6629f60ee41ddbb7c665e09dce54c596662980418c6ad66fabdab463ef1f509  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/regions_C00.pkl
+30ad85ffcc131aa69927dc3d23acc8b53523f511667560ec89e0e65c40e757bf  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/spec.json
+8e7e669baa6d0d09a3cd05f00320ef7f45e4d0bfbed03a634e16f51e503b41d6  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/worker.log
+4e5124a179a93f63c1d5b6209e1030f0ff52a4617cdddd04613a3f112382b379  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C01/emit.jsonl
+d1835a9f67dc65772dece07bcbb8a6c052980597b2e00e9a6586b2ba8f72d158  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C01/inputs_C01.pkl
+6156cc7874ac821c6b72660b7cfa37438553f667ec3f75c3e5cdfb145a36b0e6  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C01/regions_C01.pkl
+cc73e7cb1e3b41c7f9471b49b4e8953500366ddc3469789ab1b22edcfc65e2de  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C01/spec.json
+bc6fd24dd694942b63462b1121db12ef09152856f9ea37217f1f1d128dd7b80a  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C01/worker.log
+fb7db44aa0f3c2cc4d712952450f7a3bb67fdc1c216474bffe0d6c7841394964  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/capture_refs7.json
+48264e55e4e56db7b02958ecb7519f10167e03e636a37beed1d07f2e79a9c9fa  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/capture_check_refs7.json
+ebc3bfc749f371f3a23db6f42b61ce9455bb7e32d260be1ea3f2fefd2ec26f3d  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/scores.json
+296ef8f47b800ff2191a82799fc600314f438177d04f6bdc0380f544624ae171  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/scores.md
+9f1658acd4a4a9424800a62bc0595e8c9c81ff75712184cb46305cea290589ee  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-7-0-12977-g3-fccsplit.json
+0a795d6529011d0f2f34b58fbacf717a6976e0b59bd42fb0d437cb6d8546599a  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-7-0-12977-g3-qawo-r1.json
+922593526a4624152cf831aebdd31ca2c439a2f8ea834b87c18d45cf3c37f3c8  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-7-0-12977-g3-qawo-r2.json
+834ba620ea95f5f32bafc75d15255c44034fab4ae96cfe2caae27a148746a5e3  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-0-12591-g5-fccsplit.json
+9b2ebb2931cf476b8d65c8977d2ed9e2786c82ebf990cffd2972e7de4ea8cd3a  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-0-12591-g5-qawo-r1.json
+4fe0f2a66d375bd83caffa8ee3ba3e191cdc1266dd554a2aa2def4a0a03c8755  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-0-12591-g5-qawo-r2.json
+077913e05dfc8ec2d465d2de8ae03ff3edd97a1582712d17df63ed471c143e92  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-0-33699-g4-fccsplit.json
+bfd1a0562c5750149e81afb155dcae3f00079b5209e474d091ae2659588e2d62  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-0-33699-g4-qawo-r1.json
+d8c7d92c91059549c04d5b0310b0567536c7a787bd28bbbc33082d2691ffe1f4  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-0-33699-g4-qawo-r2.json
+53a11b7f942cc324b7c6772cc35e0837f482d156a6a01fa303724eef4e6c863c  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-0-33853-g4-fccsplit.json
+b8e5bae91da266d94b5d028090f697fa2f18954a329487c617c2cd010466111b  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-0-33853-g4-qawo-r1.json
+9316d9e4e0ac364720e7fa92af7db1cd131931d3e3df801eff0903a2982e2a79  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-0-33853-g4-qawo-r2.json
+b2247f8b6a543d68278a42d6ac36f1eab8e66155496b8dd49f3ea273e9e6d457  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-3-13905-g2-fccsplit.json
+65eb6cc6999287d849cef4bf2e922612e6b61f0bcda474bd5cf44a4ba2c4557d  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-3-13905-g2-qawo-r1.json
+3dba0611aaf4e28d952e7dd190e0f70a1197d38797ebe3492c1a3aa617549b07  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-3-13905-g2-qawo-r2.json
+9d94c495c3263ab75042da3a2964ae5ede577e42e063e0e060b0d32eb245ea34  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-3-13905-g3-fccsplit.json
+bcf001b59d02282759172bc8efb50a84cb0c65bcc75af7cbe0f603ab73873ae0  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-3-13905-g3-qawo-r1.json
+d061c90ba990bcb327d2bd34b1f27c8b4af9dccd74e7218e6b7dc21a0d307693  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-3-13905-g3-qawo-r2.json
+2a5ea84f8acf73651ef727d78cb250e7dc637ab0b1bb74eb24cb9363bbb16b4d  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-3-37337-g1-fccsplit.json
+77b78843bbd9df6d5ad85c207fcf282152b047e18fd29637b331895d4276752e  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-3-37337-g1-qawo-r1.json
+22e99d1100d677e9d8b77aef00a88f30ad9ccd8ff2e8300fc05d716357d4897c  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/refs/readings/r7-h-1e-8-3-37337-g1-qawo-r2.json
+29114cfb552030e98a51be16c30547d17ff0cbce4bc11c2093ce018a95924e80  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/state/refs_rule_leaf_v4.txt
+750ff1c3b84a788ac2846680117f641db74bb354c4bfa3aa2e8b7482f11d2048  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/state/rule_ref48_add.md
+39893a902da5307ca6144db81892b197c4dad8da718da1bcbfacffcef427c9b3  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement/scripts/leafcc_07d.py
+5c89336bc8053a6a59b310c2236f7346b6feda927cb89b8a5933822ff68b1544  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/check_cc93_a2.py
+e408e4c2aa3d3de587ce2445570bce9320516776cd5aae30ec46c749f1c90aee  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/checkrepro_a2.py
+17e68b133a64ff92dcfec723631b7583243a124c9c698f6cbc6ad4f0650be0cb  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/decl93_a2.py
+d0694fcc684832724f09796c87965fb735c10729784c558d5bd707501f8c50aa  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/gate_a2.py
+17f66120b9b63f452a427532d74d28e2698769b2a1c60449a86e0c8abae76721  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/harness.py
+a9e5d8f74609fc141098bd00e55d7e209ad92c75bfce99eebfb0ca7be6739d7b  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/kept_a2.py
+4b3940647dbd67bf668e1e6e7e3374a4c135cf841145b2d9dba62fdd6638ecdb  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/launch_07d.py
+93d69d69efec195e9ae97482c0f622caaf1ac974a6a7de64cf6f5c03d72aead5  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/leaf_a2.py
+39893a902da5307ca6144db81892b197c4dad8da718da1bcbfacffcef427c9b3  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/leafcc_07d.py
+f365923ca8c5665e10d25a75069556acb2c8f9d4c6f6cfe6f01963e2ebe904b1  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/leafref_v4.py
+a0984918c3b8d5ba6308c6baf2e9b3deb8a26cc701c85854b00029cac8b4f9db  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/make_variants_a2.py
+183b5ba4550d738e898d403e976412e1ceb459397cacab00c4883202d27713da  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/midjump_a2.py
+e7cf222d08c69ede2478794362d863d778b103c95cf4985efb3b1c2e77f94e63  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/new_band_a2.py
+5516d348c131e7075325f18e30efebe2684a9cb5ceff78a2563cdac482d836dc  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/probe_v4_cost.py
+748e3f952bdee8df77fd324cbe051deeeb3e020080a3159daede3b7be919f495  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/projection_a2.py
+3b07b185c62adffa1155e6f7aa57822f7ac9364477e1c599254eeaa79b9bfaa0  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/prov.py
+95cd02e909d925d226393125051d19c749f5e47a0daeabe5bc3f5ee1533a1190  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/replay_07d.py
+4fda4c339239c65bf2299ceba20bd63c757eac0a345bd2b3cb7e21277c6bce9b  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/replay_a2.py
+47dd660b7f4d590db32c723474a3108c5e12536004f5074d097cc51c4bc85bc1  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/rescore_ref2_a2.py
+2df4fbd7aab119a6cf47e53f639b5b27f4d7155b3a8308506304496288105483  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/run_07d.py
+ed39b694b78b7b76b68724f20f92e0020211e6995a0c285af3c38bad00aa0db1  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/run_leaves_a2.py
+890459a24a6f4c731d9b88cc6ede4d1ad43ec88b84a2b71907c0a387a3e66df9  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/run_replays_a2.py
+8f61f20cc57662f1199486b474cd93e57d958890175572aa804933244a4ca7be  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/score_a2.py
+e1700990e33678f9b6c89e02df1513d9d7e34b662f46321fbbe1d696293c71cc  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/second_ref_a2.py
+669f70c053d90c598427d3c0d926c2b79ddb39960edb905b5559e5c7eef18a1e  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/strata_k_a2.py
+3e6f64886e10dbc494a0a1d57166ff7343aa8122a5fc1ce952a892df9b78ecb8  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/tables_a2.py
+7fa1e9a8161e9d649561752baea5dce35f264a3bbfb3fe6d31405738cf38cc89  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/unknown_knots_a2.py
+1cb49a13b22a25395d524b870344c39b7719f183ea35bf695637113bd42e607f  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/variant_loader.py
+9e06a3a62f6c424d3fe0f01200c92e012397a7d3ddd6e588607a2f68750b48e9  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/scripts/verify_repro_a2.py
+e72ee0e46a83df96284e7e0240452da09a87b74f47a8bbef12cd3e751320dd93  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/check_b_region.py
+71cfb3fde5f1c92930d66372c86e2152e2fc01736c60d336b9ae1fc82e19a817  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/dissect_b.py
+448afc8c26219fb7a8436dc2c613e898a675b700d349a54413e2e94ec9464ec0  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/edge_vp_add.py
+95800798f2eaa411d74cdab4ca1a13b3bd72d607974bb1e34f49d5ba5dfe5799  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/kept_add.py
+4b3940647dbd67bf668e1e6e7e3374a4c135cf841145b2d9dba62fdd6638ecdb  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/launch_07d.py
+e782904be35f27f1eb4d0b993dadbd7053263f88197e14a9aa32009f973fb3c0  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/probe_cost_add.py
+7b7bda4ff446d647f1724279ed22db40812e9802b5fdb2fb67bbd8b6058cd209  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/quarter_b.py
+519493bec594b28a3f163bc150ba7bc90b10990fe611c6825f49d69ee11aabdc  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/ref48_add.py
+2df4fbd7aab119a6cf47e53f639b5b27f4d7155b3a8308506304496288105483  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/run_07d.py
+ed25cf8518084559f7e8675c95e3f2853294c4b439f2aa19558842ba0b8a021b  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/score_add.py
+587510efcd15dcc1a7e5ebf388729da46339210bf931499f922b14ba60addf87  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/select_add.py
+4bd9408322d8e892034054508af00acb2a16931fe4805c37a63c83dfd664dcba  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/smooth_add.py
+3ea7583e4d01d578aebf6eca6ed31df21ddfac45acf9933597e95796cd81031b  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement-a2/addendum/scripts/supp_score_add.py
+a312ab63ca0d5d6c37e7f83032ce6f4431d188dfd32b791a9600e70f9fe54524  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/worker.py
+c284354e5d5b01e1946a205657c2c13115e655d03d2259397618e37c7b50d644  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/prov.py
+80fe7b61edcb5caebcc746c6f55f130782bdb07f3cf430ef54982f1ecec89212  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/final/scripts/newly_unconverged.py
+worktree HEAD 80804e750add041405155ffda31b1d5bb7fa4346
+worktree status --short --ignored: []
+main HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff branch handover-remedial
+main status --short: []
+# ----
+# end 2026-11-30T11:16:06Z
+# exit 0

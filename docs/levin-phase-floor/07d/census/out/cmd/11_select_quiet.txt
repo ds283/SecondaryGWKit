@@ -1,0 +1,17 @@
+$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/select_quiet_07d.py state/z0_quiet_candidates.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:58:07Z
+# ----
+# levin-phase-floor 07d: Gate Z0 (3), candidates for the unit where the change does not act, from 07c's census
+# written 2026-11-25T09:58:07Z on mps026298.phys.susx.ac.uk
+# script select_quiet_07d.py sha256 e9fa47c8300ea860a947ca840b20a2db11c474ef1f432f4131b05bdaa5583ceb
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/index_07c.json sha256 6746d80330096cfd555441751c39a5ecadab8c52160bb10186e089d7a91cae4a
+07c census units done 18560; pre-filtered 0; candidates 0
+quiet unit None
+wrote state/z0_quiet_candidates.json sha256 bda3e3b2520bf81dafe04af476a60d375b1db9815d61b651bec009e5e8198b50
+# ----
+# end 2026-11-25T09:58:32Z
+# exit 1

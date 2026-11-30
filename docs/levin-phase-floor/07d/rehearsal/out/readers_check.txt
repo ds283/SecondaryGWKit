@@ -1,0 +1,50 @@
+# host: mps026298.phys.susx.ac.uk
+# start: 2026-11-25T09:37:56Z
+# cwd: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# command:
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-07d/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+cd $M
+echo "== R33 store before and after the readers"; { shasum -a 256 var/datastores/levin-phase-floor-07d-r33.sqlite var/datastores/levin-phase-floor-07d-r33-shard000?.sqlite; ls -la var/datastores | grep 07d-r33; } > $Z/state/r33_store_sha256_after_reads.txt; cmp $Z/state/r33_store_sha256_before_reads.txt $Z/state/r33_store_sha256_after_reads.txt && echo "R33 identical before and after the readers (hashes, sizes, mtimes; no journal)"
+echo "== R33 against its after-build hashes"; shasum -a 256 var/datastores/levin-phase-floor-07d-r33.sqlite var/datastores/levin-phase-floor-07d-r33-shard000?.sqlite | cmp - $Z/state/r33_store_sha256_after_build.txt && echo "R33 unchanged since its build"
+echo "== exits"; grep -c "^exit 0;" $Z/out/readers.txt; grep -c "identical before and after" $Z/out/readers.txt
+echo "== Traceback in reader logs"; grep -c Traceback $Z/extract/*.log
+echo "== warnings in reader logs"; grep -ihE "warn" $Z/extract/*.log | sed 's/\x1b\[[0-9;]*m//g' | cut -c1-160 | sort | uniq -c | head
+echo "== extract"; du -sh $Z/extract; find $Z/extract -type f | wc -l; find $Z/extract -type f -size +2M | head; echo "(end big)"
+echo "== worktree"; git -C $W --no-optional-locks status --short --ignored; echo "(end)"; command find $W -newer $Z/state/readers_marker -not -path "*/.git/*" | head; echo "(end newer)"
+echo "== Ray processes (any)"; ps -Ao pid,command | grep -iE "ray::|raylet|gcs_server" | grep -v grep | cut -c1-160; echo "(end)"
+# output:
+== R33 store before and after the readers
+R33 identical before and after the readers (hashes, sizes, mtimes; no journal)
+== R33 against its after-build hashes
+R33 unchanged since its build
+== exits
+6
+6
+== Traceback in reader logs
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_GkSource_data.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_GkWKB_data.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_Gk_data.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_QuadSourceIntegral_data.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_TkWKB_data.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract/extract_tensor_source_data.log:0
+== warnings in reader logs
+      6 !! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+      1 (plot_Gk pid=76070) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_common.py:476: UserWarning: Data has no positive values, and therefore can
+      1 (plot_Gk pid=76070) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_common.py:477: UserWarning: No artists with labels found to put in legend.
+      1 (plot_Gk pid=76071) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_common.py:476: UserWarning: Data has no positive values, and therefore can
+      1 (plot_Gk pid=76071) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_common.py:477: UserWarning: No artists with labels found to put in legend.
+      1 (plot_Gk pid=76072) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_common.py:476: UserWarning: Data has no positive values, and therefore can
+      1 (plot_Gk pid=76072) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_common.py:477: UserWarning: No artists with labels found to put in legend.
+      1 (plot_Gk pid=76219) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_GkSource_data.py:671: MatplotlibDeprecationWarning: The x parameter as flo
+      1 (plot_Gk pid=76254) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_GkSource_data.py:671: MatplotlibDeprecationWarning: The x parameter as flo
+== extract
+175M	/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/extract
+3118
+(end big)
+== worktree
+(end)
+(end newer)
+== Ray processes (any)
+(end)
+# exit: 0
+# end: 2026-11-25T09:37:58Z

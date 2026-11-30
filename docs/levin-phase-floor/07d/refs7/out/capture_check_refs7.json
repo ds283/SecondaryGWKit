@@ -1,0 +1,344 @@
+{
+ "header": [
+  "# levin-phase-floor 07d refs7: the captures checked against 07d's census",
+  "# written 2026-11-26T13:25:17Z on mps026298.phys.susx.ac.uk",
+  "# script check_capture_refs7.py sha256 69c906ee44c3a099272e393c4f6ae39abd946aaa84ecaaabd7cc19a2607a7a27",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/capture_refs7.json sha256 fb7db44aa0f3c2cc4d712952450f7a3bb67fdc1c216474bffe0d6c7841394964",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/out/census_calls_refs7.json sha256 3f40a3ca3160d326f8f513346b5e6586e16e2fe21f02d745ffb33e129201caa8"
+ ],
+ "all_check": true,
+ "ray_initialized": false,
+ "rows": [
+  {
+   "sid": "h-1e-7-0-12977|g3",
+   "unit": "h-1e-7-0-12977",
+   "index": 3,
+   "captured": {
+    "value": "-0x1.8dff508d83ed0p-79",
+    "abserr": "0x1.eae4048e0b65bp-103",
+    "converged": true,
+    "num_regions": 132,
+    "max_depth": 14,
+    "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=914.24, z in (1.709e+09, 914.24), regime Gqr, group G+q+r",
+    "x_span": [
+     "0x1.b46d8b2f5c086p+2",
+     "0x1.54258b68e15fbp+4"
+    ]
+   },
+   "census_07d": {
+    "value": "-0x1.8dff508d83ed0p-79",
+    "abserr": "0x1.eae4048e0b65bp-103",
+    "converged": true,
+    "num_regions": 132,
+    "max_depth": 14,
+    "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=914.24, z in (1.709e+09, 914.24), regime Gqr, group G+q+r",
+    "x_span": [
+     "0x1.b46d8b2f5c086p+2",
+     "0x1.54258b68e15fbp+4"
+    ]
+   },
+   "equal": {
+    "value": true,
+    "abserr": true,
+    "converged": true,
+    "num_regions": true,
+    "max_depth": true,
+    "notify_label": true,
+    "x_span": true
+   },
+   "route_of": "B",
+   "kw_rtol": 1e-07,
+   "kw_atol": 1.1829716888556237e-33,
+   "blob_bytes": 1339081,
+   "blob_sha256": "7d93ac4a42d656949a1ca6d751ce5af81fb7d55ff2818f14558ac6aeee398cbe",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/inputs_C00.pkl",
+   "offset": 0,
+   "length": 1339081,
+   "check": true
+  },
+  {
+   "sid": "h-1e-8-0-12591|g5",
+   "unit": "h-1e-8-0-12591",
+   "index": 5,
+   "captured": {
+    "value": "-0x1.9bf5253dfb17cp-77",
+    "abserr": "0x1.eeb8161fb8f0cp-104",
+    "converged": true,
+    "num_regions": 52,
+    "max_depth": 10,
+    "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r",
+    "x_span": [
+     "0x1.07dd58248ea21p+4",
+     "0x1.54258b68e15fbp+4"
+    ]
+   },
+   "census_07d": {
+    "value": "-0x1.9bf5253dfb17cp-77",
+    "abserr": "0x1.eeb8161fb8f0cp-104",
+    "converged": true,
+    "num_regions": 52,
+    "max_depth": 10,
+    "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r",
+    "x_span": [
+     "0x1.07dd58248ea21p+4",
+     "0x1.54258b68e15fbp+4"
+    ]
+   },
+   "equal": {
+    "value": true,
+    "abserr": true,
+    "converged": true,
+    "num_regions": true,
+    "max_depth": true,
+    "notify_label": true,
+    "x_span": true
+   },
+   "route_of": "B",
+   "kw_rtol": 1e-08,
+   "kw_atol": 5.718231981223803e-34,
+   "blob_bytes": 1305285,
+   "blob_sha256": "e3acaae786ce886a774f5d87d93753c60ce849ea1779421d2e0a8c5e98f65091",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/inputs_C00.pkl",
+   "offset": 1339081,
+   "length": 1305285,
+   "check": true
+  },
+  {
+   "sid": "h-1e-8-0-33699|g4",
+   "unit": "h-1e-8-0-33699",
+   "index": 4,
+   "captured": {
+    "value": "0x1.1e50e307abecfp-85",
+    "abserr": "0x1.378e5290e784ep-111",
+    "converged": true,
+    "num_regions": 15,
+    "max_depth": 5,
+    "notify_label": "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1.2098e+09, z in (5.2861e+10, 1.2098e+09), regime Gqr, group G-q-r",
+    "x_span": [
+     "0x1.4e9e7523981afp+4",
+     "0x1.8b0e134cd0b2cp+4"
+    ]
+   },
+   "census_07d": {
+    "value": "0x1.1e50e307abecfp-85",
+    "abserr": "0x1.378e5290e784ep-111",
+    "converged": true,
+    "num_regions": 15,
+    "max_depth": 5,
+    "notify_label": "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1.2098e+09, z in (5.2861e+10, 1.2098e+09), regime Gqr, group G-q-r",
+    "x_span": [
+     "0x1.4e9e7523981afp+4",
+     "0x1.8b0e134cd0b2cp+4"
+    ]
+   },
+   "equal": {
+    "value": true,
+    "abserr": true,
+    "converged": true,
+    "num_regions": true,
+    "max_depth": true,
+    "notify_label": true,
+    "x_span": true
+   },
+   "route_of": "B",
+   "kw_rtol": 1e-08,
+   "kw_atol": 5.750350630195887e-34,
+   "blob_bytes": 1311401,
+   "blob_sha256": "1868b0286875fcc25190ffc813d442473d28cfc6ff6a0cd3b05f889803d70cea",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/inputs_C00.pkl",
+   "offset": 2644366,
+   "length": 1311401,
+   "check": true
+  },
+  {
+   "sid": "h-1e-8-0-33853|g4",
+   "unit": "h-1e-8-0-33853",
+   "index": 4,
+   "captured": {
+    "value": "-0x1.bdb2b2bfdf4b6p-81",
+    "abserr": "0x1.06a6579589f22p-107",
+    "converged": true,
+    "num_regions": 16,
+    "max_depth": 6,
+    "notify_label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r",
+    "x_span": [
+     "0x1.34160a3e0d67fp+4",
+     "0x1.6692804ff16adp+4"
+    ]
+   },
+   "census_07d": {
+    "value": "-0x1.bdb2b2bfdf4b6p-81",
+    "abserr": "0x1.06a6579589f22p-107",
+    "converged": true,
+    "num_regions": 16,
+    "max_depth": 6,
+    "notify_label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r",
+    "x_span": [
+     "0x1.34160a3e0d67fp+4",
+     "0x1.6692804ff16adp+4"
+    ]
+   },
+   "equal": {
+    "value": true,
+    "abserr": true,
+    "converged": true,
+    "num_regions": true,
+    "max_depth": true,
+    "notify_label": true,
+    "x_span": true
+   },
+   "route_of": "B",
+   "kw_rtol": 1e-08,
+   "kw_atol": 4.363057320142753e-34,
+   "blob_bytes": 1294738,
+   "blob_sha256": "8aa98ffc61d08253c97f1391ba6ac53082025944e600b92f5e191146f3c4ff78",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C00/inputs_C00.pkl",
+   "offset": 3955767,
+   "length": 1294738,
+   "check": true
+  },
+  {
+   "sid": "h-1e-8-3-13905|g2",
+   "unit": "h-1e-8-3-13905",
+   "index": 2,
+   "captured": {
+    "value": "0x1.e887e6f9a3260p-74",
+    "abserr": "0x1.be5096fecf417p-101",
+    "converged": true,
+    "num_regions": 67,
+    "max_depth": 11,
+    "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G+q-r",
+    "x_span": [
+     "0x1.3905436163bcep+2",
+     "0x1.54258b68e15fbp+4"
+    ]
+   },
+   "census_07d": {
+    "value": "0x1.e887e6f9a3260p-74",
+    "abserr": "0x1.be5096fecf417p-101",
+    "converged": true,
+    "num_regions": 67,
+    "max_depth": 11,
+    "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G+q-r",
+    "x_span": [
+     "0x1.3905436163bcep+2",
+     "0x1.54258b68e15fbp+4"
+    ]
+   },
+   "equal": {
+    "value": true,
+    "abserr": true,
+    "converged": true,
+    "num_regions": true,
+    "max_depth": true,
+    "notify_label": true,
+    "x_span": true
+   },
+   "route_of": "B",
+   "kw_rtol": 1e-08,
+   "kw_atol": 1.2612450844872956e-33,
+   "blob_bytes": 1345271,
+   "blob_sha256": "512c44258c54a6ba00c61787363651608007ac380ed8b546d3cc8231abebb9b3",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C01/inputs_C01.pkl",
+   "offset": 0,
+   "length": 1345271,
+   "check": true
+  },
+  {
+   "sid": "h-1e-8-3-13905|g3",
+   "unit": "h-1e-8-3-13905",
+   "index": 3,
+   "captured": {
+    "value": "0x1.e887e6f9a3260p-74",
+    "abserr": "0x1.be5096fecf417p-101",
+    "converged": true,
+    "num_regions": 67,
+    "max_depth": 11,
+    "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G-q+r",
+    "x_span": [
+     "0x1.3905436163bcep+2",
+     "0x1.54258b68e15fbp+4"
+    ]
+   },
+   "census_07d": {
+    "value": "0x1.e887e6f9a3260p-74",
+    "abserr": "0x1.be5096fecf417p-101",
+    "converged": true,
+    "num_regions": 67,
+    "max_depth": 11,
+    "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=132.08, z in (1.709e+09, 132.08), regime Gqr, group G-q+r",
+    "x_span": [
+     "0x1.3905436163bcep+2",
+     "0x1.54258b68e15fbp+4"
+    ]
+   },
+   "equal": {
+    "value": true,
+    "abserr": true,
+    "converged": true,
+    "num_regions": true,
+    "max_depth": true,
+    "notify_label": true,
+    "x_span": true
+   },
+   "route_of": "B",
+   "kw_rtol": 1e-08,
+   "kw_atol": 1.2612450844872956e-33,
+   "blob_bytes": 1345271,
+   "blob_sha256": "14368c396b1f7d931a8a811cef3e9566902d399c2c8dd8689a3e2a68123ec2e5",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C01/inputs_C01.pkl",
+   "offset": 1345271,
+   "length": 1345271,
+   "check": true
+  },
+  {
+   "sid": "h-1e-8-3-37337|g1",
+   "unit": "h-1e-8-3-37337",
+   "index": 1,
+   "captured": {
+    "value": "0x1.9bfd3733c44bcp-84",
+    "abserr": "0x1.42727ca32dfedp-110",
+    "converged": true,
+    "num_regions": 55,
+    "max_depth": 10,
+    "notify_label": "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q+r",
+    "x_span": [
+     "0x1.c6197fac4837bp+2",
+     "0x1.8b0e134cd0b2cp+4"
+    ]
+   },
+   "census_07d": {
+    "value": "0x1.9bfd3733c44bcp-84",
+    "abserr": "0x1.42727ca32dfedp-110",
+    "converged": true,
+    "num_regions": 55,
+    "max_depth": 10,
+    "notify_label": "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q+r",
+    "x_span": [
+     "0x1.c6197fac4837bp+2",
+     "0x1.8b0e134cd0b2cp+4"
+    ]
+   },
+   "equal": {
+    "value": true,
+    "abserr": true,
+    "converged": true,
+    "num_regions": true,
+    "max_depth": true,
+    "notify_label": true,
+    "x_span": true
+   },
+   "route_of": "B",
+   "kw_rtol": 1e-08,
+   "kw_atol": 1.4546552623835125e-33,
+   "blob_bytes": 1351684,
+   "blob_sha256": "a34a316d75865e5d5f9e4800e1d259eb4e1b0e082d3aac39edda8bc2722b0f48",
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/state/capture/C01/inputs_C01.pkl",
+   "offset": 2690542,
+   "length": 1351684,
+   "check": true
+  }
+ ]
+}

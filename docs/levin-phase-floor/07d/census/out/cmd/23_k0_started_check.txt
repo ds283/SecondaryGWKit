@@ -1,0 +1,36 @@
+$ sh -c cat\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-k0-20261125T100420/status.json\;\ echo\;\ ls\ -la\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-k0-20261125T100420\;\ ps\ -o\ pid\,ppid\,etime\,command\ -p\ 80345\;\ pgrep\ -P\ 80345\;\ ls\ out/cmd/k0\;\ tail\ -3\ out/cmd/k0/41_k0_run_parent.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:04:23Z
+# ----
+{
+  "exit_code": null,
+  "heartbeat": "2026-11-25T10:04:20+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 80350,
+  "stage": "41_k0_run_parent started",
+  "state": "running",
+  "units_done": 0,
+  "units_total": 11
+}
+
+total 12
+drwxr-xr-x   6 ds283 staff  192 Nov 25 10:04 .
+drwxr-xr-x 151 ds283 staff 4832 Nov 25 10:04 ..
+-rw-r--r--   1 ds283 staff 4690 Nov 25 10:04 manifest.json
+-rw-r--r--   1 ds283 staff  283 Nov 25 10:04 status.json
+-rw-r--r--   1 ds283 staff    0 Nov 25 10:04 stderr.log
+-rw-r--r--   1 ds283 staff    0 Nov 25 10:04 stdout.log
+  PID  PPID ELAPSED COMMAND
+80345     1   00:03 sh -c /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/run_06j.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-k0-20261125T100420 --plan /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/plan_k0.json; exit $?
+80350
+41_k0_run_parent.txt
+parent-1e-7-k1_301: pid 80362 (3 units)
+parent-1e-7-k2_2: pid 80363 (4 units)
+parent-1e-7-k2_302: pid 80364 (6 units)
+# ----
+# end 2026-11-25T10:04:24Z
+# exit 0

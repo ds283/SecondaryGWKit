@@ -1,0 +1,9 @@
+untouched row (100000.0, 100000.0, 100000.0, 1752542211.3413053)
+  R32 store -0x1.4412cacca8d4dp-37 0x1.eb9ad6bbdb4a6p-61 | R33 store -0x1.4412cacca8d4dp-37 0x1.eb9ad6bbdb4a6p-61 | 07a committed R30 -0x1.4412cacca8d4dp-37 0x1.eb9ad6bbdb4a6p-61
+  all three equal in hex: True
+most-moved row (largest S3 ratio) (1000000.0, 100000.0, 1000000.0, 2284.251956909201)
+  R32 store 0x1.13f1e5527d61cp-67 0x1.2d545d00aac1cp-90 | 07c committed R32 0x1.13f1e5527d61cp-67 0x1.2d545d00aac1cp-90 equal: True
+  R33 store 0x1.13f1e5288db07p-67 0x1.0b645012ade80p-90 | 07d table R33 0x1.13f1e5288db07p-67 0x1.0b645012ade80p-90 equal: True
+  |dT|/e32 exact 0.06958544249004148 agent 0.06958544249004148 equal True
+  |dT|/e33 exact 0.07841731119201796 agent 0.07841731119201796 equal True
+  |dT|/(e32+e33) exact 0.03686893089771816 agent 0.03686893089771816 equal True

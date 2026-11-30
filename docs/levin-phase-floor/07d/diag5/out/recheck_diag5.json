@@ -1,0 +1,937 @@
+{
+ "script_sha256": "71904ce829d569b1538c3fd8c3c894c9b1e219b5f647578c9bbde97b92aa5a6b",
+ "all_equal": true,
+ "n": 29,
+ "n_equal": 29,
+ "rows": [
+  {
+   "id": "07c|h-1e-7-0-12977|g3|L002",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-7-0-12977_g3_L002.json",
+   "first_sha256": "b0c003b377e0e2adfbc4ecd710a6ff985fe4f51ba2eea6ed72138f488b41dc63",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-7-0-12977_g3_L002.json",
+   "recheck_sha256": "3fd1c343df15e59976f52dfd11ee94446a8ee7b0c15984cc60ab0c687da47589",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.8aa91d8fe56c1p-86",
+    "eps_ref": "0x1.9fa33ea55c3c2p-76",
+    "sigma_hat": "0x1.e1ccf3504e5fap-72",
+    "v4": [
+     "-0x1.8aa91d8fe56c1p-86",
+     "0x1.9fa33ea55c3c2p-76",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.8aa91d8fe56c1p-86",
+    "eps_ref": "0x1.9fa33ea55c3c2p-76",
+    "sigma_hat": "0x1.e1ccf3504e5fap-72",
+    "v4": [
+     "-0x1.8aa91d8fe56c1p-86",
+     "0x1.9fa33ea55c3c2p-76",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-7-0-12977|g3|L003",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-7-0-12977_g3_L003.json",
+   "first_sha256": "b7738917202124a6e5a0445a9f1082ba38c78e3affb5bc9c17bf6d835a3457e2",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-7-0-12977_g3_L003.json",
+   "recheck_sha256": "1cfd392000f93a14b7951f2da0862c8cafbadd53effbe4e11060dee9f41f73a5",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.b8bd55400248ap-81",
+    "eps_ref": "0x1.e193b09de9e48p-76",
+    "sigma_hat": "0x1.1a97278c07e69p-71",
+    "v4": [
+     "-0x1.b8bd55400248ap-81",
+     "0x1.e193b09de9e48p-76",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.b8bd55400248ap-81",
+    "eps_ref": "0x1.e193b09de9e48p-76",
+    "sigma_hat": "0x1.1a97278c07e69p-71",
+    "v4": [
+     "-0x1.b8bd55400248ap-81",
+     "0x1.e193b09de9e48p-76",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-7-0-12977|g3|L033",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-7-0-12977_g3_L033.json",
+   "first_sha256": "6795fed00872db42dcb64dc05b735b107df6a921d279c2caaffc7f12deba781f",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-7-0-12977_g3_L033.json",
+   "recheck_sha256": "453b175c8e12785e7b68dd4c6e894665c73a75ea69237e618e0a65d7d44ba8c6",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.066e32c284931p-84",
+    "eps_ref": "0x1.8e2193f32683ap-79",
+    "sigma_hat": "0x1.11aa851e0a521p-71",
+    "v4": [
+     "0x1.066e32c284931p-84",
+     "0x1.8e2193f32683ap-79",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.066e32c284931p-84",
+    "eps_ref": "0x1.8e2193f32683ap-79",
+    "sigma_hat": "0x1.11aa851e0a521p-71",
+    "v4": [
+     "0x1.066e32c284931p-84",
+     "0x1.8e2193f32683ap-79",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-0-12591|g5|L026",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-0-12591_g5_L026.json",
+   "first_sha256": "77cb58fc119b40ae1de7622a404baa81febf379164d4705801da25fec52dc934",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-0-12591_g5_L026.json",
+   "recheck_sha256": "1ccf413013bc99b34f731413d75855eb2136d4a92355086516bd1b9cddb79f33",
+   "rule": "ref48",
+   "key_first": {
+    "rule": "ref48",
+    "ref": "0x1.63cd0aaf216ebp-86",
+    "eps_ref": "0x1.0677dcaf61214p-119",
+    "sigma_hat": "0x1.6dec544b42cd2p-109",
+    "v4": [
+     "0x1.63cd0aaf165d6p-86",
+     "0x1.20f0ad3c2bb2ep-114",
+     false
+    ],
+    "ref48": [
+     1024,
+     "0x1.63cd0aaf216ebp-86",
+     "0x1.0677dcaf61214p-119"
+    ]
+   },
+   "key_recheck": {
+    "rule": "ref48",
+    "ref": "0x1.63cd0aaf216ebp-86",
+    "eps_ref": "0x1.0677dcaf61214p-119",
+    "sigma_hat": "0x1.6dec544b42cd2p-109",
+    "v4": [
+     "0x1.63cd0aaf165d6p-86",
+     "0x1.20f0ad3c2bb2ep-114",
+     false
+    ],
+    "ref48": [
+     1024,
+     "0x1.63cd0aaf216ebp-86",
+     "0x1.0677dcaf61214p-119"
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-0-33699|g4|L000",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-0-33699_g4_L000.json",
+   "first_sha256": "1d00531e8593a323a165dd7d35b8082d8ae0894afd37e6c69d8a9f1ba5ad5d67",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-0-33699_g4_L000.json",
+   "recheck_sha256": "d72b200b7d1f6f2f816c6cb6b1217ea31e051ddf670c45476d6bac096e21cb1e",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.1af9c7651ee51p-89",
+    "eps_ref": "0x1.7d77edec65121p-124",
+    "sigma_hat": "0x1.66243d4a1dd6fp-119",
+    "v4": [
+     "0x1.1af9c7651ee51p-89",
+     "0x1.7d77edec65121p-124",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.1af9c7651ee51p-89",
+    "eps_ref": "0x1.7d77edec65121p-124",
+    "sigma_hat": "0x1.66243d4a1dd6fp-119",
+    "v4": [
+     "0x1.1af9c7651ee51p-89",
+     "0x1.7d77edec65121p-124",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-13905|g2|L001",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-13905_g2_L001.json",
+   "first_sha256": "910dcee378c266a4a64451f1ef9d9d706bf7f2f2a5030bb9bd0d81f39c865244",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-13905_g2_L001.json",
+   "recheck_sha256": "8465356c659a42af2cbfa76d88bba568195a0f7bd9ca266e4a96cd5c80d0fc55",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.567157313b2e2p-77",
+    "eps_ref": "0x1.479df40b35ed4p-73",
+    "sigma_hat": "0x1.3fe55e03c54f9p-69",
+    "v4": [
+     "-0x1.567157313b2e2p-77",
+     "0x1.479df40b35ed4p-73",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.567157313b2e2p-77",
+    "eps_ref": "0x1.479df40b35ed4p-73",
+    "sigma_hat": "0x1.3fe55e03c54f9p-69",
+    "v4": [
+     "-0x1.567157313b2e2p-77",
+     "0x1.479df40b35ed4p-73",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-13905|g2|L007",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-13905_g2_L007.json",
+   "first_sha256": "81d2588e6e83a1ca199cde72d0c3a92d689adc2d4e10bdb7eb6a16e10e1adc68",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-13905_g2_L007.json",
+   "recheck_sha256": "883c550854b97e9d288264af6ebea7a6b48af9d27d2742c0319dc2736f4fc7df",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.0d669fb4d9b90p-84",
+    "eps_ref": "0x1.a4073438c23c1p-75",
+    "sigma_hat": "0x1.7ef7a9479d681p-68",
+    "v4": [
+     "0x1.0d669fb4d9b90p-84",
+     "0x1.a4073438c23c1p-75",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.0d669fb4d9b90p-84",
+    "eps_ref": "0x1.a4073438c23c1p-75",
+    "sigma_hat": "0x1.7ef7a9479d681p-68",
+    "v4": [
+     "0x1.0d669fb4d9b90p-84",
+     "0x1.a4073438c23c1p-75",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-13905|g2|L008",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-13905_g2_L008.json",
+   "first_sha256": "cc69c55ca9d90d2434e0e2cf37dd848a282d7ad7c56fe680edfee75966deaa9a",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-13905_g2_L008.json",
+   "recheck_sha256": "1214e1b2a7d0abf2c0e313ba9e7bad4299f8ccde9b0969bd613a27225a04fd22",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.25135f63cb086p-81",
+    "eps_ref": "0x1.3e1d5dfdbcbb9p-75",
+    "sigma_hat": "0x1.99fa78b7c199dp-68",
+    "v4": [
+     "-0x1.25135f63cb086p-81",
+     "0x1.3e1d5dfdbcbb9p-75",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.25135f63cb086p-81",
+    "eps_ref": "0x1.3e1d5dfdbcbb9p-75",
+    "sigma_hat": "0x1.99fa78b7c199dp-68",
+    "v4": [
+     "-0x1.25135f63cb086p-81",
+     "0x1.3e1d5dfdbcbb9p-75",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-13905|g2|L011",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-13905_g2_L011.json",
+   "first_sha256": "12defe32cdeaa9c6b2d5cc60ea830c7b0a0df6028bb1e48c55c32b6771fd0650",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-13905_g2_L011.json",
+   "recheck_sha256": "808c5f85b525146ae1531414d17b2bc21693db9b0a71d74748952b9606bc63ba",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.b9fd7ed3ee892p-81",
+    "eps_ref": "0x1.45fa39736dd06p-75",
+    "sigma_hat": "0x1.2809260be8846p-68",
+    "v4": [
+     "0x1.b9fd7ed3ee892p-81",
+     "0x1.45fa39736dd06p-75",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.b9fd7ed3ee892p-81",
+    "eps_ref": "0x1.45fa39736dd06p-75",
+    "sigma_hat": "0x1.2809260be8846p-68",
+    "v4": [
+     "0x1.b9fd7ed3ee892p-81",
+     "0x1.45fa39736dd06p-75",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-13905|g2|L022",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-13905_g2_L022.json",
+   "first_sha256": "6ce6622cdf2bd3e7974d636f59847669332d529e57997f0a47e5c04aa4073321",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-13905_g2_L022.json",
+   "recheck_sha256": "0798f27469c958ab4f1b17c5a72915f85ae1406a92f3deb055dfc6fb83667fb8",
+   "rule": "ref48",
+   "key_first": {
+    "rule": "ref48",
+    "ref": "0x1.d4562327b7b77p-76",
+    "eps_ref": "0x1.90a84c9a9a24bp-117",
+    "sigma_hat": "0x1.52961b426abdep-108",
+    "v4": [
+     "0x1.d4562327b93bfp-76",
+     "0x1.f708fd1524493p-112",
+     false
+    ],
+    "ref48": [
+     1024,
+     "0x1.d4562327b7b77p-76",
+     "0x1.90a84c9a9a24bp-117"
+    ]
+   },
+   "key_recheck": {
+    "rule": "ref48",
+    "ref": "0x1.d4562327b7b77p-76",
+    "eps_ref": "0x1.90a84c9a9a24bp-117",
+    "sigma_hat": "0x1.52961b426abdep-108",
+    "v4": [
+     "0x1.d4562327b93bfp-76",
+     "0x1.f708fd1524493p-112",
+     false
+    ],
+    "ref48": [
+     1024,
+     "0x1.d4562327b7b77p-76",
+     "0x1.90a84c9a9a24bp-117"
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-37337|g1|L001",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-37337_g1_L001.json",
+   "first_sha256": "1677b3020e2e6558c65fbe787af6ed4ffbd0e2a72afc0a267f86a7c486311e86",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-37337_g1_L001.json",
+   "recheck_sha256": "2bceb5f7860ac1831823a76bb398ac47d638f63844985905a077a665d77d2c43",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.ba89333e898fcp-88",
+    "eps_ref": "0x1.9f8b0431338acp-82",
+    "sigma_hat": "0x1.72619737c336fp-78",
+    "v4": [
+     "0x1.ba89333e898fcp-88",
+     "0x1.9f8b0431338acp-82",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.ba89333e898fcp-88",
+    "eps_ref": "0x1.9f8b0431338acp-82",
+    "sigma_hat": "0x1.72619737c336fp-78",
+    "v4": [
+     "0x1.ba89333e898fcp-88",
+     "0x1.9f8b0431338acp-82",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-37337|g1|L002",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-37337_g1_L002.json",
+   "first_sha256": "bb488ba65791580012a0ad703e0fc5f95445b982b42c87545d0a13a77c0b2a71",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-37337_g1_L002.json",
+   "recheck_sha256": "c0bf2b13546fe4578c9703489ec7b1ecc9f93f62c1cd7b40074c4f053008d2b4",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.90e4ff1570be5p-88",
+    "eps_ref": "0x1.b3308621a7c7ep-82",
+    "sigma_hat": "0x1.8b702db511a8dp-78",
+    "v4": [
+     "0x1.90e4ff1570be5p-88",
+     "0x1.b3308621a7c7ep-82",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.90e4ff1570be5p-88",
+    "eps_ref": "0x1.b3308621a7c7ep-82",
+    "sigma_hat": "0x1.8b702db511a8dp-78",
+    "v4": [
+     "0x1.90e4ff1570be5p-88",
+     "0x1.b3308621a7c7ep-82",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-37337|g1|L007",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-37337_g1_L007.json",
+   "first_sha256": "4437dc73e37391a790b1096adc5c8dafb979e2ea971218d235cd4a24a29b41b5",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-37337_g1_L007.json",
+   "recheck_sha256": "94a1d1678b7713638b2675010fbd86d304562d4a59f211738fdad70dd1a27f53",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.852b510b04c19p-92",
+    "eps_ref": "0x1.37f01a7625baep-83",
+    "sigma_hat": "0x1.a2467cc17b203p-78",
+    "v4": [
+     "-0x1.852b510b04c19p-92",
+     "0x1.37f01a7625baep-83",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.852b510b04c19p-92",
+    "eps_ref": "0x1.37f01a7625baep-83",
+    "sigma_hat": "0x1.a2467cc17b203p-78",
+    "v4": [
+     "-0x1.852b510b04c19p-92",
+     "0x1.37f01a7625baep-83",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-37337|g1|L013",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-37337_g1_L013.json",
+   "first_sha256": "49acd19af21f1d65644dd2e95290ef7bd408ee5498aab3fbf684bcdd5320ee21",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-37337_g1_L013.json",
+   "recheck_sha256": "860228f390e10d12bb0156c9268f66fd41ea3e49827539fed9724f9e818a1261",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.9d7a34bdeadacp-92",
+    "eps_ref": "0x1.a0026443f7dfdp-86",
+    "sigma_hat": "0x1.6e1cc019d2374p-78",
+    "v4": [
+     "-0x1.9d7a34bdeadacp-92",
+     "0x1.a0026443f7dfdp-86",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.9d7a34bdeadacp-92",
+    "eps_ref": "0x1.a0026443f7dfdp-86",
+    "sigma_hat": "0x1.6e1cc019d2374p-78",
+    "v4": [
+     "-0x1.9d7a34bdeadacp-92",
+     "0x1.a0026443f7dfdp-86",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07c|h-1e-8-3-37337|g1|L014",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07c/h-1e-8-3-37337_g1_L014.json",
+   "first_sha256": "e7333e3f714750a8603383a70759e6b3b02453d3fbcc27c8fe64c003befe6119",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07c/h-1e-8-3-37337_g1_L014.json",
+   "recheck_sha256": "5a977b9aa8b95af5ca51537477ecf4137a8ce7005706579b0eb3a8506f99af81",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.6490548c0458cp-90",
+    "eps_ref": "0x1.3970c10af9b2cp-85",
+    "sigma_hat": "0x1.85ad71af6da4bp-78",
+    "v4": [
+     "0x1.6490548c0458cp-90",
+     "0x1.3970c10af9b2cp-85",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.6490548c0458cp-90",
+    "eps_ref": "0x1.3970c10af9b2cp-85",
+    "sigma_hat": "0x1.85ad71af6da4bp-78",
+    "v4": [
+     "0x1.6490548c0458cp-90",
+     "0x1.3970c10af9b2cp-85",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-7-0-12977|g3|L000",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-7-0-12977_g3_L000.json",
+   "first_sha256": "756e11a2191b3ccdc0aec37af7123b7d36b9eceee9851cc5900c2471ebddd293",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-7-0-12977_g3_L000.json",
+   "recheck_sha256": "ba2672b66409dadbbde7cb6ba2221265d766d0e78d7b55bad1ceee09af4aae63",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.bc761e338aab9p-82",
+    "eps_ref": "0x1.af4ef6d633cf8p-77",
+    "sigma_hat": "0x1.ce69033c14cc8p-73",
+    "v4": [
+     "0x1.bc761e338aab9p-82",
+     "0x1.af4ef6d633cf8p-77",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.bc761e338aab9p-82",
+    "eps_ref": "0x1.af4ef6d633cf8p-77",
+    "sigma_hat": "0x1.ce69033c14cc8p-73",
+    "v4": [
+     "0x1.bc761e338aab9p-82",
+     "0x1.af4ef6d633cf8p-77",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-7-0-12977|g3|L002",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-7-0-12977_g3_L002.json",
+   "first_sha256": "75289bbf03a230714d5be45b138c14e3dfa0d2010e1f4eb9e4686c9453e855b5",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-7-0-12977_g3_L002.json",
+   "recheck_sha256": "a7d63cf102c0148177b1d600592723c1158a821c1c4810194dc69dfc2877f396",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.8aa91d8fe56c1p-86",
+    "eps_ref": "0x1.9fa33ea55c3c2p-76",
+    "sigma_hat": "0x1.e1ccf3504e5fap-72",
+    "v4": [
+     "-0x1.8aa91d8fe56c1p-86",
+     "0x1.9fa33ea55c3c2p-76",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.8aa91d8fe56c1p-86",
+    "eps_ref": "0x1.9fa33ea55c3c2p-76",
+    "sigma_hat": "0x1.e1ccf3504e5fap-72",
+    "v4": [
+     "-0x1.8aa91d8fe56c1p-86",
+     "0x1.9fa33ea55c3c2p-76",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-7-0-12977|g3|L033",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-7-0-12977_g3_L033.json",
+   "first_sha256": "6f3128853712b404c74fcc4a1b61c94258a437ee3b3694c33231dabb1e78d077",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-7-0-12977_g3_L033.json",
+   "recheck_sha256": "354b4941873a81cfc7c70fba55ed16062f50ec860a856220ef516c952e2621bf",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.066e32c284931p-84",
+    "eps_ref": "0x1.8e2193f32683ap-79",
+    "sigma_hat": "0x1.11aa851e0a521p-71",
+    "v4": [
+     "0x1.066e32c284931p-84",
+     "0x1.8e2193f32683ap-79",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.066e32c284931p-84",
+    "eps_ref": "0x1.8e2193f32683ap-79",
+    "sigma_hat": "0x1.11aa851e0a521p-71",
+    "v4": [
+     "0x1.066e32c284931p-84",
+     "0x1.8e2193f32683ap-79",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-0-12591|g5|L016",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-0-12591_g5_L016.json",
+   "first_sha256": "0602f7c554729a79eff636767e76e6e49187d3bb57ae5c9cb981ddbd6fd8cb7f",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-0-12591_g5_L016.json",
+   "recheck_sha256": "6005ff5a3ce6ed83d58aef083e040c6d15102bea28d687f26b73515b7c7dfa31",
+   "rule": "ref48",
+   "key_first": {
+    "rule": "ref48",
+    "ref": "0x1.63cd0aaf216ebp-86",
+    "eps_ref": "0x1.0677dcaf61214p-119",
+    "sigma_hat": "0x1.6dec544b42cd2p-109",
+    "v4": [
+     "0x1.63cd0aaf165d6p-86",
+     "0x1.20f0ad3c2bb2ep-114",
+     false
+    ],
+    "ref48": [
+     1024,
+     "0x1.63cd0aaf216ebp-86",
+     "0x1.0677dcaf61214p-119"
+    ]
+   },
+   "key_recheck": {
+    "rule": "ref48",
+    "ref": "0x1.63cd0aaf216ebp-86",
+    "eps_ref": "0x1.0677dcaf61214p-119",
+    "sigma_hat": "0x1.6dec544b42cd2p-109",
+    "v4": [
+     "0x1.63cd0aaf165d6p-86",
+     "0x1.20f0ad3c2bb2ep-114",
+     false
+    ],
+    "ref48": [
+     1024,
+     "0x1.63cd0aaf216ebp-86",
+     "0x1.0677dcaf61214p-119"
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-0-12591|g5|L044",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-0-12591_g5_L044.json",
+   "first_sha256": "0143a0e49f02004e899e62d5905d630f253787d72f5ee1caaf2a3478f04c3d35",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-0-12591_g5_L044.json",
+   "recheck_sha256": "32d032aac9c2a27efb7c8114b21babae3515df112ee51067e0058049eed44c47",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.02a874ce036ccp-79",
+    "eps_ref": "0x1.d6a361db2d0eap-115",
+    "sigma_hat": "0x1.93b3c89af8f69p-111",
+    "v4": [
+     "-0x1.02a874ce036ccp-79",
+     "0x1.d6a361db2d0eap-115",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.02a874ce036ccp-79",
+    "eps_ref": "0x1.d6a361db2d0eap-115",
+    "sigma_hat": "0x1.93b3c89af8f69p-111",
+    "v4": [
+     "-0x1.02a874ce036ccp-79",
+     "0x1.d6a361db2d0eap-115",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-0-33699|g4|L013",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-0-33699_g4_L013.json",
+   "first_sha256": "c97947a76c1004cb4d9371a5e5633a43da450ea3d2cb35b64c483e1fa9b7d795",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-0-33699_g4_L013.json",
+   "recheck_sha256": "e5502a5331d0b133eed1726bea7fcfa93e1f7a150df4959091c93fecfd427090",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.94a55fda3e074p-85",
+    "eps_ref": "0x1.33268d53c395bp-129",
+    "sigma_hat": "0x1.db18bd796b9e4p-124",
+    "v4": [
+     "-0x1.94a55fda3e074p-85",
+     "0x1.33268d53c395bp-129",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.94a55fda3e074p-85",
+    "eps_ref": "0x1.33268d53c395bp-129",
+    "sigma_hat": "0x1.db18bd796b9e4p-124",
+    "v4": [
+     "-0x1.94a55fda3e074p-85",
+     "0x1.33268d53c395bp-129",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-0-33853|g4|L000",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-0-33853_g4_L000.json",
+   "first_sha256": "810636a1ae3e38f30d6dc8ba4eba98e543dea4a8d441e0c7e615ca7789487847",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-0-33853_g4_L000.json",
+   "recheck_sha256": "aba967cf22847c3f22667f18c9919befafca40f098c1749ed34d93a920a22e74",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.7d937e2819367p-85",
+    "eps_ref": "0x1.9ce5fd9ac9bdap-117",
+    "sigma_hat": "0x1.55b3b95bc9268p-113",
+    "v4": [
+     "0x1.7d937e2819367p-85",
+     "0x1.9ce5fd9ac9bdap-117",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.7d937e2819367p-85",
+    "eps_ref": "0x1.9ce5fd9ac9bdap-117",
+    "sigma_hat": "0x1.55b3b95bc9268p-113",
+    "v4": [
+     "0x1.7d937e2819367p-85",
+     "0x1.9ce5fd9ac9bdap-117",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-3-13905|g2|L006",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-3-13905_g2_L006.json",
+   "first_sha256": "1d1f135693e38e40fb91eb05d40bd92193142d67696213edae509d0f9f413852",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-3-13905_g2_L006.json",
+   "recheck_sha256": "c6f2303dc44f62ca4213f543785b4db4b0738d098bd98bad686c72feea08e192",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.94a49671cd103p-79",
+    "eps_ref": "0x1.543f45ddb6d71p-73",
+    "sigma_hat": "0x1.814ce3f0f05c9p-68",
+    "v4": [
+     "-0x1.94a49671cd103p-79",
+     "0x1.543f45ddb6d71p-73",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.94a49671cd103p-79",
+    "eps_ref": "0x1.543f45ddb6d71p-73",
+    "sigma_hat": "0x1.814ce3f0f05c9p-68",
+    "v4": [
+     "-0x1.94a49671cd103p-79",
+     "0x1.543f45ddb6d71p-73",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-3-13905|g2|L007",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-3-13905_g2_L007.json",
+   "first_sha256": "4a3ad6267d3ef8280bc4846f21f5d1bec3254865f842839a01b86082cfd063f9",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-3-13905_g2_L007.json",
+   "recheck_sha256": "d57bcf91706bdd1ecb161989c540463055b667c89f5029b7025afb06b52467a0",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.0d669fb4d9b90p-84",
+    "eps_ref": "0x1.a4073438c23c1p-75",
+    "sigma_hat": "0x1.7ef7a9479d681p-68",
+    "v4": [
+     "0x1.0d669fb4d9b90p-84",
+     "0x1.a4073438c23c1p-75",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.0d669fb4d9b90p-84",
+    "eps_ref": "0x1.a4073438c23c1p-75",
+    "sigma_hat": "0x1.7ef7a9479d681p-68",
+    "v4": [
+     "0x1.0d669fb4d9b90p-84",
+     "0x1.a4073438c23c1p-75",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-3-37337|g1|L005",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-3-37337_g1_L005.json",
+   "first_sha256": "5c6d8f70b3fea5a1fdd00b5969452a4dc629bcbfe23f53de48f601af0710f418",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-3-37337_g1_L005.json",
+   "recheck_sha256": "248bf4c161c62cdd4df8b7859bf6597a3969fd21ce23a00f55e76f6aefca0f0e",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.38d856c650f56p-89",
+    "eps_ref": "0x1.94dcbd2706ebcp-82",
+    "sigma_hat": "0x1.9e2388e853bcdp-78",
+    "v4": [
+     "0x1.38d856c650f56p-89",
+     "0x1.94dcbd2706ebcp-82",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.38d856c650f56p-89",
+    "eps_ref": "0x1.94dcbd2706ebcp-82",
+    "sigma_hat": "0x1.9e2388e853bcdp-78",
+    "v4": [
+     "0x1.38d856c650f56p-89",
+     "0x1.94dcbd2706ebcp-82",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-3-37337|g1|L006",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-3-37337_g1_L006.json",
+   "first_sha256": "89fe287ffe4bd4722d09f157df3847ecf6ad486310f75a43b054c8a6e034abc8",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-3-37337_g1_L006.json",
+   "recheck_sha256": "1ffb0e2079c3e651ecb5432aa371c58faa15814ccf5c1f80fa82e609b47aff51",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.897dbcebfac1bp-85",
+    "eps_ref": "0x1.3fff5c3041278p-82",
+    "sigma_hat": "0x1.a0674826cd17fp-78",
+    "v4": [
+     "0x1.897dbcebfac1bp-85",
+     "0x1.3fff5c3041278p-82",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.897dbcebfac1bp-85",
+    "eps_ref": "0x1.3fff5c3041278p-82",
+    "sigma_hat": "0x1.a0674826cd17fp-78",
+    "v4": [
+     "0x1.897dbcebfac1bp-85",
+     "0x1.3fff5c3041278p-82",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-3-37337|g1|L007",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-3-37337_g1_L007.json",
+   "first_sha256": "1564901df783ce212dfc46e429b8601d3a687e727711bf8410fb9f0c090f17f0",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-3-37337_g1_L007.json",
+   "recheck_sha256": "8c1a79a9cab731dc9e9836acee50f5dd603b6b1bb1eb30ef361180c8d42c701a",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.852b510b04c19p-92",
+    "eps_ref": "0x1.37f01a7625baep-83",
+    "sigma_hat": "0x1.a2467cc17b203p-78",
+    "v4": [
+     "-0x1.852b510b04c19p-92",
+     "0x1.37f01a7625baep-83",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.852b510b04c19p-92",
+    "eps_ref": "0x1.37f01a7625baep-83",
+    "sigma_hat": "0x1.a2467cc17b203p-78",
+    "v4": [
+     "-0x1.852b510b04c19p-92",
+     "0x1.37f01a7625baep-83",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-3-37337|g1|L014",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-3-37337_g1_L014.json",
+   "first_sha256": "7bda73e5cb49fe413f7ea00e05efb629d5e0aa70b72dd1b21055061ee9c742e7",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-3-37337_g1_L014.json",
+   "recheck_sha256": "4e714a3e6dd52fcfcbf63215afd42618b7d361e429c7431bf3682642a604052b",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "0x1.6490548c0458cp-90",
+    "eps_ref": "0x1.3970c10af9b2cp-85",
+    "sigma_hat": "0x1.85ad71af6da4bp-78",
+    "v4": [
+     "0x1.6490548c0458cp-90",
+     "0x1.3970c10af9b2cp-85",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "0x1.6490548c0458cp-90",
+    "eps_ref": "0x1.3970c10af9b2cp-85",
+    "sigma_hat": "0x1.85ad71af6da4bp-78",
+    "v4": [
+     "0x1.6490548c0458cp-90",
+     "0x1.3970c10af9b2cp-85",
+     true
+    ]
+   }
+  },
+  {
+   "id": "07d|h-1e-8-3-37337|g1|L050",
+   "equal": true,
+   "first": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs/07d/h-1e-8-3-37337_g1_L050.json",
+   "first_sha256": "88a08c0d59074bea033c98e61cdc3d54a1cbc968bb7d38b2e9455e43c8db9a3b",
+   "recheck": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs_recheck/07d/h-1e-8-3-37337_g1_L050.json",
+   "recheck_sha256": "28186a6e2c5c31b2f19743ac266b85bd5a9906e367cb9ebbd0a95b35263610e3",
+   "rule": "v4",
+   "key_first": {
+    "rule": "v4",
+    "ref": "-0x1.2e7aab69b3e5ep-84",
+    "eps_ref": "0x1.55d416b30e08fp-124",
+    "sigma_hat": "0x1.4719d588f6a71p-120",
+    "v4": [
+     "-0x1.2e7aab69b3e5ep-84",
+     "0x1.55d416b30e08fp-124",
+     true
+    ]
+   },
+   "key_recheck": {
+    "rule": "v4",
+    "ref": "-0x1.2e7aab69b3e5ep-84",
+    "eps_ref": "0x1.55d416b30e08fp-124",
+    "sigma_hat": "0x1.4719d588f6a71p-120",
+    "v4": [
+     "-0x1.2e7aab69b3e5ep-84",
+     "0x1.55d416b30e08fp-124",
+     true
+    ]
+   }
+  }
+ ]
+}

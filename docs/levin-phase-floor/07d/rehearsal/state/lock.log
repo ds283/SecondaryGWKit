@@ -1,0 +1,40 @@
+## lock 1 (look) 2026-11-25T02:43:12Z: status --ray-temp-dir /tmp/ray-sgk --ray-address in-process
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes of /tmp/ray-sgk: none
+exit 0
+## lock 2 (look) 2026-11-25T02:43:14Z: ray-processes --ray-temp-dir /tmp/ray-sgk
+exit 0
+## lock 3 2026-11-25T02:44:31Z: acquire --project SecondaryGWKit --purpose <as below> --ray-temp-dir /tmp/ray-sgk --ray-address in-process
+acquired the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock) for SecondaryGWKit: levin-phase-floor prompt 07d section 5 (Part C): rehearsal R33 on the Mac Studio (mps026298; worktree 80804e75, code commit 2e6fee05 (V93T10), parent ca1d8cfa), fingerprint 1b332ffa required; then R33 against R32, S3, S1, S2, S4 and the readers
+exit 0
+## lock 4 2026-11-25T02:44:58Z: set-pid --project SecondaryGWKit --ray-temp-dir /tmp/ray-sgk 49111 (R33's driver; sh 49107)
+recorded pid 49111 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+exit 0
+## lock 5 (look) 2026-11-25T03:16:18Z: ray-processes --ray-temp-dir /tmp/ray-sgk (after R33's end)
+exit 0
+## lock 6 (look) 2026-11-25T03:16:20Z: status --ray-temp-dir /tmp/ray-sgk --ray-address in-process (at stop 1)
+lock: HELD (/Users/ds283/.raypoolkit/rehearsal-lock)
+    project: SecondaryGWKit
+    purpose: levin-phase-floor prompt 07d section 5 (Part C): rehearsal R33 on the Mac Studio (mps026298; worktree 80804e75, code commit 2e6fee05 (V93T10), parent ca1d8cfa), fingerprint 1b332ffa required; then R33 against R32, S3, S1, S2, S4 and the readers
+    acquired: 2026-11-25T02:44:32+00:00
+    host: mps026298
+    ray_temp_dir: /tmp/ray-sgk
+    ray_address: in-process
+    pid: 49111
+owner pid 49111: NOT alive
+Ray processes of /tmp/ray-sgk: none
+exit 0
+## lock 7 2026-11-25T08:56:39Z: set-pid --project SecondaryGWKit --ray-temp-dir /tmp/ray-sgk 66603 (the r33-replay run's driver run_06j.py; sh 66600)
+recorded pid 66603 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+exit 0
+## lock 8 (look) 2026-11-25T09:39:10Z: ray-processes --ray-temp-dir /tmp/ray-sgk (after the replay, the scores and the readers)
+exit 0
+## lock 9 2026-11-25T09:39:23Z: release --project SecondaryGWKit --ray-temp-dir /tmp/ray-sgk
+released the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock)
+exit 0
+## lock 10 (look) 2026-11-25T09:39:24Z: status --ray-temp-dir /tmp/ray-sgk --ray-address in-process (after the release)
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes of /tmp/ray-sgk: none
+exit 0
+## lock 11 (look) 2026-11-25T09:39:24Z: ray-processes --ray-temp-dir /tmp/ray-sgk (after the release)
+exit 0

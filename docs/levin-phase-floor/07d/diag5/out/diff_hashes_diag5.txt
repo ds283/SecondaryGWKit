@@ -1,0 +1,18 @@
+2c2,3
+< # levin-phase-floor 07d refs7: the read-only inputs' SHA-256, before and after (new in refs7).
+---
+> # levin-phase-floor 07d diag5: refs7's scripts/hashes_refs7.sh (a record; copied unchanged into scripts/from_refs7/),
+> # changed only where marked "diag5": the read-only inputs' SHA-256, before and after.
+7a9
+> V=$MAIN/var/levin-phase-floor-07d  # diag5
+13a16,25
+> # diag5: the census region pickles of the six units, the two indexes, refs7's captures and scores, the rules and the
+> # Part A' sources this diagnosis reads
+> for r in levin-phase-floor-07d-census-20261125T131837 levin-phase-floor-07c-census-20261119T201419; do  # diag5
+>   shasum -a 256 "$MAIN/var/runs/$r/regions_1e-8-k0_101.pkl" "$MAIN/var/runs/$r/regions_1e-8-k3_1.pkl" "$MAIN/var/runs/$r/regions_1e-7-k0_101.pkl"  # diag5
+> done  # diag5
+> shasum -a 256 "$V/review/final/index07d.json" "$MAIN/var/levin-phase-floor-07c/review/final/index07c.json"  # diag5
+> shasum -a 256 "$V"/refs7/state/capture/C0*/* "$V/refs7/out/capture_refs7.json" "$V/refs7/out/capture_check_refs7.json" "$V/refs7/out/scores.json" "$V/refs7/out/scores.md"  # diag5
+> shasum -a 256 "$V"/refs7/out/refs/readings/*  # diag5
+> shasum -a 256 "$V/measurement-a2/state/refs_rule_leaf_v4.txt" "$V/measurement-a2/addendum/state/rule_ref48_add.md" "$V/measurement/scripts/leafcc_07d.py"  # diag5
+> shasum -a 256 "$V"/measurement-a2/scripts/*.py "$V"/measurement-a2/addendum/scripts/*.py "$V/census/scripts/worker.py" "$V/census/scripts/prov.py" "$V/review/final/scripts/newly_unconverged.py"  # diag5

@@ -1,0 +1,14 @@
+2026-11-25T08:54:14Z # prompt 07d r33: run blocks1
+2026-11-25T08:54:14Z # written 2026-11-25T08:54:13Z on mps026298.phys.susx.ac.uk
+2026-11-25T08:54:14Z # script replay07d_r33.py sha256 62484f62b957b53c9ad1e09b86c4bfe7a1315c3caf7242e39849947fdaf18717
+2026-11-25T08:54:14Z # tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+2026-11-25T08:54:14Z # main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+2026-11-25T08:54:14Z # input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/blocks1_spec.json sha256 985bad4619887285720a291c8d9be903f4b8bbb2548b5041bf8878e43bc5f95f
+2026-11-25T08:54:14Z 1 workers, 2 units, at most 6 at once
+2026-11-25T08:54:14Z start blocks1-h (h, 2 units): pid 66344
+2026-11-25T08:55:23Z end blocks1-h: rc 0 after 69.5 s
+2026-11-25T08:55:24Z done in 70.6 s; return codes {0: 1}
+real 70.93
+user 64.39
+sys 3.11
+exit 0

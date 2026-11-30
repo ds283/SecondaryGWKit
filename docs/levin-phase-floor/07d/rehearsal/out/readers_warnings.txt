@@ -1,0 +1,4 @@
+      6 !! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+      3 (plot_Gk pid=N) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_common.py:476: UserWarning: Data has no positive values, and therefore cannot be log-scaled.
+      3 (plot_Gk pid=N) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_common.py:477: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with a
+      2 (plot_Gk pid=N) /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/extract_GkSource_data.py:671: MatplotlibDeprecationWarning: The x parameter as float was deprecated in Matplotlib 3.10 and wil

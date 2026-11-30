@@ -1,0 +1,502 @@
+{
+ "basis": {
+  "rule": "levin-phase-floor prompt 07d section 6, Gate Z0's third and fourth clauses: the units, chosen by a rule fixed before\nany is run (this docstring; new in 07d, after 07c's select_y0_units_07c.py, a record, not edited, whose form it keeps;\nevery difference from it is \"prompt 07d\"). Read only, except the two units files it writes.\n\n- **The unit where the change acts** (clauses 3 and 4): row 0-12851 at 1e-7, ``g-1e-7-0-12851`` (run at h as\n  ``h-1e-7-0-12851``), fixed by name. Its analytic call #20 is ``d:h-1e-7-0-12851|a20``, one of the four calls Part B's\n  review replayed at the code commit (07d section 9.4.5's table): a call of Part A's (Ra) whose region route changed\n  (Levin to Clenshaw-Curtis at 6 pi <= V < 10 pi), so num_cc_solves and num_cc_gate_route_changes are expected positive\n  there. Chosen as the cheapest of the units holding one of the four review calls at 07c's census (5.79 s; R2-28's unit\n  h-1e-7-0-13757 9.02 s, the W2 call's h-1e-7-0-12977 10.9 s, h-1e-7-0-12661 7.33 s). That the change acts in it at\n  h (some call's num_cc_solves > 0) is read from the clause runs' own records (compare_07d.py prints each unit's acted\n  calls); if it does not act, the clause is not met and the agent stops.\n- **The unit where the change does not act** (clause 3). 07d's change acts in a call iff the call makes a\n  Clenshaw-Curtis solve, and no unit of 07c's census is predicted untouched in every Levin call: select_quiet_07d.py\n  (out/cmd/11) found no candidate among 18,560 units, and quiet_calls_07d.py (out/cmd/12) shows that no unit with a Levin\n  call passes even the necessary pre-filter in every call (at most 20 of 23 calls). So the rule is:\n  1. if some K0 unit at h (K0_H_DIR/units.jsonl, recorded ``done``, with at least one Levin call, not the unit above)\n     has num_cc_solves 0 in every Levin call, the one with the most Levin calls in which 07c's stop counted a bisection\n     (num_chase_noise_bisections > 0), then the most Levin calls, then the most group calls, then the first in 06k's K0\n     order (07c's rule, by 07d's counts);\n  2. otherwise, the K0 unit at h with the most Levin calls untouched (num_cc_solves 0), then the most untouched calls\n     with a counted bisection, then the fewest Levin calls the change acts in, then the most group calls, then the first\n     in 06k's K0 order. Clause 3 is then read on that unit as a whole and, for \"where it does not act\", on its\n     untouched calls (each must be identical with the instruments on and off, as the whole unit must).\n  A call whose four counts are missing at h is a fault: the script exits 1 and writes nothing.",
+  "header": [
+   "# levin-phase-floor 07d: Gate Z0's clause 3 and 4 units",
+   "# written 2026-11-25T10:24:27Z on mps026298.phys.susx.ac.uk",
+   "# script select_z0_units_07d.py sha256 85e1458708b675b4d46b3c5deef59ca246ae66f08eefe456ad8f27ac555d2207",
+   "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)",
+   "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+   "# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/06l/out/k0/units.json sha256 20c772f8dc466968c0dbd4888a1d4bac7507e25a61d8860c8b75a496b3266699",
+   "# input state/k0/h/units.jsonl sha256 6bd04c4f70a8139e40584fb4466a88bc2daba39166b1fffd7937cb76ee5eee8c"
+  ],
+  "acts_unit": "g-1e-7-0-12851",
+  "quiet_unit": "g-1e-7-2-1634",
+  "reading": "2: the most Levin calls untouched (no K0 unit is untouched in every call)",
+  "quiet_unit_calls": [
+   [
+    0,
+    "k=3e+08/Mpc, q=1e+05/Mpc, r=3e+08/Mpc @ z_response=6328.3, z in (1.6391e+16, 5.1721e+12), regime G, group G",
+    7,
+    3,
+    7,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    "k=3e+08/Mpc, q=1e+05/Mpc, r=3e+08/Mpc @ z_response=6328.3, z in (5.1721e+12, 1.709e+09), regime Gr, group G+r",
+    323,
+    57,
+    313,
+    0,
+    1,
+    6,
+    75
+   ],
+   [
+    2,
+    "k=3e+08/Mpc, q=1e+05/Mpc, r=3e+08/Mpc @ z_response=6328.3, z in (5.1721e+12, 1.709e+09), regime Gr, group G-r",
+    479,
+    72,
+    472,
+    0,
+    1,
+    6,
+    109
+   ],
+   [
+    3,
+    "k=3e+08/Mpc, q=1e+05/Mpc, r=3e+08/Mpc @ z_response=6328.3, z in (1.709e+09, 6328.3), regime Gqr, group G+q+r",
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    13
+   ],
+   [
+    4,
+    "k=3e+08/Mpc, q=1e+05/Mpc, r=3e+08/Mpc @ z_response=6328.3, z in (1.709e+09, 6328.3), regime Gqr, group G+q-r",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8
+   ],
+   [
+    5,
+    "k=3e+08/Mpc, q=1e+05/Mpc, r=3e+08/Mpc @ z_response=6328.3, z in (1.709e+09, 6328.3), regime Gqr, group G-q+r",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9
+   ],
+   [
+    6,
+    "k=3e+08/Mpc, q=1e+05/Mpc, r=3e+08/Mpc @ z_response=6328.3, z in (1.709e+09, 6328.3), regime Gqr, group G-q-r",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8
+   ],
+   [
+    7,
+    "analytic J1",
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    15
+   ],
+   [
+    8,
+    "analytic Y1",
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    12
+   ],
+   [
+    9,
+    "analytic J2",
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    15
+   ],
+   [
+    10,
+    "analytic Y2",
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    12
+   ],
+   [
+    11,
+    "analytic J3",
+    0,
+    0,
+    0,
+    0,
+    1,
+    9,
+    13
+   ],
+   [
+    12,
+    "analytic Y3",
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    10
+   ],
+   [
+    13,
+    "analytic J4",
+    0,
+    0,
+    0,
+    0,
+    1,
+    9,
+    14
+   ],
+   [
+    14,
+    "analytic Y4",
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    15
+   ],
+   [
+    15,
+    "analytic J1",
+    0,
+    0,
+    0,
+    0,
+    1,
+    8,
+    12
+   ],
+   [
+    16,
+    "analytic Y1",
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    13
+   ],
+   [
+    17,
+    "analytic J2",
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    13
+   ],
+   [
+    18,
+    "analytic Y2",
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    13
+   ],
+   [
+    19,
+    "analytic J3",
+    0,
+    0,
+    0,
+    0,
+    1,
+    11,
+    13
+   ],
+   [
+    20,
+    "analytic Y3",
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    13
+   ],
+   [
+    21,
+    "analytic J4",
+    0,
+    0,
+    0,
+    0,
+    1,
+    6,
+    14
+   ],
+   [
+    22,
+    "analytic Y4",
+    0,
+    0,
+    0,
+    0,
+    1,
+    9,
+    15
+   ]
+  ],
+  "candidates_full": [],
+  "candidates_partial_top": [
+   {
+    "unit": "g-1e-7-2-1634",
+    "untouched": 20,
+    "untouched_with_counted_bisection": 17,
+    "acted": 3
+   },
+   {
+    "unit": "g-1e-8-3-14589",
+    "untouched": 18,
+    "untouched_with_counted_bisection": 18,
+    "acted": 5
+   },
+   {
+    "unit": "g-1e-7-2-21696",
+    "untouched": 13,
+    "untouched_with_counted_bisection": 13,
+    "acted": 10
+   },
+   {
+    "unit": "g-1e-7-0-1873",
+    "untouched": 12,
+    "untouched_with_counted_bisection": 12,
+    "acted": 11
+   },
+   {
+    "unit": "g-1e-7-0-2108",
+    "untouched": 12,
+    "untouched_with_counted_bisection": 12,
+    "acted": 11
+   },
+   {
+    "unit": "g-1e-8-0-2108",
+    "untouched": 12,
+    "untouched_with_counted_bisection": 12,
+    "acted": 11
+   },
+   {
+    "unit": "g-1e-8-3-13600",
+    "untouched": 12,
+    "untouched_with_counted_bisection": 12,
+    "acted": 11
+   },
+   {
+    "unit": "g-1e-8-0-1873",
+    "untouched": 12,
+    "untouched_with_counted_bisection": 11,
+    "acted": 11
+   },
+   {
+    "unit": "g-1e-7-0-33892",
+    "untouched": 9,
+    "untouched_with_counted_bisection": 8,
+    "acted": 14
+   },
+   {
+    "unit": "g-1e-7-3-34738",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-7-3-38477",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-8-3-14505",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-8-0-38451",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-7-3-34748",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-7-3-13829",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-8-1-2177",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-8-0-13954",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-8-1-2158",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-8-0-35102",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 8,
+    "acted": 13
+   },
+   {
+    "unit": "g-1e-7-0-37232",
+    "untouched": 8,
+    "untouched_with_counted_bisection": 7,
+    "acted": 13
+   }
+  ],
+  "acted_units": [
+   "g-1e-7-0-12727",
+   "g-1e-7-0-12778",
+   "g-1e-7-0-12935",
+   "g-1e-7-0-12959",
+   "g-1e-7-0-14529",
+   "g-1e-7-0-1814",
+   "g-1e-7-0-1873",
+   "g-1e-7-0-2108",
+   "g-1e-7-0-33730",
+   "g-1e-7-0-33892",
+   "g-1e-7-0-33997",
+   "g-1e-7-0-37211",
+   "g-1e-7-0-37232",
+   "g-1e-7-1-10846",
+   "g-1e-7-1-10963",
+   "g-1e-7-1-11199",
+   "g-1e-7-1-11214",
+   "g-1e-7-1-11233",
+   "g-1e-7-1-14039",
+   "g-1e-7-1-1849",
+   "g-1e-7-1-20582",
+   "g-1e-7-1-2142",
+   "g-1e-7-1-35052",
+   "g-1e-7-1-35492",
+   "g-1e-7-1-35497",
+   "g-1e-7-1-37614",
+   "g-1e-7-2-1427",
+   "g-1e-7-2-1448",
+   "g-1e-7-2-1458",
+   "g-1e-7-2-1634",
+   "g-1e-7-2-2078",
+   "g-1e-7-2-21696",
+   "g-1e-7-2-21857",
+   "g-1e-7-2-21980",
+   "g-1e-7-2-33416",
+   "g-1e-7-2-35010",
+   "g-1e-7-3-1040",
+   "g-1e-7-3-1188",
+   "g-1e-7-3-13481",
+   "g-1e-7-3-13606",
+   "g-1e-7-3-13829",
+   "g-1e-7-3-34254",
+   "g-1e-7-3-34298",
+   "g-1e-7-3-34738",
+   "g-1e-7-3-34748",
+   "g-1e-7-3-34950",
+   "g-1e-7-3-34969",
+   "g-1e-7-3-35986",
+   "g-1e-7-3-38477",
+   "g-1e-7-3-761",
+   "g-1e-8-0-12617",
+   "g-1e-8-0-12681",
+   "g-1e-8-0-12778",
+   "g-1e-8-0-12959",
+   "g-1e-8-0-12965",
+   "g-1e-8-0-13772",
+   "g-1e-8-0-13954",
+   "g-1e-8-0-14054",
+   "g-1e-8-0-1873",
+   "g-1e-8-0-2106",
+   "g-1e-8-0-2108",
+   "g-1e-8-0-33648",
+   "g-1e-8-0-33730",
+   "g-1e-8-0-33906",
+   "g-1e-8-0-33945",
+   "g-1e-8-0-33980",
+   "g-1e-8-0-34019",
+   "g-1e-8-0-34037",
+   "g-1e-8-0-35102",
+   "g-1e-8-0-38451",
+   "g-1e-8-1-14543",
+   "g-1e-8-1-2158",
+   "g-1e-8-1-2177",
+   "g-1e-8-1-34781",
+   "g-1e-8-1-35136",
+   "g-1e-8-1-35446",
+   "g-1e-8-1-35480",
+   "g-1e-8-1-37676",
+   "g-1e-8-2-13642",
+   "g-1e-8-2-1391",
+   "g-1e-8-2-1626",
+   "g-1e-8-2-21692",
+   "g-1e-8-2-21897",
+   "g-1e-8-2-34906",
+   "g-1e-8-2-39047",
+   "g-1e-8-3-1264",
+   "g-1e-8-3-13600",
+   "g-1e-8-3-13606",
+   "g-1e-8-3-13830",
+   "g-1e-8-3-14505",
+   "g-1e-8-3-14589",
+   "g-1e-8-3-2324",
+   "g-1e-8-3-34272",
+   "g-1e-8-3-34298",
+   "g-1e-8-3-34739",
+   "g-1e-8-3-37323",
+   "g-1e-8-3-37338"
+  ]
+ },
+ "units": [
+  {
+   "uid": "g-1e-7-0-12851"
+  },
+  {
+   "uid": "g-1e-7-2-1634"
+  }
+ ]
+}

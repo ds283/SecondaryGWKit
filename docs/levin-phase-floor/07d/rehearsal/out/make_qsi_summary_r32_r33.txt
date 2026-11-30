@@ -1,0 +1,63 @@
+body line 41: 1: for r in sorted(tm, key=lambda r: -float(r["abs_dtotal_over_abserr32"])):
+body line 42: 4: print(f"  {key(r)} |dT|/e32 {float(r['abs_dtotal_over_abserr32']):.3e} |dT|/e33 {float(r['abs_dtotal_over_abserr33']):.3e} "
+body line 43: 4: f"S3 {float(r['s3_abs_dtotal_over_sum_abserr']):.3e} e32 {r['total_abserr_32']} e33 {r['total_abserr_33']} "
+body line 44: 4: f"reg {r['WKB_Levin_num_regions_32']}->{r['WKB_Levin_num_regions_33']} depth {r['WKB_Levin_max_depth_32']}->{r['WKB_Levin_max_depth_33']} "
+body line 45: 6: f"conv {r['total_converged_32']}->{r['total_converged_33']} grp sp/wp/gr 32 {r['group_stationary_points_32']}/{r['group_window_pieces_32']}/
+body line 46: 4: f"33 {r['group_stationary_points_33']}/{r['group_window_pieces_33']}/{r['group_guarded_regions_33']}")
+body line 51: 4: if r["WKB_Levin_num_regions_32"] != r["WKB_Levin_num_regions_33"] or r["WKB_Levin_max_depth_32"] != r["WKB_Levin_max_depth_33"]:
+body line 52: 2: print(f"  {key(r)} reg {r['WKB_Levin_num_regions_32']}->{r['WKB_Levin_num_regions_33']} depth "
+body line 53: 2: f"{r['WKB_Levin_max_depth_32']}->{r['WKB_Levin_max_depth_33']} total moved {not T(r['total_bit_identical'])} "
+body line 54: 4: f"|dT|/e32 {float(r['abs_dtotal_over_abserr32']):.3e} conv {r['total_converged_32']}->{r['total_converged_33']}")
+body line 58: 1: c29 = tuple(int(x[f"{g}_32"]) for g in ("stationary_points", "window_pieces", "guarded_regions", "guard_at_depth_max"))
+body line 59: 2: c32 = tuple(int(x[f"{g}_33"]) for g in ("stationary_points", "window_pieces", "guarded_regions", "guard_at_depth_max"))
+body line 60: 1: if c29 != c32:
+body line 61: 1: gc[(x["kind"], x["record"].split(".", 1)[1] if x["kind"] == "analytic" else x["label"], c29, c32,
+body line 62: 2: x["converged_32"], x["converged_33"])] += 1
+body line 71: 2: a, b = float.fromhex(x["abserr_32"]), float.fromhex(x["abserr_33"])
+body line 72: 2: print(f"  {key(x)} {x['record']} {x['label']} fields {sorted(f)} abserr {x['abserr_32']} -> {x['abserr_33']} "
+body line 73: 4: f"rel {(b - a) / a:+.3e} regions {x['regions_32']}->{x['regions_33']} sp {x['stationary_points_32']}/{x['stationary_points_33']}")
+body line 78: 2: print(f"  {key(x)} {x['record']} {x['label']} |dv|/e32 {float(x['abs_dvalue_over_abserr32']):.3e} "
+body line 79: 4: f"|dv|/e33 {float(x['abs_dvalue_over_abserr33']):.3e} regions {x['regions_32']}->{x['regions_33']} "
+body line 80: 4: f"sp {x['stationary_points_32']}/{x['stationary_points_33']} wp {x['window_pieces_32']}/{x['window_pieces_33']} "
+body line 81: 4: f"conv {x['converged_32']}->{x['converged_33']} pl {x['phase_limited_32']}->{x['phase_limited_33']}")
+body line 85: 2: if x["phase_limited_32"] != x["phase_limited_33"]:
+body line 87: 2: x["phase_limited_32"], x["phase_limited_33"])] += 1
+body line 95: 2: a, b = float.fromhex(x["abserr_32"]), float.fromhex(x["abserr_33"])
+body line 98: 2: bc[(x["record"].split(".", 1)[1], x["regions_32"] != x["regions_33"], band)] += 1
+body line 111: 2: for col in ("abs_dtotal_over_abserr32", "abs_dtotal_over_abserr33", "s3_abs_dtotal_over_sum_abserr"):
+body line 118: 2: reg = [(int(r["WKB_Levin_num_regions_32"]), int(r["WKB_Levin_num_regions_33"])) for r in rows
+body line 119: 1: if r["WKB_Levin_num_regions_32"] not in ("", "None")]
+body line 121: 1: print(f"moved rows with WKB_Levin regions: {len(reg)}; R33 more {up}, fewer {dn}, equal {eq}; "
+body line 126: 2: dep = Counter((int(r["WKB_Levin_max_depth_32"]), int(r["WKB_Levin_max_depth_33"])) for r in rows
+body line 127: 3: if r["WKB_Levin_max_depth_32"] not in ("", "None") and r["WKB_Levin_max_depth_32"] != r["WKB_Levin_max_depth_33"])
+body line 128: 2: print(f"  max-depth changes (R32 -> R33: rows): {dict(sorted(dep.items()))}")
+body line 129: 2: for st in ("32", "33"):
+body line 139: 1: if r["WKB_Levin_num_regions_32"] not in ("", "None"):
+body line 140: 2: d[2] += int(r["WKB_Levin_num_regions_32"]); d[3] += int(r["WKB_Levin_num_regions_33"])
+body line 141: 2: print("moved rows by (k, q, r): rows moved, total moved, WKB regions R32 -> R33")
+body line 145: 2: an = [(int(x["regions_32"]), int(x["regions_33"])) for x in recs if x["kind"] == "analytic"]
+body line 147: 2: gr = [(int(x["regions_32"]), int(x["regions_33"])) for x in recs if x["kind"] == "group"]
+body line 150: 1: xs = sorted(float(x["abs_dvalue_over_abserr32"]) for x in gv)
+body line 151: 1: ys = sorted(float(x["abs_dvalue_over_abserr33"]) for x in gv)
+body line 153: 1: print(f"group records whose value moved: {len(gv)}; |dv|/e32 median {xs[len(xs)//2]:.3e} max {xs[-1]:.3e}; "
+body line 154: 3: f"|dv|/e33 median {ys[len(ys)//2]:.3e} max {ys[-1]:.3e}; |dv|/e32 > 1: {sum(x > 1 for x in xs)}; |dv|/e33 > 1: {sum(y > 1 for y in ys)}")
+body line 155: 2: for x in sorted(gv, key=lambda x: -max(float(x["abs_dvalue_over_abserr32"]), float(x["abs_dvalue_over_abserr33"])))[:10]:
+body line 156: 2: print(f"  top: {(x['k'], x['q'], x['r'], x['z_response'])} {x['record']} {x['label']} |dv|/e32 {float(x['abs_dvalue_over_abserr32']):.3e} "
+body line 157: 6: f"|dv|/e33 {float(x['abs_dvalue_over_abserr33']):.3e} regions {x['regions_32']}->{x['regions_33']} conv {x['converged_32']}->{x['converged_3
+body line 158: 2: both = [x for x in gv if float(x["abs_dvalue_over_abserr32"]) * float.fromhex(x["abserr_32"])
+body line 159: 2: > float.fromhex(x["abserr_32"]) + float.fromhex(x["abserr_33"])]
+body line 160: 2: print(f"group records whose |dv| exceeds abserr32 + abserr33 (record-level S3 form, float arithmetic): {len(both)}")
+body line 161: 2: for x in sorted(both, key=lambda x: -abs(float.fromhex(x["value_33"]) - float.fromhex(x["value_32"]))
+body line 162: 2: / (float.fromhex(x["abserr_32"]) + float.fromhex(x["abserr_33"]))):
+body line 163: 2: d = abs(float.fromhex(x["value_33"]) - float.fromhex(x["value_32"]))
+body line 164: 2: print(f"  {(x['k'], x['q'], x['r'], x['z_response'])} {x['record']} {x['label']} |dv|/(e32+e33) "
+body line 165: 6: f"{d / (float.fromhex(x['abserr_32']) + float.fromhex(x['abserr_33'])):.3e} v32 {x['value_32']} v33 {x['value_33']} "
+body line 166: 8: f"e32 {x['abserr_32']} e33 {x['abserr_33']} regions {x['regions_32']}->{x['regions_33']} conv {x['converged_32']}->{x['converged_33']}")
+body line 167: 2: cd = [x for x in recs if x["converged_32"] != x["converged_33"]]
+body line 170: 2: print(f"  {(x['k'], x['q'], x['r'], x['z_response'])} {x['kind']} {x['record']} {x['label']} conv {x['converged_32']}->{x['converged_33']} "
+body line 171: 6: f"v {x['value_32']} -> {x['value_33']} e {x['abserr_32']} -> {x['abserr_33']} regions {x['regions_32']}->{x['regions_33']} "
+body line 172: 6: f"pl {x['phase_limited_32']}->{x['phase_limited_33']} sp {x['stationary_points_32']}/{x['stationary_points_33']} wp {x['window_pieces_32']}/
+body line 173: 2: ab = sorted(float.fromhex(x["abserr_33"]) / float.fromhex(x["abserr_32"]) for x in recs
+body line 174: 1: if x["kind"] == "group" and float.fromhex(x["abserr_32"]) > 0)
+body line 176: 2: print(f"group records differing: abserr33/abserr32 min {ab[0]:.3e} median {ab[len(ab)//2]:.3e} max {ab[-1]:.3e}; "
+tag shifts 161

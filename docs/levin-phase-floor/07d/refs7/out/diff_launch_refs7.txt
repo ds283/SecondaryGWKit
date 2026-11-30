@@ -1,0 +1,14 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/from_07d_measurement/launch_07d.py	2026-11-22 09:13:47
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/launch_refs7.py	2026-11-26 13:27:16
+@@ -1,4 +1,10 @@
+-"""levin-phase-floor prompt 07d Part A: 07c Part A's scripts/launch_07c.py (a record) copied, changed only where marked
++"""levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/launch_07d.py (a record; copied unchanged into
++scripts/from_07d_measurement/) copied under a new name, launch_refs7.py, since this directory's launch_07d.py is 07d's
++census launcher (the census harness, copied byte for byte); its code is unchanged (marked "refs7" here only). The
++driver is scripts/run_07d.py, byte-identical to Part A's; ROOT is var/levin-phase-floor-07d/refs7; the slug, given on
++the command line, is ``refs7``. 07d Part A's text follows.
++
++levin-phase-floor prompt 07d Part A: 07c Part A's scripts/launch_07c.py (a record) copied, changed only where marked
+ "prompt 07d": the prompt recorded in the registry is "07d", and the driver is scripts/run_07d.py, byte-identical to 07c Part
+ A's run_06j.py v2 (renamed so as not to replace the census harness's run_06j.py, copied beside it). ROOT is
+ var/levin-phase-floor-07d/measurement. 07c Part A's text follows.

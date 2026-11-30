@@ -1,0 +1,7 @@
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-07d/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+echo "== (02-stores-before's two comparisons, made exact) R29-R31 against 07c's stores_sha256_final.txt, R32 against 07c's r32_store_sha256_final.txt"
+grep -v 07c-r32 $Z/state/stores_sha256_before.txt | diff - $W/docs/levin-phase-floor/07c/rehearsal/state/stores_sha256_final.txt && echo "R29, R30, R31 equal (15 files)"
+diff $Z/state/r32_store_sha256_before.txt $W/docs/levin-phase-floor/07c/rehearsal/state/r32_store_sha256_final.txt && echo "R32 equal to 07c's r32_store_sha256_final.txt (5 files)"
+echo "== R32 run directory and launch log against 07c's KEPT (file lines only: 64 hex digits first)"
+grep -E "^[0-9a-f]{64} .*(var/runs/levin-phase-floor-07c-r32-07c-20261119T140417/|var/runs/levin-phase-floor-07c-r32.launch.log)" $W/docs/levin-phase-floor/07c/rehearsal/KEPT_ON_MAC_STUDIO.txt | awk "{print \$1\"  \"\$3}" | sort -k2 > $Z/state/r32_rundir_kept_expected.txt; cat $Z/state/r32_rundir_kept_expected.txt
+sort -k2 $Z/state/r32_rundir_sha256_before.txt | diff - $Z/state/r32_rundir_kept_expected.txt && echo "R32 run directory and launch log equal to 07c's KEPT (5 files)"

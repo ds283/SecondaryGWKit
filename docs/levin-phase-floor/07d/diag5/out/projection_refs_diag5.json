@@ -1,0 +1,20 @@
+{
+ "07d": {
+  "leaves": 337,
+  "pieces": 5583,
+  "cpu_s_typical": 573.608240886972,
+  "wall_s_typical_6": 95.601373481162,
+  "cpu_s_all_pieces_to_512": 7813.696409146594,
+  "wall_s_all_to_512_6": 1302.2827348577657
+ },
+ "07c": {
+  "leaves": 504,
+  "pieces": 5750,
+  "cpu_s_typical": 627.1451066330434,
+  "wall_s_typical_6": 104.52418443884056,
+  "cpu_s_all_pieces_to_512": 8083.800483221406,
+  "wall_s_all_to_512_6": 1347.3000805369009
+ },
+ "basis": "probe: us_per_eval max of three leaves; typical = every piece settling at level 2 (8+16+32 panels x 24 points = 1,344, observed 1,472/piece on the 192-piece probe) plus v3 least squares (4,096 + 96 per piece); worst = every piece unsettled to 512 panels; ref48 (172,032 evaluations per piece at 2,048) added only where v4 does not settle, not projected",
+ "us_per_eval": 56.59958234597676
+}

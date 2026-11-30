@@ -1,0 +1,2 @@
+# levin-phase-floor 07d diag5: kept on the Mac Studio (every pickle and every file over 2 MB): sha256  bytes  path
+

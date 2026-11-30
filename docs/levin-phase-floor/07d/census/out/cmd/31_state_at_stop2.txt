@@ -1,0 +1,19 @@
+$ sh -c git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7\ status\ --short\ --ignored\;\ echo\ tree-clean-check-end\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7\ rev-parse\ HEAD\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ rev-parse\ HEAD\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ status\ --short\;\ echo\ main-clean-check-end\;\ find\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7\ -name\ __pycache__\ -not\ -path\ \'\*/.git/\*\'\;\ echo\ pycache-check-end\;\ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python\ -B\ -m\ runregistrykit\ list\ \>\ out/registry_at_stop2.txt\;\ tail\ -1\ out/registry_at_stop2.txt\;\ grep\ levin-phase-floor-07d-k0\ out/registry_at_stop2.txt\ \|\ cut\ -c1-110\;\ shasum\ -a\ 256\ state/predictions.md\;\ df\ -h\ /Users/ds283/Documents/Code/SecondaryGWKit/var\;\ uptime
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:31:37Z
+# ----
+tree-clean-check-end
+80804e750add041405155ffda31b1d5bb7fa4346
+28ebaf0743e0555fb2c4512ce714884005a60eff
+main-clean-check-end
+pycache-check-end
+113 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 113 finished; 0 with no host recorded.
+   levin-phase-floor-07d-k0-20261125T100420                   done          11/11      27m  levin-phase-floor 
+4a79e565b7f491f58d21bb46395e88464330daa31197667bd669f00bcb16778c  state/predictions.md
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/disk3s3s1  927G  817G  110G  89% /
+10:31  up 2 days, 17 mins, 1 user, load averages: 4.70 7.60 11.76
+# ----
+# end 2026-11-25T10:31:38Z
+# exit 0

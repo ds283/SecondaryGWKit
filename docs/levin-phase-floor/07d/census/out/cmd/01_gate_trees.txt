@@ -1,0 +1,94 @@
+$ bash state/gate_trees.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T09:50:53Z
+# ----
+== /Users/ds283/Documents/Code/SecondaryGWKit
+28ebaf0743e0555fb2c4512ce714884005a60eff
+status --short --ignored: [!! .DS_Store;!! .idea/;!! AdaptiveLevin/__pycache__/;!! AdaptiveLevin/tests/__pycache__/;!! Analytical_OmegaGW_LISA_Taiji_TianQin.pdf;!! Analytical_OmegaGW_LISA_Taiji_TianQin.png;!! ComputeTargets/__pycache__/;!! CosmologyConcepts/__pycache__/;!! CosmologyModels/GenericEOS/__pycache__/;!! CosmologyModels/LambdaCDM/__pycache__/;!! CosmologyModels/__pycache__/;!! Datastore/;!! GkSource-out/;!! LiouvilleGreen/.DS_Store;!! LiouvilleGreen/__pycache__/;!! LiouvilleGreen/tests/.DS_Store;!! LiouvilleGreen/tests/__pycache__/;!! LiouvilleGreen/tests/test_3bessel_analytic/;!! LiouvilleGreen/tests/three_bessel_debug/;!! MetadataConcepts/__pycache__/;!! ObjectFactories/__pycache__/;!! Omega_GW_sensitivity.pdf;!! Omega_GW_sensitivity.png;!! Quadrature/__pycache__/;!! Quadrature/integrators/__pycache__/;!! Quadrature/supervisors/__pycache__/;!! RayTools/;!! StoreFixtures/__pycache__/;!! Units/__pycache__/;!! __pycache__/;!! config/__pycache__/;!! docs/handover/a3-v2/findings/__pycache__/;!! profile-db.sqlite;!! thirdparty/__pycache__/;!! three_bessel_debug/;!! tools/__pycache__/;!! var/;!! venv/;]
+status --short: []
+== /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+80804e750add041405155ffda31b1d5bb7fa4346
+status --short --ignored: []
+status --short: []
+== worktree list
+/Users/ds283/Documents/Code/SecondaryGWKit                28ebaf07 [handover-remedial]
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 80804e75 (detached HEAD)
+== git log --oneline -9 at the tree
+80804e75 Write levin-phase-floor 07d's Part C dispatch
+2e6fee05 Return CC_{4N-3} with a nested estimate and a noise term, gate at 10 pi
+ca1d8cfa Choose V93T10 for levin-phase-floor 07d and open Part A' issues
+c2c57a36 Amend levin-phase-floor 07d with a second measurement, Part A'
+49ce9642 Write levin-phase-floor prompt 07d and its orchestrator note
+74ebb54f Reference B2's together 1e8 cell and find the commit that raised its cost
+5c57be96 Record B2's ladders at HEAD and narrow two handover issues
+c1a91d73 Close three levin-phase-floor issues and narrow a fourth
+d3b973d7 Record levin-phase-floor 07c's Part C and close the chase issue
+== parents: 80804e75^ 2e6fee05^ ca1d8cfa^
+2e6fee05606b3d3097b2ac95a01f4e6d038e1cb6
+ca1d8cfa86896565017e50b9e2acc61a7cb8e92e
+c2c57a36cbad3780986baceb807dcb447975b498
+== Z0 (1), S0': git diff --stat 67b5af74 ca1d8cfa -- . ':!docs' ':!prompts'
+ CLAUDE.md | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+(end)
+== the same, --name-status
+M	CLAUDE.md
+(end)
+== git diff --stat ca1d8cfa 2e6fee05 -- . ':!docs' ':!prompts' (the code commit)
+ AdaptiveLevin/levin_quadrature.py                 | 746 ++++++++++++++++------
+ AdaptiveLevin/tests/test_levin_cc_estimate.py     | 665 +++++++++++++++++++
+ AdaptiveLevin/tests/test_levin_cc_floor.py        |  40 +-
+ AdaptiveLevin/tests/test_levin_chase_stop.py      |  70 +-
+ AdaptiveLevin/tests/test_levin_end_nodes.py       |  31 +-
+ AdaptiveLevin/tests/test_levin_global_budget.py   |  18 +
+ AdaptiveLevin/tests/test_levin_leaf_values.py     |  30 +-
+ AdaptiveLevin/tests/test_levin_node_sum.py        |  34 +-
+ AdaptiveLevin/tests/test_levin_phase_variation.py |  32 +-
+ AdaptiveLevin/tests/test_levin_quadrature.py      |  17 +-
+ AdaptiveLevin/tests/test_levin_rate_rules.py      | 100 ++-
+ AdaptiveLevin/tests/test_levin_roundoff_exit.py   | 193 +++---
+ AdaptiveLevin/tests/test_levin_stationary.py      |  54 +-
+ AdaptiveLevin/tests/test_levin_trust_yardstick.py |  76 ++-
+ 14 files changed, 1716 insertions(+), 390 deletions(-)
+(end)
+== git diff --stat 2e6fee05 80804e75 -- . ':!docs' ':!prompts' (the dispatch against the code commit)
+(end)
+== git diff --stat 67b5af74 80804e75 -- ComputeTargets ObjectFactories RunDrivers main.py tools config CosmologyModels Quadrature requirements.txt StoreFixtures LiouvilleGreen
+(end)
+== 07c's census tree (cc3368ce) against the parent ca1d8cfa, outside docs and prompts
+ CLAUDE.md | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+(end)
+== module hashes (file in the tree; git show at each commit)
+90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/AdaptiveLevin/levin_quadrature.py
+33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/ComputeTargets/QuadSourceIntegral.py
+b492d99e27532a674a17cfcdcb30f615c43e78575828a7bfc1a950c0dd44a489  /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/LiouvilleGreen/three_bessel_integrals.py
+c0108c2ea8b1e5e686075c711fcffebd1b49612802d3771ed3275d7d6c6a38d9  /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/LiouvilleGreen/bessel_phase.py
+4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/AdaptiveLevin/__init__.py
+levin_quadrature.py at 67b5af74: d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6  -  blob 0c4d1b30f64467ce14fda0541e78e10360418823
+levin_quadrature.py at cc3368ce: d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6  -  blob 0c4d1b30f64467ce14fda0541e78e10360418823
+levin_quadrature.py at ca1d8cfa: d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6  -  blob 0c4d1b30f64467ce14fda0541e78e10360418823
+levin_quadrature.py at 2e6fee05: 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  -  blob 99b01b55e922989ae195c85b555d05387875f7bd
+levin_quadrature.py at 80804e75: 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  -  blob 99b01b55e922989ae195c85b555d05387875f7bd
+AdaptiveLevin/__init__.py at 67b5af74: 4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  -
+AdaptiveLevin/__init__.py at ca1d8cfa: 4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  -
+AdaptiveLevin/__init__.py at 2e6fee05: 4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  -
+QuadSourceIntegral.py at 67b5af74: 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  -
+QuadSourceIntegral.py at ca1d8cfa: 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  -
+QuadSourceIntegral.py at 2e6fee05: 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  -
+LiouvilleGreen/three_bessel_integrals.py at 67b5af74: b492d99e27532a674a17cfcdcb30f615c43e78575828a7bfc1a950c0dd44a489  -
+LiouvilleGreen/three_bessel_integrals.py at ca1d8cfa: b492d99e27532a674a17cfcdcb30f615c43e78575828a7bfc1a950c0dd44a489  -
+LiouvilleGreen/three_bessel_integrals.py at 2e6fee05: b492d99e27532a674a17cfcdcb30f615c43e78575828a7bfc1a950c0dd44a489  -
+LiouvilleGreen/bessel_phase.py at 67b5af74: c0108c2ea8b1e5e686075c711fcffebd1b49612802d3771ed3275d7d6c6a38d9  -
+LiouvilleGreen/bessel_phase.py at ca1d8cfa: c0108c2ea8b1e5e686075c711fcffebd1b49612802d3771ed3275d7d6c6a38d9  -
+LiouvilleGreen/bessel_phase.py at 2e6fee05: c0108c2ea8b1e5e686075c711fcffebd1b49612802d3771ed3275d7d6c6a38d9  -
+== __pycache__ in the tree (expected none)
+(end)
+== python
+3.13.16 (main, Oct  3 2026, 08:14:15) [Clang 21.0.0 (clang-2100.3.34.2)]
+== load
+ 9:50  up 1 day, 23:36, 1 user, load averages: 1.55 2.82 5.44
+# ----
+# end 2026-11-25T09:50:55Z
+# exit 0

@@ -1,0 +1,22 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/z0a_imports_07d.py state/smoke/parent state/smoke/z0a_imports.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:04:05Z
+# ----
+# levin-phase-floor 07d: Gate Z0 (1), the files of h the K0 workers loaded
+# written 2026-11-25T10:04:05Z on mps026298.phys.susx.ac.uk
+# script z0a_imports_07d.py sha256 5411320e76019e2c4b0e849772bdf404e9be9aaaee5fbb77db6340e0a7ec7657
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/variants/levin_quadrature_parent.py sha256 d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6
+# workers with a bye: 1; distinct files of h loaded: 101
+# variants installed (path, sha256 at hello): [('/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/variants/levin_quadrature_parent.py', 'd141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6')]; the parent's: True
+# h's own AdaptiveLevin/levin_quadrature.py among the files loaded: False
+# git diff --name-only ca1d8cfa 80804e75 -- . ':!docs' ':!prompts': ['AdaptiveLevin/levin_quadrature.py', 'AdaptiveLevin/tests/test_levin_cc_estimate.py', 'AdaptiveLevin/tests/test_levin_cc_floor.py', 'AdaptiveLevin/tests/test_levin_chase_stop.py', 'AdaptiveLevin/tests/test_levin_end_nodes.py', 'AdaptiveLevin/tests/test_levin_global_budget.py', 'AdaptiveLevin/tests/test_levin_leaf_values.py', 'AdaptiveLevin/tests/test_levin_node_sum.py', 'AdaptiveLevin/tests/test_levin_phase_variation.py', 'AdaptiveLevin/tests/test_levin_quadrature.py', 'AdaptiveLevin/tests/test_levin_rate_rules.py', 'AdaptiveLevin/tests/test_levin_roundoff_exit.py', 'AdaptiveLevin/tests/test_levin_stationary.py', 'AdaptiveLevin/tests/test_levin_trust_yardstick.py']
+# files both changed (parent to h) and loaded: [] (none expected: levin_quadrature.py is replaced)
+# git diff --name-only cc3368ce 80804e75 -- . ':!docs' ':!prompts' (07c's census tree to h): ['AdaptiveLevin/levin_quadrature.py', 'AdaptiveLevin/tests/test_levin_cc_estimate.py', 'AdaptiveLevin/tests/test_levin_cc_floor.py', 'AdaptiveLevin/tests/test_levin_chase_stop.py', 'AdaptiveLevin/tests/test_levin_end_nodes.py', 'AdaptiveLevin/tests/test_levin_global_budget.py', 'AdaptiveLevin/tests/test_levin_leaf_values.py', 'AdaptiveLevin/tests/test_levin_node_sum.py', 'AdaptiveLevin/tests/test_levin_phase_variation.py', 'AdaptiveLevin/tests/test_levin_quadrature.py', 'AdaptiveLevin/tests/test_levin_rate_rules.py', 'AdaptiveLevin/tests/test_levin_roundoff_exit.py', 'AdaptiveLevin/tests/test_levin_stationary.py', 'AdaptiveLevin/tests/test_levin_trust_yardstick.py', 'CLAUDE.md']; loaded among them: [] (none expected)
+# verdict: HOLDS (the code the K0 workers executed is the parent code, and the parent is 07cs)
+wrote state/smoke/z0a_imports.txt sha256 70c666475ac8b14a820de4ff2c198810e9fb0ebc341ead8430b1dfeacda5bfdb
+# ----
+# end 2026-11-25T10:04:05Z
+# exit 0

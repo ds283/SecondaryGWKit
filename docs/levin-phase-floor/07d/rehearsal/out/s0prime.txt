@@ -1,0 +1,54 @@
+{
+ "header": {
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/scripts/s0prime.py",
+  "script_sha256": "06e90fbf68b67241e6da6e1a1bddb50da068ec6df925d868bb370ca9b06795a7",
+  "host": "mps026298.phys.susx.ac.uk",
+  "tree": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7",
+  "tree_head": "80804e750add041405155ffda31b1d5bb7fa4346",
+  "utc": "2026-11-25T02:43:04Z"
+ },
+ "code_commit": "2e6fee05606b3d3097b2ac95a01f4e6d038e1cb6",
+ "code_commit_parent": "ca1d8cfa86896565017e50b9e2acc61a7cb8e92e",
+ "parent_is_expected": true,
+ "s0prime_command": "git diff --stat 67b5af74 ca1d8cfa -- . ':!docs' ':!prompts'",
+ "s0prime_stat": " CLAUDE.md | 12 +++++++++---\n 1 file changed, 9 insertions(+), 3 deletions(-)\n",
+ "s0prime": {
+  "files": [
+   "CLAUDE.md"
+  ],
+  "files_the_build_imports": [],
+  "only_CLAUDE_md_as_the_dispatch_expects": true,
+  "holds": true
+ },
+ "code_commit_stat": " AdaptiveLevin/levin_quadrature.py                 | 746 ++++++++++++++++------\n AdaptiveLevin/tests/test_levin_cc_estimate.py     | 665 +++++++++++++++++++\n AdaptiveLevin/tests/test_levin_cc_floor.py        |  40 +-\n AdaptiveLevin/tests/test_levin_chase_stop.py      |  70 +-\n AdaptiveLevin/tests/test_levin_end_nodes.py       |  31 +-\n AdaptiveLevin/tests/test_levin_global_budget.py   |  18 +\n AdaptiveLevin/tests/test_levin_leaf_values.py     |  30 +-\n AdaptiveLevin/tests/test_levin_node_sum.py        |  34 +-\n AdaptiveLevin/tests/test_levin_phase_variation.py |  32 +-\n AdaptiveLevin/tests/test_levin_quadrature.py      |  17 +-\n AdaptiveLevin/tests/test_levin_rate_rules.py      | 100 ++-\n AdaptiveLevin/tests/test_levin_roundoff_exit.py   | 193 +++---\n AdaptiveLevin/tests/test_levin_stationary.py      |  54 +-\n AdaptiveLevin/tests/test_levin_trust_yardstick.py |  76 ++-\n 14 files changed, 1716 insertions(+), 390 deletions(-)\n",
+ "code_commit_files": [
+  "AdaptiveLevin/levin_quadrature.py",
+  "AdaptiveLevin/tests/test_levin_cc_estimate.py",
+  "AdaptiveLevin/tests/test_levin_cc_floor.py",
+  "AdaptiveLevin/tests/test_levin_chase_stop.py",
+  "AdaptiveLevin/tests/test_levin_end_nodes.py",
+  "AdaptiveLevin/tests/test_levin_global_budget.py",
+  "AdaptiveLevin/tests/test_levin_leaf_values.py",
+  "AdaptiveLevin/tests/test_levin_node_sum.py",
+  "AdaptiveLevin/tests/test_levin_phase_variation.py",
+  "AdaptiveLevin/tests/test_levin_quadrature.py",
+  "AdaptiveLevin/tests/test_levin_rate_rules.py",
+  "AdaptiveLevin/tests/test_levin_roundoff_exit.py",
+  "AdaptiveLevin/tests/test_levin_stationary.py",
+  "AdaptiveLevin/tests/test_levin_trust_yardstick.py"
+ ],
+ "after_code_commit_stat": "",
+ "r31_tree_to_dispatch_build_paths_stat": "",
+ "tree": {
+  "head_is_dispatch": true,
+  "code_commit_touches_only_levin_quadrature_and_its_tests": true,
+  "after_code_commit_empty": true,
+  "r31_tree_to_dispatch_build_paths_empty": true,
+  "levin_quadrature_sha256": "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd",
+  "levin_quadrature_expected": true,
+  "holds": true
+ },
+ "holds": true
+}
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/s0prime.json 9dd5618b0df5df6dca1d93d35ef36cd5c58b104f96c8b2e180219892451b0b85
+exit 0

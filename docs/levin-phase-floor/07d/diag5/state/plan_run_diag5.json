@@ -1,0 +1,132 @@
+{
+ "label": "diag5",
+ "header": [
+  "# levin-phase-floor 07d diag5: the leaf references not finished by record 06 (392 leaves), six workers",
+  "# written 2026-11-30T10:23:40Z on mps026298.phys.susx.ac.uk"
+ ],
+ "backstop_s": 7200.0,
+ "backstop_divisor": 6,
+ "check_after_s": 2400.0,
+ "stages": [
+  {
+   "name": "refs-rest",
+   "max_parallel": 6,
+   "jobs": [
+    {
+     "name": "refs-rest-w0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7",
+     "projected_s": 2400.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py",
+      "run",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest.json",
+      "0",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs"
+     ]
+    },
+    {
+     "name": "refs-rest-w1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7",
+     "projected_s": 2400.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py",
+      "run",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest.json",
+      "1",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs"
+     ]
+    },
+    {
+     "name": "refs-rest-w2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7",
+     "projected_s": 2400.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py",
+      "run",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest.json",
+      "2",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs"
+     ]
+    },
+    {
+     "name": "refs-rest-w3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7",
+     "projected_s": 2400.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py",
+      "run",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest.json",
+      "3",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs"
+     ]
+    },
+    {
+     "name": "refs-rest-w4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7",
+     "projected_s": 2400.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py",
+      "run",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest.json",
+      "4",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs"
+     ]
+    },
+    {
+     "name": "refs-rest-w5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7",
+     "projected_s": 2400.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py",
+      "run",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest.json",
+      "5",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs"
+     ]
+    }
+   ]
+  }
+ ]
+}

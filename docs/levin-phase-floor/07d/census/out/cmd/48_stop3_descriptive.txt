@@ -1,0 +1,112 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/stop3_07d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837 out/stop3/compare_census_calls.calls.jsonl out/stop3/stop3.json out/stop3/newly_unconverged.md
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-26T11:58:38Z
+# ----
+{
+ "y1_counts": {
+  "1e-7|analytic|acted|differing": 44978,
+  "1e-7|analytic|acted|equal": 31256,
+  "1e-7|analytic|untouched|equal": 31182,
+  "1e-7|group|acted|differing": 34751,
+  "1e-7|group|untouched|equal": 2574,
+  "1e-8|analytic|acted|differing": 45258,
+  "1e-8|analytic|acted|equal": 30976,
+  "1e-8|analytic|untouched|equal": 31182,
+  "1e-8|group|acted|differing": 34766,
+  "1e-8|group|untouched|equal": 2559
+ },
+ "converged_changes": {
+  "1e-7|analytic|07c True -> 07d True": 107416,
+  "1e-7|group|07c False -> 07d True": 82,
+  "1e-7|group|07c True -> 07d False": 1,
+  "1e-7|group|07c True -> 07d True": 37242,
+  "1e-8|analytic|07c True -> 07d True": 107416,
+  "1e-8|group|07c False -> 07d False": 6,
+  "1e-8|group|07c False -> 07d True": 90,
+  "1e-8|group|07c True -> 07d False": 9,
+  "1e-8|group|07c True -> 07d True": 37220
+ },
+ "newly_unconverged_counts": {
+  "1e-7|group": 1,
+  "1e-8|group": 9
+ },
+ "newly_unconverged_by_carrier_route": {
+  "no stopped leaf": 9,
+  "Clenshaw-Curtis trusted": 1
+ },
+ "newly_converged_counts": {
+  "1e-7|group": 82,
+  "1e-8|group": 90
+ },
+ "regions": {
+  "1e-7|analytic": {
+   "07d": 1015081,
+   "07c": 1043600,
+   "ratio": 0.9726724798773476
+  },
+  "1e-7|group": {
+   "07d": 1461054,
+   "07c": 1682729,
+   "ratio": 0.8682645868704943
+  },
+  "1e-8|analytic": {
+   "07d": 1008874,
+   "07c": 1039403,
+   "ratio": 0.9706283318404892
+  },
+  "1e-8|group": {
+   "07d": 1521542,
+   "07c": 1770477,
+   "ratio": 0.8593966484738293
+  }
+ },
+ "regions_total": {
+  "07d": 5006551,
+  "07c": 5536209,
+  "ratio": 0.9043283951165861
+ },
+ "07d": {
+  "created": "2026-11-25T13:18:37+00:00",
+  "last_heartbeat": "2026-11-26T11:22:54+00:00",
+  "wall_s": 79457.0,
+  "n_records": 18560,
+  "n_over_budget": 0,
+  "unit_wall_sum_s": {
+   "1e-7": 105027.02739446372,
+   "1e-8": 109477.26572441388
+  },
+  "largest_unit_wall_s": 74.82237058298779
+ },
+ "07c": {
+  "created": "2026-11-19T20:14:19+00:00",
+  "last_heartbeat": "2026-11-20T08:12:19+00:00",
+  "wall_s": 43080.0,
+  "n_records": 18560,
+  "n_over_budget": 0,
+  "unit_wall_sum_s": {
+   "1e-7": 49405.32654713793,
+   "1e-8": 49325.3470669901
+  },
+  "largest_unit_wall_s": 39.997990290634334
+ },
+ "wall_against_projection": {
+  "wall_s": 79457.0,
+  "central_s": 81344.51511456296,
+  "wall_over_central": 0.9767960370541929,
+  "central_x_shortfall_s": 81344.51511456296,
+  "highest_s": 86662.83342563547,
+  "wall_over_07c_census": 1.844405756731662,
+  "wall_over_highest": 0.9168520905583046,
+  "unit_wall_over_07c": {
+   "1e-7": 2.1258239694915644,
+   "1e-8": 2.2194930646048943
+  }
+ }
+}
+newly unconverged: 10; newly converged: 172
+wrote out/stop3/stop3.json sha256 3eaab62988af5851121e98d498fbcc669b6de7087c15c70fc679797174fd8609
+wrote out/stop3/newly_unconverged.md sha256 034aaff9042abc28f07d6a5fbbf2f2609fc743608991e09ae371880f1b9c7ec6
+# ----
+# end 2026-11-26T11:59:31Z
+# exit 0

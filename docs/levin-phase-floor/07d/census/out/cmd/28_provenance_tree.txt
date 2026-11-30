@@ -1,0 +1,27 @@
+$ sh -c $'cat /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-k0-20261125T100420/status.json; echo; /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B -c "\nimport json,glob\nm=json.load(open(\'/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-k0-20261125T100420/manifest.json\')); print(\'manifest keys\', sorted(m)); print(\'manifest git\', {k:v for k,v in m.items() if \'git\' in k or k in (\'cwd\',\'script\',\'script_sha256\')})\nheads=set(); n=0\nfor f in sorted(glob.glob(\'state/k0/*/*/emit.jsonl\'))+sorted(glob.glob(\'state/z0c*/*/*/emit.jsonl\')):\n    for l in open(f):\n        e=json.loads(l)\n        if e[\'kind\']==\'hello\':\n            ev=e[\'evidence\']; n+=1; heads.add((ev[\'head\'], ev[\'expected_sha\'], ev[\'status_short\'].strip(), ev[\'all_in_tree\'], ev.get(\'levin_quadrature_sha256\'), ev.get(\'levin_cc_gate_phase_variation_07d\')))\nprint(\'worker hellos\', n); [print(\' \', h) for h in sorted(heads, key=str)]\n"'
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:30:45Z
+# ----
+{
+  "exit_code": 0,
+  "heartbeat": "2026-11-25T10:27:22+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 80350,
+  "stage": "k0 finished: all exit 0",
+  "state": "done",
+  "units_done": 11,
+  "units_total": 11
+}
+
+manifest keys ['argv', 'campaign', 'checkpoint', 'created', 'cwd', 'expected_units', 'git_dirty', 'git_head', 'heartbeat_means', 'host', 'packages', 'prompt', 'purpose', 'results', 'results_store_id', 'run_id', 'scope', 'script', 'script_sha256', 'unit']
+manifest git {'cwd': '/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census', 'git_dirty': False, 'git_head': '28ebaf0743e0555fb2c4512ce714884005a60eff', 'script': 'var/levin-phase-floor-07d/census/scripts/run_06j.py', 'script_sha256': '6227aea4f78cc7185343d2a48c5e06a2186a03f47ce789edd67e27eefd1d8ca7'}
+worker hellos 36
+  ('80804e750add041405155ffda31b1d5bb7fa4346', '80804e750add041405155ffda31b1d5bb7fa4346', '', True, '90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd', 31.41592653589793)
+  ('80804e750add041405155ffda31b1d5bb7fa4346', '80804e750add041405155ffda31b1d5bb7fa4346', '', True, 'd141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6', None)
+# ----
+# end 2026-11-25T10:30:46Z
+# exit 0

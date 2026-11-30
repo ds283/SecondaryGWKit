@@ -1,0 +1,166 @@
+{
+ "header": [
+  "# prompt 07d r33: the captures of the group records of interest, checked against R33",
+  "# written 2026-11-25T09:32:35Z on mps026298.phys.susx.ac.uk",
+  "# script replay07d_r33.py sha256 62484f62b957b53c9ad1e09b86c4bfe7a1315c3caf7242e39849947fdaf18717",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/replay_rows.json sha256 90aae30e89115e76b74e40bf5dd087a911ab72de30a14a5034734072f4fc96cc",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/refcap/refcap-h-0/emit.jsonl sha256 aa1018d752a04a44e7d5fdbe39924ecbab80a575a96215b1808933088786e38d",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/capture/refcap/refcap-h-1/emit.jsonl sha256 4694518ed3311db1b4eca1e8ec5f50dc569a92a7a59eee40a78b883ebfc8cded"
+ ],
+ "captures": [
+  {
+   "key": [
+    316227.7660168379,
+    316227.7660168379,
+    316227.7660168379,
+    573.1146466584687
+   ],
+   "record": "WKB_Levin.subintervals[1].groups[3]",
+   "label": "G-q-r",
+   "uid": "h-1e-7-0-238",
+   "R33": {
+    "value": "0x1.4ba49f1583193p-69",
+    "abserr": "0x1.5a9652128da11p-93",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 56,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "R32": {
+    "value": "0x1.4ba49f157cce9p-69",
+    "abserr": "0x1.4237fe200dd70p-93",
+    "converged": false,
+    "phase_limited": true,
+    "regions": 70,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "n_candidates": 1,
+   "ray_initialized": false,
+   "index": 4,
+   "notify_label": "k=3.16e+05/Mpc, q=3.16e+05/Mpc, r=3.16e+05/Mpc @ z_response=573.11, z in (5.421e+09, 573.11), regime Gqr, group G-q-r",
+   "value": "0x1.27c30c5992e7dp-78",
+   "abserr": "0x1.3516d64eb4b51p-102",
+   "converged": true,
+   "regions": 56,
+   "refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 2
+   },
+   "chase_07c": {
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 5
+   },
+   "replay_chase_07c": {
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 5
+   },
+   "cc_07d": {
+    "num_cc_solves": 151,
+    "num_cc_gate_route_changes": 31,
+    "num_cc_noise_set": 126,
+    "num_cc_resampled": 0
+   },
+   "replay_cc_07d": {
+    "num_cc_solves": 151,
+    "num_cc_gate_route_changes": 31,
+    "num_cc_noise_set": 126,
+    "num_cc_resampled": 0
+   },
+   "replay_index": 4,
+   "replay_refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 2
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/ref-G-q-r-h-0-238-4.pkl",
+   "sha256": "f3fd4f49c00e9cc0df363cc118bc8205a0cee1c75ae7def617166d0f12fe0cfb",
+   "bytes": 932893,
+   "reproduces_store": true
+  },
+  {
+   "key": [
+    1000000.0,
+    316227.7660168379,
+    1000000.0,
+    434.65132503921666
+   ],
+   "record": "WKB_Levin.subintervals[2].groups[3]",
+   "label": "G-q-r",
+   "uid": "h-1e-7-1-20165",
+   "R33": {
+    "value": "0x1.310effee81057p-76",
+    "abserr": "0x1.3ba7eaf52d5e0p-100",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 84,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "R32": {
+    "value": "0x1.310effeda546bp-76",
+    "abserr": "0x1.573c3023eaf7dp-100",
+    "converged": false,
+    "phase_limited": true,
+    "regions": 100,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "n_candidates": 1,
+   "ray_initialized": false,
+   "index": 6,
+   "notify_label": "k=1e+06/Mpc, q=3.16e+05/Mpc, r=1e+06/Mpc @ z_response=434.65, z in (5.421e+09, 434.65), regime Gqr, group G-q-r",
+   "value": "0x1.668549ce456a8p-85",
+   "abserr": "0x1.72f9a66e96c79p-109",
+   "converged": true,
+   "regions": 84,
+   "refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 3
+   },
+   "chase_07c": {
+    "num_chase_stops": 1,
+    "num_chase_stopped_leaves": 10,
+    "num_chase_noise_bisections": 11
+   },
+   "replay_chase_07c": {
+    "num_chase_stops": 1,
+    "num_chase_stopped_leaves": 10,
+    "num_chase_noise_bisections": 11
+   },
+   "cc_07d": {
+    "num_cc_solves": 331,
+    "num_cc_gate_route_changes": 53,
+    "num_cc_noise_set": 303,
+    "num_cc_resampled": 0
+   },
+   "replay_cc_07d": {
+    "num_cc_solves": 331,
+    "num_cc_gate_route_changes": 53,
+    "num_cc_noise_set": 303,
+    "num_cc_resampled": 0
+   },
+   "replay_index": 6,
+   "replay_refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 3
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/ref-G-q-r-h-1-20165-6.pkl",
+   "sha256": "da7757ea8d89bab26d6e32ce9af9a5d310211ee9252e389fdc09c44981981cf4",
+   "bytes": 934080,
+   "reproduces_store": true
+  }
+ ]
+}

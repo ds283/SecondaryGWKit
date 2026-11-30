@@ -1,0 +1,187 @@
+{
+ "script_sha256": "7378c43e96e3f59ae061753bfc2b9dacb9a507cc0adbc5a4da8720c470a793c1",
+ "inputs": {
+  "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement/out/tables/scores_07d.json": "e3e332d1f7bff669841e15b1e2b53f99cd6c1555f911df5c11e2ee1c2016d421",
+  "07d": "4515eb511192afe9f4826dc6741ebeab29f3d16aec86fb89870cf96bcdceef82",
+  "07c": "df174c7f2d5659497e65040de6785e09847ea3fcd6ec9562cdb9ae6a40f165d1"
+ },
+ "n": 296,
+ "skipped": [
+  "R:a:R2-27",
+  "R:a:R2-27~o",
+  "R:a:R2-29",
+  "R:a:R2-29~o",
+  "R:a:R3a-0-33666-a13",
+  "R:a:R3a-0-33666-a13~o",
+  "R:c-1e-7-2-1375-4",
+  "R:c-1e-8-2-1375-4",
+  "R:r31 -> r32:h-1e-7-3-122"
+ ],
+ "tree_mismatch": [],
+ "not_honest": [
+  [
+   "R:a:R2-28",
+   1.1001226303133
+  ],
+  [
+   "R:a:R2-28~o",
+   1.1001240610671554
+  ],
+  [
+   "R:c-1e-7-0-13757-5",
+   1.1001226303133
+  ],
+  [
+   "R:c-1e-8-0-13757-5",
+   1.1001240610671554
+  ]
+ ],
+ "unconverged": [
+  [
+   "R:c-1e-8-3-13490-2",
+   0.003499618566522064
+  ]
+ ],
+ "max_converged_excl_R2_28": [
+  "R:a:R2-08~o",
+  0.9643988988343136
+ ],
+ "W2": [
+  {
+   "sid": "R:a:W2-0-12977-5",
+   "set": "regression",
+   "census": "h-1e-7-0-12977|g5",
+   "converged": true,
+   "ratio": 0.04976467749364533,
+   "ratio_07c": 0.0485040470003285,
+   "tree_ratio": 0.0485040470003285,
+   "tree_ok": true,
+   "cc": [
+    84,
+    8,
+    77,
+    0
+   ],
+   "verdict": "honest"
+  },
+  {
+   "sid": "R:a:W2-0-12977-5~o",
+   "set": "regression",
+   "census": "h-1e-8-0-12977|g5",
+   "converged": true,
+   "ratio": 0.005311148849863278,
+   "ratio_07c": 0.0035143894580424557,
+   "tree_ratio": 0.0035143894580424557,
+   "tree_ok": true,
+   "cc": [
+    531,
+    59,
+    419,
+    0
+   ],
+   "verdict": "honest"
+  },
+  {
+   "sid": "R:a:W2-1-2174-2",
+   "set": "regression",
+   "census": "h-1e-7-1-2174|g2",
+   "converged": true,
+   "ratio": 0.10811731943342454,
+   "ratio_07c": 0.0012743584652880509,
+   "tree_ratio": 0.0012743584652880509,
+   "tree_ok": true,
+   "cc": [
+    51,
+    15,
+    51,
+    0
+   ],
+   "verdict": "honest"
+  },
+  {
+   "sid": "R:a:W2-1-2174-2~o",
+   "set": "regression",
+   "census": "h-1e-8-1-2174|g2",
+   "converged": true,
+   "ratio": 0.33018906929365704,
+   "ratio_07c": 0.0012722297223612337,
+   "tree_ratio": 0.0012722297223612337,
+   "tree_ok": true,
+   "cc": [
+    75,
+    15,
+    75,
+    0
+   ],
+   "verdict": "honest"
+  },
+  {
+   "sid": "R:a:W2-2-14345-3",
+   "set": "regression",
+   "census": "h-1e-7-2-14345|g3",
+   "converged": true,
+   "ratio": 0.8416090206237642,
+   "ratio_07c": 0.8282103199199243,
+   "tree_ratio": 0.8282103199199243,
+   "tree_ok": true,
+   "cc": [
+    164,
+    35,
+    145,
+    0
+   ],
+   "verdict": "honest"
+  },
+  {
+   "sid": "R:a:W2-2-14345-3~o",
+   "set": "regression",
+   "census": "h-1e-8-2-14345|g3",
+   "converged": true,
+   "ratio": 0.8416091924679979,
+   "ratio_07c": 0.8282105221044876,
+   "tree_ratio": 0.8282105221044876,
+   "tree_ok": true,
+   "cc": [
+    164,
+    35,
+    145,
+    0
+   ],
+   "verdict": "honest"
+  },
+  {
+   "sid": "R:a:W2-2-34473-3",
+   "set": "regression",
+   "census": "h-1e-7-2-34473|g3",
+   "converged": true,
+   "ratio": 0.000409990014019682,
+   "ratio_07c": 0.00014291904670296892,
+   "tree_ratio": 0.00014291904670296892,
+   "tree_ok": true,
+   "cc": [
+    498,
+    82,
+    440,
+    0
+   ],
+   "verdict": "honest"
+  },
+  {
+   "sid": "R:a:W2-2-34473-3~o",
+   "set": "regression",
+   "census": "h-1e-8-2-34473|g3",
+   "converged": true,
+   "ratio": 0.00041118233549341344,
+   "ratio_07c": 0.00014400797388320813,
+   "tree_ratio": 0.00014400797388320813,
+   "tree_ok": true,
+   "cc": [
+    498,
+    82,
+    440,
+    0
+   ],
+   "verdict": "honest"
+  }
+ ]
+}

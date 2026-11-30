@@ -1,0 +1,21 @@
+$ timeout 2400 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/scripts/refs_diag5.py run /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/state/plan_refs_diag5_rest2.json 4 5 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/diag5/out/refs
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T10:37:40Z
+# ----
+07d|h-1e-7-0-12977|g3|L129: v4 settled True pieces 21 2.8 s
+07c|h-1e-8-0-12591|g5|L115: v4 settled True pieces 14 1.5 s
+07d|h-1e-8-3-13905|g2|L013: v4 settled True pieces 12 2.8 s
+07c|h-1e-8-0-33853|g4|L019: v4 settled True pieces 9 1.4 s
+07c|h-1e-7-0-12977|g3|L127: ref48 settled False pieces 6 45.0 s
+07c|h-1e-8-0-12591|g5|L064: v4 settled True pieces 4 0.8 s
+07d|h-1e-8-3-37337|g1|L033: v4 settled True pieces 4 0.7 s
+07c|h-1e-8-0-12591|g5|L098: v4 settled True pieces 2 0.4 s
+07d|h-1e-8-0-12591|g5|L006: v4 settled True pieces 2 0.5 s
+07c|h-1e-7-0-12977|g3|L073: v4 settled True pieces 1 0.3 s
+07c|h-1e-8-0-12591|g5|L005: v4 settled True pieces 1 0.3 s
+07c|h-1e-8-0-12591|g5|L097: v4 settled True pieces 1 0.3 s
+07d|h-1e-8-0-12591|g5|L036: v4 settled True pieces 1 0.4 s
+# ----
+# end 2026-11-30T10:38:40Z
+# exit 0

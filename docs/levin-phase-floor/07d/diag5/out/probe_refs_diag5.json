@@ -1,0 +1,26 @@
+{
+ "07d|h-1e-8-3-37337|g1|L007": {
+  "n_pieces": 192,
+  "us_per_eval": 56.59958234597676,
+  "full_wall_s": 15.899097874993458,
+  "rule": "v4",
+  "evals": 282624,
+  "settled": true
+ },
+ "07d|h-1e-7-0-12977|g3|L008": {
+  "n_pieces": 6,
+  "us_per_eval": 54.95753320398459,
+  "full_wall_s": 1.3114123749546707,
+  "rule": "v4",
+  "evals": 12159,
+  "settled": true
+ },
+ "07d|h-1e-7-0-12977|g3|L018": {
+  "n_pieces": 1,
+  "us_per_eval": 55.17880598896833,
+  "full_wall_s": 1.6672838749364018,
+  "rule": "v4",
+  "evals": 28480,
+  "settled": true
+ }
+}

@@ -4300,3 +4300,187 @@ The board's Decisions **07c Part C**:
 - `[07c-chase-stop-acts-on-unreferenced-analytic-calls]`, `[07c-stopped-leaf-declaration-overstates]` and
   `[07c-integrand-noise-above-the-cc-floor]` are opened, not assigned;
 - R29, R30, R31 and R32 are kept, with 07a's, 07b's and 07c's census run directories and A3 v2's scratch copy.
+
+## 7d. The $6\pi$ gate, the Clenshaw–Curtis estimate and the integrand's noise
+
+*Prompt 07d: Part A's measurement on the Mac Studio at 07c's code (`67b5af74`), 2026-11-22; Part A′'s second
+measurement there, 2026-11-23, with an addendum on 2026-11-24; the code on the laptop (`2e6fee05`, variant V93T10);
+R33 and the census on the Mac Studio, 2026-11-25 to 2026-11-26, through an orchestrator session there, from the worktree
+`SecondaryGWKit-lpf07d-80804e7` at Part C's dispatch SHA `80804e75`; then, on the user's word, references for seven
+census calls (refs7, 2026-11-26) and a leaf-level diagnosis of five of them (diag5, 2026-11-30). The records are under
+[`07d/`](07d/). What stays on the Mac Studio is in [`07d/KEPT_ON_MAC_STUDIO.md`](07d/KEPT_ON_MAC_STUDIO.md).*
+
+### 7d.1 Parts A and A′ and the code
+
+**Part A** ([`07d/measurement/`](07d/measurement/), its log [`07d/measurement/log.md`](07d/measurement/log.md))
+replayed its calls at 07c's code, every one reproducing 07c's census.
+- **D-N, the noise:** the group integrands' scatter is `theta_mod_2pi`'s, node-independent ($\sigma/|g|$ median
+  $2.75\times10^{-12}$; analytic $5.6\times10^{-15}$), and undeclared.
+- **D-E, the estimate:** the tree's pair understates on 114 of 928 scored leaves (68 by knots, 46 by noise); nest3N4,
+  $|{\rm CC}_{93} - {\rm CC}_{47}| + 4 s_{\rm own}$ with $\sigma_{\rm own}$ from the leaf's own coefficient plateau,
+  on none.
+- **D-T, the threshold:** the Levin route understated in every band, so no $T < 20\pi$ was bounded on both sides. The
+  orchestrator's checks found the v3 leaf reference understating on knotted leaves and D-T's Levin halves run without
+  the gate; no choice was made, and Part A′ was written.
+
+**Part A′** ([`07d/measurement-a2/`](07d/measurement-a2/)): its reproduction of `_check_leaf` matched the tree on 488
+of 488 leaves. pair93, $\max(|{\rm CC}_{185}-{\rm CC}_{93}|, \text{floor}_{93}) + 4 s_{\rm own,93}$, understates on no
+settled leaf (the tree's ${\rm CC}_{47}$ declaration on 74 of 899); table 4 at $10\pi$ has no understating leaf on either
+side; on 417 scored calls V93T8 and V93T10 qualify, the four dishonest being R2-28's. Its addendum found the trust
+check's blind spot on `R:a:W2-0-12977-5`: a region whose $V_P$, halves and quarters share an error is trusted once one
+quarter goes to ${\rm CC}_{93}$, seen at $12\pi$. The user chose V93T10 and put the blind spot in 08.
+
+**The code** ([`logs/07d-six-pi-gate-and-cc-estimate.md`](../../prompts/levin-phase-floor/logs/07d-six-pi-gate-and-cc-estimate.md),
+[`07d/code/`](07d/code/)): in `AdaptiveLevin/levin_quadrature.py` the Clenshaw–Curtis rule returns ${\rm CC}_{4N-3}$ and
+declares $|{\rm CC}_{8N-7} - {\rm CC}_{4N-3}|$ plus $4 s_{\rm own}$ on its estimate and both floors;
+`CC_GATE_PHASE_VARIATION = 10π` replaces `SIX_PI`; the result gains `num_cc_solves`, `num_cc_gate_route_changes`,
+`num_cc_noise_set` and `num_cc_resampled`.
+- Equal to V93T10 bit for bit, counts included, on 35 driver calls, 14 single solves and 4,320 LiouvilleGreen draw
+  calls. 10 new tests; breakages (i)–(vi) caught. The seven roots 151, 781, 39, 156, 280, 127 and 64.
+- **The LiouvilleGreen draws:** no test newly failing; 73 calls converged → unconverged at rtol $10^{-10}$, all budget
+  misses, and 35 the reverse; the three-Bessel draws' converged-and-dishonest results 422 → 533, their errors unchanged.
+
+### 7d.2 Rehearsal R33 against R32 (prompt 07d §5, Mac Studio, 2026-11-25)
+
+Records: [`07d/rehearsal/`](07d/rehearsal/). Log: [`07d/rehearsal/log.md`](07d/rehearsal/log.md).
+- **The tree:** `SecondaryGWKit-lpf07d-80804e7`, detached at `80804e75`, whose code is `2e6fee05`, parent `ca1d8cfa`.
+  **S0′ holds:** `git diff --stat 67b5af74 ca1d8cfa` lists `CLAUDE.md` alone, so R32 is the parent.
+- **The run:** `levin-phase-floor-07d-r33-07d-20261125T024452`, launched with R32's command line, the names changed
+  (the dispatch named the wrong launcher; the rehearsal agent's deviation 1). Fingerprint `1b332ffa…`. The lock was
+  acquired at 02:44:31Z, `set-pid` at R33's launch and the replay's, and released after the readers at 09:39:23Z.
+- **R33 against R32:** outside `QuadSourceIntegral` 360,462 value-table rows identical, 0 unclassified differences.
+  Inside it 659 of 864 rows moved, every row with a Levin call; `total_converged` 862 → 864 (07c's two unconverged
+  rows), none lost; regions 144,531 → 121,084; rows at depth 20, 5 → 0. The stage took 2.27× R32's.
+- **S3 holds,** scored exactly: 0 violations in 864 rows, the largest 0.0369; group records 0 past $e_{32}+e_{33}$
+  (largest 0.737).
+- **S1** 12 of 12 located and honest, worst 0.0586; **S2** 0.0186 and 0.167; **S4** 4 of 4 located, guarding nothing,
+  honest at $2.2\times10^{-5}$–$4.7\times10^{-4}$.
+- **The replay** reproduces R33 on 13,177 of 13,177 Levin records and 864 of 864 row totals; it carries the four counts
+  (group 568,477 Clenshaw–Curtis solves, 89,036 route changes, 513,022 with the noise term setting the declaration;
+  analytic 78,415, 13,149 and 4,256), which `QuadSourceIntegral` does not store. The six readers exit 0 and leave R33
+  unchanged.
+
+### 7d.3 The census: 07c's census re-run at the code (prompt 07d §6)
+
+This ran on the Mac Studio, 2026-11-25 to 2026-11-26, by Part C's census agent, from the same tree, Ray-free, with no
+lock and no store built, on 06's certified scratch copy of A3 v2. The log is [`07d/census/log.md`](07d/census/log.md).
+
+**Gate Z0** ([`07d/census/out/`](07d/census/out/)): the parent's code is 07c's; 100 of 100 K0 units (2,110 calls)
+bit-identical to 07c's census at the parent, the four counts absent; the instrument changes nothing
+(`h-1e-7-0-12851`, where the change acts, and `h-1e-7-2-1634`, the K0 unit with the most untouched calls, since no unit
+with a Levin call is untouched in every call: the user's reading); the code is deterministic. **The projection:**
+81,345 s central, 86,663 s at the highest margin, within 48 h. **The predictions:** `state/predictions.md`
+(`4a79e565…`), written after the last Z0 output and before the census, its quoted blocks equal to the prompt's.
+
+**The census:** `levin-phase-floor-07d-census-20261125T131837`, checkpoint `529ed915…`, 18,560 of 18,560 units in
+79,457 s (0.977 of the central projection, 1.84× 07c's), none over budget or in error. It is 08's "before".
+
+| | Verdict | Numbers |
+|---|---|---|
+| Z1 | holds | 67,497 untouched calls equal 07c's in hex value, abserr, `converged`, `num_regions` and maximum depth; 4,430 units untouched in every call equal in both totals |
+| Z2 | holds | 0 returned Levin leaves hold a sign change |
+| Z3 | holds | 0 violations; 784 skipped phases, all `zero_rate` |
+| Z4 | holds, as §9.4.5 predicted | 432 scorings on 426 calls; converged and dishonest only R2-28, 1.1001 at both rtols, reported against its issue; unconverged `c-1e-8-3-13490-2`; largest other converged ratio 0.964 (07c 0.805); (Rt)/(Ra) 120 of 120 honest; `R:a:W2-0-12977-5` honest at 0.0498 |
+| Z5 | holds at $10\pi$ | 0, 0 and 0 on gated solves; 16,340 forced node-partition sums (07c 18,238) |
+| Z6 | holds | 24 of 24 converged and honest against $S_{10}$, the largest 0.964 (07c 0.828) |
+| Z7 | holds | $r_g \le 1$ on all 2,484 pairs, the largest 0.433 |
+| Z8 | holds | 4,204 census calls equal V93T10's replay records |
+
+**Descriptive:**
+- **Where the change acts:** 221,985 of 289,482 calls (76.7 %); 13,698,101 Clenshaw–Curtis solves, the noise term
+  setting 84.8 %; 2,343,980 regions in 194,400 calls changed route, all Levin → Clenshaw–Curtis.
+- **Convergence:** against 07c, 172 group calls newly converged and 10 newly unconverged, unconverged calls 178 → 16;
+  rows 124 gained `total_converged`, 10 lost it. The ten: six floor-limited under the noise term, one chase-stopped
+  Clenshaw–Curtis leaf at $r = 0.99974$, three node-limited stops.
+- **abserr:** acted group calls median 1.02× 07c's, p99 41, maximum 57,180×; the noise term overstates where the leaf's
+  coefficients show structure or no plateau.
+- **Values:** 7 group calls moved past the sum of the two codes' abserrs, all converged at both (§7d.5); 14 rows past
+  07c's `total_abserr`, none past the sum.
+- **Cost:** regions 0.904 of 07c's.
+
+### 7d.4 The review
+
+**The Mac Studio orchestrator** held the agents at planned stops 1, 2 and 3, checked each with readers of its own
+([`07d/review/`](07d/review/): `stop1/`, `stop2/`, `final/`, `checks/`, `rehearsal/` and `scripts/`), and reviewed Part C
+in the note's §C.2 checks, **all passing** ([`07d/review/review.md`](07d/review/review.md)):
+- scope: the 4,379 recorded inputs (R32's store, 07c's census run directory, the scratch copy and V93T10's 4,220 replay
+  records) and 80,983 further protected files unchanged by hash before dispatch, at stop 2 and at stop 3; the worktree
+  clean with `--ignored`;
+- R33's replay against its store; S3 exactly, S1, S2 and S4 by its own readers;
+- Z0 by its own runs (two parent units equal 07c's census; `h-1e-8-0-13772` twice identical and equal to the agent's
+  K0 record);
+- Z1–Z8 re-scored from its own index and extract of the checkpoint by its own readers: every verdict and scored figure
+  equal to the agents';
+- the records: the rehearsal agent's 21 deviations and the census agent's 22, each classified and accepted.
+
+It reported the Z0 (3) reading for the user's ruling, and broke down the ten newly unconverged calls on the laptop's
+request ([`07d/review/final/newly_unconverged.md`](07d/review/final/newly_unconverged.md)).
+
+### 7d.5 The seven calls: references (refs7) and the diagnosis (diag5)
+
+**refs7** ([`07d/refs7/`](07d/refs7/); `levin-phase-floor-07d-refs7-20261126T132734`, 17 min, Ray-free): seven
+captures at the code, each equal to 07d's census record; 28 readings; the reference split FCC at r2, its spread at most
+$5.3\times10^{-6}$ of $|v_{07c} - v_{07d}|$. The agent's scorer and the orchestrator's own
+([`07d/review/refs7/`](07d/review/refs7/)) agree: 07d understates on five calls converged at both codes,
+`h-1e-8-0-33853` #4 (4.18), `h-1e-8-3-37337` #1 (2.99), `h-1e-8-0-12591` #5 (2.87), `h-1e-7-0-12977` #3 (2.35) and
+`h-1e-8-0-33699` #4 (1.68), where 07c is honest; 07c understates on `h-1e-8-3-13905` #2 and #3 (3.79), where 07d is
+honest. So the expectation of §9.4.5 that calls not replayed rest on Part A′'s finding fails on these five.
+
+**diag5** ([`07d/diag5/`](07d/diag5/); `levin-phase-floor-07d-diag5-20261130T102346`, `failed`, and
+`levin-phase-floor-07d-diag5-20261130T105407`, `done`): the five and the 13905 control replayed at both codes, each
+equal to its census record; all 841 returned leaves referenced.
+- **On each of the five, one trusted coarse Levin leaf carries the call's error:** depth 1–4, $V/\pi$ 58–344, 79–137
+  table knots inside, $|{\rm te}|/D$ 2.6–15. Its solve, halves and quarters share the error, so $\delta_1$ and
+  $\delta_2$ keep $r$ small and $D \approx \delta_1$. Every Levin sub-solve involved is bit-identical at the two codes.
+- **07d's change alters which calls expose the leaf:** where 07d's other leaves meet the request sooner it is not
+  bisected; where its last quarter ($V = 9.20\pi$, $9.95\pi$) now goes to ${\rm CC}_{93}$, the accurate quarter lets the
+  check trust it. The control is the mirror image (07c's leaf over 178 knots, 9.9×).
+- **Cleared:** the 80 route-changed Clenshaw–Curtis leaves (at most $5.4\times10^{-5}$ of any call's error, all
+  bounded) and the assembly (each call rebuilt exactly from its leaves).
+- **Not shown:** that the knots cause it (all 7 understating Levin leaves hold 60 or more knots, none of 249 with fewer
+  than 20; no knot-split solve was run); the full per-leaf sum on 37337, 12977 and the control, whose high-$V$ leaves
+  v4 cannot reference.
+- **The orchestrator's check** ([`07d/diag5/orchestrator_check/`](07d/diag5/orchestrator_check/)), from the two census
+  records alone: each carrying leaf holds 1.0000–1.0013 of the move between the codes, at the agent's ratios.
+
+### 7d.6 The laptop's re-checks (2026-11-26 to 2026-11-30)
+
+By the laptop orchestrator, from the copied records, against committed records the agents did not write
+([`07d/laptop_rechecks/`](07d/laptop_rechecks/)):
+- **The copy.** Each copy-back list was made on the Mac Studio first and re-hashed there: 727 records from Part C and
+  19 run files, then 1,437 records from refs7, diag5 and the review's addendum and 15 run files, all matching the Mac
+  Studio's SHA-256 on the laptop (`copy_back_1.sha256`, `copy_back_2.sha256`). Left out, besides the agents'
+  `KEPT_ON_MAC_STUDIO.txt` lists: two protected-file listings byte-identical to the third, the absolute-path copy of a
+  listing, the S3 scorer's superseded first JSON (its summary kept), the stale draft list, and two copies of 07c's
+  module (`ca1d8cfa:AdaptiveLevin/levin_quadrature.py`, which git holds). The records are in [`07d/`](07d/) byte for
+  byte.
+- **Z4 on one (Rt) and one (Ra) call,** from four census records read from the checkpoint (`ck_lines.jsonl`,
+  `6141a480…`, kept on the laptop) against Part A's committed references: `d:h-1e-7-1-35390|a15` at 0.8878191275786466
+  and `d:h-1e-7-2-1701|a17` at 0.42263142561884104, value and abserr equal to the agent's in hex
+  (`recheck_z4z6.out`).
+- **Z6 on two calls,** against 06b's committed $S_{10}$: `b-1e-7-3-37351` #1 at 0.9636913238050835 and
+  `b-1e-7-2-14345` #3 at 0.8416090206237642, equal to the agent's.
+- **Two rehearsal rows,** read from R32's and R33's stores with `immutable=1` (`rows_read.out`): the untouched row
+  $k = q = r = 10^5$, $z = 1.75\times10^9$, equal in hex in R32, R33 and 07a's committed R30; the most-moved row
+  $(10^6, 10^5, 10^6)$, $z = 2284.25$, its R32 equal to 07c's committed R32 and its three ratios (0.0696, 0.0784,
+  0.0369) recomputed exactly (`recheck_rows.out`).
+- **The 14 rows** past 07c's `total_abserr`: none past the sum of the two codes' (at most 0.146; `rows_vs_sum.out`).
+- **The seven calls in five censuses:** 07a, 07b and 07c give one value on each, 07d the other (`seven_history.out`).
+
+### 7d.7 The user's rulings
+
+The board's Decisions **07d Part C**:
+- Part C dispatched, *"The Mac Studio is free; dispatch Part C"*; at stop 1 *"Yes, continue the rehearsal agent through
+  S1–S4 and release"*; at stop 2 *"Yes, accept the Z0(3) reading and launch the census"*; at stop 3 *"Yes, go ahead with
+  Z1 and Z8, then scoring"*; after the review *"Yes, go ahead with §C.4"*; on the seven calls *"Yes, if it's short, take
+  references for the seven calls now"*; on refs7 *"Yes, please diagnose the five calls before the records commit"*; on
+  the proposals after diag5 *"Yes, those rulings can stand"*;
+- no revert, and V93T10 unchanged;
+- `[07-c2-gate-threshold-was-never-measured]`, `[06d-cc-nested-estimate-measures-the-coarse-rule]` and
+  `[07c-chase-stop-acts-on-unreferenced-analytic-calls]` close;
+- `[07c-integrand-noise-above-the-cc-floor]` narrows to the declared phase error that is to replace the sampled term;
+- `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]` (08's) gains diag5's census cases;
+  `[07c-stopped-leaf-declaration-overstates]` and `[06g-node-limited-stop-can-end-a-call-refinement-would-converge]`
+  gain their newly unconverged calls;
+- `[07d-v4-cannot-reference-high-v-levin-leaves]` opens, not assigned;
+- R29–R33 are kept, with 07a's, 07b's, 07c's and 07d's census run directories and A3 v2's scratch copy.

@@ -1,0 +1,21 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts/select_z0_units_07d.py state/k0/h
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/scripts
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-25T10:24:27Z
+# ----
+# levin-phase-floor 07d: Gate Z0's clause 3 and 4 units
+# written 2026-11-25T10:24:27Z on mps026298.phys.susx.ac.uk
+# script select_z0_units_07d.py sha256 85e1458708b675b4d46b3c5deef59ca246ae66f08eefe456ad8f27ac555d2207
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7 HEAD 80804e750add041405155ffda31b1d5bb7fa4346 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/06l/out/k0/units.json sha256 20c772f8dc466968c0dbd4888a1d4bac7507e25a61d8860c8b75a496b3266699
+# input state/k0/h/units.jsonl sha256 6bd04c4f70a8139e40584fb4466a88bc2daba39166b1fffd7937cb76ee5eee8c
+K0 units at h with a Levin call (not the acts unit): 97; untouched in every call: 0
+acts unit g-1e-7-0-12851; quiet unit g-1e-7-2-1634 by reading 2: the most Levin calls untouched (no K0 unit is untouched in every call): 23 Levin calls, 20 untouched (num_cc_solves 0)
+K0 units at h where the change acts: 97
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/z0c3_units.json sha256 ed994ae2ae0a1e0bfa63a09eb4f9a572ba81e1427717c4a6f4ab384255903a89
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/z0c4_units.json sha256 c15812a3f33d1aaaafe97f6da40eff6f7f920ea3682ce5220e72a5918623266d
+# ----
+# end 2026-11-25T10:24:28Z
+# exit 0

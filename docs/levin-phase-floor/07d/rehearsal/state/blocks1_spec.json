@@ -1,0 +1,39 @@
+{
+ "name": "blocks1",
+ "workers": [
+  {
+   "name": "blocks1-h",
+   "tree": "h",
+   "units": [
+    {
+     "uid": "h-1e-7-0-259",
+     "tree": "h",
+     "rtol": "1e-7",
+     "row": "0-259",
+     "names05": null,
+     "shard": 0,
+     "serial": 259,
+     "k_key": "0:2",
+     "budget": null,
+     "scan": false,
+     "w3": false,
+     "capture": null
+    },
+    {
+     "uid": "h-1e-7-1-20026",
+     "tree": "h",
+     "rtol": "1e-7",
+     "row": "1-20026",
+     "names05": null,
+     "shard": 1,
+     "serial": 20026,
+     "k_key": "1:101",
+     "budget": null,
+     "scan": false,
+     "w3": false,
+     "capture": null
+    }
+   ]
+  }
+ ]
+}

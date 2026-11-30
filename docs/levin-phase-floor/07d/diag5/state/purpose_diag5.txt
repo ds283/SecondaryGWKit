@@ -1,0 +1,1 @@
+levin-phase-floor 07d diag5 on the Mac Studio (mps026298; worktree 80804e75, code 2e6fee05, module 90e2cd3a; Ray-free, no lock): v4 leaf references (ref48 where v4 does not settle) for the returned leaves of the six diagnosed calls at 07d's and 07c's code not finished by the unregistered first pass (record 06), six workers.
