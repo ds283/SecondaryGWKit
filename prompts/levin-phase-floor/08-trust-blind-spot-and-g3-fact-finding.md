@@ -360,6 +360,53 @@ projection from K0. Beyond 48 hours is a stop.
 
 *Written by the orchestrator at §2.7's stop, from the user's words, quoted.*
 
+### 9.1 At Part A's stop, 2026-12-01: the rulings (recorded; §1, §3 and §9.2 not yet written)
+
+**Part A** ran on the Mac Studio from 2026-11-30 12:04Z to 2026-12-01, in the worktree `SecondaryGWKit-lpf08-b97e619`
+at `b97e6198` (code `2e6fee05`), and stopped at §2.7 with no §8 condition met: ten registered runs, 14.4 h, 19
+deviations, 8 proposed issues. Its records are on the Mac Studio in `var/levin-phase-floor-08/measurement/` (3.9 GB,
+35,275 files; `KEPT_ON_MAC_STUDIO.txt` lists 153 files, 3.15 GiB), not yet copied back. The laptop orchestrator's
+independent check of §A.3 passed on all seven points.
+
+**What it found** (its tables `t1_bc`, `t2_bm`, `t2b_accounting`, `t3_bs`, `t4_variants`, `t5_cost`):
+- **B-C:** 2,021,782 trusted Levin leaves in 211,579 calls; group leaves over 20–59 knots 136,960 / 131,055 and over
+  60+ knots 69,829 / 71,632 (`1e-7` / `1e-8`); in 1,428 / 1,298 calls the 60+-knot leaves declare at least 0.9 of the
+  call's abserr.
+- **B-M:** 1,414 scored leaves, 86 understating, concentrated in group leaves over 60+ knots at $V/\pi$ 60–$10^3$ (50 of
+  97 scored). On all 86, $V_P$, the halves and $Q$ share a sign; the shared part is a median 1.6 $\delta_1$. Order
+  barely helps ($2N$ leaves 0.19 of $|te_Q|$); re-solving the leaf on its knot intervals leaves $8.3\times10^{-5}$.
+- **B-S:** SKS ($|K - Q|$, $K$ the leaf re-solved on its knot intervals) detects 84 of 86 with 11 false refusals of
+  1,328 against $e'$; no signal detects all 86. One miss (`0|a|60-1e3#139`) rests on a reference that is not settled.
+- **The variants** on 493 scored referenced calls (honest / dishonest / unconverged): 07d's code 480 / 12 / 1; VKR,
+  VKR5, VKD and VKDV 492 / 0 / 1, no convergence change over 4,294 calls; VCKR 478 / 0 / 15; VN2R 488 / 4 / 1, not
+  qualifying. Group cost (regions / wall): VKDV 1.004 / 2.21, on the replayed set, not census-weighted.
+- **The orchestrator's check found:** the refusal variants refuse against 07d's trust declaration $D$, not $e'$, so at
+  the code's own threshold VKR's false refusals are 54 and VKR5's 15 (tables 3 and t2b score against $e'$); the
+  signals carry no margin; five strata end below 40 scored and unexhausted (`0|a|60-1e3` 6, `1-4|a|60-1e3` 5,
+  `1-4|g|60-1e3` 14, `5-19|a|60-1e3` 11, `unread|a|60-1e3` 7), logged by the agent as an implementation choice (its
+  deviation 12); deviation 7 (an unregistered probe past ten minutes) and deviation 8 (probe leaves read before the
+  projection was reported) are rule breaches.
+
+**The user's rulings:**
+- **The fix is VKDV** (`scripts/variants_08/levin_quadrature_VKDV.py`: `_V08_SIGNAL = 'K'`, `_V08_ACTION = 'DV'`,
+  `_V08_MIN_KNOTS = 1`). On a trusted Levin leaf spanning at least one table knot, it re-solves the leaf on its knot
+  intervals, returns that value $K$, and declares $D + |K - Q|$. Asked why VKDV rather than VKD (the same verdicts and
+  cost; VKD keeps $Q$ and widens the declaration), the orchestrator answered that VKDV returns the better value for the
+  same declared error (R2-28 at 0.00017 of its abserr against 0.51), at no extra cost, while VKD is the smaller change.
+  The user: *"OK, let's go for VKDV."*
+- **The under-filled strata:** *"for now, just record these and move on."* They are recorded here and to be opened as
+  an issue in the amendment commit.
+- **`QuadSourceIntegral` supplies the knots:** *"yes, it should supply knots to the integrator."* So §1's generic
+  argument (`knots=None`, as the variant has it) is supplied by `ComputeTargets/QuadSourceIntegral.py`, which is in
+  Part B's paths, and §5 states what R34 then moves outside `QuadSourceIntegral` (predicted: nothing).
+
+**Open, for the user when §1 is written:** the orchestrator proposed adding $K$'s own declared error on its intervals to
+VKDV's declaration, since VKDV returns $K$. VKDV as replayed does not. Adding it makes the code differ from the
+replayed variant, so X8 would need the variant re-run with the term (or X8 restated). The user has not ruled on it.
+
+*Not yet done:* §1, §3 and §9.2 (the predictions' additions) written; Part A's records copied back; the amendment
+committed and pushed as Part B's dispatch SHA (orchestrator note §A.4).
+
 ## 10. The fact-finding — Part D, on the Mac Studio, after Part C
 
 Ray-free, no lock, in a worktree at Part D's dispatch SHA, whose code is Part B's. Records under
