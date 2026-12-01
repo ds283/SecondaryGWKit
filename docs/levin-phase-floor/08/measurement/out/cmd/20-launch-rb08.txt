@@ -1,0 +1,6 @@
+run id      levin-phase-floor-08-rb08-20261130T142541
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-rb08-20261130T142541
+plan        /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/plan_rb08.json (72 commands)
+sh pid      96902
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/run_08.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-rb08-20261130T142541 --plan /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/plan_rb08.json; exit $?
+launcher    pid 96897, exiting without waiting

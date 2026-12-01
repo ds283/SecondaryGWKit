@@ -1,0 +1,5 @@
+# 2026-11-30T12:52:10Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/leaf_bm_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/bm_spec_probe.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/probe/bm 3 6
+carrier|h-1e-8-0-12591#5|0x1.2e0171c6b800ep+4: reproduces True rule v4 knots 103 14.4 s 
+5-19|g|60-1e3#000: reproduces True rule v4 knots 19 5.1 s 
+# exit 0 at 2026-11-30T12:52:31Z

@@ -135,6 +135,50 @@ Show the text to the user. On their word commit and push it, with Part A's recor
 pickles and nothing over 2 MB, by a list made first and decided for what is worth keeping in git, each file
 checked by SHA-256. That commit is Part B's dispatch SHA.
 
+## A″. Part A″ — the hybrid scored, on the Mac Studio (prompt §9.2.4)
+
+*Written 2026-12-01 by the orchestrator that took over at the handover.* At Part A's stop the user chose VKDV,
+then, on the orchestrator's finding that $K$ is less accurate than $Q$ on few-knot leaves (prompt §9.2.3), asked
+for a hybrid to be scored first, with every analytic component's knots (§9.2.2).
+
+### A″.1 Before you dispatch
+
+1. **The dispatch SHA:** the amendment commit carrying prompt §9.2, this section and Part A's records, pushed on the
+   user's word.
+2. **The user's word that the Mac Studio is free.**
+3. **On the Mac Studio, read-only:** the main checkout clean; `runregistrykit list` with nothing `running` or
+   stale; no `var/levin-phase-floor-08/measurement-add/`; Part A's records unchanged against
+   `docs/levin-phase-floor/08/measurement/COPYBACK.txt`, `KEPT_ON_MAC_STUDIO.txt`, `KEPT_REPLAYS_ON_MAC_STUDIO/`
+   and `DUPLICATES_IN_GIT.txt` (35,325 files between them); the scratch copy against its certification.
+4. **The worktree:** `git fetch origin`; `git worktree add --detach ../SecondaryGWKit-lpf08-<short SHA> <SHA>`;
+   Part A's worktree `SecondaryGWKit-lpf08-b97e619` removed on the user's word.
+5. **The marker,** as §A.1 item 5.
+
+### A″.2 Dispatch
+
+One fresh Claude Code session on the Mac Studio, over the saved `MacStudio` connection, in the worktree, on Opus
+(Part A's session is not reachable from this account). Its brief: prompt §9.2.4 is its whole scope, with §2's rules
+and §A.2's, and:
+- it writes only `var/levin-phase-floor-08/measurement-add/` and its own registered runs (`add-*`);
+- Part A's records under `var/levin-phase-floor-08/measurement/` are read-only; its scripts are copied, not edited;
+- the variants' diffs against VKDV's module touch only the value's knot threshold;
+- projection first, reported before the runs; beyond 12 hours is a stop;
+- it stops at §9.2.4 item 5, and at a reproduction that fails, and reports. It recommends nothing.
+
+### A″.3 At the stop, before you relay
+
+Read-only, with your own readers:
+1. Scope, as §A.3 item 1.
+2. **The reader:** on five analytic calls Part A read and five it did not, the knot list re-read yourself.
+3. **Reproduction:** on three calls, VKD's and VKDV's records equal Part A's, by your own comparison.
+4. **The variants:** each diff against VKDV's module touches only the threshold; one call re-run under VKDH20
+   yourself.
+5. **A1 and A2:** re-scored by your own reader (`k_vs_q_calls.py`'s method), in exact `Fraction`s where it decides.
+
+Relay the tables as written, with your re-scoring beside them. The user chooses; §1, §3 and the predictions'
+additions are then written as prompt §9.3 (the VKDV drafts are a start), shown to the user, and committed with
+Part A″'s records as Part B's dispatch SHA.
+
 ---
 
 ## B. Part B — the code, on the laptop

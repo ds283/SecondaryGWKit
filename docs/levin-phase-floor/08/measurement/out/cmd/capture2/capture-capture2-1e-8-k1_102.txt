@@ -1,0 +1,94 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/capture_worker_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/capture_specs/capture2/capture2-1e-8-k1_102.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T19:17:15Z
+# ----
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+h-1e-8-1-10772: done matched True captured 1 56.76 s
+h-1e-8-1-10898: done matched True captured 1 0.44 s
+h-1e-8-1-11097: done matched True captured 1 0.43 s
+h-1e-8-1-10971: done matched True captured 1 0.25 s
+h-1e-8-1-11019: done matched True captured 1 0.42 s
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+h-1e-8-1-10950: done matched True captured 1 0.35 s
+h-1e-8-1-10923: done matched True captured 1 0.71 s
+h-1e-8-1-11156: done matched True captured 1 0.40 s
+h-1e-8-1-11217: done matched True captured 1 0.14 s
+h-1e-8-1-11201: done matched True captured 1 0.26 s
+h-1e-8-1-11235: done matched True captured 1 0.27 s
+h-1e-8-1-35144: done matched True captured 1 0.27 s
+h-1e-8-1-11270: done matched True captured 1 0.14 s
+h-1e-8-1-35295: done matched True captured 1 0.43 s
+h-1e-8-1-35315: done matched True captured 1 0.28 s
+h-1e-8-1-35278: done matched True captured 1 0.72 s
+h-1e-8-1-35177: done matched True captured 1 0.26 s
+h-1e-8-1-35244: done matched True captured 1 0.26 s
+h-1e-8-1-35291: done matched True captured 1 0.28 s
+h-1e-8-1-35203: done matched True captured 1 0.15 s
+h-1e-8-1-35301: done matched True captured 1 0.30 s
+h-1e-8-1-35445: done matched True captured 1 0.30 s
+h-1e-8-1-35356: done matched True captured 1 0.29 s
+h-1e-8-1-35474: done matched True captured 1 0.15 s
+h-1e-8-1-35466: done matched True captured 1 0.77 s
+h-1e-8-1-35369: done matched True captured 1 0.28 s
+h-1e-8-1-1846: done matched True captured 1 0.28 s
+h-1e-8-1-34536: done matched True captured 1 0.29 s
+h-1e-8-1-34610: done matched True captured 1 0.33 s
+h-1e-8-1-34598: done matched True captured 1 0.15 s
+h-1e-8-1-1731: done matched True captured 1 0.17 s
+h-1e-8-1-34625: done matched True captured 1 0.31 s
+h-1e-8-1-34503: done matched True captured 1 0.83 s
+h-1e-8-1-34776: done matched True captured 1 0.30 s
+h-1e-8-1-14049: done matched True captured 1 0.14 s
+h-1e-8-1-34766: done matched True captured 1 0.30 s
+h-1e-8-1-38134: done matched True captured 1 0.14 s
+h-1e-8-1-37822: done matched True captured 1 0.29 s
+h-1e-8-1-37657: done matched True captured 1 0.32 s
+h-1e-8-1-2023: done matched True captured 1 0.80 s
+h-1e-8-1-38135: done matched True captured 1 0.32 s
+h-1e-8-1-13841: done matched True captured 1 0.16 s
+h-1e-8-1-2112: done matched True captured 2 0.16 s
+h-1e-8-1-13843: done matched True captured 1 0.30 s
+h-1e-8-1-2026: done matched True captured 1 0.32 s
+h-1e-8-1-37663: done matched True captured 1 0.32 s
+h-1e-8-1-2174: done matched True captured 1 0.32 s
+h-1e-8-1-2156: done matched True captured 1 0.63 s
+h-1e-8-1-2136: done matched True captured 1 0.39 s
+h-1e-8-1-2210: done matched True captured 1 0.33 s
+h-1e-8-1-2209: done matched True captured 1 0.14 s
+h-1e-8-1-2138: done matched True captured 1 0.33 s
+h-1e-8-1-2140: done matched True captured 1 0.32 s
+h-1e-8-1-2292: done matched True captured 1 0.32 s
+h-1e-8-1-14231: done matched True captured 1 0.87 s
+h-1e-8-1-2234: done matched True captured 1 0.33 s
+h-1e-8-1-2160: done matched True captured 1 0.34 s
+h-1e-8-1-2353: done matched True captured 2 0.36 s
+h-1e-8-1-14470: done matched True captured 1 0.32 s
+h-1e-8-1-14468: done matched True captured 1 0.32 s
+capture2-1e-8-k1_102: 60 units, 62 captures, 0 unmatched, 83 s
+# ----
+# end 2026-11-30T19:18:39Z
+# exit 0

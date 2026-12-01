@@ -1,0 +1,3 @@
+# protected inputs: 4391 files checked (154 of 07d's census run directory); 0 differ
+# worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619 HEAD b97e6198dcb1c2ed0451cd5e4312205f719088fb; status --short --ignored: empty
+# main checkout HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff; status --short: empty

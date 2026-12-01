@@ -1,0 +1,24 @@
+{
+ "name": "capturerb-1e-8-k2_2",
+ "worker": "1e-8-k2_2",
+ "units": [
+  {
+   "uid": "h-1e-8-2-21710",
+   "rtol": "1e-8",
+   "shard": 2,
+   "serial": 21710,
+   "capture": [
+    3
+   ]
+  },
+  {
+   "uid": "h-1e-8-2-35016",
+   "rtol": "1e-8",
+   "shard": 2,
+   "serial": 35016,
+   "capture": [
+    3
+   ]
+  }
+ ]
+}

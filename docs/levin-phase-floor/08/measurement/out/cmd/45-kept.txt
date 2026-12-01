@@ -1,0 +1,4 @@
+# 2026-12-01T02:34:55Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/kept_08.py
+153 files, 3.15 GiB
+# exit 0 at 2026-12-01T02:34:58Z

@@ -1,0 +1,4 @@
+# 2026-11-30T12:18:29Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/extract_leaves_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/regions_1e-8-k2_302.pkl /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/census_index.json.gz /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/leaves/1e-8-k2_302
+regions_1e-8-k2_302.pkl: 1160 units, 19869 calls, 253125 Levin leaves, V missing 0, 8 s
+# exit 0 at 2026-11-30T12:18:38Z

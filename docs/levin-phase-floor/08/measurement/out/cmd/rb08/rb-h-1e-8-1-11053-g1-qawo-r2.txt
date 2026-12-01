@@ -1,0 +1,10 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/one_reading_07d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/refs/inputs/rb-h-1e-8-1-11053-g1.pkl qawo 2 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-11053-g1-qawo-r2.json --sid rb-h-1e-8-1-11053-g1 --unit h-1e-8-1-11053 --index 1 --rtol 1e-08 --workers 2
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T16:30:25Z
+# ----
+{"sample": "rb-h-1e-8-1-11053-g1", "route": "B", "impl": "qawo", "res": 2, "value_hex": "0x1.3296361a0a4aap-97", "value_30": "7.55794723156384916472957564067e-30", "wall_s": 13.031586374971084, "ray_initialized": [false, false]}
+# ----
+# end 2026-11-30T16:30:40Z
+# exit 0

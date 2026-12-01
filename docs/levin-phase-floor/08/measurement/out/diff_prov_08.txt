@@ -1,0 +1,10 @@
+504a505,513
+> # prompt 08: 08 Part A's tree h is its worktree at the dispatch SHA b97e6198, whose code is 07d's (2e6fee05; the diff of
+> # AdaptiveLevin ComputeTargets LiouvilleGreen tools between them is empty). 07d's census tree (80804e75, removed) is kept
+> # by name, not used; the records directory is var/levin-phase-floor-08/measurement/ (the same depth as 07d's census).
+> H07D_TREE, H07D_SHA = H_TREE, H_SHA  # prompt 08: 07d's census tree (80804e75, removed), not used
+> H_TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619")  # prompt 08
+> H_SHA = "b97e6198dcb1c2ed0451cd5e4312205f719088fb"  # prompt 08: 08's dispatch SHA; code = 2e6fee05's
+> TREES = {"h": (H_TREE, H_SHA)}  # prompt 08: one tree
+> RUN07D = MAIN / "var" / "runs" / "levin-phase-floor-07d-census-20261125T131837"  # prompt 08: 07d's census, read only
+> CHECKPOINT07D_SHA256_PREFIX = "529ed915"  # prompt 08

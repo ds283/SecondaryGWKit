@@ -1,0 +1,1 @@
+12 commands (6 per spec), writes only out/bm/b1/, out/bm/carriers/ and out/cmd/bm1/.

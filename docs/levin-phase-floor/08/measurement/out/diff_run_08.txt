@@ -1,0 +1,19 @@
+1c1,6
+< """levin-phase-floor prompt 06j: the registered run's driver. New in 06j (after 06g's run_refs.py, kept in
+---
+> """levin-phase-floor prompt 08 Part A: 07d diag5's scripts/run_07d.py (byte-identical to refs7's and 07d Part A's;
+> copied unchanged into from_07d_diag5/) copied, changed only where marked "prompt 08": every command runs with its cwd in
+> the worktree (prov08.TREE; the brief's rule), and the cmd header records that cwd. ROOT, where its records go, is
+> var/levin-phase-floor-08/measurement. The earlier text follows.
+> 
+> levin-phase-floor prompt 06j: the registered run's driver. New in 06j (after 06g's run_refs.py, kept in
+53a59
+> CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619")  # prompt 08: the worktree
+202c208
+<         f.write(f"# PYTHONPATH {env.get('PYTHONPATH')}\n# cwd {ROOT}\n# host {socket.gethostname()}\n# start {utc()}\n# ----\n")
+---
+>         f.write(f"# PYTHONPATH {env.get('PYTHONPATH')}\n# cwd {CWD}\n# host {socket.gethostname()}\n# start {utc()}\n# ----\n")  # prompt 08
+204c210
+<         p = subprocess.Popen(job["argv"], cwd=str(ROOT), env=env, stdin=subprocess.DEVNULL, stdout=f,
+---
+>         p = subprocess.Popen(job["argv"], cwd=str(CWD), env=env, stdin=subprocess.DEVNULL, stdout=f,  # prompt 08

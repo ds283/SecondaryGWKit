@@ -1,0 +1,1 @@
+capture_worker_08.py, one command per census worker holding a drawn unit; writes only state/captures/capturerb/ and out/cmd/capturerb/.

@@ -1,0 +1,9 @@
+# 2026-11-30T14:27:57Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/make_variants_08.py
+VKR K R 1 49efdd9ce88f
+VKR5 K R 5 e6b84438e2a4
+VKD K D 1 024654ec9fb9
+VKDV K DV 1 3c4bd526b85d
+VCKR CK R 1 205ef4953327
+VN2R N2 R 0 8cf14ee012bc
+# exit 0 at 2026-11-30T14:27:58Z

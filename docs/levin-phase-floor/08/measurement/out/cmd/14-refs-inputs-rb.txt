@@ -1,0 +1,34 @@
+# 2026-11-30T13:05:23Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/refs_inputs_rb08.py rb /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/selection_rb_sids.json
+rb-h-1e-8-0-34038-g2 B {'n_seg': 198.0, 'span_q': 378.06871411402244, 'span_f': 378.06871411402244, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 198.0, 'D_nonmono': 0.0}
+rb-h-1e-8-1-35510-g3 B {'n_seg': 1650.0, 'span_q': 3756484998.7262206, 'span_f': 3756484998.7262206, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1650.0, 'D_nonmono': 0.0}
+rb-h-1e-7-1-34607-g2 B {'n_seg': 406.0, 'span_q': 4138.91242980957, 'span_f': 4138.91242980957, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 406.0, 'D_nonmono': 0.0}
+rb-h-1e-7-1-10772-g4 B {'n_seg': 34.0, 'span_q': 56.41433995496284, 'span_f': 56.41433995496284, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 34.0, 'D_nonmono': 0.0}
+rb-h-1e-7-3-985-g4 B {'n_seg': 154.0, 'span_q': 193.8087684452545, 'span_f': 193.8087684452545, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 154.0, 'D_nonmono': 0.0}
+rb-h-1e-8-3-843-g2 B {'n_seg': 180.0, 'span_q': 265.0253525494506, 'span_f': 265.0253525494506, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 180.0, 'D_nonmono': 0.0}
+rb-h-1e-7-2-21957-g6 B {'n_seg': 342.0, 'span_q': 67365.13866947568, 'span_f': 67365.13866947568, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 342.0, 'D_nonmono': 0.0}
+rb-h-1e-8-1-35481-g3 B {'n_seg': 1654.0, 'span_q': 1300829086.1861608, 'span_f': 1300829086.1861608, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1654.0, 'D_nonmono': 0.0}
+rb-h-1e-7-2-21924-g3 B {'n_seg': 950.0, 'span_q': 130028.89864124324, 'span_f': 130028.89864124324, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 950.0, 'D_nonmono': 0.0}
+rb-h-1e-8-0-33648-g6 B {'n_seg': 92.0, 'span_q': 2198.702577577811, 'span_f': 2198.702577577811, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 92.0, 'D_nonmono': 0.0}
+rb-h-1e-7-2-1437-g2 B {'n_seg': 398.0, 'span_q': 4106.614281445742, 'span_f': 4106.614281445742, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 398.0, 'D_nonmono': 0.0}
+rb-h-1e-7-0-33786-g5 B {'n_seg': 78.0, 'span_q': 75.11739969307327, 'span_f': 75.11739969307327, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 78.0, 'D_nonmono': 0.0}
+rb-h-1e-8-1-1743-g1 B {'n_seg': 1890.0, 'span_q': 11119414684.139992, 'span_f': 11119289970.729187, 'D_q': 17197.474953857865, 'D_f': 110740.3275590954, 'n_nonmono': 1.0, 'n_steep': 2.0, 'n_split': 1894.0, 'D_nonmono': 17197.474953857865}
+rb-h-1e-7-2-21570-g5 B {'n_seg': 80.0, 'span_q': 1455.8544419124582, 'span_f': 1455.8544419124582, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 80.0, 'D_nonmono': 0.0}
+rb-h-1e-8-2-37528-g5 B {'n_seg': 1498.0, 'span_q': 216544760653.56317, 'span_f': 216544760653.56317, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1498.0, 'D_nonmono': 0.0}
+rb-h-1e-8-2-1330-g5 B {'n_seg': 418.0, 'span_q': 1330186.3043376391, 'span_f': 1330186.3043376391, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 418.0, 'D_nonmono': 0.0}
+rb-h-1e-7-1-2023-g4 B {'n_seg': 2130.0, 'span_q': 67387844064.45663, 'span_f': 67387844064.45663, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 2130.0, 'D_nonmono': 0.0}
+rb-h-1e-7-0-1866-g3 B {'n_seg': 1846.0, 'span_q': 33411452.16236957, 'span_f': 33411452.16236957, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1846.0, 'D_nonmono': 0.0}
+rb-h-1e-7-3-34403-g3 B {'n_seg': 1292.0, 'span_q': 6538076.465556936, 'span_f': 6538076.465556936, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1292.0, 'D_nonmono': 0.0}
+rb-h-1e-7-2-13663-g4 B {'n_seg': 1966.0, 'span_q': 168964366156.74936, 'span_f': 168964366156.74936, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1966.0, 'D_nonmono': 0.0}
+rb-h-1e-8-1-10768-g2 B {'n_seg': 512.0, 'span_q': 12883.832510197595, 'span_f': 12883.832510197595, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 512.0, 'D_nonmono': 0.0}
+rb-h-1e-7-3-37320-g4 B {'n_seg': 1766.0, 'span_q': 7461514954.953128, 'span_f': 7461514954.953128, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1766.0, 'D_nonmono': 0.0}
+rb-h-1e-8-2-35016-g3 B {'n_seg': 2108.0, 'span_q': 35060633649.84385, 'span_f': 35060633649.84385, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 2108.0, 'D_nonmono': 0.0}
+rb-h-1e-7-1-2167-g2 B {'n_seg': 2490.0, 'span_q': 1109243505936.15, 'span_f': 1109243505936.15, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 2490.0, 'D_nonmono': 0.0}
+rb-h-1e-7-0-1872-g3 B {'n_seg': 1206.0, 'span_q': 3655587662.60207, 'span_f': 3655587662.60207, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1206.0, 'D_nonmono': 0.0}
+rb-h-1e-8-2-21710-g3 B {'n_seg': 308.0, 'span_q': 627.4716229646501, 'span_f': 627.4716229646501, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 308.0, 'D_nonmono': 0.0}
+rb-h-1e-8-1-11053-g1 B {'n_seg': 612.0, 'span_q': 10945.11504400961, 'span_f': 10945.11504400961, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 612.0, 'D_nonmono': 0.0}
+rb-h-1e-7-1-14044-g1 B {'n_seg': 2154.0, 'span_q': 166381040187.6007, 'span_f': 166380915474.18994, 'D_q': 17197.474953857865, 'D_f': 110740.3275590954, 'n_nonmono': 1.0, 'n_steep': 2.0, 'n_split': 2158.0, 'D_nonmono': 17197.474953857865}
+rb-h-1e-8-2-13630-g5 B {'n_seg': 1914.0, 'span_q': 109135117442.48997, 'span_f': 109135117442.48997, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 1914.0, 'D_nonmono': 0.0}
+rb-h-1e-8-0-13761-g4 B {'n_seg': 2006.0, 'span_q': 74962522941.87402, 'span_f': 74962522941.87402, 'D_q': 0.0, 'D_f': 0.0, 'n_nonmono': 0.0, 'n_steep': 0.0, 'n_split': 2006.0, 'D_nonmono': 0.0}
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/inputs_rb.json 41bffcbc26e1abc924d472844c9c61e534e05d7fa932020e4fc068a2b23c962e
+# exit 0 at 2026-11-30T13:05:49Z

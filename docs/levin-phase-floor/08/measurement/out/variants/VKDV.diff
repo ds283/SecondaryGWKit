@@ -1,0 +1,142 @@
+--- 07d
++++ VKDV
+@@ -4455,6 +4455,7 @@
+     diagnostics_path: Optional[Union[str, Path]] = None,
+     _test_only_bypass_roundoff_premise: bool = False,
+     _test_only_bypass_location: bool = False,
++    knots=None,  # variant 08
+ ):
+     """
+     The adaptive driver, under one error budget for the whole call
+@@ -4865,6 +4866,13 @@
+     # the tree's test passed and the edge rule, or the range rule, refused.
+     num_edge_rule_refusals = 0
+     num_range_rule_refusals = 0
++    # variant 08: the signal's counts, and the caller's knots sorted once
++    num_08_checks = 0
++    num_08_refusals = 0
++    num_08_redeclared = 0
++    num_08_value_changed = 0
++    num_08_extra_solves = 0
++    knots_08 = None if knots is None else np.asarray(sorted(float(k) for k in knots), dtype=float)
+ 
+     # The stop's counts (prompt 07c section 1.4), over the whole run of the call: the roots stopped, the
+     # leaves stopped (at a stop and after it), and the bisections at the noise level counted against a
+@@ -5327,6 +5335,8 @@
+         """
+         nonlocal num_checks, num_untrusted_found
+         nonlocal num_edge_rule_refusals, num_range_rule_refusals
++        nonlocal num_08_checks, num_08_refusals, num_08_redeclared, num_08_value_changed  # variant 08
++        nonlocal num_08_extra_solves  # variant 08
+         if leaf.dataL is None:
+             _solve_halves(leaf)
+         dataL, dataR = leaf.dataL, leaf.dataR
+@@ -5390,6 +5400,49 @@
+         # The stop below a refused leaf (prompt 07c section 1.1): what this check found, for the noise
+         # level; and a leaf the rate rules refuse roots a subtree, unless it already belongs to one (its
+         # root is then the outermost refused leaf above it, taken at its bisection).
++        # variant 08: the signal on a trusted Levin leaf (see the variant's header)
++        dS_08 = None
++        alt_08 = None
++        if trusted and not leaf.is_direct:
++            lo_08, hi_08 = min(a, b), max(a, b)
++            if _V08_SIGNAL == "N2":
++                cL_08, cR_08 = (c + a) / 2.0, (b + c) / 2.0
++                vals_08 = []
++                for sp_08 in ((a, cL_08), (cL_08, c), (c, cR_08), (cR_08, b)):
++                    vals_08.append(
++                        _adaptive_levin_subregion(
++                            sp_08, f, BasisData, id_label=id_label, chebyshev_order=2 * chebyshev_order, rtol=rtol,
++                            notify_label=notify_label, build_p_sample=build_p_sample,
++                            diagnostics_path=resolved_diagnostics_path, vectorize_cache=vectorize_cache,
++                            force_direct=False, guard_rates=guard_rates,
++                            guard_sign_change_phases=guard_sign_change_phases,
++                        )["value"]
++                    )
++                    num_08_extra_solves += 1
++                alt_08 = (vals_08[0] + vals_08[1]) + (vals_08[2] + vals_08[3])
++            elif knots_08 is not None:
++                ks_08 = knots_08[(knots_08 > lo_08) & (knots_08 < hi_08)]
++                if len(ks_08) >= max(_V08_MIN_KNOTS, 1):
++                    brk_08 = [lo_08] + [float(k) for k in ks_08] + [hi_08]
++                    vals_08 = []
++                    for pa_08, pb_08 in zip(brk_08[:-1], brk_08[1:]):
++                        vals_08.append(
++                            _adaptive_levin_subregion(
++                                (pa_08, pb_08), f, BasisData, id_label=id_label, chebyshev_order=chebyshev_order,
++                                rtol=rtol, notify_label=notify_label, build_p_sample=build_p_sample,
++                                diagnostics_path=resolved_diagnostics_path, vectorize_cache=vectorize_cache,
++                                force_direct=(_V08_SIGNAL == "CK"), guard_rates=guard_rates,
++                                guard_sign_change_phases=guard_sign_change_phases,
++                            )["value"]
++                        )
++                        num_08_extra_solves += 1
++                    alt_08 = math.fsum(vals_08)
++            if alt_08 is not None:
++                num_08_checks += 1
++                dS_08 = float(np.fabs(alt_08 - quarters_sum))
++                if _V08_ACTION == "R" and dS_08 > max(residual, delta1) / (1.0 - ratio):
++                    trusted = False
++                    num_08_refusals += 1
+         chase_check[leaf.seq] = (delta1, delta2, noise_yardstick)
+         if refused_by_rate_rule:
+             chase_root.setdefault(leaf.seq, leaf.seq)
+@@ -5400,6 +5453,9 @@
+         if trusted:
+             region._trusted = True
+             region._declared_resolution = max(residual, delta1) / (1.0 - ratio)
++            if dS_08 is not None and _V08_ACTION in ("D", "DV"):  # variant 08
++                region._declared_resolution = region._declared_resolution + dS_08
++                num_08_redeclared += 1
+         else:
+             region._trusted = False
+             num_untrusted_found += 1
+@@ -5413,7 +5469,11 @@
+                 region._declared_resolution = None
+         _restore_error(leaf)
+         if trusted:
+-            _set_value(leaf, quarters_sum, "quarters")
++            if dS_08 is not None and _V08_ACTION == "DV":  # variant 08
++                _set_value(leaf, alt_08, "knots")
++                num_08_value_changed += 1
++            else:
++                _set_value(leaf, quarters_sum, "quarters")
+         leaf.checked = True
+         num_checks += 1
+         _push_candidate(leaf)
+@@ -6139,6 +6199,13 @@
+         # sum is positive.
+         "num_edge_rule_refusals": int(num_edge_rule_refusals),
+         "num_range_rule_refusals": int(num_range_rule_refusals),
++        # variant 08: the signal's counts
++        "num_08_checks": int(num_08_checks),
++        "num_08_refusals": int(num_08_refusals),
++        "num_08_redeclared": int(num_08_redeclared),
++        "num_08_value_changed": int(num_08_value_changed),
++        "num_08_extra_solves": int(num_08_extra_solves),
++        "num_08_no_knots": int(knots is None),
+         # the stop below a refused leaf (prompt 07c section 1.4), over the whole run of the call: the
+         # roots stopped, the leaves stopped at a stop or after it (each not refinable, so each returned
+         # floor-limited), and the bisections at the noise level counted against a root. The stop acts in
+@@ -6522,6 +6589,7 @@
+     notify_label: str = None,
+     emit_diagnostics=False,
+     diagnostics_path: Optional[Union[str, Path]] = None,
++    knots=None,  # variant 08: the caller's table knots (None: 07d's behaviour)
+ ):
+     """
+     Adaptive Levin quadrature of an integral of the form
+@@ -6802,4 +6870,13 @@
+         notify_label=notify_label,
+         emit_diagnostics=emit_diagnostics,
+         diagnostics_path=diagnostics_path,
++        knots=knots,  # variant 08
+     )
++
++
++# variant 08: this variant's constants
++_VARIANT_08 = 'VKDV'
++_V08_SIGNAL = 'K'
++_V08_ACTION = 'DV'
++_V08_MIN_KNOTS = 1
++_V08_TAKES_KNOTS = True

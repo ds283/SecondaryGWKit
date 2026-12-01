@@ -1,0 +1,40 @@
+{
+ "header": {
+  "written": "2026-11-30T23:05:11Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/ref48_bm_08.py",
+  "script_sha256": "41c91692245430230ffc089462643d43d29b88d1b26c62e02052dfe04d04b151",
+  "tree_head": "b97e6198dcb1c2ed0451cd5e4312205f719088fb",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/ref48_sel_2.json": "88168fdc097a36ccc1e14a3ab38d28dd6a2de658c35346e85760390ecea0e305",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/from_07d_a2/leafref_v4.py": "f365923ca8c5665e10d25a75069556acb2c8f9d4c6f6cfe6f01963e2ebe904b1",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/from_07d_a2_addendum/ref48_add.py": "519493bec594b28a3f163bc150ba7bc90b10990fe611c6825f49d69ee11aabdc"
+  },
+  "inputs_named": {}
+ },
+ "id": "0|g|60-1e3#088",
+ "reason": "a",
+ "n_pieces": 1,
+ "sigma_hat": 3.507129572330003e-26,
+ "levels": {
+  "512": {
+   "I": "-0x1.7b3c2e9435664p-101",
+   "sum_w2": 1.0749946797279393e-09
+  },
+  "1024": {
+   "I": "-0x1.7b3c2e8f6859dp-101",
+   "sum_w2": 5.374973398639696e-10
+  }
+ },
+ "finest": 1024,
+ "ref48": "-0x1.7b3c2e8f6859dp-101",
+ "change": 4.408995566893813e-40,
+ "noise": 1.6261850593196935e-30,
+ "eps48": "0x1.07dd15a97e924p-99",
+ "moving_at_2048": null,
+ "evals": 73728,
+ "wall_s": 7.063199708005413
+}

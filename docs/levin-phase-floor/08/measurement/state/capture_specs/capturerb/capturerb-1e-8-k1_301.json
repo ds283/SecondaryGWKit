@@ -1,0 +1,51 @@
+{
+ "name": "capturerb-1e-8-k1_301",
+ "worker": "1e-8-k1_301",
+ "units": [
+  {
+   "uid": "h-1e-8-1-10768",
+   "rtol": "1e-8",
+   "shard": 1,
+   "serial": 10768,
+   "capture": [
+    2
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-11053",
+   "rtol": "1e-8",
+   "shard": 1,
+   "serial": 11053,
+   "capture": [
+    1
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-35481",
+   "rtol": "1e-8",
+   "shard": 1,
+   "serial": 35481,
+   "capture": [
+    3
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-35510",
+   "rtol": "1e-8",
+   "shard": 1,
+   "serial": 35510,
+   "capture": [
+    3
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-1743",
+   "rtol": "1e-8",
+   "shard": 1,
+   "serial": 1743,
+   "capture": [
+    1
+   ]
+  }
+ ]
+}

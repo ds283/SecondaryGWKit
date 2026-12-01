@@ -1,0 +1,1 @@
+levin-phase-floor prompt 08 Part A section 2.3 (B-M) on the Mac Studio (mps026298; worktree at b97e6198, code 07d's): the 48-point second pass by state/rule_ref48_and_topup_08.md section 1 on batch 2's 826 leaves (782 undecided on v4, 44 understating). Six workers; projected 4.5 h (98,000 CPU-s); backstop 6 h.

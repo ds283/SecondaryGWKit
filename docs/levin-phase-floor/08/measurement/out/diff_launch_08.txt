@@ -1,0 +1,23 @@
+1c1,5
+< """levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/launch_07d.py (a record; copied unchanged into
+---
+> """levin-phase-floor prompt 08 Part A: 07d diag5's scripts/launch_diag5.py (= refs7's launch_refs7.py; copied unchanged
+> into from_07d_diag5/) copied, changed only where marked "prompt 08": the driver is scripts/run_08.py; the prompt recorded
+> in the registry is "08"; the detached sh and the run's recorded cwd are the worktree. The earlier text follows.
+> 
+> levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/launch_07d.py (a record; copied unchanged into
+36a41
+> CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619")  # prompt 08: the worktree
+38c43
+< SCRIPT = HERE / "run_07d.py"  # prompt 07d
+---
+> SCRIPT = HERE / "run_08.py"  # prompt 08
+53c58
+<         campaign="levin-phase-floor", prompt="07d", slug=slug, purpose=purpose, argv=argv, cwd=str(ROOT),
+---
+>         campaign="levin-phase-floor", prompt="08", slug=slug, purpose=purpose, argv=argv, cwd=str(CWD),  # prompt 08
+62c67,68
+<     child = subprocess.Popen(["nohup", "sh", "-c", command], cwd=str(ROOT), env=env, stdin=subprocess.DEVNULL,
+---
+>     child = subprocess.Popen(["nohup", "sh", "-c", command], cwd=str(CWD),  # prompt 08
+>                               env=env, stdin=subprocess.DEVNULL,

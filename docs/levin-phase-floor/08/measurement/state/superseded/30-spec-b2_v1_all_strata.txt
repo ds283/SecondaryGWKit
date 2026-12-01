@@ -1,0 +1,4 @@
+# 2026-11-30T19:20:26Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/make_bm_spec_08.py sample b2 48 144
+h-1e-7-0-12888 #11: no capture
+# exit 1 at 2026-11-30T19:20:26Z

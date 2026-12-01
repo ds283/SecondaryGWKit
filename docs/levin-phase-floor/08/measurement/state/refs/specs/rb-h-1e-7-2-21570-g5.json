@@ -1,0 +1,20 @@
+{
+ "sid": "rb-h-1e-7-2-21570-g5",
+ "capture": {
+  "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k2_302.pkl",
+  "offset": 0,
+  "length": 1290999,
+  "sha256": "ac43b525d10470b6262cca3de439f9b8c7714bc44af410b2e9df519f9618fbb0",
+  "override": null
+ },
+ "spans": [
+  [
+   "0x1.7dc9ddd9944eap+4",
+   "0x1.8b0e134cd0b2cp+4"
+  ]
+ ],
+ "points": [
+  "0x1.7dc9ddd9944eap+4",
+  "0x1.8b0e134cd0b2cp+4"
+ ]
+}

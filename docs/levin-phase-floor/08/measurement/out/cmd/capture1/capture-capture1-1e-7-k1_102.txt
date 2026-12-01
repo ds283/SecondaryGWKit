@@ -1,0 +1,115 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/capture_worker_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/capture_specs/capture1/capture1-1e-7-k1_102.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T12:46:53Z
+# ----
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+h-1e-7-1-20661: done matched True captured 2 57.66 s
+h-1e-7-1-10896: done matched True captured 1 0.45 s
+h-1e-7-1-10821: done matched True captured 1 0.80 s
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+h-1e-7-1-10890: done matched True captured 1 0.35 s
+h-1e-7-1-10884: done matched True captured 1 0.41 s
+h-1e-7-1-20691: done matched True captured 1 0.38 s
+h-1e-7-1-10891: done matched True captured 1 0.13 s
+h-1e-7-1-10995: done matched True captured 1 0.41 s
+h-1e-7-1-11112: done matched True captured 1 0.24 s
+h-1e-7-1-10984: done matched True captured 1 0.24 s
+h-1e-7-1-10922: done matched True captured 1 0.68 s
+h-1e-7-1-11094: done matched True captured 1 0.14 s
+h-1e-7-1-11027: done matched True captured 1 0.24 s
+h-1e-7-1-11247: done matched True captured 1 0.23 s
+h-1e-7-1-11200: done matched True captured 1 0.25 s
+h-1e-7-1-11233: done matched True captured 2 0.32 s
+h-1e-7-1-11176: done matched True captured 1 0.18 s
+h-1e-7-1-11155: done matched True captured 1 0.27 s
+h-1e-7-1-11267: done matched True captured 1 0.26 s
+h-1e-7-1-35135: done matched True captured 1 0.26 s
+h-1e-7-1-11179: done matched True captured 1 0.26 s
+h-1e-7-1-11222: done matched True captured 1 0.74 s
+h-1e-7-1-35217: done matched True captured 1 0.30 s
+h-1e-7-1-35279: done matched True captured 1 0.33 s
+h-1e-7-1-35156: done matched True captured 2 0.31 s
+h-1e-7-1-35327: done matched True captured 1 0.30 s
+h-1e-7-1-35179: done matched True captured 1 0.17 s
+h-1e-7-1-35283: done matched True captured 1 0.14 s
+h-1e-7-1-35263: done matched True captured 1 0.18 s
+h-1e-7-1-35267: done matched True captured 1 0.28 s
+h-1e-7-1-35160: done matched True captured 1 0.74 s
+h-1e-7-1-35251: done matched True captured 1 0.15 s
+h-1e-7-1-35229: done matched True captured 1 0.27 s
+h-1e-7-1-35444: done matched True captured 1 0.29 s
+h-1e-7-1-35508: done matched True captured 1 0.28 s
+h-1e-7-1-35339: done matched True captured 1 0.16 s
+h-1e-7-1-35430: done matched True captured 1 0.29 s
+h-1e-7-1-35431: done matched True captured 1 0.29 s
+h-1e-7-1-35405: done matched True captured 1 0.13 s
+h-1e-7-1-35364: done matched True captured 1 0.84 s
+h-1e-7-1-35432: done matched True captured 1 0.17 s
+h-1e-7-1-35406: done matched True captured 1 0.27 s
+h-1e-7-1-35521: done matched True captured 1 0.17 s
+h-1e-7-1-35463: done matched True captured 1 0.28 s
+h-1e-7-1-35409: done matched True captured 1 0.31 s
+h-1e-7-1-35435: done matched True captured 2 0.30 s
+h-1e-7-1-35344: done matched True captured 1 0.13 s
+h-1e-7-1-1745: done matched True captured 1 0.75 s
+h-1e-7-1-35533: done matched True captured 1 0.17 s
+h-1e-7-1-34621: done matched True captured 1 0.30 s
+h-1e-7-1-34622: done matched True captured 1 0.13 s
+h-1e-7-1-34536: done matched True captured 1 0.29 s
+h-1e-7-1-1849: done matched True captured 1 0.28 s
+h-1e-7-1-34623: done matched True captured 1 0.16 s
+h-1e-7-1-1731: done matched True captured 1 0.34 s
+h-1e-7-1-34542: done matched True captured 1 0.31 s
+h-1e-7-1-34502: done matched True captured 2 0.80 s
+h-1e-7-1-34601: done matched True captured 1 0.15 s
+h-1e-7-1-34613: done matched True captured 2 0.32 s
+h-1e-7-1-34637: done matched True captured 1 0.30 s
+h-1e-7-1-37656: done matched True captured 1 0.35 s
+h-1e-7-1-38135: done matched True captured 1 0.31 s
+h-1e-7-1-2026: done matched True captured 1 0.31 s
+h-1e-7-1-13844: done matched True captured 1 0.63 s
+h-1e-7-1-34642: done matched True captured 1 0.33 s
+h-1e-7-1-37830: done matched True captured 1 0.17 s
+h-1e-7-1-37663: done matched True captured 1 0.31 s
+h-1e-7-1-2205: done matched True captured 1 0.33 s
+h-1e-7-1-2174: done matched True captured 1 0.33 s
+h-1e-7-1-2208: done matched True captured 1 0.32 s
+h-1e-7-1-2228: done matched True captured 1 0.86 s
+h-1e-7-1-2210: done matched True captured 1 0.15 s
+h-1e-7-1-2211: done matched True captured 1 0.14 s
+h-1e-7-1-2213: done matched True captured 1 0.20 s
+h-1e-7-1-2229: done matched True captured 1 0.33 s
+h-1e-7-1-14228: done matched True captured 1 0.34 s
+h-1e-7-1-2120: done matched True captured 1 0.29 s
+h-1e-7-1-2234: done matched True captured 1 0.30 s
+h-1e-7-1-2160: done matched True captured 1 0.80 s
+h-1e-7-1-2355: done matched True captured 1 0.36 s
+h-1e-7-1-14466: done matched True captured 1 0.43 s
+capture1-1e-7-k1_102: 81 units, 87 captures, 0 unmatched, 91 s
+# ----
+# end 2026-11-30T12:48:26Z
+# exit 0

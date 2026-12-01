@@ -1,0 +1,25 @@
+('carrier', "K vs e'", 'bounded') 274
+('carrier', "K vs e'", 'undecided') 68
+('carrier', "K vs e'", 'understates') 8
+('carrier', "K vs e'+|K-Q|", 'bounded') 286
+('carrier', "K vs e'+|K-Q|", 'undecided') 64
+('carrier', "Q vs e'", 'bounded') 270
+('carrier', "Q vs e'", 'undecided') 64
+('carrier', "Q vs e'", 'understates') 16
+('sample', "K vs e'", 'bounded') 860
+('sample', "K vs e'", 'undecided') 552
+('sample', "K vs e'", 'understates') 28
+('sample', "K vs e'+|K-Q|", 'bounded') 885
+('sample', "K vs e'+|K-Q|", 'undecided') 555
+('sample', "Q vs e'", 'bounded') 798
+('sample', "Q vs e'", 'undecided') 573
+('sample', "Q vs e'", 'understates') 69
+largest |te_K| / (e' + |K-Q|) on decided leaves:
+  0.9497  1-4|g|10-20#002  (Q at 07d's code: undecided)
+  0.9189  1-4|g|10-20#029  (Q at 07d's code: bounded)
+  0.8836  1-4|g|10-20#001  (Q at 07d's code: undecided)
+  0.7329  5-19|g|60-1e3#062  (Q at 07d's code: bounded)
+  0.6986  1-4|g|60-1e3#019  (Q at 07d's code: undecided)
+  0.6786  5-19|g|60-1e3#106  (Q at 07d's code: bounded)
+  0.6465  1-4|g|20-60#042  (Q at 07d's code: bounded)
+  0.6441  1-4|g|60-1e3#055  (Q at 07d's code: undecided)

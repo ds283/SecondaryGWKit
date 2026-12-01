@@ -1,0 +1,83 @@
+{
+ "header": {
+  "title": "levin-phase-floor 07b Part A: piece references of rb-h-1e-7-2-21570-g5",
+  "written": "2026-11-30T16:28:59Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/leafref_rb08.py",
+  "script_sha256": "7e5215acefc4a1ee956189633dc7f9028b6ba4d39e8f0f26c5f29ceb3a751d9c",
+  "tool": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/tools/filon_reference.py",
+  "tool_sha256": "d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be",
+  "spec": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/refs/specs/rb-h-1e-7-2-21570-g5.json",
+  "spec_sha256": "f54600719abf4420eda2da18906b7c084cc8b0ec2f821884cae3f5e7bd5c1505",
+  "capture": {
+   "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k2_302.pkl",
+   "offset": 0,
+   "length": 1290999,
+   "sha256": "ac43b525d10470b6262cca3de439f9b8c7714bc44af410b2e9df519f9618fbb0",
+   "override": null
+  },
+  "workers": 2
+ },
+ "sid": "rb-h-1e-7-2-21570-g5",
+ "n_points": 2,
+ "n_production_edges": 81,
+ "n_edges": 81,
+ "n_tables": 3,
+ "split_ratio": 1.8,
+ "n_split_edges": 0,
+ "pieces": [
+  {
+   "lo": "0x1.7dc9ddd9944eap+4",
+   "hi": "0x1.8b0e134cd0b2cp+4",
+   "n_segments": 80
+  }
+ ],
+ "readings": {
+  "1": {
+   "res": 1,
+   "wall_s": 15.479187041986734,
+   "n_jobs": 5,
+   "job_wall_s": [
+    4.448250125045888,
+    4.541725750081241,
+    2.2247679580468684,
+    2.2803265410475433,
+    2.0828478330513462
+   ],
+   "pieces": [
+    {
+     "k": 0,
+     "value_30": "2.25086927335050133574239584386e-33",
+     "imag_30": "2.79244062147147205129990300661e-32",
+     "fit_noise_var": 1.0743071352609874e-88,
+     "jittered_minus_smooth": -3.0832908826001314e-44,
+     "direct_segments": 0,
+     "job_wall_s": 15.577918207272887
+    }
+   ]
+  },
+  "2": {
+   "res": 2,
+   "wall_s": 28.780696708941832,
+   "n_jobs": 5,
+   "job_wall_s": [
+    10.299035249976441,
+    10.297980082919821,
+    8.556131708086468,
+    8.50750308309216,
+    8.393824915983714
+   ],
+   "pieces": [
+    {
+     "k": 0,
+     "value_30": "2.25086927335392941102304090438e-33",
+     "imag_30": "2.79244062146908173893502530287e-32",
+     "fit_noise_var": 8.604641597410379e-89,
+     "jittered_minus_smooth": -2.85443144948022e-45,
+     "direct_segments": 0,
+     "job_wall_s": 46.054475040058605
+    }
+   ]
+  }
+ }
+}

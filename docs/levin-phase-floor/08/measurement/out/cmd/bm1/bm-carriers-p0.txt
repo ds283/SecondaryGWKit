@@ -1,0 +1,68 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/leaf_bm_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/bm_spec_carriers.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/bm/carriers 0 6
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T13:22:40Z
+# ----
+carrier|h-1e-7-0-33699#4|0x1.4e9e7523981afp+4: reproduces True rule v4 knots 41 8.7 s 
+carrier|h-1e-7-0-33699#4|0x1.709d3e1ac7f06p+4: reproduces True rule v4 knots 24 3.4 s 
+carrier|h-1e-7-0-12591#5|0x1.0a3f99beb1380p+4: reproduces True rule v4 knots 7 2.0 s 
+carrier|h-1e-7-0-12591#5|0x1.16c37227e6cb2p+4: reproduces True rule v4 knots 4 1.1 s 
+carrier|h-1e-7-0-12591#5|0x1.2e0171c6b800ep+4: reproduces True rule v4 knots 103 13.5 s 
+carrier|h-1e-7-0-12977#3|0x1.c140ee34b861cp+3: reproduces True rule v4 knots 4 1.6 s 
+carrier|h-1e-7-0-12977#3|0x1.dc541ef71f98cp+3: reproduces True rule ref48 knots 2 23.2 s 
+carrier|h-1e-7-0-12977#3|0x1.fdb896d5d2184p+3: reproduces True rule v4 knots 1 2.3 s 
+carrier|h-1e-7-0-12977#3|0x1.06c1e44e4726ep+4: reproduces True rule v4 knots 2 1.6 s 
+carrier|h-1e-7-0-12977#3|0x1.0bf25eb7ce226p+4: reproduces True rule v4 knots 5 1.3 s 
+carrier|h-1e-7-0-12977#3|0x1.14f8c44df08a0p+4: reproduces True rule v4 knots 5 1.4 s 
+carrier|h-1e-7-0-12977#3|0x1.1dff29e412f1cp+4: reproduces True rule v4 knots 9 1.7 s 
+carrier|h-1e-7-0-12977#5|0x1.d34db960fd311p+3: reproduces True rule v4 knots 4 2.2 s 
+carrier|h-1e-7-0-12977#5|0x1.45b4e8df10b9ep+4: reproduces True rule v4 knots 39 5.1 s 
+carrier|h-1e-7-0-13757#5|0x1.4952caf7bc1ecp+4: reproduces True rule v4 knots 25 2.6 s 
+carrier|h-1e-7-0-13757#5|0x1.5ba78b4bede96p+4: reproduces True rule v4 knots 3 1.0 s 
+carrier|h-1e-7-3-37337#1|0x1.2367dd821442ap+4: reproduces True rule v4 knots 1 0.7 s 
+carrier|h-1e-7-3-37337#1|0x1.499f091b98e37p+4: reproduces True rule v4 knots 3 1.1 s 
+carrier|h-1e-7-3-37337#1|0x1.4d78640f6efecp+4: reproduces True rule v4 knots 3 1.7 s 
+carrier|h-1e-7-3-37337#1|0x1.5384ce6a08975p+4: reproduces True rule v4 knots 3 1.4 s 
+carrier|h-1e-7-3-37337#1|0x1.599138c4a22fcp+4: reproduces True rule v4 knots 6 1.7 s 
+carrier|h-1e-7-3-37337#1|0x1.79759816b4c87p+4: reproduces True rule v4 knots 48 6.0 s 
+carrier|h-1e-7-3-13905#2|0x1.1123a66ce676ep+4: reproduces True rule v4 knots 3 2.0 s 
+carrier|h-1e-7-3-13905#2|0x1.43c747bfd8d8ap+4: reproduces True rule v4 knots 88 12.0 s 
+carrier|h-1e-7-3-13905#3|0x1.1123a66ce676ep+4: reproduces True rule v4 knots 3 2.0 s 
+carrier|h-1e-7-3-13905#3|0x1.43c747bfd8d8ap+4: reproduces True rule v4 knots 88 11.9 s 
+carrier|h-1e-8-0-33853#4|0x1.34160a3e0d67fp+4: reproduces True rule v4 knots 137 21.6 s 
+carrier|h-1e-8-0-12591#5|0x1.13c8a0273b8fbp+4: reproduces True rule v4 knots 13 3.0 s 
+carrier|h-1e-8-0-12591#5|0x1.1a56d48f1aac0p+4: reproduces True rule v4 knots 3 1.0 s 
+carrier|h-1e-8-0-12977#3|0x1.b83a889e95fa2p+3: reproduces True rule v4 knots 5 1.5 s 
+carrier|h-1e-8-0-12977#3|0x1.db6d14ce828e6p+3: reproduces True rule v4 knots 2 0.7 s 
+carrier|h-1e-8-0-12977#3|0x1.fb03785bfaf92p+3: reproduces True rule v4 knots 5 0.9 s 
+carrier|h-1e-8-0-12977#3|0x1.04ba0d72e5cf8p+4: reproduces True rule v4 knots 10 2.3 s 
+carrier|h-1e-8-0-12977#3|0x1.0b0b548f31180p+4: reproduces True rule v4 knots 2 1.5 s 
+carrier|h-1e-8-0-12977#3|0x1.132aaffcb6755p+4: reproduces True rule v4 knots 10 2.4 s 
+carrier|h-1e-8-0-12977#3|0x1.1c311592d8dd0p+4: reproduces True rule v4 knots 10 1.9 s 
+carrier|h-1e-8-0-12977#5|0x1.d51bcdb23745cp+3: reproduces True rule v4 knots 5 1.8 s 
+carrier|h-1e-8-0-12977#5|0x1.1c311592d8dd0p+4: reproduces True rule v4 knots 2 1.4 s 
+carrier|h-1e-8-0-12977#5|0x1.236966d7c12fep+4: reproduces True rule v4 knots 10 2.0 s 
+carrier|h-1e-8-0-12977#5|0x1.2aa1b81ca982ep+4: reproduces True rule v4 knots 10 1.7 s 
+carrier|h-1e-8-0-13757#5|0x1.40741b531fe60p+4: reproduces True rule v4 knots 3 1.1 s 
+carrier|h-1e-8-0-13757#5|0x1.4f3c95657999ep+4: reproduces True rule v4 knots 6 1.6 s 
+carrier|h-1e-8-0-13757#5|0x1.65b4fd067cd45p+4: reproduces True rule ref48 knots 110 828.4 s 
+carrier|h-1e-8-3-37337#1|0x1.3bdfe8d953146p+4: reproduces True rule v4 knots 24 4.7 s 
+carrier|h-1e-8-3-37337#1|0x1.4ab890cefaa22p+4: reproduces True rule v4 knots 3 1.5 s 
+carrier|h-1e-8-3-37337#1|0x1.4e91ebc2d0bd6p+4: reproduces True rule v4 knots 3 1.2 s 
+carrier|h-1e-8-3-37337#1|0x1.552b19f71b354p+4: reproduces True rule v4 knots 6 1.4 s 
+carrier|h-1e-8-3-37337#1|0x1.5cddcfdec76bcp+4: reproduces True rule v4 knots 12 2.1 s 
+carrier|h-1e-8-3-13905#2|0x1.0a7d5af03b000p+4: reproduces True rule v4 knots 11 3.1 s 
+carrier|h-1e-8-3-13905#2|0x1.12ac7cc4bf439p+4: reproduces True rule v4 knots 3 1.4 s 
+carrier|h-1e-8-3-13905#2|0x1.16c40daf01656p+4: reproduces True rule v4 knots 3 1.1 s 
+carrier|h-1e-8-3-13905#2|0x1.1ce7670e64980p+4: reproduces True rule v4 knots 11 3.1 s 
+carrier|h-1e-8-3-13905#2|0x1.2722515809ec6p+4: reproduces True rule v4 knots 11 2.0 s 
+carrier|h-1e-8-3-13905#3|0x1.024e391bb6bc8p+4: reproduces True rule v4 knots 45 4.5 s 
+carrier|h-1e-8-3-13905#3|0x1.11a6988a2ebb2p+4: reproduces True rule v4 knots 5 1.5 s 
+carrier|h-1e-8-3-13905#3|0x1.16411b91b9212p+4: reproduces True rule v4 knots 2 1.0 s 
+carrier|h-1e-8-3-13905#3|0x1.1be182d3d40f9p+4: reproduces True rule v4 knots 6 1.5 s 
+carrier|h-1e-8-3-13905#3|0x1.251688e2e8db8p+4: reproduces True rule v4 knots 6 2.5 s 
+carrier|h-1e-8-3-13905#3|0x1.3780950112736p+4: reproduces True rule v4 knots 22 3.0 s 
+# ----
+# end 2026-11-30T13:39:45Z
+# exit 0

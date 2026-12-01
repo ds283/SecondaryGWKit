@@ -1,0 +1,100 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/capture_worker_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/capture_specs/capture1/capture1-1e-8-k0_202.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T12:48:26Z
+# ----
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+h-1e-8-0-33613: done matched True captured 1 59.23 s
+h-1e-8-0-10454: done matched True captured 1 0.55 s
+h-1e-8-0-10641: done matched True captured 1 0.84 s
+h-1e-8-0-33664: done matched True captured 1 0.23 s
+h-1e-8-0-33627: done matched True captured 1 0.39 s
+h-1e-8-0-33576: done matched True captured 1 0.15 s
+h-1e-8-0-33647: done matched True captured 1 0.24 s
+h-1e-8-0-33628: done matched True captured 1 0.17 s
+h-1e-8-0-33524: done matched True captured 2 0.24 s
+h-1e-8-0-33783: done matched True captured 1 0.27 s
+h-1e-8-0-33629: done matched True captured 1 0.13 s
+h-1e-8-0-33604: done matched True captured 1 0.38 s
+h-1e-8-0-33632: done matched True captured 1 0.25 s
+h-1e-8-0-33685: done matched True captured 1 0.62 s
+h-1e-8-0-33817: done matched True captured 1 0.24 s
+h-1e-8-0-33693: done matched True captured 2 0.15 s
+h-1e-8-0-33818: done matched True captured 2 0.23 s
+h-1e-8-0-33843: done matched True captured 1 0.27 s
+h-1e-8-0-33820: done matched True captured 2 0.44 s
+h-1e-8-0-33748: done matched True captured 1 0.25 s
+h-1e-8-0-33824: done matched True captured 1 0.27 s
+h-1e-8-0-33717: done matched True captured 1 0.14 s
+h-1e-8-0-33984: done matched True captured 1 0.26 s
+h-1e-8-0-33911: done matched True captured 1 0.29 s
+h-1e-8-0-33937: done matched True captured 1 0.73 s
+h-1e-8-0-34012: done matched True captured 1 0.24 s
+h-1e-8-0-33941: done matched True captured 1 0.24 s
+h-1e-8-0-33896: done matched True captured 1 0.28 s
+h-1e-8-0-33959: done matched True captured 1 0.14 s
+h-1e-8-0-34015: done matched True captured 1 0.31 s
+h-1e-8-0-34016: done matched True captured 1 0.14 s
+h-1e-8-0-12603: done matched True captured 1 0.28 s
+h-1e-8-0-12644: done matched True captured 1 0.14 s
+h-1e-8-0-12747: done matched True captured 1 0.29 s
+h-1e-8-0-12766: done matched True captured 1 0.27 s
+h-1e-8-0-12749: done matched True captured 1 0.74 s
+h-1e-8-0-12724: done matched True captured 1 0.31 s
+h-1e-8-0-12704: done matched True captured 1 0.27 s
+h-1e-8-0-12649: done matched True captured 2 0.15 s
+h-1e-8-0-12622: done matched True captured 1 0.26 s
+h-1e-8-0-12930: done matched True captured 1 0.28 s
+h-1e-8-0-12806: done matched True captured 1 0.14 s
+h-1e-8-0-12830: done matched True captured 1 0.29 s
+h-1e-8-0-12916: done matched True captured 1 0.14 s
+h-1e-8-0-12917: done matched True captured 1 0.75 s
+h-1e-8-0-12960: done matched True captured 1 0.28 s
+h-1e-8-0-12899: done matched True captured 1 0.32 s
+h-1e-8-0-12810: done matched True captured 1 0.33 s
+h-1e-8-0-12954: done matched True captured 1 0.14 s
+h-1e-8-0-12813: done matched True captured 1 0.31 s
+h-1e-8-0-12871: done matched True captured 1 0.31 s
+h-1e-8-0-1776: done matched True captured 1 0.28 s
+h-1e-8-0-1862: done matched True captured 1 0.75 s
+h-1e-8-0-36828: done matched True captured 1 0.29 s
+h-1e-8-0-13757: done matched True captured 7 0.41 s
+h-1e-8-0-2064: done matched True captured 1 0.31 s
+h-1e-8-0-14161: done matched True captured 1 0.36 s
+h-1e-8-0-14123: done matched True captured 1 0.15 s
+h-1e-8-0-34912: done matched True captured 1 0.37 s
+h-1e-8-0-14305: done matched True captured 1 0.86 s
+h-1e-8-0-38463: done matched True captured 1 0.36 s
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/Quadrature/simple_quadrature.py:92: IntegrationWarning: The integral is probably divergent, or slowly convergent.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+h-1e-8-0-38951: done matched True captured 1 0.53 s
+h-1e-8-0-2310: done matched True captured 2 0.31 s
+h-1e-8-0-14524: done matched True captured 1 0.36 s
+capture1-1e-8-k0_202: 64 units, 76 captures, 0 unmatched, 86 s
+# ----
+# end 2026-11-30T12:49:53Z
+# exit 0

@@ -1,0 +1,87 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/run_08.py",
+    "--run-dir",
+    "<run dir>",
+    "--plan",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/plan_capture1.json"
+  ],
+  "campaign": "levin-phase-floor",
+  "checkpoint": "var/runs/levin-phase-floor-08-capture1-20261130T124653/checkpoint.jsonl",
+  "created": "2026-11-30T12:46:53+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+  "expected_units": 16,
+  "git_dirty": false,
+  "git_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "heartbeat_means": "Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each command's start and end, and every 60 s by a thread of the driver while its process lives.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "08",
+  "purpose": "levin-phase-floor prompt 08 Part A sections 2.1 and 2.3 on the Mac Studio (mps026298; worktree SecondaryGWKit-lpf08-b97e619 at b97e6198, code 07d's 2e6fee05): capture, without solving, the 1,363 census calls holding the leaf sample's batch 1 (48 a stratum, 27 strata) and the carriers' group calls at both rtols, each unit rebuilt from A3 v2's certified scratch copy (read only) and every call matched to 07d's census checkpoint. Ray-free, no lock, six at most; projected about 6 min.",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "levin-phase-floor-08-capture1-20261130T124653",
+  "scope": "16 commands, capture_worker_08.py; writes only var/levin-phase-floor-08/measurement/state/captures/capture1/ and out/cmd/capture1/.",
+  "script": "var/levin-phase-floor-08/measurement/scripts/run_08.py",
+  "script_sha256": "9c7469e908d5015f149dfcf60244794445c6d17b844f176aef8b0fa03690f2ca",
+  "unit": "commands"
+}

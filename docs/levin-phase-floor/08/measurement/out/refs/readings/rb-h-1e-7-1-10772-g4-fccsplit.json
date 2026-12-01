@@ -1,0 +1,79 @@
+{
+ "header": {
+  "title": "levin-phase-floor 07b Part A: piece references of rb-h-1e-7-1-10772-g4",
+  "written": "2026-11-30T16:30:09Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/leafref_rb08.py",
+  "script_sha256": "7e5215acefc4a1ee956189633dc7f9028b6ba4d39e8f0f26c5f29ceb3a751d9c",
+  "tool": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/tools/filon_reference.py",
+  "tool_sha256": "d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be",
+  "spec": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/refs/specs/rb-h-1e-7-1-10772-g4.json",
+  "spec_sha256": "aa29840b3b39632bd0b8a0c61747dfe88b4d2596ae987b2a53972c3842648128",
+  "capture": {
+   "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k1_102.pkl",
+   "offset": 0,
+   "length": 1287707,
+   "sha256": "15ad71deda8701a799c0ae98e48d149f810205316ca4e03fff53870d7fb48c86",
+   "override": null
+  },
+  "workers": 2
+ },
+ "sid": "rb-h-1e-7-1-10772-g4",
+ "n_points": 2,
+ "n_production_edges": 35,
+ "n_edges": 35,
+ "n_tables": 3,
+ "split_ratio": 1.8,
+ "n_split_edges": 0,
+ "pieces": [
+  {
+   "lo": "0x1.604ebc67c4dd8p+4",
+   "hi": "0x1.6692804ff16adp+4",
+   "n_segments": 34
+  }
+ ],
+ "readings": {
+  "1": {
+   "res": 1,
+   "wall_s": 5.720599916065112,
+   "n_jobs": 3,
+   "job_wall_s": [
+    3.81174158398062,
+    3.8463037500623614,
+    0.2738775829784572
+   ],
+   "pieces": [
+    {
+     "k": 0,
+     "value_30": "4.65057372441254268000647963157e-26",
+     "imag_30": "-5.08619022337107088483983824393e-26",
+     "fit_noise_var": 3.2231361802725304e-79,
+     "jittered_minus_smooth": 2.4481035242581126e-40,
+     "direct_segments": 0,
+     "job_wall_s": 7.9319229170214385
+    }
+   ]
+  },
+  "2": {
+   "res": 2,
+   "wall_s": 13.396838083048351,
+   "n_jobs": 3,
+   "job_wall_s": [
+    10.631709000095725,
+    10.674613417009823,
+    1.1185986670898274
+   ],
+   "pieces": [
+    {
+     "k": 0,
+     "value_30": "4.65057372441248397353497125319e-26",
+     "imag_30": "-5.08619022337107857536840633589e-26",
+     "fit_noise_var": 2.5720565080406734e-79,
+     "jittered_minus_smooth": 1.1334453828199118e-39,
+     "direct_segments": 0,
+     "job_wall_s": 22.424921084195375
+    }
+   ]
+  }
+ }
+}

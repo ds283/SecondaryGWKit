@@ -1,0 +1,36 @@
+1c1,4
+< """levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/plan_refs_07d.py (a record; copied unchanged into
+---
+> """levin-phase-floor prompt 08 Part A, (Rb): 07d refs7's scripts/plan_refs_refs7.py (copied byte for byte into from_07d_refs7/)
+> copied, changed only where marked "prompt 08": TREE is 08's worktree; the captures are this Part's manifests; the projection out/refs/refs_projection_rb08.json; the set rb; Route B's command leafref_rb08.py; the label rb08; the title names 08. refs7's text follows.
+> 
+> levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/plan_refs_07d.py (a record; copied unchanged into
+36c39
+< TREE = "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7"  # refs7 (Part A: -lpf07d-49ce964, removed)
+---
+> TREE = "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619"  # prompt 08  # refs7 (Part A: -lpf07d-49ce964, removed)
+44,46c47,50
+<     caps = json.loads((ROOT / "out" / "capture_refs7.json").read_text())  # refs7: x1_capture_refs7.py's captures
+<     man = {f"d:{c['sid']}": dict(c, path=str(Path(c['dir']) / c['pickle'])) for c in caps if c['capture_matches_census']}  # refs7
+<     proj_p = ROOT / "out" / "refs" / "refs_projection_refs7.json"  # refs7
+---
+>     import glob as _g08  # prompt 08: the captures are capture_worker_08.py's manifests (state/captures/*/captures_*.json)
+>     caps = [dict(e, sid=f"{e['unit']}|g{e['index']}") for p in sorted(_g08.glob(str(ROOT / "state" / "captures" / "*" / "captures_*.json"))) for e in json.loads(Path(p).read_text())["captures"] if not e.get("error")]  # prompt 08
+>     man = {f"d:{c['sid']}": c for c in caps if c['matched']}  # prompt 08: path, offset, length, sha256 in the entry; only units matched to the census
+>     proj_p = ROOT / "out" / "refs" / "refs_projection_rb08.json"  # prompt 08  # refs7
+49c53
+<     for s in ("r7",):  # refs7 (Part A: ("ra", "rt"))
+---
+>     for s in ("rb",):  # prompt 08  # refs7 (Part A: ("ra", "rt"))
+85c89,90
+<                          "argv": [PY, "-B", str(HERE / "leafref_refs7.py"), str(sp), str(readd / f"{key}-fccsplit.json"),  # refs7: leafref_refs7.py (Part A: leafref_07d.py)
+---
+>                          "argv": [PY, "-B", str(HERE / "leafref_rb08.py")  # prompt 08
+>                                   , str(sp), str(readd / f"{key}-fccsplit.json"),  # refs7: leafref_refs7.py (Part A: leafref_07d.py)
+92,93c97,99
+<     hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d refs7: the seven calls' readings plan", [proj_p])  # refs7: the title
+<     plan = {"label": "refs7", "header": hdr, "backstop_s": backstop, "backstop_divisor": 3, "check_after_s": 1800.0,  # refs7: the label (Part A: refs)
+---
+>     hdr = header(Path(__file__).resolve(), "levin-phase-floor 08 Part A: (Rb) readings plan", [proj_p])  # refs7: the title; prompt 08: the title
+>     plan = {"label": "rb08",  # prompt 08
+>              "header": hdr, "backstop_s": backstop, "backstop_divisor": 3, "check_after_s": 1800.0,  # refs7: the label (Part A: refs)

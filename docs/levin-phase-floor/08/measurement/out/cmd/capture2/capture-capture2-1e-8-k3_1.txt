@@ -1,0 +1,103 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/capture_worker_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/capture_specs/capture2/capture2-1e-8-k3_1.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T19:18:39Z
+# ----
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+h-1e-8-3-892: done matched True captured 1 57.18 s
+h-1e-8-3-985: done matched True captured 1 0.40 s
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+h-1e-8-3-1086: done matched True captured 1 0.95 s
+h-1e-8-3-1097: done matched True captured 1 0.24 s
+h-1e-8-3-1162: done matched True captured 1 0.25 s
+h-1e-8-3-34072: done matched True captured 1 0.40 s
+h-1e-8-3-1220: done matched True captured 1 0.30 s
+h-1e-8-3-1283: done matched True captured 1 0.45 s
+h-1e-8-3-34049: done matched True captured 1 0.27 s
+h-1e-8-3-1202: done matched True captured 1 0.15 s
+h-1e-8-3-1279: done matched True captured 1 0.72 s
+h-1e-8-3-1150: done matched True captured 1 0.27 s
+h-1e-8-3-1278: done matched True captured 1 0.17 s
+h-1e-8-3-34260: done matched True captured 1 0.47 s
+h-1e-8-3-34126: done matched True captured 1 0.26 s
+h-1e-8-3-34204: done matched True captured 1 0.44 s
+h-1e-8-3-34258: done matched True captured 1 0.31 s
+h-1e-8-3-34153: done matched True captured 1 0.27 s
+h-1e-8-3-34174: done matched True captured 1 0.19 s
+h-1e-8-3-34195: done matched True captured 1 0.26 s
+h-1e-8-3-34196: done matched True captured 1 0.59 s
+h-1e-8-3-34308: done matched True captured 1 0.28 s
+h-1e-8-3-34413: done matched True captured 1 0.31 s
+h-1e-8-3-34401: done matched True captured 1 0.30 s
+h-1e-8-3-34370: done matched True captured 1 0.30 s
+h-1e-8-3-34351: done matched True captured 1 0.31 s
+h-1e-8-3-34403: done matched True captured 1 0.28 s
+h-1e-8-3-37348: done matched True captured 1 0.30 s
+h-1e-8-3-35997: done matched True captured 1 0.74 s
+h-1e-8-3-37320: done matched True captured 1 0.33 s
+h-1e-8-3-13511: done matched True captured 1 0.32 s
+h-1e-8-3-13487: done matched True captured 1 0.29 s
+h-1e-8-3-37350: done matched True captured 1 0.36 s
+h-1e-8-3-37324: done matched True captured 1 0.29 s
+h-1e-8-3-13492: done matched True captured 1 0.31 s
+h-1e-8-3-13835: done matched True captured 1 0.73 s
+h-1e-8-3-1921: done matched True captured 1 0.30 s
+h-1e-8-3-14099: done matched True captured 2 0.30 s
+h-1e-8-3-34797: done matched True captured 1 0.19 s
+h-1e-8-3-34798: done matched True captured 1 0.33 s
+h-1e-8-3-14100: done matched True captured 1 0.30 s
+h-1e-8-3-13822: done matched True captured 1 0.76 s
+h-1e-8-3-34736: done matched True captured 1 0.14 s
+h-1e-8-3-34737: done matched True captured 1 0.31 s
+h-1e-8-3-34687: done matched True captured 1 0.30 s
+h-1e-8-3-13826: done matched True captured 1 0.15 s
+h-1e-8-3-38027: done matched True captured 2 0.15 s
+h-1e-8-3-34688: done matched True captured 1 0.32 s
+h-1e-8-3-14145: done matched True captured 1 0.32 s
+h-1e-8-3-35018: done matched True captured 1 0.14 s
+h-1e-8-3-34952: done matched True captured 1 0.76 s
+h-1e-8-3-38541: done matched True captured 1 0.14 s
+h-1e-8-3-34954: done matched True captured 1 0.34 s
+h-1e-8-3-34955: done matched True captured 1 0.33 s
+h-1e-8-3-35000: done matched True captured 1 0.31 s
+h-1e-8-3-35001: done matched True captured 1 0.13 s
+h-1e-8-3-38473: done matched True captured 1 0.75 s
+h-1e-8-3-34974: done matched True captured 1 0.31 s
+h-1e-8-3-38474: done matched True captured 1 0.14 s
+h-1e-8-3-35025: done matched True captured 1 0.30 s
+h-1e-8-3-35028: done matched True captured 1 0.29 s
+h-1e-8-3-38797: done matched True captured 2 0.29 s
+h-1e-8-3-34964: done matched True captured 1 0.17 s
+h-1e-8-3-35037: done matched True captured 1 0.74 s
+h-1e-8-3-39138: done matched True captured 1 0.30 s
+h-1e-8-3-14502: done matched True captured 1 0.15 s
+h-1e-8-3-14586: done matched True captured 1 0.29 s
+h-1e-8-3-35042: done matched True captured 1 0.14 s
+h-1e-8-3-14587: done matched True captured 1 0.15 s
+capture2-1e-8-k3_1: 69 units, 72 captures, 0 unmatched, 86 s
+# ----
+# end 2026-11-30T19:20:06Z
+# exit 0

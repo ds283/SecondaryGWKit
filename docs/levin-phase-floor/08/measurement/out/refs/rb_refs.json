@@ -1,0 +1,492 @@
+{
+ "header": {
+  "written": "2026-11-30T16:34:16Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/score_rb_08.py",
+  "script_sha256": "20f27522c7444582528c1c0d77f0c12a56dd2ce50408c245a6eaa518f1eaef3c",
+  "tree_head": "b97e6198dcb1c2ed0451cd5e4312205f719088fb",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-0-1866-g3-fccsplit.json": "fd5f0f20c79f0f379d4fe173f75d9dd837e466cf28082b34c304605d4f256801",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-0-1866-g3-qawo-r1.json": "986fc8139fa18a316339801b047d01f91373dabb324fda3c16be952165611f82",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-0-1866-g3-qawo-r2.json": "958af378fad0ce44b6b52e32b10354066de76f78ea37c64d5ecd2ef07c23baa5",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-0-1872-g3-fccsplit.json": "56b3d6e94e9dde188d5de5eba08936994751e233bec43d30a6b3343a7dcf3c34",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-0-1872-g3-qawo-r1.json": "f1fb0baf9790cb69398cc0321bc57f96f03e10c0c011b2c7727670a21284198c",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-0-1872-g3-qawo-r2.json": "ffeb6c0b9e775980123b937674c16a541c3efe0eb6c3a3a1bbaae8db1611c2d9",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-0-33786-g5-fccsplit.json": "32b43ec0cdfebe1f2ea360ca5b139266a51caf33f0faaf8f9c14125118ac32d1",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-0-33786-g5-qawo-r1.json": "5bdd5eb2c9d45c970403ba1ecfc7556c57d8212164cf01849e6baf0a25b6b4da",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-0-33786-g5-qawo-r2.json": "4212d61685884d33e44520a3877bbc435a1e12fb02c490588a6799ce747e64c3",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-10772-g4-fccsplit.json": "d80c5534ee44bc848dec3b355adca00684ae50043b4b4f9e0e69a3627c96b06a",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-10772-g4-qawo-r1.json": "bd897f45aab3221fcf4c4235da1a26cc4847cebb3432dee8b91a661ac15eff92",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-10772-g4-qawo-r2.json": "f6cbd338e3c786156e20d4d17739218f8bfbbec8f47002e2d480b1ba538d3a8d",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-14044-g1-fccsplit.json": "1e0840f4abff8a9c19c1e80d7a3910a6c94f59cdc798b012733600187fdd2565",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-2023-g4-fccsplit.json": "74ee9f1f40ababbb0213b63414a5b05f5a187f944f2458cfdfd4215b7cb0825e",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-2167-g2-fccsplit.json": "b194e4a7a5a485b14b713b8d0379a65f677969b37372c88d17e6bcca57108f5c",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-34607-g2-fccsplit.json": "4c2066988f490298c310b7f1807a79f429f659a532a3d6a4d6cb28e97c4d4c99",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-34607-g2-qawo-r1.json": "1c3822d9768c2c22a044560752fc08169e981f71c63cf05dbcbe5581874b200c",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-34607-g2-qawo-r2.json": "f6c4a1635299917ed8f737e193ec56082ae8309a0d327d9f3409932adcec6094",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-13663-g4-fccsplit.json": "cb51e1c076fd1c48761b26f3fa768270978f60ab61e2045f7cad027dd445ab09",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-1437-g2-fccsplit.json": "4ce0f696cf266d5b9b61a744e26fe39d5f7b6644371d6db0e2a40541ef44b1ce",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-1437-g2-qawo-r1.json": "2007e5a8501041b0e0f6a9e093933706999c175311b1ee7e074c0bc24a28ec7a",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-1437-g2-qawo-r2.json": "81d368895f39a4e07260cc8dc3153de02bf685dcf15026de36a56b3e3ffdeeb2",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-21570-g5-fccsplit.json": "99a5f1318acbc896bab253a5baf7d75f884b99fc7ac7d31c99b56f0788ccb73b",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-21570-g5-qawo-r1.json": "9e14b4c871254b0e394767f0016bcfc488735b07422cef33c46a96eb545acc39",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-21570-g5-qawo-r2.json": "1b890e47b989969ccde778a6fb5e9ad2b9794eb76237104cb96a94a6881e7992",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-21924-g3-fccsplit.json": "2940cde77d583eaa42f4d44034ee20f5020b4a34e5fe6f5b684b643205a906df",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-21924-g3-qawo-r1.json": "70e6a9cd8321890ba9153bab05a4c73f8a67ca2f91d7d8a4d872a01e56bf366a",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-21924-g3-qawo-r2.json": "3292a1a06bda4c9af0c819dacd17b2f343d547aa571df380433c13c040fa9bbf",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-21957-g6-fccsplit.json": "55c414402d909b471040a11c8fd9a8889d2cd87a89dcbcdc5e6fe6a8674f27e6",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-21957-g6-qawo-r1.json": "e2dbaac47e1695194fb5192609bbb116bc8a15de45322346eef53d006e1087c7",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-2-21957-g6-qawo-r2.json": "8eb56b6a5227071a1a305e2e8262aff5ea14e17eaddb4f726848e53850beead6",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-3-34403-g3-fccsplit.json": "00e42d6544616c977464fa275a0bcb41902e2937d2c305319dc6f1a6af4abf47",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-3-34403-g3-qawo-r1.json": "73cbe7c7326311328e183be657291a98acc1036daded4042dbabb38f0ceb9ca1",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-3-34403-g3-qawo-r2.json": "6df39dfa80f34fa8cb054bbca1135a5cba504460ecfe12eb567948c82605fd5e",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-3-37320-g4-fccsplit.json": "42f5cb702b4ae9ea75a231a55c66b7fbdb6e68fb0260bc5ca77f59a86ee7612f",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-3-37320-g4-qawo-r1.json": "a573a65674e194a347ac08788ec1b9c505b6a70aa02834800edac31c06c5a9c0",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-3-985-g4-fccsplit.json": "dc824d4cb7345d03470431a42f48ad5433cf69307839b46f332b4bfa8e2e81b1",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-3-985-g4-qawo-r1.json": "020945abe5a2fa893b231c13f5f6fa788ccb1d71da36569ed37f0aa84203be7a",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-3-985-g4-qawo-r2.json": "6d5d5fc1fbc3ae446b4154f028b8828c9cdf9f556cf1196a5bcb4ae21352b1f0",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-0-13761-g4-fccsplit.json": "ae937041f02454477e52c2f1c5a2edf827818a5a6c7a4cff7ebeecbb8abe4e94",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-0-33648-g6-fccsplit.json": "fd65b02a4b9e52175c75d6b2e23557309d71aa2efbe6b9b769ffa57f61b8a14a",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-0-33648-g6-qawo-r1.json": "befb96635e511112f9ea319936c37dc8d7870b09e4dfbb3aa5f31c39f775b5a5",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-0-33648-g6-qawo-r2.json": "847891f92df2f94954dd6913a58085aadfa889b2ac0dc0b808e414eb4931db0d",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-0-34038-g2-fccsplit.json": "ba975c57c93d53a9b1183bd29e1c327a109a3107e4545ba505fa9ac2677fef0d",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-0-34038-g2-qawo-r1.json": "8f1cc7f9aefd0d789bd3500f57788aabae943dd6288b54d83fa9dd4e3b4811b0",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-0-34038-g2-qawo-r2.json": "8542e77330d765748acf5104cfe01077a21b1d849686e651cd72f7c268cf80d0",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-10768-g2-fccsplit.json": "cea79c8ac87b2e487b58e50de99f1e09278df5568f36bbf880ce154642d06b1c",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-10768-g2-qawo-r1.json": "a28881e8cbf04d4c6f6a3fd48aef69232b9c6908ab84a7c067897c097023d5cd",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-10768-g2-qawo-r2.json": "a9a18fcda13e7e64e4f64e2b0113c4c8208383bce2a930317847a38bd7b5e6ab",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-11053-g1-fccsplit.json": "f08e0579230d7f7ac850f3df71f5733489e1334b731cc91cad7ef74abc5821eb",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-11053-g1-qawo-r1.json": "c6c4360a44a0c98ff0ebc896f70ebe47c736fcaa28aaf8c71c2f7d10b518fa42",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-11053-g1-qawo-r2.json": "feeaa929658be5e28259a727a43eaf69c68315c9d0fac2b547da3d469cf1bf33",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-1743-g1-fccsplit.json": "48067d1c28d058ac67403bad07c567724a147c71d2b3f21cbee4e1f163ac3830",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-1743-g1-qawo-r1.json": "ca4d9008a97f6a0c2ed9a126410d2be47e0a4d4be4e698c9fd0be391f78ace6b",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-35481-g3-fccsplit.json": "692a319592860f24703a1fe37716a46a48e989f7673f714dc046563def306b1f",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-35481-g3-qawo-r1.json": "298cd619263dbc287a32edb749cd932f517384ef508120d48f00439adb10d5b1",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-35481-g3-qawo-r2.json": "dc4a8e4cd5ef7e7df48e26c00daf5374dd9c76f4c646ba9f43b7859a21e9a54e",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-35510-g3-fccsplit.json": "9c858a19fe890e1f71e848e4b94e0ac5ca3898f13a4c38146617fd61fbe9952c",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-35510-g3-qawo-r1.json": "62c5a2a2e2b04b67ce164ee298c8e66bf51130d8dbeadd371d61403cc9b8012c",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-1-35510-g3-qawo-r2.json": "87c0498a206fafafc880becd44bcbe1e9c5ecf7ab3f719278955058dddf70f63",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-2-1330-g5-fccsplit.json": "822aec45e7d456434bb914bca524ff75dba318d97a85a9deda638b3bdd1e1b68",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-2-1330-g5-qawo-r1.json": "942c5b1302e2b2fb953f1491a6d2ce8ffc6dc448de45362c5541a322c4abaf42",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-2-1330-g5-qawo-r2.json": "da9fc86dc024f4f4e0f4d78e059ce7baa681ef871db3c319e1095c387b8e05e3",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-2-13630-g5-fccsplit.json": "3638aa594b4204dd1f80de5fdf308e97ac731eaecd0b668def906c69933fd224",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-2-21710-g3-fccsplit.json": "af122bea0f9d759d04c3da50219a5e02daaf4d364b85d90772e002e16d154669",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-2-21710-g3-qawo-r1.json": "ca649541c896a30f14f2b5ee92832ef3e736be9378da344a13176be84a41d0bd",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-2-21710-g3-qawo-r2.json": "7cec25c4175d5cbcdc75691ff91bf7edf04f1871d64f4d19e328db7865051455",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-2-35016-g3-fccsplit.json": "802607357f7de625c6c08e0e700a39f1c24cc48cfcd467ccadcc3bbb24e09cc3",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-2-37528-g5-fccsplit.json": "6c968d994ffcffd50a1e29d84e95dc6a56e31e3c6f2f5a825c6e3f57ed381764",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-3-843-g2-fccsplit.json": "74058a4f9729e564d40c017a7202d12e1219a20c15d0a0a39124f3b3e1fb9916",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-3-843-g2-qawo-r1.json": "2acbff053e3bdf7f9ace26b6f2a2191a3faced9fbdfeae13a99aef663c3e5618",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-8-3-843-g2-qawo-r2.json": "d1494d9cdd4d4f9e403dadfbabf0de241977f0acfe856e46fa5777526a5fd571"
+  },
+  "inputs_named": {}
+ },
+ "problems": [],
+ "calls": {
+  "0-1866|g3": {
+   "key": "rb-h-1e-7-0-1866-g3",
+   "unit": "h-1e-7-0-1866",
+   "index": 3,
+   "rtol": 1e-07,
+   "reference_30": "8.20306692219890055429307519862E-28",
+   "spread": "3.49349253802126E-43",
+   "readings_30": {
+    "fccsplit-r1": "8.20306692219889706080053717736E-28",
+    "fccsplit-r2": "8.20306692219890055429307519862E-28",
+    "qawo-r1": "8.20306692219889729948942772046E-28",
+    "qawo-r2": "8.20306692219889927350301218823E-28"
+   }
+  },
+  "0-1872|g3": {
+   "key": "rb-h-1e-7-0-1872-g3",
+   "unit": "h-1e-7-0-1872",
+   "index": 3,
+   "rtol": 1e-07,
+   "reference_30": "-1.70581037755240025410802767555E-29",
+   "spread": "1.321051135871765327E-40",
+   "readings_30": {
+    "fccsplit-r1": "-1.70581037753918974274931002228E-29",
+    "fccsplit-r2": "-1.70581037755240025410802767555E-29",
+    "qawo-r1": "-1.70581037753919661604030553754E-29",
+    "qawo-r2": "-1.70581037755232374173812743272E-29"
+   }
+  },
+  "0-33786|g5": {
+   "key": "rb-h-1e-7-0-33786-g5",
+   "unit": "h-1e-7-0-33786",
+   "index": 5,
+   "rtol": 1e-07,
+   "reference_30": "8.9481908562533576762960301069E-24",
+   "spread": "1.346457568015996E-38",
+   "readings_30": {
+    "fccsplit-r1": "8.94819085625335404462003560625E-24",
+    "fccsplit-r2": "8.9481908562533576762960301069E-24",
+    "qawo-r1": "8.94819085625335165340224535641E-24",
+    "qawo-r2": "8.94819085625336511797792551637E-24"
+   }
+  },
+  "1-10772|g4": {
+   "key": "rb-h-1e-7-1-10772-g4",
+   "unit": "h-1e-7-1-10772",
+   "index": 4,
+   "rtol": 1e-07,
+   "reference_30": "4.65057372441248397353497125319E-26",
+   "spread": "7.709574334212776E-40",
+   "readings_30": {
+    "fccsplit-r1": "4.65057372441254268000647963157E-26",
+    "fccsplit-r2": "4.65057372441248397353497125319E-26",
+    "qawo-r1": "4.65057372441256106927831338095E-26",
+    "qawo-r2": "4.65057372441248604996251235818E-26"
+   }
+  },
+  "1-14044|g1": {
+   "key": "rb-h-1e-7-1-14044-g1",
+   "unit": "h-1e-7-1-14044",
+   "index": 1,
+   "rtol": 1e-07,
+   "reference_30": "-1.86031768334448263526686817478E-30",
+   "spread": "5.3212780287162357E-43",
+   "readings_30": {
+    "fccsplit-r1": "-1.86031768334501476306973979835E-30",
+    "fccsplit-r2": "-1.86031768334448263526686817478E-30"
+   }
+  },
+  "1-2023|g4": {
+   "key": "rb-h-1e-7-1-2023-g4",
+   "unit": "h-1e-7-1-2023",
+   "index": 4,
+   "rtol": 1e-07,
+   "reference_30": "2.42204365060111326602971505464E-29",
+   "spread": "4.607764669211650E-43",
+   "readings_30": {
+    "fccsplit-r1": "2.42204365060106718838302293814E-29",
+    "fccsplit-r2": "2.42204365060111326602971505464E-29"
+   }
+  },
+  "1-2167|g2": {
+   "key": "rb-h-1e-7-1-2167-g2",
+   "unit": "h-1e-7-1-2167",
+   "index": 2,
+   "rtol": 1e-07,
+   "reference_30": "-1.46341409777524990059876869845E-31",
+   "spread": "1.657417101904580E-45",
+   "readings_30": {
+    "fccsplit-r1": "-1.46341409777523332642774965265E-31",
+    "fccsplit-r2": "-1.46341409777524990059876869845E-31"
+   }
+  },
+  "1-34607|g2": {
+   "key": "rb-h-1e-7-1-34607-g2",
+   "unit": "h-1e-7-1-34607",
+   "index": 2,
+   "rtol": 1e-07,
+   "reference_30": "1.92535622839778765667449222349E-30",
+   "spread": "1.77108553965568571E-42",
+   "readings_30": {
+    "fccsplit-r1": "1.92535622839955576537215011157E-30",
+    "fccsplit-r2": "1.92535622839778765667449222349E-30",
+    "qawo-r1": "1.9253562283995205235993989071E-30",
+    "qawo-r2": "1.92535622839778467983249442586E-30"
+   }
+  },
+  "2-13663|g4": {
+   "key": "rb-h-1e-7-2-13663-g4",
+   "unit": "h-1e-7-2-13663",
+   "index": 4,
+   "rtol": 1e-07,
+   "reference_30": "2.6533124317464247246040669514E-33",
+   "spread": "3.89524637904110E-47",
+   "readings_30": {
+    "fccsplit-r1": "2.6533124317464636770678573624E-33",
+    "fccsplit-r2": "2.6533124317464247246040669514E-33"
+   }
+  },
+  "2-1437|g2": {
+   "key": "rb-h-1e-7-2-1437-g2",
+   "unit": "h-1e-7-2-1437",
+   "index": 2,
+   "rtol": 1e-07,
+   "reference_30": "-4.76300374028631826914104351422E-32",
+   "spread": "1.14578138035195366E-44",
+   "readings_30": {
+    "fccsplit-r1": "-4.76300374028746025072870554854E-32",
+    "fccsplit-r2": "-4.76300374028631826914104351422E-32",
+    "qawo-r1": "-4.76300374028744029906445470778E-32",
+    "qawo-r2": "-4.76300374028631446934835359488E-32"
+   }
+  },
+  "2-21570|g5": {
+   "key": "rb-h-1e-7-2-21570-g5",
+   "unit": "h-1e-7-2-21570",
+   "index": 5,
+   "rtol": 1e-07,
+   "reference_30": "2.25086927335392941102304090438E-33",
+   "spread": "3.87856044339228223E-45",
+   "readings_30": {
+    "fccsplit-r1": "2.25086927335050133574239584386E-33",
+    "fccsplit-r2": "2.25086927335392941102304090438E-33",
+    "qawo-r1": "2.25086927335013007672096984721E-33",
+    "qawo-r2": "2.25086927335400863716436212944E-33"
+   }
+  },
+  "2-21924|g3": {
+   "key": "rb-h-1e-7-2-21924-g3",
+   "unit": "h-1e-7-2-21924",
+   "index": 3,
+   "rtol": 1e-07,
+   "reference_30": "1.90197332058558929789789734634E-28",
+   "spread": "2.012568715984178E-42",
+   "readings_30": {
+    "fccsplit-r1": "1.90197332058556977391785650906E-28",
+    "fccsplit-r2": "1.90197332058558929789789734634E-28",
+    "qawo-r1": "1.90197332058556917221073750456E-28",
+    "qawo-r2": "1.90197332058558899118942264452E-28"
+   }
+  },
+  "2-21957|g6": {
+   "key": "rb-h-1e-7-2-21957-g6",
+   "unit": "h-1e-7-2-21957",
+   "index": 6,
+   "rtol": 1e-07,
+   "reference_30": "-3.77322558547688508300493781293E-27",
+   "spread": "7.56432650427176463E-39",
+   "readings_30": {
+    "fccsplit-r1": "-3.77322558546942081967779906163E-27",
+    "fccsplit-r2": "-3.77322558547688508300493781293E-27",
+    "qawo-r1": "-3.77322558546938459517600437302E-27",
+    "qawo-r2": "-3.77322558547694892168027613765E-27"
+   }
+  },
+  "3-34403|g3": {
+   "key": "rb-h-1e-7-3-34403-g3",
+   "unit": "h-1e-7-3-34403",
+   "index": 3,
+   "rtol": 1e-07,
+   "reference_30": "2.63820027720957131559588204625E-24",
+   "spread": "8.473921114536690E-38",
+   "readings_30": {
+    "fccsplit-r1": "2.63820027720964762548072181007E-24",
+    "fccsplit-r2": "2.63820027720957131559588204625E-24",
+    "qawo-r1": "2.63820027720964588219755939737E-24",
+    "qawo-r2": "2.63820027720956288626957644317E-24"
+   }
+  },
+  "3-37320|g4": {
+   "key": "rb-h-1e-7-3-37320-g4",
+   "unit": "h-1e-7-3-37320",
+   "index": 4,
+   "rtol": 1e-07,
+   "reference_30": "-7.78866272452049462269432766157E-28",
+   "spread": "8.6184119327856857E-41",
+   "readings_30": {
+    "fccsplit-r1": "-7.788662724519632781501049093E-28",
+    "fccsplit-r2": "-7.78866272452049462269432766157E-28",
+    "qawo-r1": "-7.78866272451964877597221634518E-28"
+   }
+  },
+  "3-985|g4": {
+   "key": "rb-h-1e-7-3-985-g4",
+   "unit": "h-1e-7-3-985",
+   "index": 4,
+   "rtol": 1e-07,
+   "reference_30": "8.6699754651137150374254323824E-24",
+   "spread": "1.835426588454411E-38",
+   "readings_30": {
+    "fccsplit-r1": "8.66997546511369971717884309946E-24",
+    "fccsplit-r2": "8.6699754651137150374254323824E-24",
+    "qawo-r1": "8.66997546511371807144472764357E-24",
+    "qawo-r2": "8.66997546511371202256434583148E-24"
+   }
+  },
+  "0-13761|g4": {
+   "key": "rb-h-1e-8-0-13761-g4",
+   "unit": "h-1e-8-0-13761",
+   "index": 4,
+   "rtol": 1e-08,
+   "reference_30": "2.30359575331106256021357245873E-30",
+   "spread": "1.2341270653177582E-43",
+   "readings_30": {
+    "fccsplit-r1": "2.30359575331093914750704068291E-30",
+    "fccsplit-r2": "2.30359575331106256021357245873E-30"
+   }
+  },
+  "0-33648|g6": {
+   "key": "rb-h-1e-8-0-33648-g6",
+   "unit": "h-1e-8-0-33648",
+   "index": 6,
+   "rtol": 1e-08,
+   "reference_30": "-3.62343917366639157776588532332E-30",
+   "spread": "2.32028454842120223E-42",
+   "readings_30": {
+    "fccsplit-r1": "-3.62343917366413330939373496647E-30",
+    "fccsplit-r2": "-3.62343917366639157776588532332E-30",
+    "qawo-r1": "-3.62343917366411867774070620793E-30",
+    "qawo-r2": "-3.62343917366643896228912741016E-30"
+   }
+  },
+  "0-34038|g2": {
+   "key": "rb-h-1e-8-0-34038-g2",
+   "unit": "h-1e-8-0-34038",
+   "index": 2,
+   "rtol": 1e-08,
+   "reference_30": "-1.84701138455839272393804881634E-29",
+   "spread": "5.863347829854061E-43",
+   "readings_30": {
+    "fccsplit-r1": "-1.84701138455834683195576679568E-29",
+    "fccsplit-r2": "-1.84701138455839272393804881634E-29",
+    "qawo-r1": "-1.84701138455834448533105921272E-29",
+    "qawo-r2": "-1.84701138455840311880935775333E-29"
+   }
+  },
+  "1-10768|g2": {
+   "key": "rb-h-1e-8-1-10768-g2",
+   "unit": "h-1e-8-1-10768",
+   "index": 2,
+   "rtol": 1e-08,
+   "reference_30": "1.21292901774141307686207824593E-30",
+   "spread": "1.34335542738659742E-42",
+   "readings_30": {
+    "fccsplit-r1": "1.21292901774268931823519222105E-30",
+    "fccsplit-r2": "1.21292901774141307686207824593E-30",
+    "qawo-r1": "1.21292901774257285583133819346E-30",
+    "qawo-r2": "1.21292901774134596280780562363E-30"
+   }
+  },
+  "1-11053|g1": {
+   "key": "rb-h-1e-8-1-11053-g1",
+   "unit": "h-1e-8-1-11053",
+   "index": 1,
+   "rtol": 1e-08,
+   "reference_30": "7.55794723156377546405808561787E-30",
+   "spread": "9.83581611417280727E-42",
+   "readings_30": {
+    "fccsplit-r1": "7.55794723155418061241381501159E-30",
+    "fccsplit-r2": "7.55794723156377546405808561787E-30",
+    "qawo-r1": "7.5579472315540133486154028334E-30",
+    "qawo-r2": "7.55794723156384916472957564067E-30"
+   }
+  },
+  "1-1743|g1": {
+   "key": "rb-h-1e-8-1-1743-g1",
+   "unit": "h-1e-8-1-1743",
+   "index": 1,
+   "rtol": 1e-08,
+   "reference_30": "7.61680385239254796454219424896E-31",
+   "spread": "5.23423140946940053E-43",
+   "readings_30": {
+    "fccsplit-r1": "7.61680385238731373313272484843E-31",
+    "fccsplit-r2": "7.61680385239254796454219424896E-31",
+    "qawo-r1": "7.61680385238734596038518643941E-31"
+   }
+  },
+  "1-35481|g3": {
+   "key": "rb-h-1e-8-1-35481-g3",
+   "unit": "h-1e-8-1-35481",
+   "index": 3,
+   "rtol": 1e-08,
+   "reference_30": "2.89403445834421144075730930451E-32",
+   "spread": "6.687327904675684E-46",
+   "readings_30": {
+    "fccsplit-r1": "2.89403445834414850097883111959E-32",
+    "fccsplit-r2": "2.89403445834421144075730930451E-32",
+    "qawo-r1": "2.89403445834415423137914473539E-32",
+    "qawo-r2": "2.89403445834421537425787787643E-32"
+   }
+  },
+  "1-35510|g3": {
+   "key": "rb-h-1e-8-1-35510-g3",
+   "unit": "h-1e-8-1-35510",
+   "index": 3,
+   "rtol": 1e-08,
+   "reference_30": "8.86838112699629214666667546278E-32",
+   "spread": "8.7712409112401795E-45",
+   "readings_30": {
+    "fccsplit-r1": "8.86838112699541502257555144483E-32",
+    "fccsplit-r2": "8.86838112699629214666667546278E-32",
+    "qawo-r1": "8.86838112699542230747809587161E-32",
+    "qawo-r2": "8.86838112699628767945861438046E-32"
+   }
+  },
+  "2-1330|g5": {
+   "key": "rb-h-1e-8-2-1330-g5",
+   "unit": "h-1e-8-2-1330",
+   "index": 5,
+   "rtol": 1e-08,
+   "reference_30": "2.31361282527614375180845268855E-32",
+   "spread": "1.02838260437556705E-44",
+   "readings_30": {
+    "fccsplit-r1": "2.31361282527714746835374505453E-32",
+    "fccsplit-r2": "2.31361282527614375180845268855E-32",
+    "qawo-r1": "2.31361282527708104543230239461E-32",
+    "qawo-r2": "2.31361282527611908574936948748E-32"
+   }
+  },
+  "2-13630|g5": {
+   "key": "rb-h-1e-8-2-13630-g5",
+   "unit": "h-1e-8-2-13630",
+   "index": 5,
+   "rtol": 1e-08,
+   "reference_30": "-3.69823167418935864570232775432E-33",
+   "spread": "2.5357883907489852E-46",
+   "readings_30": {
+    "fccsplit-r1": "-3.6982316741891050668632528558E-33",
+    "fccsplit-r2": "-3.69823167418935864570232775432E-33"
+   }
+  },
+  "2-21710|g3": {
+   "key": "rb-h-1e-8-2-21710-g3",
+   "unit": "h-1e-8-2-21710",
+   "index": 3,
+   "rtol": 1e-08,
+   "reference_30": "1.83834288055868566698812103131E-27",
+   "spread": "2.7503703338304202E-40",
+   "readings_30": {
+    "fccsplit-r1": "1.83834288055842031676963742695E-27",
+    "fccsplit-r2": "1.83834288055868566698812103131E-27",
+    "qawo-r1": "1.83834288055841062995473798929E-27",
+    "qawo-r2": "1.83834288055866789808881561285E-27"
+   }
+  },
+  "2-35016|g3": {
+   "key": "rb-h-1e-8-2-35016-g3",
+   "unit": "h-1e-8-2-35016",
+   "index": 3,
+   "rtol": 1e-08,
+   "reference_30": "3.62409688964018229091298085236E-26",
+   "spread": "4.797105577547269E-40",
+   "readings_30": {
+    "fccsplit-r1": "3.62409688964023026196875632505E-26",
+    "fccsplit-r2": "3.62409688964018229091298085236E-26"
+   }
+  },
+  "2-37528|g5": {
+   "key": "rb-h-1e-8-2-37528-g5",
+   "unit": "h-1e-8-2-37528",
+   "index": 5,
+   "rtol": 1e-08,
+   "reference_30": "-9.65985062961507972951845621355E-33",
+   "spread": "3.224964090752679227E-44",
+   "readings_30": {
+    "fccsplit-r1": "-9.65985062958283008861092942128E-33",
+    "fccsplit-r2": "-9.65985062961507972951845621355E-33"
+   }
+  },
+  "3-843|g2": {
+   "key": "rb-h-1e-8-3-843-g2",
+   "unit": "h-1e-8-3-843",
+   "index": 2,
+   "rtol": 1e-08,
+   "reference_30": "-1.26438667701651299212720923672E-27",
+   "spread": "3.020369058255689E-41",
+   "readings_30": {
+    "fccsplit-r1": "-1.26438667701648278843662667983E-27",
+    "fccsplit-r2": "-1.26438667701651299212720923672E-27",
+    "qawo-r1": "-1.26438667701648357463469764113E-27",
+    "qawo-r2": "-1.26438667701650964900787445009E-27"
+   }
+  }
+ }
+}

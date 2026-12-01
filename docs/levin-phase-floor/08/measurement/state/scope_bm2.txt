@@ -1,0 +1,1 @@
+6 commands; writes only out/bm/b2/ and out/cmd/bm2/.

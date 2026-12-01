@@ -1,0 +1,87 @@
+{
+ "label": "capture1",
+ "results": [
+  {
+   "name": "capture-capture1-1e-7-k1_301",
+   "exit": 0,
+   "wall_s": 88.62912201881409
+  },
+  {
+   "name": "capture-capture1-1e-7-k2_2",
+   "exit": 0,
+   "wall_s": 91.70869016647339
+  },
+  {
+   "name": "capture-capture1-1e-7-k0_101",
+   "exit": 0,
+   "wall_s": 92.2362129688263
+  },
+  {
+   "name": "capture-capture1-1e-7-k1_102",
+   "exit": 0,
+   "wall_s": 92.23221492767334
+  },
+  {
+   "name": "capture-capture1-1e-7-k0_202",
+   "exit": 0,
+   "wall_s": 92.74606418609619
+  },
+  {
+   "name": "capture-capture1-1e-7-k2_302",
+   "exit": 0,
+   "wall_s": 95.28256487846375
+  },
+  {
+   "name": "capture-capture1-1e-7-k3_1",
+   "exit": 0,
+   "wall_s": 87.51201510429382
+  },
+  {
+   "name": "capture-capture1-1e-8-k0_202",
+   "exit": 0,
+   "wall_s": 86.49115514755249
+  },
+  {
+   "name": "capture-capture1-1e-8-k0_101",
+   "exit": 0,
+   "wall_s": 87.5207109451294
+  },
+  {
+   "name": "capture-capture1-1e-7-k3_201",
+   "exit": 0,
+   "wall_s": 91.60033297538757
+  },
+  {
+   "name": "capture-capture1-1e-8-k1_301",
+   "exit": 0,
+   "wall_s": 88.02459597587585
+  },
+  {
+   "name": "capture-capture1-1e-8-k1_102",
+   "exit": 0,
+   "wall_s": 91.08813619613647
+  },
+  {
+   "name": "capture-capture1-1e-8-k3_1",
+   "exit": 0,
+   "wall_s": 85.01479506492615
+  },
+  {
+   "name": "capture-capture1-1e-8-k2_2",
+   "exit": 0,
+   "wall_s": 89.60976910591125
+  },
+  {
+   "name": "capture-capture1-1e-8-k2_302",
+   "exit": 0,
+   "wall_s": 91.65531492233276
+  },
+  {
+   "name": "capture-capture1-1e-8-k3_201",
+   "exit": 0,
+   "wall_s": 87.57271099090576
+  }
+ ],
+ "ok": true,
+ "ended": "2026-11-30T12:51:26Z"
+}

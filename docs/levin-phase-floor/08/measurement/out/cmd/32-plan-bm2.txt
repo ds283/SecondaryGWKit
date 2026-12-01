@@ -1,0 +1,4 @@
+# 2026-11-30T19:20:43Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/plan_bm_08.py bm2 6 b2
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/plan_bm2.json: 6 jobs, projected 6168 s summed
+# exit 0 at 2026-11-30T19:20:43Z

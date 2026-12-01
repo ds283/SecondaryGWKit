@@ -403,9 +403,108 @@ independent check of §A.3 passed on all seven points.
 **Open, for the user when §1 is written:** the orchestrator proposed adding $K$'s own declared error on its intervals to
 VKDV's declaration, since VKDV returns $K$. VKDV as replayed does not. Adding it makes the code differ from the
 replayed variant, so X8 would need the variant re-run with the term (or X8 restated). The user has not ruled on it.
+*Ruled 2026-12-01, after a measurement: §9.2.1.*
 
 *Not yet done:* §1, §3 and §9.2 (the predictions' additions) written; Part A's records copied back; the amendment
 committed and pushed as Part B's dispatch SHA (orchestrator note §A.4).
+
+### 9.2 At Part A's stop, 2026-12-01 (continued): two rulings, a finding, and an addendum first
+
+Written by the laptop orchestrator that took over at the handover (`orchestrator/handover-08-2026-12-01.md`).
+Part A's records are in `docs/levin-phase-floor/08/measurement/`, copied by a list made on the Mac Studio (4,826
+files, each re-hashed on the laptop; the rest listed in `KEPT_ON_MAC_STUDIO.txt`, `KEPT_REPLAYS_ON_MAC_STUDIO/` and
+`DUPLICATES_IN_GIT.txt`), with the orchestrator's checks in `orchestrator_check/` (its README says what each is).
+
+#### 9.2.1 $K$'s own error: not added
+
+Asked whether the declaration should also carry $K$'s own error on its intervals, the user: *"measure K's error on
+the carriers first"*. The orchestrator re-solved every leaf VKDV acts on in its replays of 78 captured calls (the 18
+carrier calls and 60 others): 1,918 leaves, each reproducing $K$ and $D + |K-Q|$ by hex. The intervals' own errors
+as a leaf would declare them, summed, are $E$ (`orchestrator_check/k_own_error/`):
+- on the 51 carrier leaves whose reference decides, $K$'s true error is at most 0.38 of $D + |K-Q|$ (median 0.030);
+- $E$ is of the size of $K$'s error, not a bound (the true error up to 1.10 of it), and exceeds the whole
+  declaration on 380 of 1,918 leaves, by up to 875×, all unreferenced;
+- added to the calls' abserrs, $E$ moves them by at most 39 %, and no call crosses its request.
+
+The user: *"Agreed, keep VKDV as replayed"*: the declaration is $D + |K-Q|$, whichever value is returned.
+
+#### 9.2.2 Knots on every analytic component: (b)
+
+Part A's analytic reader reads no knots on 1,760 of the 3,499 analytic calls it replayed: on a three-Bessel call's
+sine component `f[0]` is `lambda x: 0.0`, with no closure, and the knots are in `f[1]`
+(`[07d-knot-readers-miss-the-three-bessel-sine-component]`). `QuadSourceIntegral` has every component's tables in
+hand. Offered (a), supplying only what Part A's reader read, so that the code is what was replayed, or (b), supplying
+every component's knots, the user: *"I think we want (b)."* So the addendum reads them (§9.2.4 item 1), and §1
+requires `QuadSourceIntegral` to supply them.
+
+#### 9.2.3 What the orchestrator found on VKDV's value
+
+The declaration $e' + |K-Q|$ bounds $K$ on every B-M leaf with a settled reference and a knot re-solve (1,790; 1,171
+decided, none understating), but on few-knot leaves the margin is thin (0.950 at worst) because **$K$ is there less
+accurate than $Q$** and $|K - Q|$ carries $K$'s error. By knot band, on the leaves where one is decidedly closer to the
+reference (`orchestrator_check/k_own_error/k_vs_q_leaves.out`):
+
+| knots | $K$ closer | $Q$ closer |
+|---|---|---|
+| 1 | 9 | 9 |
+| 2–4 | 15 | 33 |
+| 5–19 | 55 | 36 |
+| 20–59 | 101 | 23 |
+| 60+ | 205 | 0 |
+
+On 17 leaves (1–11 knots, most with an interval at Clenshaw–Curtis below the gate) $K$'s error passes 07d's whole
+declaration $e'$, by up to 88×. At call level (`k_vs_q_calls.out`, from table 4), of 341 scored referenced calls on
+which VKDV and VKD return different values and one is decidedly closer, VKDV is closer on 239 and farther on 100,
+by up to 142× on group calls and 3,120× on one analytic call (honest throughout: at most 0.23 of its abserr). VKD returns $Q$, 07d's value, with
+the same declaration, so it is never less accurate than 07d's code, and is less accurate than VKDV wherever $K$ is
+the better value. Part A's case for VKDV over VKD (*"the better value for the same declared error"*) holds on
+knot-dense leaves and not on few-knot ones. Asked whether to score a hybrid that returns $K$ only on knot-dense
+leaves, the user: *"yes, let's at least score the hybrid to see what it does."*
+
+#### 9.2.4 The addendum (Part A″): the hybrid scored, with every analytic component's knots
+
+On the Mac Studio, as Part A ran (§2's rules: Ray-free, no lock, A3 v2's scratch copy read-only, `--cpus 6`), in a
+worktree at this amendment's commit, whose code is 07d's. Records under `var/levin-phase-floor-08/measurement-add/`;
+long steps registered (slug prefix `add-`), launched detached, projected first. **Part A's records are read-only**:
+its harness is copied, changed where marked "prompt 08 addendum".
+1. **The reader.** Part A's analytic reader extended to the sine component (read from `f[1]` where `f[0]` has no
+   closure), with the knots it reads stated per component. On every analytic call Part A's reader read, the new
+   reader's list equals the old one value for value; a difference is a stop. Every one of the 4,294 calls' knot lists
+   recorded with its SHA-256.
+2. **The variants,** each Part A's VKDV module changed only where marked: on a trusted Levin leaf spanning at least
+   one knot, $K$ is formed and the declaration is $D + |K-Q|$ as in VKDV and VKD; the leaf **returns $K$ if it spans
+   at least $T$ knots, else $Q$**. **VKDH5, VKDH20 and VKDH60** ($T$ = 5, 20, 60). `num_08_value_changed` counts
+   the leaves returning $K$.
+3. **The runs:** VKD, VKDV, VKDH5, VKDH20 and VKDH60 on all 4,294 of Part A's calls, with the extended reader's
+   knots. **Reproduction first:** on the group calls and on the analytic calls whose knots Part A read, VKD and VKDV
+   must equal Part A's records bit for bit (value, abserr, `converged`, regions, depth, counts and every returned
+   leaf); one that does not is a stop.
+4. **The tables,** their columns fixed in `state/` before the runs:
+   - **A1, honesty,** as table 4: honest / dishonest / unconverged on the 493 scored referenced calls, by set; the
+     carriers; `converged` changes against 07d's code; qualification as §2.5;
+   - **A2, accuracy,** the purpose of the addendum: for each code, on the scored referenced calls, $|v - {\rm ref}|$
+     against VKD's and against VKDV's (closer / farther / undecided, decided beyond twice the reference's spread), by
+     kind and set, with every call more than 10× farther than the better of the two listed; and the
+     same at leaf level on Part A's B-M leaves by knot band (which value each $T$ returns, against $Q$ and $K$);
+   - **A3, the newly knotted analytic calls** (the 1,760): per code, the counts, `converged` changes against 07d's
+     code, and the referenced ones' verdicts;
+   - **A4, cost,** as table 5, per kind.
+5. **Stop and report** with the tables, every deviation classified, and an `issues.md`. Do not choose. The user
+   chooses $T$ (or VKD, or VKDV) from A1 and A2, and §1, §3 and the predictions' additions are then written as
+   §9.3, the orchestrator having drafted them for VKDV already.
+
+**Projection beyond 12 hours is a stop.** Part A's replay of seven codes on the same calls took 2 h 54 min.
+
+#### 9.2.5 The issues, ruled
+
+Part A's `issues.md` proposes eight. On the user's word (*"Issues: fine"*), in this commit:
+- **Opened, one:** `[08-blind-spot-unmeasured-where-leaf-references-reach-their-noise]`, from item 3 with the
+  under-filled strata (*"for now, just record these and move on"*) and item 4. Not assigned.
+- **Folded into `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`:** items 1 and 2, with §9.2.1 and §9.2.3.
+- **Folded into `[07d-v4-cannot-reference-high-v-levin-leaves]`:** three trusted leaves at $V/\pi$
+  $5\times10^{10}$–$3\times10^{11}$ declaring $D = 0$, where VKDV declares only $|K-Q|$ and $E$ is 50–70× that.
+- **Dropped:** items 5 and 6 (variants not chosen), 7 (a rule breach, in §9.1 and the log's deviation 7) and 8 (a
+  method note, the log's deviation 11).
 
 ## 10. The fact-finding — Part D, on the Mac Studio, after Part C
 

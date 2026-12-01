@@ -1,0 +1,1 @@
+16 commands, capture_worker_08.py; writes only var/levin-phase-floor-08/measurement/state/captures/capture1/ and out/cmd/capture1/.

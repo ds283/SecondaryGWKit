@@ -1,0 +1,1 @@
+{"written": "2026-11-30T12:31:34Z", "note": "levin-phase-floor 08 Part A: every draw's seed, written before the draw (the brief's rule). sample_bm: section 2.3's leaf sample (select_sample_08.py, numpy default_rng([seed, stratum])). rb: section 2.1's (Rb) call draw.", "sample_bm": 808301, "rb": 808302}

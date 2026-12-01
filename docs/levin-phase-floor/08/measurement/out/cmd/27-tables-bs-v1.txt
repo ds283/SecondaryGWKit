@@ -1,0 +1,23 @@
+# 2026-11-30T19:15:22Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/tables_bs_08.py
+# levin-phase-floor 08 Part A: table 3 (B-S), the candidate signals on the scored B-M leaves
+
+Scored leaves 1163; understating 41; bounded 1122. Qualified = refuses every understating leaf with signal/threshold >= 1.0.
+
+| signal | adds | detected (all) | false refusals (all) | carriers detected | min ratio detected | max ratio missed | not formed (U / B) | qualified | missed |
+|---|---|---|---|---|---|---|---|---|---|
+| SK1 | none (knots supplied) | 41/41 | 911/1122 | 16/16 | 1.0 | None | 0 / 98 | yes |  |
+| SK5 | none (knots supplied) | 39/41 | 642/1122 | 16/16 | 3.8 | 0.4 | 0 / 98 | no | 1-4|g|10-20#024, 1-4|g|10-20#030 |
+| SK10 | none (knots supplied) | 39/41 | 413/1122 | 16/16 | 1.9 | 0.2 | 0 / 98 | no | 1-4|g|10-20#024, 1-4|g|10-20#030 |
+| SK20 | none (knots supplied) | 38/41 | 275/1122 | 16/16 | 1.0 | 0.95 | 0 / 98 | no | 1-4|g|10-20#024, 1-4|g|10-20#030, 5-19|g|60-1e3#040 |
+| SK40 | none (knots supplied) | 35/41 | 141/1122 | 16/16 | 1.55 | 0.725 | 0 / 98 | no | 1-4|g|10-20#024, 1-4|g|10-20#030, 20-59|g|20-60#025, 20-59|g|60-1e3#008, 20-59|g|60-1e3#030, 5-19|g|60-1e3#040 |
+| SK60 | none (knots supplied) | 35/41 | 113/1122 | 16/16 | 1.033 | 0.483 | 0 / 98 | no | 1-4|g|10-20#024, 1-4|g|10-20#030, 20-59|g|20-60#025, 20-59|g|60-1e3#008, 20-59|g|60-1e3#030, 5-19|g|60-1e3#040 |
+| SK80 | none (knots supplied) | 33/41 | 60/1122 | 15/16 | 1.025 | 0.988 | 0 / 98 | no | 1-4|g|10-20#024, 1-4|g|10-20#030, 20-59|g|20-60#025, 20-59|g|60-1e3#008, 20-59|g|60-1e3#030, 5-19|g|60-1e3#040 |
+| SN32 | 4 solves at N + 8 | 22/41 | 20/1122 | 7/16 | 1.008 | 0.907 | 0 / 0 | no | 1-4|g|10-20#024, 1-4|g|10-20#030, 20-59|g|60-1e3#008, 60+|g|20-60#007, 60+|g|20-60#029, 60+|g|60-1e3#005 |
+| SN48 | 4 solves at 2N | 33/41 | 5/1122 | 12/16 | 1.102 | 0.927 | 0 / 0 | no | 1-4|g|10-20#030, 20-59|g|60-1e3#008, 60+|g|20-60#014, 60+|g|60-1e3#008, carrier|h-1e-7-0-12591#5|0x1.1aef64f5a3518p+4, carrier|h-1e-7-0-13757#5|0x1.65b4fd067cd45p+4 |
+| SX185 | 185 integrand evaluations | 38/41 | 133/1122 | 16/16 | 1.023 | 0.946 | 0 / 0 | no | 1-4|g|10-20#024, 1-4|g|10-20#030, 20-59|g|60-1e3#008 |
+| SKS | k + 1 solves (k knots inside) | 41/41 | 9/1122 | 16/16 | 1.005 | None | 0 / 211 | yes |  |
+| SCK | (k + 1) x 93 integrand evaluations | 41/41 | 35/1122 | 16/16 | 1.005 | None | 0 / 211 | yes |  |
+
+### Per stratum: detected / understating, false refusals / bounded
+# exit 0 at 2026-11-30T19:15:23Z

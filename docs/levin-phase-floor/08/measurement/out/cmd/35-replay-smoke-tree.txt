@@ -1,0 +1,7 @@
+# 2026-11-30T20:09:15Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/replay_08.py tree /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/smoke_replay /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_smoke.txt 0 1
+a2:R_c-1e-8-0-13757-5 tree: EQUALS RECORD 6.13 s
+a2:d_h-1e-7-0-10494_a0 tree: EQUALS RECORD 0.09 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k0_101.json#20 tree: EQUALS RECORD 0.70 s
+3 of 3 equal their record
+# exit 0 at 2026-11-30T20:09:24Z

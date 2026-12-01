@@ -1,0 +1,32 @@
+('1', 'K closer') 9
+('1', 'K farther') 9
+('1', 'undecided') 49
+('2-4', 'K closer') 15
+('2-4', 'K farther') 33
+('2-4', 'undecided') 478
+('20-59', 'K closer') 101
+('20-59', 'K farther') 23
+('20-59', 'undecided') 161
+('5-19', 'K closer') 55
+('5-19', 'K farther') 36
+('5-19', 'undecided') 559
+('60+', 'K closer') 205
+('60+', 'undecided') 57
+K farther and |te_K| > e' + eps: 17
+  |te_K|/e' 87.9  1-4|g|60-1e3#027  knots 2  V/pi 77.5  routes {'cc': 1, 'levin': 2}  |te_Q|/e' 5.9
+  |te_K|/e' 84.1  1-4|g|20-60#008  knots 2  V/pi 53.0  routes {'cc': 1, 'levin': 2}  |te_Q|/e' 1.88
+  |te_K|/e' 46.5  1-4|g|60-1e3#108  knots 3  V/pi 110.2  routes {'cc': 1, 'levin': 3}  |te_Q|/e' 1.98
+  |te_K|/e' 23.1  1-4|g|60-1e3#065  knots 4  V/pi 108.4  routes {'cc': 2, 'levin': 3}  |te_Q|/e' 0.929
+  |te_K|/e' 20.3  1-4|g|10-20#002  knots 1  V/pi 13.8  routes {'cc': 2, 'levin': 0}  |te_Q|/e' 0.0766
+  |te_K|/e' 17.8  1-4|g|60-1e3#033  knots 3  V/pi 60.7  routes {'cc': 2, 'levin': 2}  |te_Q|/e' 0.773
+  |te_K|/e' 15  1-4|g|10-20#001  knots 1  V/pi 16.8  routes {'cc': 2, 'levin': 0}  |te_Q|/e' 0.98
+  |te_K|/e' 13  1-4|g|60-1e3#018  knots 2  V/pi 62.9  routes {'cc': 1, 'levin': 2}  |te_Q|/e' 0.307
+  |te_K|/e' 4.37  1-4|g|60-1e3#019  knots 4  V/pi 79.2  routes {'cc': 2, 'levin': 3}  |te_Q|/e' 0.883
+  |te_K|/e' 2.78  1-4|g|20-60#006  knots 3  V/pi 52.9  routes {'cc': 2, 'levin': 2}  |te_Q|/e' 0.00681
+  |te_K|/e' 2.23  1-4|g|10-20#030  knots 1  V/pi 13.3  routes {'cc': 2, 'levin': 0}  |te_Q|/e' 1.46
+  |te_K|/e' 2.11  5-19|g|60-1e3#062  knots 5  V/pi 113.8  routes {'cc': 2, 'levin': 4}  |te_Q|/e' 0.231
+  |te_K|/e' 1.85  5-19|g|60-1e3#106  knots 11  V/pi 92.9  routes {'cc': 12, 'levin': 0}  |te_Q|/e' 0.122
+  |te_K|/e' 1.62  1-4|g|20-60#042  knots 3  V/pi 57.5  routes {'cc': 1, 'levin': 3}  |te_Q|/e' 0.112
+  |te_K|/e' 1.56  1-4|g|10-20#029  knots 1  V/pi 13.3  routes {'cc': 2, 'levin': 0}  |te_Q|/e' 0.862
+  |te_K|/e' 1.31  carrier|h-1e-8-0-12591#5|0x1.16c37227e6cb2p+4  knots 4  V/pi 27.9  routes {'cc': 5, 'levin': 0}  |te_Q|/e' 0.0211
+  |te_K|/e' 1.31  carrier|h-1e-7-0-12591#5|0x1.16c37227e6cb2p+4  knots 4  V/pi 27.9  routes {'cc': 5, 'levin': 0}  |te_Q|/e' 0.0211

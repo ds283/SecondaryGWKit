@@ -1,0 +1,282 @@
+{
+ "label": "knots",
+ "header": {
+  "written": "2026-11-30T12:24:51Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/plan_knots_08.py",
+  "script_sha256": "f072f4d00940daeb5ba725af91717e2bfc79fd357e4306bf660aaaae5761a40e",
+  "tree_head": "b97e6198dcb1c2ed0451cd5e4312205f719088fb",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {},
+  "inputs_named": {}
+ },
+ "backstop_s": 7200.0,
+ "backstop_divisor": 6,
+ "check_after_s": 1800.0,
+ "stages": [
+  {
+   "name": "knots",
+   "max_parallel": 6,
+   "jobs": [
+    {
+     "name": "knots-1e-7-k0_101",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-7-k0_101",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-7-k0_101"
+     ]
+    },
+    {
+     "name": "knots-1e-7-k0_202",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-7-k0_202",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-7-k0_202"
+     ]
+    },
+    {
+     "name": "knots-1e-7-k1_102",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-7-k1_102",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-7-k1_102"
+     ]
+    },
+    {
+     "name": "knots-1e-7-k1_301",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-7-k1_301",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-7-k1_301"
+     ]
+    },
+    {
+     "name": "knots-1e-7-k2_2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-7-k2_2",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-7-k2_2"
+     ]
+    },
+    {
+     "name": "knots-1e-7-k2_302",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-7-k2_302",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-7-k2_302"
+     ]
+    },
+    {
+     "name": "knots-1e-7-k3_1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-7-k3_1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-7-k3_1"
+     ]
+    },
+    {
+     "name": "knots-1e-7-k3_201",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-7-k3_201",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-7-k3_201"
+     ]
+    },
+    {
+     "name": "knots-1e-8-k0_101",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-8-k0_101",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-8-k0_101"
+     ]
+    },
+    {
+     "name": "knots-1e-8-k0_202",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-8-k0_202",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-8-k0_202"
+     ]
+    },
+    {
+     "name": "knots-1e-8-k1_102",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-8-k1_102",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-8-k1_102"
+     ]
+    },
+    {
+     "name": "knots-1e-8-k1_301",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-8-k1_301",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-8-k1_301"
+     ]
+    },
+    {
+     "name": "knots-1e-8-k2_2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-8-k2_2",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-8-k2_2"
+     ]
+    },
+    {
+     "name": "knots-1e-8-k2_302",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-8-k2_302",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-8-k2_302"
+     ]
+    },
+    {
+     "name": "knots-1e-8-k3_1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-8-k3_1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-8-k3_1"
+     ]
+    },
+    {
+     "name": "knots-1e-8-k3_201",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619",
+     "projected_s": 600.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/knots_worker_08.py",
+      "1e-8-k3_201",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/knots/1e-8-k3_201"
+     ]
+    }
+   ]
+  }
+ ]
+}

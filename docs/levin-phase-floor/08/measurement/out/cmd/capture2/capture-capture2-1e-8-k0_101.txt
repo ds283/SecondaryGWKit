@@ -1,0 +1,98 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/capture_worker_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/capture_specs/capture2/capture2-1e-8-k0_101.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T19:17:14Z
+# ----
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+h-1e-8-0-33826: done matched True captured 1 56.85 s
+h-1e-8-0-33786: done matched True captured 1 1.00 s
+h-1e-8-0-33812: done matched True captured 1 0.26 s
+h-1e-8-0-33704: done matched True captured 1 0.30 s
+h-1e-8-0-33683: done matched True captured 1 0.28 s
+h-1e-8-0-33740: done matched True captured 1 0.25 s
+h-1e-8-0-33899: done matched True captured 1 0.41 s
+h-1e-8-0-33904: done matched True captured 1 0.30 s
+h-1e-8-0-33977: done matched True captured 1 0.26 s
+h-1e-8-0-12595: done matched True captured 1 0.25 s
+h-1e-8-0-33993: done matched True captured 1 0.36 s
+h-1e-8-0-34022: done matched True captured 1 0.69 s
+h-1e-8-0-34039: done matched True captured 1 0.44 s
+h-1e-8-0-12584: done matched True captured 1 0.26 s
+h-1e-8-0-12637: done matched True captured 1 0.29 s
+h-1e-8-0-12762: done matched True captured 1 0.26 s
+h-1e-8-0-12640: done matched True captured 1 0.27 s
+h-1e-8-0-12737: done matched True captured 1 0.30 s
+h-1e-8-0-12641: done matched True captured 1 0.28 s
+h-1e-8-0-12773: done matched True captured 1 0.15 s
+h-1e-8-0-12788: done matched True captured 1 0.32 s
+h-1e-8-0-12790: done matched True captured 1 0.72 s
+h-1e-8-0-12854: done matched True captured 1 0.26 s
+h-1e-8-0-12945: done matched True captured 1 0.46 s
+h-1e-8-0-12820: done matched True captured 1 0.27 s
+h-1e-8-0-12821: done matched True captured 1 0.29 s
+h-1e-8-0-1866: done matched True captured 1 0.33 s
+h-1e-8-0-36807: done matched True captured 1 0.29 s
+h-1e-8-0-1880: done matched True captured 1 0.61 s
+h-1e-8-0-36831: done matched True captured 1 0.29 s
+h-1e-8-0-12971: done matched True captured 1 0.20 s
+h-1e-8-0-12975: done matched True captured 1 0.31 s
+h-1e-8-0-1793: done matched True captured 1 0.31 s
+h-1e-8-0-1896: done matched True captured 2 0.13 s
+h-1e-8-0-2101: done matched True captured 2 0.31 s
+h-1e-8-0-1983: done matched True captured 1 0.30 s
+h-1e-8-0-1984: done matched True captured 1 0.14 s
+h-1e-8-0-1951: done matched True captured 1 0.76 s
+h-1e-8-0-14059: done matched True captured 1 0.31 s
+h-1e-8-0-2009: done matched True captured 1 0.33 s
+h-1e-8-0-1954: done matched True captured 1 0.15 s
+h-1e-8-0-13949: done matched True captured 1 0.32 s
+h-1e-8-0-13771: done matched True captured 1 0.18 s
+h-1e-8-0-14120: done matched True captured 2 0.33 s
+h-1e-8-0-2056: done matched True captured 1 0.80 s
+h-1e-8-0-13959: done matched True captured 1 0.16 s
+h-1e-8-0-13772: done matched True captured 1 0.17 s
+h-1e-8-0-2058: done matched True captured 1 0.32 s
+h-1e-8-0-13961: done matched True captured 2 0.18 s
+h-1e-8-0-38939: done matched True captured 1 0.44 s
+h-1e-8-0-38449: done matched True captured 2 0.34 s
+h-1e-8-0-38942: done matched True captured 1 0.32 s
+h-1e-8-0-14317: done matched True captured 1 0.32 s
+h-1e-8-0-38452: done matched True captured 1 0.82 s
+h-1e-8-0-14272: done matched True captured 1 0.35 s
+h-1e-8-0-14273: done matched True captured 1 0.19 s
+h-1e-8-0-38352: done matched True captured 1 0.40 s
+h-1e-8-0-38947: done matched True captured 1 0.30 s
+h-1e-8-0-2283: done matched True captured 1 0.30 s
+h-1e-8-0-14325: done matched True captured 1 0.31 s
+h-1e-8-0-35066: done matched True captured 1 0.80 s
+h-1e-8-0-2313: done matched True captured 1 0.32 s
+h-1e-8-0-2316: done matched True captured 1 0.32 s
+h-1e-8-0-35072: done matched True captured 1 0.36 s
+capture2-1e-8-k0_101: 64 units, 69 captures, 0 unmatched, 85 s
+# ----
+# end 2026-11-30T19:18:40Z
+# exit 0

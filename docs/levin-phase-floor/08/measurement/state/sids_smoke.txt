@@ -1,0 +1,3 @@
+a2:R_c-1e-8-0-13757-5
+a2:d_h-1e-7-0-10494_a0
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k0_101.json#20

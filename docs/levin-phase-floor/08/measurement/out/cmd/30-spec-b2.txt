@@ -1,0 +1,4 @@
+# 2026-11-30T19:20:35Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/make_bm_spec_08.py sample b2 48 144 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/batch2_strata.json
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/bm_spec_b2.json: 974 leaves
+# exit 0 at 2026-11-30T19:20:35Z

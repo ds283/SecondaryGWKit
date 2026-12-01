@@ -1,0 +1,7 @@
+# 2026-11-30T12:48:04Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/select_rb_08.py
+20-59|g: population 11,196, drawn 15
+60+|g: population 43,469, drawn 15
+20-59|a: population 0, drawn 0
+60+|a: population 0, drawn 0
+# exit 0 at 2026-11-30T12:48:07Z

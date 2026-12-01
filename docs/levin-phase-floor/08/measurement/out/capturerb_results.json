@@ -1,0 +1,67 @@
+{
+ "label": "capturerb",
+ "results": [
+  {
+   "name": "capture-capturerb-1e-7-k0_101",
+   "exit": 0,
+   "wall_s": 70.14751529693604
+  },
+  {
+   "name": "capture-capturerb-1e-7-k0_202",
+   "exit": 0,
+   "wall_s": 70.16688895225525
+  },
+  {
+   "name": "capture-capturerb-1e-7-k1_102",
+   "exit": 0,
+   "wall_s": 70.16539072990417
+  },
+  {
+   "name": "capture-capturerb-1e-7-k2_2",
+   "exit": 0,
+   "wall_s": 70.16062188148499
+  },
+  {
+   "name": "capture-capturerb-1e-7-k1_301",
+   "exit": 0,
+   "wall_s": 70.6852490901947
+  },
+  {
+   "name": "capture-capturerb-1e-7-k2_302",
+   "exit": 0,
+   "wall_s": 70.68149876594543
+  },
+  {
+   "name": "capture-capturerb-1e-8-k2_2",
+   "exit": 0,
+   "wall_s": 66.66508221626282
+  },
+  {
+   "name": "capture-capturerb-1e-7-k3_1",
+   "exit": 0,
+   "wall_s": 67.68691182136536
+  },
+  {
+   "name": "capture-capturerb-1e-8-k3_201",
+   "exit": 0,
+   "wall_s": 67.15673089027405
+  },
+  {
+   "name": "capture-capturerb-1e-8-k2_302",
+   "exit": 0,
+   "wall_s": 67.67138481140137
+  },
+  {
+   "name": "capture-capturerb-1e-8-k0_202",
+   "exit": 0,
+   "wall_s": 68.70965814590454
+  },
+  {
+   "name": "capture-capturerb-1e-8-k1_301",
+   "exit": 0,
+   "wall_s": 69.21843600273132
+  }
+ ],
+ "ok": true,
+ "ended": "2026-11-30T13:05:18Z"
+}

@@ -1,0 +1,19 @@
+# 2026-11-30T20:08:25Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/replay_08.py tree /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/smoke_replay /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_smoke.txt 0 1
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/replay_08.py", line 159, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/replay_08.py", line 112, in main
+    result = LQ.adaptive_levin_sincos(rec["x_span"], rec["f"], rec["theta"], **kw)
+  File "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/AdaptiveLevin/levin_quadrature.py", line 6792, in adaptive_levin_sincos
+    return _adaptive_levin(
+        x_span,
+    ...<10 lines>...
+        diagnostics_path=diagnostics_path,
+    )
+  File "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619/AdaptiveLevin/levin_quadrature.py", line 4717, in _adaptive_levin
+    if not (atol > 0):
+            ^^^^^^^^
+TypeError: '>' not supported between instances of 'str' and 'int'
+# exit 1 at 2026-11-30T20:08:27Z

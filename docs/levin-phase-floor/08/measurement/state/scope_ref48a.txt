@@ -1,0 +1,1 @@
+6 commands (ref48_bm_08.py run); writes only out/bm_ref48/a/ and out/cmd/ref48a/.

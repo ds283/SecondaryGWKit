@@ -1,0 +1,726 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/replay_08.py VKD /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/replays /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt 0 6
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T21:09:19Z
+# ----
+a2:R_a_R1-x007-7 VKD: DIFFERS ['abserr'] leaves False 8.68 s
+a2:R_a_R1-x027-7 VKD: DIFFERS ['abserr'] leaves False 9.23 s
+a2:R_a_R1-x044-7 VKD: DIFFERS ['abserr'] leaves False 11.29 s
+a2:R_a_R1-x141-7 VKD: DIFFERS ['abserr'] leaves False 10.27 s
+a2:R_a_R1-x174-7 VKD: DIFFERS ['abserr'] leaves False 13.58 s
+a2:R_a_R1-x196-7 VKD: DIFFERS ['abserr'] leaves False 14.88 s
+a2:R_a_R1-x241-7 VKD: DIFFERS ['abserr'] leaves False 7.44 s
+a2:R_a_R1-x285-7 VKD: DIFFERS ['abserr'] leaves False 9.55 s
+a2:R_a_R1-x311-7 VKD: DIFFERS ['abserr'] leaves False 9.49 s
+a2:R_a_R1-x353-7 VKD: DIFFERS ['abserr'] leaves False 11.43 s
+a2:R_a_R2-00 VKD: EQUALS RECORD 0.09 s
+a2:R_a_R2-03 VKD: EQUALS RECORD 0.16 s
+a2:R_a_R2-06 VKD: EQUALS RECORD 0.15 s
+a2:R_a_R2-09 VKD: EQUALS RECORD 0.22 s
+a2:R_a_R2-12 VKD: DIFFERS ['abserr'] leaves False 8.27 s
+a2:R_a_R2-15 VKD: EQUALS RECORD 0.17 s
+a2:R_a_R2-18 VKD: EQUALS RECORD 0.21 s
+a2:R_a_R2-21 VKD: DIFFERS [] leaves False 0.43 s
+a2:R_a_R2-24 VKD: EQUALS RECORD 0.09 s
+a2:R_a_R2-27 VKD: EQUALS RECORD 0.01 s
+a2:R_a_R3a-0-33666-a13 VKD: EQUALS RECORD 0.05 s
+a2:R_a_R3a-3-39138-g2 VKD: DIFFERS ['abserr'] leaves False 13.49 s
+a2:R_a_R3o-1-35188-g0-8 VKD: EQUALS RECORD 0.11 s
+a2:R_a_R3w-0-2006-0 VKD: EQUALS RECORD 0.97 s
+a2:R_a_W2-0-12977-5 VKD: DIFFERS ['abserr'] leaves False 4.95 s
+a2:R_a_W2-2-34473-3 VKD: DIFFERS ['abserr'] leaves False 12.91 s
+a2:R_a_n2 VKD: DIFFERS ['abserr'] leaves False 9.13 s
+a2:R_a_p35006_8 VKD: DIFFERS ['abserr'] leaves False 9.25 s
+a2:R_a_v05 VKD: DIFFERS ['abserr'] leaves False 9.83 s
+a2:R_a_v11 VKD: DIFFERS ['abserr'] leaves False 9.71 s
+a2:R_a_v17 VKD: DIFFERS ['abserr'] leaves False 9.93 s
+a2:R_a_v23 VKD: DIFFERS ['abserr'] leaves False 9.35 s
+a2:R_c-1e-7-0-13757-6 VKD: DIFFERS ['abserr'] leaves False 5.38 s
+a2:R_c-1e-7-0-1864-2 VKD: DIFFERS ['abserr'] leaves False 10.73 s
+a2:R_c-1e-7-0-33929-3 VKD: DIFFERS ['abserr'] leaves False 6.18 s
+a2:R_c-1e-7-1-11189-1 VKD: DIFFERS ['abserr'] leaves False 11.89 s
+a2:R_c-1e-7-1-1755-5 VKD: DIFFERS ['abserr'] leaves False 11.20 s
+a2:R_c-1e-7-1-2113-1 VKD: DIFFERS ['abserr'] leaves False 16.14 s
+a2:R_c-1e-7-1-34534-3 VKD: DIFFERS ['abserr'] leaves False 9.38 s
+a2:R_c-1e-7-1-34607-3 VKD: DIFFERS ['abserr'] leaves False 8.41 s
+a2:R_c-1e-7-2-1370-2 VKD: DIFFERS ['abserr'] leaves False 10.30 s
+a2:R_c-1e-7-2-2079-3 VKD: DIFFERS ['abserr'] leaves False 7.02 s
+a2:R_c-1e-7-2-34463-3 VKD: DIFFERS ['abserr'] leaves False 10.05 s
+a2:R_c-1e-7-2-36987-3 VKD: DIFFERS ['abserr'] leaves False 9.47 s
+a2:R_c-1e-7-2-39046-6 VKD: DIFFERS ['abserr'] leaves False 7.64 s
+a2:R_c-1e-7-3-34230-1 VKD: DIFFERS ['abserr'] leaves False 7.48 s
+a2:R_c-1e-7-3-35033-2 VKD: DIFFERS ['abserr'] leaves False 8.13 s
+a2:R_c-1e-7-3-37356-3 VKD: DIFFERS ['abserr'] leaves False 9.48 s
+a2:R_c-1e-8-0-13757-5 VKD: DIFFERS ['abserr'] leaves False 8.89 s
+a2:R_c-1e-8-0-1862-1 VKD: DIFFERS ['abserr'] leaves False 10.37 s
+a2:R_c-1e-8-0-33929-3 VKD: DIFFERS ['abserr'] leaves False 6.28 s
+a2:R_c-1e-8-0-38945-4 VKD: DIFFERS ['abserr'] leaves False 12.30 s
+a2:R_c-1e-8-1-14245-5 VKD: DIFFERS ['abserr'] leaves False 7.05 s
+a2:R_c-1e-8-1-1841-5 VKD: DIFFERS ['abserr'] leaves False 5.42 s
+a2:R_c-1e-8-1-34529-3 VKD: DIFFERS ['abserr'] leaves False 10.28 s
+a2:R_c-1e-8-1-34591-4 VKD: DIFFERS ['abserr'] leaves False 7.56 s
+a2:R_c-1e-8-2-1289-4 VKD: DIFFERS ['abserr'] leaves False 7.57 s
+a2:R_c-1e-8-2-14011-3 VKD: DIFFERS ['abserr'] leaves False 5.91 s
+a2:R_c-1e-8-2-2331-6 VKD: DIFFERS ['abserr'] leaves False 5.16 s
+a2:R_c-1e-8-2-34573-3 VKD: DIFFERS ['abserr'] leaves False 5.33 s
+a2:R_c-1e-8-2-36995-3 VKD: DIFFERS ['abserr'] leaves False 7.27 s
+a2:R_c-1e-8-3-13615-2 VKD: DIFFERS ['abserr'] leaves False 21.49 s
+a2:R_c-1e-8-3-34339-4 VKD: DIFFERS ['abserr'] leaves False 8.98 s
+a2:R_c-1e-8-3-35033-3 VKD: DIFFERS ['abserr'] leaves False 8.73 s
+a2:R_c-1e-8-3-38238-4 VKD: DIFFERS ['abserr'] leaves False 11.35 s
+a2:R_m-1e-7-1-14045-g1 VKD: DIFFERS ['abserr'] leaves False 9.31 s
+a2:R_m-1e-7-2-38199-g1 VKD: DIFFERS ['abserr'] leaves False 12.75 s
+a2:R_m-1e-8-0-12660-g6 VKD: DIFFERS ['abserr'] leaves False 7.47 s
+a2:R_m-1e-8-0-35112-g1 VKD: DIFFERS ['abserr'] leaves False 11.27 s
+a2:R_m-1e-8-1-34594-g2 VKD: DIFFERS ['abserr'] leaves False 8.71 s
+a2:R_m-1e-8-2-38199-g1 VKD: DIFFERS ['abserr'] leaves False 12.70 s
+a2:R_m-1e-8-3-35006-g4 VKD: DIFFERS ['abserr'] leaves False 9.35 s
+a2:R_x-1e-7-0-33996-4 VKD: DIFFERS ['abserr'] leaves False 10.01 s
+a2:R_x-1e-7-1-37676-2 VKD: DIFFERS ['abserr'] leaves False 9.57 s
+a2:R_x-1e-7-3-13615-3 VKD: DIFFERS ['abserr', 'num_regions', 'value'] leaves False 16.01 s
+a2:R_x-1e-8-0-1891-3 VKD: DIFFERS ['abserr'] leaves False 12.38 s
+a2:d_h-1e-7-0-10494_a2 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-0-10558_a10 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-7-0-10558_a16 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-7-0-10558_a6 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-0-12581_a10 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-0-12581_a16 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-7-0-12581_a6 VKD: EQUALS RECORD 0.11 s
+a2:d_h-1e-7-0-12625_a11 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-0-12625_a17 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-0-12625_a7 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-7-0-12647_a11 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-7-0-12661_a11 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-0-12661_a17 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-7-0-12661_a7 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-7-0-12706_g5 VKD: DIFFERS ['abserr'] leaves False 6.73 s
+a2:d_h-1e-7-0-12747_a12 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-0-12747_a18 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-0-12747_a8 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-0-12841_g3 VKD: DIFFERS ['abserr'] leaves False 9.15 s
+a2:d_h-1e-7-0-12921_a10 VKD: EQUALS RECORD 0.31 s
+a2:d_h-1e-7-0-12921_a16 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-7-0-12921_a6 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-7-0-12936_a11 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-0-12936_a17 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-7-0-12936_a7 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-0-12980_a11 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-0-12980_a17 VKD: DIFFERS [] leaves False 0.62 s
+a2:d_h-1e-7-0-12980_a7 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-0-13761_a13 VKD: DIFFERS [] leaves False 0.57 s
+a2:d_h-1e-7-0-13761_a19 VKD: DIFFERS ['abserr'] leaves False 3.72 s
+a2:d_h-1e-7-0-13761_a9 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-0-14127_a15 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-0-14127_a5 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-7-0-14128_a11 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-7-0-14128_a17 VKD: DIFFERS [] leaves False 0.37 s
+a2:d_h-1e-7-0-14128_a7 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-0-14389_a11 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-0-14389_a17 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-0-14389_a7 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-7-0-1863_g4 VKD: DIFFERS ['abserr'] leaves False 10.97 s
+a2:d_h-1e-7-0-1894_a15 VKD: EQUALS RECORD 0.41 s
+a2:d_h-1e-7-0-1894_a5 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-0-1941_a20 VKD: EQUALS RECORD 1.03 s
+a2:d_h-1e-7-0-2071_a10 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-7-0-2071_a16 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-0-2071_a6 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-0-2104_g3 VKD: DIFFERS ['abserr'] leaves False 11.96 s
+a2:d_h-1e-7-0-2275_a7 VKD: EQUALS RECORD 0.37 s
+a2:d_h-1e-7-0-33597_a19 VKD: DIFFERS [] leaves False 3.72 s
+a2:d_h-1e-7-0-33603_a15 VKD: DIFFERS [] leaves False 0.05 s
+a2:d_h-1e-7-0-33603_a21 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-0-33654_a10 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-0-33654_a16 VKD: EQUALS RECORD 0.04 s
+a2:d_h-1e-7-0-33654_a22 VKD: EQUALS RECORD 0.06 s
+a2:d_h-1e-7-0-33798_a10 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-0-33798_a16 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-7-0-33798_a6 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-7-0-33882_a10 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-7-0-33882_a16 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-7-0-33882_a22 VKD: EQUALS RECORD 0.54 s
+a2:d_h-1e-7-0-33952_g4 VKD: DIFFERS ['abserr'] leaves False 10.32 s
+a2:d_h-1e-7-0-34010_a13 VKD: EQUALS RECORD 0.06 s
+a2:d_h-1e-7-0-34010_a19 VKD: DIFFERS [] leaves False 0.13 s
+a2:d_h-1e-7-0-34010_a9 VKD: EQUALS RECORD 0.07 s
+a2:d_h-1e-7-0-34034_a14 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-0-34034_a20 VKD: EQUALS RECORD 0.11 s
+a2:d_h-1e-7-0-34036_a12 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-7-0-34041_a15 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-7-0-34041_a5 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-7-0-34047_a10 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-0-34047_a16 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-0-34047_a6 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-0-35103_a11 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-7-0-35103_a17 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-7-0-35103_a7 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-7-0-37204_g1 VKD: DIFFERS ['abserr'] leaves False 13.43 s
+a2:d_h-1e-7-0-38934_a7 VKD: EQUALS RECORD 0.35 s
+a2:d_h-1e-7-0-38943_a14 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-7-0-38943_a20 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-7-1-10740_a11 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-7-1-10776_a14 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-1-10776_a4 VKD: EQUALS RECORD 0.06 s
+a2:d_h-1e-7-1-10781_g4 VKD: DIFFERS ['abserr'] leaves False 9.74 s
+a2:d_h-1e-7-1-10782_a15 VKD: DIFFERS [] leaves False 0.04 s
+a2:d_h-1e-7-1-10782_a5 VKD: EQUALS RECORD 0.05 s
+a2:d_h-1e-7-1-10788_a7 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-1-10941_a14 VKD: EQUALS RECORD 3.25 s
+a2:d_h-1e-7-1-11011_a15 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-7-1-11011_a5 VKD: EQUALS RECORD 0.05 s
+a2:d_h-1e-7-1-11097_a10 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-7-1-11097_a16 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-7-1-11097_a6 VKD: EQUALS RECORD 0.05 s
+a2:d_h-1e-7-1-11144_a11 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-1-11144_a17 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-7-1-11144_a7 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-1-11238_a17 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-7-1-11250_a14 VKD: EQUALS RECORD 0.07 s
+a2:d_h-1e-7-1-11250_a20 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-7-1-11281_a20 VKD: EQUALS RECORD 0.96 s
+a2:d_h-1e-7-1-14241_a12 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-1-14241_a18 VKD: EQUALS RECORD 0.48 s
+a2:d_h-1e-7-1-14241_a8 VKD: EQUALS RECORD 0.32 s
+a2:d_h-1e-7-1-14244_a14 VKD: EQUALS RECORD 0.42 s
+a2:d_h-1e-7-1-14244_a20 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-7-1-14572_g1 VKD: DIFFERS ['abserr'] leaves False 11.84 s
+a2:d_h-1e-7-1-1733_a13 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-7-1-1733_a19 VKD: DIFFERS [] leaves False 0.22 s
+a2:d_h-1e-7-1-1733_a9 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-7-1-20386_a11 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-1-20386_a17 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-1-20386_a7 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-1-2039_a12 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-7-1-2039_a18 VKD: EQUALS RECORD 0.49 s
+a2:d_h-1e-7-1-2039_a8 VKD: EQUALS RECORD 0.32 s
+a2:d_h-1e-7-1-20454_a4 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-1-20527_a10 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-1-20527_a2 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-1-20527_a8 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-1-20700_a12 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-1-20700_a18 VKD: EQUALS RECORD 0.31 s
+a2:d_h-1e-7-1-20700_a8 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-1-2164_a12 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-1-2368_g4 VKD: DIFFERS ['abserr'] leaves False 8.88 s
+a2:d_h-1e-7-1-34604_a10 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-7-1-34604_a16 VKD: EQUALS RECORD 0.34 s
+a2:d_h-1e-7-1-34604_a6 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-7-1-34633_a10 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-1-34633_a16 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-7-1-34633_a22 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-7-1-34812_g5 VKD: DIFFERS ['abserr'] leaves False 4.57 s
+a2:d_h-1e-7-1-35127_a13 VKD: DIFFERS [] leaves False 0.34 s
+a2:d_h-1e-7-1-35127_a19 VKD: DIFFERS ['abserr'] leaves False 4.40 s
+a2:d_h-1e-7-1-35127_a9 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-7-1-35251_a12 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-7-1-35251_a18 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-7-1-35251_a8 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-7-1-35327_a11 VKD: EQUALS RECORD 0.11 s
+a2:d_h-1e-7-1-35327_a17 VKD: EQUALS RECORD 0.32 s
+a2:d_h-1e-7-1-35327_a7 VKD: EQUALS RECORD 0.11 s
+a2:d_h-1e-7-1-35390_a10 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-7-1-35390_a16 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-7-1-35390_a6 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-7-1-35404_a12 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-1-35404_a18 VKD: EQUALS RECORD 0.37 s
+a2:d_h-1e-7-1-35404_a8 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-1-35445_a13 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-7-1-35445_a19 VKD: DIFFERS [] leaves False 0.63 s
+a2:d_h-1e-7-1-35445_a9 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-7-1-35461_a15 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-7-1-35461_a5 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-7-1-35508_a10 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-7-1-35508_a16 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-7-1-35508_a6 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-1-37671_a20 VKD: EQUALS RECORD 0.78 s
+a2:d_h-1e-7-1-38741_a11 VKD: EQUALS RECORD 0.34 s
+a2:d_h-1e-7-1-38741_a17 VKD: EQUALS RECORD 0.39 s
+a2:d_h-1e-7-1-38741_a7 VKD: EQUALS RECORD 0.38 s
+a2:d_h-1e-7-1-38840_a20 VKD: EQUALS RECORD 1.83 s
+a2:d_h-1e-7-2-1302_a12 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-7-2-1302_a18 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-2-1302_a8 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-2-1359_a13 VKD: DIFFERS [] leaves False 0.59 s
+a2:d_h-1e-7-2-1359_a19 VKD: DIFFERS [] leaves False 2.38 s
+a2:d_h-1e-7-2-1359_a9 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-2-13664_g1 VKD: DIFFERS ['abserr'] leaves False 7.80 s
+a2:d_h-1e-7-2-14012_a10 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-7-2-14012_a16 VKD: EQUALS RECORD 0.34 s
+a2:d_h-1e-7-2-14012_a22 VKD: EQUALS RECORD 0.59 s
+a2:d_h-1e-7-2-1435_a10 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-2-1435_a16 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-7-2-1435_a22 VKD: EQUALS RECORD 0.42 s
+a2:d_h-1e-7-2-1472_a12 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-7-2-1472_a18 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-7-2-1472_a8 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-2-1520_a11 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-2-1520_a17 VKD: DIFFERS [] leaves False 0.55 s
+a2:d_h-1e-7-2-1520_a7 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-2-1565_a12 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-2-1565_a18 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-2-1565_a8 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-7-2-1600_a10 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-7-2-1650_a14 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-7-2-1650_a20 VKD: EQUALS RECORD 0.11 s
+a2:d_h-1e-7-2-1701_a17 VKD: DIFFERS [] leaves False 0.18 s
+a2:d_h-1e-7-2-2097_a15 VKD: DIFFERS [] leaves False 0.18 s
+a2:d_h-1e-7-2-2097_a21 VKD: DIFFERS [] leaves False 0.19 s
+a2:d_h-1e-7-2-21466_a11 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-7-2-21466_a17 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-7-2-21466_a7 VKD: EQUALS RECORD 0.05 s
+a2:d_h-1e-7-2-21604_a10 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-7-2-21604_a16 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-2-21604_a6 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-7-2-21659_a11 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-2-21659_a17 VKD: DIFFERS [] leaves False 0.11 s
+a2:d_h-1e-7-2-21659_a7 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-2-21661_a13 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-7-2-21661_a19 VKD: DIFFERS [] leaves False 0.20 s
+a2:d_h-1e-7-2-21661_a9 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-7-2-21757_a11 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-2-21757_a17 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-7-2-21757_a7 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-2-21799_g1 VKD: DIFFERS ['abserr'] leaves False 5.62 s
+a2:d_h-1e-7-2-21805_a15 VKD: DIFFERS [] leaves False 0.52 s
+a2:d_h-1e-7-2-21805_a21 VKD: EQUALS RECORD 0.41 s
+a2:d_h-1e-7-2-21893_a10 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-2-21893_a16 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-2-21893_a6 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-2-21957_g5 VKD: DIFFERS ['abserr'] leaves False 5.26 s
+a2:d_h-1e-7-2-21989_a12 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-7-2-21989_a18 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-7-2-21989_a8 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-2-2330_a14 VKD: EQUALS RECORD 0.34 s
+a2:d_h-1e-7-2-2330_a20 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-2-2335_g3 VKD: DIFFERS ['abserr'] leaves False 2.32 s
+a2:d_h-1e-7-2-33227_a12 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-2-33227_a4 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-2-33275_a10 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-2-33338_a14 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-7-2-33338_a20 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-2-33425_a10 VKD: EQUALS RECORD 0.01 s
+a2:d_h-1e-7-2-33425_a16 VKD: EQUALS RECORD 0.01 s
+a2:d_h-1e-7-2-33425_a6 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-2-34476_g1 VKD: DIFFERS ['abserr'] leaves False 11.81 s
+a2:d_h-1e-7-2-34574_a13 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-7-2-34574_a19 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-7-2-34574_a9 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-7-2-34788_a13 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-7-2-34874_a13 VKD: DIFFERS [] leaves False 0.64 s
+a2:d_h-1e-7-2-34874_a19 VKD: DIFFERS [] leaves False 2.50 s
+a2:d_h-1e-7-2-34874_a9 VKD: EQUALS RECORD 0.36 s
+a2:d_h-1e-7-2-34898_a13 VKD: EQUALS RECORD 0.41 s
+a2:d_h-1e-7-2-34898_a19 VKD: EQUALS RECORD 0.46 s
+a2:d_h-1e-7-2-34898_a9 VKD: EQUALS RECORD 0.36 s
+a2:d_h-1e-7-2-36958_g1 VKD: DIFFERS ['abserr'] leaves False 8.40 s
+a2:d_h-1e-7-2-37724_a9 VKD: EQUALS RECORD 0.37 s
+a2:d_h-1e-7-2-39041_a12 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-2-39041_a18 VKD: EQUALS RECORD 0.37 s
+a2:d_h-1e-7-2-39041_a8 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-3-1024_a12 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-7-3-1024_a18 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-3-1024_a8 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-7-3-1180_a11 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-3-1180_a17 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-7-3-1180_a7 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-3-1184_a13 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-1184_a19 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-3-1184_a9 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-7-3-1237_g2 VKD: DIFFERS ['abserr'] leaves False 11.01 s
+a2:d_h-1e-7-3-1246_a15 VKD: DIFFERS [] leaves False 0.11 s
+a2:d_h-1e-7-3-1246_a21 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-7-3-1275_a8 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-7-3-13493_a13 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-7-3-13493_a19 VKD: DIFFERS [] leaves False 0.23 s
+a2:d_h-1e-7-3-13493_a9 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-3-13829_g2 VKD: DIFFERS ['abserr'] leaves False 9.55 s
+a2:d_h-1e-7-3-14493_a13 VKD: EQUALS RECORD 0.50 s
+a2:d_h-1e-7-3-14493_a19 VKD: DIFFERS ['abserr'] leaves False 0.91 s
+a2:d_h-1e-7-3-14493_a9 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-3-1920_a12 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-3-1920_a18 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-3-1920_a8 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-3-2326_a12 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-7-3-2326_a18 VKD: EQUALS RECORD 0.32 s
+a2:d_h-1e-7-3-2326_a8 VKD: EQUALS RECORD 0.31 s
+a2:d_h-1e-7-3-34125_a19 VKD: DIFFERS ['abserr'] leaves False 0.83 s
+a2:d_h-1e-7-3-34134_a14 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-34134_a20 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-34174_g1 VKD: DIFFERS ['abserr'] leaves False 10.00 s
+a2:d_h-1e-7-3-34186_a12 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-34186_a18 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-3-34186_a8 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-7-3-34257_a11 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-7-3-34257_a17 VKD: DIFFERS [] leaves False 0.34 s
+a2:d_h-1e-7-3-34257_a7 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-7-3-34414_g0 VKD: EQUALS RECORD 0.60 s
+a2:d_h-1e-7-3-34739_a12 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-7-3-34739_a18 VKD: EQUALS RECORD 0.31 s
+a2:d_h-1e-7-3-34739_a8 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-7-3-34857_a14 VKD: EQUALS RECORD 0.60 s
+a2:d_h-1e-7-3-34857_a20 VKD: EQUALS RECORD 0.75 s
+a2:d_h-1e-7-3-34924_a10 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-7-3-34924_a16 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-3-34924_a6 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-7-3-34952_a10 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-3-34952_a16 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-3-34952_a6 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-7-3-34968_a11 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-7-3-34968_a17 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-3-34968_a7 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-7-3-35041_g4 VKD: DIFFERS ['abserr'] leaves False 10.23 s
+a2:d_h-1e-7-3-35978_a14 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-7-3-35978_a20 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-3-35985_a20 VKD: EQUALS RECORD 0.47 s
+a2:d_h-1e-7-3-37359_a10 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-7-3-37359_a16 VKD: EQUALS RECORD 0.34 s
+a2:d_h-1e-7-3-37359_a6 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-7-3-38435_a11 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-3-38435_a17 VKD: EQUALS RECORD 0.32 s
+a2:d_h-1e-7-3-38435_a7 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-7-3-38439_a13 VKD: DIFFERS [] leaves False 0.54 s
+a2:d_h-1e-7-3-38439_a19 VKD: DIFFERS ['abserr'] leaves False 0.91 s
+a2:d_h-1e-7-3-38439_a9 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-7-3-38797_a11 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-7-3-38797_a17 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-7-3-38797_a7 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-7-3-39138_g0 VKD: EQUALS RECORD 0.43 s
+a2:d_h-1e-7-3-727_a2 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-764_a5 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-890_a12 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-906_a15 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-906_a5 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-923_a11 VKD: EQUALS RECORD 0.07 s
+a2:d_h-1e-7-3-923_a17 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-7-3-923_a7 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-8-0-10494_a3 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-0-10558_a11 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-0-10558_a17 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-8-0-10558_a7 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-0-12581_a11 VKD: EQUALS RECORD 0.11 s
+a2:d_h-1e-8-0-12581_a17 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-0-12581_a7 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-0-12625_a12 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-8-0-12625_a18 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-0-12625_a8 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-0-12647_g5 VKD: DIFFERS ['abserr'] leaves False 7.90 s
+a2:d_h-1e-8-0-12661_a12 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-0-12661_a18 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-8-0-12661_a8 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-8-0-12710_g1 VKD: EQUALS RECORD 1.04 s
+a2:d_h-1e-8-0-12747_a13 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-0-12747_a19 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-8-0-12747_a9 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-8-0-12851_a20 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-8-0-12921_a11 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-0-12921_a17 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-0-12921_a7 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-8-0-12936_a12 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-0-12936_a18 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-8-0-12936_a8 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-8-0-12980_a12 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-0-12980_a18 VKD: EQUALS RECORD 0.32 s
+a2:d_h-1e-8-0-12980_a8 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-8-0-13761_a14 VKD: EQUALS RECORD 0.48 s
+a2:d_h-1e-8-0-13761_a20 VKD: EQUALS RECORD 1.04 s
+a2:d_h-1e-8-0-14127_a10 VKD: EQUALS RECORD 0.31 s
+a2:d_h-1e-8-0-14127_a16 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-8-0-14127_a6 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-8-0-14128_a12 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-0-14128_a18 VKD: EQUALS RECORD 0.35 s
+a2:d_h-1e-8-0-14128_a8 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-8-0-14389_a12 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-0-14389_a18 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-0-14389_a8 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-8-0-1894_a10 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-8-0-1894_a16 VKD: EQUALS RECORD 0.36 s
+a2:d_h-1e-8-0-1894_a6 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-8-0-1951_g1 VKD: DIFFERS ['abserr'] leaves False 7.38 s
+a2:d_h-1e-8-0-2071_a11 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-0-2071_a17 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-8-0-2071_a7 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-0-2239_g1 VKD: DIFFERS ['abserr'] leaves False 7.82 s
+a2:d_h-1e-8-0-2281_a7 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-0-33603_a10 VKD: EQUALS RECORD 0.06 s
+a2:d_h-1e-8-0-33603_a16 VKD: EQUALS RECORD 0.06 s
+a2:d_h-1e-8-0-33603_a22 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-0-33654_a11 VKD: EQUALS RECORD 0.03 s
+a2:d_h-1e-8-0-33654_a17 VKD: EQUALS RECORD 0.06 s
+a2:d_h-1e-8-0-33654_a7 VKD: EQUALS RECORD 0.04 s
+a2:d_h-1e-8-0-33798_a11 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-0-33798_a17 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-0-33798_a7 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-8-0-33882_a11 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-8-0-33882_a17 VKD: DIFFERS [] leaves False 0.66 s
+a2:d_h-1e-8-0-33882_a7 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-8-0-33997_a19 VKD: DIFFERS ['abserr'] leaves False 0.61 s
+a2:d_h-1e-8-0-34010_a14 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-0-34010_a20 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-0-34031_a10 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-0-34034_a15 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-8-0-34034_a5 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-8-0-34041_a10 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-8-0-34041_a16 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-8-0-34041_a6 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-0-34047_a11 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-0-34047_a17 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-0-34047_a7 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-8-0-35103_a12 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-0-35103_a18 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-8-0-35103_a8 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-0-37217_a19 VKD: DIFFERS ['abserr'] leaves False 0.69 s
+a2:d_h-1e-8-0-38941_a11 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-8-0-38943_a15 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-8-0-38943_a5 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-1-10750_g2 VKD: DIFFERS ['abserr'] leaves False 1.39 s
+a2:d_h-1e-8-1-10776_a15 VKD: DIFFERS [] leaves False 0.40 s
+a2:d_h-1e-8-1-10776_a5 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-1-10782_a10 VKD: EQUALS RECORD 0.05 s
+a2:d_h-1e-8-1-10782_a16 VKD: EQUALS RECORD 0.04 s
+a2:d_h-1e-8-1-10782_a6 VKD: EQUALS RECORD 0.05 s
+a2:d_h-1e-8-1-10802_g4 VKD: DIFFERS ['abserr'] leaves False 5.88 s
+a2:d_h-1e-8-1-11011_a10 VKD: EQUALS RECORD 0.11 s
+a2:d_h-1e-8-1-11011_a16 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-1-11011_a6 VKD: EQUALS RECORD 0.05 s
+a2:d_h-1e-8-1-11097_a11 VKD: EQUALS RECORD 0.05 s
+a2:d_h-1e-8-1-11097_a17 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-1-11097_a7 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-1-11144_a12 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-1-11144_a18 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-8-1-11144_a8 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-1-11240_g3 VKD: DIFFERS ['abserr'] leaves False 8.56 s
+a2:d_h-1e-8-1-11250_a15 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-1-11250_a5 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-1-14044_a20 VKD: EQUALS RECORD 0.78 s
+a2:d_h-1e-8-1-14241_a13 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-8-1-14241_a19 VKD: DIFFERS [] leaves False 0.40 s
+a2:d_h-1e-8-1-14241_a9 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-1-14244_a15 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-8-1-14244_a5 VKD: EQUALS RECORD 0.31 s
+a2:d_h-1e-8-1-14573_a10 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-8-1-1733_a14 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-8-1-1733_a20 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-8-1-1750_g1 VKD: DIFFERS ['abserr', 'num_regions', 'value'] leaves False 15.78 s
+a2:d_h-1e-8-1-20386_a12 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-1-20386_a2 VKD: EQUALS RECORD 0.06 s
+a2:d_h-1e-8-1-20386_a8 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-1-2039_a13 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-1-2039_a19 VKD: DIFFERS [] leaves False 0.37 s
+a2:d_h-1e-8-1-2039_a9 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-8-1-20454_a5 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-8-1-20527_a11 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-1-20527_a3 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-1-20527_a9 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-8-1-20700_a13 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-8-1-20700_a19 VKD: DIFFERS [] leaves False 0.46 s
+a2:d_h-1e-8-1-20700_a9 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-8-1-2204_a10 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-1-34499_g3 VKD: DIFFERS ['abserr'] leaves False 8.24 s
+a2:d_h-1e-8-1-34604_a11 VKD: EQUALS RECORD 0.31 s
+a2:d_h-1e-8-1-34604_a17 VKD: EQUALS RECORD 0.35 s
+a2:d_h-1e-8-1-34604_a7 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-1-34633_a11 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-1-34633_a17 VKD: DIFFERS [] leaves False 0.18 s
+a2:d_h-1e-8-1-34633_a7 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-8-1-35048_g1 VKD: DIFFERS ['abserr'] leaves False 14.82 s
+a2:d_h-1e-8-1-35127_a14 VKD: EQUALS RECORD 0.34 s
+a2:d_h-1e-8-1-35127_a20 VKD: EQUALS RECORD 0.70 s
+a2:d_h-1e-8-1-35135_a7 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-8-1-35251_a13 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-8-1-35251_a19 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-8-1-35251_a9 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-8-1-35327_a12 VKD: EQUALS RECORD 0.11 s
+a2:d_h-1e-8-1-35327_a18 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-1-35327_a8 VKD: EQUALS RECORD 0.11 s
+a2:d_h-1e-8-1-35390_a11 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-8-1-35390_a17 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-8-1-35390_a7 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-1-35404_a13 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-8-1-35404_a19 VKD: DIFFERS [] leaves False 0.53 s
+a2:d_h-1e-8-1-35404_a9 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-8-1-35445_a14 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-8-1-35445_a20 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-1-35461_a10 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-8-1-35461_a16 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-1-35461_a6 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-8-1-35508_a11 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-1-35508_a17 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-1-35508_a7 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-1-37821_a19 VKD: DIFFERS [] leaves False 0.48 s
+a2:d_h-1e-8-1-38741_a12 VKD: EQUALS RECORD 0.35 s
+a2:d_h-1e-8-1-38741_a18 VKD: EQUALS RECORD 0.31 s
+a2:d_h-1e-8-1-38741_a8 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-8-1-38841_g6 VKD: DIFFERS ['abserr'] leaves False 9.57 s
+a2:d_h-1e-8-2-1302_a13 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-2-1302_a19 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-2-1302_a9 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-2-1359_a14 VKD: EQUALS RECORD 0.60 s
+a2:d_h-1e-8-2-1359_a20 VKD: EQUALS RECORD 2.38 s
+a2:d_h-1e-8-2-13626_a15 VKD: DIFFERS [] leaves False 0.21 s
+a2:d_h-1e-8-2-13674_g4 VKD: DIFFERS ['abserr'] leaves False 11.77 s
+a2:d_h-1e-8-2-14012_a11 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-8-2-14012_a17 VKD: EQUALS RECORD 0.47 s
+a2:d_h-1e-8-2-14012_a7 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-2-1435_a11 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-8-2-1435_a17 VKD: DIFFERS [] leaves False 0.58 s
+a2:d_h-1e-8-2-1435_a7 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-8-2-1472_a13 VKD: EQUALS RECORD 0.60 s
+a2:d_h-1e-8-2-1472_a19 VKD: DIFFERS ['abserr'] leaves False 2.46 s
+a2:d_h-1e-8-2-1472_a9 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-8-2-1520_a12 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-8-2-1520_a18 VKD: EQUALS RECORD 0.36 s
+a2:d_h-1e-8-2-1520_a8 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-8-2-1565_a13 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-2-1565_a19 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-8-2-1565_a9 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-2-1638_g2 VKD: EQUALS RECORD 2.09 s
+a2:d_h-1e-8-2-1650_a15 VKD: DIFFERS [] leaves False 0.12 s
+a2:d_h-1e-8-2-1650_a21 VKD: DIFFERS [] leaves False 0.16 s
+a2:d_h-1e-8-2-2097_a10 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-2-2097_a16 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-8-2-2097_a22 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-2-21466_a12 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-8-2-21466_a18 VKD: EQUALS RECORD 0.42 s
+a2:d_h-1e-8-2-21466_a8 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-2-21604_a11 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-2-21604_a17 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-2-21604_a7 VKD: EQUALS RECORD 0.12 s
+a2:d_h-1e-8-2-21659_a12 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-2-21659_a18 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-8-2-21659_a8 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-2-21661_a14 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-8-2-21661_a20 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-8-2-21676_a9 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-8-2-21757_a12 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-2-21757_a18 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-8-2-21757_a8 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-8-2-21805_a10 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-2-21805_a16 VKD: EQUALS RECORD 0.21 s
+a2:d_h-1e-8-2-21805_a22 VKD: EQUALS RECORD 0.42 s
+a2:d_h-1e-8-2-21893_a11 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-2-21893_a17 VKD: DIFFERS [] leaves False 0.26 s
+a2:d_h-1e-8-2-21893_a7 VKD: EQUALS RECORD 0.31 s
+a2:d_h-1e-8-2-21963_a11 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-2-21989_a13 VKD: DIFFERS [] leaves False 0.13 s
+a2:d_h-1e-8-2-21989_a19 VKD: DIFFERS [] leaves False 0.40 s
+a2:d_h-1e-8-2-21989_a9 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-2-2330_a15 VKD: DIFFERS [] leaves False 0.32 s
+a2:d_h-1e-8-2-2330_a21 VKD: DIFFERS [] leaves False 0.41 s
+a2:d_h-1e-8-2-33204_g1 VKD: DIFFERS ['abserr'] leaves False 1.06 s
+a2:d_h-1e-8-2-33227_a13 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-2-33227_a5 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-2-33326_g0 VKD: DIFFERS ['abserr'] leaves False 3.18 s
+a2:d_h-1e-8-2-33338_a15 VKD: EQUALS RECORD 0.20 s
+a2:d_h-1e-8-2-33338_a21 VKD: DIFFERS [] leaves False 0.63 s
+a2:d_h-1e-8-2-33425_a11 VKD: EQUALS RECORD 0.01 s
+a2:d_h-1e-8-2-33425_a17 VKD: EQUALS RECORD 0.01 s
+a2:d_h-1e-8-2-33425_a7 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-8-2-34559_g1 VKD: DIFFERS ['abserr', 'num_chase_noise_bisections', 'num_regions', 'value'] leaves False 9.74 s
+a2:d_h-1e-8-2-34574_a14 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-8-2-34574_a20 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-8-2-34576_a11 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-2-34837_a13 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-2-34874_a14 VKD: EQUALS RECORD 0.55 s
+a2:d_h-1e-8-2-34874_a20 VKD: EQUALS RECORD 2.37 s
+a2:d_h-1e-8-2-34880_a13 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-8-2-34898_a14 VKD: EQUALS RECORD 0.41 s
+a2:d_h-1e-8-2-34898_a20 VKD: EQUALS RECORD 0.46 s
+a2:d_h-1e-8-2-34899_g1 VKD: DIFFERS ['abserr'] leaves False 13.97 s
+a2:d_h-1e-8-2-36967_a18 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-8-2-37926_g1 VKD: DIFFERS ['abserr'] leaves False 10.63 s
+a2:d_h-1e-8-2-39041_a13 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-2-39041_a19 VKD: DIFFERS [] leaves False 0.27 s
+a2:d_h-1e-8-2-39041_a9 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-3-1024_a13 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-3-1024_a19 VKD: DIFFERS [] leaves False 0.25 s
+a2:d_h-1e-8-3-1024_a9 VKD: EQUALS RECORD 0.17 s
+a2:d_h-1e-8-3-1180_a12 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-8-3-1180_a18 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-8-3-1180_a8 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-8-3-1184_a14 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-3-1184_a20 VKD: EQUALS RECORD 0.08 s
+a2:d_h-1e-8-3-1188_g2 VKD: DIFFERS ['abserr'] leaves False 4.45 s
+a2:d_h-1e-8-3-1246_a10 VKD: EQUALS RECORD 0.14 s
+a2:d_h-1e-8-3-1246_a16 VKD: EQUALS RECORD 0.10 s
+a2:d_h-1e-8-3-1246_a22 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-3-13482_a7 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-8-3-13493_a14 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-8-3-13493_a20 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-3-13499_g0 VKD: EQUALS RECORD 0.05 s
+a2:d_h-1e-8-3-13839_g0 VKD: EQUALS RECORD 0.64 s
+a2:d_h-1e-8-3-14493_a14 VKD: EQUALS RECORD 0.49 s
+a2:d_h-1e-8-3-14493_a20 VKD: EQUALS RECORD 3.11 s
+a2:d_h-1e-8-3-14504_g4 VKD: DIFFERS ['abserr', 'num_regions', 'value'] leaves False 11.42 s
+a2:d_h-1e-8-3-1920_a13 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-3-1920_a19 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-8-3-1920_a9 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-3-2326_a13 VKD: EQUALS RECORD 0.58 s
+a2:d_h-1e-8-3-2326_a19 VKD: DIFFERS ['abserr'] leaves False 0.87 s
+a2:d_h-1e-8-3-2326_a9 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-3-34130_g0 VKD: EQUALS RECORD 0.42 s
+a2:d_h-1e-8-3-34134_a15 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-3-34134_a5 VKD: EQUALS RECORD 0.16 s
+a2:d_h-1e-8-3-34175_g0 VKD: EQUALS RECORD 0.34 s
+a2:d_h-1e-8-3-34186_a13 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-8-3-34186_a19 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-8-3-34186_a9 VKD: EQUALS RECORD 0.15 s
+a2:d_h-1e-8-3-34257_a12 VKD: EQUALS RECORD 0.13 s
+a2:d_h-1e-8-3-34257_a18 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-8-3-34257_a8 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-8-3-34441_a7 VKD: EQUALS RECORD 0.29 s
+a2:d_h-1e-8-3-34739_a13 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-3-34739_a19 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-3-34739_a9 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-8-3-34857_a15 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-8-3-34857_a5 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-3-34924_a11 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-3-34924_a17 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-3-34924_a7 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-3-34952_a11 VKD: EQUALS RECORD 0.18 s
+a2:d_h-1e-8-3-34952_a17 VKD: EQUALS RECORD 0.25 s
+a2:d_h-1e-8-3-34952_a7 VKD: EQUALS RECORD 0.28 s
+a2:d_h-1e-8-3-34968_a12 VKD: EQUALS RECORD 0.22 s
+a2:d_h-1e-8-3-34968_a18 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-3-34968_a8 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-3-35043_g4 VKD: DIFFERS ['abserr'] leaves False 7.30 s
+a2:d_h-1e-8-3-35978_a15 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-8-3-35978_a5 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-3-35995_a21 VKD: DIFFERS [] leaves False 0.26 s
+a2:d_h-1e-8-3-37359_a11 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-8-3-37359_a17 VKD: EQUALS RECORD 0.35 s
+a2:d_h-1e-8-3-37359_a7 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-3-38435_a12 VKD: EQUALS RECORD 0.23 s
+a2:d_h-1e-8-3-38435_a18 VKD: EQUALS RECORD 0.30 s
+a2:d_h-1e-8-3-38435_a8 VKD: EQUALS RECORD 0.24 s
+a2:d_h-1e-8-3-38439_a14 VKD: EQUALS RECORD 0.47 s
+a2:d_h-1e-8-3-38439_a20 VKD: EQUALS RECORD 3.16 s
+a2:d_h-1e-8-3-38444_a20 VKD: EQUALS RECORD 0.19 s
+a2:d_h-1e-8-3-38797_a12 VKD: EQUALS RECORD 0.26 s
+a2:d_h-1e-8-3-38797_a18 VKD: EQUALS RECORD 0.33 s
+a2:d_h-1e-8-3-38797_a8 VKD: EQUALS RECORD 0.27 s
+a2:d_h-1e-8-3-39139_g0 VKD: EQUALS RECORD 0.67 s
+a2:d_h-1e-8-3-727_a3 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-3-769_a6 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-3-906_a10 VKD: EQUALS RECORD 0.01 s
+a2:d_h-1e-8-3-906_a16 VKD: EQUALS RECORD 0.01 s
+a2:d_h-1e-8-3-906_a6 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-3-923_a12 VKD: EQUALS RECORD 0.07 s
+a2:d_h-1e-8-3-923_a18 VKD: EQUALS RECORD 0.09 s
+a2:d_h-1e-8-3-923_a8 VKD: EQUALS RECORD 0.13 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k3_1.json#34 VKD: DIFFERS ['abserr'] leaves None 8.23 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k3_1.json#44 VKD: DIFFERS ['value', 'abserr', 'num_regions'] leaves None 11.24 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-7-k1_301.json#45 VKD: DIFFERS ['abserr'] leaves None 9.03 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k3_1.json#0 VKD: DIFFERS ['abserr'] leaves None 1.90 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-7-k1_301.json#38 VKD: DIFFERS ['abserr'] leaves None 9.26 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k2_302.json#1 VKD: DIFFERS ['abserr'] leaves None 4.71 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k2_302.json#0 VKD: DIFFERS ['abserr'] leaves None 1.07 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k1_102.json#1 VKD: DIFFERS ['abserr'] leaves None 7.06 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k2_302.json#2 VKD: DIFFERS ['abserr'] leaves None 6.78 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-7-k2_2.json#56 VKD: DIFFERS ['abserr'] leaves None 10.14 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-7-k2_2.json#5 VKD: DIFFERS ['abserr'] leaves None 2.72 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k2_302.json#67 VKD: DIFFERS ['abserr'] leaves None 7.03 s
+545 of 716 equal their record
+# ----
+# end 2026-11-30T21:29:46Z
+# exit 0

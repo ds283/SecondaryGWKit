@@ -1,0 +1,7 @@
+# 2026-11-30T20:09:24Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/replay_08.py VKR /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/smoke_replay /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_smoke.txt 0 1
+a2:R_c-1e-8-0-13757-5 VKR: DIFFERS ['abserr', 'num_chase_stopped_leaves', 'num_regions', 'value'] leaves False 10.99 s
+a2:d_h-1e-7-0-10494_a0 VKR: EQUALS RECORD 0.09 s
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k0_101.json#20 VKR: DIFFERS ['value', 'abserr', 'num_regions', 'max_depth'] leaves None 6.14 s
+1 of 3 equal their record
+# exit 0 at 2026-11-30T20:09:44Z

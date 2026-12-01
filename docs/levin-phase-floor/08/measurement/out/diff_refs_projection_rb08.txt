@@ -1,0 +1,19 @@
+1c1,4
+< """levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/refs_projection_07d.py (a record; copied unchanged into
+---
+> """levin-phase-floor prompt 08 Part A, (Rb): 07d refs7's scripts/refs_projection_refs7.py (copied byte for byte into from_07d_refs7/)
+> copied, changed only where marked "prompt 08": the inputs are out/refs/inputs_rb.json; the output out/refs/refs_projection_rb08.json; the title names 08; the model unchanged. refs7's text follows.
+> 
+> levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/refs_projection_07d.py (a record; copied unchanged into
+47c50
+<     out = ROOT / "out" / "refs" / "refs_projection_refs7.json"  # refs7
+---
+>     out = ROOT / "out" / "refs" / "refs_projection_rb08.json"  # prompt 08  # refs7
+57c60
+<     for s in ("r7",):  # refs7 (Part A: ("ra", "rt"))
+---
+>     for s in ("rb",):  # prompt 08  # refs7 (Part A: ("ra", "rt"))
+99c102
+<     hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d refs7: the seven calls, projected", srcs)  # refs7: the title
+---
+>     hdr = header(Path(__file__).resolve(), "levin-phase-floor 08 Part A: (Rb), projected", srcs)  # refs7: the title; prompt 08: the title

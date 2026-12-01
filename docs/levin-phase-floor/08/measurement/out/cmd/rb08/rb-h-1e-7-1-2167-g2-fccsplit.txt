@@ -1,0 +1,12 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/leafref_rb08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/refs/specs/rb-h-1e-7-1-2167-g2.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-2167-g2-fccsplit.json --workers 2 --split-ratio 1.8
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# host mps026298.phys.susx.ac.uk
+# start 2026-11-30T14:48:15Z
+# ----
+rb-h-1e-7-1-2167-g2 res 1: 1 pieces, 2490 segments, 156 jobs, 0 direct, in 96.6 s (job CPU 189 s)
+rb-h-1e-7-1-2167-g2 res 2: 1 pieces, 2490 segments, 156 jobs, 0 direct, in 408.8 s (job CPU 812 s)
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/readings/rb-h-1e-7-1-2167-g2-fccsplit.json b194e4a7a5a485b14b713b8d0379a65f677969b37372c88d17e6bcca57108f5c
+# ----
+# end 2026-11-30T14:56:43Z
+# exit 0

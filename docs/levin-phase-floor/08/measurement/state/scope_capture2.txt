@@ -1,0 +1,1 @@
+16 commands, capture_worker_08.py; writes only state/captures/capture2/ and out/cmd/capture2/.

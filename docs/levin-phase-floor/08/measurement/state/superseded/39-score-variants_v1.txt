@@ -1,0 +1,11 @@
+# 2026-11-30T23:04:31Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/score_variants_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/replays VKR VKR5 VKD VKDV VCKR VN2R
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/score_variants_08.py", line 184, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/score_variants_08.py", line 103, in main
+    T5[c][kind]["wall_ms"] += int(1000 * docs[c]["wall_s"])
+                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '0x1.26f1c97100000p+10x1.26f1c97100000p+10x1.26f1c97100000p+10x1.26f1c97100000p+10x1.26f1c97100000p+10x1.26f1c97100000p+10x1.26f1c97100000p+10x1.26f1c97100000p+10x1.26f1c97100000p+10x1.26f1c97100000p+
+# exit 1 at 2026-11-30T23:04:31Z

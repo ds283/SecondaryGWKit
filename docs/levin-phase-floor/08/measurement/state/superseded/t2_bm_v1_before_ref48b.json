@@ -1,0 +1,4730 @@
+{
+ "header": {
+  "written": "2026-11-30T14:24:45Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/tables_bm_08.py",
+  "script_sha256": "e329db11c5e10a9a2f53ba2b0e35962c68b437430cd7ba937822a8a1e3b858d2",
+  "tree_head": "b97e6198dcb1c2ed0451cd5e4312205f719088fb",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/bm_leaves.json": "89dff10118fbe4db34394e78f7818af10c59fd3e0369596f035c9ad9c0617ef4"
+  },
+  "inputs_named": {}
+ },
+ "strata": {
+  "0|a|10-20": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 44,
+   "bounded": 44,
+   "understates": 0,
+   "teQ_over_e_med": 0.08639991338204919,
+   "teQ_over_e_max": 0.6738659066576407,
+   "teP_over_e_med": 0.06409936815546641,
+   "teH_over_e_med": 0.1106017175066378,
+   "shared_over_d1_med": 0.2695736434108527,
+   "shared_over_d1_max": 8.666666666666666,
+   "shared_over_d2_med": 0.7204457364341086,
+   "one_sign_share": 0.5,
+   "order_16": {
+    "n": 44,
+    "shared_ratio_med": 2.257575757575758,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.10404183310889972
+   },
+   "order_32": {
+    "n": 44,
+    "shared_ratio_med": 1.0217391304347827,
+    "shared_moves_share": 0.6818181818181818,
+    "teQ_over_e_med": 0.0939347955456007
+   },
+   "order_48": {
+    "n": 44,
+    "shared_ratio_med": 1.0839160839160837,
+    "shared_moves_share": 0.5909090909090909,
+    "teQ_over_e_med": 0.1125867068383371
+   },
+   "cc93": {
+    "n": 44,
+    "over_e_med": 0.07860104569823315,
+    "closer_than_Q": {
+     "undecided": 39,
+     "a": 4,
+     "b": 1
+    }
+   },
+   "cc185": {
+    "n": 44,
+    "over_e_med": 0.07695402879343427,
+    "closer_than_Q": {
+     "undecided": 43,
+     "b": 1
+    }
+   },
+   "closest": {
+    "undecided": 44
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 43,
+    "V_P": 1
+   }
+  },
+  "0|a|20-60": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 20,
+   "bounded": 20,
+   "understates": 0,
+   "teQ_over_e_med": 0.0981255478337876,
+   "teQ_over_e_max": 0.33645663483617866,
+   "teP_over_e_med": 0.03701928827957761,
+   "teH_over_e_med": 0.11704613520527153,
+   "shared_over_d1_med": 0.20833333333333331,
+   "shared_over_d1_max": 2.8503937007874014,
+   "shared_over_d2_med": 1.0193236714975846,
+   "one_sign_share": 0.55,
+   "order_16": {
+    "n": 20,
+    "shared_ratio_med": 2.769261766602192,
+    "shared_moves_share": 0.9,
+    "teQ_over_e_med": 0.16233118698483445
+   },
+   "order_32": {
+    "n": 20,
+    "shared_ratio_med": 0.5,
+    "shared_moves_share": 0.85,
+    "teQ_over_e_med": 0.04874422087875571
+   },
+   "order_48": {
+    "n": 20,
+    "shared_ratio_med": 0.9545454545454546,
+    "shared_moves_share": 0.8,
+    "teQ_over_e_med": 0.0697964357795909
+   },
+   "cc93": {
+    "n": 20,
+    "over_e_med": 0.3005499890189166,
+    "closer_than_Q": {
+     "b": 12,
+     "undecided": 8
+    }
+   },
+   "cc185": {
+    "n": 20,
+    "over_e_med": 0.15391410570442082,
+    "closer_than_Q": {
+     "undecided": 13,
+     "b": 6,
+     "a": 1
+    }
+   },
+   "closest": {
+    "undecided": 19,
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 19,
+    "V_P": 1
+   }
+  },
+  "0|a|60-1e3": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 2,
+   "bounded": 1,
+   "understates": 1,
+   "teQ_over_e_med": 3.0076666058841286,
+   "teQ_over_e_max": 5.627991486747526,
+   "teP_over_e_med": 2.9684814825896706,
+   "teH_over_e_med": 2.9913426011057664,
+   "shared_over_d1_med": 339.15765765765764,
+   "shared_over_d1_max": 672.6666666666666,
+   "shared_over_d2_med": 582.0714285714286,
+   "one_sign_share": 1.0,
+   "order_16": {
+    "n": 2,
+    "shared_ratio_med": 0.5705934270986955,
+    "shared_moves_share": 0.5,
+    "teQ_over_e_med": 3.0570772237617634
+   },
+   "order_32": {
+    "n": 2,
+    "shared_ratio_med": 0.9734364404569402,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 2.983978186664715
+   },
+   "order_48": {
+    "n": 2,
+    "shared_ratio_med": 0.9580912931937917,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 3.002647239039964
+   },
+   "cc93": {
+    "n": 2,
+    "over_e_med": 54695221647482.87,
+    "closer_than_Q": {
+     "b": 2
+    }
+   },
+   "cc185": {
+    "n": 2,
+    "over_e_med": 31500087.283651143,
+    "closer_than_Q": {
+     "b": 1,
+     "undecided": 1
+    }
+   },
+   "closest": {
+    "undecided": 2
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 2
+   }
+  },
+  "0|g|10-20": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 5,
+   "bounded": 5,
+   "understates": 0,
+   "teQ_over_e_med": 0.6770025849109155,
+   "teQ_over_e_max": 0.7759483040932565,
+   "teP_over_e_med": 0.015179669535636191,
+   "teH_over_e_med": 0.8194888696908222,
+   "shared_over_d1_med": 0.017675341714969026,
+   "shared_over_d1_max": 0.2705318030944676,
+   "shared_over_d2_med": 0.125183791095689,
+   "one_sign_share": 0.0,
+   "order_16": {
+    "n": 5,
+    "shared_ratio_med": 0.9971687429218573,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 0.5839555042291428
+   },
+   "order_32": {
+    "n": 5,
+    "shared_ratio_med": 1.0021538461538462,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 0.5722667664471801
+   },
+   "order_48": {
+    "n": 5,
+    "shared_ratio_med": 0.9890365448504983,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 0.7390581669229238
+   },
+   "cc93": {
+    "n": 5,
+    "over_e_med": 0.5473694974783897,
+    "closer_than_Q": {
+     "a": 1,
+     "b": 2,
+     "undecided": 2
+    }
+   },
+   "cc185": {
+    "n": 5,
+    "over_e_med": 0.5996241913536744,
+    "closer_than_Q": {
+     "undecided": 4,
+     "b": 1
+    }
+   },
+   "closest": {
+    "undecided": 3,
+    "V_P": 2
+   },
+   "closest_VP_vs_Q": {
+    "V_P": 4,
+    "undecided": 1
+   }
+  },
+  "0|g|20-60": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 0,
+   "bounded": 0,
+   "understates": 0,
+   "teQ_over_e_med": null,
+   "teQ_over_e_max": null,
+   "teP_over_e_med": null,
+   "teH_over_e_med": null,
+   "shared_over_d1_med": null,
+   "shared_over_d1_max": null,
+   "shared_over_d2_med": null,
+   "one_sign_share": null,
+   "cc93": {
+    "n": 0,
+    "over_e_med": null,
+    "closer_than_Q": {}
+   },
+   "cc185": {
+    "n": 0,
+    "over_e_med": null,
+    "closer_than_Q": {}
+   },
+   "closest": {},
+   "closest_VP_vs_Q": {}
+  },
+  "0|g|60-1e3": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 0,
+   "bounded": 0,
+   "understates": 0,
+   "teQ_over_e_med": null,
+   "teQ_over_e_max": null,
+   "teP_over_e_med": null,
+   "teH_over_e_med": null,
+   "shared_over_d1_med": null,
+   "shared_over_d1_max": null,
+   "shared_over_d2_med": null,
+   "one_sign_share": null,
+   "cc93": {
+    "n": 0,
+    "over_e_med": null,
+    "closer_than_Q": {}
+   },
+   "cc185": {
+    "n": 0,
+    "over_e_med": null,
+    "closer_than_Q": {}
+   },
+   "closest": {},
+   "closest_VP_vs_Q": {}
+  },
+  "1-4|a|10-20": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 48,
+   "bounded": 48,
+   "understates": 0,
+   "teQ_over_e_med": 0.004502130690868699,
+   "teQ_over_e_max": 0.0654532653748535,
+   "teP_over_e_med": 0.04935461205088859,
+   "teH_over_e_med": 0.004607688237325823,
+   "shared_over_d1_med": 0.0747773360049516,
+   "shared_over_d1_max": 2.0,
+   "shared_over_d2_med": 0.48723232323232324,
+   "one_sign_share": 0.375,
+   "order_16": {
+    "n": 48,
+    "shared_ratio_med": 1.2286821705426356,
+    "shared_moves_share": 0.7916666666666666,
+    "teQ_over_e_med": 0.005216536502462005
+   },
+   "order_32": {
+    "n": 48,
+    "shared_ratio_med": 0.6602870813397129,
+    "shared_moves_share": 0.7916666666666666,
+    "teQ_over_e_med": 0.004581321660806804
+   },
+   "order_48": {
+    "n": 48,
+    "shared_ratio_med": 0.6989433690165844,
+    "shared_moves_share": 0.7708333333333334,
+    "teQ_over_e_med": 0.00476772079816172
+   },
+   "knots_cc93_composite": {
+    "n": 48,
+    "over_e_med": 0.006420379155794813,
+    "closer_than_Q": {
+     "a": 4,
+     "undecided": 41,
+     "b": 3
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 48,
+    "over_e_med": 0.04935461205088859,
+    "closer_than_Q": {
+     "b": 25,
+     "undecided": 23
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 48,
+    "over_e_med": 0.04935461205088859,
+    "closer_than_Q": {
+     "b": 25,
+     "undecided": 23
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 48,
+    "over_e_med": 0.0016684369932449534,
+    "closer_than_Q": {
+     "a": 6,
+     "undecided": 40,
+     "b": 2
+    }
+   },
+   "knots_intervals|route": {
+    "n": 48,
+    "over_e_med": 0.006164128640568636,
+    "closer_than_Q": {
+     "a": 4,
+     "undecided": 41,
+     "b": 3
+    }
+   },
+   "knots_mid|levin": {
+    "n": 48,
+    "over_e_med": 0.002035601390395865,
+    "closer_than_Q": {
+     "a": 7,
+     "undecided": 40,
+     "b": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 48,
+    "over_e_med": 0.0037226347672288714,
+    "closer_than_Q": {
+     "undecided": 43,
+     "a": 3,
+     "b": 2
+    }
+   },
+   "cc93": {
+    "n": 48,
+    "over_e_med": 0.0040898563403482125,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 42,
+     "b": 4
+    }
+   },
+   "cc185": {
+    "n": 48,
+    "over_e_med": 0.003416544376258144,
+    "closer_than_Q": {
+     "undecided": 43,
+     "a": 2,
+     "b": 3
+    }
+   },
+   "closest": {
+    "CC93": 2,
+    "undecided": 42,
+    "Q": 4
+   },
+   "closest_VP_vs_Q": {
+    "Q": 25,
+    "undecided": 23
+   }
+  },
+  "1-4|a|20-60": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 43,
+   "bounded": 43,
+   "understates": 0,
+   "teQ_over_e_med": 0.017821226579642052,
+   "teQ_over_e_max": 0.18946336940760744,
+   "teP_over_e_med": 0.011374326057183897,
+   "teH_over_e_med": 0.026394269440388276,
+   "shared_over_d1_med": 0.23667377398720682,
+   "shared_over_d1_max": 353.6,
+   "shared_over_d2_med": 0.8945054945054945,
+   "one_sign_share": 0.627906976744186,
+   "order_16": {
+    "n": 43,
+    "shared_ratio_med": 0.9411764705882353,
+    "shared_moves_share": 0.7441860465116279,
+    "teQ_over_e_med": 0.021207098171109974
+   },
+   "order_32": {
+    "n": 43,
+    "shared_ratio_med": 0.8023255813953488,
+    "shared_moves_share": 0.627906976744186,
+    "teQ_over_e_med": 0.011102804969915087
+   },
+   "order_48": {
+    "n": 43,
+    "shared_ratio_med": 0.8438914027149321,
+    "shared_moves_share": 0.6511627906976745,
+    "teQ_over_e_med": 0.013005454533506336
+   },
+   "knots_cc93_composite": {
+    "n": 43,
+    "over_e_med": 0.022941667944948604,
+    "closer_than_Q": {
+     "undecided": 40,
+     "b": 3
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 43,
+    "over_e_med": 0.011374326057183897,
+    "closer_than_Q": {
+     "undecided": 36,
+     "b": 7
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 43,
+    "over_e_med": 0.011374326057183897,
+    "closer_than_Q": {
+     "undecided": 36,
+     "b": 7
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 43,
+    "over_e_med": 0.010814215623678595,
+    "closer_than_Q": {
+     "undecided": 36,
+     "b": 7
+    }
+   },
+   "knots_intervals|route": {
+    "n": 43,
+    "over_e_med": 0.028229316108563607,
+    "closer_than_Q": {
+     "undecided": 35,
+     "b": 8
+    }
+   },
+   "knots_mid|levin": {
+    "n": 43,
+    "over_e_med": 0.013110202379961597,
+    "closer_than_Q": {
+     "undecided": 36,
+     "b": 7
+    }
+   },
+   "knots_mid|route": {
+    "n": 43,
+    "over_e_med": 0.014371457198543706,
+    "closer_than_Q": {
+     "undecided": 38,
+     "b": 5
+    }
+   },
+   "cc93": {
+    "n": 43,
+    "over_e_med": 0.14235986837370834,
+    "closer_than_Q": {
+     "undecided": 19,
+     "b": 24
+    }
+   },
+   "cc185": {
+    "n": 43,
+    "over_e_med": 0.037844837289498424,
+    "closer_than_Q": {
+     "undecided": 42,
+     "b": 1
+    }
+   },
+   "closest": {
+    "undecided": 40,
+    "Q": 3
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 36,
+    "Q": 7
+   }
+  },
+  "1-4|a|60-1e3": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 0,
+   "bounded": 0,
+   "understates": 0,
+   "teQ_over_e_med": null,
+   "teQ_over_e_max": null,
+   "teP_over_e_med": null,
+   "teH_over_e_med": null,
+   "shared_over_d1_med": null,
+   "shared_over_d1_max": null,
+   "shared_over_d2_med": null,
+   "one_sign_share": null,
+   "cc93": {
+    "n": 0,
+    "over_e_med": null,
+    "closer_than_Q": {}
+   },
+   "cc185": {
+    "n": 0,
+    "over_e_med": null,
+    "closer_than_Q": {}
+   },
+   "closest": {},
+   "closest_VP_vs_Q": {}
+  },
+  "1-4|g|10-20": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 37,
+   "bounded": 37,
+   "understates": 0,
+   "teQ_over_e_med": 0.02988226166463909,
+   "teQ_over_e_max": 0.496561184361628,
+   "teP_over_e_med": 0.9718721876051287,
+   "teH_over_e_med": 0.024797491211994434,
+   "shared_over_d1_med": 0.012718003574717002,
+   "shared_over_d1_max": 0.3283750127938317,
+   "shared_over_d2_med": 0.4501027845262568,
+   "one_sign_share": 0.2702702702702703,
+   "order_16": {
+    "n": 37,
+    "shared_ratio_med": 0.9575694432774874,
+    "shared_moves_share": 0.7297297297297297,
+    "teQ_over_e_med": 0.013876375616628177
+   },
+   "order_32": {
+    "n": 37,
+    "shared_ratio_med": 0.8431470809320972,
+    "shared_moves_share": 0.7837837837837838,
+    "teQ_over_e_med": 0.024024629382122725
+   },
+   "order_48": {
+    "n": 37,
+    "shared_ratio_med": 0.5656553348767313,
+    "shared_moves_share": 0.7837837837837838,
+    "teQ_over_e_med": 0.01908429457170854
+   },
+   "knots_cc93_composite": {
+    "n": 37,
+    "over_e_med": 0.02923615904081248,
+    "closer_than_Q": {
+     "a": 3,
+     "undecided": 32,
+     "b": 2
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 37,
+    "over_e_med": 0.9718721876051287,
+    "closer_than_Q": {
+     "b": 34,
+     "undecided": 3
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 37,
+    "over_e_med": 0.9718721876051287,
+    "closer_than_Q": {
+     "b": 34,
+     "undecided": 3
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 37,
+    "over_e_med": 0.0051000549074537984,
+    "closer_than_Q": {
+     "a": 5,
+     "undecided": 32
+    }
+   },
+   "knots_intervals|route": {
+    "n": 37,
+    "over_e_med": 0.02923615904081248,
+    "closer_than_Q": {
+     "a": 3,
+     "undecided": 32,
+     "b": 2
+    }
+   },
+   "knots_mid|levin": {
+    "n": 37,
+    "over_e_med": 0.04895188937045025,
+    "closer_than_Q": {
+     "b": 8,
+     "undecided": 29
+    }
+   },
+   "knots_mid|route": {
+    "n": 37,
+    "over_e_med": 0.024878712041636036,
+    "closer_than_Q": {
+     "undecided": 27,
+     "b": 9,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 37,
+    "over_e_med": 0.01920458210676859,
+    "closer_than_Q": {
+     "b": 5,
+     "undecided": 30,
+     "a": 2
+    }
+   },
+   "cc185": {
+    "n": 37,
+    "over_e_med": 0.01294966584962963,
+    "closer_than_Q": {
+     "undecided": 34,
+     "a": 3
+    }
+   },
+   "closest": {
+    "Q": 5,
+    "undecided": 30,
+    "CC93": 2
+   },
+   "closest_VP_vs_Q": {
+    "Q": 34,
+    "undecided": 3
+   }
+  },
+  "1-4|g|20-60": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 27,
+   "bounded": 27,
+   "understates": 0,
+   "teQ_over_e_med": 0.06051143750177946,
+   "teQ_over_e_max": 0.2949522001826614,
+   "teP_over_e_med": 0.9030950848294531,
+   "teH_over_e_med": 0.049333899275946606,
+   "shared_over_d1_med": 0.025046000218811853,
+   "shared_over_d1_max": 0.16102660977754618,
+   "shared_over_d2_med": 0.31429574766951857,
+   "one_sign_share": 0.4074074074074074,
+   "order_16": {
+    "n": 27,
+    "shared_ratio_med": 1.8332659115426106,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.06823869736117086
+   },
+   "order_32": {
+    "n": 27,
+    "shared_ratio_med": 0.5268896966100438,
+    "shared_moves_share": 0.7037037037037037,
+    "teQ_over_e_med": 0.05996359222729241
+   },
+   "order_48": {
+    "n": 27,
+    "shared_ratio_med": 0.43788819875776397,
+    "shared_moves_share": 0.7777777777777778,
+    "teQ_over_e_med": 0.04954508547663616
+   },
+   "knots_cc93_composite": {
+    "n": 27,
+    "over_e_med": 0.04950019931649473,
+    "closer_than_Q": {
+     "undecided": 27
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 27,
+    "over_e_med": 0.9030950848294531,
+    "closer_than_Q": {
+     "b": 22,
+     "undecided": 5
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 27,
+    "over_e_med": 0.9030950848294531,
+    "closer_than_Q": {
+     "b": 22,
+     "undecided": 5
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 27,
+    "over_e_med": 0.0076999461964124,
+    "closer_than_Q": {
+     "undecided": 26,
+     "a": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 27,
+    "over_e_med": 0.04659729562341497,
+    "closer_than_Q": {
+     "undecided": 27
+    }
+   },
+   "knots_mid|levin": {
+    "n": 27,
+    "over_e_med": 0.08340823399859895,
+    "closer_than_Q": {
+     "undecided": 21,
+     "b": 5,
+     "a": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 27,
+    "over_e_med": 0.08205394514648294,
+    "closer_than_Q": {
+     "undecided": 22,
+     "b": 4,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 27,
+    "over_e_med": 0.03924227171274488,
+    "closer_than_Q": {
+     "undecided": 26,
+     "b": 1
+    }
+   },
+   "cc185": {
+    "n": 27,
+    "over_e_med": 0.046407860399692184,
+    "closer_than_Q": {
+     "undecided": 27
+    }
+   },
+   "closest": {
+    "undecided": 26,
+    "Q": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 22,
+    "undecided": 5
+   }
+  },
+  "1-4|g|60-1e3": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 3,
+   "bounded": 2,
+   "understates": 1,
+   "teQ_over_e_med": 0.09130618420795746,
+   "teQ_over_e_max": 51.468311244496014,
+   "teP_over_e_med": 0.8021786921647721,
+   "teH_over_e_med": 0.18888039624814967,
+   "shared_over_d1_med": 0.09659543233025977,
+   "shared_over_d1_max": 54.54959865226439,
+   "shared_over_d2_med": 1.7640839172824263,
+   "one_sign_share": 0.3333333333333333,
+   "order_16": {
+    "n": 3,
+    "shared_ratio_med": 0.9931039494241181,
+    "shared_moves_share": 0.3333333333333333,
+    "teQ_over_e_med": 0.20664470835747306
+   },
+   "order_32": {
+    "n": 3,
+    "shared_ratio_med": 0.582701143523087,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.14045862276874443
+   },
+   "order_48": {
+    "n": 3,
+    "shared_ratio_med": 0.9816244595429278,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.1291655958331346
+   },
+   "knots_cc93_composite": {
+    "n": 3,
+    "over_e_med": 0.04273850731148784,
+    "closer_than_Q": {
+     "undecided": 1,
+     "a": 1,
+     "b": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 3,
+    "over_e_med": 0.8021786921647721,
+    "closer_than_Q": {
+     "undecided": 1,
+     "b": 2
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 3,
+    "over_e_med": 0.8021786921647721,
+    "closer_than_Q": {
+     "undecided": 1,
+     "b": 2
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 3,
+    "over_e_med": 0.0005370815630896112,
+    "closer_than_Q": {
+     "undecided": 1,
+     "a": 2
+    }
+   },
+   "knots_intervals|route": {
+    "n": 3,
+    "over_e_med": 0.0005370815630896112,
+    "closer_than_Q": {
+     "undecided": 1,
+     "a": 2
+    }
+   },
+   "knots_mid|levin": {
+    "n": 3,
+    "over_e_med": 0.4278618404054632,
+    "closer_than_Q": {
+     "undecided": 1,
+     "b": 2
+    }
+   },
+   "knots_mid|route": {
+    "n": 3,
+    "over_e_med": 0.4278618404054632,
+    "closer_than_Q": {
+     "undecided": 1,
+     "b": 2
+    }
+   },
+   "cc93": {
+    "n": 3,
+    "over_e_med": 677398862.8924872,
+    "closer_than_Q": {
+     "b": 3
+    }
+   },
+   "cc185": {
+    "n": 3,
+    "over_e_med": 122.18398524745194,
+    "closer_than_Q": {
+     "undecided": 1,
+     "b": 2
+    }
+   },
+   "closest": {
+    "undecided": 1,
+    "Q": 2
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 1,
+    "Q": 2
+   }
+  },
+  "20-59|g|10-20": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 48,
+   "bounded": 48,
+   "understates": 0,
+   "teQ_over_e_med": 3.5246779625392965e-05,
+   "teQ_over_e_max": 0.0005838683848242707,
+   "teP_over_e_med": 0.9996318764724635,
+   "teH_over_e_med": 0.0005094923124712016,
+   "shared_over_d1_med": 3.184834212232052e-05,
+   "shared_over_d1_max": 0.0005864656285838623,
+   "shared_over_d2_med": 0.050376534183253135,
+   "one_sign_share": 0.22916666666666666,
+   "order_16": {
+    "n": 48,
+    "shared_ratio_med": 2.5972032556441933,
+    "shared_moves_share": 0.9583333333333334,
+    "teQ_over_e_med": 8.503097384435817e-05
+   },
+   "order_32": {
+    "n": 48,
+    "shared_ratio_med": 0.4886564193599067,
+    "shared_moves_share": 0.8541666666666666,
+    "teQ_over_e_med": 1.9240385730596524e-05
+   },
+   "order_48": {
+    "n": 48,
+    "shared_ratio_med": 0.3541024214028774,
+    "shared_moves_share": 0.8333333333333334,
+    "teQ_over_e_med": 9.578576936691413e-06
+   },
+   "knots_cc93_composite": {
+    "n": 48,
+    "over_e_med": 3.3332297481973285e-05,
+    "closer_than_Q": {
+     "a": 15,
+     "undecided": 25,
+     "b": 8
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 48,
+    "over_e_med": 0.005678453421752875,
+    "closer_than_Q": {
+     "b": 48
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 48,
+    "over_e_med": 2.100404719740373e-05,
+    "closer_than_Q": {
+     "a": 15,
+     "b": 12,
+     "undecided": 21
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 48,
+    "over_e_med": 9.661722249657845e-06,
+    "closer_than_Q": {
+     "a": 17,
+     "undecided": 15,
+     "b": 16
+    }
+   },
+   "knots_intervals|route": {
+    "n": 48,
+    "over_e_med": 3.3332297481973285e-05,
+    "closer_than_Q": {
+     "a": 15,
+     "undecided": 25,
+     "b": 8
+    }
+   },
+   "knots_mid|levin": {
+    "n": 48,
+    "over_e_med": 0.12101765519385768,
+    "closer_than_Q": {
+     "b": 48
+    }
+   },
+   "knots_mid|route": {
+    "n": 48,
+    "over_e_med": 0.0005806895800468577,
+    "closer_than_Q": {
+     "b": 43,
+     "undecided": 5
+    }
+   },
+   "cc93": {
+    "n": 48,
+    "over_e_med": 0.005872971843216905,
+    "closer_than_Q": {
+     "b": 48
+    }
+   },
+   "cc185": {
+    "n": 48,
+    "over_e_med": 0.000320664622003658,
+    "closer_than_Q": {
+     "b": 40,
+     "a": 2,
+     "undecided": 6
+    }
+   },
+   "closest": {
+    "Q": 48
+   },
+   "closest_VP_vs_Q": {
+    "Q": 48
+   }
+  },
+  "20-59|g|20-60": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 48,
+   "bounded": 47,
+   "understates": 1,
+   "teQ_over_e_med": 3.916813578135183e-05,
+   "teQ_over_e_max": 1.443937593881453,
+   "teP_over_e_med": 0.9595918710125727,
+   "teH_over_e_med": 0.08799739990716489,
+   "shared_over_d1_med": 4.182911368167189e-05,
+   "shared_over_d1_max": 0.47079831782414555,
+   "shared_over_d2_med": 0.0009712262696666889,
+   "one_sign_share": 0.3541666666666667,
+   "order_16": {
+    "n": 48,
+    "shared_ratio_med": 2.4035805668302035,
+    "shared_moves_share": 0.8541666666666666,
+    "teQ_over_e_med": 0.00010424709095271914
+   },
+   "order_32": {
+    "n": 48,
+    "shared_ratio_med": 0.6867820136036755,
+    "shared_moves_share": 0.7083333333333334,
+    "teQ_over_e_med": 2.6576353586121392e-05
+   },
+   "order_48": {
+    "n": 48,
+    "shared_ratio_med": 0.35494770250309393,
+    "shared_moves_share": 0.7916666666666666,
+    "teQ_over_e_med": 2.017097882155875e-05
+   },
+   "knots_cc93_composite": {
+    "n": 48,
+    "over_e_med": 4.696926037646075e-05,
+    "closer_than_Q": {
+     "undecided": 28,
+     "b": 7,
+     "a": 13
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 48,
+    "over_e_med": 0.010845254284246557,
+    "closer_than_Q": {
+     "b": 44,
+     "a": 3,
+     "undecided": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 48,
+    "over_e_med": 0.00021106128425329318,
+    "closer_than_Q": {
+     "undecided": 16,
+     "a": 8,
+     "b": 24
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 48,
+    "over_e_med": 0.00013414074326482757,
+    "closer_than_Q": {
+     "undecided": 17,
+     "b": 19,
+     "a": 12
+    }
+   },
+   "knots_intervals|route": {
+    "n": 48,
+    "over_e_med": 4.696926037646075e-05,
+    "closer_than_Q": {
+     "undecided": 28,
+     "b": 7,
+     "a": 13
+    }
+   },
+   "knots_mid|levin": {
+    "n": 48,
+    "over_e_med": 0.08648179402609577,
+    "closer_than_Q": {
+     "b": 47,
+     "a": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 48,
+    "over_e_med": 0.08471633171181399,
+    "closer_than_Q": {
+     "b": 47,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 48,
+    "over_e_med": 0.004604664200763478,
+    "closer_than_Q": {
+     "undecided": 3,
+     "b": 45
+    }
+   },
+   "cc185": {
+    "n": 48,
+    "over_e_med": 0.0002379887527738096,
+    "closer_than_Q": {
+     "undecided": 13,
+     "b": 27,
+     "a": 8
+    }
+   },
+   "closest": {
+    "undecided": 3,
+    "Q": 44,
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 47,
+    "V_P": 1
+   }
+  },
+  "20-59|g|60-1e3": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 33,
+   "bounded": 31,
+   "understates": 2,
+   "teQ_over_e_med": 0.18148097894224083,
+   "teQ_over_e_max": 1.1130789927003617,
+   "teP_over_e_med": 0.7612205584113686,
+   "teH_over_e_med": 0.1785872790110292,
+   "shared_over_d1_med": 0.11228338487407348,
+   "shared_over_d1_max": 0.8508781120492763,
+   "shared_over_d2_med": 1.1883573141971837,
+   "one_sign_share": 0.45454545454545453,
+   "order_16": {
+    "n": 33,
+    "shared_ratio_med": 2.058663103991488,
+    "shared_moves_share": 0.7878787878787878,
+    "teQ_over_e_med": 0.23655437628408277
+   },
+   "order_32": {
+    "n": 33,
+    "shared_ratio_med": 0.8210209687594555,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.14540195819284496
+   },
+   "order_48": {
+    "n": 33,
+    "shared_ratio_med": 0.5092576118571693,
+    "shared_moves_share": 0.7272727272727273,
+    "teQ_over_e_med": 0.07023961373893649
+   },
+   "knots_cc93_composite": {
+    "n": 33,
+    "over_e_med": 0.010797511417530017,
+    "closer_than_Q": {
+     "undecided": 14,
+     "a": 18,
+     "b": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 33,
+    "over_e_med": 0.12482221985176284,
+    "closer_than_Q": {
+     "undecided": 16,
+     "a": 9,
+     "b": 8
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 33,
+    "over_e_med": 0.12482221985176284,
+    "closer_than_Q": {
+     "undecided": 16,
+     "a": 9,
+     "b": 8
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 33,
+    "over_e_med": 0.0020968709442580297,
+    "closer_than_Q": {
+     "undecided": 14,
+     "a": 19
+    }
+   },
+   "knots_intervals|route": {
+    "n": 33,
+    "over_e_med": 0.008057005116623168,
+    "closer_than_Q": {
+     "undecided": 15,
+     "a": 18
+    }
+   },
+   "knots_mid|levin": {
+    "n": 33,
+    "over_e_med": 0.2607072585177555,
+    "closer_than_Q": {
+     "undecided": 11,
+     "b": 18,
+     "a": 4
+    }
+   },
+   "knots_mid|route": {
+    "n": 33,
+    "over_e_med": 0.2607072585177555,
+    "closer_than_Q": {
+     "undecided": 11,
+     "b": 18,
+     "a": 4
+    }
+   },
+   "cc93": {
+    "n": 33,
+    "over_e_med": 15025471378.711973,
+    "closer_than_Q": {
+     "b": 33
+    }
+   },
+   "cc185": {
+    "n": 33,
+    "over_e_med": 59093.91919986543,
+    "closer_than_Q": {
+     "b": 27,
+     "a": 6
+    }
+   },
+   "closest": {
+    "undecided": 4,
+    "Q": 25,
+    "V_P": 4
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 4,
+    "Q": 25,
+    "V_P": 4
+   }
+  },
+  "5-19|a|10-20": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 48,
+   "bounded": 48,
+   "understates": 0,
+   "teQ_over_e_med": 0.007368133273339603,
+   "teQ_over_e_max": 0.04241761975691702,
+   "teP_over_e_med": 0.057339519098902725,
+   "teH_over_e_med": 0.004948883144615598,
+   "shared_over_d1_med": 0.037547886310788425,
+   "shared_over_d1_max": 0.89,
+   "shared_over_d2_med": 0.33421266233766234,
+   "one_sign_share": 0.20833333333333334,
+   "order_16": {
+    "n": 48,
+    "shared_ratio_med": 1.3076923076923077,
+    "shared_moves_share": 0.6875,
+    "teQ_over_e_med": 0.005856375503339058
+   },
+   "order_32": {
+    "n": 48,
+    "shared_ratio_med": 0.8260869565217391,
+    "shared_moves_share": 0.875,
+    "teQ_over_e_med": 0.004839272803278281
+   },
+   "order_48": {
+    "n": 48,
+    "shared_ratio_med": 0.7285714285714285,
+    "shared_moves_share": 0.7916666666666666,
+    "teQ_over_e_med": 0.006650574515301462
+   },
+   "knots_cc93_composite": {
+    "n": 48,
+    "over_e_med": 0.004442688298520273,
+    "closer_than_Q": {
+     "undecided": 34,
+     "a": 10,
+     "b": 4
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 48,
+    "over_e_med": 0.043634424535255054,
+    "closer_than_Q": {
+     "b": 29,
+     "a": 3,
+     "undecided": 16
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 48,
+    "over_e_med": 0.043634424535255054,
+    "closer_than_Q": {
+     "b": 26,
+     "a": 3,
+     "undecided": 19
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 48,
+    "over_e_med": 0.0031386842840323073,
+    "closer_than_Q": {
+     "undecided": 33,
+     "b": 8,
+     "a": 7
+    }
+   },
+   "knots_intervals|route": {
+    "n": 48,
+    "over_e_med": 0.004442688298520273,
+    "closer_than_Q": {
+     "undecided": 34,
+     "a": 10,
+     "b": 4
+    }
+   },
+   "knots_mid|levin": {
+    "n": 48,
+    "over_e_med": 0.004365947054735596,
+    "closer_than_Q": {
+     "undecided": 28,
+     "b": 15,
+     "a": 5
+    }
+   },
+   "knots_mid|route": {
+    "n": 48,
+    "over_e_med": 0.004199731752455312,
+    "closer_than_Q": {
+     "undecided": 38,
+     "a": 9,
+     "b": 1
+    }
+   },
+   "cc93": {
+    "n": 48,
+    "over_e_med": 0.007746794432072143,
+    "closer_than_Q": {
+     "undecided": 32,
+     "b": 7,
+     "a": 9
+    }
+   },
+   "cc185": {
+    "n": 48,
+    "over_e_med": 0.00471188643498882,
+    "closer_than_Q": {
+     "undecided": 39,
+     "a": 8,
+     "b": 1
+    }
+   },
+   "closest": {
+    "undecided": 33,
+    "Q": 6,
+    "CC93": 9
+   },
+   "closest_VP_vs_Q": {
+    "Q": 36,
+    "undecided": 12
+   }
+  },
+  "5-19|a|20-60": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 48,
+   "bounded": 48,
+   "understates": 0,
+   "teQ_over_e_med": 0.01157105697931686,
+   "teQ_over_e_max": 0.07855858362551806,
+   "teP_over_e_med": 0.036304223177608605,
+   "teH_over_e_med": 0.00871690929612835,
+   "shared_over_d1_med": 0.08816948513825427,
+   "shared_over_d1_max": 0.8482142857142857,
+   "shared_over_d2_med": 0.43902439024390244,
+   "one_sign_share": 0.3958333333333333,
+   "order_16": {
+    "n": 48,
+    "shared_ratio_med": 2.3253812636165576,
+    "shared_moves_share": 0.7291666666666666,
+    "teQ_over_e_med": 0.018702370616504586
+   },
+   "order_32": {
+    "n": 48,
+    "shared_ratio_med": 0.8181318681318681,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.016626041376136134
+   },
+   "order_48": {
+    "n": 48,
+    "shared_ratio_med": 0.7970588235294118,
+    "shared_moves_share": 0.7083333333333334,
+    "teQ_over_e_med": 0.011005239876767112
+   },
+   "knots_cc93_composite": {
+    "n": 48,
+    "over_e_med": 0.021061285282985634,
+    "closer_than_Q": {
+     "undecided": 47,
+     "a": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 48,
+    "over_e_med": 0.013809099355436494,
+    "closer_than_Q": {
+     "undecided": 41,
+     "b": 7
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 48,
+    "over_e_med": 0.016219287897142692,
+    "closer_than_Q": {
+     "undecided": 41,
+     "b": 7
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 48,
+    "over_e_med": 0.008094734482831713,
+    "closer_than_Q": {
+     "undecided": 46,
+     "b": 1,
+     "a": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 48,
+    "over_e_med": 0.01670427427143782,
+    "closer_than_Q": {
+     "undecided": 47,
+     "a": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 48,
+    "over_e_med": 0.01008257010190901,
+    "closer_than_Q": {
+     "undecided": 47,
+     "b": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 48,
+    "over_e_med": 0.015120714149024982,
+    "closer_than_Q": {
+     "undecided": 43,
+     "b": 4,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 48,
+    "over_e_med": 61.643002039779205,
+    "closer_than_Q": {
+     "undecided": 16,
+     "b": 31,
+     "a": 1
+    }
+   },
+   "cc185": {
+    "n": 48,
+    "over_e_med": 0.027753039007432197,
+    "closer_than_Q": {
+     "undecided": 45,
+     "a": 1,
+     "b": 2
+    }
+   },
+   "closest": {
+    "undecided": 39,
+    "Q": 8,
+    "CC93": 1
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 38,
+    "Q": 10
+   }
+  },
+  "5-19|a|60-1e3": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 3,
+   "bounded": 3,
+   "understates": 0,
+   "teQ_over_e_med": 0.03625207796224245,
+   "teQ_over_e_max": 0.12352022558298238,
+   "teP_over_e_med": 0.12297926109137808,
+   "teH_over_e_med": 0.037694946736859074,
+   "shared_over_d1_med": 18.0,
+   "shared_over_d1_max": 75.77777777777777,
+   "shared_over_d2_med": 24.75,
+   "one_sign_share": 1.0,
+   "order_16": {
+    "n": 3,
+    "shared_ratio_med": 1.101010101010101,
+    "shared_moves_share": 0.3333333333333333,
+    "teQ_over_e_med": 0.11955315264455083
+   },
+   "order_32": {
+    "n": 3,
+    "shared_ratio_med": 0.9325513196480938,
+    "shared_moves_share": 0.3333333333333333,
+    "teQ_over_e_med": 0.06655232222919137
+   },
+   "order_48": {
+    "n": 3,
+    "shared_ratio_med": 0.9589442815249267,
+    "shared_moves_share": 0.3333333333333333,
+    "teQ_over_e_med": 0.11793025916973793
+   },
+   "knots_cc93_composite": {
+    "n": 3,
+    "over_e_med": 0.06473541749531485,
+    "closer_than_Q": {
+     "undecided": 3
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 3,
+    "over_e_med": 0.03571100217176122,
+    "closer_than_Q": {
+     "undecided": 3
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 3,
+    "over_e_med": 0.03571100217176122,
+    "closer_than_Q": {
+     "undecided": 3
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 3,
+    "over_e_med": 0.02606181724151261,
+    "closer_than_Q": {
+     "undecided": 3
+    }
+   },
+   "knots_intervals|route": {
+    "n": 3,
+    "over_e_med": 0.05302542746716061,
+    "closer_than_Q": {
+     "undecided": 3
+    }
+   },
+   "knots_mid|levin": {
+    "n": 3,
+    "over_e_med": 0.03886727761623507,
+    "closer_than_Q": {
+     "undecided": 3
+    }
+   },
+   "knots_mid|route": {
+    "n": 3,
+    "over_e_med": 0.03886727761623507,
+    "closer_than_Q": {
+     "undecided": 3
+    }
+   },
+   "cc93": {
+    "n": 3,
+    "over_e_med": 28099925.844211936,
+    "closer_than_Q": {
+     "b": 3
+    }
+   },
+   "cc185": {
+    "n": 3,
+    "over_e_med": 1.163312949534646,
+    "closer_than_Q": {
+     "b": 2,
+     "undecided": 1
+    }
+   },
+   "closest": {
+    "undecided": 2,
+    "Q": 1
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 2,
+    "Q": 1
+   }
+  },
+  "5-19|g|10-20": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 48,
+   "bounded": 48,
+   "understates": 0,
+   "teQ_over_e_med": 0.0005638654250059653,
+   "teQ_over_e_max": 0.16091772530134704,
+   "teP_over_e_med": 0.9997612934984488,
+   "teH_over_e_med": 0.0004129844460575977,
+   "shared_over_d1_med": 0.0003151912610393462,
+   "shared_over_d1_max": 0.20869850783029906,
+   "shared_over_d2_med": 0.38877868549678507,
+   "one_sign_share": 0.2708333333333333,
+   "order_16": {
+    "n": 48,
+    "shared_ratio_med": 0.9414373433757091,
+    "shared_moves_share": 0.6875,
+    "teQ_over_e_med": 0.0004651068080269226
+   },
+   "order_32": {
+    "n": 48,
+    "shared_ratio_med": 0.8045218348553007,
+    "shared_moves_share": 0.6875,
+    "teQ_over_e_med": 0.00019222169089343943
+   },
+   "order_48": {
+    "n": 48,
+    "shared_ratio_med": 0.6313270999688372,
+    "shared_moves_share": 0.7083333333333334,
+    "teQ_over_e_med": 0.00024153717450039176
+   },
+   "knots_cc93_composite": {
+    "n": 48,
+    "over_e_med": 0.0006879948934809062,
+    "closer_than_Q": {
+     "undecided": 33,
+     "a": 4,
+     "b": 11
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 48,
+    "over_e_med": 0.395155037434918,
+    "closer_than_Q": {
+     "b": 48
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 48,
+    "over_e_med": 0.18289077433935302,
+    "closer_than_Q": {
+     "undecided": 14,
+     "b": 31,
+     "a": 3
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 48,
+    "over_e_med": 0.0005810158884925171,
+    "closer_than_Q": {
+     "b": 16,
+     "undecided": 26,
+     "a": 6
+    }
+   },
+   "knots_intervals|route": {
+    "n": 48,
+    "over_e_med": 0.0006879948934809062,
+    "closer_than_Q": {
+     "undecided": 33,
+     "a": 4,
+     "b": 11
+    }
+   },
+   "knots_mid|levin": {
+    "n": 48,
+    "over_e_med": 0.01755875007913748,
+    "closer_than_Q": {
+     "b": 42,
+     "undecided": 6
+    }
+   },
+   "knots_mid|route": {
+    "n": 48,
+    "over_e_med": 0.000595508189754434,
+    "closer_than_Q": {
+     "b": 12,
+     "undecided": 33,
+     "a": 3
+    }
+   },
+   "cc93": {
+    "n": 48,
+    "over_e_med": 0.0009605522195938325,
+    "closer_than_Q": {
+     "b": 19,
+     "undecided": 26,
+     "a": 3
+    }
+   },
+   "cc185": {
+    "n": 48,
+    "over_e_med": 0.0003081253589984616,
+    "closer_than_Q": {
+     "b": 4,
+     "undecided": 39,
+     "a": 5
+    }
+   },
+   "closest": {
+    "Q": 19,
+    "undecided": 26,
+    "CC93": 3
+   },
+   "closest_VP_vs_Q": {
+    "Q": 48
+   }
+  },
+  "5-19|g|20-60": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 48,
+   "bounded": 48,
+   "understates": 0,
+   "teQ_over_e_med": 0.004805342637511748,
+   "teQ_over_e_max": 0.09941307768360379,
+   "teP_over_e_med": 0.8812893997847047,
+   "teH_over_e_med": 0.09121363276000125,
+   "shared_over_d1_med": 0.005398360229868399,
+   "shared_over_d1_max": 0.1091173024293545,
+   "shared_over_d2_med": 0.0743447356927703,
+   "one_sign_share": 0.20833333333333334,
+   "order_16": {
+    "n": 48,
+    "shared_ratio_med": 1.2872853531316442,
+    "shared_moves_share": 0.7083333333333334,
+    "teQ_over_e_med": 0.0051772324174588335
+   },
+   "order_32": {
+    "n": 48,
+    "shared_ratio_med": 0.7512009184064876,
+    "shared_moves_share": 0.6875,
+    "teQ_over_e_med": 0.005917232196185146
+   },
+   "order_48": {
+    "n": 48,
+    "shared_ratio_med": 0.4588649906562263,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.0014745833070536447
+   },
+   "knots_cc93_composite": {
+    "n": 48,
+    "over_e_med": 0.0020229633850648208,
+    "closer_than_Q": {
+     "undecided": 37,
+     "b": 3,
+     "a": 8
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 48,
+    "over_e_med": 0.4430570606148671,
+    "closer_than_Q": {
+     "b": 48
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 48,
+    "over_e_med": 0.4431131637962512,
+    "closer_than_Q": {
+     "b": 47,
+     "undecided": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 48,
+    "over_e_med": 0.0008695914707015733,
+    "closer_than_Q": {
+     "undecided": 35,
+     "b": 4,
+     "a": 9
+    }
+   },
+   "knots_intervals|route": {
+    "n": 48,
+    "over_e_med": 0.0020229633850648208,
+    "closer_than_Q": {
+     "undecided": 37,
+     "b": 3,
+     "a": 8
+    }
+   },
+   "knots_mid|levin": {
+    "n": 48,
+    "over_e_med": 0.11237239390154775,
+    "closer_than_Q": {
+     "b": 40,
+     "undecided": 7,
+     "a": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 48,
+    "over_e_med": 0.11428295826908089,
+    "closer_than_Q": {
+     "b": 40,
+     "undecided": 7,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 48,
+    "over_e_med": 0.006564929507333049,
+    "closer_than_Q": {
+     "undecided": 27,
+     "b": 20,
+     "a": 1
+    }
+   },
+   "cc185": {
+    "n": 48,
+    "over_e_med": 0.002486038508777071,
+    "closer_than_Q": {
+     "undecided": 38,
+     "a": 8,
+     "b": 2
+    }
+   },
+   "closest": {
+    "undecided": 27,
+    "Q": 20,
+    "CC93": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 48
+   }
+  },
+  "5-19|g|60-1e3": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 16,
+   "bounded": 15,
+   "understates": 1,
+   "teQ_over_e_med": 0.16579709465403286,
+   "teQ_over_e_max": 2.1180270180633824,
+   "teP_over_e_med": 0.9403023176309522,
+   "teH_over_e_med": 0.1452246852774917,
+   "shared_over_d1_med": 0.11246044951855091,
+   "shared_over_d1_max": 2.0423197361405934,
+   "shared_over_d2_med": 1.8062135114367939,
+   "one_sign_share": 0.5625,
+   "order_16": {
+    "n": 16,
+    "shared_ratio_med": 1.5607774104973862,
+    "shared_moves_share": 0.6875,
+    "teQ_over_e_med": 0.20672294157785004
+   },
+   "order_32": {
+    "n": 16,
+    "shared_ratio_med": 0.3706091274033464,
+    "shared_moves_share": 0.875,
+    "teQ_over_e_med": 0.12351690970292525
+   },
+   "order_48": {
+    "n": 16,
+    "shared_ratio_med": 0.21031288040805035,
+    "shared_moves_share": 0.8125,
+    "teQ_over_e_med": 0.04625360032113783
+   },
+   "knots_cc93_composite": {
+    "n": 16,
+    "over_e_med": 0.06708991481311281,
+    "closer_than_Q": {
+     "undecided": 9,
+     "a": 6,
+     "b": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 16,
+    "over_e_med": 0.2199757287675571,
+    "closer_than_Q": {
+     "undecided": 11,
+     "a": 4,
+     "b": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 16,
+    "over_e_med": 0.22039203802318524,
+    "closer_than_Q": {
+     "undecided": 11,
+     "a": 4,
+     "b": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 16,
+    "over_e_med": 0.008492725693535385,
+    "closer_than_Q": {
+     "undecided": 10,
+     "a": 6
+    }
+   },
+   "knots_intervals|route": {
+    "n": 16,
+    "over_e_med": 0.0591272125188183,
+    "closer_than_Q": {
+     "undecided": 10,
+     "a": 6
+    }
+   },
+   "knots_mid|levin": {
+    "n": 16,
+    "over_e_med": 0.18940036773103036,
+    "closer_than_Q": {
+     "undecided": 10,
+     "a": 3,
+     "b": 3
+    }
+   },
+   "knots_mid|route": {
+    "n": 16,
+    "over_e_med": 0.18940036773103036,
+    "closer_than_Q": {
+     "undecided": 10,
+     "a": 3,
+     "b": 3
+    }
+   },
+   "cc93": {
+    "n": 16,
+    "over_e_med": 58863479793.8205,
+    "closer_than_Q": {
+     "b": 16
+    }
+   },
+   "cc185": {
+    "n": 16,
+    "over_e_med": 13618.64718942366,
+    "closer_than_Q": {
+     "b": 8,
+     "undecided": 3,
+     "a": 5
+    }
+   },
+   "closest": {
+    "undecided": 6,
+    "Q": 9,
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 6,
+    "Q": 9,
+    "V_P": 1
+   }
+  },
+  "60+|g|10-20": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 48,
+   "bounded": 48,
+   "understates": 0,
+   "teQ_over_e_med": 0.000367890170869462,
+   "teQ_over_e_max": 0.004703319380479417,
+   "teP_over_e_med": 0.9967378792111168,
+   "teH_over_e_med": 0.006530179110042366,
+   "shared_over_d1_med": 0.00037184971557086075,
+   "shared_over_d1_max": 0.0048909021409721054,
+   "shared_over_d2_med": 0.03367969473845694,
+   "one_sign_share": 0.125,
+   "order_16": {
+    "n": 48,
+    "shared_ratio_med": 6.17555498617404,
+    "shared_moves_share": 0.9375,
+    "teQ_over_e_med": 0.0023736327825964144
+   },
+   "order_32": {
+    "n": 48,
+    "shared_ratio_med": 0.4495495867252216,
+    "shared_moves_share": 0.875,
+    "teQ_over_e_med": 0.00015274627404730649
+   },
+   "order_48": {
+    "n": 48,
+    "shared_ratio_med": 0.13668249018568426,
+    "shared_moves_share": 0.9375,
+    "teQ_over_e_med": 4.072480809640409e-05
+   },
+   "knots_cc93_composite": {
+    "n": 48,
+    "over_e_med": 5.725937008771469e-06,
+    "closer_than_Q": {
+     "a": 46,
+     "undecided": 2
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 48,
+    "over_e_med": 0.004842786424851541,
+    "closer_than_Q": {
+     "b": 42,
+     "a": 5,
+     "undecided": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 48,
+    "over_e_med": 1.3710203619708938e-05,
+    "closer_than_Q": {
+     "a": 45,
+     "b": 2,
+     "undecided": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 48,
+    "over_e_med": 4.012324129165567e-06,
+    "closer_than_Q": {
+     "b": 18,
+     "a": 29,
+     "undecided": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 48,
+    "over_e_med": 5.725937008771469e-06,
+    "closer_than_Q": {
+     "a": 46,
+     "undecided": 2
+    }
+   },
+   "knots_mid|levin": {
+    "n": 48,
+    "over_e_med": 1.0168519068649278,
+    "closer_than_Q": {
+     "b": 48
+    }
+   },
+   "knots_mid|route": {
+    "n": 48,
+    "over_e_med": 0.00899956171774726,
+    "closer_than_Q": {
+     "b": 47,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 48,
+    "over_e_med": 0.05548561735333034,
+    "closer_than_Q": {
+     "b": 47,
+     "a": 1
+    }
+   },
+   "cc185": {
+    "n": 48,
+    "over_e_med": 0.0068633042262607625,
+    "closer_than_Q": {
+     "b": 47,
+     "a": 1
+    }
+   },
+   "closest": {
+    "Q": 47,
+    "CC93": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 48
+   }
+  },
+  "60+|g|20-60": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 48,
+   "bounded": 43,
+   "understates": 5,
+   "teQ_over_e_med": 0.05484300970604735,
+   "teQ_over_e_max": 1.667934642738358,
+   "teP_over_e_med": 0.815370919997223,
+   "teH_over_e_med": 0.16880848287691982,
+   "shared_over_d1_med": 0.04628774526087684,
+   "shared_over_d1_max": 1.7773242382780747,
+   "shared_over_d2_med": 0.3771925162153883,
+   "one_sign_share": 0.3958333333333333,
+   "order_16": {
+    "n": 48,
+    "shared_ratio_med": 1.1117480533690012,
+    "shared_moves_share": 0.8333333333333334,
+    "teQ_over_e_med": 0.04135968497983919
+   },
+   "order_32": {
+    "n": 48,
+    "shared_ratio_med": 0.7743998585756313,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.04439203203628307
+   },
+   "order_48": {
+    "n": 48,
+    "shared_ratio_med": 0.09451132901911291,
+    "shared_moves_share": 0.9791666666666666,
+    "teQ_over_e_med": 0.003186495956902416
+   },
+   "knots_cc93_composite": {
+    "n": 48,
+    "over_e_med": 1.0212811146576583e-05,
+    "closer_than_Q": {
+     "a": 48
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 48,
+    "over_e_med": 0.004460298486613425,
+    "closer_than_Q": {
+     "a": 28,
+     "b": 20
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 48,
+    "over_e_med": 1.4697668768469024e-05,
+    "closer_than_Q": {
+     "a": 48
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 48,
+    "over_e_med": 3.805768214535918e-05,
+    "closer_than_Q": {
+     "a": 41,
+     "b": 7
+    }
+   },
+   "knots_intervals|route": {
+    "n": 48,
+    "over_e_med": 1.0212811146576583e-05,
+    "closer_than_Q": {
+     "a": 48
+    }
+   },
+   "knots_mid|levin": {
+    "n": 48,
+    "over_e_med": 0.5623699089141291,
+    "closer_than_Q": {
+     "b": 44,
+     "a": 4
+    }
+   },
+   "knots_mid|route": {
+    "n": 48,
+    "over_e_med": 0.2473213471110572,
+    "closer_than_Q": {
+     "b": 41,
+     "a": 7
+    }
+   },
+   "cc93": {
+    "n": 48,
+    "over_e_med": 0.43713234784799815,
+    "closer_than_Q": {
+     "a": 4,
+     "b": 44
+    }
+   },
+   "cc185": {
+    "n": 48,
+    "over_e_med": 0.010716572240944439,
+    "closer_than_Q": {
+     "a": 27,
+     "b": 21
+    }
+   },
+   "closest": {
+    "CC93": 4,
+    "V_P": 6,
+    "Q": 38
+   },
+   "closest_VP_vs_Q": {
+    "V_P": 8,
+    "Q": 40
+   }
+  },
+  "60+|g|60-1e3": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 30,
+   "bounded": 16,
+   "understates": 14,
+   "teQ_over_e_med": 0.9176917196554791,
+   "teQ_over_e_max": 9.786472958279823,
+   "teP_over_e_med": 1.2547693479253317,
+   "teH_over_e_med": 0.9370382742789874,
+   "shared_over_d1_med": 0.6370237513696033,
+   "shared_over_d1_max": 8.825860251608091,
+   "shared_over_d2_med": 7.784510111298129,
+   "one_sign_share": 0.7666666666666667,
+   "order_16": {
+    "n": 30,
+    "shared_ratio_med": 1.1318888052948168,
+    "shared_moves_share": 0.36666666666666664,
+    "teQ_over_e_med": 0.8862497020879231
+   },
+   "order_32": {
+    "n": 30,
+    "shared_ratio_med": 0.7133080090367403,
+    "shared_moves_share": 0.5333333333333333,
+    "teQ_over_e_med": 1.0804115030471446
+   },
+   "order_48": {
+    "n": 30,
+    "shared_ratio_med": 0.5033157605450043,
+    "shared_moves_share": 0.8333333333333334,
+    "teQ_over_e_med": 0.496512620174675
+   },
+   "knots_cc93_composite": {
+    "n": 30,
+    "over_e_med": 0.00017061812494226984,
+    "closer_than_Q": {
+     "a": 29,
+     "undecided": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 30,
+    "over_e_med": 0.07820829110787472,
+    "closer_than_Q": {
+     "a": 24,
+     "b": 5,
+     "undecided": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 30,
+    "over_e_med": 0.09435532688664802,
+    "closer_than_Q": {
+     "a": 23,
+     "b": 6,
+     "undecided": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 30,
+    "over_e_med": 0.00028307257468613087,
+    "closer_than_Q": {
+     "a": 29,
+     "undecided": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 30,
+    "over_e_med": 0.00017061812494226984,
+    "closer_than_Q": {
+     "a": 29,
+     "undecided": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 30,
+    "over_e_med": 0.9789138869397692,
+    "closer_than_Q": {
+     "b": 18,
+     "a": 9,
+     "undecided": 3
+    }
+   },
+   "knots_mid|route": {
+    "n": 30,
+    "over_e_med": 0.9789138869397692,
+    "closer_than_Q": {
+     "b": 18,
+     "a": 9,
+     "undecided": 3
+    }
+   },
+   "cc93": {
+    "n": 30,
+    "over_e_med": 1085766413.4855664,
+    "closer_than_Q": {
+     "b": 30
+    }
+   },
+   "cc185": {
+    "n": 30,
+    "over_e_med": 2180.3952067950813,
+    "closer_than_Q": {
+     "b": 26,
+     "a": 4
+    }
+   },
+   "closest": {
+    "V_P": 9,
+    "Q": 19,
+    "undecided": 2
+   },
+   "closest_VP_vs_Q": {
+    "V_P": 9,
+    "Q": 19,
+    "undecided": 2
+   }
+  },
+  "carrier07c|h-1e-8-3-13905#2": {
+   "drawn": 1,
+   "reproduced": 0,
+   "settled": 1,
+   "scored": 1,
+   "bounded": 0,
+   "understates": 1,
+   "teQ_over_e_med": 9.909431072856101,
+   "teQ_over_e_max": 9.909431072856101,
+   "teP_over_e_med": 9.135229577149017,
+   "teH_over_e_med": 10.015116783390297,
+   "shared_over_d1_med": 10.382273446358058,
+   "shared_over_d1_max": 10.382273446358058,
+   "shared_over_d2_med": 86.43769844546078,
+   "one_sign_share": 1.0,
+   "order_16": {
+    "n": 1,
+    "shared_ratio_med": 0.9837871033047758,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 10.213332588568916
+   },
+   "order_32": {
+    "n": 1,
+    "shared_ratio_med": 0.9527315136357114,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 10.071374159990494
+   },
+   "order_48": {
+    "n": 1,
+    "shared_ratio_med": 0.6467058723894936,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 5.90780661316846
+   },
+   "knots_cc93_composite": {
+    "n": 1,
+    "over_e_med": 0.0008222219979017375,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 1,
+    "over_e_med": 0.5511100731714945,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 1,
+    "over_e_med": 0.49312378586729966,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 1,
+    "over_e_med": 1.9097098910459106e-06,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 1,
+    "over_e_med": 0.0008222219979017375,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 1,
+    "over_e_med": 9.976493883665302,
+    "closer_than_Q": {
+     "b": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 1,
+    "over_e_med": 9.976493883665302,
+    "closer_than_Q": {
+     "b": 1
+    }
+   },
+   "cc93": {
+    "n": 1,
+    "over_e_med": 2072038798.0405512,
+    "closer_than_Q": {
+     "b": 1
+    }
+   },
+   "cc185": {
+    "n": 1,
+    "over_e_med": 962027769.664516,
+    "closer_than_Q": {
+     "b": 1
+    }
+   },
+   "closest": {
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "V_P": 1
+   }
+  },
+  "carrier|h-1e-7-0-12591#5": {
+   "drawn": 15,
+   "reproduced": 15,
+   "settled": 15,
+   "scored": 9,
+   "bounded": 7,
+   "understates": 2,
+   "teQ_over_e_med": 0.13942875153897266,
+   "teQ_over_e_max": 6.602897734140854,
+   "teP_over_e_med": 0.9326871296605587,
+   "teH_over_e_med": 0.08430042085133738,
+   "shared_over_d1_med": 0.09289628066371082,
+   "shared_over_d1_max": 6.662906895993177,
+   "shared_over_d2_med": 1.5291669419303693,
+   "one_sign_share": 0.4444444444444444,
+   "order_16": {
+    "n": 9,
+    "shared_ratio_med": 1.9689459996940493,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.23891739578840143
+   },
+   "order_32": {
+    "n": 9,
+    "shared_ratio_med": 0.3226005813064097,
+    "shared_moves_share": 0.8888888888888888,
+    "teQ_over_e_med": 0.10121511744181373
+   },
+   "order_48": {
+    "n": 9,
+    "shared_ratio_med": 0.22342642767819926,
+    "shared_moves_share": 0.8888888888888888,
+    "teQ_over_e_med": 0.05974269251502737
+   },
+   "knots_cc93_composite": {
+    "n": 9,
+    "over_e_med": 0.07963464357668176,
+    "closer_than_Q": {
+     "b": 1,
+     "undecided": 5,
+     "a": 3
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 9,
+    "over_e_med": 0.8623964421517757,
+    "closer_than_Q": {
+     "b": 3,
+     "undecided": 3,
+     "a": 3
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 9,
+    "over_e_med": 0.8623964421517757,
+    "closer_than_Q": {
+     "b": 3,
+     "undecided": 3,
+     "a": 3
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 9,
+    "over_e_med": 0.006755154430389005,
+    "closer_than_Q": {
+     "a": 5,
+     "undecided": 4
+    }
+   },
+   "knots_intervals|route": {
+    "n": 9,
+    "over_e_med": 0.014487423704778922,
+    "closer_than_Q": {
+     "a": 4,
+     "undecided": 5
+    }
+   },
+   "knots_mid|levin": {
+    "n": 9,
+    "over_e_med": 0.31839633540772544,
+    "closer_than_Q": {
+     "b": 2,
+     "undecided": 5,
+     "a": 2
+    }
+   },
+   "knots_mid|route": {
+    "n": 9,
+    "over_e_med": 0.31839633540772544,
+    "closer_than_Q": {
+     "b": 2,
+     "undecided": 5,
+     "a": 2
+    }
+   },
+   "cc93": {
+    "n": 9,
+    "over_e_med": 1673568.1215260394,
+    "closer_than_Q": {
+     "b": 5,
+     "undecided": 3,
+     "a": 1
+    }
+   },
+   "cc185": {
+    "n": 9,
+    "over_e_med": 0.3412143021233262,
+    "closer_than_Q": {
+     "b": 4,
+     "undecided": 4,
+     "a": 1
+    }
+   },
+   "closest": {
+    "Q": 1,
+    "undecided": 5,
+    "V_P": 2,
+    "CC93": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 4,
+    "undecided": 3,
+    "V_P": 2
+   }
+  },
+  "carrier|h-1e-7-0-12977#3": {
+   "drawn": 46,
+   "reproduced": 46,
+   "settled": 46,
+   "scored": 26,
+   "bounded": 25,
+   "understates": 1,
+   "teQ_over_e_med": 0.020888170802391894,
+   "teQ_over_e_max": 14.975541031813298,
+   "teP_over_e_med": 0.9440952224561581,
+   "teH_over_e_med": 0.05993274564262664,
+   "shared_over_d1_med": 0.011577534092321325,
+   "shared_over_d1_max": 14.579501628810112,
+   "shared_over_d2_med": 0.3235662738459663,
+   "one_sign_share": 0.38461538461538464,
+   "order_16": {
+    "n": 26,
+    "shared_ratio_med": 1.3490873466048994,
+    "shared_moves_share": 0.6538461538461539,
+    "teQ_over_e_med": 0.024713908786877667
+   },
+   "order_32": {
+    "n": 26,
+    "shared_ratio_med": 0.9441411574306656,
+    "shared_moves_share": 0.6538461538461539,
+    "teQ_over_e_med": 0.018382482566843033
+   },
+   "order_48": {
+    "n": 26,
+    "shared_ratio_med": 0.7833689064698992,
+    "shared_moves_share": 0.6538461538461539,
+    "teQ_over_e_med": 0.00891186259461614
+   },
+   "knots_cc93_composite": {
+    "n": 26,
+    "over_e_med": 0.010395922026483668,
+    "closer_than_Q": {
+     "undecided": 20,
+     "b": 2,
+     "a": 4
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 26,
+    "over_e_med": 0.6164523485087487,
+    "closer_than_Q": {
+     "b": 20,
+     "undecided": 5,
+     "a": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 26,
+    "over_e_med": 0.6164897548664445,
+    "closer_than_Q": {
+     "b": 19,
+     "undecided": 5,
+     "a": 2
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 26,
+    "over_e_med": 0.0018172978326102657,
+    "closer_than_Q": {
+     "undecided": 19,
+     "a": 7
+    }
+   },
+   "knots_intervals|route": {
+    "n": 26,
+    "over_e_med": 0.013619977280191882,
+    "closer_than_Q": {
+     "b": 3,
+     "undecided": 19,
+     "a": 4
+    }
+   },
+   "knots_mid|levin": {
+    "n": 26,
+    "over_e_med": 0.07867883257570124,
+    "closer_than_Q": {
+     "undecided": 8,
+     "a": 3,
+     "b": 15
+    }
+   },
+   "knots_mid|route": {
+    "n": 26,
+    "over_e_med": 0.0808207817300647,
+    "closer_than_Q": {
+     "undecided": 9,
+     "a": 4,
+     "b": 13
+    }
+   },
+   "cc93": {
+    "n": 26,
+    "over_e_med": 0.03644189583572959,
+    "closer_than_Q": {
+     "b": 9,
+     "undecided": 15,
+     "a": 2
+    }
+   },
+   "cc185": {
+    "n": 26,
+    "over_e_med": 0.02545894432814077,
+    "closer_than_Q": {
+     "undecided": 19,
+     "b": 3,
+     "a": 4
+    }
+   },
+   "closest": {
+    "Q": 7,
+    "undecided": 16,
+    "CC93": 2,
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 22,
+    "undecided": 3,
+    "V_P": 1
+   }
+  },
+  "carrier|h-1e-7-0-12977#5": {
+   "drawn": 7,
+   "reproduced": 7,
+   "settled": 7,
+   "scored": 3,
+   "bounded": 3,
+   "understates": 0,
+   "teQ_over_e_med": 0.000852758739229235,
+   "teQ_over_e_max": 0.28541326026962044,
+   "teP_over_e_med": 1.0002185199365283,
+   "teH_over_e_med": 0.0035633516029181427,
+   "shared_over_d1_med": 0.000535859594614588,
+   "shared_over_d1_max": 0.16830704076094047,
+   "shared_over_d2_med": 0.937228468870529,
+   "one_sign_share": 1.0,
+   "order_16": {
+    "n": 3,
+    "shared_ratio_med": 2.7901593409728638,
+    "shared_moves_share": 1.0,
+    "teQ_over_e_med": 0.0012434614706106286
+   },
+   "order_32": {
+    "n": 3,
+    "shared_ratio_med": 0.7992522289329882,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.0008188640829274407
+   },
+   "order_48": {
+    "n": 3,
+    "shared_ratio_med": 0.35864250790911706,
+    "shared_moves_share": 1.0,
+    "teQ_over_e_med": 0.0007498422373674232
+   },
+   "knots_cc93_composite": {
+    "n": 3,
+    "over_e_med": 0.000792210557744666,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 3,
+    "over_e_med": 0.12572375388743068,
+    "closer_than_Q": {
+     "b": 3
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 3,
+    "over_e_med": 0.0002901074446194489,
+    "closer_than_Q": {
+     "b": 1,
+     "a": 2
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 3,
+    "over_e_med": 0.0005119149681710829,
+    "closer_than_Q": {
+     "a": 2,
+     "b": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 3,
+    "over_e_med": 0.000792210557744666,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 3,
+    "over_e_med": 0.19042011168965786,
+    "closer_than_Q": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "knots_mid|route": {
+    "n": 3,
+    "over_e_med": 0.0034633567261956218,
+    "closer_than_Q": {
+     "a": 1,
+     "undecided": 1,
+     "b": 1
+    }
+   },
+   "cc93": {
+    "n": 3,
+    "over_e_med": 0.030163562471488777,
+    "closer_than_Q": {
+     "b": 2,
+     "a": 1
+    }
+   },
+   "cc185": {
+    "n": 3,
+    "over_e_med": 0.0007044153478470032,
+    "closer_than_Q": {
+     "b": 2,
+     "a": 1
+    }
+   },
+   "closest": {
+    "Q": 2,
+    "CC93": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 3
+   }
+  },
+  "carrier|h-1e-7-0-13757#5": {
+   "drawn": 14,
+   "reproduced": 14,
+   "settled": 14,
+   "scored": 3,
+   "bounded": 2,
+   "understates": 1,
+   "teQ_over_e_med": 0.4214050466059945,
+   "teQ_over_e_max": 1.2474041497204895,
+   "teP_over_e_med": 0.5785929236835438,
+   "teH_over_e_med": 0.41998239724321595,
+   "shared_over_d1_med": 0.25832522237433214,
+   "shared_over_d1_max": 0.420581591034553,
+   "shared_over_d2_med": 53.30341238929272,
+   "one_sign_share": 0.3333333333333333,
+   "order_16": {
+    "n": 3,
+    "shared_ratio_med": 0.4178606308423753,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.47973830347615476
+   },
+   "order_32": {
+    "n": 3,
+    "shared_ratio_med": 0.6908650141319678,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.2901511448066121
+   },
+   "order_48": {
+    "n": 3,
+    "shared_ratio_med": 0.7236035637051439,
+    "shared_moves_share": 0.3333333333333333,
+    "teQ_over_e_med": 0.3039007593386205
+   },
+   "knots_cc93_composite": {
+    "n": 3,
+    "over_e_med": 0.009878072192037377,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 3,
+    "over_e_med": 0.40504613657932903,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 3,
+    "over_e_med": 0.40504613657932903,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 3,
+    "over_e_med": 0.04240879988087748,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 3,
+    "over_e_med": 0.009878072192037377,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 3,
+    "over_e_med": 0.8901824697849614,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 3,
+    "over_e_med": 0.8901824697849614,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 3,
+    "over_e_med": 1378873608.8190198,
+    "closer_than_Q": {
+     "undecided": 1,
+     "b": 2
+    }
+   },
+   "cc185": {
+    "n": 3,
+    "over_e_med": 2549117980.147637,
+    "closer_than_Q": {
+     "undecided": 1,
+     "b": 2
+    }
+   },
+   "closest": {
+    "undecided": 2,
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 2,
+    "V_P": 1
+   }
+  },
+  "carrier|h-1e-7-0-33699#4": {
+   "drawn": 8,
+   "reproduced": 8,
+   "settled": 8,
+   "scored": 8,
+   "bounded": 7,
+   "understates": 1,
+   "teQ_over_e_med": 0.0016560591342457427,
+   "teQ_over_e_max": 2.5776414269996906,
+   "teP_over_e_med": 0.9995904846456721,
+   "teH_over_e_med": 0.09557496071653833,
+   "shared_over_d1_med": 0.001851087000627695,
+   "shared_over_d1_max": 2.035270446358056,
+   "shared_over_d2_med": 0.23597949823696024,
+   "one_sign_share": 0.25,
+   "order_16": {
+    "n": 8,
+    "shared_ratio_med": 1.2186913688041217,
+    "shared_moves_share": 0.625,
+    "teQ_over_e_med": 0.0031379044110466706
+   },
+   "order_32": {
+    "n": 8,
+    "shared_ratio_med": 0.7388626455953284,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.006755220356495982
+   },
+   "order_48": {
+    "n": 8,
+    "shared_ratio_med": 0.2969327987580201,
+    "shared_moves_share": 0.875,
+    "teQ_over_e_med": 0.0006976674587512927
+   },
+   "knots_cc93_composite": {
+    "n": 8,
+    "over_e_med": 0.00022788945080980677,
+    "closer_than_Q": {
+     "a": 4,
+     "undecided": 2,
+     "b": 2
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 8,
+    "over_e_med": 0.029240980413368468,
+    "closer_than_Q": {
+     "a": 2,
+     "b": 6
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 8,
+    "over_e_med": 0.0394636331590171,
+    "closer_than_Q": {
+     "a": 3,
+     "b": 4,
+     "undecided": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 8,
+    "over_e_med": 0.00040621912887638773,
+    "closer_than_Q": {
+     "a": 3,
+     "undecided": 2,
+     "b": 3
+    }
+   },
+   "knots_intervals|route": {
+    "n": 8,
+    "over_e_med": 0.00022788945080980677,
+    "closer_than_Q": {
+     "a": 4,
+     "undecided": 2,
+     "b": 2
+    }
+   },
+   "knots_mid|levin": {
+    "n": 8,
+    "over_e_med": 0.35762963595779773,
+    "closer_than_Q": {
+     "b": 7,
+     "a": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 8,
+    "over_e_med": 0.29535845729239363,
+    "closer_than_Q": {
+     "b": 7,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 8,
+    "over_e_med": 0.01126154339288904,
+    "closer_than_Q": {
+     "b": 7,
+     "undecided": 1
+    }
+   },
+   "cc185": {
+    "n": 8,
+    "over_e_med": 0.004199910260664426,
+    "closer_than_Q": {
+     "b": 4,
+     "undecided": 3,
+     "a": 1
+    }
+   },
+   "closest": {
+    "Q": 6,
+    "undecided": 1,
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 7,
+    "V_P": 1
+   }
+  },
+  "carrier|h-1e-7-0-33853#4": {
+   "drawn": 3,
+   "reproduced": 3,
+   "settled": 3,
+   "scored": 3,
+   "bounded": 2,
+   "understates": 1,
+   "teQ_over_e_med": 0.00015828622835506914,
+   "teQ_over_e_max": 11.125963694859614,
+   "teP_over_e_med": 1.0000727012609232,
+   "teH_over_e_med": 8.500472822600957e-05,
+   "shared_over_d1_med": 7.270230678901522e-05,
+   "shared_over_d1_max": 10.440971036783102,
+   "shared_over_d2_med": 5.909090909090909,
+   "one_sign_share": 0.6666666666666666,
+   "order_16": {
+    "n": 3,
+    "shared_ratio_med": 1.013030195576251,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.00011044649425295209
+   },
+   "order_32": {
+    "n": 3,
+    "shared_ratio_med": 0.2937435897435897,
+    "shared_moves_share": 1.0,
+    "teQ_over_e_med": 0.00013840878197543964
+   },
+   "order_48": {
+    "n": 3,
+    "shared_ratio_med": 0.35825641025641025,
+    "shared_moves_share": 1.0,
+    "teQ_over_e_med": 0.0001687331451578259
+   },
+   "knots_cc93_composite": {
+    "n": 3,
+    "over_e_med": 1.0865050788088751e-05,
+    "closer_than_Q": {
+     "a": 3
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 3,
+    "over_e_med": 0.006608103528077618,
+    "closer_than_Q": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 3,
+    "over_e_med": 0.00010125275275578267,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 3,
+    "over_e_med": 0.00032407306980655396,
+    "closer_than_Q": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "knots_intervals|route": {
+    "n": 3,
+    "over_e_med": 1.0865050788088751e-05,
+    "closer_than_Q": {
+     "a": 3
+    }
+   },
+   "knots_mid|levin": {
+    "n": 3,
+    "over_e_med": 0.002970983488055906,
+    "closer_than_Q": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "knots_mid|route": {
+    "n": 3,
+    "over_e_med": 6.925585363206838e-05,
+    "closer_than_Q": {
+     "a": 3
+    }
+   },
+   "cc93": {
+    "n": 3,
+    "over_e_med": 0.0004757133027511367,
+    "closer_than_Q": {
+     "b": 3
+    }
+   },
+   "cc185": {
+    "n": 3,
+    "over_e_med": 9.586520074014843e-05,
+    "closer_than_Q": {
+     "b": 1,
+     "undecided": 1,
+     "a": 1
+    }
+   },
+   "closest": {
+    "V_P": 1,
+    "Q": 2
+   },
+   "closest_VP_vs_Q": {
+    "V_P": 1,
+    "Q": 2
+   }
+  },
+  "carrier|h-1e-7-3-13905#2": {
+   "drawn": 12,
+   "reproduced": 12,
+   "settled": 12,
+   "scored": 11,
+   "bounded": 10,
+   "understates": 1,
+   "teQ_over_e_med": 0.0562602093992685,
+   "teQ_over_e_max": 9.909431072856101,
+   "teP_over_e_med": 0.949672658578521,
+   "teH_over_e_med": 0.04620773757701461,
+   "shared_over_d1_med": 0.052265342245000394,
+   "shared_over_d1_max": 10.382273446358058,
+   "shared_over_d2_med": 0.6852333209555638,
+   "one_sign_share": 0.2727272727272727,
+   "order_16": {
+    "n": 11,
+    "shared_ratio_med": 1.4616701439041353,
+    "shared_moves_share": 0.5454545454545454,
+    "teQ_over_e_med": 0.05614554387144623
+   },
+   "order_32": {
+    "n": 11,
+    "shared_ratio_med": 0.768006042065593,
+    "shared_moves_share": 0.7272727272727273,
+    "teQ_over_e_med": 0.0507306019544328
+   },
+   "order_48": {
+    "n": 11,
+    "shared_ratio_med": 0.48034023431230943,
+    "shared_moves_share": 0.7272727272727273,
+    "teQ_over_e_med": 0.046151682901425836
+   },
+   "knots_cc93_composite": {
+    "n": 11,
+    "over_e_med": 0.036594409751505644,
+    "closer_than_Q": {
+     "undecided": 7,
+     "a": 3,
+     "b": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 11,
+    "over_e_med": 0.5511100731714945,
+    "closer_than_Q": {
+     "undecided": 3,
+     "b": 7,
+     "a": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 11,
+    "over_e_med": 0.49312378586729966,
+    "closer_than_Q": {
+     "undecided": 5,
+     "b": 3,
+     "a": 3
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 11,
+    "over_e_med": 0.010759126808741637,
+    "closer_than_Q": {
+     "undecided": 7,
+     "a": 4
+    }
+   },
+   "knots_intervals|route": {
+    "n": 11,
+    "over_e_med": 0.036594409751505644,
+    "closer_than_Q": {
+     "undecided": 7,
+     "a": 3,
+     "b": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 11,
+    "over_e_med": 0.3854082527070704,
+    "closer_than_Q": {
+     "undecided": 6,
+     "b": 5
+    }
+   },
+   "knots_mid|route": {
+    "n": 11,
+    "over_e_med": 0.13097481494717203,
+    "closer_than_Q": {
+     "undecided": 6,
+     "b": 5
+    }
+   },
+   "cc93": {
+    "n": 11,
+    "over_e_med": 0.06025766093357003,
+    "closer_than_Q": {
+     "b": 7,
+     "undecided": 4
+    }
+   },
+   "cc185": {
+    "n": 11,
+    "over_e_med": 0.09754653169107724,
+    "closer_than_Q": {
+     "undecided": 6,
+     "b": 4,
+     "a": 1
+    }
+   },
+   "closest": {
+    "undecided": 6,
+    "V_P": 1,
+    "Q": 4
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 3,
+    "Q": 7,
+    "V_P": 1
+   }
+  },
+  "carrier|h-1e-7-3-13905#3": {
+   "drawn": 12,
+   "reproduced": 12,
+   "settled": 12,
+   "scored": 11,
+   "bounded": 10,
+   "understates": 1,
+   "teQ_over_e_med": 0.0562602093992685,
+   "teQ_over_e_max": 9.909431072856101,
+   "teP_over_e_med": 0.949672658578521,
+   "teH_over_e_med": 0.04620773757701461,
+   "shared_over_d1_med": 0.052265342245000394,
+   "shared_over_d1_max": 10.382273446358058,
+   "shared_over_d2_med": 0.6852333209555638,
+   "one_sign_share": 0.2727272727272727,
+   "order_16": {
+    "n": 11,
+    "shared_ratio_med": 1.4616701439041353,
+    "shared_moves_share": 0.5454545454545454,
+    "teQ_over_e_med": 0.05614554387144623
+   },
+   "order_32": {
+    "n": 11,
+    "shared_ratio_med": 0.768006042065593,
+    "shared_moves_share": 0.7272727272727273,
+    "teQ_over_e_med": 0.0507306019544328
+   },
+   "order_48": {
+    "n": 11,
+    "shared_ratio_med": 0.48034023431230943,
+    "shared_moves_share": 0.7272727272727273,
+    "teQ_over_e_med": 0.046151682901425836
+   },
+   "knots_cc93_composite": {
+    "n": 11,
+    "over_e_med": 0.036594409751505644,
+    "closer_than_Q": {
+     "undecided": 7,
+     "a": 3,
+     "b": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 11,
+    "over_e_med": 0.5511100731714945,
+    "closer_than_Q": {
+     "undecided": 3,
+     "b": 7,
+     "a": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 11,
+    "over_e_med": 0.49312378586729966,
+    "closer_than_Q": {
+     "undecided": 5,
+     "b": 3,
+     "a": 3
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 11,
+    "over_e_med": 0.010759126808741637,
+    "closer_than_Q": {
+     "undecided": 7,
+     "a": 4
+    }
+   },
+   "knots_intervals|route": {
+    "n": 11,
+    "over_e_med": 0.036594409751505644,
+    "closer_than_Q": {
+     "undecided": 7,
+     "a": 3,
+     "b": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 11,
+    "over_e_med": 0.3854082527070704,
+    "closer_than_Q": {
+     "undecided": 6,
+     "b": 5
+    }
+   },
+   "knots_mid|route": {
+    "n": 11,
+    "over_e_med": 0.13097481494717203,
+    "closer_than_Q": {
+     "undecided": 6,
+     "b": 5
+    }
+   },
+   "cc93": {
+    "n": 11,
+    "over_e_med": 0.06025766093357003,
+    "closer_than_Q": {
+     "b": 7,
+     "undecided": 4
+    }
+   },
+   "cc185": {
+    "n": 11,
+    "over_e_med": 0.09754653169107724,
+    "closer_than_Q": {
+     "undecided": 6,
+     "b": 4,
+     "a": 1
+    }
+   },
+   "closest": {
+    "undecided": 6,
+    "V_P": 1,
+    "Q": 4
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 3,
+    "Q": 7,
+    "V_P": 1
+   }
+  },
+  "carrier|h-1e-7-3-37337#1": {
+   "drawn": 34,
+   "reproduced": 34,
+   "settled": 34,
+   "scored": 28,
+   "bounded": 27,
+   "understates": 1,
+   "teQ_over_e_med": 0.031461411733646236,
+   "teQ_over_e_max": 8.878538898644727,
+   "teP_over_e_med": 0.9449341415979191,
+   "teH_over_e_med": 0.04149377185887576,
+   "shared_over_d1_med": 0.026527120171912943,
+   "shared_over_d1_max": 9.319427484122507,
+   "shared_over_d2_med": 0.37999439765598275,
+   "one_sign_share": 0.14285714285714285,
+   "order_16": {
+    "n": 28,
+    "shared_ratio_med": 0.9909214497220338,
+    "shared_moves_share": 0.7857142857142857,
+    "teQ_over_e_med": 0.016078663343646986
+   },
+   "order_32": {
+    "n": 28,
+    "shared_ratio_med": 0.7114732313089212,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.019755755675183798
+   },
+   "order_48": {
+    "n": 28,
+    "shared_ratio_med": 0.3888819811630696,
+    "shared_moves_share": 0.6785714285714286,
+    "teQ_over_e_med": 0.017459966795075263
+   },
+   "knots_cc93_composite": {
+    "n": 28,
+    "over_e_med": 0.01927749205196239,
+    "closer_than_Q": {
+     "undecided": 22,
+     "a": 4,
+     "b": 2
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 28,
+    "over_e_med": 0.8647223365423728,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 1,
+     "b": 25
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 28,
+    "over_e_med": 0.8647223365423728,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 3,
+     "b": 23
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 28,
+    "over_e_med": 0.003421907900169138,
+    "closer_than_Q": {
+     "a": 6,
+     "undecided": 21,
+     "b": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 28,
+    "over_e_med": 0.01927749205196239,
+    "closer_than_Q": {
+     "a": 5,
+     "undecided": 21,
+     "b": 2
+    }
+   },
+   "knots_mid|levin": {
+    "n": 28,
+    "over_e_med": 0.05315359751131623,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 14,
+     "b": 12
+    }
+   },
+   "knots_mid|route": {
+    "n": 28,
+    "over_e_med": 0.05225058776759498,
+    "closer_than_Q": {
+     "a": 1,
+     "undecided": 17,
+     "b": 10
+    }
+   },
+   "cc93": {
+    "n": 28,
+    "over_e_med": 0.03923394287839332,
+    "closer_than_Q": {
+     "b": 7,
+     "undecided": 21
+    }
+   },
+   "cc185": {
+    "n": 28,
+    "over_e_med": 0.019475533636817807,
+    "closer_than_Q": {
+     "b": 4,
+     "undecided": 21,
+     "a": 3
+    }
+   },
+   "closest": {
+    "Q": 6,
+    "undecided": 22
+   },
+   "closest_VP_vs_Q": {
+    "Q": 27,
+    "undecided": 1
+   }
+  },
+  "carrier|h-1e-8-0-12591#5": {
+   "drawn": 14,
+   "reproduced": 14,
+   "settled": 14,
+   "scored": 8,
+   "bounded": 6,
+   "understates": 2,
+   "teQ_over_e_med": 0.13505482571085214,
+   "teQ_over_e_max": 6.602897734140854,
+   "teP_over_e_med": 0.9395691893189766,
+   "teH_over_e_med": 0.08327627105638913,
+   "shared_over_d1_med": 0.09122007368556277,
+   "shared_over_d1_max": 6.662906895993177,
+   "shared_over_d2_med": 1.1699569079371346,
+   "one_sign_share": 0.5,
+   "order_16": {
+    "n": 8,
+    "shared_ratio_med": 2.2047200745494204,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.27181712384481677
+   },
+   "order_32": {
+    "n": 8,
+    "shared_ratio_med": 0.366553671220881,
+    "shared_moves_share": 0.875,
+    "teQ_over_e_med": 0.2154546612740572
+   },
+   "order_48": {
+    "n": 8,
+    "shared_ratio_med": 0.23942837096705968,
+    "shared_moves_share": 0.875,
+    "teQ_over_e_med": 0.07012951316783028
+   },
+   "knots_cc93_composite": {
+    "n": 8,
+    "over_e_med": 0.09075994976290785,
+    "closer_than_Q": {
+     "b": 1,
+     "undecided": 5,
+     "a": 2
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 8,
+    "over_e_med": 0.8975417859061672,
+    "closer_than_Q": {
+     "b": 3,
+     "undecided": 3,
+     "a": 2
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 8,
+    "over_e_med": 0.8975417859061672,
+    "closer_than_Q": {
+     "b": 3,
+     "undecided": 3,
+     "a": 2
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 8,
+    "over_e_med": 0.007859353597414862,
+    "closer_than_Q": {
+     "a": 4,
+     "undecided": 4
+    }
+   },
+   "knots_intervals|route": {
+    "n": 8,
+    "over_e_med": 0.04213180181575307,
+    "closer_than_Q": {
+     "a": 3,
+     "undecided": 5
+    }
+   },
+   "knots_mid|levin": {
+    "n": 8,
+    "over_e_med": 0.2833887320918969,
+    "closer_than_Q": {
+     "b": 1,
+     "undecided": 5,
+     "a": 2
+    }
+   },
+   "knots_mid|route": {
+    "n": 8,
+    "over_e_med": 0.2833887320918969,
+    "closer_than_Q": {
+     "b": 1,
+     "undecided": 5,
+     "a": 2
+    }
+   },
+   "cc93": {
+    "n": 8,
+    "over_e_med": 286314766.806058,
+    "closer_than_Q": {
+     "b": 5,
+     "undecided": 3
+    }
+   },
+   "cc185": {
+    "n": 8,
+    "over_e_med": 358.75269455684855,
+    "closer_than_Q": {
+     "b": 4,
+     "undecided": 4
+    }
+   },
+   "closest": {
+    "Q": 1,
+    "undecided": 5,
+    "V_P": 2
+   },
+   "closest_VP_vs_Q": {
+    "Q": 3,
+    "undecided": 3,
+    "V_P": 2
+   }
+  },
+  "carrier|h-1e-8-0-12977#3": {
+   "drawn": 44,
+   "reproduced": 44,
+   "settled": 44,
+   "scored": 24,
+   "bounded": 24,
+   "understates": 0,
+   "teQ_over_e_med": 0.020888170802391894,
+   "teQ_over_e_max": 0.3953784838111377,
+   "teP_over_e_med": 0.9412072915977733,
+   "teH_over_e_med": 0.05030582778569484,
+   "shared_over_d1_med": 0.011577534092321325,
+   "shared_over_d1_max": 0.3766603248423352,
+   "shared_over_d2_med": 0.29306378513076337,
+   "one_sign_share": 0.2916666666666667,
+   "order_16": {
+    "n": 24,
+    "shared_ratio_med": 1.3773227493167703,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.024713908786877667
+   },
+   "order_32": {
+    "n": 24,
+    "shared_ratio_med": 1.0258642174944503,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.021372691368942487
+   },
+   "order_48": {
+    "n": 24,
+    "shared_ratio_med": 0.9405955980026013,
+    "shared_moves_share": 0.5833333333333334,
+    "teQ_over_e_med": 0.010533611123778385
+   },
+   "knots_cc93_composite": {
+    "n": 24,
+    "over_e_med": 0.013619977280191882,
+    "closer_than_Q": {
+     "undecided": 21,
+     "b": 2,
+     "a": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 24,
+    "over_e_med": 0.7958303198880547,
+    "closer_than_Q": {
+     "b": 19,
+     "undecided": 5
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 24,
+    "over_e_med": 0.7958303198880547,
+    "closer_than_Q": {
+     "b": 19,
+     "undecided": 5
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 24,
+    "over_e_med": 0.0021664925048810557,
+    "closer_than_Q": {
+     "undecided": 19,
+     "a": 5
+    }
+   },
+   "knots_intervals|route": {
+    "n": 24,
+    "over_e_med": 0.020511074837199057,
+    "closer_than_Q": {
+     "b": 3,
+     "undecided": 20,
+     "a": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 24,
+    "over_e_med": 0.08678789036334386,
+    "closer_than_Q": {
+     "undecided": 9,
+     "a": 2,
+     "b": 13
+    }
+   },
+   "knots_mid|route": {
+    "n": 24,
+    "over_e_med": 0.0808207817300647,
+    "closer_than_Q": {
+     "undecided": 11,
+     "a": 2,
+     "b": 11
+    }
+   },
+   "cc93": {
+    "n": 24,
+    "over_e_med": 0.03654337648983012,
+    "closer_than_Q": {
+     "b": 8,
+     "undecided": 16
+    }
+   },
+   "cc185": {
+    "n": 24,
+    "over_e_med": 0.026334051621337784,
+    "closer_than_Q": {
+     "undecided": 21,
+     "b": 2,
+     "a": 1
+    }
+   },
+   "closest": {
+    "Q": 7,
+    "undecided": 17
+   },
+   "closest_VP_vs_Q": {
+    "Q": 21,
+    "undecided": 3
+   }
+  },
+  "carrier|h-1e-8-0-12977#5": {
+   "drawn": 24,
+   "reproduced": 24,
+   "settled": 24,
+   "scored": 20,
+   "bounded": 20,
+   "understates": 0,
+   "teQ_over_e_med": 0.007283684753964027,
+   "teQ_over_e_max": 0.0980876482746868,
+   "teP_over_e_med": 0.9731267491915727,
+   "teH_over_e_med": 0.016590066837815186,
+   "shared_over_d1_med": 0.0043393577035827574,
+   "shared_over_d1_max": 0.09321928845915459,
+   "shared_over_d2_med": 0.28952531231784073,
+   "one_sign_share": 0.2,
+   "order_16": {
+    "n": 20,
+    "shared_ratio_med": 1.3434527240452074,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.01343946793825654
+   },
+   "order_32": {
+    "n": 20,
+    "shared_ratio_med": 1.2464206226759416,
+    "shared_moves_share": 0.85,
+    "teQ_over_e_med": 0.010437211460435868
+   },
+   "order_48": {
+    "n": 20,
+    "shared_ratio_med": 0.752322755758636,
+    "shared_moves_share": 0.75,
+    "teQ_over_e_med": 0.01008706838674504
+   },
+   "knots_cc93_composite": {
+    "n": 20,
+    "over_e_med": 0.00524451990185412,
+    "closer_than_Q": {
+     "undecided": 15,
+     "b": 1,
+     "a": 4
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 20,
+    "over_e_med": 0.9501668671654667,
+    "closer_than_Q": {
+     "b": 19,
+     "undecided": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 20,
+    "over_e_med": 0.9501668671654667,
+    "closer_than_Q": {
+     "b": 19,
+     "undecided": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 20,
+    "over_e_med": 0.0035343232143773325,
+    "closer_than_Q": {
+     "undecided": 15,
+     "a": 5
+    }
+   },
+   "knots_intervals|route": {
+    "n": 20,
+    "over_e_med": 0.00524451990185412,
+    "closer_than_Q": {
+     "undecided": 15,
+     "b": 1,
+     "a": 4
+    }
+   },
+   "knots_mid|levin": {
+    "n": 20,
+    "over_e_med": 0.046082055828348456,
+    "closer_than_Q": {
+     "undecided": 10,
+     "b": 9,
+     "a": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 20,
+    "over_e_med": 0.03974977864788619,
+    "closer_than_Q": {
+     "undecided": 12,
+     "b": 6,
+     "a": 2
+    }
+   },
+   "cc93": {
+    "n": 20,
+    "over_e_med": 0.01693282001945791,
+    "closer_than_Q": {
+     "undecided": 13,
+     "b": 5,
+     "a": 2
+    }
+   },
+   "cc185": {
+    "n": 20,
+    "over_e_med": 0.012229635596398617,
+    "closer_than_Q": {
+     "undecided": 16,
+     "b": 2,
+     "a": 2
+    }
+   },
+   "closest": {
+    "undecided": 13,
+    "Q": 5,
+    "CC93": 2
+   },
+   "closest_VP_vs_Q": {
+    "Q": 19,
+    "undecided": 1
+   }
+  },
+  "carrier|h-1e-8-0-13757#5": {
+   "drawn": 14,
+   "reproduced": 14,
+   "settled": 14,
+   "scored": 3,
+   "bounded": 2,
+   "understates": 1,
+   "teQ_over_e_med": 0.4214050466059945,
+   "teQ_over_e_max": 1.2474041497204895,
+   "teP_over_e_med": 0.5785929236835438,
+   "teH_over_e_med": 0.41998239724321595,
+   "shared_over_d1_med": 0.25832522237433214,
+   "shared_over_d1_max": 0.420581591034553,
+   "shared_over_d2_med": 53.30341238929272,
+   "one_sign_share": 0.3333333333333333,
+   "order_16": {
+    "n": 3,
+    "shared_ratio_med": 0.4178606308423753,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.47973830347615476
+   },
+   "order_32": {
+    "n": 3,
+    "shared_ratio_med": 0.6908650141319678,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.2901511448066121
+   },
+   "order_48": {
+    "n": 3,
+    "shared_ratio_med": 0.7236035637051439,
+    "shared_moves_share": 0.3333333333333333,
+    "teQ_over_e_med": 0.3039007593386205
+   },
+   "knots_cc93_composite": {
+    "n": 3,
+    "over_e_med": 0.009878072192037377,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 3,
+    "over_e_med": 0.40504613657932903,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 3,
+    "over_e_med": 0.40504613657932903,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 3,
+    "over_e_med": 0.04240879988087748,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 3,
+    "over_e_med": 0.009878072192037377,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 3,
+    "over_e_med": 0.8901824697849614,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 3,
+    "over_e_med": 0.8901824697849614,
+    "closer_than_Q": {
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 3,
+    "over_e_med": 1378873608.8190198,
+    "closer_than_Q": {
+     "undecided": 1,
+     "b": 2
+    }
+   },
+   "cc185": {
+    "n": 3,
+    "over_e_med": 2549117980.147637,
+    "closer_than_Q": {
+     "undecided": 1,
+     "b": 2
+    }
+   },
+   "closest": {
+    "undecided": 2,
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 2,
+    "V_P": 1
+   }
+  },
+  "carrier|h-1e-8-0-33699#4": {
+   "drawn": 5,
+   "reproduced": 5,
+   "settled": 5,
+   "scored": 5,
+   "bounded": 4,
+   "understates": 1,
+   "teQ_over_e_med": 0.15757439822229163,
+   "teQ_over_e_max": 2.5776414269996906,
+   "teP_over_e_med": 0.8412577759101809,
+   "teH_over_e_med": 0.12456875678655191,
+   "shared_over_d1_med": 0.12897632501225373,
+   "shared_over_d1_max": 2.035270446358056,
+   "shared_over_d2_med": 3.77416560829702,
+   "one_sign_share": 0.4,
+   "order_16": {
+    "n": 5,
+    "shared_ratio_med": 1.0995762711864407,
+    "shared_moves_share": 0.6,
+    "teQ_over_e_med": 0.11198028928171985
+   },
+   "order_32": {
+    "n": 5,
+    "shared_ratio_med": 0.9354392840148497,
+    "shared_moves_share": 0.8,
+    "teQ_over_e_med": 0.015126986997199256
+   },
+   "order_48": {
+    "n": 5,
+    "shared_ratio_med": 0.22978978978978978,
+    "shared_moves_share": 0.8,
+    "teQ_over_e_med": 0.0010285610546737001
+   },
+   "knots_cc93_composite": {
+    "n": 5,
+    "over_e_med": 0.0007056545023711849,
+    "closer_than_Q": {
+     "a": 3,
+     "undecided": 2
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 5,
+    "over_e_med": 0.17067507254265674,
+    "closer_than_Q": {
+     "a": 2,
+     "b": 3
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 5,
+    "over_e_med": 0.17067507254265674,
+    "closer_than_Q": {
+     "a": 2,
+     "b": 3
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 5,
+    "over_e_med": 0.0010346201473927213,
+    "closer_than_Q": {
+     "a": 3,
+     "undecided": 2
+    }
+   },
+   "knots_intervals|route": {
+    "n": 5,
+    "over_e_med": 0.0007056545023711849,
+    "closer_than_Q": {
+     "a": 3,
+     "undecided": 2
+    }
+   },
+   "knots_mid|levin": {
+    "n": 5,
+    "over_e_med": 0.3893537253282217,
+    "closer_than_Q": {
+     "b": 4,
+     "a": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 5,
+    "over_e_med": 0.3893537253282217,
+    "closer_than_Q": {
+     "b": 4,
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 5,
+    "over_e_med": 33.504235518259165,
+    "closer_than_Q": {
+     "b": 4,
+     "undecided": 1
+    }
+   },
+   "cc185": {
+    "n": 5,
+    "over_e_med": 0.005090814356002362,
+    "closer_than_Q": {
+     "b": 2,
+     "undecided": 2,
+     "a": 1
+    }
+   },
+   "closest": {
+    "Q": 3,
+    "undecided": 1,
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 4,
+    "V_P": 1
+   }
+  },
+  "carrier|h-1e-8-0-33853#4": {
+   "drawn": 1,
+   "reproduced": 1,
+   "settled": 1,
+   "scored": 1,
+   "bounded": 0,
+   "understates": 1,
+   "teQ_over_e_med": 11.125963694859614,
+   "teQ_over_e_max": 11.125963694859614,
+   "teP_over_e_med": 10.12686871969724,
+   "teH_over_e_med": 11.096785088971776,
+   "shared_over_d1_med": 10.440971036783102,
+   "shared_over_d1_max": 10.440971036783102,
+   "shared_over_d2_med": 347.06485836315585,
+   "one_sign_share": 1.0,
+   "order_16": {
+    "n": 1,
+    "shared_ratio_med": 1.013030195576251,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 13.646597540304237
+   },
+   "order_32": {
+    "n": 1,
+    "shared_ratio_med": 0.11410762664446183,
+    "shared_moves_share": 1.0,
+    "teQ_over_e_med": 1.155552954944692
+   },
+   "order_48": {
+    "n": 1,
+    "shared_ratio_med": 0.039089694585006815,
+    "shared_moves_share": 1.0,
+    "teQ_over_e_med": 3.069394242322497
+   },
+   "knots_cc93_composite": {
+    "n": 1,
+    "over_e_med": 0.0007406093795529005,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 1,
+    "over_e_med": 2.5119098354461773,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 1,
+    "over_e_med": 2.4615445439602572,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 1,
+    "over_e_med": 0.008255996240024495,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 1,
+    "over_e_med": 0.0007406093795529005,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_mid|levin": {
+    "n": 1,
+    "over_e_med": 9.939963087468575,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "knots_mid|route": {
+    "n": 1,
+    "over_e_med": 9.939963087468575,
+    "closer_than_Q": {
+     "a": 1
+    }
+   },
+   "cc93": {
+    "n": 1,
+    "over_e_med": 9159652861.007301,
+    "closer_than_Q": {
+     "b": 1
+    }
+   },
+   "cc185": {
+    "n": 1,
+    "over_e_med": 9401097411.082407,
+    "closer_than_Q": {
+     "b": 1
+    }
+   },
+   "closest": {
+    "V_P": 1
+   },
+   "closest_VP_vs_Q": {
+    "V_P": 1
+   }
+  },
+  "carrier|h-1e-8-3-13905#2": {
+   "drawn": 31,
+   "reproduced": 31,
+   "settled": 31,
+   "scored": 30,
+   "bounded": 30,
+   "understates": 0,
+   "teQ_over_e_med": 0.01782261858351867,
+   "teQ_over_e_max": 0.4258012629690814,
+   "teP_over_e_med": 0.957734821866443,
+   "teH_over_e_med": 0.04627492779561318,
+   "shared_over_d1_med": 0.009318984079116611,
+   "shared_over_d1_max": 0.40362442303522195,
+   "shared_over_d2_med": 0.3664630677420752,
+   "one_sign_share": 0.16666666666666666,
+   "order_16": {
+    "n": 30,
+    "shared_ratio_med": 1.4339594021444793,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.023153587933739055
+   },
+   "order_32": {
+    "n": 30,
+    "shared_ratio_med": 0.9036593949089251,
+    "shared_moves_share": 0.7,
+    "teQ_over_e_med": 0.009585413397165295
+   },
+   "order_48": {
+    "n": 30,
+    "shared_ratio_med": 0.2948868562100135,
+    "shared_moves_share": 0.8666666666666667,
+    "teQ_over_e_med": 0.008116402049954072
+   },
+   "knots_cc93_composite": {
+    "n": 30,
+    "over_e_med": 0.01523887816963862,
+    "closer_than_Q": {
+     "undecided": 25,
+     "a": 2,
+     "b": 3
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 30,
+    "over_e_med": 0.8832634963702974,
+    "closer_than_Q": {
+     "undecided": 3,
+     "b": 27
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 30,
+    "over_e_med": 0.8775070350223658,
+    "closer_than_Q": {
+     "undecided": 7,
+     "b": 23
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 30,
+    "over_e_med": 0.0013574339727543596,
+    "closer_than_Q": {
+     "undecided": 26,
+     "a": 4
+    }
+   },
+   "knots_intervals|route": {
+    "n": 30,
+    "over_e_med": 0.01523887816963862,
+    "closer_than_Q": {
+     "undecided": 25,
+     "a": 2,
+     "b": 3
+    }
+   },
+   "knots_mid|levin": {
+    "n": 30,
+    "over_e_med": 0.05593789330880951,
+    "closer_than_Q": {
+     "undecided": 12,
+     "b": 16,
+     "a": 2
+    }
+   },
+   "knots_mid|route": {
+    "n": 30,
+    "over_e_med": 0.054726397151520785,
+    "closer_than_Q": {
+     "undecided": 21,
+     "b": 9
+    }
+   },
+   "cc93": {
+    "n": 30,
+    "over_e_med": 0.02038167298111891,
+    "closer_than_Q": {
+     "b": 11,
+     "undecided": 18,
+     "a": 1
+    }
+   },
+   "cc185": {
+    "n": 30,
+    "over_e_med": 0.012355862668593452,
+    "closer_than_Q": {
+     "undecided": 27,
+     "a": 2,
+     "b": 1
+    }
+   },
+   "closest": {
+    "undecided": 20,
+    "Q": 9,
+    "CC93": 1
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 3,
+    "Q": 27
+   }
+  },
+  "carrier|h-1e-8-3-13905#3": {
+   "drawn": 31,
+   "reproduced": 31,
+   "settled": 31,
+   "scored": 30,
+   "bounded": 30,
+   "understates": 0,
+   "teQ_over_e_med": 0.01782261858351867,
+   "teQ_over_e_max": 0.4258012629690814,
+   "teP_over_e_med": 0.957734821866443,
+   "teH_over_e_med": 0.04627492779561318,
+   "shared_over_d1_med": 0.009318984079116611,
+   "shared_over_d1_max": 0.40362442303522195,
+   "shared_over_d2_med": 0.3664630677420752,
+   "one_sign_share": 0.16666666666666666,
+   "order_16": {
+    "n": 30,
+    "shared_ratio_med": 1.4339594021444793,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.023153587933739055
+   },
+   "order_32": {
+    "n": 30,
+    "shared_ratio_med": 0.9036593949089251,
+    "shared_moves_share": 0.7,
+    "teQ_over_e_med": 0.009585413397165295
+   },
+   "order_48": {
+    "n": 30,
+    "shared_ratio_med": 0.2948868562100135,
+    "shared_moves_share": 0.8666666666666667,
+    "teQ_over_e_med": 0.008116402049954072
+   },
+   "knots_cc93_composite": {
+    "n": 30,
+    "over_e_med": 0.01523887816963862,
+    "closer_than_Q": {
+     "undecided": 25,
+     "a": 2,
+     "b": 3
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 30,
+    "over_e_med": 0.8832634963702974,
+    "closer_than_Q": {
+     "undecided": 3,
+     "b": 27
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 30,
+    "over_e_med": 0.8775070350223658,
+    "closer_than_Q": {
+     "undecided": 7,
+     "b": 23
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 30,
+    "over_e_med": 0.0013574339727543596,
+    "closer_than_Q": {
+     "undecided": 26,
+     "a": 4
+    }
+   },
+   "knots_intervals|route": {
+    "n": 30,
+    "over_e_med": 0.01523887816963862,
+    "closer_than_Q": {
+     "undecided": 25,
+     "a": 2,
+     "b": 3
+    }
+   },
+   "knots_mid|levin": {
+    "n": 30,
+    "over_e_med": 0.05593789330880951,
+    "closer_than_Q": {
+     "undecided": 12,
+     "b": 16,
+     "a": 2
+    }
+   },
+   "knots_mid|route": {
+    "n": 30,
+    "over_e_med": 0.054726397151520785,
+    "closer_than_Q": {
+     "undecided": 21,
+     "b": 9
+    }
+   },
+   "cc93": {
+    "n": 30,
+    "over_e_med": 0.02038167298111891,
+    "closer_than_Q": {
+     "b": 11,
+     "undecided": 18,
+     "a": 1
+    }
+   },
+   "cc185": {
+    "n": 30,
+    "over_e_med": 0.012355862668593452,
+    "closer_than_Q": {
+     "undecided": 27,
+     "a": 2,
+     "b": 1
+    }
+   },
+   "closest": {
+    "undecided": 20,
+    "Q": 9,
+    "CC93": 1
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 3,
+    "Q": 27
+   }
+  },
+  "carrier|h-1e-8-3-37337#1": {
+   "drawn": 34,
+   "reproduced": 34,
+   "settled": 34,
+   "scored": 28,
+   "bounded": 27,
+   "understates": 1,
+   "teQ_over_e_med": 0.031461411733646236,
+   "teQ_over_e_max": 8.878538898644727,
+   "teP_over_e_med": 0.9449341415979191,
+   "teH_over_e_med": 0.041189197569756066,
+   "shared_over_d1_med": 0.026527120171912943,
+   "shared_over_d1_max": 9.319427484122507,
+   "shared_over_d2_med": 0.37999439765598275,
+   "one_sign_share": 0.17857142857142858,
+   "order_16": {
+    "n": 28,
+    "shared_ratio_med": 1.0231465026826854,
+    "shared_moves_share": 0.7857142857142857,
+    "teQ_over_e_med": 0.016078663343646986
+   },
+   "order_32": {
+    "n": 28,
+    "shared_ratio_med": 0.784361478128627,
+    "shared_moves_share": 0.8214285714285714,
+    "teQ_over_e_med": 0.019755755675183798
+   },
+   "order_48": {
+    "n": 28,
+    "shared_ratio_med": 0.3908788343950518,
+    "shared_moves_share": 0.7142857142857143,
+    "teQ_over_e_med": 0.017459966795075263
+   },
+   "knots_cc93_composite": {
+    "n": 28,
+    "over_e_med": 0.01927749205196239,
+    "closer_than_Q": {
+     "undecided": 22,
+     "a": 3,
+     "b": 3
+    }
+   },
+   "knots_groups_8|levin": {
+    "n": 28,
+    "over_e_med": 0.8647223365423728,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 1,
+     "b": 25
+    }
+   },
+   "knots_groups_8|route": {
+    "n": 28,
+    "over_e_med": 0.8647223365423728,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 3,
+     "b": 23
+    }
+   },
+   "knots_intervals|levin": {
+    "n": 28,
+    "over_e_med": 0.003928159774698287,
+    "closer_than_Q": {
+     "a": 6,
+     "undecided": 21,
+     "b": 1
+    }
+   },
+   "knots_intervals|route": {
+    "n": 28,
+    "over_e_med": 0.01927749205196239,
+    "closer_than_Q": {
+     "a": 4,
+     "undecided": 21,
+     "b": 3
+    }
+   },
+   "knots_mid|levin": {
+    "n": 28,
+    "over_e_med": 0.05782931948172157,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 14,
+     "b": 12
+    }
+   },
+   "knots_mid|route": {
+    "n": 28,
+    "over_e_med": 0.05225058776759498,
+    "closer_than_Q": {
+     "a": 2,
+     "undecided": 18,
+     "b": 8
+    }
+   },
+   "cc93": {
+    "n": 28,
+    "over_e_med": 0.03923394287839332,
+    "closer_than_Q": {
+     "b": 6,
+     "undecided": 22
+    }
+   },
+   "cc185": {
+    "n": 28,
+    "over_e_med": 0.019475533636817807,
+    "closer_than_Q": {
+     "b": 2,
+     "undecided": 22,
+     "a": 4
+    }
+   },
+   "closest": {
+    "Q": 5,
+    "undecided": 23
+   },
+   "closest_VP_vs_Q": {
+    "Q": 27,
+    "undecided": 1
+   }
+  },
+  "unread|a|10-20": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 46,
+   "bounded": 46,
+   "understates": 0,
+   "teQ_over_e_med": 0.007723627444174477,
+   "teQ_over_e_max": 0.2779307469766562,
+   "teP_over_e_med": 0.032915484892915875,
+   "teH_over_e_med": 0.00943371841405732,
+   "shared_over_d1_med": 0.17498469075321493,
+   "shared_over_d1_max": 6.38,
+   "shared_over_d2_med": 0.45875420875420875,
+   "one_sign_share": 0.45652173913043476,
+   "order_16": {
+    "n": 46,
+    "shared_ratio_med": 1.4265780108634576,
+    "shared_moves_share": 0.8260869565217391,
+    "teQ_over_e_med": 0.008132244678120236
+   },
+   "order_32": {
+    "n": 46,
+    "shared_ratio_med": 1.0519178547457586,
+    "shared_moves_share": 0.6086956521739131,
+    "teQ_over_e_med": 0.007834897013403522
+   },
+   "order_48": {
+    "n": 46,
+    "shared_ratio_med": 0.997011624404556,
+    "shared_moves_share": 0.6956521739130435,
+    "teQ_over_e_med": 0.009468824021766853
+   },
+   "cc93": {
+    "n": 46,
+    "over_e_med": 0.010156243355506958,
+    "closer_than_Q": {
+     "undecided": 40,
+     "b": 4,
+     "a": 2
+    }
+   },
+   "cc185": {
+    "n": 46,
+    "over_e_med": 0.010408027681576195,
+    "closer_than_Q": {
+     "undecided": 39,
+     "b": 5,
+     "a": 2
+    }
+   },
+   "closest": {
+    "undecided": 43,
+    "Q": 2,
+    "CC93": 1
+   },
+   "closest_VP_vs_Q": {
+    "Q": 14,
+    "undecided": 31,
+    "V_P": 1
+   }
+  },
+  "unread|a|20-60": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 48,
+   "scored": 39,
+   "bounded": 39,
+   "understates": 0,
+   "teQ_over_e_med": 0.037461621023181436,
+   "teQ_over_e_max": 0.2960742137215656,
+   "teP_over_e_med": 0.06470875645478943,
+   "teH_over_e_med": 0.03758586062617072,
+   "shared_over_d1_med": 0.3852150537634409,
+   "shared_over_d1_max": 110.15384615384616,
+   "shared_over_d2_med": 1.7693162393162392,
+   "one_sign_share": 0.5897435897435898,
+   "order_16": {
+    "n": 39,
+    "shared_ratio_med": 1.2827004219409284,
+    "shared_moves_share": 0.6666666666666666,
+    "teQ_over_e_med": 0.059357482910550534
+   },
+   "order_32": {
+    "n": 39,
+    "shared_ratio_med": 0.9982541899441341,
+    "shared_moves_share": 0.5128205128205128,
+    "teQ_over_e_med": 0.04599452345922031
+   },
+   "order_48": {
+    "n": 39,
+    "shared_ratio_med": 0.9835893854748603,
+    "shared_moves_share": 0.5897435897435898,
+    "teQ_over_e_med": 0.05417711856754619
+   },
+   "cc93": {
+    "n": 39,
+    "over_e_med": 264.981657058938,
+    "closer_than_Q": {
+     "b": 24,
+     "undecided": 15
+    }
+   },
+   "cc185": {
+    "n": 39,
+    "over_e_med": 0.07800907828752467,
+    "closer_than_Q": {
+     "undecided": 37,
+     "b": 2
+    }
+   },
+   "closest": {
+    "undecided": 35,
+    "Q": 4
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 35,
+    "Q": 4
+   }
+  },
+  "unread|a|60-1e3": {
+   "drawn": 48,
+   "reproduced": 48,
+   "settled": 47,
+   "scored": 1,
+   "bounded": 1,
+   "understates": 0,
+   "teQ_over_e_med": 0.3920527380901185,
+   "teQ_over_e_max": 0.3920527380901185,
+   "teP_over_e_med": 0.4010371814910499,
+   "teH_over_e_med": 0.3938496267703048,
+   "shared_over_d1_med": 54.546052631578945,
+   "shared_over_d1_max": 54.546052631578945,
+   "shared_over_d2_med": 218.18421052631578,
+   "one_sign_share": 1.0,
+   "order_16": {
+    "n": 1,
+    "shared_ratio_med": 1.0067543119044748,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 0.3993821524435099
+   },
+   "order_32": {
+    "n": 1,
+    "shared_ratio_med": 1.0045832830780363,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 0.4391974226729008
+   },
+   "order_48": {
+    "n": 1,
+    "shared_ratio_med": 0.9431914123748643,
+    "shared_moves_share": 0.0,
+    "teQ_over_e_med": 0.3697807757646516
+   },
+   "cc93": {
+    "n": 1,
+    "over_e_med": 40373440.3365245,
+    "closer_than_Q": {
+     "b": 1
+    }
+   },
+   "cc185": {
+    "n": 1,
+    "over_e_med": 0.15968665981550237,
+    "closer_than_Q": {
+     "undecided": 1
+    }
+   },
+   "closest": {
+    "undecided": 1
+   },
+   "closest_VP_vs_Q": {
+    "undecided": 1
+   }
+  }
+ }
+}

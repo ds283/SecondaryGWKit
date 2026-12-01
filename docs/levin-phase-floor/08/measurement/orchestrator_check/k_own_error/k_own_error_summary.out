@@ -1,0 +1,13 @@
+calls 78, acted leaves 1918
+K reproduced by hex 1918; declaration D + |K-Q| reproduced by hex 1918
+E_res / (D + |K-Q|): min 4.6e-08 median 0.0638 max 875; E_res > D + |K-Q| on 380
+E_floor summed over all leaves: 0.0
+matched to Part A's B-M carrier records 338, K equal there 338, settled 338, decided 51
+decided: |te_K| / (D + |K-Q|): min 8.68e-06 median 0.0297 max 0.383
+decided: |te_K| / |K-Q|: min 4.55e-05 median 0.889 max 20.3
+decided: |te_K| / E_res: min 0.0126 median 0.386 max 1.1
+settled, |te_K| > D + |K-Q| + eps: 0
+settled, |te_K| > E_res + eps: 0
+calls: abserr / request min 5.93e-09 median 0.00287 max 0.984; (abserr + sum E_res) / request min 7.26e-09 median 0.00287 max 0.996; crossing 1: 0
+calls: sum E_res / abserr min 0 median 0.0017 max 0.394
+calls not reproduced: 0

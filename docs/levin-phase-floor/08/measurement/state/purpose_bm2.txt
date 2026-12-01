@@ -1,0 +1,1 @@
+levin-phase-floor prompt 08 Part A section 2.3 (B-M) on the Mac Studio (mps026298; worktree at b97e6198, code 07d's): leaf_bm_08.py on batch 2 of the leaf sample (974 leaves, positions 48-143 of the 11 strata below 40 scored), each leaf reproduced against 07d's census by hex first. Six at most; projected about 40 min.

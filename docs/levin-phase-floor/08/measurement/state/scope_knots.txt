@@ -1,0 +1,1 @@
+16 commands (one per 07d census worker), knots_worker_08.py, six at once; writes only var/levin-phase-floor-08/measurement/state/knots/ and out/cmd/knots/.
