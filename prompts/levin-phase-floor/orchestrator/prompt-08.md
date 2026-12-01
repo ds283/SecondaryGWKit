@@ -179,6 +179,10 @@ Relay the tables as written, with your re-scoring beside them. The user chooses;
 additions are then written as prompt §9.3 (the VKDV drafts are a start), shown to the user, and committed with
 Part A″'s records as Part B's dispatch SHA.
 
+*Done 2026-12-01.* All five checks passed (`docs/levin-phase-floor/08/measurement-add/orchestrator_check/`). The
+user chose VKDH5; prompt §1, §3, §8 and §9.3 are written for it. One breach of Part A's records by the agent was found
+and repaired on the user's word (prompt §9.3.1).
+
 ---
 
 ## B. Part B — the code, on the laptop
@@ -196,7 +200,9 @@ As 07d's note §B, with:
   `DEFAULT_LEVIN_MAX_DEPTH`, and `adaptive_levin_sincos`'s body except the argument §9 adds.
 - **Replays at the code commit,** from copies of their captures: two carriers, each equal to the chosen variant's
   replay record and scored against its reference; one referenced call the fix acts in; one call it should not
-  touch, bit-identical to 07d's census.
+  touch, bit-identical to 07d's census. **For VKDH5 these are prompt §9.3.5's six calls**, each equal to VKDH5's
+  replay record in `docs/levin-phase-floor/08/measurement-add/out/replays/VKDH5/`, with `QuadSourceIntegral`'s list
+  equal to the SHA-256 in `measurement-add/state/knots_lists_add.json`.
 
 ---
 
@@ -207,7 +213,8 @@ As 07d's note §B, with:
 As 07d's note §C.0, with: the user's word that the Mac Studio is free; no `var/levin-phase-floor-08/rehearsal` or
 `census` yet, and no `var/datastores/levin-phase-floor-08-*`; R33's store and 07d's census checkpoint `529ed915…`
 intact; the scratch copy certified. The laptop fetches, makes one worktree
-`SecondaryGWKit-lpf08-<Part C dispatch short SHA>`, removes Part A's, and starts the Mac Studio orchestrator session
+`SecondaryGWKit-lpf08-<Part C dispatch short SHA>`, removes Part A″'s (`SecondaryGWKit-lpf08-6afe63f`) on the
+user's word, and starts the Mac Studio orchestrator session
 in it with this note's §C as its brief, and its review records directory `var/levin-phase-floor-08/review/` named.
 
 ### C.1 What the Mac Studio orchestrator is told
@@ -220,6 +227,12 @@ As 07d's note §C.1, with R33 as the parent rehearsal, R34 as the new one, R33's
 - **References:** X4 on every referenced set of prompt §2.1 with (Rb); X6 on 06b's $S_{10}$. **The calls that move
   past the sum of the two codes' abserrs** are referenced in the review by refs7's method, projected first, and
   scored for which code understates.
+- **The sine-component leaves** (`[08-addendum-k-unmeasured-on-sine-component-leaves]`, assigned to Part C, prompt
+  §9.3.6): after stop 3, Part A's B-M measurement ($K$ and $Q$ against v4, or the 48-point rule where v4 is
+  undecided) on a stratified sample of the trusted Levin leaves of the census's three-Bessel calls whose knots are on
+  the sine component, with the knots the census supplied; by knot band (1–4, 5–19) and $V/\pi$ band, at least 40
+  scored a stratum or exhausted, the seed written first; projected first, beyond 12 hours a stop. Reported beside
+  X1–X9, with $K$ against $Q$ and the returned value against $e' + |K-Q|$, as Part A″'s table A2 at leaf level.
 
 ### C.2 The review — on the Mac Studio
 

@@ -1,0 +1,9 @@
+# 2026-12-01T11:42:03Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/launch_add.py add-replay /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/plan_add-replay.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/purpose_add-replay.txt /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/scope_add-replay.txt
+run id      levin-phase-floor-08-add-replay-20261201T114203
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-add-replay-20261201T114203
+plan        /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/plan_add-replay.json (30 commands)
+sh pid      91556
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/run_add.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-add-replay-20261201T114203 --plan /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/plan_add-replay.json; exit $?
+launcher    pid 91552, exiting without waiting
+# exit 0 at 2026-12-01T11:42:03Z

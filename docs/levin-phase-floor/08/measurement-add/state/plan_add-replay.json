@@ -1,0 +1,639 @@
+{
+ "label": "add-replay",
+ "header": {
+  "written": "2026-12-01T11:37:20Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/plan_add.py",
+  "script_sha256": "a3bbee0a10899b88047453840131025a7acccc59fa9cf8422aeb4002f1aa6cba",
+  "tree_head": "6afe63f65d16a241f30279250678a398c9642ac7",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt": "88996cd75670ae7fff0b6a8a08db453a10c262b4901f45d6169d5fbb782e4a1d"
+  },
+  "inputs_named": {}
+ },
+ "backstop_s": 43200.0,
+ "backstop_divisor": 6,
+ "check_after_s": 3600.0,
+ "stages": [
+  {
+   "name": "replay-VKD",
+   "max_parallel": 6,
+   "jobs": [
+    {
+     "name": "replay-VKD-p0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2059.1,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKD",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "0",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKD-p1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2050.5,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKD",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "1",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKD-p2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2119.3,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKD",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "2",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKD-p3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2224.9,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKD",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "3",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKD-p4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2066.6,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKD",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKD-p5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 1968.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKD",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "5",
+      "6"
+     ]
+    }
+   ],
+   "stop_on_fail": true
+  },
+  {
+   "name": "replay-VKDV",
+   "max_parallel": 6,
+   "jobs": [
+    {
+     "name": "replay-VKDV-p0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2056.2,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDV",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "0",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDV-p1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2061.7,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDV",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "1",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDV-p2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2120.3,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDV",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "2",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDV-p3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2229.8,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDV",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "3",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDV-p4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2069.5,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDV",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDV-p5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 1968.2,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDV",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "5",
+      "6"
+     ]
+    }
+   ],
+   "stop_on_fail": true
+  },
+  {
+   "name": "replay-VKDH5",
+   "max_parallel": 6,
+   "jobs": [
+    {
+     "name": "replay-VKDH5-p0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2056.2,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH5",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "0",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH5-p1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2061.7,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH5",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "1",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH5-p2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2120.3,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH5",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "2",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH5-p3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2229.8,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH5",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "3",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH5-p4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2069.5,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH5",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH5-p5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 1968.2,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH5",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "5",
+      "6"
+     ]
+    }
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "replay-VKDH20",
+   "max_parallel": 6,
+   "jobs": [
+    {
+     "name": "replay-VKDH20-p0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2056.2,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH20",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "0",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH20-p1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2061.7,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH20",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "1",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH20-p2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2120.3,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH20",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "2",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH20-p3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2229.8,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH20",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "3",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH20-p4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2069.5,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH20",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH20-p5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 1968.2,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH20",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "5",
+      "6"
+     ]
+    }
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "replay-VKDH60",
+   "max_parallel": 6,
+   "jobs": [
+    {
+     "name": "replay-VKDH60-p0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2056.2,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH60",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "0",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH60-p1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2061.7,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH60",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "1",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH60-p2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2120.3,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH60",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "2",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH60-p3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2229.8,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH60",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "3",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH60-p4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 2069.5,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH60",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "name": "replay-VKDH60-p5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+     "projected_s": 1968.2,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py",
+      "VKDH60",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt",
+      "5",
+      "6"
+     ]
+    }
+   ],
+   "stop_on_fail": false
+  }
+ ],
+ "projection": {
+  "stage_wall_s": [
+   2224.9,
+   2229.8,
+   2229.8,
+   2229.8,
+   2229.8
+  ],
+  "total_wall_s": 11144.1,
+  "new_factor": 3.0,
+  "margin": 1.5
+ }
+}

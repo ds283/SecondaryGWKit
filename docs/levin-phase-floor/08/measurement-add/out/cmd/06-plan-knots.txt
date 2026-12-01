@@ -1,0 +1,4 @@
+# 2026-12-01T11:37:15Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/plan_add.py knots add-knots
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/plan_add-knots.json: 1 stages; projected wall (the longest part of each stage, summed) 0.03 h; per stage [1.7] min
+# exit 0 at 2026-12-01T11:37:16Z

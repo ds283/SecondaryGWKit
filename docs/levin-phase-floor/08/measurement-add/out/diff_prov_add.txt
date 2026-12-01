@@ -1,0 +1,24 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/prov08.py	2026-11-30 12:13:31
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/prov_add.py	2026-12-01 11:33:30
+@@ -1,4 +1,6 @@
+ """levin-phase-floor prompt 08 Part A (section 2): provenance for every output of this Part. New in 08 Part A,
++(prompt 08 addendum: copied as prov_add.py, changed only where marked "prompt 08 addendum": the worktree is the
++addendum's, at the dispatch SHA 6afe63f6; ROOT is the addendum's records directory; PARTA is Part A's records, read only.)
+ after 07d Part A''s prov.py (a record).
+ 
+ Every output's header carries: the writing script's SHA-256, each input's SHA-256 (where cheap; the census's region
+@@ -13,10 +15,11 @@
+ import subprocess
+ from pathlib import Path
+ 
+-TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619")
+-TREE_SHA = "b97e6198dcb1c2ed0451cd5e4312205f719088fb"  # the dispatch SHA; code 07d's (2e6fee05)
++TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f")  # prompt 08 addendum
++TREE_SHA = "6afe63f65d16a241f30279250678a398c9642ac7"  # prompt 08 addendum: the dispatch SHA; code 07d's (2e6fee05)
+ MAIN = Path("/Users/ds283/Documents/Code/SecondaryGWKit")
+-ROOT = MAIN / "var" / "levin-phase-floor-08" / "measurement"
++ROOT = MAIN / "var" / "levin-phase-floor-08" / "measurement-add"  # prompt 08 addendum
++PARTA = MAIN / "var" / "levin-phase-floor-08" / "measurement"  # prompt 08 addendum: Part A's records, read only
+ TREE_LQ = TREE / "AdaptiveLevin" / "levin_quadrature.py"
+ TREE_LQ_SHA = "90e2cd3a"  # prefix, checked by check_module(); 07d's module
+ CENSUS_RUN = MAIN / "var" / "runs" / "levin-phase-floor-07d-census-20261125T131837"

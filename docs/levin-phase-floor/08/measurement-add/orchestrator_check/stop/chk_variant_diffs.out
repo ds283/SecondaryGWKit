@@ -1,0 +1,36 @@
+=== VKDH5 vs VKDV
+5472c5472
+<             if dS_08 is not None and _V08_ACTION == "DV":  # variant 08
+---
+>             if dS_08 is not None and _V08_ACTION == "DV" and len(ks_08) >= _V08_VALUE_MIN_KNOTS:  # variant 08; prompt 08 addendum: K returned at T knots or more
+6878c6878
+< _VARIANT_08 = 'VKDV'
+---
+> _VARIANT_08 = 'VKDH5'  # prompt 08 addendum
+6882a6883
+> _V08_VALUE_MIN_KNOTS = 5  # prompt 08 addendum: T, the value's knot threshold (K at T knots or more, else Q)
+=== VKDH20 vs VKDV
+5472c5472
+<             if dS_08 is not None and _V08_ACTION == "DV":  # variant 08
+---
+>             if dS_08 is not None and _V08_ACTION == "DV" and len(ks_08) >= _V08_VALUE_MIN_KNOTS:  # variant 08; prompt 08 addendum: K returned at T knots or more
+6878c6878
+< _VARIANT_08 = 'VKDV'
+---
+> _VARIANT_08 = 'VKDH20'  # prompt 08 addendum
+6882a6883
+> _V08_VALUE_MIN_KNOTS = 20  # prompt 08 addendum: T, the value's knot threshold (K at T knots or more, else Q)
+=== VKDH60 vs VKDV
+5472c5472
+<             if dS_08 is not None and _V08_ACTION == "DV":  # variant 08
+---
+>             if dS_08 is not None and _V08_ACTION == "DV" and len(ks_08) >= _V08_VALUE_MIN_KNOTS:  # variant 08; prompt 08 addendum: K returned at T knots or more
+6878c6878
+< _VARIANT_08 = 'VKDV'
+---
+> _VARIANT_08 = 'VKDH60'  # prompt 08 addendum
+6882a6883
+> _V08_VALUE_MIN_KNOTS = 60  # prompt 08 addendum: T, the value's knot threshold (K at T knots or more, else Q)
+d482622bf6ff4eecde6639b7eff9b23b656574c3b4012ceb3fa077c95e0275d5  measurement-add/scripts/variants_add/levin_quadrature_VKDH20.py
+77b9b11347626eefb6f5639d27e7fd55d5809ca86bbdd512221a8e5026d667a6  measurement-add/scripts/variants_add/levin_quadrature_VKDH5.py
+648c8cc9a3fac960fd57b2c4e1184ef3ec99ca98ca9a8d978736dc3f7005caf3  measurement-add/scripts/variants_add/levin_quadrature_VKDH60.py

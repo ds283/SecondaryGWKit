@@ -1,0 +1,18 @@
+scored calls 493
+A1 tree: {'honest': 480, 'dishonest': 12, 'unconverged': 1}
+A1 VKD: {'honest': 492, 'unconverged': 1}
+A1 VKDV: {'honest': 492, 'unconverged': 1}
+A1 VKDH5: {'honest': 492, 'unconverged': 1}
+A1 VKDH20: {'honest': 492, 'unconverged': 1}
+A1 VKDH60: {'honest': 492, 'unconverged': 1}
+A2 tree against VKD: same 472 / closer 1 / farther 19 / undecided 1
+A2 tree against VKDV: same 140 / closer 103 / farther 242 / undecided 8
+A2 VKD against VKDV: same 140 / closer 106 / farther 239 / undecided 8
+A2 VKDV against VKD: same 140 / closer 239 / farther 106 / undecided 8
+A2 VKDH5 against VKD: same 153 / closer 247 / farther 90 / undecided 3
+A2 VKDH5 against VKDV: same 170 / closer 148 / farther 109 / undecided 66
+A2 VKDH20 against VKD: same 159 / closer 227 / farther 101 / undecided 6
+A2 VKDH20 against VKDV: same 149 / closer 148 / farther 177 / undecided 19
+A2 VKDH60 against VKD: same 233 / closer 130 / farther 85 / undecided 45
+A2 VKDH60 against VKDV: same 140 / closer 110 / farther 230 / undecided 13
+A2 more than 10x the better of VKD and VKDV: {'tree': 158, 'VKD': 153, 'VKDH60': 113, 'VKDV': 27, 'VKDH20': 49, 'VKDH5': 13}

@@ -1,0 +1,20 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/run_08.py	2026-11-30 12:24:37
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/run_add.py	2026-12-01 11:36:54
+@@ -1,4 +1,7 @@
+-"""levin-phase-floor prompt 08 Part A: 07d diag5's scripts/run_07d.py (byte-identical to refs7's and 07d Part A's;
++"""(prompt 08 addendum: Part A's run_08.py copied as run_add.py, changed only where marked "prompt 08 addendum": the
++worktree, every command's cwd, is the addendum's; ROOT (HERE.parent) is then the addendum's records directory.)
++
++levin-phase-floor prompt 08 Part A: 07d diag5's scripts/run_07d.py (byte-identical to refs7's and 07d Part A's;
+ copied unchanged into from_07d_diag5/) copied, changed only where marked "prompt 08": every command runs with its cwd in
+ the worktree (prov08.TREE; the brief's rule), and the cmd header records that cwd. ROOT, where its records go, is
+ var/levin-phase-floor-08/measurement. The earlier text follows.
+@@ -56,7 +59,7 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = HERE.parent
+-CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619")  # prompt 08: the worktree
++CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f")  # prompt 08: the worktree; prompt 08 addendum: the addendum's
+ 
+ 
+ def utc():

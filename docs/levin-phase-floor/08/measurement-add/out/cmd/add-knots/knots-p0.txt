@@ -1,0 +1,726 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/knots_pass_add.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt 0 6
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-01T11:38:24Z
+# ----
+a2:R_a_R1-x007-7: old 1627 new 1627 EQUAL
+a2:R_a_R1-x027-7: old 2155 new 2155 EQUAL
+a2:R_a_R1-x044-7: old 2149 new 2149 EQUAL
+a2:R_a_R1-x141-7: old 2195 new 2195 EQUAL
+a2:R_a_R1-x174-7: old 2027 new 2027 EQUAL
+a2:R_a_R1-x196-7: old 2421 new 2421 EQUAL
+a2:R_a_R1-x241-7: old 2173 new 2173 EQUAL
+a2:R_a_R1-x285-7: old 2157 new 2157 EQUAL
+a2:R_a_R1-x311-7: old 2077 new 2077 EQUAL
+a2:R_a_R1-x353-7: old 2339 new 2339 EQUAL
+a2:R_a_R2-00: old None new 0 new only
+a2:R_a_R2-03: old 0 new 0 EQUAL
+a2:R_a_R2-06: old None new 0 new only
+a2:R_a_R2-09: old None new 0 new only
+a2:R_a_R2-12: old 511 new 511 EQUAL
+a2:R_a_R2-15: old None new 0 new only
+a2:R_a_R2-18: old None new 0 new only
+a2:R_a_R2-21: old 8 new 8 EQUAL
+a2:R_a_R2-24: old 0 new 0 EQUAL
+a2:R_a_R2-27: old 0 new 0 EQUAL
+a2:R_a_R3a-0-33666-a13: old 0 new 0 EQUAL
+a2:R_a_R3a-3-39138-g2: old 2335 new 2335 EQUAL
+a2:R_a_R3o-1-35188-g0-8: old 799 new 799 EQUAL
+a2:R_a_R3w-0-2006-0: old 1311 new 1311 EQUAL
+a2:R_a_W2-0-12977-5: old 1253 new 1253 EQUAL
+a2:R_a_W2-2-34473-3: old 1363 new 1363 EQUAL
+a2:R_a_n2: old 2311 new 2311 EQUAL
+a2:R_a_p35006_8: old 2191 new 2191 EQUAL
+a2:R_a_v05: old 2071 new 2071 EQUAL
+a2:R_a_v11: old 2263 new 2263 EQUAL
+a2:R_a_v17: old 1645 new 1645 EQUAL
+a2:R_a_v23: old 2129 new 2129 EQUAL
+a2:R_c-1e-7-0-13757-6: old 1651 new 1651 EQUAL
+a2:R_c-1e-7-0-1864-2: old 2085 new 2085 EQUAL
+a2:R_c-1e-7-0-33929-3: old 781 new 781 EQUAL
+a2:R_c-1e-7-1-11189-1: old 1053 new 1053 EQUAL
+a2:R_c-1e-7-1-1755-5: old 1621 new 1621 EQUAL
+a2:R_c-1e-7-1-2113-1: old 1879 new 1879 EQUAL
+a2:R_c-1e-7-1-34534-3: old 1885 new 1885 EQUAL
+a2:R_c-1e-7-1-34607-3: old 1531 new 1531 EQUAL
+a2:R_c-1e-7-2-1370-2: old 1317 new 1317 EQUAL
+a2:R_c-1e-7-2-2079-3: old 1831 new 1831 EQUAL
+a2:R_c-1e-7-2-34463-3: old 1543 new 1543 EQUAL
+a2:R_c-1e-7-2-36987-3: old 1621 new 1621 EQUAL
+a2:R_c-1e-7-2-39046-6: old 2561 new 2561 EQUAL
+a2:R_c-1e-7-3-34230-1: old 859 new 859 EQUAL
+a2:R_c-1e-7-3-35033-2: old 2493 new 2493 EQUAL
+a2:R_c-1e-7-3-37356-3: old 2109 new 2109 EQUAL
+a2:R_c-1e-8-0-13757-5: old 1651 new 1651 EQUAL
+a2:R_c-1e-8-0-1862-1: old 1989 new 1989 EQUAL
+a2:R_c-1e-8-0-33929-3: old 781 new 781 EQUAL
+a2:R_c-1e-8-0-38945-4: old 2517 new 2517 EQUAL
+a2:R_c-1e-8-1-14245-5: old 2437 new 2437 EQUAL
+a2:R_c-1e-8-1-1841-5: old 1329 new 1329 EQUAL
+a2:R_c-1e-8-1-34529-3: old 1917 new 1917 EQUAL
+a2:R_c-1e-8-1-34591-4: old 1621 new 1621 EQUAL
+a2:R_c-1e-8-2-1289-4: old 1101 new 1101 EQUAL
+a2:R_c-1e-8-2-14011-3: old 2109 new 2109 EQUAL
+a2:R_c-1e-8-2-2331-6: old 2411 new 2411 EQUAL
+a2:R_c-1e-8-2-34573-3: old 1715 new 1715 EQUAL
+a2:R_c-1e-8-2-36995-3: old 1989 new 1989 EQUAL
+a2:R_c-1e-8-3-13615-2: old 1301 new 1301 EQUAL
+a2:R_c-1e-8-3-34339-4: old 1351 new 1351 EQUAL
+a2:R_c-1e-8-3-35033-3: old 2493 new 2493 EQUAL
+a2:R_c-1e-8-3-38238-4: old 2417 new 2417 EQUAL
+a2:R_m-1e-7-1-14045-g1: old 2201 new 2201 EQUAL
+a2:R_m-1e-7-2-38199-g1: old 2349 new 2349 EQUAL
+a2:R_m-1e-8-0-12660-g6: old 701 new 701 EQUAL
+a2:R_m-1e-8-0-35112-g1: old 2533 new 2533 EQUAL
+a2:R_m-1e-8-1-34594-g2: old 1387 new 1387 EQUAL
+a2:R_m-1e-8-2-38199-g1: old 2349 new 2349 EQUAL
+a2:R_m-1e-8-3-35006-g4: old 2191 new 2191 EQUAL
+a2:R_x-1e-7-0-33996-4: old 823 new 823 EQUAL
+a2:R_x-1e-7-1-37676-2: old 1723 new 1723 EQUAL
+a2:R_x-1e-7-3-13615-3: old 1301 new 1301 EQUAL
+a2:R_x-1e-8-0-1891-3: old 1157 new 1157 EQUAL
+a2:d_h-1e-7-0-10494_a2: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-10558_a10: old None new 0 new only
+a2:d_h-1e-7-0-10558_a16: old None new 8 new only
+a2:d_h-1e-7-0-10558_a6: old None new 0 new only
+a2:d_h-1e-7-0-12581_a10: old None new 0 new only
+a2:d_h-1e-7-0-12581_a16: old None new 3 new only
+a2:d_h-1e-7-0-12581_a6: old None new 0 new only
+a2:d_h-1e-7-0-12625_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-12625_a17: old 9 new 9 EQUAL
+a2:d_h-1e-7-0-12625_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-12647_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-12661_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-12661_a17: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-12661_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-12706_g5: old 1235 new 1235 EQUAL
+a2:d_h-1e-7-0-12747_a12: old None new 0 new only
+a2:d_h-1e-7-0-12747_a18: old None new 11 new only
+a2:d_h-1e-7-0-12747_a8: old None new 0 new only
+a2:d_h-1e-7-0-12841_g3: old 1171 new 1171 EQUAL
+a2:d_h-1e-7-0-12921_a10: old None new 0 new only
+a2:d_h-1e-7-0-12921_a16: old None new 6 new only
+a2:d_h-1e-7-0-12921_a6: old None new 0 new only
+a2:d_h-1e-7-0-12936_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-12936_a17: old 6 new 6 EQUAL
+a2:d_h-1e-7-0-12936_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-12980_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-12980_a17: old 15 new 15 EQUAL
+a2:d_h-1e-7-0-12980_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-13761_a13: old 8 new 8 EQUAL
+a2:d_h-1e-7-0-13761_a19: old 8 new 8 EQUAL
+a2:d_h-1e-7-0-13761_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-14127_a15: old 6 new 6 EQUAL
+a2:d_h-1e-7-0-14127_a5: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-14128_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-14128_a17: old 11 new 11 EQUAL
+a2:d_h-1e-7-0-14128_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-14389_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-14389_a17: old 3 new 3 EQUAL
+a2:d_h-1e-7-0-14389_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-1863_g4: old 1861 new 1861 EQUAL
+a2:d_h-1e-7-0-1894_a15: old 9 new 9 EQUAL
+a2:d_h-1e-7-0-1894_a5: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-1941_a20: old None new 8 new only
+a2:d_h-1e-7-0-2071_a10: old None new 0 new only
+a2:d_h-1e-7-0-2071_a16: old None new 6 new only
+a2:d_h-1e-7-0-2071_a6: old None new 0 new only
+a2:d_h-1e-7-0-2104_g3: old 2081 new 2081 EQUAL
+a2:d_h-1e-7-0-2275_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-33597_a19: old 8 new 8 EQUAL
+a2:d_h-1e-7-0-33603_a15: old 9 new 9 EQUAL
+a2:d_h-1e-7-0-33603_a21: old 9 new 9 EQUAL
+a2:d_h-1e-7-0-33654_a10: old None new 0 new only
+a2:d_h-1e-7-0-33654_a16: old None new 7 new only
+a2:d_h-1e-7-0-33654_a22: old None new 7 new only
+a2:d_h-1e-7-0-33798_a10: old None new 0 new only
+a2:d_h-1e-7-0-33798_a16: old None new 6 new only
+a2:d_h-1e-7-0-33798_a6: old None new 0 new only
+a2:d_h-1e-7-0-33882_a10: old None new 0 new only
+a2:d_h-1e-7-0-33882_a16: old None new 14 new only
+a2:d_h-1e-7-0-33882_a22: old None new 14 new only
+a2:d_h-1e-7-0-33952_g4: old 1053 new 1053 EQUAL
+a2:d_h-1e-7-0-34010_a13: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-34010_a19: old 9 new 9 EQUAL
+a2:d_h-1e-7-0-34010_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-34034_a14: old None new 3 new only
+a2:d_h-1e-7-0-34034_a20: old None new 3 new only
+a2:d_h-1e-7-0-34036_a12: old None new 0 new only
+a2:d_h-1e-7-0-34041_a15: old 6 new 6 EQUAL
+a2:d_h-1e-7-0-34041_a5: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-34047_a10: old None new 0 new only
+a2:d_h-1e-7-0-34047_a16: old None new 0 new only
+a2:d_h-1e-7-0-34047_a6: old None new 0 new only
+a2:d_h-1e-7-0-35103_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-35103_a17: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-35103_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-37204_g1: old 1961 new 1961 EQUAL
+a2:d_h-1e-7-0-38934_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-0-38943_a14: old None new 0 new only
+a2:d_h-1e-7-0-38943_a20: old None new 0 new only
+a2:d_h-1e-7-1-10740_a11: old None new 3 new only
+a2:d_h-1e-7-1-10776_a14: old None new 6 new only
+a2:d_h-1e-7-1-10776_a4: old None new 0 new only
+a2:d_h-1e-7-1-10781_g4: old 645 new 645 EQUAL
+a2:d_h-1e-7-1-10782_a15: old 4 new 4 EQUAL
+a2:d_h-1e-7-1-10782_a5: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-10788_a7: old None new 0 new only
+a2:d_h-1e-7-1-10941_a14: old 2 new 2 EQUAL
+a2:d_h-1e-7-1-11011_a15: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-11011_a5: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-11097_a10: old None new 0 new only
+a2:d_h-1e-7-1-11097_a16: old None new 0 new only
+a2:d_h-1e-7-1-11097_a6: old None new 0 new only
+a2:d_h-1e-7-1-11144_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-11144_a17: old 9 new 9 EQUAL
+a2:d_h-1e-7-1-11144_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-11238_a17: old 1 new 1 EQUAL
+a2:d_h-1e-7-1-11250_a14: old None new 3 new only
+a2:d_h-1e-7-1-11250_a20: old None new 3 new only
+a2:d_h-1e-7-1-11281_a20: old None new 8 new only
+a2:d_h-1e-7-1-14241_a12: old None new 0 new only
+a2:d_h-1e-7-1-14241_a18: old None new 14 new only
+a2:d_h-1e-7-1-14241_a8: old None new 0 new only
+a2:d_h-1e-7-1-14244_a14: old None new 6 new only
+a2:d_h-1e-7-1-14244_a20: old None new 6 new only
+a2:d_h-1e-7-1-14572_g1: old 2609 new 2609 EQUAL
+a2:d_h-1e-7-1-1733_a13: old 1 new 1 EQUAL
+a2:d_h-1e-7-1-1733_a19: old 1 new 1 EQUAL
+a2:d_h-1e-7-1-1733_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-20386_a11: old None new 3 new only
+a2:d_h-1e-7-1-20386_a17: old None new 3 new only
+a2:d_h-1e-7-1-20386_a7: old None new 0 new only
+a2:d_h-1e-7-1-2039_a12: old None new 0 new only
+a2:d_h-1e-7-1-2039_a18: old None new 14 new only
+a2:d_h-1e-7-1-2039_a8: old None new 0 new only
+a2:d_h-1e-7-1-20454_a4: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-20527_a10: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-20527_a2: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-20527_a8: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-20700_a12: old None new 0 new only
+a2:d_h-1e-7-1-20700_a18: old None new 12 new only
+a2:d_h-1e-7-1-20700_a8: old None new 0 new only
+a2:d_h-1e-7-1-2164_a12: old None new 0 new only
+a2:d_h-1e-7-1-2368_g4: old 2633 new 2633 EQUAL
+a2:d_h-1e-7-1-34604_a10: old None new 0 new only
+a2:d_h-1e-7-1-34604_a16: old None new 8 new only
+a2:d_h-1e-7-1-34604_a6: old None new 0 new only
+a2:d_h-1e-7-1-34633_a10: old None new 0 new only
+a2:d_h-1e-7-1-34633_a16: old None new 8 new only
+a2:d_h-1e-7-1-34633_a22: old None new 8 new only
+a2:d_h-1e-7-1-34812_g5: old 1903 new 1903 EQUAL
+a2:d_h-1e-7-1-35127_a13: old 8 new 8 EQUAL
+a2:d_h-1e-7-1-35127_a19: old 8 new 8 EQUAL
+a2:d_h-1e-7-1-35127_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-35251_a12: old None new 0 new only
+a2:d_h-1e-7-1-35251_a18: old None new 0 new only
+a2:d_h-1e-7-1-35251_a8: old None new 0 new only
+a2:d_h-1e-7-1-35327_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-35327_a17: old 11 new 11 EQUAL
+a2:d_h-1e-7-1-35327_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-35390_a10: old None new 0 new only
+a2:d_h-1e-7-1-35390_a16: old None new 1 new only
+a2:d_h-1e-7-1-35390_a6: old None new 0 new only
+a2:d_h-1e-7-1-35404_a12: old None new 0 new only
+a2:d_h-1e-7-1-35404_a18: old None new 15 new only
+a2:d_h-1e-7-1-35404_a8: old None new 0 new only
+a2:d_h-1e-7-1-35445_a13: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-35445_a19: old 15 new 15 EQUAL
+a2:d_h-1e-7-1-35445_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-35461_a15: old 6 new 6 EQUAL
+a2:d_h-1e-7-1-35461_a5: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-35508_a10: old None new 0 new only
+a2:d_h-1e-7-1-35508_a16: old None new 6 new only
+a2:d_h-1e-7-1-35508_a6: old None new 0 new only
+a2:d_h-1e-7-1-37671_a20: old None new 8 new only
+a2:d_h-1e-7-1-38741_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-38741_a17: old 6 new 6 EQUAL
+a2:d_h-1e-7-1-38741_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-1-38840_a20: old None new 8 new only
+a2:d_h-1e-7-2-1302_a12: old None new 0 new only
+a2:d_h-1e-7-2-1302_a18: old None new 11 new only
+a2:d_h-1e-7-2-1302_a8: old None new 0 new only
+a2:d_h-1e-7-2-1359_a13: old 8 new 8 EQUAL
+a2:d_h-1e-7-2-1359_a19: old 8 new 8 EQUAL
+a2:d_h-1e-7-2-1359_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-13664_g1: old 711 new 711 EQUAL
+a2:d_h-1e-7-2-14012_a10: old None new 0 new only
+a2:d_h-1e-7-2-14012_a16: old None new 14 new only
+a2:d_h-1e-7-2-14012_a22: old None new 14 new only
+a2:d_h-1e-7-2-1435_a10: old None new 0 new only
+a2:d_h-1e-7-2-1435_a16: old None new 14 new only
+a2:d_h-1e-7-2-1435_a22: old None new 14 new only
+a2:d_h-1e-7-2-1472_a12: old None new 0 new only
+a2:d_h-1e-7-2-1472_a18: old None new 8 new only
+a2:d_h-1e-7-2-1472_a8: old None new 0 new only
+a2:d_h-1e-7-2-1520_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-1520_a17: old 8 new 8 EQUAL
+a2:d_h-1e-7-2-1520_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-1565_a12: old None new 0 new only
+a2:d_h-1e-7-2-1565_a18: old None new 12 new only
+a2:d_h-1e-7-2-1565_a8: old None new 0 new only
+a2:d_h-1e-7-2-1600_a10: old None new 0 new only
+a2:d_h-1e-7-2-1650_a14: old None new 0 new only
+a2:d_h-1e-7-2-1650_a20: old None new 8 new only
+a2:d_h-1e-7-2-1701_a17: old 8 new 8 EQUAL
+a2:d_h-1e-7-2-2097_a15: old 8 new 8 EQUAL
+a2:d_h-1e-7-2-2097_a21: old 8 new 8 EQUAL
+a2:d_h-1e-7-2-21466_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-21466_a17: old 10 new 10 EQUAL
+a2:d_h-1e-7-2-21466_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-21604_a10: old None new 0 new only
+a2:d_h-1e-7-2-21604_a16: old None new 8 new only
+a2:d_h-1e-7-2-21604_a6: old None new 0 new only
+a2:d_h-1e-7-2-21659_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-21659_a17: old 8 new 8 EQUAL
+a2:d_h-1e-7-2-21659_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-21661_a13: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-21661_a19: old 11 new 11 EQUAL
+a2:d_h-1e-7-2-21661_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-21757_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-21757_a17: old 1 new 1 EQUAL
+a2:d_h-1e-7-2-21757_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-21799_g1: old 611 new 611 EQUAL
+a2:d_h-1e-7-2-21805_a15: old 14 new 14 EQUAL
+a2:d_h-1e-7-2-21805_a21: old 14 new 14 EQUAL
+a2:d_h-1e-7-2-21893_a10: old None new 0 new only
+a2:d_h-1e-7-2-21893_a16: old None new 8 new only
+a2:d_h-1e-7-2-21893_a6: old None new 0 new only
+a2:d_h-1e-7-2-21957_g5: old 341 new 341 EQUAL
+a2:d_h-1e-7-2-21989_a12: old None new 0 new only
+a2:d_h-1e-7-2-21989_a18: old None new 6 new only
+a2:d_h-1e-7-2-21989_a8: old None new 0 new only
+a2:d_h-1e-7-2-2330_a14: old None new 0 new only
+a2:d_h-1e-7-2-2330_a20: old None new 11 new only
+a2:d_h-1e-7-2-2335_g3: old 2359 new 2359 EQUAL
+a2:d_h-1e-7-2-33227_a12: old 1 new 1 EQUAL
+a2:d_h-1e-7-2-33227_a4: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-33275_a10: old 1 new 1 EQUAL
+a2:d_h-1e-7-2-33338_a14: old None new 0 new only
+a2:d_h-1e-7-2-33338_a20: old None new 12 new only
+a2:d_h-1e-7-2-33425_a10: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-33425_a16: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-33425_a6: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-34476_g1: old 1741 new 1741 EQUAL
+a2:d_h-1e-7-2-34574_a13: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-34574_a19: old 11 new 11 EQUAL
+a2:d_h-1e-7-2-34574_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-34788_a13: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-34874_a13: old 8 new 8 EQUAL
+a2:d_h-1e-7-2-34874_a19: old 8 new 8 EQUAL
+a2:d_h-1e-7-2-34874_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-34898_a13: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-34898_a19: old 14 new 14 EQUAL
+a2:d_h-1e-7-2-34898_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-36958_g1: old 1447 new 1447 EQUAL
+a2:d_h-1e-7-2-37724_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-2-39041_a12: old None new 0 new only
+a2:d_h-1e-7-2-39041_a18: old None new 12 new only
+a2:d_h-1e-7-2-39041_a8: old None new 0 new only
+a2:d_h-1e-7-3-1024_a12: old None new 0 new only
+a2:d_h-1e-7-3-1024_a18: old None new 6 new only
+a2:d_h-1e-7-3-1024_a8: old None new 0 new only
+a2:d_h-1e-7-3-1180_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-1180_a17: old 8 new 8 EQUAL
+a2:d_h-1e-7-3-1180_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-1184_a13: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-1184_a19: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-1184_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-1237_g2: old 923 new 923 EQUAL
+a2:d_h-1e-7-3-1246_a15: old 11 new 11 EQUAL
+a2:d_h-1e-7-3-1246_a21: old 11 new 11 EQUAL
+a2:d_h-1e-7-3-1275_a8: old None new 0 new only
+a2:d_h-1e-7-3-13493_a13: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-13493_a19: old 10 new 10 EQUAL
+a2:d_h-1e-7-3-13493_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-13829_g2: old 2075 new 2075 EQUAL
+a2:d_h-1e-7-3-14493_a13: old 8 new 8 EQUAL
+a2:d_h-1e-7-3-14493_a19: old 8 new 8 EQUAL
+a2:d_h-1e-7-3-14493_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-1920_a12: old None new 0 new only
+a2:d_h-1e-7-3-1920_a18: old None new 3 new only
+a2:d_h-1e-7-3-1920_a8: old None new 0 new only
+a2:d_h-1e-7-3-2326_a12: old None new 0 new only
+a2:d_h-1e-7-3-2326_a18: old None new 8 new only
+a2:d_h-1e-7-3-2326_a8: old None new 0 new only
+a2:d_h-1e-7-3-34125_a19: old 8 new 8 EQUAL
+a2:d_h-1e-7-3-34134_a14: old None new 1 new only
+a2:d_h-1e-7-3-34134_a20: old None new 1 new only
+a2:d_h-1e-7-3-34174_g1: old 1313 new 1313 EQUAL
+a2:d_h-1e-7-3-34186_a12: old None new 0 new only
+a2:d_h-1e-7-3-34186_a18: old None new 11 new only
+a2:d_h-1e-7-3-34186_a8: old None new 0 new only
+a2:d_h-1e-7-3-34257_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-34257_a17: old 3 new 3 EQUAL
+a2:d_h-1e-7-3-34257_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-34414_g0: old 1411 new 1411 EQUAL
+a2:d_h-1e-7-3-34739_a12: old None new 0 new only
+a2:d_h-1e-7-3-34739_a18: old None new 3 new only
+a2:d_h-1e-7-3-34739_a8: old None new 0 new only
+a2:d_h-1e-7-3-34857_a14: old None new 8 new only
+a2:d_h-1e-7-3-34857_a20: old None new 8 new only
+a2:d_h-1e-7-3-34924_a10: old None new 0 new only
+a2:d_h-1e-7-3-34924_a16: old None new 0 new only
+a2:d_h-1e-7-3-34924_a6: old None new 0 new only
+a2:d_h-1e-7-3-34952_a10: old None new 0 new only
+a2:d_h-1e-7-3-34952_a16: old None new 1 new only
+a2:d_h-1e-7-3-34952_a6: old None new 0 new only
+a2:d_h-1e-7-3-34968_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-34968_a17: old 3 new 3 EQUAL
+a2:d_h-1e-7-3-34968_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-35041_g4: old 2733 new 2733 EQUAL
+a2:d_h-1e-7-3-35978_a14: old None new 6 new only
+a2:d_h-1e-7-3-35978_a20: old None new 6 new only
+a2:d_h-1e-7-3-35985_a20: old None new 8 new only
+a2:d_h-1e-7-3-37359_a10: old None new 0 new only
+a2:d_h-1e-7-3-37359_a16: old None new 8 new only
+a2:d_h-1e-7-3-37359_a6: old None new 0 new only
+a2:d_h-1e-7-3-38435_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-38435_a17: old 6 new 6 EQUAL
+a2:d_h-1e-7-3-38435_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-38439_a13: old 8 new 8 EQUAL
+a2:d_h-1e-7-3-38439_a19: old 8 new 8 EQUAL
+a2:d_h-1e-7-3-38439_a9: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-38797_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-38797_a17: old 7 new 7 EQUAL
+a2:d_h-1e-7-3-38797_a7: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-39138_g0: old 1097 new 1097 EQUAL
+a2:d_h-1e-7-3-727_a2: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-764_a5: old None new 0 new only
+a2:d_h-1e-7-3-890_a12: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-906_a15: old None new 0 new only
+a2:d_h-1e-7-3-906_a5: old None new 0 new only
+a2:d_h-1e-7-3-923_a11: old 0 new 0 EQUAL
+a2:d_h-1e-7-3-923_a17: old 3 new 3 EQUAL
+a2:d_h-1e-7-3-923_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-10494_a3: old None new 0 new only
+a2:d_h-1e-8-0-10558_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-10558_a17: old 8 new 8 EQUAL
+a2:d_h-1e-8-0-10558_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-12581_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-12581_a17: old 3 new 3 EQUAL
+a2:d_h-1e-8-0-12581_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-12625_a12: old None new 0 new only
+a2:d_h-1e-8-0-12625_a18: old None new 9 new only
+a2:d_h-1e-8-0-12625_a8: old None new 0 new only
+a2:d_h-1e-8-0-12647_g5: old 1091 new 1091 EQUAL
+a2:d_h-1e-8-0-12661_a12: old None new 0 new only
+a2:d_h-1e-8-0-12661_a18: old None new 0 new only
+a2:d_h-1e-8-0-12661_a8: old None new 0 new only
+a2:d_h-1e-8-0-12710_g1: old 99 new 99 EQUAL
+a2:d_h-1e-8-0-12747_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-12747_a19: old 11 new 11 EQUAL
+a2:d_h-1e-8-0-12747_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-12851_a20: old None new 3 new only
+a2:d_h-1e-8-0-12921_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-12921_a17: old 6 new 6 EQUAL
+a2:d_h-1e-8-0-12921_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-12936_a12: old None new 0 new only
+a2:d_h-1e-8-0-12936_a18: old None new 6 new only
+a2:d_h-1e-8-0-12936_a8: old None new 0 new only
+a2:d_h-1e-8-0-12980_a12: old None new 0 new only
+a2:d_h-1e-8-0-12980_a18: old None new 15 new only
+a2:d_h-1e-8-0-12980_a8: old None new 0 new only
+a2:d_h-1e-8-0-13761_a14: old None new 8 new only
+a2:d_h-1e-8-0-13761_a20: old None new 8 new only
+a2:d_h-1e-8-0-14127_a10: old None new 0 new only
+a2:d_h-1e-8-0-14127_a16: old None new 6 new only
+a2:d_h-1e-8-0-14127_a6: old None new 0 new only
+a2:d_h-1e-8-0-14128_a12: old None new 0 new only
+a2:d_h-1e-8-0-14128_a18: old None new 11 new only
+a2:d_h-1e-8-0-14128_a8: old None new 0 new only
+a2:d_h-1e-8-0-14389_a12: old None new 0 new only
+a2:d_h-1e-8-0-14389_a18: old None new 3 new only
+a2:d_h-1e-8-0-14389_a8: old None new 0 new only
+a2:d_h-1e-8-0-1894_a10: old None new 0 new only
+a2:d_h-1e-8-0-1894_a16: old None new 9 new only
+a2:d_h-1e-8-0-1894_a6: old None new 0 new only
+a2:d_h-1e-8-0-1951_g1: old 1699 new 1699 EQUAL
+a2:d_h-1e-8-0-2071_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-2071_a17: old 6 new 6 EQUAL
+a2:d_h-1e-8-0-2071_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-2239_g1: old 2297 new 2297 EQUAL
+a2:d_h-1e-8-0-2281_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-33603_a10: old None new 0 new only
+a2:d_h-1e-8-0-33603_a16: old None new 9 new only
+a2:d_h-1e-8-0-33603_a22: old None new 9 new only
+a2:d_h-1e-8-0-33654_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-33654_a17: old 7 new 7 EQUAL
+a2:d_h-1e-8-0-33654_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-33798_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-33798_a17: old 6 new 6 EQUAL
+a2:d_h-1e-8-0-33798_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-33882_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-33882_a17: old 14 new 14 EQUAL
+a2:d_h-1e-8-0-33882_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-33997_a19: old 9 new 9 EQUAL
+a2:d_h-1e-8-0-34010_a14: old None new 0 new only
+a2:d_h-1e-8-0-34010_a20: old None new 9 new only
+a2:d_h-1e-8-0-34031_a10: old None new 0 new only
+a2:d_h-1e-8-0-34034_a15: old 3 new 3 EQUAL
+a2:d_h-1e-8-0-34034_a5: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-34041_a10: old None new 0 new only
+a2:d_h-1e-8-0-34041_a16: old None new 6 new only
+a2:d_h-1e-8-0-34041_a6: old None new 0 new only
+a2:d_h-1e-8-0-34047_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-34047_a17: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-34047_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-35103_a12: old None new 0 new only
+a2:d_h-1e-8-0-35103_a18: old None new 0 new only
+a2:d_h-1e-8-0-35103_a8: old None new 0 new only
+a2:d_h-1e-8-0-37217_a19: old 9 new 9 EQUAL
+a2:d_h-1e-8-0-38941_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-38943_a15: old 0 new 0 EQUAL
+a2:d_h-1e-8-0-38943_a5: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-10750_g2: old 621 new 621 EQUAL
+a2:d_h-1e-8-1-10776_a15: old 6 new 6 EQUAL
+a2:d_h-1e-8-1-10776_a5: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-10782_a10: old None new 0 new only
+a2:d_h-1e-8-1-10782_a16: old None new 4 new only
+a2:d_h-1e-8-1-10782_a6: old None new 0 new only
+a2:d_h-1e-8-1-10802_g4: old 227 new 227 EQUAL
+a2:d_h-1e-8-1-11011_a10: old None new 0 new only
+a2:d_h-1e-8-1-11011_a16: old None new 0 new only
+a2:d_h-1e-8-1-11011_a6: old None new 0 new only
+a2:d_h-1e-8-1-11097_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-11097_a17: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-11097_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-11144_a12: old None new 0 new only
+a2:d_h-1e-8-1-11144_a18: old None new 9 new only
+a2:d_h-1e-8-1-11144_a8: old None new 0 new only
+a2:d_h-1e-8-1-11240_g3: old 595 new 595 EQUAL
+a2:d_h-1e-8-1-11250_a15: old 3 new 3 EQUAL
+a2:d_h-1e-8-1-11250_a5: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-14044_a20: old None new 8 new only
+a2:d_h-1e-8-1-14241_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-14241_a19: old 14 new 14 EQUAL
+a2:d_h-1e-8-1-14241_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-14244_a15: old 6 new 6 EQUAL
+a2:d_h-1e-8-1-14244_a5: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-14573_a10: old None new 0 new only
+a2:d_h-1e-8-1-1733_a14: old None new 1 new only
+a2:d_h-1e-8-1-1733_a20: old None new 1 new only
+a2:d_h-1e-8-1-1750_g1: old 1507 new 1507 EQUAL
+a2:d_h-1e-8-1-20386_a12: old 3 new 3 EQUAL
+a2:d_h-1e-8-1-20386_a2: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-20386_a8: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-2039_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-2039_a19: old 14 new 14 EQUAL
+a2:d_h-1e-8-1-2039_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-20454_a5: old None new 0 new only
+a2:d_h-1e-8-1-20527_a11: old None new 0 new only
+a2:d_h-1e-8-1-20527_a3: old None new 0 new only
+a2:d_h-1e-8-1-20527_a9: old None new 0 new only
+a2:d_h-1e-8-1-20700_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-20700_a19: old 12 new 12 EQUAL
+a2:d_h-1e-8-1-20700_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-2204_a10: old None new 0 new only
+a2:d_h-1e-8-1-34499_g3: old 1329 new 1329 EQUAL
+a2:d_h-1e-8-1-34604_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-34604_a17: old 8 new 8 EQUAL
+a2:d_h-1e-8-1-34604_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-34633_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-34633_a17: old 8 new 8 EQUAL
+a2:d_h-1e-8-1-34633_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35048_g1: old 2685 new 2685 EQUAL
+a2:d_h-1e-8-1-35127_a14: old None new 8 new only
+a2:d_h-1e-8-1-35127_a20: old None new 8 new only
+a2:d_h-1e-8-1-35135_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35251_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35251_a19: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35251_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35327_a12: old None new 0 new only
+a2:d_h-1e-8-1-35327_a18: old None new 11 new only
+a2:d_h-1e-8-1-35327_a8: old None new 0 new only
+a2:d_h-1e-8-1-35390_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35390_a17: old 1 new 1 EQUAL
+a2:d_h-1e-8-1-35390_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35404_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35404_a19: old 15 new 15 EQUAL
+a2:d_h-1e-8-1-35404_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35445_a14: old None new 0 new only
+a2:d_h-1e-8-1-35445_a20: old None new 15 new only
+a2:d_h-1e-8-1-35461_a10: old None new 0 new only
+a2:d_h-1e-8-1-35461_a16: old None new 6 new only
+a2:d_h-1e-8-1-35461_a6: old None new 0 new only
+a2:d_h-1e-8-1-35508_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-35508_a17: old 6 new 6 EQUAL
+a2:d_h-1e-8-1-35508_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-1-37821_a19: old 14 new 14 EQUAL
+a2:d_h-1e-8-1-38741_a12: old None new 0 new only
+a2:d_h-1e-8-1-38741_a18: old None new 6 new only
+a2:d_h-1e-8-1-38741_a8: old None new 0 new only
+a2:d_h-1e-8-1-38841_g6: old 1733 new 1733 EQUAL
+a2:d_h-1e-8-2-1302_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-1302_a19: old 11 new 11 EQUAL
+a2:d_h-1e-8-2-1302_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-1359_a14: old None new 8 new only
+a2:d_h-1e-8-2-1359_a20: old None new 8 new only
+a2:d_h-1e-8-2-13626_a15: old 9 new 9 EQUAL
+a2:d_h-1e-8-2-13674_g4: old 1667 new 1667 EQUAL
+a2:d_h-1e-8-2-14012_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-14012_a17: old 14 new 14 EQUAL
+a2:d_h-1e-8-2-14012_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-1435_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-1435_a17: old 14 new 14 EQUAL
+a2:d_h-1e-8-2-1435_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-1472_a13: old 8 new 8 EQUAL
+a2:d_h-1e-8-2-1472_a19: old 8 new 8 EQUAL
+a2:d_h-1e-8-2-1472_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-1520_a12: old None new 0 new only
+a2:d_h-1e-8-2-1520_a18: old None new 8 new only
+a2:d_h-1e-8-2-1520_a8: old None new 0 new only
+a2:d_h-1e-8-2-1565_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-1565_a19: old 12 new 12 EQUAL
+a2:d_h-1e-8-2-1565_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-1638_g2: old 213 new 213 EQUAL
+a2:d_h-1e-8-2-1650_a15: old 8 new 8 EQUAL
+a2:d_h-1e-8-2-1650_a21: old 8 new 8 EQUAL
+a2:d_h-1e-8-2-2097_a10: old None new 0 new only
+a2:d_h-1e-8-2-2097_a16: old None new 8 new only
+a2:d_h-1e-8-2-2097_a22: old None new 8 new only
+a2:d_h-1e-8-2-21466_a12: old None new 0 new only
+a2:d_h-1e-8-2-21466_a18: old None new 10 new only
+a2:d_h-1e-8-2-21466_a8: old None new 0 new only
+a2:d_h-1e-8-2-21604_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-21604_a17: old 8 new 8 EQUAL
+a2:d_h-1e-8-2-21604_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-21659_a12: old None new 0 new only
+a2:d_h-1e-8-2-21659_a18: old None new 8 new only
+a2:d_h-1e-8-2-21659_a8: old None new 0 new only
+a2:d_h-1e-8-2-21661_a14: old None new 0 new only
+a2:d_h-1e-8-2-21661_a20: old None new 11 new only
+a2:d_h-1e-8-2-21676_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-21757_a12: old None new 0 new only
+a2:d_h-1e-8-2-21757_a18: old None new 1 new only
+a2:d_h-1e-8-2-21757_a8: old None new 0 new only
+a2:d_h-1e-8-2-21805_a10: old None new 0 new only
+a2:d_h-1e-8-2-21805_a16: old None new 14 new only
+a2:d_h-1e-8-2-21805_a22: old None new 14 new only
+a2:d_h-1e-8-2-21893_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-21893_a17: old 8 new 8 EQUAL
+a2:d_h-1e-8-2-21893_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-21963_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-21989_a13: old 6 new 6 EQUAL
+a2:d_h-1e-8-2-21989_a19: old 6 new 6 EQUAL
+a2:d_h-1e-8-2-21989_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-2330_a15: old 11 new 11 EQUAL
+a2:d_h-1e-8-2-2330_a21: old 11 new 11 EQUAL
+a2:d_h-1e-8-2-33204_g1: old 117 new 117 EQUAL
+a2:d_h-1e-8-2-33227_a13: old None new 1 new only
+a2:d_h-1e-8-2-33227_a5: old None new 0 new only
+a2:d_h-1e-8-2-33326_g0: old 257 new 257 EQUAL
+a2:d_h-1e-8-2-33338_a15: old 12 new 12 EQUAL
+a2:d_h-1e-8-2-33338_a21: old 12 new 12 EQUAL
+a2:d_h-1e-8-2-33425_a11: old None new 0 new only
+a2:d_h-1e-8-2-33425_a17: old None new 0 new only
+a2:d_h-1e-8-2-33425_a7: old None new 0 new only
+a2:d_h-1e-8-2-34559_g1: old 1495 new 1495 EQUAL
+a2:d_h-1e-8-2-34574_a14: old None new 0 new only
+a2:d_h-1e-8-2-34574_a20: old None new 11 new only
+a2:d_h-1e-8-2-34576_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-34837_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-34874_a14: old None new 8 new only
+a2:d_h-1e-8-2-34874_a20: old None new 8 new only
+a2:d_h-1e-8-2-34880_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-34898_a14: old None new 0 new only
+a2:d_h-1e-8-2-34898_a20: old None new 14 new only
+a2:d_h-1e-8-2-34899_g1: old 2445 new 2445 EQUAL
+a2:d_h-1e-8-2-36967_a18: old None new 3 new only
+a2:d_h-1e-8-2-37926_g1: old 1811 new 1811 EQUAL
+a2:d_h-1e-8-2-39041_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-2-39041_a19: old 12 new 12 EQUAL
+a2:d_h-1e-8-2-39041_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-1024_a13: old 6 new 6 EQUAL
+a2:d_h-1e-8-3-1024_a19: old 6 new 6 EQUAL
+a2:d_h-1e-8-3-1024_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-1180_a12: old None new 0 new only
+a2:d_h-1e-8-3-1180_a18: old None new 8 new only
+a2:d_h-1e-8-3-1180_a8: old None new 0 new only
+a2:d_h-1e-8-3-1184_a14: old None new 0 new only
+a2:d_h-1e-8-3-1184_a20: old None new 0 new only
+a2:d_h-1e-8-3-1188_g2: old 313 new 313 EQUAL
+a2:d_h-1e-8-3-1246_a10: old None new 0 new only
+a2:d_h-1e-8-3-1246_a16: old None new 11 new only
+a2:d_h-1e-8-3-1246_a22: old None new 11 new only
+a2:d_h-1e-8-3-13482_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-13493_a14: old None new 0 new only
+a2:d_h-1e-8-3-13493_a20: old None new 10 new only
+a2:d_h-1e-8-3-13499_g0: old 799 new 799 EQUAL
+a2:d_h-1e-8-3-13839_g0: old 1097 new 1097 EQUAL
+a2:d_h-1e-8-3-14493_a14: old None new 8 new only
+a2:d_h-1e-8-3-14493_a20: old None new 8 new only
+a2:d_h-1e-8-3-14504_g4: old 2045 new 2045 EQUAL
+a2:d_h-1e-8-3-1920_a13: old 3 new 3 EQUAL
+a2:d_h-1e-8-3-1920_a19: old 3 new 3 EQUAL
+a2:d_h-1e-8-3-1920_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-2326_a13: old 8 new 8 EQUAL
+a2:d_h-1e-8-3-2326_a19: old 8 new 8 EQUAL
+a2:d_h-1e-8-3-2326_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34130_g0: old 799 new 799 EQUAL
+a2:d_h-1e-8-3-34134_a15: old 1 new 1 EQUAL
+a2:d_h-1e-8-3-34134_a5: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34175_g0: old 799 new 799 EQUAL
+a2:d_h-1e-8-3-34186_a13: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34186_a19: old 11 new 11 EQUAL
+a2:d_h-1e-8-3-34186_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34257_a12: old None new 0 new only
+a2:d_h-1e-8-3-34257_a18: old None new 3 new only
+a2:d_h-1e-8-3-34257_a8: old None new 0 new only
+a2:d_h-1e-8-3-34441_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34739_a13: old 3 new 3 EQUAL
+a2:d_h-1e-8-3-34739_a19: old 3 new 3 EQUAL
+a2:d_h-1e-8-3-34739_a9: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34857_a15: old 8 new 8 EQUAL
+a2:d_h-1e-8-3-34857_a5: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34924_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34924_a17: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34924_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34952_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34952_a17: old 1 new 1 EQUAL
+a2:d_h-1e-8-3-34952_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-34968_a12: old None new 0 new only
+a2:d_h-1e-8-3-34968_a18: old None new 3 new only
+a2:d_h-1e-8-3-34968_a8: old None new 0 new only
+a2:d_h-1e-8-3-35043_g4: old 2107 new 2107 EQUAL
+a2:d_h-1e-8-3-35978_a15: old 6 new 6 EQUAL
+a2:d_h-1e-8-3-35978_a5: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-35995_a21: old 10 new 10 EQUAL
+a2:d_h-1e-8-3-37359_a11: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-37359_a17: old 8 new 8 EQUAL
+a2:d_h-1e-8-3-37359_a7: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-38435_a12: old None new 0 new only
+a2:d_h-1e-8-3-38435_a18: old None new 6 new only
+a2:d_h-1e-8-3-38435_a8: old None new 0 new only
+a2:d_h-1e-8-3-38439_a14: old None new 8 new only
+a2:d_h-1e-8-3-38439_a20: old None new 8 new only
+a2:d_h-1e-8-3-38444_a20: old None new 0 new only
+a2:d_h-1e-8-3-38797_a12: old None new 0 new only
+a2:d_h-1e-8-3-38797_a18: old None new 7 new only
+a2:d_h-1e-8-3-38797_a8: old None new 0 new only
+a2:d_h-1e-8-3-39139_g0: old 997 new 997 EQUAL
+a2:d_h-1e-8-3-727_a3: old None new 0 new only
+a2:d_h-1e-8-3-769_a6: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-906_a10: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-906_a16: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-906_a6: old 0 new 0 EQUAL
+a2:d_h-1e-8-3-923_a12: old None new 0 new only
+a2:d_h-1e-8-3-923_a18: old None new 3 new only
+a2:d_h-1e-8-3-923_a8: old None new 0 new only
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k3_1.json#34: old 1543 new 1543 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k3_1.json#44: old 1421 new 1421 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-7-k1_301.json#45: old 1649 new 1649 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k3_1.json#0: old 153 new 153 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-7-k1_301.json#38: old 1653 new 1653 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k2_302.json#1: old 397 new 397 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k2_302.json#0: old 79 new 79 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k1_102.json#1: old 2129 new 2129 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-7-k2_302.json#2: old 1965 new 1965 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-7-k2_2.json#56: old 2107 new 2107 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-7-k2_2.json#5: old 307 new 307 EQUAL
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k2_302.json#67: old 1913 new 1913 EQUAL
+716 calls; 0 differ where the old reader read
+# ----
+# end 2026-12-01T11:38:30Z
+# exit 0

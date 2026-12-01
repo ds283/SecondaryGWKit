@@ -1,0 +1,67 @@
+{
+ "header": {
+  "written": "2026-12-01T11:35:42Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/make_variants_add.py",
+  "script_sha256": "6f49a4910994fc13c081911378008c985ce43d0e94a937d6a3aec2fe7bd8665a",
+  "tree_head": "6afe63f65d16a241f30279250678a398c9642ac7",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/variants_08/levin_quadrature_VKDV.py": "3c4bd526b85dfc0ca2354dd23f6aa07afb8822898ceb237348257818be379cad",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/variants_08/levin_quadrature_VKD.py": "024654ec9fb9fe1dd7e479f15c1417468f85ec53cc88d6e3e70dba1c66677fc9",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/variants_08.json": "e3f577b85d59daa379cf912dd90e664c34add145c9bec9f3087e7d5deca6f177"
+  },
+  "inputs_named": {}
+ },
+ "base": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/variants_08/levin_quadrature_VKDV.py",
+ "base_sha256": "3c4bd526b85dfc0ca2354dd23f6aa07afb8822898ceb237348257818be379cad",
+ "variants": {
+  "VKD": {
+   "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/variants_08/levin_quadrature_VKD.py",
+   "sha256": "024654ec9fb9fe1dd7e479f15c1417468f85ec53cc88d6e3e70dba1c66677fc9",
+   "signal": "K",
+   "action": "D",
+   "min_knots": 1,
+   "value_min_knots": null,
+   "from": "Part A"
+  },
+  "VKDV": {
+   "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/variants_08/levin_quadrature_VKDV.py",
+   "sha256": "3c4bd526b85dfc0ca2354dd23f6aa07afb8822898ceb237348257818be379cad",
+   "signal": "K",
+   "action": "DV",
+   "min_knots": 1,
+   "value_min_knots": 1,
+   "from": "Part A"
+  },
+  "VKDH5": {
+   "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/variants_add/levin_quadrature_VKDH5.py",
+   "sha256": "77b9b11347626eefb6f5639d27e7fd55d5809ca86bbdd512221a8e5026d667a6",
+   "signal": "K",
+   "action": "DV",
+   "min_knots": 1,
+   "value_min_knots": 5,
+   "from": "addendum"
+  },
+  "VKDH20": {
+   "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/variants_add/levin_quadrature_VKDH20.py",
+   "sha256": "d482622bf6ff4eecde6639b7eff9b23b656574c3b4012ceb3fa077c95e0275d5",
+   "signal": "K",
+   "action": "DV",
+   "min_knots": 1,
+   "value_min_knots": 20,
+   "from": "addendum"
+  },
+  "VKDH60": {
+   "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/variants_add/levin_quadrature_VKDH60.py",
+   "sha256": "648c8cc9a3fac960fd57b2c4e1184ef3ec99ca98ca9a8d978736dc3f7005caf3",
+   "signal": "K",
+   "action": "DV",
+   "min_knots": 1,
+   "value_min_knots": 60,
+   "from": "addendum"
+  }
+ }
+}

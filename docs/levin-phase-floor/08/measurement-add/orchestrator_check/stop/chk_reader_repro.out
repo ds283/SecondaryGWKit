@@ -1,0 +1,18 @@
+item 2: the reader
+  a2_R_a_R2-17.json: Part A read True; components found [True, False]; mine 6, agent's 6; equal by hex True
+  a2_d_h-1e-7-1-10782_a15.json: Part A read True; components found [True, False]; mine 4, agent's 4; equal by hex True
+  a2_d_h-1e-7-2-1435_a19.json: Part A read True; components found [True, False]; mine 14, agent's 14; equal by hex True
+  a2_d_h-1e-7-3-1246_a15.json: Part A read True; components found [True, False]; mine 11, agent's 11; equal by hex True
+  a2_d_h-1e-8-0-12921_a15.json: Part A read True; components found [True, False]; mine 6, agent's 6; equal by hex True
+  a2_R_a_R2-01.json: Part A read False; components found [False, True]; mine 6, agent's 6; equal by hex True
+  a2_d_h-1e-7-0-34034_a18.json: Part A read False; components found [False, True]; mine 3, agent's 3; equal by hex True
+  a2_d_h-1e-7-1-35508_a20.json: Part A read False; components found [False, True]; mine 6, agent's 6; equal by hex True
+  a2_d_h-1e-7-2-34574_a18.json: Part A read False; components found [False, True]; mine 11, agent's 11; equal by hex True
+  a2_d_h-1e-7-3-38439_a16.json: Part A read False; components found [False, True]; mine 8, agent's 8; equal by hex True
+item 3: reproduction against Part A's records
+  VKD a2_R_c-1e-7-0-13757-5.json: {'replay': True, 'extra_08': True, 'leaves': True, 'n_knots': True, 'knots_supplied': True}
+  VKDV a2_R_c-1e-7-0-13757-5.json: {'replay': True, 'extra_08': True, 'leaves': True, 'n_knots': True, 'knots_supplied': True}
+  VKD cap_h-1e-8-0-33853_g4.json: {'replay': True, 'extra_08': True, 'leaves': True, 'n_knots': True, 'knots_supplied': True}
+  VKDV cap_h-1e-8-0-33853_g4.json: {'replay': True, 'extra_08': True, 'leaves': True, 'n_knots': True, 'knots_supplied': True}
+  VKD a2_R_a_R2-17.json: {'replay': True, 'extra_08': True, 'leaves': True, 'n_knots': True, 'knots_supplied': True}
+  VKDV a2_R_a_R2-17.json: {'replay': True, 'extra_08': True, 'leaves': True, 'n_knots': True, 'knots_supplied': True}

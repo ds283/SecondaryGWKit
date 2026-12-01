@@ -1,0 +1,30 @@
+# 2026-12-01T11:40:11Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py VKDV /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/smoke/replays /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/smoke/sids_smoke.txt 0 1
+a2:R_a_R1-x007-7 VKDV: DIFFERS ['abserr', 'value'] leaves False 8.72 s; reproduces Part A True 
+a2:R_a_R1-x007-8 VKDV: DIFFERS ['abserr', 'value'] leaves False 8.61 s; reproduces Part A True 
+a2:R_a_R1-x015-7 VKDV: DIFFERS ['abserr', 'value'] leaves False 12.83 s; reproduces Part A True 
+a2:R_a_R1-x015-8 VKDV: DIFFERS ['abserr', 'value'] leaves False 12.83 s; reproduces Part A True 
+a2:R_a_R1-x019-7 VKDV: DIFFERS ['abserr', 'value'] leaves False 11.80 s; reproduces Part A True 
+a2:R_a_R1-x019-8 VKDV: DIFFERS ['abserr', 'value'] leaves False 11.61 s; reproduces Part A True 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k0_101.json#20 VKDV: DIFFERS ['value', 'abserr', 'num_regions', 'max_depth'] leaves None 6.20 s; reproduces Part A True 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-8-k0_101.json#14 VKDV: DIFFERS ['value', 'abserr', 'num_regions', 'max_depth'] leaves None 6.53 s; reproduces Part A True 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-7-k0_101.json#35 VKDV: DIFFERS ['value', 'abserr'] leaves None 7.40 s; reproduces Part A True 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-8-k0_101.json#32 VKDV: DIFFERS ['value', 'abserr', 'num_regions'] leaves None 8.60 s; reproduces Part A True 
+a2:d_h-1e-7-0-10494_a0 VKDV: EQUALS RECORD 0.09 s; reproduces Part A True 
+a2:d_h-1e-7-0-33603_a19 VKDV: DIFFERS ['value'] leaves False 0.05 s; reproduces Part A True 
+a2:d_h-1e-7-1-14241_a16 VKDV: DIFFERS ['value'] leaves False 0.39 s; reproduces Part A None 
+a2:d_h-1e-7-1-35461_a9 VKDV: EQUALS RECORD 0.27 s; reproduces Part A True 
+a2:d_h-1e-7-2-21757_a5 VKDV: EQUALS RECORD 0.09 s; reproduces Part A True 
+a2:d_h-1e-7-3-1246_a9 VKDV: EQUALS RECORD 0.14 s; reproduces Part A True 
+a2:d_h-1e-7-3-38439_a17 VKDV: EQUALS RECORD 0.37 s; reproduces Part A True 
+a2:d_h-1e-8-0-14389_a10 VKDV: EQUALS RECORD 0.34 s; reproduces Part A None 
+a2:d_h-1e-8-1-10940_a16 VKDV: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-8-1-35327_a10 VKDV: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-8-2-21466_a10 VKDV: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-2-39041_a17 VKDV: EQUALS RECORD 0.38 s; reproduces Part A True 
+a2:d_h-1e-8-3-34968_a10 VKDV: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-2-1472_a14 VKDV: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-8-3-34952_a17 VKDV: EQUALS RECORD 0.25 s; reproduces Part A True 
+13 of 25 equal their record
+0 fail to reproduce Part A's record
+# exit 0 at 2026-12-01T11:41:52Z

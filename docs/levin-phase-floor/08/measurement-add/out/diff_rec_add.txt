@@ -1,0 +1,12 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/rec08.sh	2026-11-30 12:16:00
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/rec_add.sh	2026-12-01 11:33:06
+@@ -1,7 +1,8 @@
+ #!/bin/sh
+ # levin-phase-floor 08 Part A: run one command from the worktree, its output to out/cmd/NAME.txt, logged in
+ # out/commands.log with its start, end and exit code. Usage: rec08.sh NAME CMD ARGS...
+-O=/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement
++# prompt 08 addendum: copied from Part A's rec08.sh as rec_add.sh; O is the addendum's records directory.
++O=/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add  # prompt 08 addendum
+ name=$1; shift
+ out=$O/out/cmd/$name.txt
+ [ -e "$out" ] && { echo "$out exists" >&2; exit 2; }

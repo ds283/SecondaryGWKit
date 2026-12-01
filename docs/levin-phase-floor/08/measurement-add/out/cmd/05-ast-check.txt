@@ -1,0 +1,8 @@
+# 2026-12-01T11:35:43Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/ast_check_add.py
+VKDH5: diff +3 -2, every added line marked: True; AST with its 3 changes undone equals VKDV's: True; PASS
+VKDH20: diff +3 -2, every added line marked: True; AST with its 3 changes undone equals VKDV's: True; PASS
+VKDH60: diff +3 -2, every added line marked: True; AST with its 3 changes undone equals VKDV's: True; PASS
+VKD: with _VARIANT_08 and _V08_ACTION set to VKDV's, its AST equals VKDV's: True
+ALL PASS
+# exit 0 at 2026-12-01T11:35:43Z

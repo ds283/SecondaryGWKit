@@ -1,0 +1,7 @@
+# 2026-12-01T13:37:18Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/kept_add.py
+# KEPT_ON_MAC_STUDIO: levin-phase-floor 08 Part A'' (every pickle and every file over 2 MB)
+# written 2026-12-01T13:37:19Z on mps026298.phys.susx.ac.uk by /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/kept_add.py (sha256 276f82a0ca2521aef532ce0ceae3daa1602ffabb11ddb857444c0e3c7dce185f)
+# roots: /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add, /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-add-knots-20261201T113824, /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-add-replay-20261201T114203
+# 26008 files, 524373416 bytes in all; 3 listed
+# exit 0 at 2026-12-01T13:37:19Z

@@ -1,0 +1,326 @@
+{
+ "header": {
+  "written": "2026-12-01T13:33:54Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/score_add.py",
+  "script_sha256": "97f134ff051f0557ef6854f759966fd82edfd23ca7d6e340bbb0b2b085e656c7",
+  "tree_head": "6afe63f65d16a241f30279250678a398c9642ac7",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement/out/tables/scores_07d.json": "e3e332d1f7bff669841e15b1e2b53f99cd6c1555f911df5c11e2ee1c2016d421",
+   "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f/docs/levin-phase-floor/07d/refs7/out/scores.json": "ebc3bfc749f371f3a23db6f42b61ce9455bb7e32d260be1ea3f2fefd2ec26f3d",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/refs/rb_refs.json": "3156701ed2acdec108a548ef1508c69533d6847978dcad2ea884d27c129ec90b",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/out/tables/t4_variants.json": "f71b2c020960ec07ff2ac300b284ca875680dc3133088c754cb75f98c1d2d272",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/columns_tables_add.md": "9a63dd89ac5f10fbc2f9040b5ab1d4e492f252eb314d64b765709ca48d52c37c"
+  },
+  "inputs_named": {}
+ },
+ "codes": [
+  "tree",
+  "VKD",
+  "VKDV",
+  "VKDH5",
+  "VKDH20",
+  "VKDH60",
+  "VKD(A)",
+  "VKDV(A)"
+ ],
+ "scored": 493,
+ "own_rule": {
+  "n": 493,
+  "entering": [],
+  "leaving": []
+ },
+ "reproduction": {
+  "VKD": {
+   "equal": 2534,
+   "not compared": 1760
+  },
+  "VKDV": {
+   "equal": 2534,
+   "not compared": 1760
+  }
+ },
+ "repro_bad": [],
+ "table": {
+  "tree": {
+   "honest": 480,
+   "dishonest": 12,
+   "unconverged": 1
+  },
+  "VKD": {
+   "honest": 492,
+   "unconverged": 1
+  },
+  "VKDV": {
+   "honest": 492,
+   "unconverged": 1
+  },
+  "VKDH5": {
+   "honest": 492,
+   "unconverged": 1
+  },
+  "VKDH20": {
+   "honest": 492,
+   "unconverged": 1
+  },
+  "VKDH60": {
+   "honest": 492,
+   "unconverged": 1
+  },
+  "VKD(A)": {
+   "honest": 492,
+   "unconverged": 1
+  },
+  "VKDV(A)": {
+   "honest": 492,
+   "unconverged": 1
+  }
+ },
+ "by_set": {
+  "regression": {
+   "tree": {
+    "honest": 294,
+    "unconverged": 1
+   },
+   "VKD": {
+    "honest": 294,
+    "unconverged": 1
+   },
+   "VKDV": {
+    "honest": 294,
+    "unconverged": 1
+   },
+   "VKDH5": {
+    "honest": 294,
+    "unconverged": 1
+   },
+   "VKDH20": {
+    "honest": 294,
+    "unconverged": 1
+   },
+   "VKDH60": {
+    "honest": 294,
+    "unconverged": 1
+   },
+   "VKD(A)": {
+    "honest": 294,
+    "unconverged": 1
+   },
+   "VKDV(A)": {
+    "honest": 294,
+    "unconverged": 1
+   }
+  },
+  "regression R2-28": {
+   "tree": {
+    "dishonest": 4
+   },
+   "VKD": {
+    "honest": 4
+   },
+   "VKDV": {
+    "honest": 4
+   },
+   "VKDH5": {
+    "honest": 4
+   },
+   "VKDH20": {
+    "honest": 4
+   },
+   "VKDH60": {
+    "honest": 4
+   },
+   "VKD(A)": {
+    "honest": 4
+   },
+   "VKDV(A)": {
+    "honest": 4
+   }
+  },
+  "Rt": {
+   "tree": {
+    "honest": 60
+   },
+   "VKD": {
+    "honest": 60
+   },
+   "VKDV": {
+    "honest": 60
+   },
+   "VKDH5": {
+    "honest": 60
+   },
+   "VKDH20": {
+    "honest": 60
+   },
+   "VKDH60": {
+    "honest": 60
+   },
+   "VKD(A)": {
+    "honest": 60
+   },
+   "VKDV(A)": {
+    "honest": 60
+   }
+  },
+  "Ra": {
+   "tree": {
+    "honest": 60
+   },
+   "VKD": {
+    "honest": 60
+   },
+   "VKDV": {
+    "honest": 60
+   },
+   "VKDH5": {
+    "honest": 60
+   },
+   "VKDH20": {
+    "honest": 60
+   },
+   "VKDH60": {
+    "honest": 60
+   },
+   "VKD(A)": {
+    "honest": 60
+   },
+   "VKDV(A)": {
+    "honest": 60
+   }
+  },
+  "refs7": {
+   "tree": {
+    "honest": 8,
+    "dishonest": 6
+   },
+   "VKD": {
+    "honest": 14
+   },
+   "VKDV": {
+    "honest": 14
+   },
+   "VKDH5": {
+    "honest": 14
+   },
+   "VKDH20": {
+    "honest": 14
+   },
+   "VKDH60": {
+    "honest": 14
+   },
+   "VKD(A)": {
+    "honest": 14
+   },
+   "VKDV(A)": {
+    "honest": 14
+   }
+  },
+  "Rb": {
+   "tree": {
+    "honest": 58,
+    "dishonest": 2
+   },
+   "VKD": {
+    "honest": 60
+   },
+   "VKDV": {
+    "honest": 60
+   },
+   "VKDH5": {
+    "honest": 60
+   },
+   "VKDH20": {
+    "honest": 60
+   },
+   "VKDH60": {
+    "honest": 60
+   },
+   "VKD(A)": {
+    "honest": 60
+   },
+   "VKDV(A)": {
+    "honest": 60
+   }
+  }
+ },
+ "converged_changes": {
+  "VKD": {
+   "lost": 0,
+   "gained": 0
+  },
+  "VKDV": {
+   "lost": 0,
+   "gained": 0
+  },
+  "VKDH5": {
+   "lost": 0,
+   "gained": 0
+  },
+  "VKDH20": {
+   "lost": 0,
+   "gained": 0
+  },
+  "VKDH60": {
+   "lost": 0,
+   "gained": 0
+  },
+  "VKD(A)": {
+   "lost": 0,
+   "gained": 0
+  },
+  "VKDV(A)": {
+   "lost": 0,
+   "gained": 0
+  }
+ },
+ "touched": {
+  "VKD": 812,
+  "VKDV": 1244,
+  "VKDH5": 970,
+  "VKDH20": 812,
+  "VKDH60": 812,
+  "VKD(A)": 770,
+  "VKDV(A)": 968
+ },
+ "qualification": {
+  "VKD": {
+   "qualifies": true,
+   "new_dishonest": [],
+   "carriers_dishonest": []
+  },
+  "VKDV": {
+   "qualifies": true,
+   "new_dishonest": [],
+   "carriers_dishonest": []
+  },
+  "VKDH5": {
+   "qualifies": true,
+   "new_dishonest": [],
+   "carriers_dishonest": []
+  },
+  "VKDH20": {
+   "qualifies": true,
+   "new_dishonest": [],
+   "carriers_dishonest": []
+  },
+  "VKDH60": {
+   "qualifies": true,
+   "new_dishonest": [],
+   "carriers_dishonest": []
+  },
+  "VKD(A)": {
+   "qualifies": true,
+   "new_dishonest": [],
+   "carriers_dishonest": []
+  },
+  "VKDV(A)": {
+   "qualifies": true,
+   "new_dishonest": [],
+   "carriers_dishonest": []
+  }
+ }
+}

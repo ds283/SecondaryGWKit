@@ -1,0 +1,4 @@
+# 2026-12-01T13:34:33Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/protected_add.py compare /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/protected_before.tsv /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/protected_after.tsv
+before 39551, after 39551; added 0, removed 0, changed 0
+# exit 0 at 2026-12-01T13:34:33Z

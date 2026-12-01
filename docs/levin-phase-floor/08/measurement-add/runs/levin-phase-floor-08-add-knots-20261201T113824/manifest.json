@@ -1,0 +1,87 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/run_add.py",
+    "--run-dir",
+    "<run dir>",
+    "--plan",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/plan_add-knots.json"
+  ],
+  "campaign": "levin-phase-floor",
+  "checkpoint": "var/runs/levin-phase-floor-08-add-knots-20261201T113824/checkpoint.jsonl",
+  "created": "2026-12-01T11:38:24+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f",
+  "expected_units": 6,
+  "git_dirty": false,
+  "git_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "heartbeat_means": "Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each command's start and end, and every 60 s by a thread of the driver while its process lives.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "08",
+  "purpose": "levin-phase-floor prompt 08 Part A'' (section 9.2.4 item 1) on the Mac Studio (mps026298; Python 3.13.16), Ray-free, no lock, no store: the knot pass. Every one of Part A's 4,294 replayed calls read by Part A's knot reader and by the extended reader (every analytic component), compared value for value where Part A's read (a difference is a stop), each list recorded with its SHA-256. Worktree SecondaryGWKit-lpf08-6afe63f at 6afe63f6 (code 07d's 2e6fee05). Six parts; about 2 min.",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "levin-phase-floor-08-add-knots-20261201T113824",
+  "scope": "Reads Part A's records (var/levin-phase-floor-08/measurement, read only) and the captures they name; writes only var/levin-phase-floor-08/measurement-add/state/knots/ and out/cmd/add-knots/.",
+  "script": "var/levin-phase-floor-08/measurement-add/scripts/run_add.py",
+  "script_sha256": "f254d0381e58b4f79c0102e7bd4fde40b3a01d00bce40298a4a5ae2e60f2581d",
+  "unit": "commands"
+}

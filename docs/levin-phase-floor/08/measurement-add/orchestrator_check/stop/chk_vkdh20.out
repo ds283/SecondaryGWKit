@@ -1,0 +1,1 @@
+VKDH20 module sha d482622b | mine {'value': '-0x1.654fbb8b39574p-96', 'abserr': '0x1.2fe1f1b98b719p-121', 'converged': True, 'num_regions': 92, 'max_depth': 12} | equal True | num_08 True

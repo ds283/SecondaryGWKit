@@ -1,0 +1,91 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/fn_call_knots_partA.txt	2026-12-01 11:43:07
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/fn_call_knots_add.txt	2026-12-01 11:43:07
+@@ -1,36 +1,65 @@
+-def call_knots(rec, xs0, xs1):
+-    """(edges_all or None, n_tables, note): Part A's v3 reading of the call's knots, unchanged."""
++def _component_closure(fn):  # prompt 08 addendum
++    """(closure dict holding the amplitude objects, how) for one component, or (None, why not)."""
++    if getattr(fn, "__closure__", None) is None:
++        return None, "no closure (constant component)"
++    cl = dict(zip(fn.__code__.co_freevars, [c_.cell_contents for c_ in fn.__closure__]))
++    if "mod_Gk" in cl:
++        return cl, "direct"
++    inner = cl.get("Levin_f")
++    if inner is not None and getattr(inner, "__closure__", None) is not None:
++        cl2 = dict(zip(inner.__code__.co_freevars, [c_.cell_contents for c_ in inner.__closure__]))
++        if "mod_Gk" in cl2:
++            return cl2, "via Levin_f"
++    return None, f"closure without the amplitudes ({sorted(cl)})"
++
++
++def call_knots_add(rec, xs0, xs1):
++    """(edges_all or None, n_tables, note, components): Part A's reading of the call's knots, on every component."""
+     from tools.filon_reference import production_edges
+ 
+     f = rec["f"]
+     th = rec["theta"]
+     try:
+         edges_all, n_tables = production_edges(rec)
+-        return edges_all, n_tables, None
++        return edges_all, n_tables, None, None  # prompt 08 addendum: no per-component reading on a group call
+     except Exception as e:  # noqa: BLE001
+         edges_all, n_tables, edges_err = None, None, repr(e)[:300]
++    components = []  # prompt 08 addendum
+     try:
+         grp = th["theta"].__self__
+-        cl0 = dict(zip(f[0].__code__.co_freevars, [c_.cell_contents for c_ in f[0].__closure__]))
+-        objs = list(zip(grp.phases, grp.coefficients)) + [
+-            (cl0["mod_Gk"], cl0["k"].k), (cl0["mod_Tk"], cl0["q"].k * cl0["cs"]), (cl0["mod_Tk"], cl0["r"].k * cl0["cs"])]
+-        ks, n_t = [], 0
+         lo_, hi_ = min(xs0, xs1), max(xs0, xs1)
+-        for o, c_ in objs:
+-            co_ = o._corrections
+-            xst = co_.x_star
+-            if xst > 0:
+-                ks.append(math.log(xst / c_))
+-            reached = co_.near is not None and c_ * math.exp(lo_) < xst
+-            if reached:
+-                n_t += 1
+-                for interp in (co_._r_interp, co_._ell_interp):
+-                    if interp is not None:
+-                        ks.extend(float(B) - math.log(c_) for B in np.asarray(interp.breakpoints).ravel())
+-        edges_all = sorted(set([lo_, hi_] + [k_ for k_ in ks if lo_ < k_ < hi_]))
++        all_ks, n_ts = [], []  # prompt 08 addendum
++        for i_, fn_ in enumerate(f):  # prompt 08 addendum: every component
++            cl0, how_ = _component_closure(fn_)  # prompt 08 addendum
++            if cl0 is None:  # prompt 08 addendum
++                components.append({"component": i_, "how": how_, "knots": None, "n_tables": None})
++                continue
++            objs = list(zip(grp.phases, grp.coefficients)) + [
++                (cl0["mod_Gk"], cl0["k"].k), (cl0["mod_Tk"], cl0["q"].k * cl0["cs"]),
++                (cl0["mod_Tk"], cl0["r"].k * cl0["cs"])]
++            ks, n_t = [], 0
++            for o, c_ in objs:
++                co_ = o._corrections
++                xst = co_.x_star
++                if xst > 0:
++                    ks.append(math.log(xst / c_))
++                reached = co_.near is not None and c_ * math.exp(lo_) < xst
++                if reached:
++                    n_t += 1
++                    for interp in (co_._r_interp, co_._ell_interp):
++                        if interp is not None:
++                            ks.extend(float(B) - math.log(c_) for B in np.asarray(interp.breakpoints).ravel())
++            comp_knots = sorted(set(k_ for k_ in ks if lo_ < k_ < hi_))  # prompt 08 addendum
++            components.append({"component": i_, "how": how_, "knots": comp_knots, "n_tables": n_t})
++            all_ks.extend(ks)  # prompt 08 addendum
++            n_ts.append(n_t)  # prompt 08 addendum
++        if not n_ts:  # prompt 08 addendum: no component readable
++            raise RuntimeError("no component's closure holds the amplitudes: "
++                               + "; ".join(f"f[{c['component']}] {c['how']}" for c in components))
++        edges_all = sorted(set([lo_, hi_] + [k_ for k_ in all_ks if lo_ < k_ < hi_]))
++        n_t = max(n_ts)  # prompt 08 addendum: each component reads the same objects; the largest count
+         return edges_all, n_t, ("analytic block: near-region interpolants reached by " + str(n_t) +
+-                                " objects; edges are their breakpoints and the x_star crossings")
++                                " objects; edges are their breakpoints and the x_star crossings; components read: "
++                                + ", ".join(f"f[{c['component']}] {c['how']}" for c in components)), components
+     except Exception as e:  # noqa: BLE001
+-        return None, None, (edges_err or "") + f"; analytic reader: {repr(e)[:200]}"
+-
+-
++        return None, None, (edges_err or "") + f"; analytic reader: {repr(e)[:200]}", components

@@ -1,0 +1,112 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/replay_08.py	2026-11-30 20:09:15
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py	2026-12-01 11:36:15
+@@ -1,4 +1,15 @@
+-"""levin-phase-floor prompt 08 Part A (sections 2.1, 2.5): replay captured calls in this process at 07d's module (the
++"""(prompt 08 addendum: Part A's replay_08.py copied as replay_add.py, changed only where marked "prompt 08 addendum":
++- the variants are state/variants_add.json's (Part A's VKD and VKDV by their files, and the hybrids);
++- the knots are read by the extended reader, knots_add.call_knots_add, on every analytic component (section 9.2.4
++  item 1); the SHA-256 of the list supplied must equal the knot pass's record (state/knots/<name>.json);
++- **reproduction** (section 9.2.4 item 3): at VKD and VKDV, on a group call and on an analytic call whose knots Part
++  A's reader read (Part A's record of the call at that variant has knots_supplied True), the replay must equal Part
++  A's record (out/replays/<variant>/ of Part A's records) bit for bit: ``replay`` (value, abserr, num_regions,
++  max_depth, converged and the counts), ``extra_08``, the solve counts, n_knots and every returned leaf
++  (``reproduces_partA``); one that does not makes the process exit 3 at its end. Elsewhere ``reproduces_partA`` is
++  None. The tree (07d's code) is not replayed: its records are Part A's.)
++
++levin-phase-floor prompt 08 Part A (sections 2.1, 2.5): replay captured calls in this process at 07d's module (the
+ worktree's, "tree") or at a variant of state/variants_08.json, and check each against its record. New in 08 Part A,
+ after 07d Part A''s replay_a2.py (copied byte for byte into from_07d_a2/; its helpers ``StopInstrument``,
+ ``leaf_records``, ``jsonable``, ``load_capture``, ``fname`` are 07d Part A''s replay_07d.py, imported, not edited).
+@@ -31,7 +42,7 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ sys.path.insert(0, str(HERE))
+-from prov08 import A2_DIR, ROOT, TREE_LQ, header_dict, sha256  # noqa: E402
++from prov_add import A2_DIR, PARTA, ROOT, TREE_LQ, header_dict, sha256  # noqa: E402  # prompt 08 addendum
+ 
+ V93T10_DIR = A2_DIR / "out" / "replays" / "V93T10"
+ 
+@@ -50,7 +61,7 @@
+     else:
+         import variant_loader as VL  # 06k's, in this directory (byte-identical to Part A''s copy)
+ 
+-        vj = json.loads((ROOT / "state" / "variants_08.json").read_text())["variants"][variant]
++        vj = json.loads((ROOT / "state" / "variants_add.json").read_text())["variants"][variant]  # prompt 08 addendum
+         LQ = VL.install(Path(vj["path"]), vj["sha256"], f"v08_{variant}")
+         module_path = Path(vj["path"])
+         if getattr(LQ, "_VARIANT_08", None) != variant:
+@@ -61,6 +72,9 @@
+     import a2_loader_08 as A2L
+ 
+     RP, R4 = A2L.load("replay_07d", "leafref_v4")
++    import knots_add as KA  # prompt 08 addendum
++    import knots_pass_add as KP  # prompt 08 addendum: knots_sha
++    n_repro_fail = 0  # prompt 08 addendum
+     if AdaptiveLevin.levin_quadrature is not LQ or Path(LQ.__file__).resolve() != Path(module_path).resolve():
+         raise SystemExit("the module the replay runs is not the one named")
+     module_sha = sha256(module_path)
+@@ -70,7 +84,7 @@
+     inst = RP.StopInstrument(LQ)
+     inst.install()
+     vdir.mkdir(parents=True, exist_ok=True)
+-    hdr = header_dict(__file__, inputs=[Path(RP.__file__), Path(R4.__file__)])
++    hdr = header_dict(__file__, inputs=[Path(RP.__file__), Path(R4.__file__), Path(KA.__file__)])  # prompt 08 addendum
+     hdr.update(variant=variant, module=str(module_path), module_sha256=module_sha,
+                variant_evidence=None if VL is None else RP.jsonable(VL.evidence()))
+     manifests = {}
+@@ -110,12 +124,17 @@
+         rtol, atol = (float.fromhex(x) if isinstance(x, str) else float(x) for x in (rtol, atol))
+         kw["rtol"], kw["atol"] = rtol, atol
+         knots, knots_supplied = None, None
++        ksha = None  # prompt 08 addendum
+         if takes_knots:
+             lo, hi = min(rec["x_span"]), max(rec["x_span"])
+-            edges, _, _ = R4.call_knots(rec, lo, hi)
++            edges, _, _, _ = KA.call_knots_add(rec, lo, hi)  # prompt 08 addendum: the extended reader
+             knots = None if edges is None else [e for e in edges if lo < e < hi]
+             knots_supplied = knots is not None
+             kw["knots"] = knots
++            ksha = None if knots is None else KP.knots_sha([float(x).hex() for x in knots])  # prompt 08 addendum
++            kp = json.loads((ROOT / "state" / "knots" / f"{out_p.stem}.json").read_text())  # prompt 08 addendum
++            if kp["knots_sha256"] != ksha:  # prompt 08 addendum
++                raise SystemExit(f"{sid}: the knots supplied are not the knot pass's")  # prompt 08 addendum
+         inst.begin()
+         t0 = time.perf_counter()
+         result = LQ.adaptive_levin_sincos(rec["x_span"], rec["f"], rec["theta"], **kw)
+@@ -154,14 +173,34 @@
+                "takes_knots": takes_knots, "knots_supplied": knots_supplied,
+                "n_knots": None if knots is None else len(knots),
+                "stop_instrument": {"fail": None if st is None else st["fail"]},
+-               "leaves": leaves, "ray_initialized": ray.is_initialized()}
++               "leaves": leaves, "ray_initialized": ray.is_initialized(),
++               "knots_sha256": ksha if takes_knots else None}  # prompt 08 addendum
++        # prompt 08 addendum: reproduction of Part A's record at VKD and VKDV
++        repro, repro_diff = None, None  # prompt 08 addendum
++        pa_p = PARTA / "out" / "replays" / variant / out_p.name  # prompt 08 addendum
++        if variant in ("VKD", "VKDV"):  # prompt 08 addendum
++            pa = json.loads(pa_p.read_text())  # prompt 08 addendum
++            if pa["sid"] != sid:  # prompt 08 addendum
++                raise SystemExit(f"{sid}: Part A's record {pa_p} is of {pa['sid']}")  # prompt 08 addendum
++            if "group" in (pa.get("notify_label") or "") or pa["knots_supplied"]:  # prompt 08 addendum
++                keys = ("replay", "extra_08", "num_subregion_solves", "num_untrusted_regions", "num_cc_solves",  # prompt 08 addendum
++                        "n_knots", "knots_supplied", "leaves", "equals_record", "keys_differing_from_record")  # prompt 08 addendum
++                mine = json.loads(json.dumps(RP.jsonable(doc)))  # prompt 08 addendum: as written
++                repro_diff = [k for k in keys if mine.get(k) != pa.get(k)]  # prompt 08 addendum
++                repro = not repro_diff  # prompt 08 addendum
++                n_repro_fail += not repro  # prompt 08 addendum
++        doc["reproduces_partA"], doc["reproduction_keys_differing"] = repro, repro_diff  # prompt 08 addendum
++        doc["partA_record"] = str(pa_p) if repro is not None else None  # prompt 08 addendum
+         out_p.write_text(json.dumps(RP.jsonable(doc)))
+         n_eq += equals
+         print(f"{sid} {variant}: {'EQUALS RECORD' if equals else 'DIFFERS ' + str(diff) + ' leaves ' + str(leaves_equal)}"
+-              f" {wall:.2f} s", flush=True)
++              f" {wall:.2f} s; reproduces Part A {doc['reproduces_partA']} {doc['reproduction_keys_differing'] or ''}", flush=True)  # prompt 08 addendum
+         if ray.is_initialized():
+             raise SystemExit("Ray was initialised")
+     print(f"{n_eq} of {len(sids)} equal their record")
++    print(f"{n_repro_fail} fail to reproduce Part A's record")  # prompt 08 addendum
++    if n_repro_fail:  # prompt 08 addendum
++        sys.exit(3)  # prompt 08 addendum
+ 
+ 
+ if __name__ == "__main__":

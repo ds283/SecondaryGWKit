@@ -1,0 +1,27 @@
+VKDH5 vs VKDH20: same 162 / VKDH5 closer 162 / VKDH20 closer 99 / undecided 70
+   of the decided, the loser is >10x farther: VKDH5 loses 5, VKDH20 loses 36; median ratio 1.61
+VKDH5 vs VKDV: same 170 / VKDH5 closer 148 / VKDV closer 109 / undecided 66
+   of the decided, the loser is >10x farther: VKDH5 loses 11, VKDV loses 34; median ratio 1.69
+VKDH20 vs VKDV: same 149 / VKDH20 closer 148 / VKDV closer 177 / undecided 19
+   of the decided, the loser is >10x farther: VKDH20 loses 48, VKDV loses 38; median ratio 2.17
+VKDH5 vs VKDH60: same 153 / VKDH5 closer 229 / VKDH60 closer 97 / undecided 14
+   of the decided, the loser is >10x farther: VKDH5 loses 1, VKDH60 loses 105; median ratio 2.83
+VKDH20 vs VKDH60: same 171 / VKDH20 closer 198 / VKDH60 closer 105 / undecided 19
+   of the decided, the loser is >10x farther: VKDH20 loses 0, VKDH60 loses 82; median ratio 1.6
+which codes are within 2*spread of the closest (count of calls):
+    146  ('all within spread',)
+     81  ('VKDV',)
+     73  ('VKDH5',)
+     45  ('VKDH20',)
+     34  ('VKDV', 'VKDH5')
+     31  ('VKD',)
+     21  ('VKD', 'VKDH60')
+     15  ('VKDH60',)
+     14  ('VKDH5', 'VKDH20')
+      9  ('VKDV', 'VKDH5', 'VKDH20')
+      6  ('VKDV', 'VKDH5', 'VKDH20', 'VKDH60')
+      6  ('VKDH20', 'VKDH60')
+      5  ('VKD', 'VKDH5', 'VKDH20', 'VKDH60')
+      4  ('VKD', 'VKDH20', 'VKDH60')
+      2  ('VKDH5', 'VKDH20', 'VKDH60')
+      1  ('VKDH5', 'VKDH60')

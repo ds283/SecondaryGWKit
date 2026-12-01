@@ -1,0 +1,727 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/replay_add.py VKDH5 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/sids_replay.txt 1 6
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-01T12:26:18Z
+# ----
+a2:R_a_R1-x007-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.52 s; reproduces Part A None 
+a2:R_a_R1-x027-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.71 s; reproduces Part A None 
+a2:R_a_R1-x044-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.22 s; reproduces Part A None 
+a2:R_a_R1-x141-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.55 s; reproduces Part A None 
+a2:R_a_R1-x174-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 13.67 s; reproduces Part A None 
+a2:R_a_R1-x196-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 15.10 s; reproduces Part A None 
+a2:R_a_R1-x241-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.43 s; reproduces Part A None 
+a2:R_a_R1-x285-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.54 s; reproduces Part A None 
+a2:R_a_R1-x311-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.46 s; reproduces Part A None 
+a2:R_a_R1-x353-8 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.31 s; reproduces Part A None 
+a2:R_a_R2-00~o VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:R_a_R2-03~o VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:R_a_R2-06~o VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:R_a_R2-09~o VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:R_a_R2-12~o VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.26 s; reproduces Part A None 
+a2:R_a_R2-15~o VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:R_a_R2-18~o VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:R_a_R2-21~o VKDH5: DIFFERS [] leaves False 0.44 s; reproduces Part A None 
+a2:R_a_R2-24~o VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:R_a_R2-27~o VKDH5: EQUALS RECORD 0.01 s; reproduces Part A None 
+a2:R_a_R3a-0-33666-a13~o VKDH5: EQUALS RECORD 0.05 s; reproduces Part A None 
+a2:R_a_R3a-3-39138-g2~o VKDH5: DIFFERS ['abserr', 'value'] leaves False 13.69 s; reproduces Part A None 
+a2:R_a_R3o-1-35188-g0-8~o VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:R_a_R3w-0-2006-0~o VKDH5: EQUALS RECORD 0.58 s; reproduces Part A None 
+a2:R_a_W2-0-12977-5~o VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.91 s; reproduces Part A None 
+a2:R_a_W2-2-34473-3~o VKDH5: DIFFERS ['abserr', 'value'] leaves False 13.00 s; reproduces Part A None 
+a2:R_a_n3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.79 s; reproduces Part A None 
+a2:R_a_v00 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.82 s; reproduces Part A None 
+a2:R_a_v06 VKDH5: DIFFERS ['abserr', 'value'] leaves False 12.71 s; reproduces Part A None 
+a2:R_a_v12 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.82 s; reproduces Part A None 
+a2:R_a_v18 VKDH5: DIFFERS ['abserr', 'value'] leaves False 13.28 s; reproduces Part A None 
+a2:R_c-1e-7-0-12688-1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.76 s; reproduces Part A None 
+a2:R_c-1e-7-0-13763-2 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.61 s; reproduces Part A None 
+a2:R_c-1e-7-0-1864-3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.90 s; reproduces Part A None 
+a2:R_c-1e-7-0-33952-4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.23 s; reproduces Part A None 
+a2:R_c-1e-7-1-11189-4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.28 s; reproduces Part A None 
+a2:R_c-1e-7-1-1759-4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 4.67 s; reproduces Part A None 
+a2:R_c-1e-7-1-2217-1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.66 s; reproduces Part A None 
+a2:R_c-1e-7-1-34557-3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.32 s; reproduces Part A None 
+a2:R_c-1e-7-1-34774-5 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.24 s; reproduces Part A None 
+a2:R_c-1e-7-2-1370-3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.76 s; reproduces Part A None 
+a2:R_c-1e-7-2-21893-1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.56 s; reproduces Part A None 
+a2:R_c-1e-7-2-34464-3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.34 s; reproduces Part A None 
+a2:R_c-1e-7-2-36987-5 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.69 s; reproduces Part A None 
+a2:R_c-1e-7-3-1224-1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 13.44 s; reproduces Part A None 
+a2:R_c-1e-7-3-34339-4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.43 s; reproduces Part A None 
+a2:R_c-1e-7-3-35033-3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.19 s; reproduces Part A None 
+a2:R_c-1e-7-3-38238-4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.64 s; reproduces Part A None 
+a2:R_c-1e-8-0-13757-6 VKDH5: DIFFERS ['abserr', 'value'] leaves False 5.61 s; reproduces Part A None 
+a2:R_c-1e-8-0-1864-2 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.86 s; reproduces Part A None 
+a2:R_c-1e-8-0-33952-4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.31 s; reproduces Part A None 
+a2:R_c-1e-8-1-11189-1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.99 s; reproduces Part A None 
+a2:R_c-1e-8-1-1755-5 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.35 s; reproduces Part A None 
+a2:R_c-1e-8-1-2113-1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 16.44 s; reproduces Part A None 
+a2:R_c-1e-8-1-34529-4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.07 s; reproduces Part A None 
+a2:R_c-1e-8-1-34606-6 VKDH5: DIFFERS ['abserr', 'value'] leaves False 5.00 s; reproduces Part A None 
+a2:R_c-1e-8-2-13634-1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.37 s; reproduces Part A None 
+a2:R_c-1e-8-2-1483-6 VKDH5: DIFFERS ['abserr', 'value'] leaves False 6.91 s; reproduces Part A None 
+a2:R_c-1e-8-2-34463-2 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.19 s; reproduces Part A None 
+a2:R_c-1e-8-2-34655-6 VKDH5: DIFFERS ['abserr', 'value'] leaves False 3.69 s; reproduces Part A None 
+a2:R_c-1e-8-2-38300-6 VKDH5: DIFFERS ['abserr', 'value'] leaves False 6.88 s; reproduces Part A None 
+a2:R_c-1e-8-3-13615-3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 21.82 s; reproduces Part A None 
+a2:R_c-1e-8-3-34756-1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 14.83 s; reproduces Part A None 
+a2:R_c-1e-8-3-37317-5 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.63 s; reproduces Part A None 
+a2:R_m-1e-7-0-1784-g6 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.57 s; reproduces Part A None 
+a2:R_m-1e-7-1-2040-g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.69 s; reproduces Part A None 
+a2:R_m-1e-7-2-38635-g6 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.68 s; reproduces Part A None 
+a2:R_m-1e-8-0-14318-g3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.40 s; reproduces Part A None 
+a2:R_m-1e-8-1-11062-g6 VKDH5: DIFFERS ['abserr', 'num_regions', 'value'] leaves False 8.03 s; reproduces Part A None 
+a2:R_m-1e-8-1-37676-g2 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.32 s; reproduces Part A None 
+a2:R_m-1e-8-2-38635-g6 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.60 s; reproduces Part A None 
+a2:R_m-1e-8-3-35020-g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 6.68 s; reproduces Part A None 
+a2:R_x-1e-7-0-33997-4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 6.36 s; reproduces Part A None 
+a2:R_x-1e-7-1-37676-3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.86 s; reproduces Part A None 
+a2:R_x-1e-7-3-34796-1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.41 s; reproduces Part A None 
+a2:R_x-1e-8-3-13615-4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.79 s; reproduces Part A None 
+a2:d_h-1e-7-0-10494_a3 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-7-0-10558_a11 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-7-0-10558_a17 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-7-0-10558_a7 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-0-12581_a11 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-7-0-12581_a17 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-0-12581_a7 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-0-12625_a12 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-7-0-12625_a18 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-0-12625_a8 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-7-0-12647_g5 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.07 s; reproduces Part A None 
+a2:d_h-1e-7-0-12661_a12 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-7-0-12661_a18 VKDH5: EQUALS RECORD 0.14 s; reproduces Part A None 
+a2:d_h-1e-7-0-12661_a8 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-7-0-12710_g1 VKDH5: EQUALS RECORD 0.62 s; reproduces Part A None 
+a2:d_h-1e-7-0-12747_a13 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-7-0-12747_a19 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-0-12747_a9 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-0-12851_a20 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-0-12921_a11 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-0-12921_a17 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-7-0-12921_a7 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-7-0-12936_a12 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-0-12936_a18 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-7-0-12936_a8 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-7-0-12980_a12 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-0-12980_a18 VKDH5: DIFFERS ['value'] leaves False 0.66 s; reproduces Part A None 
+a2:d_h-1e-7-0-12980_a8 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-0-13761_a14 VKDH5: EQUALS RECORD 0.49 s; reproduces Part A None 
+a2:d_h-1e-7-0-13761_a20 VKDH5: DIFFERS [] leaves False 1.15 s; reproduces Part A None 
+a2:d_h-1e-7-0-14127_a10 VKDH5: EQUALS RECORD 0.37 s; reproduces Part A None 
+a2:d_h-1e-7-0-14127_a16 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-7-0-14127_a6 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-7-0-14128_a12 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-7-0-14128_a18 VKDH5: EQUALS RECORD 0.36 s; reproduces Part A None 
+a2:d_h-1e-7-0-14128_a8 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-0-14389_a12 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-0-14389_a18 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-0-14389_a8 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-7-0-1894_a10 VKDH5: EQUALS RECORD 0.30 s; reproduces Part A None 
+a2:d_h-1e-7-0-1894_a16 VKDH5: EQUALS RECORD 0.37 s; reproduces Part A None 
+a2:d_h-1e-7-0-1894_a6 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-0-1951_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.92 s; reproduces Part A None 
+a2:d_h-1e-7-0-2071_a11 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-0-2071_a17 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-7-0-2071_a7 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-7-0-2239_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.16 s; reproduces Part A None 
+a2:d_h-1e-7-0-2281_a7 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-0-33603_a10 VKDH5: EQUALS RECORD 0.06 s; reproduces Part A None 
+a2:d_h-1e-7-0-33603_a16 VKDH5: DIFFERS ['value'] leaves False 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-0-33603_a22 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-0-33654_a11 VKDH5: EQUALS RECORD 0.03 s; reproduces Part A None 
+a2:d_h-1e-7-0-33654_a17 VKDH5: EQUALS RECORD 0.07 s; reproduces Part A None 
+a2:d_h-1e-7-0-33654_a7 VKDH5: EQUALS RECORD 0.04 s; reproduces Part A None 
+a2:d_h-1e-7-0-33798_a11 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-7-0-33798_a17 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-7-0-33798_a7 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-7-0-33882_a11 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-0-33882_a17 VKDH5: DIFFERS ['value'] leaves False 0.66 s; reproduces Part A None 
+a2:d_h-1e-7-0-33882_a7 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-0-33997_a19 VKDH5: DIFFERS ['abserr'] leaves False 0.61 s; reproduces Part A None 
+a2:d_h-1e-7-0-34010_a14 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-0-34010_a20 VKDH5: DIFFERS [] leaves False 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-0-34031_a10 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-0-34034_a15 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-0-34034_a5 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-0-34041_a10 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-7-0-34041_a16 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-0-34041_a6 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-0-34047_a11 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-0-34047_a17 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-0-34047_a7 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-7-0-35103_a12 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-7-0-35103_a18 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-0-35103_a8 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-0-37217_a19 VKDH5: DIFFERS ['abserr'] leaves False 0.61 s; reproduces Part A None 
+a2:d_h-1e-7-0-38941_a11 VKDH5: EQUALS RECORD 0.38 s; reproduces Part A None 
+a2:d_h-1e-7-0-38943_a15 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-0-38943_a5 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-7-1-10750_g2 VKDH5: DIFFERS ['abserr', 'value'] leaves False 1.36 s; reproduces Part A None 
+a2:d_h-1e-7-1-10776_a15 VKDH5: DIFFERS ['value'] leaves False 0.40 s; reproduces Part A None 
+a2:d_h-1e-7-1-10776_a5 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-1-10782_a10 VKDH5: EQUALS RECORD 0.05 s; reproduces Part A None 
+a2:d_h-1e-7-1-10782_a16 VKDH5: DIFFERS [] leaves False 0.06 s; reproduces Part A None 
+a2:d_h-1e-7-1-10782_a6 VKDH5: EQUALS RECORD 0.05 s; reproduces Part A None 
+a2:d_h-1e-7-1-10802_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 5.94 s; reproduces Part A None 
+a2:d_h-1e-7-1-11011_a10 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-1-11011_a16 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-1-11011_a6 VKDH5: EQUALS RECORD 0.05 s; reproduces Part A None 
+a2:d_h-1e-7-1-11097_a11 VKDH5: EQUALS RECORD 0.05 s; reproduces Part A None 
+a2:d_h-1e-7-1-11097_a17 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-1-11097_a7 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-1-11144_a12 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-1-11144_a18 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-7-1-11144_a8 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-1-11240_g3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.53 s; reproduces Part A None 
+a2:d_h-1e-7-1-11250_a15 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-1-11250_a5 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-1-14044_a20 VKDH5: DIFFERS ['abserr'] leaves False 0.95 s; reproduces Part A None 
+a2:d_h-1e-7-1-14241_a13 VKDH5: EQUALS RECORD 0.37 s; reproduces Part A None 
+a2:d_h-1e-7-1-14241_a19 VKDH5: DIFFERS [] leaves False 0.41 s; reproduces Part A None 
+a2:d_h-1e-7-1-14241_a9 VKDH5: EQUALS RECORD 0.44 s; reproduces Part A None 
+a2:d_h-1e-7-1-14244_a15 VKDH5: EQUALS RECORD 0.43 s; reproduces Part A None 
+a2:d_h-1e-7-1-14244_a5 VKDH5: EQUALS RECORD 0.32 s; reproduces Part A None 
+a2:d_h-1e-7-1-14573_a10 VKDH5: EQUALS RECORD 0.37 s; reproduces Part A None 
+a2:d_h-1e-7-1-1733_a14 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-1-1733_a20 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-1-1750_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.79 s; reproduces Part A None 
+a2:d_h-1e-7-1-20386_a12 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-7-1-20386_a2 VKDH5: EQUALS RECORD 0.06 s; reproduces Part A None 
+a2:d_h-1e-7-1-20386_a8 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-1-2039_a13 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-7-1-2039_a19 VKDH5: DIFFERS [] leaves False 0.38 s; reproduces Part A None 
+a2:d_h-1e-7-1-2039_a9 VKDH5: EQUALS RECORD 0.37 s; reproduces Part A None 
+a2:d_h-1e-7-1-20454_a5 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-7-1-20527_a11 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-7-1-20527_a3 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-7-1-20527_a9 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-7-1-20700_a13 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-7-1-20700_a19 VKDH5: DIFFERS ['value'] leaves False 0.46 s; reproduces Part A None 
+a2:d_h-1e-7-1-20700_a9 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-1-2204_a10 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-1-34499_g3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.64 s; reproduces Part A None 
+a2:d_h-1e-7-1-34604_a11 VKDH5: EQUALS RECORD 0.35 s; reproduces Part A None 
+a2:d_h-1e-7-1-34604_a17 VKDH5: EQUALS RECORD 0.36 s; reproduces Part A None 
+a2:d_h-1e-7-1-34604_a7 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-1-34633_a11 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-7-1-34633_a17 VKDH5: DIFFERS ['value'] leaves False 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-1-34633_a7 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-7-1-35048_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 15.32 s; reproduces Part A None 
+a2:d_h-1e-7-1-35127_a14 VKDH5: DIFFERS [] leaves False 0.47 s; reproduces Part A None 
+a2:d_h-1e-7-1-35127_a20 VKDH5: DIFFERS [] leaves False 0.80 s; reproduces Part A None 
+a2:d_h-1e-7-1-35135_a7 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-7-1-35251_a13 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-7-1-35251_a19 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-7-1-35251_a9 VKDH5: EQUALS RECORD 0.30 s; reproduces Part A None 
+a2:d_h-1e-7-1-35327_a12 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-7-1-35327_a18 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-7-1-35327_a8 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-7-1-35390_a11 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-7-1-35390_a17 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-1-35390_a7 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-1-35404_a13 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-1-35404_a19 VKDH5: DIFFERS ['value'] leaves False 0.54 s; reproduces Part A None 
+a2:d_h-1e-7-1-35404_a9 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-1-35445_a14 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-1-35445_a20 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-7-1-35461_a10 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-7-1-35461_a16 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-7-1-35461_a6 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-1-35508_a11 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-1-35508_a17 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-7-1-35508_a7 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-1-37821_a19 VKDH5: DIFFERS ['value'] leaves False 0.48 s; reproduces Part A None 
+a2:d_h-1e-7-1-38741_a12 VKDH5: EQUALS RECORD 0.46 s; reproduces Part A None 
+a2:d_h-1e-7-1-38741_a18 VKDH5: EQUALS RECORD 0.40 s; reproduces Part A None 
+a2:d_h-1e-7-1-38741_a8 VKDH5: EQUALS RECORD 0.34 s; reproduces Part A None 
+a2:d_h-1e-7-1-38841_g6 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.77 s; reproduces Part A None 
+a2:d_h-1e-7-2-1302_a13 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-7-2-1302_a19 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-2-1302_a9 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-2-1359_a14 VKDH5: EQUALS RECORD 0.58 s; reproduces Part A None 
+a2:d_h-1e-7-2-1359_a20 VKDH5: DIFFERS [] leaves False 2.41 s; reproduces Part A None 
+a2:d_h-1e-7-2-13626_a15 VKDH5: DIFFERS [] leaves False 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-2-13674_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.27 s; reproduces Part A None 
+a2:d_h-1e-7-2-14012_a11 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-7-2-14012_a17 VKDH5: EQUALS RECORD 0.49 s; reproduces Part A None 
+a2:d_h-1e-7-2-14012_a7 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-2-1435_a11 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-2-1435_a17 VKDH5: DIFFERS ['value'] leaves False 0.61 s; reproduces Part A None 
+a2:d_h-1e-7-2-1435_a7 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-2-1472_a13 VKDH5: EQUALS RECORD 0.60 s; reproduces Part A None 
+a2:d_h-1e-7-2-1472_a19 VKDH5: DIFFERS ['abserr'] leaves False 2.39 s; reproduces Part A None 
+a2:d_h-1e-7-2-1472_a9 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-7-2-1520_a12 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-7-2-1520_a18 VKDH5: EQUALS RECORD 0.36 s; reproduces Part A None 
+a2:d_h-1e-7-2-1520_a8 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-7-2-1565_a13 VKDH5: EQUALS RECORD 0.35 s; reproduces Part A None 
+a2:d_h-1e-7-2-1565_a19 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-2-1565_a9 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-7-2-1638_g2 VKDH5: EQUALS RECORD 1.39 s; reproduces Part A None 
+a2:d_h-1e-7-2-1650_a15 VKDH5: DIFFERS [] leaves False 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-2-1650_a21 VKDH5: DIFFERS [] leaves False 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-2-2097_a10 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-7-2-2097_a16 VKDH5: DIFFERS [] leaves False 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-2-2097_a22 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-2-21466_a12 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-2-21466_a18 VKDH5: EQUALS RECORD 0.40 s; reproduces Part A None 
+a2:d_h-1e-7-2-21466_a8 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-2-21604_a11 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-2-21604_a17 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-2-21604_a7 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-2-21659_a12 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-2-21659_a18 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-2-21659_a8 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-2-21661_a14 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-2-21661_a20 VKDH5: DIFFERS [] leaves False 0.11 s; reproduces Part A None 
+a2:d_h-1e-7-2-21676_a9 VKDH5: EQUALS RECORD 0.14 s; reproduces Part A None 
+a2:d_h-1e-7-2-21757_a12 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-7-2-21757_a18 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-7-2-21757_a8 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-2-21805_a10 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-2-21805_a16 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-7-2-21805_a22 VKDH5: EQUALS RECORD 0.42 s; reproduces Part A None 
+a2:d_h-1e-7-2-21893_a11 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-7-2-21893_a17 VKDH5: DIFFERS [] leaves False 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-2-21893_a7 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-7-2-21963_a11 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-2-21989_a13 VKDH5: DIFFERS [] leaves False 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-2-21989_a19 VKDH5: DIFFERS ['value'] leaves False 0.40 s; reproduces Part A None 
+a2:d_h-1e-7-2-21989_a9 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-2-2330_a15 VKDH5: DIFFERS ['value'] leaves False 0.32 s; reproduces Part A None 
+a2:d_h-1e-7-2-2330_a21 VKDH5: DIFFERS [] leaves False 0.42 s; reproduces Part A None 
+a2:d_h-1e-7-2-33204_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 1.10 s; reproduces Part A None 
+a2:d_h-1e-7-2-33227_a13 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-7-2-33227_a5 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-7-2-33326_g0 VKDH5: DIFFERS ['abserr', 'value'] leaves False 3.13 s; reproduces Part A None 
+a2:d_h-1e-7-2-33338_a15 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-7-2-33338_a21 VKDH5: DIFFERS ['value'] leaves False 0.63 s; reproduces Part A None 
+a2:d_h-1e-7-2-33425_a11 VKDH5: EQUALS RECORD 0.01 s; reproduces Part A None 
+a2:d_h-1e-7-2-33425_a17 VKDH5: EQUALS RECORD 0.01 s; reproduces Part A None 
+a2:d_h-1e-7-2-33425_a7 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-7-2-34559_g1 VKDH5: DIFFERS ['abserr', 'num_chase_noise_bisections', 'num_regions', 'value'] leaves False 9.96 s; reproduces Part A None 
+a2:d_h-1e-7-2-34574_a14 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-7-2-34574_a20 VKDH5: DIFFERS [] leaves False 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-2-34576_a11 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-2-34837_a13 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-2-34874_a14 VKDH5: DIFFERS [] leaves False 0.68 s; reproduces Part A None 
+a2:d_h-1e-7-2-34874_a20 VKDH5: DIFFERS ['abserr'] leaves False 2.50 s; reproduces Part A None 
+a2:d_h-1e-7-2-34880_a13 VKDH5: EQUALS RECORD 0.40 s; reproduces Part A None 
+a2:d_h-1e-7-2-34898_a14 VKDH5: EQUALS RECORD 0.40 s; reproduces Part A None 
+a2:d_h-1e-7-2-34898_a20 VKDH5: EQUALS RECORD 0.46 s; reproduces Part A None 
+a2:d_h-1e-7-2-34899_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 14.02 s; reproduces Part A None 
+a2:d_h-1e-7-2-36967_a18 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-7-2-37926_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.61 s; reproduces Part A None 
+a2:d_h-1e-7-2-39041_a13 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-2-39041_a19 VKDH5: DIFFERS [] leaves False 0.29 s; reproduces Part A None 
+a2:d_h-1e-7-2-39041_a9 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-7-3-1024_a13 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-7-3-1024_a19 VKDH5: DIFFERS [] leaves False 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-3-1024_a9 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-7-3-1180_a12 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-3-1180_a18 VKDH5: DIFFERS [] leaves False 0.21 s; reproduces Part A None 
+a2:d_h-1e-7-3-1180_a8 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-7-3-1184_a14 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-7-3-1184_a20 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-7-3-1188_g2 VKDH5: DIFFERS ['abserr', 'value'] leaves False 4.46 s; reproduces Part A None 
+a2:d_h-1e-7-3-1246_a10 VKDH5: EQUALS RECORD 0.14 s; reproduces Part A None 
+a2:d_h-1e-7-3-1246_a16 VKDH5: DIFFERS [] leaves False 0.12 s; reproduces Part A None 
+a2:d_h-1e-7-3-1246_a22 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-7-3-13482_a7 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-3-13493_a14 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-7-3-13493_a20 VKDH5: DIFFERS ['value'] leaves False 0.22 s; reproduces Part A None 
+a2:d_h-1e-7-3-13499_g0 VKDH5: EQUALS RECORD 0.05 s; reproduces Part A None 
+a2:d_h-1e-7-3-13839_g0 VKDH5: EQUALS RECORD 0.42 s; reproduces Part A None 
+a2:d_h-1e-7-3-14493_a14 VKDH5: DIFFERS [] leaves False 0.58 s; reproduces Part A None 
+a2:d_h-1e-7-3-14493_a20 VKDH5: DIFFERS ['abserr'] leaves False 3.26 s; reproduces Part A None 
+a2:d_h-1e-7-3-14504_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.64 s; reproduces Part A None 
+a2:d_h-1e-7-3-1920_a13 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-7-3-1920_a19 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-3-1920_a9 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-3-2326_a13 VKDH5: EQUALS RECORD 0.57 s; reproduces Part A None 
+a2:d_h-1e-7-3-2326_a19 VKDH5: DIFFERS ['abserr'] leaves False 0.87 s; reproduces Part A None 
+a2:d_h-1e-7-3-2326_a9 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-7-3-34130_g0 VKDH5: EQUALS RECORD 0.35 s; reproduces Part A None 
+a2:d_h-1e-7-3-34134_a15 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-7-3-34134_a5 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-7-3-34175_g0 VKDH5: EQUALS RECORD 0.37 s; reproduces Part A None 
+a2:d_h-1e-7-3-34186_a13 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-3-34186_a19 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-3-34186_a9 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-7-3-34257_a12 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-7-3-34257_a18 VKDH5: DIFFERS [] leaves False 0.33 s; reproduces Part A None 
+a2:d_h-1e-7-3-34257_a8 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-7-3-34441_a7 VKDH5: EQUALS RECORD 0.30 s; reproduces Part A None 
+a2:d_h-1e-7-3-34739_a13 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-7-3-34739_a19 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-7-3-34739_a9 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-3-34857_a15 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-7-3-34857_a5 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-3-34924_a11 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-7-3-34924_a17 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-7-3-34924_a7 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-3-34952_a11 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-7-3-34952_a17 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-3-34952_a7 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-3-34968_a12 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-3-34968_a18 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-7-3-34968_a8 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-7-3-35043_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.14 s; reproduces Part A None 
+a2:d_h-1e-7-3-35978_a15 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-7-3-35978_a5 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-7-3-35995_a21 VKDH5: DIFFERS ['value'] leaves False 0.26 s; reproduces Part A None 
+a2:d_h-1e-7-3-37359_a11 VKDH5: EQUALS RECORD 0.34 s; reproduces Part A None 
+a2:d_h-1e-7-3-37359_a17 VKDH5: EQUALS RECORD 0.34 s; reproduces Part A None 
+a2:d_h-1e-7-3-37359_a7 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-3-38435_a12 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-3-38435_a18 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-7-3-38435_a8 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-3-38439_a14 VKDH5: EQUALS RECORD 0.53 s; reproduces Part A None 
+a2:d_h-1e-7-3-38439_a20 VKDH5: DIFFERS ['abserr'] leaves False 3.26 s; reproduces Part A None 
+a2:d_h-1e-7-3-38444_a20 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-7-3-38797_a12 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-7-3-38797_a18 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-7-3-38797_a8 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-7-3-39139_g0 VKDH5: EQUALS RECORD 0.68 s; reproduces Part A None 
+a2:d_h-1e-7-3-727_a3 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-7-3-769_a6 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-7-3-906_a10 VKDH5: EQUALS RECORD 0.01 s; reproduces Part A None 
+a2:d_h-1e-7-3-906_a16 VKDH5: EQUALS RECORD 0.01 s; reproduces Part A None 
+a2:d_h-1e-7-3-906_a6 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-7-3-923_a12 VKDH5: EQUALS RECORD 0.07 s; reproduces Part A None 
+a2:d_h-1e-7-3-923_a18 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-7-3-923_a8 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-8-0-10494_a4 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-0-10558_a12 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-8-0-10558_a18 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-8-0-10558_a8 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-8-0-12581_a12 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-8-0-12581_a18 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-8-0-12581_a8 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-0-12625_a13 VKDH5: EQUALS RECORD 0.44 s; reproduces Part A None 
+a2:d_h-1e-8-0-12625_a19 VKDH5: DIFFERS ['abserr'] leaves False 0.61 s; reproduces Part A None 
+a2:d_h-1e-8-0-12625_a9 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-8-0-12654_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 5.26 s; reproduces Part A None 
+a2:d_h-1e-8-0-12661_a13 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-0-12661_a19 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-0-12661_a9 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-0-12719_g0 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-0-12747_a14 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-8-0-12747_a20 VKDH5: DIFFERS [] leaves False 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-0-12767_a20 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-0-12859_a20 VKDH5: DIFFERS [] leaves False 0.36 s; reproduces Part A None 
+a2:d_h-1e-8-0-12921_a12 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-0-12921_a18 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-0-12921_a8 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-8-0-12936_a13 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-8-0-12936_a19 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-0-12936_a9 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-0-12980_a13 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-8-0-12980_a19 VKDH5: DIFFERS ['value'] leaves False 0.56 s; reproduces Part A None 
+a2:d_h-1e-8-0-12980_a9 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-0-13761_a15 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-8-0-13761_a5 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-0-14127_a11 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-0-14127_a17 VKDH5: EQUALS RECORD 0.30 s; reproduces Part A None 
+a2:d_h-1e-8-0-14127_a7 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-8-0-14128_a13 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-0-14128_a19 VKDH5: DIFFERS [] leaves False 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-0-14128_a9 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-8-0-14389_a13 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-0-14389_a19 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-0-14389_a9 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-8-0-1894_a11 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-0-1894_a17 VKDH5: EQUALS RECORD 0.39 s; reproduces Part A None 
+a2:d_h-1e-8-0-1894_a7 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-8-0-1967_g3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 2.36 s; reproduces Part A None 
+a2:d_h-1e-8-0-2071_a12 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-0-2071_a18 VKDH5: EQUALS RECORD 0.30 s; reproduces Part A None 
+a2:d_h-1e-8-0-2071_a8 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-0-2249_g2 VKDH5: DIFFERS ['abserr', 'value'] leaves False 6.36 s; reproduces Part A None 
+a2:d_h-1e-8-0-2283_a7 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-8-0-33603_a11 VKDH5: EQUALS RECORD 0.03 s; reproduces Part A None 
+a2:d_h-1e-8-0-33603_a17 VKDH5: DIFFERS ['value'] leaves False 0.14 s; reproduces Part A None 
+a2:d_h-1e-8-0-33603_a7 VKDH5: EQUALS RECORD 0.03 s; reproduces Part A None 
+a2:d_h-1e-8-0-33654_a12 VKDH5: EQUALS RECORD 0.03 s; reproduces Part A None 
+a2:d_h-1e-8-0-33654_a18 VKDH5: DIFFERS [] leaves False 0.07 s; reproduces Part A None 
+a2:d_h-1e-8-0-33654_a8 VKDH5: EQUALS RECORD 0.03 s; reproduces Part A None 
+a2:d_h-1e-8-0-33798_a12 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-0-33798_a18 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-8-0-33798_a8 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-8-0-33882_a12 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-8-0-33882_a18 VKDH5: DIFFERS ['value'] leaves False 0.66 s; reproduces Part A None 
+a2:d_h-1e-8-0-33882_a8 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-8-0-34007_g2 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.27 s; reproduces Part A None 
+a2:d_h-1e-8-0-34010_a15 VKDH5: DIFFERS [] leaves False 0.15 s; reproduces Part A None 
+a2:d_h-1e-8-0-34010_a21 VKDH5: DIFFERS [] leaves False 0.11 s; reproduces Part A None 
+a2:d_h-1e-8-0-34034_a10 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-0-34034_a16 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-8-0-34034_a6 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-8-0-34041_a11 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-8-0-34041_a17 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-0-34041_a7 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-8-0-34047_a12 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-8-0-34047_a18 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-8-0-34047_a8 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-8-0-35103_a13 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-0-35103_a19 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-8-0-35103_a9 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-8-0-37229_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.33 s; reproduces Part A None 
+a2:d_h-1e-8-0-38943_a10 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-8-0-38943_a16 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-0-38943_a6 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-8-1-10776_a10 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-8-1-10776_a16 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-8-1-10776_a6 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-8-1-10782_a11 VKDH5: DIFFERS [] leaves False 0.07 s; reproduces Part A None 
+a2:d_h-1e-8-1-10782_a17 VKDH5: EQUALS RECORD 0.02 s; reproduces Part A None 
+a2:d_h-1e-8-1-10782_a7 VKDH5: EQUALS RECORD 0.04 s; reproduces Part A None 
+a2:d_h-1e-8-1-10810_g1 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-8-1-11011_a11 VKDH5: EQUALS RECORD 0.06 s; reproduces Part A None 
+a2:d_h-1e-8-1-11011_a17 VKDH5: EQUALS RECORD 0.14 s; reproduces Part A None 
+a2:d_h-1e-8-1-11011_a7 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-8-1-11097_a12 VKDH5: EQUALS RECORD 0.05 s; reproduces Part A None 
+a2:d_h-1e-8-1-11097_a18 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-8-1-11097_a8 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-8-1-11144_a13 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-8-1-11144_a19 VKDH5: DIFFERS [] leaves False 0.13 s; reproduces Part A None 
+a2:d_h-1e-8-1-11144_a9 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-8-1-11250_a10 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-8-1-11250_a16 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-8-1-11250_a6 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-8-1-14045_a20 VKDH5: DIFFERS ['abserr'] leaves False 0.88 s; reproduces Part A None 
+a2:d_h-1e-8-1-14241_a14 VKDH5: EQUALS RECORD 0.34 s; reproduces Part A None 
+a2:d_h-1e-8-1-14241_a20 VKDH5: EQUALS RECORD 0.36 s; reproduces Part A None 
+a2:d_h-1e-8-1-14244_a10 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-8-1-14244_a16 VKDH5: EQUALS RECORD 0.34 s; reproduces Part A None 
+a2:d_h-1e-8-1-14244_a6 VKDH5: EQUALS RECORD 0.44 s; reproduces Part A None 
+a2:d_h-1e-8-1-1730_a7 VKDH5: EQUALS RECORD 0.30 s; reproduces Part A None 
+a2:d_h-1e-8-1-1733_a15 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-1-1733_a5 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-8-1-1833_a15 VKDH5: EQUALS RECORD 0.32 s; reproduces Part A None 
+a2:d_h-1e-8-1-20386_a13 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-1-20386_a3 VKDH5: EQUALS RECORD 0.06 s; reproduces Part A None 
+a2:d_h-1e-8-1-20386_a9 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-1-2039_a14 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-8-1-2039_a20 VKDH5: DIFFERS ['value'] leaves False 0.46 s; reproduces Part A None 
+a2:d_h-1e-8-1-20454_a0 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-1-20454_a6 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-1-20527_a12 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-1-20527_a4 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-1-20614_a20 VKDH5: DIFFERS [] leaves False 0.88 s; reproduces Part A None 
+a2:d_h-1e-8-1-20700_a14 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-8-1-20700_a20 VKDH5: DIFFERS ['value'] leaves False 0.27 s; reproduces Part A None 
+a2:d_h-1e-8-1-2141_a9 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-1-2227_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.20 s; reproduces Part A None 
+a2:d_h-1e-8-1-34502_g5 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.90 s; reproduces Part A None 
+a2:d_h-1e-8-1-34604_a12 VKDH5: EQUALS RECORD 0.32 s; reproduces Part A None 
+a2:d_h-1e-8-1-34604_a18 VKDH5: EQUALS RECORD 0.38 s; reproduces Part A None 
+a2:d_h-1e-8-1-34604_a8 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-1-34633_a12 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-1-34633_a18 VKDH5: DIFFERS ['value'] leaves False 0.18 s; reproduces Part A None 
+a2:d_h-1e-8-1-34633_a8 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-1-35050_a20 VKDH5: DIFFERS ['abserr'] leaves False 1.15 s; reproduces Part A None 
+a2:d_h-1e-8-1-35127_a15 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-1-35127_a5 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-8-1-35185_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.88 s; reproduces Part A None 
+a2:d_h-1e-8-1-35251_a14 VKDH5: EQUALS RECORD 0.14 s; reproduces Part A None 
+a2:d_h-1e-8-1-35251_a20 VKDH5: EQUALS RECORD 0.14 s; reproduces Part A None 
+a2:d_h-1e-8-1-35261_a14 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-8-1-35327_a13 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-8-1-35327_a19 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-8-1-35327_a9 VKDH5: EQUALS RECORD 0.14 s; reproduces Part A None 
+a2:d_h-1e-8-1-35390_a12 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-1-35390_a18 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-1-35390_a8 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-1-35404_a14 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-8-1-35404_a20 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-1-35438_a16 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-1-35445_a15 VKDH5: DIFFERS ['value'] leaves False 0.34 s; reproduces Part A None 
+a2:d_h-1e-8-1-35445_a21 VKDH5: EQUALS RECORD 0.47 s; reproduces Part A None 
+a2:d_h-1e-8-1-35461_a11 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-1-35461_a17 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-8-1-35461_a7 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-8-1-35508_a12 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-1-35508_a18 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-1-35508_a8 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-8-1-38134_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.43 s; reproduces Part A None 
+a2:d_h-1e-8-1-38741_a13 VKDH5: EQUALS RECORD 0.30 s; reproduces Part A None 
+a2:d_h-1e-8-1-38741_a19 VKDH5: EQUALS RECORD 0.32 s; reproduces Part A None 
+a2:d_h-1e-8-1-38741_a9 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-8-2-1294_g5 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.14 s; reproduces Part A None 
+a2:d_h-1e-8-2-1302_a14 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-8-2-1302_a20 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-8-2-1345_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.95 s; reproduces Part A None 
+a2:d_h-1e-8-2-1359_a15 VKDH5: EQUALS RECORD 0.35 s; reproduces Part A None 
+a2:d_h-1e-8-2-1359_a5 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-2-13626_a9 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-2-1370_a16 VKDH5: EQUALS RECORD 0.41 s; reproduces Part A None 
+a2:d_h-1e-8-2-14012_a12 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-8-2-14012_a18 VKDH5: EQUALS RECORD 0.47 s; reproduces Part A None 
+a2:d_h-1e-8-2-14012_a8 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-8-2-1435_a12 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-2-1435_a18 VKDH5: DIFFERS ['value'] leaves False 0.73 s; reproduces Part A None 
+a2:d_h-1e-8-2-1435_a8 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-2-1472_a14 VKDH5: EQUALS RECORD 0.32 s; reproduces Part A None 
+a2:d_h-1e-8-2-1472_a20 VKDH5: DIFFERS ['abserr'] leaves False 2.37 s; reproduces Part A None 
+a2:d_h-1e-8-2-1491_g3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.57 s; reproduces Part A None 
+a2:d_h-1e-8-2-1520_a13 VKDH5: EQUALS RECORD 0.55 s; reproduces Part A None 
+a2:d_h-1e-8-2-1520_a19 VKDH5: DIFFERS [] leaves False 2.47 s; reproduces Part A None 
+a2:d_h-1e-8-2-1520_a9 VKDH5: EQUALS RECORD 0.29 s; reproduces Part A None 
+a2:d_h-1e-8-2-1565_a14 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-2-1565_a20 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-2-1570_a16 VKDH5: DIFFERS [] leaves False 0.18 s; reproduces Part A None 
+a2:d_h-1e-8-2-1650_a10 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-8-2-1650_a16 VKDH5: DIFFERS [] leaves False 0.15 s; reproduces Part A None 
+a2:d_h-1e-8-2-1650_a22 VKDH5: DIFFERS [] leaves False 0.14 s; reproduces Part A None 
+a2:d_h-1e-8-2-2097_a11 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-2-2097_a17 VKDH5: DIFFERS [] leaves False 0.17 s; reproduces Part A None 
+a2:d_h-1e-8-2-2097_a7 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-2-21466_a13 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-2-21466_a19 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-2-21466_a9 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-8-2-21604_a12 VKDH5: EQUALS RECORD 0.15 s; reproduces Part A None 
+a2:d_h-1e-8-2-21604_a18 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-2-21604_a8 VKDH5: EQUALS RECORD 0.12 s; reproduces Part A None 
+a2:d_h-1e-8-2-21659_a13 VKDH5: EQUALS RECORD 0.07 s; reproduces Part A None 
+a2:d_h-1e-8-2-21659_a19 VKDH5: DIFFERS [] leaves False 0.10 s; reproduces Part A None 
+a2:d_h-1e-8-2-21659_a9 VKDH5: EQUALS RECORD 0.07 s; reproduces Part A None 
+a2:d_h-1e-8-2-21661_a15 VKDH5: DIFFERS [] leaves False 0.11 s; reproduces Part A None 
+a2:d_h-1e-8-2-21661_a21 VKDH5: DIFFERS [] leaves False 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-2-21703_g0 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-8-2-21757_a13 VKDH5: EQUALS RECORD 0.07 s; reproduces Part A None 
+a2:d_h-1e-8-2-21757_a19 VKDH5: EQUALS RECORD 0.07 s; reproduces Part A None 
+a2:d_h-1e-8-2-21757_a9 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-8-2-21805_a11 VKDH5: EQUALS RECORD 0.17 s; reproduces Part A None 
+a2:d_h-1e-8-2-21805_a17 VKDH5: EQUALS RECORD 0.32 s; reproduces Part A None 
+a2:d_h-1e-8-2-21805_a7 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-2-21893_a12 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-2-21893_a18 VKDH5: DIFFERS [] leaves False 0.28 s; reproduces Part A None 
+a2:d_h-1e-8-2-21893_a8 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-8-2-21984_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 5.12 s; reproduces Part A None 
+a2:d_h-1e-8-2-21989_a14 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-2-21989_a20 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-8-2-2330_a10 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-2-2330_a16 VKDH5: DIFFERS [] leaves False 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-2-2330_a22 VKDH5: EQUALS RECORD 0.36 s; reproduces Part A None 
+a2:d_h-1e-8-2-33227_a0 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-2-33227_a14 VKDH5: EQUALS RECORD 0.46 s; reproduces Part A None 
+a2:d_h-1e-8-2-33227_a6 VKDH5: EQUALS RECORD 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-2-33338_a10 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+a2:d_h-1e-8-2-33338_a16 VKDH5: EQUALS RECORD 0.20 s; reproduces Part A None 
+a2:d_h-1e-8-2-33338_a22 VKDH5: DIFFERS ['value'] leaves False 0.67 s; reproduces Part A None 
+a2:d_h-1e-8-2-33425_a12 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-8-2-33425_a2 VKDH5: EQUALS RECORD 0.02 s; reproduces Part A None 
+a2:d_h-1e-8-2-33425_a8 VKDH5: EQUALS RECORD 0.03 s; reproduces Part A None 
+a2:d_h-1e-8-2-34569_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.07 s; reproduces Part A None 
+a2:d_h-1e-8-2-34574_a15 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-2-34574_a21 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-2-34580_a19 VKDH5: DIFFERS ['abserr'] leaves False 0.68 s; reproduces Part A None 
+a2:d_h-1e-8-2-34839_g3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.91 s; reproduces Part A None 
+a2:d_h-1e-8-2-34874_a15 VKDH5: EQUALS RECORD 0.34 s; reproduces Part A None 
+a2:d_h-1e-8-2-34874_a5 VKDH5: EQUALS RECORD 0.43 s; reproduces Part A None 
+a2:d_h-1e-8-2-34892_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 7.72 s; reproduces Part A None 
+a2:d_h-1e-8-2-34898_a15 VKDH5: EQUALS RECORD 0.45 s; reproduces Part A None 
+a2:d_h-1e-8-2-34898_a21 VKDH5: EQUALS RECORD 0.66 s; reproduces Part A None 
+a2:d_h-1e-8-2-35009_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.50 s; reproduces Part A None 
+a2:d_h-1e-8-2-36975_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 9.81 s; reproduces Part A None 
+a2:d_h-1e-8-2-38644_g5 VKDH5: DIFFERS ['abserr', 'value'] leaves False 11.50 s; reproduces Part A None 
+a2:d_h-1e-8-2-39041_a14 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-2-39041_a20 VKDH5: DIFFERS [] leaves False 0.38 s; reproduces Part A None 
+a2:d_h-1e-8-2-39045_g1 VKDH5: DIFFERS ['abserr', 'value'] leaves False 8.96 s; reproduces Part A None 
+a2:d_h-1e-8-3-1024_a14 VKDH5: DIFFERS [] leaves False 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-3-1024_a20 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-3-1141_a7 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-8-3-1180_a13 VKDH5: DIFFERS [] leaves False 0.38 s; reproduces Part A None 
+a2:d_h-1e-8-3-1180_a19 VKDH5: EQUALS RECORD 0.74 s; reproduces Part A None 
+a2:d_h-1e-8-3-1180_a9 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-3-1184_a15 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-3-1184_a5 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-8-3-1194_g5 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.09 s; reproduces Part A None 
+a2:d_h-1e-8-3-1246_a11 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-8-3-1246_a17 VKDH5: EQUALS RECORD 0.32 s; reproduces Part A None 
+a2:d_h-1e-8-3-1246_a7 VKDH5: EQUALS RECORD 0.11 s; reproduces Part A None 
+a2:d_h-1e-8-3-13490_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 6.91 s; reproduces Part A None 
+a2:d_h-1e-8-3-13493_a15 VKDH5: DIFFERS ['value'] leaves False 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-3-13493_a21 VKDH5: DIFFERS ['value'] leaves False 0.29 s; reproduces Part A None 
+a2:d_h-1e-8-3-13515_g4 VKDH5: DIFFERS ['abserr', 'value'] leaves False 1.65 s; reproduces Part A None 
+a2:d_h-1e-8-3-13907_a15 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-3-14493_a15 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-8-3-14493_a5 VKDH5: EQUALS RECORD 0.32 s; reproduces Part A None 
+a2:d_h-1e-8-3-14592_a9 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-8-3-1920_a14 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-3-1920_a20 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-3-1925_a14 VKDH5: DIFFERS [] leaves False 0.53 s; reproduces Part A None 
+a2:d_h-1e-8-3-2326_a14 VKDH5: EQUALS RECORD 0.59 s; reproduces Part A None 
+a2:d_h-1e-8-3-2326_a20 VKDH5: DIFFERS ['abserr'] leaves False 0.88 s; reproduces Part A None 
+a2:d_h-1e-8-3-34087_a19 VKDH5: DIFFERS [] leaves False 3.13 s; reproduces Part A None 
+a2:d_h-1e-8-3-34134_a10 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-3-34134_a16 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-3-34134_a6 VKDH5: EQUALS RECORD 0.16 s; reproduces Part A None 
+a2:d_h-1e-8-3-34179_a16 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-3-34186_a14 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-8-3-34186_a20 VKDH5: DIFFERS [] leaves False 0.17 s; reproduces Part A None 
+a2:d_h-1e-8-3-34200_a19 VKDH5: DIFFERS ['abserr'] leaves False 0.82 s; reproduces Part A None 
+a2:d_h-1e-8-3-34257_a13 VKDH5: DIFFERS [] leaves False 0.11 s; reproduces Part A None 
+a2:d_h-1e-8-3-34257_a19 VKDH5: EQUALS RECORD 0.08 s; reproduces Part A None 
+a2:d_h-1e-8-3-34257_a9 VKDH5: EQUALS RECORD 0.18 s; reproduces Part A None 
+a2:d_h-1e-8-3-34450_a20 VKDH5: EQUALS RECORD 0.21 s; reproduces Part A None 
+a2:d_h-1e-8-3-34739_a14 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-3-34739_a20 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-3-34857_a10 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-3-34857_a16 VKDH5: EQUALS RECORD 0.34 s; reproduces Part A None 
+a2:d_h-1e-8-3-34857_a6 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-3-34924_a12 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-3-34924_a18 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-3-34924_a8 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-8-3-34952_a12 VKDH5: EQUALS RECORD 0.19 s; reproduces Part A None 
+a2:d_h-1e-8-3-34952_a18 VKDH5: EQUALS RECORD 0.25 s; reproduces Part A None 
+a2:d_h-1e-8-3-34952_a8 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-8-3-34968_a13 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-3-34968_a19 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-3-34968_a9 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-8-3-35978_a10 VKDH5: EQUALS RECORD 0.27 s; reproduces Part A None 
+a2:d_h-1e-8-3-35978_a16 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-8-3-35978_a6 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-3-36001_a8 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-3-37359_a12 VKDH5: EQUALS RECORD 0.33 s; reproduces Part A None 
+a2:d_h-1e-8-3-37359_a18 VKDH5: EQUALS RECORD 0.35 s; reproduces Part A None 
+a2:d_h-1e-8-3-37359_a8 VKDH5: EQUALS RECORD 0.26 s; reproduces Part A None 
+a2:d_h-1e-8-3-38435_a13 VKDH5: EQUALS RECORD 0.22 s; reproduces Part A None 
+a2:d_h-1e-8-3-38435_a19 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-3-38435_a9 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-3-38439_a15 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-8-3-38439_a5 VKDH5: EQUALS RECORD 0.24 s; reproduces Part A None 
+a2:d_h-1e-8-3-38446_g3 VKDH5: DIFFERS ['abserr', 'value'] leaves False 10.03 s; reproduces Part A None 
+a2:d_h-1e-8-3-38797_a13 VKDH5: EQUALS RECORD 0.31 s; reproduces Part A None 
+a2:d_h-1e-8-3-38797_a19 VKDH5: DIFFERS [] leaves False 0.39 s; reproduces Part A None 
+a2:d_h-1e-8-3-38797_a9 VKDH5: EQUALS RECORD 0.28 s; reproduces Part A None 
+a2:d_h-1e-8-3-39147_g0 VKDH5: EQUALS RECORD 0.05 s; reproduces Part A None 
+a2:d_h-1e-8-3-727_a4 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-8-3-772_a14 VKDH5: EQUALS RECORD 0.23 s; reproduces Part A None 
+a2:d_h-1e-8-3-906_a11 VKDH5: EQUALS RECORD 0.01 s; reproduces Part A None 
+a2:d_h-1e-8-3-906_a17 VKDH5: EQUALS RECORD 0.01 s; reproduces Part A None 
+a2:d_h-1e-8-3-906_a7 VKDH5: EQUALS RECORD 0.10 s; reproduces Part A None 
+a2:d_h-1e-8-3-923_a13 VKDH5: DIFFERS [] leaves False 0.09 s; reproduces Part A None 
+a2:d_h-1e-8-3-923_a19 VKDH5: EQUALS RECORD 0.06 s; reproduces Part A None 
+a2:d_h-1e-8-3-923_a9 VKDH5: EQUALS RECORD 0.13 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-8-k3_1.json#39 VKDH5: DIFFERS ['value', 'abserr', 'num_regions'] leaves None 8.80 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture1/captures_capture1-1e-8-k3_1.json#53 VKDH5: DIFFERS ['value', 'abserr'] leaves None 10.29 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-8-k1_301.json#3 VKDH5: DIFFERS ['value', 'abserr'] leaves None 8.82 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-8-k3_1.json#1 VKDH5: DIFFERS ['value', 'abserr'] leaves None 1.70 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-8-k1_301.json#2 VKDH5: DIFFERS ['value', 'abserr'] leaves None 8.88 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-8-k2_302.json#35 VKDH5: DIFFERS ['value', 'abserr'] leaves None 4.63 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-8-k2_302.json#3 VKDH5: DIFFERS ['value', 'abserr'] leaves None 1.10 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-8-k1_102.json#39 VKDH5: DIFFERS ['value', 'abserr'] leaves None 6.90 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capture2/captures_capture2-1e-8-k2_302.json#45 VKDH5: DIFFERS ['value', 'abserr'] leaves None 6.71 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-8-k2_2.json#1 VKDH5: DIFFERS ['value', 'abserr'] leaves None 10.65 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-8-k2_2.json#0 VKDH5: DIFFERS ['value', 'abserr'] leaves None 2.66 s; reproduces Part A None 
+cap:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/state/captures/capturerb/captures_capturerb-1e-8-k2_302.json#1 VKDH5: DIFFERS ['value', 'abserr'] leaves None 6.87 s; reproduces Part A None 
+504 of 716 equal their record
+0 fail to reproduce Part A's record
+# ----
+# end 2026-12-01T12:47:07Z
+# exit 0

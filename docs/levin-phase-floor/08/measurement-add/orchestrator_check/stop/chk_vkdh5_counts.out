@@ -1,0 +1,10 @@
+158 ('touched', 'a', 'K returned', False)
+2 ('touched', 'a', 'K returned', True)
+88 ('touched', 'a', 'Q only', False)
+352 ('touched', 'a', 'Q only', True)
+724 ('touched', 'g', 'K returned', False)
+2899 ('untouched', 'a', True, True)
+2 ('untouched', 'g', True, None)
+69 ('untouched', 'g', True, True)
+{'num_08_checks': 26955, 'num_08_refusals': 0, 'num_08_redeclared': 26955, 'num_08_value_changed': 19772, 'num_08_extra_solves': 672377, 'num_08_no_knots': 0, 'calls': 4294, 'knots_supplied': 4294}
+odd: [] 0

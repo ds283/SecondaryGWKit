@@ -1,0 +1,17 @@
+# 2026-12-01T11:34:29Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/knots_pass_add.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/smoke/sids_smoke.txt 0 1 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/smoke/knots
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/knots_pass_add.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/knots_pass_add.py", line 64, in main
+    rec, name, cap = load_call(sid, RP, manifests)
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/knots_pass_add.py", line 47, in load_call
+    return RP.load_capture(cap), name, cap
+           ~~~~~~~~~~~~~~~^^^^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/from_07d_a2/replay_07d.py", line 91, in load_capture
+    return cp.loads(blob)
+           ~~~~~~~~^^^^^^
+ModuleNotFoundError: No module named 'harness'
+# exit 1 at 2026-12-01T11:34:30Z

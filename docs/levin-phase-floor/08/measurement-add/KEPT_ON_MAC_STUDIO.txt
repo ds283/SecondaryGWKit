@@ -1,0 +1,8 @@
+# KEPT_ON_MAC_STUDIO: levin-phase-floor 08 Part A'' (every pickle and every file over 2 MB)
+# written 2026-12-01T13:37:19Z on mps026298.phys.susx.ac.uk by /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/kept_add.py (sha256 276f82a0ca2521aef532ce0ceae3daa1602ffabb11ddb857444c0e3c7dce185f)
+# roots: /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add, /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-add-knots-20261201T113824, /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-add-replay-20261201T114203
+# 26008 files, 524373416 bytes in all; 3 listed
+# sha256  size_bytes  path
+0c0c10fd2d2202a3bd032f93ab7d1c93db2677ff854742d68dc2601058ff79ab      14028986  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/tables/calls_add.json
+d8f2066bba5c08a4825c273035865d5a46f36312b219b701c919fe9e9730b536       7695726  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/protected_after.tsv
+d8f2066bba5c08a4825c273035865d5a46f36312b219b701c919fe9e9730b536       7695726  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/protected_before.tsv

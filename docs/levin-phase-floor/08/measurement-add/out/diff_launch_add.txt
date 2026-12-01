@@ -1,0 +1,31 @@
+--- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement/scripts/launch_08.py	2026-11-30 12:24:37
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/launch_add.py	2026-12-01 11:36:54
+@@ -1,4 +1,7 @@
+-"""levin-phase-floor prompt 08 Part A: 07d diag5's scripts/launch_diag5.py (= refs7's launch_refs7.py; copied unchanged
++"""(prompt 08 addendum: Part A's launch_08.py copied as launch_add.py, changed only where marked "prompt 08 addendum":
++the worktree is the addendum's; the driver is scripts/run_add.py; the slug must start "add-".)
++
++levin-phase-floor prompt 08 Part A: 07d diag5's scripts/launch_diag5.py (= refs7's launch_refs7.py; copied unchanged
+ into from_07d_diag5/) copied, changed only where marked "prompt 08": the driver is scripts/run_08.py; the prompt recorded
+ in the registry is "08"; the detached sh and the run's recorded cwd are the worktree. The earlier text follows.
+ 
+@@ -38,15 +41,17 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = HERE.parent
+-CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619")  # prompt 08: the worktree
++CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f")  # prompt 08: the worktree; prompt 08 addendum: the addendum's
+ PYTHON = "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python"
+-SCRIPT = HERE / "run_08.py"  # prompt 08
++SCRIPT = HERE / "run_add.py"  # prompt 08; prompt 08 addendum: run_add.py
+ HEARTBEAT_MEANS = ("Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each "
+                    "command's start and end, and every 60 s by a thread of the driver while its process lives.")
+ 
+ 
+ def main():
+     slug, plan_p, purpose_p, scope_p = sys.argv[1], Path(sys.argv[2]).resolve(), Path(sys.argv[3]), Path(sys.argv[4])
++    if not slug.startswith("add-"):  # prompt 08 addendum
++        raise SystemExit("the slug must start add-")  # prompt 08 addendum
+     plan = json.loads(plan_p.read_text())
+     if plan.get("label") != slug:
+         raise SystemExit("the plan's label is not the slug")

@@ -1,0 +1,4 @@
+# 2026-12-01T11:37:16Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/plan_add.py replay add-replay VKD VKDV VKDH5 VKDH20 VKDH60
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/plan_add-replay.json: 5 stages; projected wall (the longest part of each stage, summed) 3.10 h; per stage [37.1, 37.2, 37.2, 37.2, 37.2] min
+# exit 0 at 2026-12-01T11:37:21Z

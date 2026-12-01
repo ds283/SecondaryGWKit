@@ -1,0 +1,36 @@
+def call_knots(rec, xs0, xs1):
+    """(edges_all or None, n_tables, note): Part A's v3 reading of the call's knots, unchanged."""
+    from tools.filon_reference import production_edges
+
+    f = rec["f"]
+    th = rec["theta"]
+    try:
+        edges_all, n_tables = production_edges(rec)
+        return edges_all, n_tables, None
+    except Exception as e:  # noqa: BLE001
+        edges_all, n_tables, edges_err = None, None, repr(e)[:300]
+    try:
+        grp = th["theta"].__self__
+        cl0 = dict(zip(f[0].__code__.co_freevars, [c_.cell_contents for c_ in f[0].__closure__]))
+        objs = list(zip(grp.phases, grp.coefficients)) + [
+            (cl0["mod_Gk"], cl0["k"].k), (cl0["mod_Tk"], cl0["q"].k * cl0["cs"]), (cl0["mod_Tk"], cl0["r"].k * cl0["cs"])]
+        ks, n_t = [], 0
+        lo_, hi_ = min(xs0, xs1), max(xs0, xs1)
+        for o, c_ in objs:
+            co_ = o._corrections
+            xst = co_.x_star
+            if xst > 0:
+                ks.append(math.log(xst / c_))
+            reached = co_.near is not None and c_ * math.exp(lo_) < xst
+            if reached:
+                n_t += 1
+                for interp in (co_._r_interp, co_._ell_interp):
+                    if interp is not None:
+                        ks.extend(float(B) - math.log(c_) for B in np.asarray(interp.breakpoints).ravel())
+        edges_all = sorted(set([lo_, hi_] + [k_ for k_ in ks if lo_ < k_ < hi_]))
+        return edges_all, n_t, ("analytic block: near-region interpolants reached by " + str(n_t) +
+                                " objects; edges are their breakpoints and the x_star crossings")
+    except Exception as e:  # noqa: BLE001
+        return None, None, (edges_err or "") + f"; analytic reader: {repr(e)[:200]}"
+
+

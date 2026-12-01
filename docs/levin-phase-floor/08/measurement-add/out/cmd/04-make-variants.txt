@@ -1,0 +1,6 @@
+# 2026-12-01T11:35:42Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/make_variants_add.py
+VKDH5 5 77b9b1134762
+VKDH20 20 d482622bf6ff
+VKDH60 60 648c8cc9a3fa
+# exit 0 at 2026-12-01T11:35:43Z

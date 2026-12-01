@@ -1,0 +1,4 @@
+# 2026-12-01T11:33:09Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/protected_add.py snapshot /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/state/protected_before.tsv
+39551 files hashed; scratch copy: 5 certified files, 0 differ from the certification
+# exit 0 at 2026-12-01T11:33:21Z

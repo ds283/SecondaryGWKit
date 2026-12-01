@@ -1,0 +1,22 @@
+--- VKDV
++++ VKDH5
+@@ -5469,7 +5469,7 @@
+                 region._declared_resolution = None
+         _restore_error(leaf)
+         if trusted:
+-            if dS_08 is not None and _V08_ACTION == "DV":  # variant 08
++            if dS_08 is not None and _V08_ACTION == "DV" and len(ks_08) >= _V08_VALUE_MIN_KNOTS:  # variant 08; prompt 08 addendum: K returned at T knots or more
+                 _set_value(leaf, alt_08, "knots")
+                 num_08_value_changed += 1
+             else:
+@@ -6875,8 +6875,9 @@
+ 
+ 
+ # variant 08: this variant's constants
+-_VARIANT_08 = 'VKDV'
++_VARIANT_08 = 'VKDH5'  # prompt 08 addendum
+ _V08_SIGNAL = 'K'
+ _V08_ACTION = 'DV'
+ _V08_MIN_KNOTS = 1
+ _V08_TAKES_KNOTS = True
++_V08_VALUE_MIN_KNOTS = 5  # prompt 08 addendum: T, the value's knot threshold (K at T knots or more, else Q)

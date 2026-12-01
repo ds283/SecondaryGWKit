@@ -1,0 +1,37 @@
+{
+ "label": "add-knots",
+ "results": [
+  {
+   "name": "knots-p0",
+   "exit": 0,
+   "wall_s": 6.117020845413208
+  },
+  {
+   "name": "knots-p1",
+   "exit": 0,
+   "wall_s": 6.14175009727478
+  },
+  {
+   "name": "knots-p2",
+   "exit": 0,
+   "wall_s": 6.140852212905884
+  },
+  {
+   "name": "knots-p3",
+   "exit": 0,
+   "wall_s": 6.13970685005188
+  },
+  {
+   "name": "knots-p4",
+   "exit": 0,
+   "wall_s": 6.1383750438690186
+  },
+  {
+   "name": "knots-p5",
+   "exit": 0,
+   "wall_s": 6.13661003112793
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-01T11:38:31Z"
+}

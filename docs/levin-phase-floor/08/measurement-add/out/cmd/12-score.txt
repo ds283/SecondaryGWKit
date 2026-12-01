@@ -1,0 +1,23 @@
+# 2026-12-01T13:33:43Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-6afe63f
+# cmd: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/scripts/score_add.py VKD VKDV VKDH5 VKDH20 VKDH60
+# levin-phase-floor 08 Part A″: table A1, honesty (as table 4), on Part A's scored set
+
+Columns: state/columns_tables_add.md. Scored set: Part A's, 493 calls. The rule's own set over tree and VKD, VKDV, VKDH5, VKDH20, VKDH60: 493 calls; entering 0, leaving 0.
+
+## Reproduction of Part A's VKD and VKDV (section 9.2.4 item 3)
+
+- VKD: {'equal': 2534, 'not compared': 1760}
+- VKDV: {'equal': 2534, 'not compared': 1760}
+- differing: none
+
+## Verdicts
+
+| code | honest | dishonest | unconverged | conv lost / gained (4,294) | touched | qualifies | new dishonest | carriers dishonest |
+|---|---|---|---|---|---|---|---|---|
+| tree | 480 | 12 | 1 | – | – | – |  |  |
+| VKD | 492 | 0 | 1 | 0 / 0 | 812 | yes |  |  |
+| VKDV | 492 | 0 | 1 | 0 / 0 | 1244 | yes |  |  |
+| VKDH5 | 492 | 0 | 1 | 0 / 0 | 970 | yes |  |  |
+| VKDH20 | 492 | 0 | 1 | 0 / 0 | 812 | yes |  |  |
+| VKDH60 | 492 | 0 | 1 | 0 / 0 | 812 | yes |  |  |
+# exit 0 at 2026-12-01T13:33:55Z

@@ -186,6 +186,128 @@ Cost is not an argument either way (README §5 rule 4). Part D measures; the use
 - **The constants' comments state their basis,** from §2's tables, conservatively (the campaign's practice: a
   cut-off starts generous, with a stated basis).
 
+**As amended at Part A″'s stop (§9.3), the fix is variant VKDH5.** The user, on Part A: *"OK, let's go for VKDV"*; on
+the knots, *"yes, it should supply knots to the integrator"* and, for the analytic components, *"I think we want
+(b)"*; on $K$'s own error, *"Agreed, keep VKDV as replayed"*; and on Part A″'s tables, *"Go with VKDH5"*. VKDH5 is
+VKDV with one change: a trusted Levin leaf returns $K$ only if it spans at least five knots, and $Q$ otherwise, with
+the same declaration either way. The reference implementation is Part A″'s variant,
+`docs/levin-phase-floor/08/measurement-add/scripts/variants_add/levin_quadrature_VKDH5.py` (SHA-256 `77b9b113…`). Its
+diff against Part A's VKDV module is `measurement-add/out/variants/VKDH5.diff` (`d3c26e6a…`, two lines changed and
+one added, each marked "prompt 08 addendum"), and VKDV's against 07d's module is `measurement/out/variants/VKDV.diff`
+(`c726782b…`, every line marked `variant 08`). The names below replace the variant's (`knots_08`, `ks_08`, `dS_08`,
+`alt_08`, the `num_08_*` counts and the `_V08_*` constants). The variant's other signals and actions (`_V08_SIGNAL`
+`N2` and `CK`, `_V08_ACTION` `R` and `D`) are inert in VKDH5 and are not carried.
+
+### 1.1 The change in `_check_leaf`
+
+On a leaf the trust check trusts, after the rate rules, if it is a Levin leaf (`not leaf.is_direct`) and the call
+was given knots:
+1. **The knots inside it.** With $[\ell, h]$ the leaf's span ordered, the knots $k$ with $\ell < k < h$ (strictly);
+   $m$ of them. If $m \ge$ `_LEVIN_KNOT_MIN_KNOTS` (1), the leaf is **re-solved on its knot intervals**
+   $[\ell, k_1], [k_1, k_2], \dots, [k_m, h]$.
+2. **Each interval** is solved by `_adaptive_levin_subregion` with the call's own arguments, exactly as the
+   variant passes them: the call's `chebyshev_order` and `rtol`, `force_direct=False` (so an interval below
+   `CC_GATE_PHASE_VARIATION` goes to Clenshaw–Curtis, as any region would), `guard_rates`,
+   `guard_sign_change_phases`, the vectorize cache and the diagnostics path. The intervals' values are summed by
+   `math.fsum`: that sum is $K$.
+3. **It declares** $D + |K - Q|$, where $D = \max(\text{abserr}, \delta_1)/(1 - r)$ is the trust declaration it
+   declares today. Nothing else in the leaf's declaration, floors or flags changes.
+4. **The value it returns:** $K$ (`_set_value(leaf, K, "knots")`, a new value kind) if $m \ge$
+   `_LEVIN_KNOT_VALUE_MIN_KNOTS` (5); otherwise $Q$, as today (`"quarters"`). The declaration of item 3 is the same
+   whichever value is returned.
+5. **It stays trusted.** The fix refuses nothing; $r$, $\delta_1$, $\delta_2$ and the chase stop's record of the
+   check are unchanged.
+
+The intervals' solves are made by calling `_adaptive_levin_subregion` directly, as the variant does (Part A's
+deviation 17), so they are **outside every existing count** (`num_cc_solves` among them) and are counted only by
+§1.4's counts. A call in which no leaf is re-solved is the same computation as 07d's code.
+
+**Not added (the user's ruling, §9.2.1):** $K$'s own error on its intervals.
+
+### 1.2 The argument, and what `QuadSourceIntegral` supplies
+
+- **`adaptive_levin_sincos(..., knots=None)`** and **`_adaptive_levin(..., knots=None)`**: an optional sequence of
+  $x$ (the integration variable) at which some ingredient of the integrand changes representation (a spline or
+  table knot, a node, a declared break). The driver sorts it once. Knots outside a leaf are ignored. `None` (the
+  default) is 07d's behaviour exactly. An empty sequence is the same computation, recorded as supplied.
+  `adaptive_levin_sincos` only passes it through; its body is otherwise unchanged. The docstrings say what a knot is,
+  what the driver does with one, and that the integrator names no table: the caller says where its integrand's
+  pieces join.
+- **`ComputeTargets/QuadSourceIntegral.py` supplies the knots** on every `adaptive_levin_sincos` call it makes, from
+  the objects it builds the integrand from. **The list equals the one Part A″ gave the variant,** value for value
+  (each call's SHA-256 is in `measurement-add/state/knots_lists_add.json`), so that X8 can hold:
+  - **group calls** (`phase_group_Levin_integral`): the interior edges of `tools.filon_reference.production_edges`
+    (each active constituent's phase-spline knots; the Green's function amplitude spline's knots; every cumulative
+    table's nodes, its nearest-node switch midpoints and its declared breaks; merged where closer than $10^{-9}$;
+    strictly inside the call's span);
+  - **analytic calls** (`_three_bessel_Levin`): what Part A″'s extended reader (`measurement-add/scripts/knots_add.py`,
+    `call_knots`) reads, **on every component**: each component's $\log(x_*/c)$ and its near-region interpolants'
+    breakpoints less $\log c$, for the components whose near region the span reaches, strictly inside the span. On
+    the three-Bessel cosine component the amplitudes are `f[0]`'s; on the sine component `f[0]` is the constant
+    `lambda x: 0.0` and they are `f[1]`'s. The call's list is the union over components (no call of Part A″'s has two
+    components with knots, its deviation 5). An analytic call whose span reaches no near region gets an empty list.
+
+  `production_edges` and the extended reader read these by walking a captured integrand's closures. **Part B finds
+  the route by which `QuadSourceIntegral` has these objects in hand**, without walking closures and without the
+  integrator naming any of them, and says it in the log. A list that cannot be made equal to the readers' on every
+  call kind is a stop (§8).
+
+### 1.3 Where it does not act
+
+On Part A″'s 4,294 replayed calls every call is given a list. The fix does not act:
+- **on calls with no knot inside a trusted Levin leaf:** 2,970 of the 4,294 (1,973 analytic calls with no knot
+  inside the span, 997 calls with knots and no trusted Levin leaf spanning one). Each equals 07d's code in value,
+  abserr, `converged`, `num_regions`, maximum depth and every returned leaf (two (Rb) calls, `h-1e-8-0-33786` #5 and
+  `h-1e-8-1-10772` #4, have no leaves in 07d's census record to compare, and equal it at call level);
+- **on Clenshaw–Curtis leaves,** untrusted leaves, and leaves spanning no knot;
+- **on callers that pass no knots** (`knots=None`): LiouvilleGreen's and every test's that does not pass them.
+
+**Where it acts but returns $Q$:** a trusted Levin leaf over 1–4 knots is re-declared and returns $Q$. On the 4,294,
+1,324 calls have a leaf re-solved; on 440 of them no leaf returns $K$, and 354 of all 1,324 equal 07d's code at call
+level, their leaves not.
+
+### 1.4 Counts in the result
+
+Added to `_adaptive_levin`'s result, as 07d's counts were, with their docstring:
+- **`num_knot_checks`:** trusted Levin leaves re-solved on their knot intervals. Each is re-declared, so it equals the
+  variant's `num_08_checks` and `num_08_redeclared` (equal on every one of Part A″'s replays; `num_08_refusals` is 0
+  on each);
+- **`num_knot_values`:** of those, the leaves that return $K$ (`num_08_value_changed`);
+- **`num_knot_solves`:** the interval solves (`num_08_extra_solves`);
+- **`knots_supplied`:** whether the call was given knots (`not num_08_no_knots`).
+
+A call is **untouched** iff `num_knot_checks` is 0. On the 4,294: 26,955 checks, 19,772 values, 672,377 solves.
+
+### 1.5 The constants and their basis
+
+- **`_LEVIN_KNOT_MIN_KNOTS = 1`:** a trusted Levin leaf spanning any knot is re-solved and re-declared. Basis (§2's
+  tables 2 and 3): the shared error is the collocation's failure to resolve the amplitudes' piecewise structure; the
+  leaf re-solved between its knots leaves a median $8.3\times10^{-5}$ of it on the 86 understating leaves; they occur
+  from the 1–4 knot band up (2 at 1–4, 2 at 5–19); SK1 detects 85 of 86, and no higher threshold detects more. The
+  added term has no multiplier. Its margin, measured: on every B-M leaf with a settled reference and a knot re-solve
+  (1,440 sample, 350 carrier), the value VKDH5 returns against $e' + |K-Q|$ is bounded on 1,198 and understates on
+  none; the largest decided ratio is 0.743 on the sample (`1-4|g|10-20#024`, 2 knots, where $Q$ is returned) and
+  0.442 on the carriers (`measurement-add/out/tables/a2_leaves.md`).
+- **`_LEVIN_KNOT_VALUE_MIN_KNOTS = 5`:** $K$ is returned only on a leaf spanning at least five knots. Basis, leaf level
+  (Part A's B-M leaves with a settled reference, sample and carriers; where one of $K$ and $Q$ is decidedly closer to
+  the reference): at 1 knot $K$ is closer on 9 and $Q$ on 9; at 2–4, 15 and 33; at 5–19, 55 and 36; at 20–59, 101
+  and 23; at 60+, 205 and 0. Call level, on the 493 scored referenced calls, distances from the reference: VKDH5 is
+  closer than VKD (which returns $Q$ everywhere) on 247 and farther on 90; closer than VKDV ($T = 1$) on 148 and
+  farther on 109; closer than VKDH20 on 162 and farther on 99; and more than 10× farther than the better of VKD and
+  VKDV on 13 calls, the fewest of the five codes (VKD 153, VKDV 27, VKDH20 49, VKDH60 113)
+  (`measurement-add/orchestrator_check/stop/`). The threshold is not resolved finer than the bands measured:
+  5 is the lowest band edge above which $K$ is closer more often than $Q$.
+
+The comments state both, that the margin is thinnest on 1–4-knot leaves at $V/\pi$ 10–20, and that $K$ is
+unmeasured at leaf level on the three-Bessel sine component
+(`[08-addendum-k-unmeasured-on-sine-component-leaves]`).
+
+### 1.6 Docstrings and comments
+
+The comment above `_LEVIN_TRUST_MAX_RATIO` (what the trust test cannot see) gains what is now done about it where the
+caller gives knots, and where it is not (no knots). `_check_leaf`'s docstring, `_set_value`'s value kinds and the
+result-dict docstring are updated. The agent lists each with its line.
+
 ## 2. The measurement — Part A, on the Mac Studio, a planned stop
 
 Ray-free, no lock, in a worktree at the dispatch SHA. Records under `var/levin-phase-floor-08/measurement/`. Long
@@ -296,6 +418,57 @@ polynomial with many knots in a leaf, on which 07d's code trusts a leaf that und
 the carriers' captured integrands (R2-28 and one of diag5's), each honest or unconverged; every call of a test where
 the fix does not act bit-identical to 07d's code; and the breakages §9 names, each caught.
 
+**As amended for VKDH5 (§9.3).** In `AdaptiveLevin/tests/`, in a new module the agent names, unless a test says
+otherwise. Ray-free and store-free, as every test root is.
+- **(a) A constructed piecewise integrand.** An amplitude that is piecewise polynomial with many knots (at least 20)
+  inside one region, with a derivative jump at each, times $\cos$ and $\sin$ of a phase with $V$ of a few tens of
+  $\pi$ over the region, with a closed-form or independently computed integral. At production's $N = 24$:
+  - **without knots** (`knots=None`, 07d's code), a trusted Levin leaf over the knots declares less than its true
+    error (the blind spot, reproduced; if the agent cannot construct one, it stops and asks);
+  - **with the knots,** that leaf returns $K$ (value kind `"knots"`), declares $D + |K - Q|$ with $D$ and $Q$
+    recomputed in the test from the leaf's own solves, and the declaration is at or above its true error; the call
+    is honest or unconverged.
+- **(b) The argument.** `knots=None` and `knots=[]` give the same value, abserr, `converged`, regions and leaves as
+  07d's code on (a)'s integrand and on one existing test's, with `num_knot_checks` 0; knots outside every trusted
+  Levin leaf (outside the span, or only inside Clenshaw–Curtis leaves) the same; unsorted knots the same as sorted.
+- **(c) The two thresholds,** on trusted Levin leaves spanning exactly 1, 4 and 5 knots (the knots placed by the
+  test): the leaf over one knot is re-solved as two intervals; the leaves over 1 and 4 knots are re-declared
+  $D + |K - Q|$ and return $Q$ (value kind `"quarters"`, value equal to $Q$ recomputed in the test); the leaf over 5
+  returns $K$ (`"knots"`) with the same form of declaration.
+- **(d) The counts.** On (a) with knots, `num_knot_checks` equals the trusted Levin leaves spanning a knot,
+  `num_knot_values` those of them spanning at least five, and `num_knot_solves` the intervals solved, each counted
+  by the test through a wrapper of `_adaptive_levin_subregion`; `num_cc_solves` counts none of the interval solves
+  (an interval below the gate goes to Clenshaw–Curtis without being counted there), as in the variant.
+- **(e) `QuadSourceIntegral`'s knots,** in `ComputeTargets/tests/`, with the stand-in model pattern or
+  `StoreFixtures/`: on a constructed group call, a constructed three-Bessel analytic call whose knots are on the
+  cosine component (`f[0]`) and one whose knots are on the sine component (`f[1]`, with `f[0]` constant), the list
+  the caller passes equals §1.2's readers' (`production_edges`' interior edges; the extended reader's), value for
+  value; and an analytic call whose span reaches no near region gets an empty list, not `None`.
+- **(f) The captured integrands** (R2-28, diag5's `h-1e-8-0-33853` #4 and the sine-component call
+  `d:h-1e-7-2-1577|a18`): captures are pickles on the Mac Studio and cannot be test fixtures, so these are **replays
+  in Part B's records**, not unit tests: a script in `docs/levin-phase-floor/08/code/` runs them at the commit from
+  hashed copies of their captures, each equal to VKDH5's replay record (§9.3.5's table) and honest against its
+  reference.
+
+**Breakages,** each recorded with the test that catches it, then reverted:
+- **(i)** $K$ returned with the declaration left at $D$: (a)'s bound must fail;
+- **(ii)** $Q$ returned on every leaf, with $D + |K-Q|$ declared (VKD): (a)'s and (c)'s value-kind and value
+  assertions must fail;
+- **(iii)** `adaptive_levin_sincos` not passing `knots` to the driver: (a) must fail;
+- **(iv)** `_LEVIN_KNOT_MIN_KNOTS` set to 2: (c) must fail;
+- **(v)** the interval solves counted in `num_cc_solves` or the driver's own solve counts: (d) must fail;
+- **(vi)** `QuadSourceIntegral` passing no knots: (e) must fail;
+- **(vii)** `_LEVIN_KNOT_VALUE_MIN_KNOTS` set to 1 (VKDV) and, separately, to 6: (c) must fail each time;
+- **(viii)** `QuadSourceIntegral` reading only `f[0]` on analytic calls (Part A's reader): (e)'s sine-component case
+  must fail.
+
+**Existing tests are predicted unchanged:** no existing test passes `knots`, so every existing assertion holds at the
+commit as at the parent. A changed existing assertion is reported as a deviation, with why.
+
+**The LiouvilleGreen draws** (07d's `docs/levin-phase-floor/07d/code/lg_draws_07d.py`, copied, recording
+`num_knot_checks`): no LiouvilleGreen call passes knots, so all 4,320 draw calls are predicted bit-identical at the
+parent and the commit. One that is not is a stop.
+
 ## 4. Records of the code (Part B)
 
 As 07d §4: the log `logs/08-trust-blind-spot-and-g3-fact-finding.md`, the code's records under
@@ -350,7 +523,8 @@ projection from K0. Beyond 48 hours is a stop.
 - **In Part A,** no signal qualifies on the carriers: report before scoring the variants.
 - **In Part B:** an acceptance test that cannot pass without a change outside §1 as amended; a LiouvilleGreen test
   failing at the commit that passes at the parent; an output differing from the chosen variant's replay record on a
-  call the review replays.
+  call the review replays; a knot list from `QuadSourceIntegral` that cannot be made equal to §1.2's readers'; a
+  LiouvilleGreen draw call not bit-identical (§9.3).
 - **In Part C:** S0′ failing; the projection beyond 48 hours; a call X1 says is untouched differing from 07d's, or X8
   failing, before anything else is scored; a lock held.
 - **In Part D:** the cap experiment's projection beyond 12 hours; a call that changes at cap 20 in the harness
@@ -505,6 +679,130 @@ Part A's `issues.md` proposes eight. On the user's word (*"Issues: fine"*), in t
   $5\times10^{10}$–$3\times10^{11}$ declaring $D = 0$, where VKDV declares only $|K-Q|$ and $E$ is 50–70× that.
 - **Dropped:** items 5 and 6 (variants not chosen), 7 (a rule breach, in §9.1 and the log's deviation 7) and 8 (a
   method note, the log's deviation 11).
+
+*§1, §3 and the predictions' additions: §9.3.*
+
+### 9.3 At Part A″'s stop, 2026-12-01: VKDH5, and §1 and §3 written
+
+Written by the laptop orchestrator. Part A″'s records are in `docs/levin-phase-floor/08/measurement-add/`, copied by a
+list made on the Mac Studio (222 files, each re-hashed on the laptop; the rest listed in `KEPT_ON_MAC_STUDIO.txt`,
+`KEPT_REPLAYS_ON_MAC_STUDIO/`, `KEPT_KNOTS_ON_MAC_STUDIO.txt` and `DUPLICATES_IN_GIT.txt`), with the orchestrator's
+checks in `orchestrator_check/` (its README says what each is).
+
+#### 9.3.1 What Part A″ found
+
+It ran on the Mac Studio on 2026-12-01 from 11:32Z to 13:40Z, in the worktree `SecondaryGWKit-lpf08-6afe63f` at
+`6afe63f6` (code `2e6fee05`), and stopped at §9.2.4 item 5 with no stop condition met: two registered runs
+(`add-knots-20261201T113824`, 7 s; `add-replay-20261201T114203`, 1 h 51 min against 3.10 h projected), 13
+deviations (1 structurally required, 9 implementation choices, 3 unintended drift), 2 proposed issues.
+- **The reader:** on all 2,534 calls Part A's reader read, the extended reader's list equals Part A's value for value.
+  It reads the other 1,760 analytic calls through `f[1]`: 972 with no knot inside the span, 160 with 1–4, 628 with
+  5–19, none with more.
+- **Reproduction:** VKD and VKDV equal Part A's records bit for bit on those 2,534 calls.
+- **A1, honesty:** every code, VKD, VKDV, VKDH5, VKDH20 and VKDH60, is 492 honest / 0 dishonest / 1 unconverged of
+  493 scored (07d's code 480 / 12 / 1), with no `converged` change on the 4,294, and qualifies. On the 82 referenced
+  calls among the 1,760 newly read, every code is honest on all 82 (table A3).
+- **A2, accuracy,** each code's $|v - {\rm ref}|$ compared with another code's, decided beyond twice the reference's
+  spread: against VKD, VKDV is closer on 239 calls and farther on 106, VKDH5 247 and 90, VKDH20 227 and 101, VKDH60
+  130 and 85. More than 10× farther from the reference than the better of VKD and VKDV: 07d's code 158 calls, VKD
+  153, VKDV 27, VKDH5 13, VKDH20 49, VKDH60 113. At leaf level, the value each code returns against the other value
+  (closer / farther): VKDV 328 / 69, VKDH5 345 / 52, VKDH20 320 / 77, VKDH60 254 / 143, VKD 69 / 328.
+- **A4, cost** against 07d's code: regions 1.0041 on group calls under every code, wall about 2.2 on group calls and
+  1.06 on analytic calls; the codes form the same $K$ and differ only in the value returned.
+
+**The orchestrator's check** (`orchestrator_check/stop/`) passed: the extended reader on ten analytic calls (five
+Part A read, five it did not) equals an independent closure search by hex; VKD and VKDV reproduce Part A's records
+on three calls; each hybrid differs from VKDV in the two marked lines and its constant; R2-28 re-run under VKDH20
+equals the agent's record; A1 and A2 re-scored from the records in exact fractions equal the agent's.
+
+**A breach of Part A's records, repaired on the user's word.** At 11:32:45Z, before its own "before" snapshot of the
+protected inputs (taken at 11:33Z), the agent ran Part A's `scripts/rec08.sh` with an empty command. That appended
+54 bytes to Part A's `out/commands.log` (SHA-256 then `d6a8cc08…`; its first 3,451,249 bytes still `2cdfa7c2…`, the
+value in Part A's `KEPT_ON_MAC_STUDIO.txt`) and created `out/cmd/.txt` (125 bytes). The agent's log does not report it;
+its deviation 3 (an empty `rec_add.sh` from a failed `sed`) is the nearest. The user: *"restore Part A's
+`commands.log` and delete the stray `cmd/.txt` on the Mac Studio."* Both done by the orchestrator on 2026-12-01: the
+log truncated to 3,451,249 bytes (SHA-256 `2cdfa7c2…` again), the stray file deleted. Recorded in
+`orchestrator_check/README.md`; the agent's records are left as written.
+
+#### 9.3.2 The ruling: VKDH5
+
+Asked whether the trade-off was VKDH20's caution against its calls farther from the reference, and how often VKDH5
+and VKDH20 are each closer to the reference, the orchestrator scored them head to head
+(`orchestrator_check/stop/chk_h5_h20.out`): VKDH5 closer on 162 calls, VKDH20 on 99, the same value on 162,
+undecided on 70; the loser more than 10× farther on 36 calls for VKDH20 and 5 for VKDH5. The two differ only on
+leaves of 5–19 knots. VKDH20's one advantage is caution: no analytic leaf spans 20 knots, so it never returns $K$ on
+the sine component, where $K$ is unmeasured at leaf level. The user: *"Go with VKDH5"*. §1 and §3 are written for
+it above.
+
+#### 9.3.3 The census's cost
+
+On Part A″'s 4,294 replays VKDH5 takes, against 07d's code, 1.0041 of the regions and 2.24 of the wall on the 795
+group calls, and 1.063 of the wall on the 3,499 analytic calls (table A4); the interval solves are 672,377 on 26,955
+re-solved leaves. 07d's census took 79,457 s (22.07 h). If the whole census scaled as these group calls, it would take
+about 49 h, past §6's 48-hour stop; the replayed group calls were drawn toward knot-dense leaves, so the
+census-weighted figure is likely lower. **§6's harness projects it** from X0's K0 run at the new code. Beyond 48 hours
+is a stop, reported with what would be cut.
+
+#### 9.3.4 Additions to §5's and §6's predictions
+
+- **X1** counts a call untouched if `num_knot_checks` is 0, and compares value, abserr, `converged`, `num_regions` and
+  the maximum depth. On Part A″'s 4,294 replays, 2,970 are untouched, and each equals 07d's code in those and in every
+  returned leaf it has (§1.3). 1,324 are touched; 354 of them equal 07d's code at call level, their leaves not.
+- **X4.** Every referenced call of §2.1 is predicted honest or unconverged, as in VKDH5's replays: 492 honest and 1
+  unconverged (the regression call unconverged at 07d's code too) of 493 scored, and the 82 referenced newly knotted
+  analytic calls honest. The carriers' ratios under VKDH5: R2-28 0.000132 and 0.000133 (1.10 at 07d's code);
+  `R:a:W2-0-12977-5` 0.00033 and 0.00215; refs7's seven at both rtols $9.9\times10^{-7}$–0.00072; (Rb)'s
+  `h-1e-*-2-21710` #3 $6.4\times10^{-5}$ (1.10 at 07d's code).
+- **X8 — the code is VKDH5.** Every census call among Part A″'s 4,294 VKDH5 replay records
+  (`measurement-add/KEPT_REPLAYS_ON_MAC_STUDIO/VKDH5.txt`) equals its record bit for bit in value, abserr,
+  `converged`, `num_regions` and maximum depth, and in the counts by §1.4's mapping (`num_knot_checks` to
+  `num_08_checks`, `num_knot_values` to `num_08_value_changed`, `num_knot_solves` to `num_08_extra_solves`). A
+  record whose rtol override no census call has is not scored. **Holds** if all do.
+- **X9 — the blind spot under the fix.** §2.2's count re-taken on the census, with the knots `QuadSourceIntegral`
+  supplied: every returned trusted Levin leaf that spans one or more knots declares $D + |K - Q|$; it has value kind
+  `"knots"` if it spans five or more, and `"quarters"` if it spans 1–4. **Holds** if so. Reported by knot band, kind
+  and $V/\pi$ band, with the sine-component calls apart. A census call given no list (`knots_supplied` false) is
+  listed: none is predicted.
+- **§5, R34 against R33.** Outside `QuadSourceIntegral` nothing moves (no provider changes). Inside it, a row may move
+  only if one of its calls has `num_knot_checks` above 0; every other row equals R33's. S3 is scored as written; a row
+  past its bound is reported with its calls' `num_knot_checks`.
+- **Descriptive, added:** `num_knot_checks`, `num_knot_values` and `num_knot_solves` by kind, knot band, $V/\pi$ band
+  and rtol; the share of each call's abserr the re-solved leaves declare; `converged` changes against 07d's in each
+  direction, with the calls listed (none predicted: none on the 4,294); values moved past the sum of the two codes'
+  abserrs, listed for references (orchestrator note §0.1).
+
+#### 9.3.5 Part B's review calls
+
+Part B's review replays these calls from copies of their captures at the code commit, each equal to VKDH5's replay
+record (`measurement-add/out/replays/VKDH5/`) in `float.hex`, counts included:
+
+| call | why | value | abserr | regions | depth | converged | checks / values / solves |
+|---|---|---|---|---|---|---|---|
+| R2-28 (`c-1e-7-0-13757-5`) | a carrier; scored against its reference | `-0x1.654fbb8b39413p-96` | `0x1.2fe1f1b98b719p-121` | 92 | 12 | yes | 15 / 9 / 488 |
+| `h-1e-8-0-33853` #4 | refs7's worst (4.18 at 07d's code); scored | `-0x1.bdb2b1ad905b4p-81` | `0x1.2670d0ec16d1ep-107` | 43 | 8 | yes | 15 / 11 / 255 |
+| `d:h-1e-7-2-1577\|a18` | sine-component knots (14); one leaf returns $K$, one $Q$; referenced | `0x1.3f74fdfb0edfap-45` | `0x1.4974601cc5487p-81` | 15 | 4 | yes | 2 / 1 / 11 |
+| `R:a:R2-21` | one leaf re-solved, under five knots, returns $Q$; equal to 07d's at call level | `0x1.2ee37d4214665p-47` | `0x1.27e222c031f6ap-84` | 5 | 3 | yes | 1 / 0 / 4 |
+| `R:a:R2-27` | an empty list; equal to 07d's | `0x1.3d166564682cep-50` | `0x1.e975a4fc38548p-86` | 1 | 0 | yes | 0 / 0 / 0 |
+| `R:a:R2-23` | sine-component knots (3), none inside a trusted Levin leaf; equal to 07d's | `0x1.0ad00b751b38ep-38` | `0x1.d8f1ca6d0c9abp-77` | 1 | 0 | yes | 0 / 0 / 0 |
+
+Each of these must also make `QuadSourceIntegral`'s list equal the readers' (its SHA-256 in
+`measurement-add/state/knots_lists_add.json`).
+
+#### 9.3.6 The issues, ruled
+
+Part A″'s `issues.md` proposes two. The user: *"Yes to both; open it for Part C and fold into R2-28"*:
+- **Opened, assigned to Part C:** `[08-addendum-k-unmeasured-on-sine-component-leaves]`. Part A's B-M sample read its
+  knots with Part A's reader, so its 238 sampled leaves on the newly knotted analytic calls carry no $K$, and $K$
+  against $Q$ is unmeasured at leaf level on the sine component. VKDH5 returns $K$ on 90 such leaves of the 4,294
+  replays; at call level, the 82 referenced calls are honest under every code, and VKDH5 is farther from the
+  reference than 07d's code on two (`d:h-1e-*-2-1577|a18`, 0.0023 → 0.0036 and 0.0010 → 0.0023 of the abserr). Part C
+  runs the B-M measurement ($K$ and $Q$ against v4 or the 48-point rule) on a stratified sample of these calls'
+  trusted Levin leaves with the knots the census supplied, beside the census, and reports it with X1–X9.
+- **Folded into `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`:** VKD's call value differs from 07d's on 33 of
+  the 4,294 calls although every leaf returns $Q$, because the wider declarations move where the driver refines (of
+  the 21 scored, closer to the reference on 19, farther on 1 by a factor of 1.000, undecided on 1). §9.2.3's "never
+  less accurate than 07d's code" holds leaf by leaf, not call by call; under VKDH5 the same holds for calls whose
+  leaves all return $Q$ (88 of the 440 such calls differ from 07d's at call level).
 
 ## 10. The fact-finding — Part D, on the Mac Studio, after Part C
 
