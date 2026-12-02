@@ -538,7 +538,55 @@ _LEVIN_ROUNDOFF_EXIT_MIN_FLOOR_RATIO = 0.5
 # rate rules (_leaf_rate_rule(), _LEVIN_EDGE_RATE_RATIO_MAX and _LEVIN_LEAF_RATE_RANGE_MAX) may still refuse
 # it, and a refused leaf is untrusted exactly as one this test refuses. A Clenshaw-Curtis leaf is not tested
 # by them.
+#
+# The knots (prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md, section 1). What the rate
+# rules leave: a trusted Levin leaf whose integrand's amplitudes are piecewise -- a spline or table that changes
+# representation at knots inside the leaf -- and whose Chebyshev collocation does not resolve that structure.
+# The leaf, its halves and its quarters then share one error, and r is small: 08's Part A measured 86
+# understating leaves of 1,414 on A3 v2's census, concentrated over 60+ table knots, the leaf, its halves and Q
+# sharing a sign on all 86, the shared part a median 1.6 delta1 (R2-28 among them, 1.10 of its call's abserr
+# under every code since 07b). Where the caller gives the integrand's knots (adaptive_levin_sincos's `knots`),
+# a trusted Levin leaf spanning at least _LEVIN_KNOT_MIN_KNOTS of them is re-solved as a sum K of Levin solves
+# on its knot intervals, declares D + |K - Q| (D the declaration this test makes), and returns K if it spans
+# at least _LEVIN_KNOT_VALUE_MIN_KNOTS knots, Q otherwise (_check_leaf(); the constants below give the basis).
+# It stays trusted. Where the caller gives no knots (knots=None: LiouvilleGreen's calls, and any integrand
+# whose pieces are not declared), nothing is done about it: the error such a leaf shares is still invisible.
 _LEVIN_TRUST_MAX_RATIO = 0.25
+
+# The knot re-solve on a trusted Levin leaf (prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md,
+# sections 1.1 and 1.5; 08's variant VKDH5). With knots supplied, a trusted Levin leaf spanning m >=
+# _LEVIN_KNOT_MIN_KNOTS of them strictly inside its span is re-solved on its m + 1 knot intervals, K their sum, and
+# declares D + |K - Q|, D = max(abserr, delta1) / (1 - r); it returns K if m >= _LEVIN_KNOT_VALUE_MIN_KNOTS, else Q.
+#
+# _LEVIN_KNOT_MIN_KNOTS = 1: a trusted Levin leaf spanning any knot is re-solved and re-declared. Basis, 08 Part A's
+# tables 2 and 3 (docs/levin-phase-floor/08/measurement/): the shared error is the collocation's failure to resolve
+# the amplitudes' piecewise structure -- the leaf re-solved between its knots leaves a median 8.3e-5 of it on the 86
+# understating leaves, where a solve at order 2N leaves 0.19 -- and understating leaves occur from the 1-4 knot band
+# up (2 at 1-4 knots, 2 at 5-19); |K - Q| detects 85 of the 86, and no higher threshold detects more. The added term
+# has no multiplier. Its margin, measured (08 Part A'', docs/levin-phase-floor/08/measurement-add/out/tables/
+# a2_leaves.md): on every leaf of Part A's mechanism sample with a settled reference and a knot re-solve (1,440 of
+# the sample, 350 of the carriers), the value VKDH5 returns against e' + |K - Q| is bounded on 1,198 and understates
+# on none; the largest decided ratio is 0.743 on the sample, on a leaf over 2 knots at V/pi 10-20 where Q is returned
+# (1-4|g|10-20#024), and 0.442 on the carriers. The margin is thinnest there, on 1-4-knot leaves at V/pi 10-20.
+#
+# _LEVIN_KNOT_VALUE_MIN_KNOTS = 5: K is returned only on a leaf spanning at least five knots; on one spanning 1-4,
+# Q, with the same declaration. Basis, leaf level (Part A's mechanism leaves with a settled reference, sample and
+# carriers, where one of K and Q is decidedly closer to the reference): at 1 knot K is closer on 9 and Q on 9; at
+# 2-4, 15 and 33; at 5-19, 55 and 36; at 20-59, 101 and 23; at 60+, 205 and 0 -- on few-knot leaves K, its
+# intervals short and some below the Clenshaw-Curtis gate, is the less accurate. Call level, on the 493 scored
+# referenced calls of Part A'' (distances from the reference; docs/levin-phase-floor/08/measurement-add/
+# orchestrator_check/stop/): this rule is closer than returning Q everywhere (VKD) on 247 and farther on 90; closer
+# than returning K everywhere (VKDV, threshold 1) on 148 and farther on 109; closer than a threshold of 20 on 162 and
+# farther on 99; and more than 10x farther than the better of VKD and VKDV on 13 calls, the fewest of the five codes
+# scored (VKD 153, VKDV 27, threshold 20 49, threshold 60 113). The threshold is not resolved finer than the bands
+# measured: 5 is the lowest band edge above which K is closer more often than Q.
+#
+# Where it does not reach: K is unmeasured at leaf level on the three-Bessel sine component, whose knots Part A's
+# reader did not read ([08-addendum-k-unmeasured-on-sine-component-leaves]); there VKDH5 returns K on leaves of 5-19
+# knots, the 82 referenced calls honest at call level. K's own error on its intervals is not added (08 section
+# 9.2.1: K's true error is at most 0.38 of D + |K - Q| on the carriers' leaves a reference decides).
+_LEVIN_KNOT_MIN_KNOTS = 1
+_LEVIN_KNOT_VALUE_MIN_KNOTS = 5
 
 # The unit round-off of IEEE double precision, u = 2^-53: the bound on the relative error of one
 # correctly rounded floating-point operation. Used by _cc_roundoff_floor(), the round-off floor of a
@@ -1680,7 +1728,10 @@ class used_interval:
         # The value this region contributes to the call's value, and which one it is
         # (prompts/levin-phase-floor/06g-leaf-values-and-node-sum.md, section 0.2 (a)): "own", the
         # region's own solve V_P (the Levin solve, or CC_{4N-3} on the fallback), or "quarters",
-        # the quarters sum Q = (V_LL + V_LR) + (V_RL + V_RR) a trusted region returns. value_own
+        # the quarters sum Q = (V_LL + V_LR) + (V_RL + V_RR) a trusted region returns, or (since
+        # prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md, section 1.1)
+        # "knots", K, the sum of Levin solves on its knot intervals that a trusted Levin region
+        # spanning at least _LEVIN_KNOT_VALUE_MIN_KNOTS of the caller's knots returns. value_own
         # is V_P whichever is returned.
         self._value = value
         self._value_own = value
@@ -1854,7 +1905,9 @@ class used_interval:
         The resolution error this region declares in total_err when the trust check changed it:
         max(abserr, delta1) / (1 - r) if trusted, or if untrusted at depth_max with r < 1;
         max(abserr, delta1 + delta2) if untrusted at depth_max with r >= 1; None if total_err uses
-        abserr as it stands.
+        abserr as it stands. A trusted Levin region re-solved on the caller's knots (since
+        prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md, section 1.1) declares
+        max(abserr, delta1) / (1 - r) + |K - Q|, whichever of K and Q it returns.
         """
         return self._declared_resolution
 
@@ -1863,14 +1916,17 @@ class used_interval:
         """
         The value this region contributes to the call's value: its own solve's (value_own, V_P),
         or, if the trust check trusted it, its quarters sum Q (value_kind "quarters"; since
-        prompts/levin-phase-floor/06g-leaf-values-and-node-sum.md). The call's value is the sum of
-        these over its regions, in ascending x.
+        prompts/levin-phase-floor/06g-leaf-values-and-node-sum.md), or, on a trusted Levin region
+        spanning at least _LEVIN_KNOT_VALUE_MIN_KNOTS of the caller's knots, K, the sum of Levin
+        solves on its knot intervals (value_kind "knots"; since prompts/levin-phase-floor/
+        08-trust-blind-spot-and-g3-fact-finding.md). The call's value is the sum of these over its
+        regions, in ascending x.
         """
         return self._value
 
     @property
     def value_kind(self) -> str:
-        """Which value the region returns: "own" (V_P) or "quarters" (Q); see value."""
+        """Which value the region returns: "own" (V_P), "quarters" (Q) or "knots" (K); see value."""
         return self._value_kind
 
     @property
@@ -4455,6 +4511,7 @@ def _adaptive_levin(
     diagnostics_path: Optional[Union[str, Path]] = None,
     _test_only_bypass_roundoff_premise: bool = False,
     _test_only_bypass_location: bool = False,
+    knots=None,
 ):
     """
     The adaptive driver, under one error budget for the whole call
@@ -4587,6 +4644,20 @@ def _adaptive_levin(
     a call iff "num_cc_solves" is positive: a call without a Clenshaw-Curtis solve is the one 07c's
     code computes, bit for bit.
 
+    The knot re-solve (prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md, section
+    1; see _check_leaf() and _LEVIN_KNOT_MIN_KNOTS). Neither the trust check nor the rate rules can
+    see the error a Levin leaf, its halves and its quarters share where the collocation does not
+    resolve an amplitude that is piecewise at knots inside the leaf; 08's Part A found such leaves at
+    census scale, the call 1.7-4.2 times its abserr. So where the caller gives the integrand's knots
+    (knots, below), a Levin leaf the trust check and the rate rules trust, spanning at least
+    _LEVIN_KNOT_MIN_KNOTS = 1 knot, is re-solved as K, the sum of Levin solves on its knot intervals,
+    declares max(residual, delta1) / (1 - r) + |K - Q|, and returns K if it spans at least
+    _LEVIN_KNOT_VALUE_MIN_KNOTS = 5 knots, else Q. It stays trusted. "num_knot_checks",
+    "num_knot_values" and "num_knot_solves" count the leaves re-solved, those returning K and the
+    interval solves (outside every other count); "knots_supplied" says whether knots were given. The
+    fix acts in a call iff "num_knot_checks" is positive: a call with none is 07d's code's, bit for
+    bit, and so is every call given knots=None.
+
     So the loop stops on exactly the quantity the call reports as "abserr", and "converged" keeps
     its formula, abserr <= max(atol, rtol*|value|), with no untrusted leaf returned. This
     replaces the earlier scheme, which
@@ -4691,6 +4762,13 @@ def _adaptive_levin(
     "zero_rate"; until 07a, Rule A's phases with their estimated "variation"). Each window's
     "iroff1_count" is the count of item 2a.
 
+    :param knots: optional sequence of x (the integration variable) at which some ingredient of the
+        integrand changes representation: a spline's or a table's knot, a node, a declared break.
+        The driver sorts it once; a knot that is not strictly inside a trusted Levin leaf is
+        ignored. None (the default) is 07d's behaviour exactly; an empty sequence is the same
+        computation, recorded as supplied ("knots_supplied"). The driver names no table: the caller
+        says where its integrand's pieces join, and the driver re-solves a trusted Levin leaf there
+        (above). adaptive_levin_sincos() passes its own knots through.
     :param _test_only_bypass_location: TEST-ONLY, off by default: skips step 1, and so 2 and 3, so
         that a test can show a call in which nothing is located is bit-identical to one in which the
         location never ran (prompt 07 section 3 test 8). The nodal guard still runs. Read only at
@@ -4881,6 +4959,19 @@ def _adaptive_levin(
     num_cc_gate_route_changes = 0
     num_cc_noise_set = 0
     num_cc_resampled = 0
+
+    # The knot re-solve's counts (prompt 08 section 1.4), over the whole run of the call: the trusted Levin leaves
+    # re-solved on their knot intervals (each re-declared), those of them returning K, and the interval solves,
+    # which are made outside _solve() and so outside every count above. The caller's knots, sorted once (None: none
+    # supplied, and the check does nothing).
+    num_knot_checks = 0
+    num_knot_values = 0
+    num_knot_solves = 0
+    knots_sorted = (
+        None
+        if knots is None
+        else np.asarray(sorted(float(k) for k in knots), dtype=float)
+    )
 
     def _solve(span, description, force_direct=False):
         nonlocal num_evaluations, num_solves_direct, num_solves_lstsq, num_solves_pinv
@@ -5233,8 +5324,10 @@ def _adaptive_levin(
 
     def _set_value(leaf: _levin_leaf, value: float, kind: str) -> None:
         # A leaf's returned value changes (06g, section 0.2 (a)): to its quarters sum when the trust
-        # check trusts it, back to its own when the floor-limited test exempts it. The running
-        # value sum follows exactly.
+        # check trusts it ("quarters"), or, since prompt 08 section 1.1, to K, its knot re-solve, when
+        # it is a trusted Levin leaf spanning at least _LEVIN_KNOT_VALUE_MIN_KNOTS of the caller's
+        # knots ("knots"); back to its own ("own") when the floor-limited test exempts it or the chase
+        # stop stops it. The running value sum follows exactly.
         value_sum.add(-leaf.value)
         value_sum.add(value)
         leaf.value = value
@@ -5292,8 +5385,10 @@ def _adaptive_levin(
         phase_err alone): there delta1 and delta2 are differences of rounding noise, r means
         nothing, and the rounding of the solves they are formed from bounds them. A trusted leaf
         declares max(abserr, delta1) / (1 - r) as its resolution error and returns Q, the finest
-        value computed, in place of V_P: under the assumption that makes delta1 / (1 - r) a bound
-        on V_P's error it bounds Q's too, and the declaration is not tightened (06e's leaf
+        value computed, in place of V_P (since prompt 08, with knots supplied, a trusted Levin
+        leaf over knots adds |K - Q| and may return K; below): under the assumption that makes
+        delta1 / (1 - r) a bound on V_P's error it bounds Q's too, and the declaration is not
+        tightened (06e's leaf
         breakdown measured Q's error at about 3 delta2 on Z3's sample 8, so a declaration built
         from delta2 would understate it). The running value sum is moved by Q - V_P exactly.
 
@@ -5308,6 +5403,25 @@ def _adaptive_levin(
         delta2 and the declaration's form unchanged, and is counted in num_edge_rule_refusals or
         num_range_rule_refusals. A floor-limited leaf's exemption (_exempt_floor_limited()) clears a
         refusal as it clears an untrusted verdict.
+
+        The knot re-solve (prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md,
+        section 1.1), after the rate rules and only on a Levin leaf they leave trusted, and only when
+        the caller gave knots (knots is not None). delta1 and delta2 cannot see the error a leaf, its
+        halves and its quarters share when the collocation does not resolve an amplitude that is
+        piecewise at knots inside the leaf (08's Part A). With [l, h] the leaf's span ordered and
+        k_1 < ... < k_m the knots strictly inside it, a leaf with m >= _LEVIN_KNOT_MIN_KNOTS (1) is
+        re-solved on [l, k_1], [k_1, k_2], ..., [k_m, h], each interval by _adaptive_levin_subregion
+        with the call's own arguments (an interval below CC_GATE_PHASE_VARIATION goes to
+        Clenshaw-Curtis, as any region would); K is their math.fsum, in the leaf's orientation
+        (negated on a reversed span). Those solves are made outside _solve(), so outside every
+        existing count, and are counted by num_knot_solves. The leaf declares D + |K - Q|, D =
+        max(abserr, delta1) / (1 - r) the declaration above, and returns K (value_kind "knots") if
+        m >= _LEVIN_KNOT_VALUE_MIN_KNOTS (5), else Q ("quarters") with the same declaration. It stays
+        trusted: r, delta1, delta2 and the chase stop's record of the check are unchanged, and nothing
+        is refused. num_knot_checks counts the leaves re-solved, num_knot_values those returning K. A
+        leaf spanning no knot, an untrusted leaf, a Clenshaw-Curtis leaf, and every leaf of a call
+        given no knots, are checked exactly as before. The comments above _LEVIN_TRUST_MAX_RATIO and
+        _LEVIN_KNOT_MIN_KNOTS give the basis.
 
         The stop below a refused leaf (prompts/levin-phase-floor/07c-chase-below-a-refused-leaf.md,
         section 1.1). Every check records (delta1, delta2, nu_B), from which _chase_at_noise_level()
@@ -5327,6 +5441,7 @@ def _adaptive_levin(
         """
         nonlocal num_checks, num_untrusted_found
         nonlocal num_edge_rule_refusals, num_range_rule_refusals
+        nonlocal num_knot_checks, num_knot_values, num_knot_solves
         if leaf.dataL is None:
             _solve_halves(leaf)
         dataL, dataR = leaf.dataL, leaf.dataR
@@ -5387,6 +5502,48 @@ def _adaptive_levin(
                     num_edge_rule_refusals += 1
                 else:
                     num_range_rule_refusals += 1
+        # The knot re-solve (prompt 08 section 1.1): on a Levin leaf trusted after the rate rules, when the caller
+        # gave knots, the knots strictly inside its span; spanning at least _LEVIN_KNOT_MIN_KNOTS, it is re-solved on
+        # its knot intervals, each by _adaptive_levin_subregion with the call's own arguments (so an interval below
+        # the gate goes to Clenshaw-Curtis, as any region would), made here and counted only by num_knot_solves. K is
+        # their sum, correctly rounded, taken in the leaf's orientation (negated on a reversed span, whose intervals
+        # are solved ascending). The leaf stays trusted; r, delta1, delta2 and the chase stop's record are unchanged.
+        knot_term = None
+        knot_value = None
+        num_leaf_knots = 0
+        if trusted and not leaf.is_direct and knots_sorted is not None:
+            lo_leaf, hi_leaf = min(a, b), max(a, b)
+            leaf_knots = knots_sorted[
+                (knots_sorted > lo_leaf) & (knots_sorted < hi_leaf)
+            ]
+            num_leaf_knots = len(leaf_knots)
+            if num_leaf_knots >= max(_LEVIN_KNOT_MIN_KNOTS, 1):
+                breaks = [lo_leaf] + [float(k) for k in leaf_knots] + [hi_leaf]
+                interval_values = []
+                for interval_lo, interval_hi in zip(breaks[:-1], breaks[1:]):
+                    interval_values.append(
+                        _adaptive_levin_subregion(
+                            (interval_lo, interval_hi),
+                            f,
+                            BasisData,
+                            id_label=id_label,
+                            chebyshev_order=chebyshev_order,
+                            rtol=rtol,
+                            notify_label=notify_label,
+                            build_p_sample=build_p_sample,
+                            diagnostics_path=resolved_diagnostics_path,
+                            vectorize_cache=vectorize_cache,
+                            force_direct=False,
+                            guard_rates=guard_rates,
+                            guard_sign_change_phases=guard_sign_change_phases,
+                        )["value"]
+                    )
+                    num_knot_solves += 1
+                knot_value = math.fsum(interval_values)
+                if a > b:
+                    knot_value = -knot_value
+                num_knot_checks += 1
+                knot_term = float(np.fabs(knot_value - quarters_sum))
         # The stop below a refused leaf (prompt 07c section 1.1): what this check found, for the noise
         # level; and a leaf the rate rules refuse roots a subtree, unless it already belongs to one (its
         # root is then the outermost refused leaf above it, taken at its bisection).
@@ -5400,6 +5557,9 @@ def _adaptive_levin(
         if trusted:
             region._trusted = True
             region._declared_resolution = max(residual, delta1) / (1.0 - ratio)
+            if knot_term is not None:
+                # prompt 08 section 1.1 item 3: D + |K - Q|, whichever value is returned
+                region._declared_resolution = region._declared_resolution + knot_term
         else:
             region._trusted = False
             num_untrusted_found += 1
@@ -5413,7 +5573,12 @@ def _adaptive_levin(
                 region._declared_resolution = None
         _restore_error(leaf)
         if trusted:
-            _set_value(leaf, quarters_sum, "quarters")
+            if knot_term is not None and num_leaf_knots >= _LEVIN_KNOT_VALUE_MIN_KNOTS:
+                # prompt 08 section 1.1 item 4: K on a leaf spanning at least _LEVIN_KNOT_VALUE_MIN_KNOTS knots
+                _set_value(leaf, knot_value, "knots")
+                num_knot_values += 1
+            else:
+                _set_value(leaf, quarters_sum, "quarters")
         leaf.checked = True
         num_checks += 1
         _push_candidate(leaf)
@@ -6155,6 +6320,15 @@ def _adaptive_levin(
         "num_cc_gate_route_changes": int(num_cc_gate_route_changes),
         "num_cc_noise_set": int(num_cc_noise_set),
         "num_cc_resampled": int(num_cc_resampled),
+        # the knot re-solve (prompt 08 section 1.4), over the whole run of the call: the trusted Levin leaves
+        # re-solved on their knot intervals, each re-declared D + |K - Q|; of those, the leaves returning K (spanning
+        # at least _LEVIN_KNOT_VALUE_MIN_KNOTS knots); the interval solves, which no other count includes; and
+        # whether the caller gave knots. The fix acts in a call iff num_knot_checks is positive; a call with
+        # num_knot_checks 0 is the one 07d's code computes, bit for bit.
+        "num_knot_checks": int(num_knot_checks),
+        "num_knot_values": int(num_knot_values),
+        "num_knot_solves": int(num_knot_solves),
+        "knots_supplied": knots is not None,
         "p_points": p_points,
         "num_regions": num_used_regions,
         "regions": used_regions,
@@ -6522,6 +6696,7 @@ def adaptive_levin_sincos(
     notify_label: str = None,
     emit_diagnostics=False,
     diagnostics_path: Optional[Union[str, Path]] = None,
+    knots=None,
 ):
     """
     Adaptive Levin quadrature of an integral of the form
@@ -6648,6 +6823,19 @@ def adaptive_levin_sincos(
         dump, cwd itself); pass diagnostics_path=Path(".") to recover the old failure-dump
         location, or diagnostics_path=Path(".") together with reading "SlowLevinData/" under it
         for the old progress-data location.
+    :param knots: optional sequence of x at which some ingredient of the integrand f changes
+        representation -- a spline or table knot, a node, a declared break -- so that f is smooth
+        between consecutive knots and not across them (since prompts/levin-phase-floor/
+        08-trust-blind-spot-and-g3-fact-finding.md). The driver sorts it once and ignores a knot
+        that is not strictly inside a trusted Levin subinterval. On a Levin subinterval the trust
+        check trusts, spanning at least one knot, the Chebyshev collocation may not resolve the
+        piecewise structure, an error the subinterval, its halves and its quarters share and the
+        check cannot see; there the subinterval is re-solved as K, the sum of Levin solves on its
+        knot intervals, declares its trust declaration plus |K - Q| (Q its quarters sum), and
+        returns K if it spans at least five knots, Q otherwise (see "num_knot_checks" below). This
+        module names no table: the caller says where its integrand's pieces join. None (the
+        default) is the behaviour before 08 exactly; an empty sequence is the same computation,
+        recorded as supplied.
 
     :return: a dict with (at least) the following keys:
           * "value" -- the estimated value of the integral.
@@ -6700,7 +6888,8 @@ def adaptive_levin_sincos(
             (new as of 06c). Each returned used_interval carries delta1, delta2,
             convergence_ratio, trusted and declared_resolution; and value, value_kind and value_own:
             a trusted subinterval returns its quarters sum, the finest value computed, in place of
-            its own solve's (as of 06g).
+            its own solve's (as of 06g), or its knot re-solve K (value_kind "knots"; as of 08, when
+            knots is given).
           * "num_edge_rule_refusals", "num_range_rule_refusals" -- the rate rules (as of
             prompts/levin-phase-floor/07b-levin-leaf-beside-a-window.md, when theta_deriv is
             supplied): over the whole run, the number of trust checks that passed a Levin
@@ -6736,6 +6925,14 @@ def adaptive_levin_sincos(
             finer grids sampled afresh because they did not nest (none has been found). 07d acts
             in a call iff "num_cc_solves" is positive; otherwise the call is exactly what it was
             before.
+          * "num_knot_checks", "num_knot_values", "num_knot_solves", "knots_supplied" -- the knot
+            re-solve (as of prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md,
+            when knots is given), over the whole run: the trusted Levin subintervals re-solved on
+            their knot intervals, each declaring its trust declaration plus |K - Q|; of those, the
+            ones returning K (value_kind "knots"; spanning at least five knots), the rest returning
+            Q; the interval solves made, which no other count includes (not "num_cc_solves", not
+            "evaluations"); and whether knots were given. The fix acts in a call iff
+            "num_knot_checks" is positive; otherwise the call is exactly what it was before.
           * "num_regions" -- number of subintervals of the final partition (Levin + direct
             quadrature).
           * "num_simple_regions" -- of those, how many were handled by direct quadrature rather
@@ -6802,4 +6999,5 @@ def adaptive_levin_sincos(
         notify_label=notify_label,
         emit_diagnostics=emit_diagnostics,
         diagnostics_path=diagnostics_path,
+        knots=knots,
     )

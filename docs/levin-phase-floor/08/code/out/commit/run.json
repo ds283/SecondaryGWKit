@@ -1,0 +1,40 @@
+{
+ "label": "commit",
+ "tree": "/Users/ds283/Documents/Code/SecondaryGWKit",
+ "tree_git_sha": "d4056584e694aab49f6af69871b129df5732964e",
+ "levin_quadrature_sha256": "b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194",
+ "levin_quadrature_status": "M AdaptiveLevin/levin_quadrature.py",
+ "test_module_sha256": "3e7d43963ec02520b9e97a84f4a096d17e3e5748a4969340eaea9577dfffef6c",
+ "script_sha256": "db9521e648fab2060a793cfd9f29e7be4437190b500a00be6f35d5314baf80b8",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "tests": [
+  "test_YJJ_log_singularity",
+  "test_JJJ",
+  "test_YJJ",
+  "test_abserr_bounds_truth"
+ ],
+ "unit_timeout": 1200.0,
+ "started": "2026-12-02T09:26:57",
+ "finished": "2026-12-02T09:29:52"
+}

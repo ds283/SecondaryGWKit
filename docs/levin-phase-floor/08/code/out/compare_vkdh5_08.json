@@ -1,0 +1,301 @@
+{
+ "script_sha256": "6237e58680658547717ee781a5bee8b441d48935d9ca69aefa95c08e1a805e1d",
+ "git_head": "d4056584e694aab49f6af69871b129df5732964e",
+ "commit_module_sha256": "b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194",
+ "variant_sha256": "77b9b11347626eefb6f5639d27e7fd55d5809ca86bbdd512221a8e5026d667a6",
+ "calls": [
+  {
+   "call": "(a) knots None",
+   "value": "-0x1.cf92ae9720cf0p-10",
+   "abserr": "0x1.3ec9657f20e3cp-30",
+   "converged": true,
+   "num_regions": 1,
+   "counts": {
+    "knots_supplied": false,
+    "num_knot_checks": 0,
+    "num_knot_solves": 0,
+    "num_knot_values": 0
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": true,
+   "equal_to_parent": true
+  },
+  {
+   "call": "(a) knots []",
+   "value": "-0x1.cf92ae9720cf0p-10",
+   "abserr": "0x1.3ec9657f20e3cp-30",
+   "converged": true,
+   "num_regions": 1,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 0,
+    "num_knot_solves": 0,
+    "num_knot_values": 0
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": true,
+   "equal_to_parent": true
+  },
+  {
+   "call": "(a) 40 knots",
+   "value": "-0x1.cf93249e84558p-10",
+   "abserr": "0x1.d5abeae29604bp-30",
+   "converged": true,
+   "num_regions": 12,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 7,
+    "num_knot_solves": 76,
+    "num_knot_values": 6
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": false,
+   "equal_to_parent": null
+  },
+  {
+   "call": "(a) every other knot",
+   "value": "-0x1.cf9324af88bccp-10",
+   "abserr": "0x1.d6d8e8ce9604bp-30",
+   "converged": true,
+   "num_regions": 12,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 6,
+    "num_knot_solves": 40,
+    "num_knot_values": 1
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": false,
+   "equal_to_parent": null
+  },
+  {
+   "call": "(a) first 20 knots",
+   "value": "-0x1.cf9324ac18a94p-10",
+   "abserr": "0x1.d4c330f09604bp-30",
+   "converged": true,
+   "num_regions": 12,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 3,
+    "num_knot_solves": 35,
+    "num_knot_values": 3
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": false,
+   "equal_to_parent": null
+  },
+  {
+   "call": "(a) depth 0, 40 knots",
+   "value": "-0x1.cf9324959cefdp-10",
+   "abserr": "0x1.13d624f1841c8p-27",
+   "converged": false,
+   "num_regions": 1,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 1,
+    "num_knot_solves": 41,
+    "num_knot_values": 1
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": false,
+   "equal_to_parent": null
+  },
+  {
+   "call": "(c) depth 0, atol 1e-6, 1 knots",
+   "value": "-0x1.cf92ae9720cf0p-10",
+   "abserr": "0x1.fc90cee120e3cp-30",
+   "converged": true,
+   "num_regions": 1,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 1,
+    "num_knot_solves": 2,
+    "num_knot_values": 0
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": false,
+   "equal_to_parent": null
+  },
+  {
+   "call": "(c) depth 0, atol 1e-6, 4 knots",
+   "value": "-0x1.cf92ae9720cf0p-10",
+   "abserr": "0x1.214331a49071ep-29",
+   "converged": true,
+   "num_regions": 1,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 1,
+    "num_knot_solves": 5,
+    "num_knot_values": 0
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": false,
+   "equal_to_parent": null
+  },
+  {
+   "call": "(c) depth 0, atol 1e-6, 5 knots",
+   "value": "-0x1.cf92c49dd00a8p-10",
+   "abserr": "0x1.4f9a2c9b9071ep-29",
+   "converged": true,
+   "num_regions": 1,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 1,
+    "num_knot_solves": 6,
+    "num_knot_values": 1
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": false,
+   "equal_to_parent": null
+  },
+  {
+   "call": "(f1) knots None",
+   "value": "0x1.eb56afc607e00p-11",
+   "abserr": "0x1.72de5e19b6d87p-39",
+   "converged": true,
+   "num_regions": 4,
+   "counts": {
+    "knots_supplied": false,
+    "num_knot_checks": 0,
+    "num_knot_solves": 0,
+    "num_knot_values": 0
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": true,
+   "equal_to_parent": true
+  },
+  {
+   "call": "(f1) knots []",
+   "value": "0x1.eb56afc607e00p-11",
+   "abserr": "0x1.72de5e19b6d87p-39",
+   "converged": true,
+   "num_regions": 4,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 0,
+    "num_knot_solves": 0,
+    "num_knot_values": 0
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": true,
+   "equal_to_parent": true
+  },
+  {
+   "call": "(f1) knots outside",
+   "value": "0x1.eb56afc607e00p-11",
+   "abserr": "0x1.72de5e19b6d87p-39",
+   "converged": true,
+   "num_regions": 4,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 0,
+    "num_knot_solves": 0,
+    "num_knot_values": 0
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": true,
+   "equal_to_parent": true
+  },
+  {
+   "call": "(f1) 25 interior knots",
+   "value": "0x1.eb56afc607807p-11",
+   "abserr": "0x1.72e7e899b6d87p-39",
+   "converged": true,
+   "num_regions": 4,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 4,
+    "num_knot_solves": 28,
+    "num_knot_values": 4
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": false,
+   "equal_to_parent": null
+  },
+  {
+   "call": "(e) knots None",
+   "value": "0x1.d309dd14469fep-5",
+   "abserr": "0x1.ef70a0772bd13p-32",
+   "converged": true,
+   "num_regions": 12,
+   "counts": {
+    "knots_supplied": false,
+    "num_knot_checks": 0,
+    "num_knot_solves": 0,
+    "num_knot_values": 0
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": true,
+   "equal_to_parent": true
+  },
+  {
+   "call": "(e) 60 knots across",
+   "value": "0x1.d309dd1446a14p-5",
+   "abserr": "0x1.ef70caabddbb3p-32",
+   "converged": true,
+   "num_regions": 12,
+   "counts": {
+    "knots_supplied": true,
+    "num_knot_checks": 4,
+    "num_knot_solves": 54,
+    "num_knot_values": 4
+   },
+   "equal_to_VKDH5": true,
+   "counts_equal_to_VKDH5_mapped": true,
+   "untouched": false,
+   "equal_to_parent": null
+  }
+ ],
+ "reversed_apart": [
+  {
+   "knots": 5,
+   "commit": [
+    "knots",
+    "0x1.cf92c49dd00a8p-10",
+    "0x1.4f9a2c686e049p-29"
+   ],
+   "VKDH5": [
+    "knots",
+    "-0x1.cf92c49dd00a8p-10",
+    "0x1.cf92c390c3968p-9"
+   ],
+   "forward_commit": [
+    "knots",
+    "-0x1.cf92c49dd00a8p-10",
+    "0x1.4f9a2c9b9071ep-29"
+   ]
+  },
+  {
+   "knots": 40,
+   "commit": [
+    "knots",
+    "0x1.cf9324959cefdp-10",
+    "0x1.13d624e4bb812p-27"
+   ],
+   "VKDH5": [
+    "knots",
+    "-0x1.cf9324959cefdp-10",
+    "0x1.cf92f38caa092p-9"
+   ],
+   "forward_commit": [
+    "knots",
+    "-0x1.cf9324959cefdp-10",
+    "0x1.13d624f1841c8p-27"
+   ]
+  }
+ ]
+}

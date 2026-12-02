@@ -2,6 +2,7 @@ import time
 from math import log, exp, pow, sqrt, pi, gamma, inf
 from typing import Optional, List, Union, Callable, Sequence, Tuple
 
+import numpy as np
 import ray
 from ray import ObjectRef
 from scipy.special import yv, jv
@@ -130,6 +131,128 @@ LEVIN_USE_THETA_DERIV = True
 # below every representation floor recorded on the campaign's status board. Discarded
 # breakpoints are recorded in metadata["partition"]["skipped"] rather than dropped silently.
 MIN_SUBINTERVAL_LOG_WIDTH = DEFAULT_FLOAT_PRECISION
+
+# THE INTEGRAND'S KNOTS (prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md,
+# section 1.2). adaptive_levin_sincos takes an optional `knots`: the x at which some ingredient of
+# the integrand changes representation. On a trusted Levin region that spans such knots the
+# Chebyshev collocation may not resolve the piecewise amplitude, an error the trust check cannot
+# see (08's Part A); with knots the integrator re-solves the region between them and widens its
+# declaration (AdaptiveLevin/levin_quadrature.py, _LEVIN_KNOT_MIN_KNOTS). The integrator names no
+# table, so this module, which builds the integrand, says where its pieces join, on every
+# adaptive_levin_sincos call it makes:
+#   * a phase-group call (phase_group_Levin_integral): _phase_group_knots(), read from the
+#     Green's-function and transfer-function objects the groups are built from;
+#   * a three-Bessel call (_three_bessel_Levin): _three_bessel_knots(), read from the Bessel phase
+#     and modulus objects, for every component (the J calls carry the amplitude in f[0], the Y
+#     calls in f[1]; the objects, and so the knots, are the same).
+# Each list equals, value for value, what 08's readers read from a captured call's closures --
+# tools/filon_reference.py's production_edges for a group call, and Part A''s extended reader
+# (docs/levin-phase-floor/08/measurement-add/scripts/knots_add.py, call_knots_add) for a
+# three-Bessel call -- which are the lists 08's Part A'' measured the fix with. Both read some
+# attributes those objects keep private (a phase's spline and leading table, a transfer function's
+# friction table, a spline wrapper's spline, a Bessel object's two-region corrections), as the
+# readers do: no public accessor exposes them. An object without such a representation (a test's
+# closed-form stand-in) contributes no knots.
+
+#: Knots closer than this in x = log(1+z') to the previous one kept are merged (production_edges).
+KNOT_MERGE_SEPARATION = 1e-9
+
+
+def _spline_knots(wrapper) -> List[float]:
+    """The knot vector of the scipy BSpline a spline wrapper holds as _spline; [] if it holds none."""
+    t = getattr(getattr(wrapper, "_spline", None), "t", None)
+    return [] if t is None else [float(v) for v in t]
+
+
+def _phase_group_knots(
+    x_span: Tuple[float, float],
+    regime: Sequence[bool],
+    signs: Sequence[int],
+    Gk_f,
+    Tq_f,
+    Tr_f,
+) -> List[float]:
+    """
+    The knots strictly inside x_span = (log(1+min_z), log(1+max_z)) of one phase group's integrand,
+    in ascending order: each active oscillatory constituent's phase-spline knots and its leading
+    table; the Green's function's amplitude-spline knots if it is oscillatory; each transfer
+    function's friction table; every table's nodes, its nearest-node switch midpoints and its
+    declared breaks; merged where closer than KNOT_MERGE_SEPARATION. This is
+    tools/filon_reference.py's production_edges, read from the objects rather than from the
+    integrand's closures (08 section 1.2).
+
+    :param regime: (G_osc, q_osc, r_osc), as passed to build_phase_groups
+    :param signs: the group's PhaseGroup.signs; a constituent is active if its sign is non-zero and
+        it is oscillatory
+    """
+    lo, hi = min(x_span), max(x_span)
+    xs = set()
+    tables = []
+    for sign, oscillatory, functions in zip(signs, regime, (Gk_f, Tq_f, Tr_f)):
+        if sign == 0 or not oscillatory:
+            continue
+        phase = functions.phase
+        xs.update(_spline_knots(phase))
+        leading_table = getattr(getattr(phase, "_leading", None), "table", None)
+        if leading_table is not None:
+            tables.append(leading_table)
+    for functions in (Tq_f, Tr_f):
+        friction_table = getattr(getattr(functions, "_friction_F", None), "table", None)
+        if friction_table is not None:
+            tables.append(friction_table)
+    if regime[0]:
+        xs.update(_spline_knots(Gk_f.sin_amplitude))
+    seen = set()
+    for table in tables:
+        if id(table) in seen:
+            continue
+        seen.add(id(table))
+        ascending = np.asarray(table.u_nodes[::-1], dtype=float)
+        xs.update(ascending.tolist())
+        xs.update((ascending[:-1] + (ascending[1:] - ascending[:-1]) / 2).tolist())
+        xs.update(float(v) for v in np.asarray(table.break_points).ravel())
+    inner = sorted(v for v in xs if lo < v < hi)
+    edges = [lo]
+    for v in inner:
+        if v - edges[-1] > KNOT_MERGE_SEPARATION:
+            edges.append(v)
+    if hi - edges[-1] <= KNOT_MERGE_SEPARATION:
+        edges.pop()
+    edges.append(hi)
+    return [v for v in edges if lo < v < hi]
+
+
+def _three_bessel_knots(
+    x_span: Tuple[float, float], amplitudes: Sequence[Tuple[object, float]]
+) -> List[float]:
+    """
+    The knots strictly inside x_span = (log(min_eta), log(max_eta)) of a three-Bessel call's
+    integrand, sorted and distinct. For each Bessel object (a phase or a modulus) evaluated at
+    c eta: its crossover log(x_star / c), and, if the span reaches its near region (c eta < x_star
+    at the span's lower end), its near-region interpolants' breakpoints less log c. This is Part
+    A''s extended reader (call_knots_add), read from the objects rather than from the integrand's
+    closures (08 section 1.2); a span that reaches no near region gets an empty list.
+
+    :param amplitudes: (object, c) pairs, each object holding its two-region representation
+    """
+    lo, hi = min(x_span), max(x_span)
+    ks = []
+    for obj, c in amplitudes:
+        corrections = getattr(obj, "_corrections", None)
+        if corrections is None:
+            continue
+        x_star = corrections.x_star
+        if x_star > 0:
+            ks.append(log(x_star / c))
+        near = corrections.near
+        if near is not None and c * exp(lo) < x_star:
+            for interp in (near.r_interp, near.log_a_interp):
+                if interp is not None:
+                    ks.extend(
+                        float(B) - log(c)
+                        for B in np.asarray(interp.breakpoints).ravel()
+                    )
+    return sorted(set(k for k in ks if lo < k < hi))
 
 
 class BesselPhaseProxy:
@@ -944,6 +1067,8 @@ def phase_group_Levin_integral(
             rtol=rtol,
             chebyshev_order=CHEBYSHEV_ORDER,
             notify_label=f"k={k.k_inv_Mpc:.3g}/Mpc, q={q.k_inv_Mpc:.3g}/Mpc, r={r.k_inv_Mpc:.3g}/Mpc @ z_response={z_resp:.5g}, z in ({max_z:.5g}, {min_z:.5g}), regime {regime_label}, group {group.label}",
+            # where the integrand's pieces join (prompt 08 section 1.2; see _phase_group_knots)
+            knots=_phase_group_knots(x_span, regime, group.signs, Gk_f, Tq_f, Tr_f),
         )
         results.append((group, data))
 
@@ -1201,6 +1326,22 @@ def _three_bessel_Levin(
     group3 = BesselPhaseGroup(group_phases, group_coefficients, (1.0, -1.0, 1.0))
     group4 = BesselPhaseGroup(group_phases, group_coefficients, (1.0, -1.0, -1.0))
 
+    # Where the integrand's pieces join (prompts/levin-phase-floor/08 section 1.2; see
+    # _three_bessel_knots): the Bessel phases at the groups' coefficients and the moduli Levin_f
+    # evaluates, the same objects for all eight calls, whichever component carries the amplitude
+    # (f[0] on the J calls, f[1] on the Y calls).
+    knots = _three_bessel_knots(
+        x_span,
+        (
+            (phase_Gk, group_coefficients[0]),
+            (phase_Tk, group_coefficients[1]),
+            (phase_Tk, group_coefficients[2]),
+            (mod_Gk, k.k),
+            (mod_Tk, q.k * cs),
+            (mod_Tk, r.k * cs),
+        ),
+    )
+
     J1_data = adaptive_levin_sincos(
         x_span,
         f=[Levin_f, lambda x: 0.0],
@@ -1208,6 +1349,7 @@ def _three_bessel_Levin(
         atol=atol,
         rtol=rtol,
         chebyshev_order=CHEBYSHEV_ORDER,
+        knots=knots,
         notify_label="analytic J1",
     )
     Y1_data = adaptive_levin_sincos(
@@ -1217,6 +1359,7 @@ def _three_bessel_Levin(
         atol=atol,
         rtol=rtol,
         chebyshev_order=CHEBYSHEV_ORDER,
+        knots=knots,
         notify_label="analytic Y1",
     )
 
@@ -1227,6 +1370,7 @@ def _three_bessel_Levin(
         atol=atol,
         rtol=rtol,
         chebyshev_order=CHEBYSHEV_ORDER,
+        knots=knots,
         notify_label="analytic J2",
     )
     Y2_data = adaptive_levin_sincos(
@@ -1236,6 +1380,7 @@ def _three_bessel_Levin(
         atol=atol,
         rtol=rtol,
         chebyshev_order=CHEBYSHEV_ORDER,
+        knots=knots,
         notify_label="analytic Y2",
     )
 
@@ -1246,6 +1391,7 @@ def _three_bessel_Levin(
         atol=atol,
         rtol=rtol,
         chebyshev_order=CHEBYSHEV_ORDER,
+        knots=knots,
         notify_label="analytic J3",
     )
     Y3_data = adaptive_levin_sincos(
@@ -1255,6 +1401,7 @@ def _three_bessel_Levin(
         atol=atol,
         rtol=rtol,
         chebyshev_order=CHEBYSHEV_ORDER,
+        knots=knots,
         notify_label="analytic Y3",
     )
 
@@ -1265,6 +1412,7 @@ def _three_bessel_Levin(
         atol=atol,
         rtol=rtol,
         chebyshev_order=CHEBYSHEV_ORDER,
+        knots=knots,
         notify_label="analytic J4",
     )
     Y4_data = adaptive_levin_sincos(
@@ -1274,6 +1422,7 @@ def _three_bessel_Levin(
         atol=atol,
         rtol=rtol,
         chebyshev_order=CHEBYSHEV_ORDER,
+        knots=knots,
         notify_label="analytic Y4",
     )
 

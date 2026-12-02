@@ -1,0 +1,340 @@
+test_b1_none_and_empty_on_a (AdaptiveLevin.tests.test_levin_knots.TestArgument.test_b1_none_and_empty_on_a)
+(a)'s integrand: knots=None and knots=[] each equal the parent; knots_supplied False and True. ... ok
+test_b2_none_empty_and_outside_on_an_existing_test (AdaptiveLevin.tests.test_levin_knots.TestArgument.test_b2_none_empty_and_outside_on_an_existing_test)
+07d's (d) integrand (07c's (f1): theta = 1e3 x on [0, 1], f = (e^{-x}, cos 30x), four trusted Levin leaves): ... ok
+test_b3_knots_only_inside_clenshaw_curtis_leaves (AdaptiveLevin.tests.test_levin_knots.TestArgument.test_b3_knots_only_inside_clenshaw_curtis_leaves)
+theta = 1e3 (x - 1/2)^2 on [0, 1] (07d's (e), noise-free): knots strictly inside the stationary point's ... ok
+test_b4_unsorted_knots_as_sorted (AdaptiveLevin.tests.test_levin_knots.TestArgument.test_b4_unsorted_knots_as_sorted)
+Unsorted knots give the same call as sorted ones, bit for bit. ... ok
+test_a1_without_knots_a_trusted_leaf_understates (AdaptiveLevin.tests.test_levin_knots.TestBlindSpot.test_a1_without_knots_a_trusted_leaf_understates)
+Without knots (knots=None, 07d's code), the call ends on its root leaf, a trusted Levin leaf over all 40 ... ok
+test_a2_with_knots_the_leaf_returns_K_and_bounds_its_error (AdaptiveLevin.tests.test_levin_knots.TestBlindSpot.test_a2_with_knots_the_leaf_returns_K_and_bounds_its_error)
+With the knots, that leaf (held as the returned leaf by depth_max = 0) returns K (value kind "knots"), ... ok
+test_a3_with_knots_the_call_is_honest (AdaptiveLevin.tests.test_levin_knots.TestBlindSpot.test_a3_with_knots_the_call_is_honest)
+With the knots and the default depth, the call is honest or unconverged against the exact integral. ... ok
+test_a4_reversed_span_K_keeps_the_orientation (AdaptiveLevin.tests.test_levin_knots.TestBlindSpot.test_a4_reversed_span_K_keeps_the_orientation)
+On the reversed span (1, 0) the knot intervals are solved ascending and K is negated, so that K and Q ... ok
+test_d_counts (AdaptiveLevin.tests.test_levin_knots.TestCounts.test_d_counts)
+(d) On (a) with knots: num_knot_checks equals the trusted Levin leaves re-solved on their knots, ... ok
+test_c1_one_knot (AdaptiveLevin.tests.test_levin_knots.TestThresholds.test_c1_one_knot)
+A leaf over one knot is re-solved as two intervals, re-declared, and returns Q. ... ok
+test_c4_four_knots (AdaptiveLevin.tests.test_levin_knots.TestThresholds.test_c4_four_knots)
+A leaf over four knots is re-declared D + |K - Q| and returns Q. ... ok
+test_c5_five_knots (AdaptiveLevin.tests.test_levin_knots.TestThresholds.test_c5_five_knots)
+A leaf over five knots returns K, with the same form of declaration. ... ok
+test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls)
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T)) ... 
+  test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (353.13, 332.33), regime r, group r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T)) ... FAIL
+  test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (332.33, 294.11), regime Gr, group G+r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T)) ... FAIL
+  test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (332.33, 294.11), regime Gr, group G-r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T)) ... FAIL
+  test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G+q+r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T)) ... FAIL
+  test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G+q-r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T)) ... FAIL
+  test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G-q+r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T)) ... FAIL
+  test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G-q-r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T)) ... FAIL
+test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls)
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T)) ... ERROR
+test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components)
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... 
+  test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic J1')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... FAIL
+  test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic Y1')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... FAIL
+  test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic J2')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... FAIL
+  test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic Y2')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... FAIL
+  test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic J3')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... FAIL
+  test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic Y3')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... FAIL
+  test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic J4')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... FAIL
+  test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic Y4')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... FAIL
+test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components)
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls ... FAIL
+test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region)
+A span above every object's near region: each call is given an empty list, not None, as the reader's. ... 
+  test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic J1')
+A span above every object's near region: each call is given an empty list, not None, as the reader's. ... FAIL
+  test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic Y1')
+A span above every object's near region: each call is given an empty list, not None, as the reader's. ... FAIL
+  test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic J2')
+A span above every object's near region: each call is given an empty list, not None, as the reader's. ... FAIL
+  test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic Y2')
+A span above every object's near region: each call is given an empty list, not None, as the reader's. ... FAIL
+  test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic J3')
+A span above every object's near region: each call is given an empty list, not None, as the reader's. ... FAIL
+  test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic Y3')
+A span above every object's near region: each call is given an empty list, not None, as the reader's. ... FAIL
+  test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic J4')
+A span above every object's near region: each call is given an empty list, not None, as the reader's. ... FAIL
+  test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic Y4')
+A span above every object's near region: each call is given an empty list, not None, as the reader's. ... FAIL
+
+======================================================================
+ERROR: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls)
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 183, in test_e1_group_calls
+    + "; ".join(f"{len(c['kw']['knots'])} knots" for c in recorder.calls)
+      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 183, in <genexpr>
+    + "; ".join(f"{len(c['kw']['knots'])} knots" for c in recorder.calls)
+                   ~~~^^^^^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (353.13, 332.33), regime r, group r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (332.33, 294.11), regime Gr, group G+r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (332.33, 294.11), regime Gr, group G-r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G+q+r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G+q-r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G-q+r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G-q-r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic J1')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 241, in test_e2_cosine_and_sine_components
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic Y1')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 241, in test_e2_cosine_and_sine_components
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic J2')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 241, in test_e2_cosine_and_sine_components
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic Y2')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 241, in test_e2_cosine_and_sine_components
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic J3')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 241, in test_e2_cosine_and_sine_components
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic Y3')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 241, in test_e2_cosine_and_sine_components
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic J4')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 241, in test_e2_cosine_and_sine_components
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components) (label='analytic Y4')
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 241, in test_e2_cosine_and_sine_components
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e2_cosine_and_sine_components (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e2_cosine_and_sine_components)
+Over a span that reaches T's near region and its crossover: the J calls (amplitude in f[0]) and the Y calls
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 253, in test_e2_cosine_and_sine_components
+    self.assertEqual(seen, {"J", "Y"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'Y'
+'J'
+
+======================================================================
+FAIL: test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic J1')
+A span above every object's near region: each call is given an empty list, not None, as the reader's.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 266, in test_e3_span_reaching_no_near_region
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic Y1')
+A span above every object's near region: each call is given an empty list, not None, as the reader's.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 266, in test_e3_span_reaching_no_near_region
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic J2')
+A span above every object's near region: each call is given an empty list, not None, as the reader's.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 266, in test_e3_span_reaching_no_near_region
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic Y2')
+A span above every object's near region: each call is given an empty list, not None, as the reader's.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 266, in test_e3_span_reaching_no_near_region
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic J3')
+A span above every object's near region: each call is given an empty list, not None, as the reader's.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 266, in test_e3_span_reaching_no_near_region
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic Y3')
+A span above every object's near region: each call is given an empty list, not None, as the reader's.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 266, in test_e3_span_reaching_no_near_region
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic J4')
+A span above every object's near region: each call is given an empty list, not None, as the reader's.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 266, in test_e3_span_reaching_no_near_region
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e3_span_reaching_no_near_region (ComputeTargets.tests.test_quadsource_knots.TestThreeBesselKnots.test_e3_span_reaching_no_near_region) (label='analytic Y4')
+A span above every object's near region: each call is given an empty list, not None, as the reader's.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 266, in test_e3_span_reaching_no_near_region
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.036s
+
+FAILED (failures=24, errors=1)

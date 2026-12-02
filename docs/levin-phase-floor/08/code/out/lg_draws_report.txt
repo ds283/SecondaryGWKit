@@ -1,0 +1,54 @@
+levin-phase-floor 08 Part B: test_3bessel_analytic.py, seeds 0-19, parent and commit
+  report script sha256 db9521e648fab2060a793cfd9f29e7be4437190b500a00be6f35d5314baf80b8
+  parent: tree /private/tmp/claude-35086/-Users-ds283--claude-spares-spare-o8eqbo/8d9f98e6-3e3e-4333-af4e-166303d2fbb8/scratchpad/partB/parent_tree at d4056584e694aab49f6af69871b129df5732964e, levin_quadrature.py sha256 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd (as committed), script db9521e648fab2060a793cfd9f29e7be4437190b500a00be6f35d5314baf80b8
+  commit: tree /Users/ds283/Documents/Code/SecondaryGWKit at d4056584e694aab49f6af69871b129df5732964e, levin_quadrature.py sha256 b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194 (modified), script db9521e648fab2060a793cfd9f29e7be4437190b500a00be6f35d5314baf80b8
+
+1a (parent -> commit). Test outcomes, units:
+   pass -> pass: 80
+   newly failing: 0
+
+2. Levin calls paired by unit and index, parent against commit: 4320 (unpaired units or calls: 0)
+   the fix does not act (num_knot_checks 0): 4320, of which not bit-identical to the parent (value, abserr, every region, every result key but elapsed, location_skipped_phases and the counts): 0
+   the fix acts: 0 calls (knot checks 0, values 0, solves 0); calls given knots at the commit: 0; not bit-identical 0; converged (parent, commit): ; largest |v_commit - v_parent| / abserr_parent 0; moved past the sum of the two abserrs: 0
+   regions, all paired calls: parent 96191, commit 96191; where the fix acts: parent 0, commit 0; max depth 20 in: parent 0, commit 0
+   chase stops (07c), all paired calls: parent 4005, commit 4005; stopped leaves: parent 28084, commit 28084
+   converged changes (0):
+
+3. Named calls, (converged, regions, max depth, abserr) at the parent -> the commit, and the counts:
+   07a's three draw calls:
+     seed 3 test_YJJ call 4: (False, 34, 7, 2.54e-12) -> (False, 34, 7, 2.54e-12), counts (0, 0, 0, False)
+     seed 8 test_JJJ call 4: (False, 33, 6, 3.36e-12) -> (False, 33, 6, 3.36e-12), counts (0, 0, 0, False)
+     seed 17 test_JJJ call 11: (True, 17, 5, 5.29e-13) -> (True, 17, 5, 5.29e-13), counts (0, 0, 0, False)
+   07c's 26 calls newly unconverged at 07c's commit:
+     seed 1 test_YJJ call 3: (True, 23, 5, 4.13e-12) -> (True, 23, 5, 4.13e-12), counts (0, 0, 0, False)
+     seed 2 test_JJJ call 2: (True, 22, 5, 3.03e-14) -> (True, 22, 5, 3.03e-14), counts (0, 0, 0, False)
+     seed 2 test_YJJ_log_singularity call 2: (True, 23, 5, 1.6e-13) -> (True, 23, 5, 1.6e-13), counts (0, 0, 0, False)
+     seed 4 test_YJJ_log_singularity call 1: (True, 23, 5, 1.01e-09) -> (True, 23, 5, 1.01e-09), counts (0, 0, 0, False)
+     seed 4 test_YJJ_log_singularity call 7: (True, 23, 5, 6.54e-10) -> (True, 23, 5, 6.54e-10), counts (0, 0, 0, False)
+     seed 5 test_YJJ call 0: (True, 24, 6, 1.9e-14) -> (True, 24, 6, 1.9e-14), counts (0, 0, 0, False)
+     seed 6 test_YJJ_log_singularity call 19: (True, 23, 5, 1.02e-13) -> (True, 23, 5, 1.02e-13), counts (0, 0, 0, False)
+     seed 6 test_YJJ_log_singularity call 66: (True, 7, 5, 6.77e-09) -> (True, 7, 5, 6.77e-09), counts (0, 0, 0, False)
+     seed 7 test_YJJ_log_singularity call 7: (True, 23, 5, 1.55e-08) -> (True, 23, 5, 1.55e-08), counts (0, 0, 0, False)
+     seed 9 test_YJJ call 3: (True, 21, 5, 1.71e-11) -> (True, 21, 5, 1.71e-11), counts (0, 0, 0, False)
+     seed 9 test_YJJ_log_singularity call 1: (True, 23, 6, 7.97e-13) -> (True, 23, 6, 7.97e-13), counts (0, 0, 0, False)
+     seed 12 test_YJJ_log_singularity call 50: (True, 12, 5, 8.51e-14) -> (True, 12, 5, 8.51e-14), counts (0, 0, 0, False)
+     seed 13 test_YJJ_log_singularity call 42: (True, 13, 5, 1.03e-13) -> (True, 13, 5, 1.03e-13), counts (0, 0, 0, False)
+     seed 13 test_YJJ_log_singularity call 45: (True, 13, 5, 6.98e-14) -> (True, 13, 5, 6.98e-14), counts (0, 0, 0, False)
+     seed 15 test_YJJ_log_singularity call 21: (True, 20, 6, 8.89e-14) -> (True, 20, 6, 8.89e-14), counts (0, 0, 0, False)
+     seed 15 test_YJJ_log_singularity call 43: (True, 13, 5, 1.12e-12) -> (True, 13, 5, 1.12e-12), counts (0, 0, 0, False)
+     seed 15 test_YJJ_log_singularity call 45: (True, 13, 5, 2.13e-12) -> (True, 13, 5, 2.13e-12), counts (0, 0, 0, False)
+     seed 15 test_YJJ_log_singularity call 68: (True, 26, 5, 6.36e-14) -> (True, 26, 5, 6.36e-14), counts (0, 0, 0, False)
+     seed 16 test_YJJ_log_singularity call 17: (True, 25, 6, 1.16e-10) -> (True, 25, 6, 1.16e-10), counts (0, 0, 0, False)
+     seed 16 test_YJJ_log_singularity call 41: (True, 25, 5, 2.46e-10) -> (True, 25, 5, 2.46e-10), counts (0, 0, 0, False)
+     seed 16 test_YJJ_log_singularity call 66: (True, 9, 6, 8.29e-12) -> (True, 9, 6, 8.29e-12), counts (0, 0, 0, False)
+     seed 17 test_YJJ_log_singularity call 22: (True, 23, 5, 1.96e-14) -> (True, 23, 5, 1.96e-14), counts (0, 0, 0, False)
+     seed 17 test_YJJ_log_singularity call 30: (True, 23, 5, 1.97e-14) -> (True, 23, 5, 1.97e-14), counts (0, 0, 0, False)
+     seed 17 test_YJJ_log_singularity call 46: (True, 22, 5, 1.98e-14) -> (True, 22, 5, 1.98e-14), counts (0, 0, 0, False)
+     seed 17 test_YJJ_log_singularity call 78: (True, 23, 5, 1.97e-14) -> (True, 23, 5, 1.97e-14), counts (0, 0, 0, False)
+     seed 19 test_YJJ_log_singularity call 53: (True, 10, 5, 4.59e-09) -> (True, 10, 5, 4.59e-09), counts (0, 0, 0, False)
+   07c's 26: converged at the parent 26, at the commit 26
+
+5. Three-Bessel results (|value - analytic| <= abserr), by whether the fix acts in any of their Levin calls:
+   untouched: 1080 results; honest parent 547, commit 547; converged parent 884, commit 884; dishonest and converged: parent 533, commit 533; worst |err|/abserr parent 2.09e+09, commit 2.09e+09
+
+6. Wall (s), summed over units: parent 986.3, commit 987.0

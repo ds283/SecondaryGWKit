@@ -533,7 +533,15 @@ CC_KEYS_07D = frozenset(
         "num_cc_resampled",
     )
 )
-NEW_KEYS = GUARD_KEYS_07 | RATE_RULE_KEYS_07B | CHASE_KEYS_07C | CC_KEYS_07D
+# prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md section 1.4: the knot re-solve's three counts
+# and knots_supplied, new result keys, admitted and left out of the comparison as 07d's are (section 3, "Existing
+# tests"). No call here passes knots, so the counts are 0 and knots_supplied is False.
+KNOT_KEYS_08 = frozenset(
+    ("num_knot_checks", "num_knot_values", "num_knot_solves", "knots_supplied")
+)
+NEW_KEYS = (
+    GUARD_KEYS_07 | RATE_RULE_KEYS_07B | CHASE_KEYS_07C | CC_KEYS_07D | KNOT_KEYS_08
+)
 
 
 class TestCodeIsTheVariants(unittest.TestCase):
@@ -569,6 +577,11 @@ class TestCodeIsTheVariants(unittest.TestCase):
         yardstick; the key set also admits 07d's four counts (CC_KEYS_07D), compared as nothing else is.
         Every other assertion is unchanged. At the new code every cell with a Clenshaw-Curtis solve
         moves; the log lists them.
+
+        Since prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md (section 3, "Existing
+        tests"): the key set also admits 08's three knot counts and knots_supplied (KNOT_KEYS_08), left
+        out of the comparison as 07d's are; no cell passes knots, so each count is asserted 0 and
+        knots_supplied False. Every other assertion is unchanged.
         """
         parent = load_parent()
         variant = load_variant()
@@ -581,6 +594,9 @@ class TestCodeIsTheVariants(unittest.TestCase):
                     new = sincos(lq, cell)
                 self.assertEqual(new["num_cc_gate_route_changes"], 0, name)
                 self.assertEqual(new["num_cc_noise_set"], 0, name)
+                for key in ("num_knot_checks", "num_knot_values", "num_knot_solves"):
+                    self.assertEqual(new[key], 0, name)
+                self.assertIs(new["knots_supplied"], False, name)
                 refusals = (
                     new["num_edge_rule_refusals"] + new["num_range_rule_refusals"]
                 )

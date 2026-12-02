@@ -1,0 +1,40 @@
+{
+ "label": "parent",
+ "tree": "/private/tmp/claude-35086/-Users-ds283--claude-spares-spare-o8eqbo/8d9f98e6-3e3e-4333-af4e-166303d2fbb8/scratchpad/partB/parent_tree",
+ "tree_git_sha": "d4056584e694aab49f6af69871b129df5732964e",
+ "levin_quadrature_sha256": "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd",
+ "levin_quadrature_status": "",
+ "test_module_sha256": "3e7d43963ec02520b9e97a84f4a096d17e3e5748a4969340eaea9577dfffef6c",
+ "script_sha256": "db9521e648fab2060a793cfd9f29e7be4437190b500a00be6f35d5314baf80b8",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "tests": [
+  "test_YJJ_log_singularity",
+  "test_JJJ",
+  "test_YJJ",
+  "test_abserr_bounds_truth"
+ ],
+ "unit_timeout": 1200.0,
+ "started": "2026-12-02T09:24:01",
+ "finished": "2026-12-02T09:26:57"
+}

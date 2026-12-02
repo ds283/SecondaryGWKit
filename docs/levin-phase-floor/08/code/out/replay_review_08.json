@@ -1,0 +1,237 @@
+{
+ "script_sha256": "03f1f8d2a684b5755674375cddfdc40886253f7c674ced1457748211937bd81c",
+ "git_head": "d4056584e694aab49f6af69871b129df5732964e",
+ "calls": [
+  {
+   "capture": "R_c-1e-7-0-13757-5.pkl",
+   "capture_sha256": "6dcd388539af86b4e662fa0e9787b0ecd48171ec1aa41e92cb49095b7e4bf90f",
+   "record": "docs/levin-phase-floor/08/measurement-add/out/replays/VKDH5/a2_R_c-1e-7-0-13757-5.json",
+   "notify_label": "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=100.19, z in (1.6711e+10, 100.19), regime Gqr, group G-q+r",
+   "route": "group: regime (True, True, True), signs (1, -1, 1)",
+   "n_knots": 1651,
+   "route_equals_readers": true,
+   "knots_sha256_equals_record": true,
+   "replay": {
+    "value": "-0x1.654fbb8b39413p-96",
+    "abserr": "0x1.2fe1f1b98b719p-121",
+    "num_regions": 92,
+    "max_depth": 12,
+    "converged": true,
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 6,
+    "num_chase_stops": 1,
+    "num_chase_stopped_leaves": 76,
+    "num_chase_noise_bisections": 6
+   },
+   "counts": {
+    "num_knot_checks": 15,
+    "num_knot_values": 9,
+    "num_knot_solves": 488,
+    "knots_supplied": true
+   },
+   "replay_keys_differing": [],
+   "counts_equal_mapped": true,
+   "leaves_equal": true,
+   "stop_instrument_fail": null,
+   "equals_VKDH5_record": true,
+   "wall_s": 9.21223020798061,
+   "ray_initialized": false,
+   "score": {
+    "reference": "-1.761681488666887418543634e-29",
+    "reference_source": "07d",
+    "ratio": 0.000132010633471213,
+    "spread_over_abserr": 1.885901357272148e-05,
+    "verdict": "honest"
+   }
+  },
+  {
+   "capture": "h-1e-8-0-33853_g4.pkl",
+   "capture_sha256": "dc89b1fdb8ede70b5b1c3c402270f3af886201695d0b0f1184bf63be41cbb445",
+   "record": "docs/levin-phase-floor/08/measurement-add/out/replays/VKDH5/cap_h-1e-8-0-33853_g4.json",
+   "notify_label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r",
+   "route": "group: regime (True, True, True), signs (1, -1, -1)",
+   "n_knots": 273,
+   "route_equals_readers": true,
+   "knots_sha256_equals_record": true,
+   "replay": {
+    "value": "-0x1.bdb2b1ad905b4p-81",
+    "abserr": "0x1.2670d0ec16d1ep-107",
+    "num_regions": 43,
+    "max_depth": 8,
+    "converged": true,
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 0,
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 0
+   },
+   "counts": {
+    "num_knot_checks": 15,
+    "num_knot_values": 11,
+    "num_knot_solves": 255,
+    "knots_supplied": true
+   },
+   "replay_keys_differing": [],
+   "counts_equal_mapped": true,
+   "leaves_equal": true,
+   "stop_instrument_fail": null,
+   "equals_VKDH5_record": true,
+   "wall_s": 6.676134541979991,
+   "ray_initialized": false,
+   "score": {
+    "reference": "-7.20063992616839375951038689222E-25",
+    "reference_source": "refs7",
+    "ratio": 0.0007203956801171517,
+    "spread_over_abserr": 1.4107412750260701e-05,
+    "verdict": "honest"
+   }
+  },
+  {
+   "capture": "d_h-1e-7-2-1577_a18.pkl",
+   "capture_sha256": "fab9ac09851994883742843b57ddcf50c3a84bb5d1e7364012da443d322e3838",
+   "record": "docs/levin-phase-floor/08/measurement-add/out/replays/VKDH5/a2_d_h-1e-7-2-1577_a18.json",
+   "notify_label": "analytic Y2",
+   "route": "three-Bessel analytic Y2",
+   "n_knots": 14,
+   "route_equals_readers": true,
+   "knots_sha256_equals_record": true,
+   "replay": {
+    "value": "0x1.3f74fdfb0edfap-45",
+    "abserr": "0x1.4974601cc5487p-81",
+    "num_regions": 15,
+    "max_depth": 4,
+    "converged": true,
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 8,
+    "num_chase_stops": 1,
+    "num_chase_stopped_leaves": 6,
+    "num_chase_noise_bisections": 11
+   },
+   "counts": {
+    "num_knot_checks": 2,
+    "num_knot_values": 1,
+    "num_knot_solves": 11,
+    "knots_supplied": true
+   },
+   "replay_keys_differing": [],
+   "counts_equal_mapped": true,
+   "leaves_equal": true,
+   "stop_instrument_fail": null,
+   "equals_VKDH5_record": true,
+   "wall_s": 0.8364236250054091,
+   "ray_initialized": false,
+   "score": {
+    "reference": "3.546685172638219046266643e-14",
+    "reference_source": "07d",
+    "ratio": 0.003601347197667302,
+    "spread_over_abserr": 0.00014130496880228945,
+    "verdict": "honest"
+   }
+  },
+  {
+   "capture": "R_a_R2-21.pkl",
+   "capture_sha256": "d952849a950d97e8cd8bb7d8844584ec5ba4dd242ab2fa23034a9d085c875eaf",
+   "record": "docs/levin-phase-floor/08/measurement-add/out/replays/VKDH5/a2_R_a_R2-21.json",
+   "notify_label": "analytic J1",
+   "route": "three-Bessel analytic J1",
+   "n_knots": 8,
+   "route_equals_readers": true,
+   "knots_sha256_equals_record": true,
+   "replay": {
+    "value": "0x1.2ee37d4214665p-47",
+    "abserr": "0x1.27e222c031f6ap-84",
+    "num_regions": 5,
+    "max_depth": 3,
+    "converged": true,
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 2,
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 2
+   },
+   "counts": {
+    "num_knot_checks": 1,
+    "num_knot_values": 0,
+    "num_knot_solves": 4,
+    "knots_supplied": true
+   },
+   "replay_keys_differing": [],
+   "counts_equal_mapped": true,
+   "leaves_equal": true,
+   "stop_instrument_fail": null,
+   "equals_VKDH5_record": true,
+   "wall_s": 0.4338355829240754,
+   "ray_initialized": false
+  },
+  {
+   "capture": "R_a_R2-27.pkl",
+   "capture_sha256": "9c169e8f7507a3a4c60ccbf5776ec542a109350c477adb723e8311e41103e880",
+   "record": "docs/levin-phase-floor/08/measurement-add/out/replays/VKDH5/a2_R_a_R2-27.json",
+   "notify_label": "analytic J3",
+   "route": "three-Bessel analytic J3",
+   "n_knots": 0,
+   "route_equals_readers": true,
+   "knots_sha256_equals_record": true,
+   "replay": {
+    "value": "0x1.3d166564682cep-50",
+    "abserr": "0x1.e975a4fc38548p-86",
+    "num_regions": 1,
+    "max_depth": 0,
+    "converged": true,
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 0,
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 0
+   },
+   "counts": {
+    "num_knot_checks": 0,
+    "num_knot_values": 0,
+    "num_knot_solves": 0,
+    "knots_supplied": true
+   },
+   "replay_keys_differing": [],
+   "counts_equal_mapped": true,
+   "leaves_equal": true,
+   "stop_instrument_fail": null,
+   "equals_VKDH5_record": true,
+   "wall_s": 0.010657917009666562,
+   "ray_initialized": false
+  },
+  {
+   "capture": "R_a_R2-23.pkl",
+   "capture_sha256": "018fa0ae95187126e1c5af2ec71eca87c44b7763ea6ba8d932e5a1594d9beb31",
+   "record": "docs/levin-phase-floor/08/measurement-add/out/replays/VKDH5/a2_R_a_R2-23.json",
+   "notify_label": "analytic Y1",
+   "route": "three-Bessel analytic Y1",
+   "n_knots": 3,
+   "route_equals_readers": true,
+   "knots_sha256_equals_record": true,
+   "replay": {
+    "value": "0x1.0ad00b751b38ep-38",
+    "abserr": "0x1.d8f1ca6d0c9abp-77",
+    "num_regions": 1,
+    "max_depth": 0,
+    "converged": true,
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 0,
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 0
+   },
+   "counts": {
+    "num_knot_checks": 0,
+    "num_knot_values": 0,
+    "num_knot_solves": 0,
+    "knots_supplied": true
+   },
+   "replay_keys_differing": [],
+   "counts_equal_mapped": true,
+   "leaves_equal": true,
+   "stop_instrument_fail": null,
+   "equals_VKDH5_record": true,
+   "wall_s": 0.05244250001851469,
+   "ray_initialized": false
+  }
+ ]
+}
