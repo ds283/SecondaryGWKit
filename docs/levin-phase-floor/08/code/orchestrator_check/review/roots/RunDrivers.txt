@@ -1,0 +1,11 @@
+ 9:59  up 8 days,  3:32, 5 users, load averages: 69.69 38.43 27.09
+2026-12-02T09:59:35Z
+...............................................................................................................................
+----------------------------------------------------------------------
+Ran 127 tests in 16.343s
+
+OK
+** quadsource_atol_sweep: sweep store ready at /private/var/folders/tm/y9rd_z8x1ks3m09yhkjc0h7800128f/T/tmp06cwuwgh/B/sweep.sqlite
+exit 0
+wall 18 s
+ 9:59  up 8 days,  3:32, 5 users, load averages: 77.86 42.39 28.78

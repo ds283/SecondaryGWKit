@@ -1,0 +1,74 @@
+20:36  up 7 days, 14:09, 5 users, load averages: 7.74 8.80 8.16
+2026-12-01T20:36:47Z
+........................................................................integral_(1)^(500,000) cos(x) = -0.6636397832896364 (1 regions, 3 evaluations in time 0.000379s)
+  -- region: (1, 500000), depth=0 | Levin, abserr=1.0658141e-14, relerr=1.606013e-14, phase_err=7.499985e-11 (PHASE LIMITED) | p-ratios=[1, 1.369e-18]
+integral_(-1)^(+1) cos(10.0 arctan(x)) / (1 + x^2) = 0.2 (2 regions, 15 evaluations in time 0.00786s)
+  -- region: (-1, 0), depth=1 | direct, abserr=3.0208376e-15, relerr=3.0208376e-14, phase_err=6.3089522e-15, r=0.3333, value=quarters | p-ratios=[]
+  -- region: (0, 1), depth=1 | direct, abserr=1.3760892e-15, relerr=1.3760892e-14, phase_err=4.6503261e-15, r=0.5, value=quarters | p-ratios=[]
+integral_(-1)^(+1) cos(100.0 arctan(x)) / (1 + x^2) = -2.411265631607762e-16 (10 regions, 39 evaluations in time 0.0192s)
+  -- region: (-1, -0.75), depth=3 | direct, abserr=4.7960455e-16, relerr=4.8026724e-14, phase_err=2.2786095e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.75, -0.5), depth=3 | direct, abserr=6.7823392e-16, relerr=2.1855221e-13, phase_err=2.7660693e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.5, -0.25), depth=3 | direct, abserr=5.3086175e-16, relerr=4.1429343e-14, phase_err=2.387421e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.25, -0.125), depth=4 | direct, abserr=4.8994778e-16, relerr=1.0591659e-13, phase_err=1.2171964e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.125, 0), depth=4 | direct, abserr=4.5676128e-16, relerr=3.5001427e-13, phase_err=1.0139574e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0, 0.125), depth=4 | direct, abserr=4.5881053e-16, relerr=3.515846e-13, phase_err=1.015573e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.125, 0.25), depth=4 | direct, abserr=3.7184416e-16, relerr=8.0385023e-14, phase_err=1.097358e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.25, 0.5), depth=3 | direct, abserr=4.8409656e-16, relerr=3.7779708e-14, phase_err=2.3441253e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.5, 0.75), depth=3 | direct, abserr=4.7664844e-16, relerr=1.5359387e-13, phase_err=2.5636164e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.75, 1), depth=3 | direct, abserr=5.4045057e-16, relerr=5.4119733e-14, phase_err=2.3394555e-15 (PHASE LIMITED) | p-ratios=[]
+integral_(-1)^(+1) cos(1000.0 arctan(x)) / (1 + x^2) = 2.5408277912197796e-16 (34 regions, 135 evaluations in time 0.0537s)
+  -- region: (-1, -0.96875), depth=6 | direct, abserr=4.3711293e-16, relerr=2.6818503e-12, phase_err=2.0267138e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.96875, -0.9375), depth=6 | direct, abserr=4.1570095e-16, relerr=4.6108793e-13, phase_err=2.0286654e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.9375, -0.90625), depth=6 | direct, abserr=4.811395e-16, relerr=2.9324631e-13, phase_err=2.1093619e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.90625, -0.875), depth=6 | direct, abserr=4.9500877e-16, relerr=1.4478865e-12, phase_err=2.1756027e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.875, -0.84375), depth=6 | direct, abserr=6.1569837e-16, relerr=7.3656386e-13, phase_err=2.2987131e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.84375, -0.8125), depth=6 | direct, abserr=6.2926715e-16, relerr=2.2352619e-12, phase_err=2.3739807e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.8125, -0.78125), depth=6 | direct, abserr=3.3832323e-16, relerr=1.4335724e-12, phase_err=2.1177745e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.78125, -0.75), depth=6 | direct, abserr=5.2622868e-16, relerr=6.3963962e-13, phase_err=2.34434e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (-0.75, -0.5), depth=3 | Levin, abserr=1.6046192e-17, relerr=1.0936306e-14, phase_err=4.05e-17 (PHASE LIMITED) | p-ratios=[1, 3.502e-14]
+  -- region: (-0.5, -0.25), depth=3 | Levin, abserr=3.1441863e-17, relerr=3.492852e-14, phase_err=4.2546713e-17 (PHASE LIMITED) | p-ratios=[1, 7.581e-14]
+  -- region: (-0.25, 0), depth=3 | Levin, abserr=9.8255822e-18, relerr=1.4997021e-13, phase_err=4.108125e-17 (PHASE LIMITED) | p-ratios=[1, 1.18e-13]
+  -- region: (0, 0.25), depth=3 | Levin, abserr=2.247009e-17, relerr=3.4296637e-13, phase_err=4.108125e-17 (PHASE LIMITED) | p-ratios=[1, 1.174e-13]
+  -- region: (0.25, 0.265625), depth=7 | direct, abserr=1.5899084e-16, relerr=1.644625e-13, phase_err=8.0793566e-16 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.265625, 0.28125), depth=7 | direct, abserr=1.683429e-16, relerr=1.0191725e-13, phase_err=8.5070568e-16 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.28125, 0.296875), depth=7 | direct, abserr=2.0984345e-16, relerr=6.4494549e-13, phase_err=8.9691637e-16 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.296875, 0.3125), depth=7 | direct, abserr=2.5140913e-16, relerr=1.8131842e-13, phase_err=9.6013708e-16 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.3125, 0.328125), depth=7 | direct, abserr=2.2495026e-16, relerr=3.1298642e-13, phase_err=9.3140071e-16 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.328125, 0.34375), depth=7 | direct, abserr=2.0308364e-16, relerr=1.7141315e-13, phase_err=9.0265124e-16 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.34375, 0.359375), depth=7 | direct, abserr=2.4407939e-16, relerr=6.1029688e-13, phase_err=9.5571601e-16 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.359375, 0.375), depth=7 | direct, abserr=1.3778895e-16, relerr=1.2187336e-13, phase_err=9.0658623e-16 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.375, 0.5), depth=4 | Levin, abserr=3.2526065e-18, relerr=2.0928957e-15, phase_err=2.7265153e-17 (PHASE LIMITED) | p-ratios=[1, 3.751e-14]
+  -- region: (0.5, 0.625), depth=4 | Levin, abserr=1.9461429e-17, relerr=4.8946111e-14, phase_err=2.65825e-17 (PHASE LIMITED) | p-ratios=[1, 8.077e-15]
+  -- region: (0.625, 0.65625), depth=6 | direct, abserr=1.0441897e-15, relerr=1.0521075e-12, phase_err=2.8577182e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.65625, 0.6875), depth=6 | direct, abserr=3.6410606e-16, relerr=3.017251e-13, phase_err=2.3084074e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.6875, 0.71875), depth=6 | direct, abserr=6.8720884e-16, relerr=4.0406334e-13, phase_err=2.5572165e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.71875, 0.75), depth=6 | direct, abserr=4.8623203e-16, relerr=1.1664696e-12, phase_err=2.3536429e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.75, 0.78125), depth=6 | direct, abserr=5.5102797e-16, relerr=6.6978357e-13, phase_err=2.3690309e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.78125, 0.8125), depth=6 | direct, abserr=3.6160002e-16, relerr=1.5322029e-12, phase_err=2.1408615e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.8125, 0.84375), depth=6 | direct, abserr=6.4635264e-16, relerr=2.2959524e-12, phase_err=2.3910661e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.84375, 0.875), depth=6 | direct, abserr=6.1694953e-16, relerr=7.3806063e-13, phase_err=2.299639e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.875, 0.90625), depth=6 | direct, abserr=5.2378772e-16, relerr=1.5320641e-12, phase_err=2.2045443e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.90625, 0.9375), depth=6 | direct, abserr=4.7029333e-16, relerr=2.8663575e-13, phase_err=2.0985157e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.9375, 0.96875), depth=6 | direct, abserr=4.1924996e-16, relerr=4.6502443e-13, phase_err=2.0324312e-15 (PHASE LIMITED) | p-ratios=[]
+  -- region: (0.96875, 1), depth=6 | direct, abserr=4.308124e-16, relerr=2.6431943e-12, phase_err=2.0204132e-15 (PHASE LIMITED) | p-ratios=[]
+integral_(1)^(50,000) sin(x) = 0.5581795618346952 (1 regions, 7 evaluations in time 0.000672s)
+  -- region: (1, 50000), depth=0 | Levin, abserr=1.2323476e-14, relerr=2.2077977e-14, phase_err=7.49985e-12 (PHASE LIMITED) | p-ratios=[1.561e-17, 1]
+integral_1^100 sin(100x)/x = 0.008666078496904202 (10 regions, 79 evaluations in time 0.0178s)
+  -- region: (1, 1.3867188), depth=8 | Levin, abserr=1.4450247e-15, relerr=7.116814e-13, phase_err=1.8267188e-16, r=0.12, value=quarters | p-ratios=[0.008829, 1]
+  -- region: (1.3867188, 1.5800781), depth=9 | direct, abserr=5.460029e-16, relerr=2.0104168e-13, phase_err=3.6666653e-15, r=0.021, value=quarters | p-ratios=[]
+  -- region: (1.5800781, 1.7734375), depth=9 | direct, abserr=4.0447185e-16, relerr=1.3871662e-13, phase_err=3.4239389e-15, r=0.02834, value=quarters | p-ratios=[]
+  -- region: (1.7734375, 2.546875), depth=7 | Levin, abserr=5.59882e-15, relerr=1.1799429e-12, phase_err=1.2481057e-16, r=0.05639, value=quarters | p-ratios=[0.004935, 1]...............................................................................
+----------------------------------------------------------------------
+Ran 151 tests in 29.282s
+
+OK
+
+  -- region: (2.546875, 4.09375), depth=6 | Levin, abserr=4.5479245e-14, relerr=8.7022406e-12, phase_err=1.1727607e-16, r=0.01444, value=quarters | p-ratios=[0.003357, 1]
+  -- region: (4.09375, 7.1875), depth=5 | Levin, abserr=4.1181468e-14, relerr=1.6638079e-11, phase_err=1.1335878e-16, r=0.004802, value=quarters | p-ratios=[0.002061, 1]
+  -- region: (7.1875, 13.375), depth=4 | Levin, abserr=3.7806997e-14, relerr=2.3692576e-11, phase_err=1.2913043e-16, r=0.003522, value=quarters | p-ratios=[0.001166, 1]
+  -- region: (13.375, 25.75), depth=3 | Levin, abserr=4.5416145e-14, relerr=1.3494572e-10, phase_err=1.3878505e-16, r=0.002012, value=quarters | p-ratios=[0.0006248, 1]
+  -- region: (25.75, 50.5), depth=2 | Levin, abserr=1.88018e-14, relerr=9.6044015e-11, phase_err=1.4417476e-16, r=0.003261, value=quarters | p-ratios=[0.0003241, 1]
+  -- region: (50.5, 100), depth=1 | Levin, abserr=4.596963e-15, relerr=6.2625666e-11, phase_err=1.470297e-16, r=0.001297, value=quarters | p-ratios=[0.0001651, 1]
+exit 0
+wall 30 s
+20:37  up 7 days, 14:09, 5 users, load averages: 6.87 8.50 8.07

@@ -1,0 +1,3 @@
+removed: []
+added: ['_LEVIN_KNOT_MIN_KNOTS', '_LEVIN_KNOT_VALUE_MIN_KNOTS']
+changed: ['_adaptive_levin', 'adaptive_levin_sincos']

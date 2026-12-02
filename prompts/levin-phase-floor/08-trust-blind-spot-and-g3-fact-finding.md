@@ -513,7 +513,7 @@ projection from K0. Beyond 48 hours is a stop.
 - **Part A:** §2.6's tables complete and its stop reached, every replay reproducing 07d's census.
 - **Part B:** §1 as amended; §3's tests passing and breakages caught; the seven roots rising only by the tests
   added; the LiouvilleGreen draws with no new failure.
-- **Part C:** §5's S0′–S4 and §6's X0 hold; X1–X9 scored.
+- **Part C:** §5's S0′–S4 and §6's X0 hold; X1–X9 scored, and X10 (§9.4).
 - **Part D:** §10.6's tables complete, and the board's G3 write-up made.
 
 ## 8. Stop conditions — stop and ask
@@ -526,7 +526,7 @@ projection from K0. Beyond 48 hours is a stop.
   call the review replays; a knot list from `QuadSourceIntegral` that cannot be made equal to §1.2's readers'; a
   LiouvilleGreen draw call not bit-identical (§9.3).
 - **In Part C:** S0′ failing; the projection beyond 48 hours; a call X1 says is untouched differing from 07d's, or X8
-  failing, before anything else is scored; a lock held.
+  failing, before anything else is scored; a lock held; X10 failing, before anything else is scored (§9.4).
 - **In Part D:** the cap experiment's projection beyond 12 hours; a call that changes at cap 20 in the harness
   against Part C's census (the harness is wrong).
 
@@ -803,6 +803,31 @@ Part A″'s `issues.md` proposes two. The user: *"Yes to both; open it for Part 
   the 21 scored, closer to the reference on 19, farther on 1 by a factor of 1.000, undecided on 1). §9.2.3's "never
   less accurate than 07d's code" holds leaf by leaf, not call by call; under VKDH5 the same holds for calls whose
   leaves all return $Q$ (88 of the 440 such calls differ from 07d's at call level).
+
+### 9.4 At Part B's landing, 2026-12-02: two rulings for Part C
+
+Part B's code is `51ed6f69`, reviewed under the orchestrator note's §B and pushed on the user's word
+(`docs/levin-phase-floor/08/code/orchestrator_check/`). Two of its findings were put to the user.
+
+**K on a reversed span: the code negates it.** VKDH5 sums the knot intervals of the leaf's ordered span. On a leaf with
+$a > b$ that sum is $\int_\ell^h = -\int_a^b$, so the variant declares about $2|Q|$ and, at five or more knots,
+returns the wrong sign. Part B's code negates $K$ there (its deviation 2). No call that passes knots has a reversed
+span: `QuadSourceIntegral`'s spans ascend, and LiouvilleGreen passes no knots. On every ascending span the code equals
+VKDH5 bit for bit, so X8 is unaffected. The user: *"Keep the negation"*. §1.1 item 2 is read with it. **X9 adds:** a
+census call given knots whose span is reversed is listed; none is predicted.
+
+**Every census call's knot list is checked against the readers'.** `QuadSourceIntegral` reads the knots through
+attributes the objects keep private (`_spline`, `_leading`, `_friction_F`, `_corrections`), as the readers do. An
+object of another shape contributes no knots, silently (Part B's deviation 4 and observation 2). The review calls,
+test (e) and X8 check lists only on calls Part A″ replayed. The user: *"add the check"*. So:
+- **X10 — the knots supplied are the readers'.** On every census call that `QuadSourceIntegral` gives knots, the
+  harness reads the readers' list from the same call's integrand (the interior edges of
+  `tools.filon_reference.production_edges` for a group call; Part A″'s `knots_add.call_knots` for a three-Bessel
+  call, every component) and compares it with the list passed, value for value by hex. It records each call's list
+  length and SHA-256 (of the JSON of the hex list, separators `,` and `:`, as Part A″'s `knots_lists_add.json`).
+  **Holds** if every call's lists are equal. A call where they differ is a stop before anything else is scored, as
+  X8 is.
+- **X0** projects the census with the check on. Part A″ read 4,294 calls' lists in 7 s.
 
 ## 10. The fact-finding — Part D, on the Mac Studio, after Part C
 

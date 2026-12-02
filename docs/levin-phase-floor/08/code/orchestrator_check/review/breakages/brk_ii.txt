@@ -1,0 +1,50 @@
+.....F.F...F
+======================================================================
+FAIL: test_a2_with_knots_the_leaf_returns_K_and_bounds_its_error (AdaptiveLevin.tests.test_levin_knots.TestBlindSpot.test_a2_with_knots_the_leaf_returns_K_and_bounds_its_error)
+With the knots, that leaf (held as the returned leaf by depth_max = 0) returns K (value kind "knots"),
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/AdaptiveLevin/tests/test_levin_knots.py", line 275, in test_a2_with_knots_the_leaf_returns_K_and_bounds_its_error
+    self.assertEqual(leaf.value_kind, "knots")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'quarters' != 'knots'
+- quarters
++ knots
+
+
+======================================================================
+FAIL: test_a4_reversed_span_K_keeps_the_orientation (AdaptiveLevin.tests.test_levin_knots.TestBlindSpot.test_a4_reversed_span_K_keeps_the_orientation)
+On the reversed span (1, 0) the knot intervals are solved ascending and K is negated, so that K and Q
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/AdaptiveLevin/tests/test_levin_knots.py", line 339, in test_a4_reversed_span_K_keeps_the_orientation
+    self.assertEqual(leaf.value_kind, "knots")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'quarters' != 'knots'
+- quarters
++ knots
+
+
+======================================================================
+FAIL: test_c5_five_knots (AdaptiveLevin.tests.test_levin_knots.TestThresholds.test_c5_five_knots)
+A leaf over five knots returns K, with the same form of declaration.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/AdaptiveLevin/tests/test_levin_knots.py", line 503, in test_c5_five_knots
+    self.assertEqual(leaf.value_kind, "knots")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'quarters' != 'knots'
+- quarters
++ knots
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.100s
+
+FAILED (failures=3)
+
+[(a) no knots] r=0.1651 declared=1.16e-09 e'=1.16e-09 true=6.868e-09 ratio=5.922
+
+[(a) knots] converged=True regions=12 error/abserr=0.00345 checks=7 values=6 solves=76
+
+[(d)] checks=7 values=6 solves=76 interval solves at Clenshaw-Curtis=75 num_cc_solves=80

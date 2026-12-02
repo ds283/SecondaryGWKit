@@ -1,0 +1,90 @@
+FFFFFFFE..
+======================================================================
+ERROR: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls)
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 183, in test_e1_group_calls
+    + "; ".join(f"{len(c['kw']['knots'])} knots" for c in recorder.calls)
+      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 183, in <genexpr>
+    + "; ".join(f"{len(c['kw']['knots'])} knots" for c in recorder.calls)
+                   ~~~^^^^^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (353.13, 332.33), regime r, group r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (332.33, 294.11), regime Gr, group G+r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (332.33, 294.11), regime Gr, group G-r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G+q+r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G+q-r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G-q+r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_e1_group_calls (ComputeTargets.tests.test_quadsource_knots.TestGroupCallKnots.test_e1_group_calls) (label='k=1.1e+04/Mpc, q=1e+04/Mpc, r=1.2e+04/Mpc @ z_response=68.282, z in (294.11, 68.282), regime Gqr, group G-q-r')
+Every group call of every Levin sub-interval of the realistic Case (regimes (F, F, T), (T, F, T) and (T, T, T))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_knots.py", line 176, in test_e1_group_calls
+    self.assertIsNotNone(knots)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.120s
+
+FAILED (failures=7, errors=1)
+
+[(e) three-Bessel] 15 knots on each of 8 calls

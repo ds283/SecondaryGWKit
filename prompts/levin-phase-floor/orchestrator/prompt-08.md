@@ -223,7 +223,7 @@ As 07d's note §C.1, with R33 as the parent rehearsal, R34 as the new one, R33's
 - **Planned stops:** stop 1 after R34 and its comparison with R33; stop 2 after X0, with the predictions written;
   stop 3 after the census, before any verdict.
 - **Before anything else is scored,** a call X1 says is untouched that differs from 07d's is a stop, and so is X8
-  failing.
+  failing, and X10 (prompt §9.4).
 - **References:** X4 on every referenced set of prompt §2.1 with (Rb); X6 on 06b's $S_{10}$. **The calls that move
   past the sum of the two codes' abserrs** are referenced in the review by refs7's method, projected first, and
   scored for which code understates.
@@ -236,12 +236,12 @@ As 07d's note §C.1, with R33 as the parent rehearsal, R34 as the new one, R33's
 
 ### C.2 The review — on the Mac Studio
 
-As 07d's note §C.2, with R34 against R33. X0–X9 re-scored from the two checkpoints by its own readers; X9's count
+As 07d's note §C.2, with R34 against R33. X0–X10 re-scored from the two checkpoints by its own readers; X9's count
 re-taken by its own reader; the moved-past-the-sum calls scored on their references.
 
 ### C.3 What it reports
 
-Pass or stop on the first line. Then: R34 and S0′–S4; X0–X9 with their numbers; where the fix acted, by knot band;
+Pass or stop on the first line. Then: R34 and S0′–S4; X0–X10 with their numbers; where the fix acted, by knot band;
 convergence against 07d's; the moved-past-the-sum calls and who understates; cost.
 
 ### C.4 After the review — on the laptop
@@ -251,6 +251,96 @@ SHA-256; re-checks from the copies (X4 on one carrier and one (Rb) call, X6 on t
 rehearsal row in `float.hex`); the issues and the agents' `issues.md` put to the user; **one records commit**,
 pushed on the user's word. **Kept until the user says otherwise:** R29–R34, the census run directories of 07a–08,
 and A3 v2's scratch copy.
+
+### C.5 Addendum: Part C's dispatch
+
+*Written 2026-12-02, at Part B's landing.*
+
+**Part B** is the code commit **`51ed6f69`**, whose parent is **`d4056584`**. It was reviewed under §B's checks, all
+passing (`docs/levin-phase-floor/08/code/orchestrator_check/`), and pushed on the user's word: *"Keep the negation,
+add the check, and push it"*. Three orchestrator commits came between the prompt (`b97e6198`) and it, all pushed:
+`bf5935aa` (Part A's stop and rulings, the handover), `6afe63f6` (§9.2, Part A's records, Part A″'s dispatch) and
+`d4056584` (§9.3: VKDH5, §1 and §3, Part A″'s records).
+
+**The tree.** Part C runs at **this addendum's commit**, in the worktree `SecondaryGWKit-lpf08-<this commit's short
+SHA>`. Its code is `51ed6f69`'s.
+- **S0′ holds by inspection:** `git diff --stat 2e6fee05 d4056584 -- . ':!docs' ':!prompts'` lists only `CLAUDE.md`,
+  whose `black` paragraph gained 07d Part C's and 08 Part A's and Part A″'s record directories. R33 is the parent
+  rehearsal. The agent still runs the check as prompt §5 writes it.
+- `git diff --stat d4056584 51ed6f69 -- . ':!docs' ':!prompts'` touches only:
+  - `AdaptiveLevin/levin_quadrature.py` (SHA-256 `b472367d…`): `_adaptive_levin` and `adaptive_levin_sincos`
+    change, and `_LEVIN_KNOT_MIN_KNOTS` and `_LEVIN_KNOT_VALUE_MIN_KNOTS` are added;
+  - `ComputeTargets/QuadSourceIntegral.py` (`9bf305e2…`): `_spline_knots`, `_phase_group_knots`,
+    `_three_bessel_knots` and `KNOT_MERGE_SEPARATION` are added, and every `adaptive_levin_sincos` call passes
+    `knots`;
+  - `AdaptiveLevin/tests/` (`test_levin_knots.py` new, `test_levin_trust_yardstick.py`'s key set) and
+    `ComputeTargets/tests/test_quadsource_knots.py`, new.
+
+  Nothing under `ObjectFactories/`, `LiouvilleGreen/`, `CosmologyModels/` or `tools/` moved. **So outside
+  `QuadSourceIntegral` R34 is predicted to equal R33**, as §9.3.4 says.
+
+**What Part B's review found that Part C must carry:**
+- **The review's numbers, re-run on the laptop:** the seven roots at the commit, 163, 784, 39, 156 (1 skipped), 280,
+  127 and 64, all OK; the AST check (only the names above changed); breakages (i), (ii), (iii), (vi) and (vii) at 6
+  and 1 re-applied, each caught; **prompt §9.3.5's six calls** replayed at the commit from hashed captures, each
+  equal to VKDH5's record with the readers' list, R2-28 at 0.000132, `h-1e-8-0-33853` #4 at 0.00072 and
+  `d:h-1e-7-2-1577|a18` at 0.0036 of their abserrs, all honest. The census scores X8 on every call Part A″
+  replayed; these six do not stand in for it.
+- **The harness records the counts** (X1, X8, X9). 07d's census worker records named result keys only. So the copy
+  records `num_knot_checks`, `num_knot_values`, `num_knot_solves` and `knots_supplied` on every call, marked
+  "prompt 08". At 07d's code (Z0's reproduction) the keys do not exist: they are recorded as absent there, not as 0,
+  which would read as untouched. A call is untouched if `num_knot_checks` is 0.
+- **X9 needs leaves.** For every returned trusted Levin leaf: its span, `value_kind`, declared resolution, and the
+  number of the call's supplied knots strictly inside it. If the census records do not hold these, the harness
+  records them, marked, and X0's projection includes the cost.
+- **X10, every call's knot list** (prompt §9.4, on the user's word). The harness sees the list each
+  `adaptive_levin_sincos` call is given and the call's integrand, reads the readers' list from that integrand
+  (`production_edges`' interior edges for a group call; `knots_add.call_knots` from
+  `docs/levin-phase-floor/08/measurement-add/scripts/knots_add.py`, every component, for a three-Bessel call), and
+  compares them by hex, recording each call's list length and SHA-256. A difference is a stop before anything else is
+  scored. The readers walk the integrand's closures, as they did in Part A″; they are not changed.
+- **X8's records** are Part A″'s `var/levin-phase-floor-08/measurement-add/out/replays/VKDH5/`, 4,294 files on the
+  Mac Studio, listed with SHA-256 in `docs/levin-phase-floor/08/measurement-add/KEPT_REPLAYS_ON_MAC_STUDIO/VKDH5.txt`.
+  The counts map by prompt §1.4. Each call's list must also equal its SHA-256 in
+  `docs/levin-phase-floor/08/measurement-add/state/knots_lists_add.json`.
+- **A reversed span:** the code negates $K$ there, on the user's ruling (*"Keep the negation"*); no census call is
+  predicted to have one (§9.4). One given knots is listed.
+- **The cost.** Part A″ measured 2.24 times 07d's wall on its 795 group calls and 1.063 on its analytic calls, so the
+  census could reach about 49 h if every call cost as those group calls did (prompt §9.3.3). **The census projects its
+  wall from X0's K0 run at the new code, with the knot-list check on, before the full run.** Beyond 48 hours is a stop,
+  reported with what would be cut.
+- **The sine-component leaves** (§C.1): after stop 3.
+- **Not Part C's:** Part B's observations 2–6 (the private attributes, the test fixture's shape, the Clenshaw–Curtis
+  intervals in test (a), the doubled crossovers, the absolute merge tolerance) and its one changed existing
+  assertion. They are put to the user at the records commit (§C.4).
+
+**§C.0, re-checked read-only on the Mac Studio, 10:10 UTC, 2026-12-02:**
+- **The main checkout** is `handover-remedial` at `28ebaf07`, with `git status --short` empty. `git worktree list`
+  shows it and Part A″'s worktree `SecondaryGWKit-lpf08-6afe63f` (at `6afe63f6`), which is removed at dispatch on the
+  user's word.
+- **The registry:** 129 runs, all finished; nothing `running` or stale.
+- **The lock and Ray:** `rehearsal_lock status` reports the lock free; neither `~/.raypoolkit/rehearsal-lock` nor
+  `~/ScienceData/.rehearsal-lock` exists; `ray-processes`, run alone, lists no Ray process of `/tmp/ray-sgk`.
+- **Load and disk:** the load was 8.2 / 7.0 / 6.4, from desktop applications (OrbStack, `system_profiler`, Outlook,
+  Excel), not from this project or another's runs. 87 GiB is free (91 % used).
+- **The 08 paths:** `var/levin-phase-floor-08/` holds only `measurement/` and `measurement-add/`; there is no
+  `rehearsal/` or `census/`, and no `var/datastores/levin-phase-floor-08-*`. `var/runs/` holds twelve 08 run
+  directories, Part A's ten and Part A″'s two; their slugs do not collide with `r34-08`, `k0` or `census`.
+- **The inputs, by SHA-256 against their recorded lists,** 4,458 files, all OK
+  (`docs/levin-phase-floor/08/code/orchestrator_check/c0/`): R33's five store files, primary `e23f46b7…`, with no
+  `-wal` or `-shm`; 07d's census run directory `levin-phase-floor-07d-census-20261125T131837`, 149 files with the
+  checkpoint `529ed915…`, and 149 on disk; its K0 run directory's 5; the scratch copy's 5 against its certification;
+  VKDH5's 4,294 replay records.
+- **The venv** is Python 3.13.16, with `datastorekit` 0.5.0, `raypoolkit` 0.3.0, `runregistrykit` 0.2.0, `ray`
+  2.59.0, `SQLAlchemy` 2.0.55, `numpy` 2.2.4, `scipy` 1.16.3 and `mpmath` 1.3.0.
+
+**The dispatch** waits for the user's word that the Mac Studio is free (§0 item 6). Then the laptop:
+1. fetches into the Mac Studio's main checkout, which moves no working tree;
+2. repeats §C.0's checks, removes the worktree `SecondaryGWKit-lpf08-6afe63f`, and makes the one worktree at this
+   commit, detached and with no venv;
+3. starts the Mac Studio orchestrator session in that worktree, through the saved `MacStudio` connection, with this
+   note's §C as its brief and its review records directory `var/levin-phase-floor-08/review/` named. The folder must
+   be trusted in the app first.
 
 ---
 

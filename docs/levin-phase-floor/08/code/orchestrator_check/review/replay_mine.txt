@@ -1,0 +1,22 @@
+levin-phase-floor 08 Part B: the review calls of section 9.3.5 replayed at the commit
+script sha256 03f1f8d2a684b5755674375cddfdc40886253f7c674ced1457748211937bd81c; git HEAD 51ed6f69f20991d8f822c6ca07216093d1f8de22; levin_quadrature.py sha256 b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194; QuadSourceIntegral.py sha256 9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923
+git status --short at the run: empty
+inputs: replay_07d.py 95cd02e909d925d226393125051d19c749f5e47a0daeabe5bc3f5ee1533a1190; knots_add.py b4c346d626602471eea99d11b21ecec3f133f1568beeba7fb0a2025ba3606a04; knots_lists_add.json 89ae77e06b75bcd0f74fe5f874ca4634e064a6037d0ad143d2af3eabcede27a4; scores_07d.json e3e332d1f7bff669841e15b1e2b53f99cd6c1555f911df5c11e2ee1c2016d421; refs7 scores.json ebc3bfc749f371f3a23db6f42b61ce9455bb7e32d260be1ea3f2fefd2ec26f3d
+
+a2_R_c-1e-7-0-13757-5 (k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=100.19, z in (1.6711e+10, 100.19), regime Gqr, group G-q+r): group: regime (True, True, True), signs (1, -1, 1); 1651 knots, the readers' list True, SHA-256 as recorded True
+   value -0x1.654fbb8b39413p-96 abserr 0x1.2fe1f1b98b719p-121 regions 92 depth 12 converged True checks/values/solves 15/9/488; equal to VKDH5's record: keys True , counts True, 92 leaves True; wall 9.12 s
+   against its reference (07d): |v - ref| / abserr = 0.000132 (honest); spread / abserr 1.89e-05
+cap_h-1e-8-0-33853_g4 (k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r): group: regime (True, True, True), signs (1, -1, -1); 273 knots, the readers' list True, SHA-256 as recorded True
+   value -0x1.bdb2b1ad905b4p-81 abserr 0x1.2670d0ec16d1ep-107 regions 43 depth 8 converged True checks/values/solves 15/11/255; equal to VKDH5's record: keys True , counts True, 43 leaves True; wall 6.48 s
+   against its reference (refs7): |v - ref| / abserr = 0.0007204 (honest); spread / abserr 1.41e-05
+a2_d_h-1e-7-2-1577_a18 (analytic Y2): three-Bessel analytic Y2; 14 knots, the readers' list True, SHA-256 as recorded True
+   value 0x1.3f74fdfb0edfap-45 abserr 0x1.4974601cc5487p-81 regions 15 depth 4 converged True checks/values/solves 2/1/11; equal to VKDH5's record: keys True , counts True, 15 leaves True; wall 0.82 s
+   against its reference (07d): |v - ref| / abserr = 0.003601 (honest); spread / abserr 0.000141
+a2_R_a_R2-21 (analytic J1): three-Bessel analytic J1; 8 knots, the readers' list True, SHA-256 as recorded True
+   value 0x1.2ee37d4214665p-47 abserr 0x1.27e222c031f6ap-84 regions 5 depth 3 converged True checks/values/solves 1/0/4; equal to VKDH5's record: keys True , counts True, 5 leaves True; wall 0.42 s
+a2_R_a_R2-27 (analytic J3): three-Bessel analytic J3; 0 knots, the readers' list True, SHA-256 as recorded True
+   value 0x1.3d166564682cep-50 abserr 0x1.e975a4fc38548p-86 regions 1 depth 0 converged True checks/values/solves 0/0/0; equal to VKDH5's record: keys True , counts True, 1 leaves True; wall 0.01 s
+a2_R_a_R2-23 (analytic Y1): three-Bessel analytic Y1; 3 knots, the readers' list True, SHA-256 as recorded True
+   value 0x1.0ad00b751b38ep-38 abserr 0x1.d8f1ca6d0c9abp-77 regions 1 depth 0 converged True checks/values/solves 0/0/0; equal to VKDH5's record: keys True , counts True, 1 leaves True; wall 0.05 s
+
+6 of 6 calls equal VKDH5's record with the readers' list

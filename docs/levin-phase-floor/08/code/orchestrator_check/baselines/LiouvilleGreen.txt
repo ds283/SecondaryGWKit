@@ -1,0 +1,878 @@
+20:57  up 7 days, 14:29, 5 users, load averages: 3.32 3.24 4.49
+2026-12-01T20:57:02Z
+..s@@ (J0,J0,J0):
+   k=1.143148978629858, q=2.9563189454204255, s=3.587687820714946 satisfies the triangle inequality
+   quadrature result = 0.06477704252457339
+   analytic result = 0.06477704252461884
+   relerr=7.0163e-13, abserr=4.545e-14
+   reported abserr=9.6693e-13, converged=True, phase_limited=True
+@@ (J1,J1,J0):
+   k=4.0369029952174476, q=1.5223997467583703, s=4.590099162100948 satisfies the triangle inequality
+   quadrature result = -0.005560148247389546
+   analytic result = -0.005560148247385145
+   relerr=-7.9152e-13, abserr=4.401e-15
+   reported abserr=8.9857e-13, converged=False, phase_limited=True
+@@ (J2,J2,J0):
+   k=2.541712291874682, q=3.1904316443380294, s=1.9619551783672076 satisfies the triangle inequality
+   quadrature result = 0.021368056463285354
+   analytic result = 0.021368056463297178
+   relerr=5.5334e-13, abserr=1.1824e-14
+   reported abserr=1.7161e-12, converged=False, phase_limited=True
+@@ (J2,J2,J2):
+   k=3.0951724108357777, q=0.8885679243058937, s=1.5232014218292727 does not satisfy the triangle inequality
+   quadrature result = -2.269365251272859e-14
+   analytic result = 0.0
+   abserr=2.2694e-14
+   reported abserr=8.8203e-12, converged=False, phase_limited=True
+@@ (J2,J3,J1):
+   k=1.703060083175972, q=0.9008608006975491, s=0.8073521354448959 satisfies the triangle inequality
+   quadrature result = -0.6141369302180157
+   analytic result = -0.6141369301927292
+   relerr=-4.1174e-11, abserr=2.5287e-11
+   reported abserr=3.1761e-11, converged=False, phase_limited=True
+@@ (Y0,J0,J0):
+   k=2.6542510385363465, q=4.44131404765681, s=4.91405125705407 satisfies the triangle inequality
+   quadrature result = -0.010650574183384965
+   analytic result = -0.010650574183388283
+   relerr=-3.1158e-13, abserr=3.3185e-15
+   reported abserr=5.0404e-14, converged=True, phase_limited=True
+@@ (Y0,J2,J2):
+   k=4.11230934532416, q=2.9368470802687163, s=1.578889077507477 satisfies the triangle inequality
+   quadrature result = -0.0229303203383364
+   analytic result = -0.022930320338330028
+   relerr=-2.7795e-13, abserr=6.3734e-15
+   reported abserr=1.4105e-12, converged=False, phase_limited=True
+@@ (Y0,J0,J0) eps=0.1 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.33025640044423354 satisfies the triangle inequality
+   quadrature result = -0.10771851733552423
+   analytic result = -0.10771851733487894
+   relerr=-5.9905e-12, abserr=6.4529e-13
+   reported abserr=3.4703e-12, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=0.1 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.04874251517826 satisfies the triangle inequality
+   quadrature result = -0.013953095177298242
+   analytic result = -0.013953095177271923
+   relerr=-1.8863e-12, abserr=2.6319e-14
+   reported abserr=2.1634e-13, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=0.01 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.24025640044423358 satisfies the triangle inequality
+   quadrature result = -0.31947297547308523
+   analytic result = -0.31947297547715714
+   relerr=-1.2746e-11, abserr=4.0719e-12
+   reported abserr=1.5476e-09, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=0.01 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.13874251517826 satisfies the triangle inequality
+   quadrature result = -0.020110346354644905
+   analytic result = -0.02011034635477912
+   relerr=-6.674e-12, abserr=1.3422e-13
+   reported abserr=3.9516e-12, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=0.001 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.23125640044423357 satisfies the triangle inequality
+   quadrature result = -0.5250921527692166
+   analytic result = -0.5250921527228959
+   relerr=-8.8214e-11, abserr=4.6321e-11
+   reported abserr=2.9105e-09, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=0.001 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.147742515178259 satisfies the triangle inequality
+   quadrature result = -0.026396656995983023
+   analytic result = -0.02639665699448599
+   relerr=-5.6713e-11, abserr=1.497e-12
+   reported abserr=6.0215e-11, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=0.0001 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.23035640044423356 satisfies the triangle inequality
+   quadrature result = -0.7227536468343085
+   analytic result = -0.7227536460419204
+   relerr=-1.0963e-09, abserr=7.9239e-10
+   reported abserr=4.0071e-09, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=0.0001 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.14864251517826 satisfies the triangle inequality
+   quadrature result = -0.03270281899788904
+   analytic result = -0.03270281897234164
+   relerr=-7.812e-10, abserr=2.5547e-11
+   reported abserr=5.535e-14, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-05 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.23026640044423358 satisfies the triangle inequality
+   quadrature result = -0.9188912835858102
+   analytic result = -0.9188912800083219
+   relerr=-3.8933e-09, abserr=3.5775e-09
+   reported abserr=3.3314e-09, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-05 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.14873251517826 satisfies the triangle inequality
+   quadrature result = -0.03901167798513576
+   analytic result = -0.03901167786957595
+   relerr=-2.9622e-09, abserr=1.1556e-10
+   reported abserr=5.5183e-14, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-06 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.23025740044423357 satisfies the triangle inequality
+   quadrature result = -1.1148068574333423
+   analytic result = -1.1148068872074692
+   relerr=-2.6708e-08, abserr=2.9774e-08
+   reported abserr=2.9798e-09, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-06 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.148741515178259 satisfies the triangle inequality
+   quadrature result = -0.04532087694574939
+   analytic result = -0.0453208779043237
+   relerr=-2.1151e-08, abserr=9.5857e-10
+   reported abserr=2.7439e-10, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-07 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.23025650044423357 satisfies the triangle inequality
+   quadrature result = -1.310693420738614
+   analytic result = -1.3106933903208113
+   relerr=-2.3207e-08, abserr=3.0418e-08
+   reported abserr=4.6161e-09, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-07 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.148742415178259 satisfies the triangle inequality
+   quadrature result = -0.05163012019080211
+   analytic result = -0.05163011919433579
+   relerr=-1.93e-08, abserr=9.9647e-10
+   reported abserr=2.4259e-10, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-08 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.23025641044423356 satisfies the triangle inequality
+   quadrature result = -1.5065736948291357
+   analytic result = -1.5065762938579474
+   relerr=-1.7251e-06, abserr=2.599e-06
+   reported abserr=3.3032e-09, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-08 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.14874250517826 satisfies the triangle inequality
+   quadrature result = -0.05793928189605578
+   analytic result = -0.05793936535706667
+   relerr=-1.4405e-06, abserr=8.3461e-08
+   reported abserr=1.4692e-13, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-09 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.23025640144423357 satisfies the triangle inequality
+   quadrature result = -1.7025290636508361
+   analytic result = -1.7024587684757053
+   relerr=-4.129e-05, abserr=7.0295e-05
+   reported abserr=7.4149e-09, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-09 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.1487425141782595 satisfies the triangle inequality
+   quadrature result = -0.06425087663076896
+   analytic result = -0.06424861180768963
+   relerr=-3.5251e-05, abserr=2.2648e-06
+   reported abserr=6.0006e-14, converged=True, phase_limited=True
+@@ (Y0,J0,J0) eps=1e-10 lo:
+   k=3.4592430573670128, q=3.6894994578112463, s=0.23025640054423357 satisfies the triangle inequality
+   quadrature result = -1.8979031783823337
+   analytic result = -1.8983411862318869
+   relerr=-0.00023073, abserr=0.00043801
+   reported abserr=3.2759e-09, converged=True, phase_limited=True............
+@@ (Y0,J0,J0) eps=1e-10 hi:
+   k=3.4592430573670128, q=3.6894994578112463, s=7.1487425150782595 satisfies the triangle inequality
+   quadrature result = -0.07054375228982326
+   analytic result = -0.07055785856438816
+   relerr=-0.00019992, abserr=1.4106e-05
+   reported abserr=8.7353e-14, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=0.1 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.3800705923176044 satisfies the triangle inequality
+   quadrature result = -0.03488542058379949
+   analytic result = -0.03488542058333341
+   relerr=-1.336e-11, abserr=4.6608e-13
+   reported abserr=3.6166e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=0.1 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.889045161071293 satisfies the triangle inequality
+   quadrature result = -0.03417173502000739
+   analytic result = -0.03417173501983829
+   relerr=-4.9486e-12, abserr=1.691e-13
+   reported abserr=7.8267e-11, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=0.01 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.2900705923176043 satisfies the triangle inequality
+   quadrature result = -0.1714960370572096
+   analytic result = -0.17149603705983582
+   relerr=-1.5314e-11, abserr=2.6262e-12
+   reported abserr=1.4385e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=0.01 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.9790451610712934 satisfies the triangle inequality
+   quadrature result = -0.07611754838324702
+   analytic result = -0.0761175483841045
+   relerr=-1.1265e-11, abserr=8.5748e-13
+   reported abserr=1.1162e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=0.001 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.2810705923176042 satisfies the triangle inequality
+   quadrature result = -0.3010530530651634
+   analytic result = -0.3010530530353004
+   relerr=-9.9195e-11, abserr=2.9863e-11
+   reported abserr=9.8092e-11, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=0.001 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.9880451610712933 satisfies the triangle inequality
+   quadrature result = -0.1167582192705701
+   analytic result = -0.11675821926097801
+   relerr=-8.2153e-11, abserr=9.5921e-12
+   reported abserr=1.131e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=0.0001 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.2801705923176043 satisfies the triangle inequality
+   quadrature result = -0.42765805857596534
+   analytic result = -0.42765805806612617
+   relerr=-1.1922e-09, abserr=5.0984e-10
+   reported abserr=3.0656e-09, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=0.0001 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.988945161071293 satisfies the triangle inequality
+   quadrature result = -0.15722266638781132
+   analytic result = -0.15722266622414405
+   relerr=-1.041e-09, abserr=1.6367e-10
+   reported abserr=1.0174e-09, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-05 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.2800805923176044 satisfies the triangle inequality
+   quadrature result = -0.5537590871349302
+   analytic result = -0.5537590848336471
+   relerr=-4.1557e-09, abserr=2.3013e-09
+   reported abserr=3.9172e-09, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-05 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.989035161071293 satisfies the triangle inequality
+   quadrature result = -0.1976650136614386
+   analytic result = -0.19766501292220698
+   relerr=-3.7398e-09, abserr=7.3923e-10
+   reported abserr=7.2035e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-06 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.2800715923176043 satisfies the triangle inequality
+   quadrature result = -0.6797893245324956
+   analytic result = -0.6797893436917872
+   relerr=-2.8184e-08, abserr=1.9159e-08
+   reported abserr=7.8918e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-06 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.989044161071293 satisfies the triangle inequality
+   quadrature result = -0.23810469771100093
+   analytic result = -0.23810470385526128
+   relerr=-2.5805e-08, abserr=6.1443e-09
+   reported abserr=3.3162e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-07 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.2800706923176044 satisfies the triangle inequality
+   quadrature result = -0.8058105165846488
+   analytic result = -0.8058104970459135
+   relerr=-2.4247e-08, abserr=1.9539e-08
+   reported abserr=1.1147e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-07 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.9890450610712933 satisfies the triangle inequality
+   quadrature result = -0.27854409109097855
+   analytic result = -0.2785440847041206
+   relerr=-2.2929e-08, abserr=6.3869e-09
+   reported abserr=1.1211e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-08 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.2800706023176043 satisfies the triangle inequality
+   quadrature result = -0.9318288657211243
+   analytic result = -0.9318305375029909
+   relerr=-1.7941e-06, abserr=1.6718e-06
+   reported abserr=1.8837e-09, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-08 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.989045151071293 satisfies the triangle inequality
+   quadrature result = -0.3189828944266591
+   analytic result = -0.3189834301342961
+   relerr=-1.6794e-06, abserr=5.3571e-07
+   reported abserr=6.8289e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-09 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.2800705933176044 satisfies the triangle inequality
+   quadrature result = -1.0578956677133888
+   analytic result = -1.0578504411310001
+   relerr=-4.2753e-05, abserr=4.5227e-05
+   reported abserr=8.765e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-09 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.989045160071293 satisfies the triangle inequality
+   quadrature result = -0.35943728469276165
+   analytic result = -0.3594227699346944
+   relerr=-4.0384e-05, abserr=1.4515e-05
+   reported abserr=3.7685e-10, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-10 lo:
+   k=1.3544872843768443, q=2.6345578766944486, s=1.2800705924176043 satisfies the triangle inequality
+   quadrature result = -1.183588544458201
+   analytic result = -1.1838703344322816
+   relerr=-0.00023802, abserr=0.00028179
+   reported abserr=2.5854e-09, converged=True, phase_limited=True
+@@ (Y0,J2,J2) eps=1e-10 hi:
+   k=1.3544872843768443, q=2.6345578766944486, s=3.989045160971293 satisfies the triangle inequality
+   quadrature result = -0.39977169080865727
+   analytic result = -0.39986211085123546
+   relerr=-0.00022613, abserr=9.042e-05
+   reported abserr=2.772e-10, converged=True, phase_limited=True
+@@ (JJJ 0,0,0): true abserr=6.9944e-15, reported abserr=7.8928e-14, ratio (true/reported)=0.088618, bounds=True
+@@ (JJJ 1,1,0): true abserr=2.6814e-14, reported abserr=6.6372e-12, ratio (true/reported)=0.0040399, bounds=True
+@@ (JJJ 2,2,0): true abserr=1.181e-14, reported abserr=6.107e-12, ratio (true/reported)=0.0019339, bounds=True
+@@ (JJJ 2,2,2): true abserr=1.2518e-14, reported abserr=1.0087e-11, ratio (true/reported)=0.001241, bounds=True
+@@ (JJJ 2,3,1): true abserr=2.0796e-14, reported abserr=7.3358e-12, ratio (true/reported)=0.0028348, bounds=True
+@@ (YJJ 0,0,0): true abserr=4.5797e-15, reported abserr=1.6287e-12, ratio (true/reported)=0.0028118, bounds=True
+@@ (YJJ 0,2,2): true abserr=6.0091e-15, reported abserr=5.6562e-12, ratio (true/reported)=0.0010624, bounds=True
+nu=2.5: near declares 5.000e-12 rad, tail at 1e7 declares 8.882e-16 rad
+corner declared/measured: worst ratio 2.05 at nu=1000.5, x=100050 (measured 5.547e-14, declared 1.137e-13)
+dense declared/measured: worst ratio 2.01 at nu=20.5, x=979.972 (measured 1.646e-13)
+span=(10.0, 60.0): value=8.2275350693219021e-02, mpmath=8.2275350693218757e-02, |difference|=2.637e-16, abserr=4.895781e-11
+span=(1000.0, 1100.0): value=7.5784805462043685e-03, mpmath=7.5784805462043676e-03, |difference|=8.674e-19, abserr=9.420688e-16
+tail span (1000.0, 1100.0): abserr callable 9.420688e-16 vs scalar 2.474591e-13 (factor 262.7)
+near span (10.0, 60.0): abserr 5.600664e-14 -> 4.895781e-11 (roundoff 5.671580e-14 -> 4.895851e-11, resolution 0.000000e+00)............./Users/ds283/Documents/Code/SecondaryGWKit/LiouvilleGreen/tests/test_bessel_near_region.py:234: RuntimeWarning: divide by zero encountered in log
+  self.assertEqual(np.log(np.abs(value)), -np.inf)
+..........................
+
+negative control: advance 3.6820 rad/interval, E_theta at midpoints 1.9954e+00 (x=1018.66), E_theta at nodes 5.4388e-11
+
+shipped tracker at nu=1000.5: E_theta=4.0447e-11 at x=56540.2, wraps_tracked=89, max branch advance=1.5635 rad (limit 1.5708), max snap=6.637e-11 rad
+
+nu=     0.5 x_star=      1e-05 nodes=    1 panels=   0 passes= 0 wraps=   0 build=0.000 s
+nu=     1.5 x_star=    34.4119 nodes=  113 panels=   7 passes= 0 wraps=   0 build=0.002 s
+nu=    1.75 x_star=    54.5456 nodes=  113 panels=   7 passes= 0 wraps=   0 build=0.002 s
+nu=     2.5 x_star=    64.4688 nodes=  113 panels=   7 passes= 0 wraps=   0 build=0.002 s
+nu=    20.5 x_star=    664.389 nodes=  145 panels=   9 passes= 2 wraps=   1 build=0.006 s
+nu=   100.5 x_star=    4199.98 nodes=  177 panels=  11 passes= 3 wraps=   9 build=0.009 s
+nu=  1000.5 x_star=    58122.8 nodes=  817 panels=  51 passes= 5 wraps=  89 build=0.046 s
+
+nu=     1.5 exp(-2 ell)=4.663e-14@9.53078  1+r_u/x=5.373e-14@1.41731  routes agree to 5.396e-14@1.41731
+nu=    1.75 exp(-2 ell)=6.284e-14@12.9894  1+r_u/x=7.505e-14@1.68106  routes agree to 7.505e-14@1.68106
+nu=     2.5 exp(-2 ell)=4.285e-14@16.752  1+r_u/x=5.862e-14@2.45499  routes agree to 5.873e-14@2.45499
+nu=    20.5 exp(-2 ell)=8.393e-14@119.55  1+r_u/x=9.248e-13@20.5061  routes agree to 9.246e-13@20.5061
+nu=   100.5 exp(-2 ell)=1.995e-12@3979.9  1+r_u/x=9.922e-12@100.527  routes agree to 9.913e-12@100.527
+nu=  1000.5 exp(-2 ell)=4.746e-11@51560.5  1+r_u/x=4.746e-11@51560.5  routes agree to 2.167e-11@1014.78
+
+nu=    20.5 x=     20.4939 E_theta=2.554e-15 E_A=1.332e-15 theta'=3.331e-15 dr=-1.776e-15
+nu=    20.5 x=    30.74085 E_theta=1.305e-15 E_A=4.441e-16 theta'=3.331e-16 dr=-3.553e-15
+nu=    20.5 x=         205 E_theta=5.940e-15 E_A=0.000e+00 theta'=2.220e-16 dr=+6.661e-16
+nu=   100.5 x=    100.4988 E_theta=8.521e-14 E_A=1.021e-14 theta'=2.043e-14 dr=+9.948e-14
+nu=   100.5 x=    150.7481 E_theta=7.938e-15 E_A=0.000e+00 theta'=2.220e-16 dr=+1.421e-14
+nu=   100.5 x=        1000 E_theta=5.718e-15 E_A=2.220e-16 theta'=0.000e+00 dr=+7.105e-15
+nu=   100.5 x=        1005 E_theta=1.314e-14 E_A=2.220e-16 theta'=2.220e-16 dr=-8.882e-16
+nu=  1000.5 x=      1000.5 E_theta=8.954e-14 E_A=2.354e-14 theta'=4.707e-14 dr=-2.274e-13
+nu=  1000.5 x=     1500.75 E_theta=4.269e-13 E_A=9.992e-15 theta'=2.021e-14 dr=+1.705e-13
+nu=  1000.5 x=       10005 E_theta=4.383e-13 E_A=5.285e-14 theta'=1.058e-13 dr=+2.629e-13
+
+nu=    20.5 nodes               E_theta=2.998e-14@149.602 E_A=4.929e-14@201.328 theta'=9.848e-14@201.328
+nu=    20.5 midpoints           E_theta=4.619e-14@149.245 E_A=4.208e-14@119.55 theta'=8.393e-14@119.55
+nu=    20.5 endpoint intervals  E_theta=1.033e-14@20.5184 E_A=2.442e-15@20.5184 theta'=4.663e-15@20.5023
+nu=   100.5 nodes               E_theta=1.726e-12@3922.58 E_A=9.812e-13@4199.98 theta'=1.962e-12@4199.98
+nu=   100.5 midpoints           E_theta=1.343e-12@3557.94 E_A=9.972e-13@3979.9 theta'=1.995e-12@3979.9
+nu=   100.5 endpoint intervals  E_theta=2.714e-12@4192.92 E_A=1.432e-12@4196.45 theta'=2.864e-12@4196.45
+nu=  1000.5 nodes               E_theta=3.539e-11@39540.1 E_A=2.704e-11@48468.5 theta'=5.409e-11@48468.5
+nu=  1000.5 midpoints           E_theta=4.045e-11@56540.2 E_A=2.373e-11@51560.5 theta'=4.746e-11@51560.5
+nu=  1000.5 endpoint intervals  E_theta=2.657e-11@57879.1 E_A=3.443e-11@57926.2 theta'=6.887e-11@57926.2
+
+nu=     2.5: 6 interior panel edges, r jump 2.776e-16, ell jump 9.714e-17, dr/du jump 4.116e-13
+nu=   100.5: 10 interior panel edges, r jump 5.684e-14, ell jump 2.776e-15, dr/du jump 8.087e-11
+nu=  1000.5: 50 interior panel edges, r jump 4.547e-13, ell jump 8.327e-16, dr/du jump 8.790e-09
+
+nu=   1.5 nodes               E_theta=9.770e-15 at x=16.6093, E_A=2.087e-14 at x=9.69685
+nu=   1.5 midpoints           E_theta=9.326e-15 at x=16.2579, E_A=2.331e-14 at x=9.53078
+nu=   1.5 endpoint intervals  E_theta=7.216e-16 at x=1.41712, E_A=4.441e-16 at x=1.41848
+nu=  1.75 nodes               E_theta=1.787e-14 at x=14.9834, E_A=2.387e-14 at x=16.5104
+nu=  1.75 midpoints           E_theta=1.454e-14 at x=16.9, E_A=3.153e-14 at x=12.9894
+nu=  1.75 endpoint intervals  E_theta=7.772e-16 at x=54.3342, E_A=5.551e-16 at x=1.68207
+nu=   2.5 nodes               E_theta=9.881e-15 at x=16.5104, E_A=2.098e-14 at x=14.3078
+nu=   2.5 midpoints           E_theta=9.548e-15 at x=11.7464, E_A=2.143e-14 at x=16.752
+nu=   2.5 endpoint intervals  E_theta=8.882e-16 at x=2.44983, E_A=6.661e-16 at x=64.2792
+
+nu=   1.5 theta' relerr=4.663e-14 at x=9.53078 (x_0=1.41421)
+nu=  1.75 theta' relerr=6.284e-14 at x=12.9894 (x_0=1.67705)
+nu=   2.5 theta' relerr=4.285e-14 at x=16.752 (x_0=2.44949)
+
+refinement cap at 1 pass, nu=1000.5: converged=False, achieved phase abserr=7.143e-05 against a budget of 1e-11, 15 panels
+
+nu=     2.5: achieved_phase_abserr=1.110e-15, worst |dr| at the cached corners=4.441e-16, ratio=2.50
+nu=    20.5: achieved_phase_abserr=1.599e-14, worst |dr| at the cached corners=3.553e-15, ratio=4.50
+nu=   100.5: achieved_phase_abserr=1.279e-13, worst |dr| at the cached corners=9.948e-14, ratio=1.29
+nu=  1000.5: achieved_phase_abserr=1.251e-12, worst |dr| at the cached corners=2.629e-13, ratio=4.76
+
+nu=     0.5 samples only: E_theta=4.552e-15@15.2639 E_A=3.997e-15@4.65971 (target 1e-13)
+nu=     1.5 samples only: E_theta=9.770e-15@14.7081 E_A=1.932e-14@9.78765 (target 1e-13)
+nu=    1.75 samples only: E_theta=7.550e-15@21.1584 E_A=1.332e-14@15.6088 (target 1e-13)
+nu=     2.5 samples only: E_theta=9.603e-15@16.6379 E_A=2.121e-14@16.6379 (target 1e-13)
+nu=    20.5 samples only: E_theta=4.101e-14@168.471 E_A=4.552e-14@112.787 (target 1e-13)
+nu=   100.5 samples only: E_theta=9.834e-13@5025 E_A=1.051e-12@3719.17 (target 1e-10)
+nu=  1000.5 samples only: E_theta=2.476e-11@40931.8 E_A=1.808e-11@45250.5 (target 1e-10)
+
+nu=   100.5: top decade 28.3 nodes/e-fold, turning-point decade 75.3 nodes/e-fold, coarsening factor 2.66; the top decade is 8.84x coarser than the prototype's 250 per e-fold
+nu=  1000.5: top decade 77.9 nodes/e-fold, turning-point decade 467.9 nodes/e-fold, coarsening factor 6.01; the top decade is 3.21x coarser than the prototype's 250 per e-fold
+
+[nu=1.5, x <= 1000, 324 points, tier=exact] E_theta=2.482e-12@34.4119 E_A=2.545e-13@34.4119 theta' relerr=5.090e-13@34.4119 (x_star=34.4119, declared theta_abserr=5.000e-12)
+
+[nu=2.5, x <= 1000, 325 points, tier=exact] E_theta=2.484e-12@64.4688 E_A=1.358e-13@64.4688 theta' relerr=2.713e-13@64.4688 (x_star=64.4688, declared theta_abserr=5.000e-12)
+integral = -0.19279384236256386 (reported abserr = 9.1198e-12, 1 regions, 7 evaluations in time 0.105s)
+  -- region: (5, 10), depth=0 | direct, abserr=5.00766e-15, relerr=2.597417e-14, phase_err=9.1197847e-12, r=0, value=quarters | p-ratios=[]
+integral = -0.3011879457543918 (reported abserr = 2.1478e-12, 2 regions, 15 evaluations in time 0.0991s)
+  -- region: (5, 52.5), depth=1 | Levin, abserr=4.8849813e-14, relerr=1.1430373e-13, phase_err=2.1037226e-12, r=0.08182, value=quarters | p-ratios=[0.08705, 1]
+  -- region: (52.5, 100), depth=1 | Levin, abserr=4.8294702e-15, relerr=3.8274288e-14, phase_err=4.410342e-14, r=0.09195, value=quarters | p-ratios=[0.007632, 1]
+integral = -0.4502780732035631 (reported abserr = 9.5182e-12, 1 regions, 7 evaluations in time 0.0948s)
+  -- region: (5, 10), depth=0 | direct, abserr=3.3035222e-15, relerr=7.3366269e-15, phase_err=9.5181776e-12, r=0.5, value=quarters | p-ratios=[]
+integral = -0.20136738094294787 (reported abserr = 3.5131e-12, 2 regions, 15 evaluations in time 0.128s)
+  -- region: (5, 52.5), depth=1 | Levin, abserr=1.8050561e-12, relerr=5.2599137e-12, phase_err=2.923019e-12, r=0.000123, value=quarters | p-ratios=[0.1224, 1]
+  -- region: (52.5, 100), depth=1 | Levin, abserr=2.6706415e-13, relerr=1.8833222e-12, phase_err=5.900799e-13, r=0.003741, value=quarters | p-ratios=[0.007664, 1]
+
+[nu=2.5, x <= 1000, 325 points, tier=exact] E_theta=2.484e-12@64.4688 E_A=1.358e-13@64.4688 theta' relerr=2.713e-13@64.4688 (x_star=64.4688)
+
+[nu=20.5, x <= 1000, 388 points, tier=scipy] E_theta=2.418e-12@664.389 E_A=4.929e-14@201.328 theta' relerr=9.848e-14@201.328 (x_star=664.389)
+
+[nu=100.5, x <= 1005, 350 points, tier=scipy] E_theta=3.768e-13@959.318 E_A=2.489e-13@858.818 theta' relerr=4.977e-13@858.818 (x_star=4199.98)................................................
+
+[nu=400.5, x <= 4005, 728 points, tier=scipy] E_theta=2.037e-12@3786.55 E_A=1.084e-12@2758.21 theta' relerr=2.168e-12@2758.21 (x_star=20412.9)
+
+[nu=1000.5, x <= 10005, 1581 points, tier=scipy] E_theta=8.776e-12@9962.19 E_A=4.047e-12@9505.02 theta' relerr=8.095e-12@9505.02 (x_star=58122.8)
+
+[nu=2.5, theta' from x_0=2.44949, tier=exact] max relative error 4.197e-14 at x=81.412 (target 1e-09)
+
+[nu=20.5, theta' from x_0=20.4939, tier=scipy] max relative error 2.265e-14 at x=678.894 (target 1e-06)
+
+[nu=100.5, theta' from x_0=100.499, tier=scipy] max relative error 3.643e-13 at x=919.156 (target 1e-06)
+
+[nu=0.5, 9 cached 40-digit corners up to 1e15] E_theta=1.110e-16@10 E_A=2.220e-16@1.5e-05 theta' relerr=0.000e+00@1e-05
+
+[nu=2.5, 9 cached 40-digit corners up to 1e15] E_theta=5.274e-16@3.674 E_A=4.441e-16@2.449 theta' relerr=6.661e-16@3.674
+
+[nu=0.5, log mode at u=log(25), scored at exp(u)=24.999999999999996] E_theta=0.000e+00
+
+[nu=0.5, log mode at u=log(1000), scored at exp(u)=999.9999999999998] E_theta=0.000e+00
+
+[nu=0.5, log mode at u=log(1e+06), scored at exp(u)=999999.9999999995] E_theta=0.000e+00
+
+[nu=2.5, log mode at u=log(25), scored at exp(u)=24.999999999999996] E_theta=5.117e-16
+
+[nu=2.5, log mode at u=log(1000), scored at exp(u)=999.9999999999998] E_theta=2.220e-16
+
+[nu=2.5, log mode at u=log(1e+06), scored at exp(u)=999999.9999999995] E_theta=1.110e-16
+test_cached_residual_matches_tail_series: nu=0.5 at x=1e+16: |r - series| = 0
+test_cached_residual_matches_tail_series: nu=1.5 at x=1e+16: |r - series| = 3.33e-49
+test_cached_residual_matches_tail_series: nu=1.75 at x=1e+16: |r - series| = 3.74e-49
+test_cached_residual_matches_tail_series: nu=2.5 at x=1e+16: |r - series| = 0
+test_cached_residual_matches_tail_series: nu=20.5 at x=1e+16: |r - series| = 7.24e-45
+test_cached_residual_matches_tail_series: nu=100.5 at x=1e+16: |r - series| = 4.25e-42
+test_cached_residual_matches_tail_series: nu=1000.5 at x=1e+16: |r - series| = 4.17e-38
+test_tiers_agree: worst relative disagreement 5.44e-15 at ('J scipy', 0.5, 10.0) (tolerance 1e-14)
+test_wronskian_at_every_corner: worst |a^2 theta' - 1| = 2.22e-16 at (nu, x)=(1.5, 10.0) over 73 corners (tolerance 1e-13)
+nu=     0.5: corner E_theta=1.110e-16 declared theta_abserr=8.882e-16; corner E_A=2.220e-16 declared amplitude_relerr=8.882e-16
+nu=     1.5: corner E_theta=2.220e-16 declared theta_abserr=5.000e-12; corner E_A=4.441e-16 declared amplitude_relerr=5.090e-13
+nu=    1.75: corner E_theta=7.910e-16 declared theta_abserr=5.000e-12; corner E_A=4.441e-16 declared amplitude_relerr=3.210e-13
+nu=     2.5: corner E_theta=5.274e-16 declared theta_abserr=5.000e-12; corner E_A=4.441e-16 declared amplitude_relerr=3.007e-13
+nu=    20.5: corner E_theta=1.324e-13 declared theta_abserr=5.000e-12; corner E_A=1.332e-15 declared amplitude_relerr=3.028e-13
+nu=   100.5: corner E_theta=8.610e-14 declared theta_abserr=5.000e-12; corner E_A=1.021e-14 declared amplitude_relerr=3.223e-13
+nu=  1000.5: corner E_theta=2.443e-13 declared theta_abserr=5.000e-12; corner E_A=5.285e-14 declared amplitude_relerr=5.833e-13
+nu=    20.5      nodes: E_theta=2.418e-12@664.389 E_A=4.929e-14@201.328 E_deriv=9.848e-14@201.328
+nu=    20.5  midpoints: E_theta=4.188e-14@149.245 E_A=4.208e-14@119.55 E_deriv=8.393e-14@119.55
+nu=    20.5  endpoints: E_theta=6.550e-15@20.5135 E_A=3.109e-15@20.4951 E_deriv=5.995e-15@20.4951
+nu=    20.5       tail: E_theta=2.462e-12@665.752 E_A=1.321e-14@665.752 E_deriv=2.642e-14@665.07
+nu=   100.5      nodes: E_theta=2.194e-13@996.012 E_A=1.985e-13@897.004 E_deriv=3.970e-13@897.004
+nu=   100.5  midpoints: E_theta=1.966e-13@981.668 E_A=2.287e-13@801.934 E_deriv=4.579e-13@801.934
+nu=   100.5  endpoints: E_theta=1.023e-13@100.5 E_A=1.243e-14@100.5 E_deriv=2.465e-14@100.5
+nu=  1000.5      nodes: E_theta=6.307e-12@8175.84 E_A=3.325e-12@7625.74 E_deriv=6.650e-12@7625.74
+nu=  1000.5  midpoints: E_theta=8.776e-12@9962.19 E_A=4.047e-12@9505.02 E_deriv=8.095e-12@9505.02
+nu=  1000.5  endpoints: E_theta=5.753e-13@1000.56 E_A=4.541e-14@1000.6 E_deriv=9.104e-14@1000.6
+nu=     0.5       tail: E_theta=8.660e-15@14.6357 E_A=1.821e-14@14.6357 E_deriv=3.642e-14@14.6357
+nu=     1.5      nodes: E_theta=2.482e-12@34.4119 E_A=2.545e-13@34.4119 E_deriv=5.090e-13@34.4119
+nu=     1.5  midpoints: E_theta=9.326e-15@16.2579 E_A=2.331e-14@9.53078 E_deriv=4.663e-14@9.53078
+nu=     1.5  endpoints: E_theta=6.661e-16@1.41623 E_A=4.441e-16@1.41669 E_deriv=8.882e-16@1.41669
+nu=     1.5       tail: E_theta=2.482e-12@34.4119 E_A=2.545e-13@34.4119 E_deriv=5.090e-13@34.4119
+nu=    1.75      nodes: E_theta=1.787e-14@14.9834 E_A=2.387e-14@16.5104 E_deriv=4.774e-14@16.5104
+nu=    1.75  midpoints: E_theta=1.454e-14@16.9 E_A=3.153e-14@12.9894 E_deriv=6.284e-14@12.9894
+nu=    1.75  endpoints: E_theta=7.772e-16@54.305 E_A=5.551e-16@1.68207 E_deriv=8.882e-16@1.68207
+nu=    1.75       tail: E_theta=1.786e-12@54.5456 E_A=1.599e-13@54.5456 E_deriv=3.195e-13@54.5456
+nu=     2.5      nodes: E_theta=2.484e-12@64.4688 E_A=1.358e-13@64.4688 E_deriv=2.713e-13@64.4688
+nu=     2.5  midpoints: E_theta=9.548e-15@11.7464 E_A=2.143e-14@16.752 E_deriv=4.285e-14@16.752
+nu=     2.5  endpoints: E_theta=8.882e-16@2.45086 E_A=6.661e-16@64.1945 E_deriv=8.882e-16@64.2161
+nu=     2.5       tail: E_theta=2.484e-12@64.4688 E_A=1.357e-13@64.4688 E_deriv=2.713e-13@64.4688
+build times, nu=5/2: 1e+03:0.0025s, 1e+07:0.0025s, 1e+11:0.0024s, 1e+13:0.0024s, 1e+15:0.0024s
+max_x=3e+15: built in 0.0025s
+max_x=8.6e+15: built in 0.0025s
+x=2.5e15 corner: E_theta=2.220e-16 E_A=0.000e+00
+nu=     1.5 x_star=34.4119: phase agreement 2.499e-12 (budget 1e-11), amplitude agreement 2.541e-13 (budget 1e-11)
+nu=    1.75 x_star=54.5456: phase agreement 2.491e-12 (budget 1e-11), amplitude agreement 1.601e-13 (budget 1e-11)
+nu=     2.5 x_star=64.4688: phase agreement 2.501e-12 (budget 1e-11), amplitude agreement 1.361e-13 (budget 1e-11)
+nu=    20.5 x_star=664.389: phase agreement 2.501e-12 (budget 1e-11), amplitude agreement 1.354e-14 (budget 1e-11)
+nu=   100.5 x_star=4199.98: phase agreement 2.502e-12 (budget 1e-11), amplitude agreement 2.442e-15 (budget 1e-11)
+nu=  1000.5 x_star=58122.8: phase agreement 2.524e-12 (budget 1e-11), amplitude agreement 2.220e-16 (budget 1e-11)
+nu=     1.5 seam jumps: r 2.499e-12, a 2.539e-13, theta' 5.082e-13
+nu=     2.5 seam jumps: r 2.501e-12, a 1.360e-13, theta' 2.719e-13
+nu=    20.5 seam jumps: r 2.501e-12, a 1.373e-14, theta' 2.723e-14
+nu=   100.5 seam jumps: r 2.503e-12, a 2.311e-15, theta' 4.843e-15
+nu=  1000.5 seam jumps: r 2.521e-12, a 4.089e-16, theta' 3.736e-16
+nu=0.5 against the exact tier: E_theta=2.220e-16 E_A=2.220e-16
+nu=     0.5: exp(-2 ell) vs 1+r_u/x 0.000e+00; vs reference 3.642e-14; alternative vs reference 3.642e-14
+nu=     1.5: exp(-2 ell) vs 1+r_u/x 1.421e-13; vs reference 5.090e-13; alternative vs reference 5.090e-13
+nu=    1.75: exp(-2 ell) vs 1+r_u/x 1.434e-13; vs reference 3.195e-13; alternative vs reference 3.195e-13
+nu=     2.5: exp(-2 ell) vs 1+r_u/x 9.293e-14; vs reference 2.713e-13; alternative vs reference 2.713e-13
+nu=    20.5: exp(-2 ell) vs 1+r_u/x 2.099e-12; vs reference 9.848e-14; alternative vs reference 2.103e-12
+nu=   100.5: exp(-2 ell) vs 1+r_u/x 1.805e-11; vs reference 4.579e-13; alternative vs reference 1.807e-11
+nu=  1000.5: exp(-2 ell) vs 1+r_u/x 3.958e-11; vs reference 8.095e-12; alternative vs reference 3.961e-11
+nu=1.5 x=1e+03: naive 5.951e-14 vs split 0.000e+00
+nu=1.5 x=1e+07: naive 1.210e-10 vs split 0.000e+00
+nu=1.5 x=1e+12: naive 2.723e-06 vs split 2.220e-16
+nu=1.5 x=1e+15: naive 4.725e-02 vs split 1.110e-16
+nu=1.75 x=1e+03: naive 2.243e-14 vs split 1.110e-16
+nu=1.75 x=1e+07: naive 1.140e-09 vs split 2.220e-16
+nu=1.75 x=1e+12: naive 4.831e-06 vs split 1.110e-16
+nu=1.75 x=1e+15: naive 3.620e-02 vs split 2.776e-17
+nu=1.5 x=1e+03: split E_theta=0.000e+00 E_A=2.220e-16
+nu=1.5 x=1e+07: split E_theta=1.110e-16 E_A=2.220e-16
+nu=1.5 x=1e+12: split E_theta=2.220e-16 E_A=0.000e+00
+nu=1.5 x=1e+15: split E_theta=1.110e-16 E_A=0.000e+00
+nu=1.75 x=1e+03: split E_theta=1.110e-16 E_A=0.000e+00
+nu=1.75 x=1e+07: split E_theta=2.220e-16 E_A=0.000e+00
+nu=1.75 x=1e+12: split E_theta=1.110e-16 E_A=0.000e+00
+nu=1.75 x=1e+15: split E_theta=1.110e-16 E_A=0.000e+00.......................................
+nu=     1.5 zeros/extrema: E_theta=2.447e-12@34.514 E_A=2.482e-13
+nu=     2.5 zeros/extrema: E_theta=1.713e-15@12.3229 E_A=2.065e-14
+nu=    20.5 zeros/extrema: E_theta=7.480e-15@32.5469 E_A=1.332e-15
+
+@@ 06h test 1, GROUP_CASES K = 0 exactly: |delta theta| at the float x: 06h worst 1.9733e-12 (0.499 of constituents + phi_eval); parent worst 1.9741e-12 (0.5 x its declaration)
+
+@@ 06h test 1, GROUP_CASES K/max ~ 1e-6: |delta theta| at the float x: 06h worst 8.6819e-13 (0.497 of constituents + phi_eval); parent worst 8.6908e-13 (0.499 x its declaration)
+
+@@ 06h test 1, GROUP_CASES K/max ~ 1e-10: |delta theta| at the float x: 06h worst 5.8495e-14 (0.132 of constituents + phi_eval); parent worst 5.9390e-14 (0.235 x its declaration)
+
+@@ 06h test 1, GROUP_CASES generic: |delta theta| at the float x: 06h worst 5.4543e-13 (0.497 of constituents + phi_eval); parent worst 6.4204e-06 (2.41e+09 x its declaration)
+
+@@ 06h test 1, fl(K) != K: |delta theta| at the float x: 06h worst 1.7609e-15 (0.0971 of constituents + phi_eval); parent worst 9.2105e-05 (3.46e+10 x its declaration)
+
+@@ 06h test 1, three non-zero residuals: |delta theta| at the float x: 06h worst 4.9902e-13 (0.0862 of constituents + phi_eval); parent worst 3.0518e-05 (1.15e+10 x its declaration)
+
+@@ 06h test 1, QSI near-resonant: |delta theta| at the float x: 06h worst 1.2385e-12 (0.498 of constituents + phi_eval); parent worst 1.2385e-12 (0.499 x its declaration)
+
+@@ 06h test 1, QSI generic: |delta theta| at the float x: 06h worst 1.8280e-15 (0.136 of constituents + phi_eval); parent worst 7.5053e-09 (2.82e+06 x its declaration)
+
+@@ 06h test 1, 06f g-1e-7-0-12689 #19 (J4): |delta theta| at the float x: 06h worst 7.4371e-14 (0.469 of constituents + phi_eval); parent worst 4.3365e-13 (163 x its declaration)
+
+@@ 06h test 1, 06f g-1e-7-3-1054 #20 (Y4): |delta theta| at the float x: 06h worst 3.8002e-13 (0.493 of constituents + phi_eval); parent worst 3.8092e-13 (1.81 x its declaration)
+
+@@ 06h test 2: K = 1.6, K_lo = -8.326673e-17; 06h worst 1.7119e-15; parent worst 9.2105e-05 at x = 1.0000e+12, where |K_lo| x = 8.3267e-05 and u |fl(K) x| = 1.7764e-04
+
+@@ 06h test 3, GROUP_CASES K = 0 exactly: worst |delta theta|/theta_abserr at the exact e^u: 06h 0.4988; parent 0.4997, violating at 0 of 50 points
+
+@@ 06h test 3, GROUP_CASES K/max ~ 1e-6: worst |delta theta|/theta_abserr at the exact e^u: 06h 0.4969; parent 1.029e+04, violating at 20 of 50 points
+
+@@ 06h test 3, GROUP_CASES K/max ~ 1e-10: worst |delta theta|/theta_abserr at the exact e^u: 06h 0.1575; parent 1.473, violating at 2 of 50 points
+
+@@ 06h test 3, GROUP_CASES generic: worst |delta theta|/theta_abserr at the exact e^u: 06h 0.4955; parent 3.489e+09, violating at 35 of 50 points
+
+@@ 06h test 3, fl(K) != K: worst |delta theta|/theta_abserr at the exact e^u: 06h 0.3352; parent 1.73e+10, violating at 44 of 50 points
+
+@@ 06h test 3, three non-zero residuals: worst |delta theta|/theta_abserr at the exact e^u: 06h 0.3538; parent 4.376e+10, violating at 43 of 50 points
+
+@@ 06h test 3, QSI near-resonant: worst |delta theta|/theta_abserr at the exact e^u: 06h 0.4981; parent 0.4994, violating at 0 of 50 points
+
+@@ 06h test 3, QSI generic: worst |delta theta|/theta_abserr at the exact e^u: 06h 0.378; parent 6.025e+06, violating at 40 of 50 points
+
+@@ 06h test 3, 06f g-1e-7-0-12689 #19 (J4): worst |delta theta|/theta_abserr at the exact e^u: 06h 0.4521; parent 277.2, violating at 29 of 53 points
+
+@@ 06h test 3, 06f g-1e-7-3-1054 #20 (Y4): worst |delta theta|/theta_abserr at the exact e^u: 06h 0.4876; parent 3.137, violating at 5 of 53 points
+
+@@ 06h test 4: measured/declared at the exact e^u, by dominant part
+   constituents points  146; median 5.220e-04; 90 % 3.581e-01; max 4.988e-01; min 4.468e-07
+   abscissa     points  229; median 1.544e-01; 90 % 3.161e-01; max 4.698e-01; min 2.492e-03
+   phi_eval     points  131; median 3.523e-02; 90 % 7.963e-02; max 1.306e-01; min 3.214e-04
+
+@@ 06h test 5: worst relative error of np.exp 1.114619e-16 = 1.0040 u; EXP_RELERR 2.2300e-16 = 2.0 x 1.114619e-16, rounded up
+
+@@ 06h test 6, GROUP_CASES K = 0 exactly: 06h bit-identical at all 50 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 14}
+
+@@ 06h test 6, GROUP_CASES K/max ~ 1e-6: 06h bit-identical at all 50 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 10}
+
+@@ 06h test 6, GROUP_CASES K/max ~ 1e-10: 06h bit-identical at all 50 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 11}
+
+@@ 06h test 6, GROUP_CASES generic: 06h bit-identical at all 50 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 7}
+
+@@ 06h test 6, fl(K) != K: 06h bit-identical at all 50 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 13}
+
+@@ 06h test 6, three non-zero residuals: 06h bit-identical at all 50 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 11}
+
+@@ 06h test 6, QSI near-resonant: 06h bit-identical at all 50 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 8}
+
+@@ 06h test 6, QSI generic: 06h bit-identical at all 50 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 14}
+
+@@ 06h test 6, 06f g-1e-7-0-12689 #19 (J4): 06h bit-identical at all 53 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 14}
+
+@@ 06h test 6, 06f g-1e-7-3-1054 #20 (Y4): 06h bit-identical at all 53 points; parent's array and scalar results differ at {'theta_mod_2pi': 0, 'theta_abserr': 2}
+
+@@ 06h test 7, nu = 0.5 at x = 1000: phase-pair error 5.9411e-17 (documented 1.11e-16); |atan2(J,-Y) - (arg H1 + pi/2)| 9.86e-32; |30 - 50 digits| 8.30e-32
+
+@@ 06h test 7, nu = 1.5 at x = 1000: phase-pair error 8.4098e-17 (documented 1.1e-16); |atan2(J,-Y) - (arg H1 + pi/2)| 1.97e-31; |30 - 50 digits| 5.05e-32
+
+@@ 06h test 7, nu = 2.5 at x = 1e+07: phase-pair error 1.4804e-16 (documented 8.9e-16); |atan2(J,-Y) - (arg H1 + pi/2)| 1.48e-31; |30 - 50 digits| 5.07e-32
+test_crossover_stays_far_below_hankel1e_boundary: worst boundary/x_star ratio 7139 (required >= 1e+03)
+
+** J integral data
+integral_(100.0)^(2353237.9395207786) J_(0.5)(x) = 0.06909101664710807 (20 regions, 159 evaluations in time 0.0659s)
+
+** Y integral data
+integral_(100.0)^(2353237.9395207786) Y_(0.5)(x) = -0.04090264306068937 (25 regions, 199 evaluations in time 0.115s)
+
+** J integral data
+integral_(3.0)^(2353237.9395207786) J_(0.5)(x) = -0.4228750272804365 (18 regions, 143 evaluations in time 0.0525s)
+
+** Y integral data
+integral_(3.0)^(2353237.9395207786) Y_(0.5)(x) = 0.12188100675077898 (18 regions, 143 evaluations in time 0.0524s)
+
+** J integral data
+integral_(100.0)^(2353237.9395207786) J_(2.5)(x) = -0.0703132410174835 (15 regions, 119 evaluations in time 0.0166s)
+
+** Y integral data
+integral_(100.0)^(2353237.9395207786) Y_(2.5)(x) = 0.03884486232229529 (18 regions, 143 evaluations in time 0.0538s)
+
+** J integral data
+integral_(3.0)^(2353237.9395207786) J_(2.5)(x) = 0.5315713708206927 (18 regions, 143 evaluations in time 0.111s)
+
+** Y integral data
+integral_(3.0)^(2353237.9395207786) Y_(2.5)(x) = 0.2962164899722717 (18 regions, 143 evaluations in time 0.111s)
+
+** 0pt5 integral data
+{
+    "J": 0.0003267480345061261,
+    "J_abserr": 2.7824070497065727e-16,
+    "J_converged": true,
+    "Y": -0.00016895629208542605,
+    "Y_abserr": 4.7420886211004864e-17,
+    "Y_converged": true,
+    "metadata": {
+        "Levin": {
+            "J1_data": {
+                "abserr": 1.5177424151677563e-17,
+                "converged": true,
+                "elapsed": 0.21209737507160753,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 11,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "J2_data": {
+                "abserr": 3.271884311638188e-17,
+                "converged": true,
+                "elapsed": 0.24590591597370803,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 9,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "J3_data": {
+                "abserr": 3.196986953442898e-17,
+                "converged": true,
+                "elapsed": 0.3592895419569686,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 10,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "J4_data": {
+                "abserr": 2.03734253141894e-17,
+                "converged": true,
+                "elapsed": 0.3442780419718474,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 11,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "Y1_data": {
+                "abserr": 1.931489165822946e-17,
+                "converged": true,
+                "elapsed": 0.2900582500733435,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 10,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "Y2_data": {
+                "abserr": 3.1389830037423145e-17,
+                "converged": true,
+                "elapsed": 0.2731704169418663,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 11,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "Y3_data": {
+                "abserr": 2.944406782837441e-17,
+                "converged": true,
+                "elapsed": 0.3624858340481296,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 10,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "Y4_data": {
+                "abserr": 1.9590757553932812e-17,
+                "converged": true,
+                "elapsed": 0.3437021250138059,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 11,
+                "stationary_points": 0,
+                "window_pieces": 0
+            }
+        },
+        "compute_time": 2.4333503330126405,
+        "quad": {}
+    }
+}...............
+----------------------------------------------------------------------
+Ran 156 tests in 109.545s
+
+OK (skipped=1)
+
+
+** 2pt5 integral data
+{
+    "J": 5.7180775428224335e-05,
+    "J_abserr": 9.89019451644254e-16,
+    "J_converged": true,
+    "Y": 0.00017974297018650266,
+    "Y_abserr": 1.8297151424157167e-12,
+    "Y_converged": true,
+    "metadata": {
+        "Levin": {
+            "J1_data": {
+                "abserr": 3.818932471119612e-16,
+                "converged": true,
+                "elapsed": 0.14545074990019202,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 7,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "J2_data": {
+                "abserr": 1.4497977927499208e-15,
+                "converged": true,
+                "elapsed": 0.24824650003574789,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 7,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "J3_data": {
+                "abserr": 1.0777189609827961e-15,
+                "converged": true,
+                "elapsed": 0.24811425001826137,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 7,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "J4_data": {
+                "abserr": 1.0399985562452907e-15,
+                "converged": true,
+                "elapsed": 0.21418300003279,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 7,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "Y1_data": {
+                "abserr": 3.8189324711196133e-16,
+                "converged": true,
+                "elapsed": 0.14442995900753886,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 7,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "Y2_data": {
+                "abserr": 1.4497977927499206e-15,
+                "converged": true,
+                "elapsed": 0.24842945800628513,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 7,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "Y3_data": {
+                "abserr": 1.0777189609827953e-15,
+                "converged": true,
+                "elapsed": 0.24889270903076977,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 7,
+                "stationary_points": 0,
+                "window_pieces": 0
+            },
+            "Y4_data": {
+                "abserr": 1.0399985562452903e-15,
+                "converged": true,
+                "elapsed": 0.21329970797523856,
+                "guard_at_depth_max": 0,
+                "guarded_regions": 0,
+                "phase_limited": true,
+                "regions": 7,
+                "stationary_points": 0,
+                "window_pieces": 0
+            }
+        },
+        "compute_time": 1.7136807079659775,
+        "quad": {}
+    }
+}
+
+@@ 8 Levin calls, all with keys ['theta', 'theta_abserr', 'theta_deriv', 'theta_mod_2pi']
+
+@@ quad_JJJ rtol=1.0e-08: value=1.6923037349654832e-01, |value - analytic|=6.9944e-15, reported abserr=3.5180e-10, phase_limited=True
+
+@@ quad_JJJ rtol=1.0e-10: value=1.6923037349654832e-01, |value - analytic|=6.9944e-15, reported abserr=7.8928e-14, phase_limited=True
+
+@@ quad_JJJ rtol=1.0e-12: value=1.6923037349654832e-01, |value - analytic|=6.9944e-15, reported abserr=7.8237e-14, phase_limited=True
+
+@@ quad_JJJ rtol=1.0e-13: value=1.6923037349654846e-01, |value - analytic|=7.1332e-15, reported abserr=3.3760e-14, phase_limited=True
+
+@@ quad_JJJ rtol=1.0e-14: value=1.6923037349654846e-01, |value - analytic|=7.1332e-15, reported abserr=3.3760e-14, phase_limited=True
+
+@@ floor: |value - analytic| = 7.1332e-15 (4.2151e-14 relative), reported abserr 3.3760e-14
+
+@@ group (sin, cos), K = 0 exactly: new 1.3956e-13, old 3.0518e-05, ratio old/new 2.187e+08; new worst error/declared bound 0.4312
+
+@@ group (sin, cos), K/max ~ 1e-6: new 1.3953e-13, old 6.9543e-05, ratio old/new 4.984e+08; new worst error/declared bound 0.4312
+
+@@ group (sin, cos), K/max ~ 1e-10: new 1.3956e-13, old 7.6389e-05, ratio old/new 5.474e+08; new worst error/declared bound 0.4312
+
+@@ group (sin, cos), generic: new 1.4112e-13, old 1.4868e-05, ratio old/new 1.054e+08; new worst error/declared bound 0.3147
+
+@@ four-group identity: worst |direct - groups| = 3.0009e-05 (worst error/bound 0.03316); worst |constituent pair - reference| = 1.4252e-13
+
+@@ group derivative, K = 0 exactly:
+   |delta dTheta/dlog x| / (max(k,q,s) x): new 1.4517e-14 (x=34.545), old 1.4406e-14 (x=34.545)
+   |delta dTheta/dlog x| absolute: new 1.0030e-12 (x=34.545), old 3.0518e-05 (x=5.215e+11), ratio old/new 3.043e+07
+
+@@ group derivative, K/max ~ 1e-6:
+   |delta dTheta/dlog x| / (max(k,q,s) x): new 1.4517e-14 (x=34.545), old 1.4443e-14 (x=34.545)
+   |delta dTheta/dlog x| absolute: new 1.0030e-12 (x=34.545), old 7.3671e-05 (x=5.215e+11), ratio old/new 7.345e+07
+
+@@ group derivative, K/max ~ 1e-10:
+   |delta dTheta/dlog x| / (max(k,q,s) x): new 1.4517e-14 (x=34.545), old 1.4327e-14 (x=34.545)
+   |delta dTheta/dlog x| absolute: new 1.0030e-12 (x=34.545), old 8.9636e-05 (x=5.215e+11), ratio old/new 8.937e+07
+
+@@ group derivative, generic:
+   |delta dTheta/dlog x| / (max(k,q,s) x): new 1.3823e-14 (x=34.545), old 1.3627e-14 (x=34.545)
+   |delta dTheta/dlog x| absolute: new 1.4901e-08 (x=7.7587e+08), old 1.7166e-05 (x=1.4183e+11), ratio old/new 1152
+
+@@ at exact resonance dTheta/dlog x = 6.666667e-12 at x = 1e+12, against a constituent scale of 2e+12
+   reference 6.666667e-12; relative error (the metric this test refuses to use) new 0.000e+00, old 1.000e+00
+
+@@ group phase, K = 0 exactly: K=0.0
+   |delta Theta| new 1.4211e-13 (x=34.545), old 2.8622e-05 (x=2.7196e+11), ratio old/new 2.014e+08; worst error/declared-bound 0.442; theta_mod_2pi worst error/theta_abserr 0.441
+
+@@ group phase, K/max ~ 1e-6: K=9.5367431640625e-07
+   |delta Theta| new 2.9104e-11 (x=1.4183e+11), old 6.0307e-05 (x=5.215e+11), ratio old/new 2.072e+06; worst error/declared-bound 0.442; theta_mod_2pi worst error/theta_abserr 0.4406
+
+@@ group phase, K/max ~ 1e-10: K=1.1641532182693481e-10
+   |delta Theta| new 1.4211e-13 (x=34.545), old 7.6272e-05 (x=5.215e+11), ratio old/new 5.367e+08; worst error/declared-bound 0.442; theta_mod_2pi worst error/theta_abserr 0.4398
+
+@@ group phase, generic: K=0.10000000000000009
+   |delta Theta| new 1.5259e-05 (x=1e+12), old 1.5259e-05 (x=1.4183e+11), ratio old/new 1; worst error/declared-bound 0.3873; theta_mod_2pi worst error/theta_abserr 0.4113
+
+@@ J000: value=1.6923037349654832e-01, analytic=1.6923037349654133e-01, relerr=4.1331e-14, reported abserr=7.8928e-14, converged=True, phase_limited=True
+
+@@ Y000: value=-1.1421372205344625e-01, analytic=-1.1421372205344167e-01, relerr=4.0097e-14, reported abserr=1.6287e-12, converged=True, phase_limited=True
+exit 0
+wall 112 s
+20:58  up 7 days, 14:31, 5 users, load averages: 4.13 3.55 4.46
