@@ -1,0 +1,4 @@
+d-cap20 calls 23 missing 0 calls differing: 23 | keys differing outside group|4: ['knots_08'] | group|4: False 20 14 2.572270 -0x1.a97b79dd35380p-84 0x1.6f3d013d1cfb0p-109
+d-cap22 calls 23 missing 0 calls differing: 23 | keys differing outside group|4: ['depth_max', 'knots_08'] | group|4: False 22 4 2.572269 -0x1.a97b79dd353c0p-84 0x1.6f3cfa6659303p-109
+d-cap24 calls 23 missing 0 calls differing: 23 | keys differing outside group|4: ['depth_max', 'knots_08'] | group|4: False 22 0 2.572269 -0x1.a97b79dd353c0p-84 0x1.6f3cfa6659303p-109
+d-cap28 calls 23 missing 0 calls differing: 23 | keys differing outside group|4: ['depth_max', 'knots_08'] | group|4: False 22 0 2.572269 -0x1.a97b79dd353c0p-84 0x1.6f3cfa6659303p-109

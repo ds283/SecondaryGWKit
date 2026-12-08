@@ -1,0 +1,26 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/h/run_units_d.py tree /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap20 --workers 1 --depth-max-d 20
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T21:49:32Z
+# ----
+# levin-phase-floor 08 Part D: census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d 20, instrument_d_atol False
+# written 2026-12-08T21:49:32Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 4513df78974803e70054aaa4170f99df7bc042188ab3576b9ea200fb76e5180c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 HEAD 5034f45b95a75ef40f44f542b3b9deac62550dfd (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json sha256 57b0c9cb9377462fd176144c74261372b8ccdf90a9b0910a01a920f3befe5ca6
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 at 5034f45b95a75ef40f44f542b3b9deac62550dfd
+# 1 units in 1 workers: tree-1e-8-k0_101 (1)
+tree-1e-8-k0_101: pid 42870 (1 units)
+tree-1e-8-k0_101: exit 0 after 171.6 s
+exit codes {tree-1e-8-k0_101: 0}
+refused: []
+bye tree-1e-8-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 1 of 1; not done []; wall 172 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap20/units.jsonl sha256 a8a7b405c98f673b85011f59745252705acc45e70bfe752f07bc7f6daea7556f
+# ----
+# end 2026-12-08T21:52:26Z
+# exit 0

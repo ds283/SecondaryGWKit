@@ -1,0 +1,1 @@
+worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 at 5034f45b (code 51ed6f69); writes only /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap22 and the run's own directory and /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap22.json, out/cmd/d-cap22/, out/commands.log

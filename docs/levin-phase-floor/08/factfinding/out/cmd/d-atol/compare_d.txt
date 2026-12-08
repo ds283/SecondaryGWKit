@@ -1,0 +1,110 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-atol /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-atol.json --expect-equal
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T22:13:27Z
+# ----
+h-1e-7-0-12696: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-12716: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-12916: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-12929: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-13769: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-14053: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-1865: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-2313: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33591: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33828: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33923: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33963: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33980: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-10747: EQUAL; calls 3/3, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-10844: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-10999: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-11250: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-2175: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-2208: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-34522: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-34621: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-35247: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-35288: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-35471: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-1406: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-1445: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-1458: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-1700: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21695: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21749: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21753: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21829: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21888: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-33445: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-34833: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-34979: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-35012: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-37914: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-38300: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-1039: EQUAL; calls 10/10, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-1143: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-1228: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-1249: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-13621: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-13829: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-34077: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-34212: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-34253: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-34370: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-38031: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-10602: EQUAL; calls 3/3, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-12608: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-12708: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-12954: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-14198: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-1791: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33572: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33742: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33751: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33808: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33915: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33953: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-34041: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-35111: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-38996: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-10910: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-11102: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-11174: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-11176: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-14042: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-14046: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-1728: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-20568: EQUAL; calls 18/18, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-2150: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-2266: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-34503: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-34773: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-35220: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-35332: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-38733: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-38739: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-38833: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-1291: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-1327: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-1538: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-2084: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-21480: EQUAL; calls 3/3, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-33475: EQUAL; calls 19/19, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-34567: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-37922: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-1186: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34076: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34292: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34329: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34385: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34443: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34742: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34991: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-831: EQUAL; calls 19/19, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-982: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+100 of 100 units equal the census; wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-atol.json 78149d9160bd96ebe1eb78f89ecf33830423e9d9ef157cc3ed587e8e0c496ce1
+# ----
+# end 2026-12-08T22:13:35Z
+# exit 0

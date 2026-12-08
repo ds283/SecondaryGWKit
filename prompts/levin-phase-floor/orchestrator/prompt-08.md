@@ -430,6 +430,11 @@ one worktree at this commit, detached and with no venv, and starts one measuring
 `var/levin-phase-floor-08/factfinding/` and its own registered runs (slugs `d-*`), recommends nothing, and ends with
 §10.6's report, stopping at any of prompt §8's Part D conditions.
 
+*Done 2026-12-08.* Part D passed (§D.1); §D.2's checks agreed with it on every figure, the cap unit re-run at caps 20
+and 28 by the laptop on the user's word (`docs/levin-phase-floor/08/factfinding_orchestrator_check/`); §D.3's copy-back
+is in `docs/levin-phase-floor/08/laptop_rechecks/partD/`, and the G3 write-up is the board's §2.4. **G3 waits on the
+user's answers.**
+
 ## 5. Stop and ask the user
 
 - At Part A's planned stop, always; and at G3.

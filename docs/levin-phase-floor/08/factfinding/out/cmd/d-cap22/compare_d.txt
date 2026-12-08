@@ -1,0 +1,11 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap22 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap22.json --calls 'group|4'
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T22:00:14Z
+# ----
+h-1e-8-0-12783: DIFFERS; calls 1/23, differing 1, leaf sets differing 1, result diffs 6; outside the selection {'calls_differing': ['analytic|10', 'analytic|11', 'analytic|12', 'analytic|13', 'analytic|14', 'analytic|15', 'analytic|16', 'analytic|17', 'analytic|18', 'analytic|19', 'analytic|20', 'analytic|21', 'analytic|22', 'analytic|7', 'analytic|8', 'analytic|9', 'group|0', 'group|1', 'group|2', 'group|3', 'group|5', 'group|6'], 'leaves_differing': []}
+0 of 1 units equal the census; wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap22.json febbfb2373b750ea49e0553b6574899f470c8bb34ecdc078a49d16fca91caea0
+# ----
+# end 2026-12-08T22:00:20Z
+# exit 0

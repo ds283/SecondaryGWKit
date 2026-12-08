@@ -1,0 +1,55 @@
+{
+ "label": "d-cap28",
+ "header": [
+  "{\"title\": \"levin-phase-floor 08 Part D: the plan of d-cap28\", \"script\": \"/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/plan_d.py\", \"script_sha256\": \"ad77e7cfa63223bf8ec6a5a88341badc928e99c913c35178adb6e41994a8866a\", \"inputs\": {\"/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json\": \"57b0c9cb9377462fd176144c74261372b8ccdf90a9b0910a01a920f3befe5ca6\"}, \"git_head\": \"5034f45b95a75ef40f44f542b3b9deac62550dfd\", \"levin_quadrature_sha256\": \"b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194\", \"QuadSourceIntegral_sha256\": \"9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923\", \"utc\": \"2026-12-08T21:57:16+00:00\", \"host\": \"mps026298.phys.susx.ac.uk\"}"
+ ],
+ "backstop_s": 3600.0,
+ "backstop_divisor": 1,
+ "check_after_s": 1800.0,
+ "stages": [
+  {
+   "name": "units",
+   "max_parallel": 1,
+   "stop_on_fail": true,
+   "jobs": [
+    {
+     "name": "run_units_d",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45",
+     "projected_s": 516.0,
+     "argv": [
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/h/run_units_d.py",
+      "tree",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap28",
+      "--workers",
+      "1",
+      "--depth-max-d",
+      "28"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "compare",
+   "max_parallel": 1,
+   "jobs": [
+    {
+     "name": "compare_d",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45",
+     "projected_s": 120.0,
+     "argv": [
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap28",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap28.json",
+      "--calls",
+      "group|4"
+     ]
+    }
+   ]
+  }
+ ]
+}

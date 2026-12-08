@@ -1,0 +1,339 @@
+=================== d-cap20/run_units_d (out/cmd/d-cap20/run_units_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/h/run_units_d.py tree /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap20 --workers 1 --depth-max-d 20
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T21:49:32Z
+# ----
+# levin-phase-floor 08 Part D: census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d 20, instrument_d_atol False
+# written 2026-12-08T21:49:32Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 4513df78974803e70054aaa4170f99df7bc042188ab3576b9ea200fb76e5180c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 HEAD 5034f45b95a75ef40f44f542b3b9deac62550dfd (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json sha256 57b0c9cb9377462fd176144c74261372b8ccdf90a9b0910a01a920f3befe5ca6
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 at 5034f45b95a75ef40f44f542b3b9deac62550dfd
+# 1 units in 1 workers: tree-1e-8-k0_101 (1)
+tree-1e-8-k0_101: pid 42870 (1 units)
+tree-1e-8-k0_101: exit 0 after 171.6 s
+exit codes {tree-1e-8-k0_101: 0}
+refused: []
+bye tree-1e-8-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 1 of 1; not done []; wall 172 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap20/units.jsonl sha256 a8a7b405c98f673b85011f59745252705acc45e70bfe752f07bc7f6daea7556f
+# ----
+# end 2026-12-08T21:52:26Z
+# exit 0
+=================== d-cap20/compare_d (out/cmd/d-cap20/compare_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap20 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap20.json --expect-equal
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T21:52:26Z
+# ----
+h-1e-8-0-12783: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+1 of 1 units equal the census; wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap20.json 05638ceeaefc384c9fd8e93ef0e2857701cd3047ef5d9bba1448e2061c6e6564
+# ----
+# end 2026-12-08T21:52:31Z
+# exit 0
+=================== d-cap24/run_units_d (out/cmd/d-cap24/run_units_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/h/run_units_d.py tree /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap24 --workers 1 --depth-max-d 24
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T21:57:21Z
+# ----
+# levin-phase-floor 08 Part D: census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d 24, instrument_d_atol False
+# written 2026-12-08T21:57:21Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 4513df78974803e70054aaa4170f99df7bc042188ab3576b9ea200fb76e5180c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 HEAD 5034f45b95a75ef40f44f542b3b9deac62550dfd (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json sha256 57b0c9cb9377462fd176144c74261372b8ccdf90a9b0910a01a920f3befe5ca6
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 at 5034f45b95a75ef40f44f542b3b9deac62550dfd
+# 1 units in 1 workers: tree-1e-8-k0_101 (1)
+tree-1e-8-k0_101: pid 45315 (1 units)
+tree-1e-8-k0_101: exit 0 after 169.4 s
+exit codes {tree-1e-8-k0_101: 0}
+refused: []
+bye tree-1e-8-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 1 of 1; not done []; wall 170 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap24/units.jsonl sha256 4c8e7fde9209e2787ea8f9dd6d69ab51d50b6f0ec0f701e18ca0e78e24c91a71
+# ----
+# end 2026-12-08T22:00:12Z
+# exit 0
+=================== d-cap22/run_units_d (out/cmd/d-cap22/run_units_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/h/run_units_d.py tree /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap22 --workers 1 --depth-max-d 22
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T21:57:21Z
+# ----
+# levin-phase-floor 08 Part D: census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d 22, instrument_d_atol False
+# written 2026-12-08T21:57:21Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 4513df78974803e70054aaa4170f99df7bc042188ab3576b9ea200fb76e5180c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 HEAD 5034f45b95a75ef40f44f542b3b9deac62550dfd (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json sha256 57b0c9cb9377462fd176144c74261372b8ccdf90a9b0910a01a920f3befe5ca6
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 at 5034f45b95a75ef40f44f542b3b9deac62550dfd
+# 1 units in 1 workers: tree-1e-8-k0_101 (1)
+tree-1e-8-k0_101: pid 45314 (1 units)
+tree-1e-8-k0_101: exit 0 after 170.4 s
+exit codes {tree-1e-8-k0_101: 0}
+refused: []
+bye tree-1e-8-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 1 of 1; not done []; wall 171 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap22/units.jsonl sha256 ec92c41b7ed8913bf937ad8d3e0bd65b83a8949049edee934cefdfbc5e1b0e9d
+# ----
+# end 2026-12-08T22:00:13Z
+# exit 0
+=================== d-cap24/compare_d (out/cmd/d-cap24/compare_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap24 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap24.json --calls 'group|4'
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T22:00:13Z
+# ----
+h-1e-8-0-12783: DIFFERS; calls 1/23, differing 1, leaf sets differing 1, result diffs 6; outside the selection {'calls_differing': ['analytic|10', 'analytic|11', 'analytic|12', 'analytic|13', 'analytic|14', 'analytic|15', 'analytic|16', 'analytic|17', 'analytic|18', 'analytic|19', 'analytic|20', 'analytic|21', 'analytic|22', 'analytic|7', 'analytic|8', 'analytic|9', 'group|0', 'group|1', 'group|2', 'group|3', 'group|5', 'group|6'], 'leaves_differing': []}
+0 of 1 units equal the census; wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap24.json 2f9eaa87f7bbb4af22f6187c15804c8d3b4f22503e25a75e8990e1292168a928
+# ----
+# end 2026-12-08T22:00:20Z
+# exit 0
+=================== d-cap22/compare_d (out/cmd/d-cap22/compare_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap22 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap22.json --calls 'group|4'
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T22:00:14Z
+# ----
+h-1e-8-0-12783: DIFFERS; calls 1/23, differing 1, leaf sets differing 1, result diffs 6; outside the selection {'calls_differing': ['analytic|10', 'analytic|11', 'analytic|12', 'analytic|13', 'analytic|14', 'analytic|15', 'analytic|16', 'analytic|17', 'analytic|18', 'analytic|19', 'analytic|20', 'analytic|21', 'analytic|22', 'analytic|7', 'analytic|8', 'analytic|9', 'group|0', 'group|1', 'group|2', 'group|3', 'group|5', 'group|6'], 'leaves_differing': []}
+0 of 1 units equal the census; wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap22.json febbfb2373b750ea49e0553b6574899f470c8bb34ecdc078a49d16fca91caea0
+# ----
+# end 2026-12-08T22:00:20Z
+# exit 0
+=================== d-atol/run_units_d (out/cmd/d-atol/run_units_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/h/run_units_d.py tree /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_atol.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-atol --workers 4 --instrument-d-atol
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T21:49:32Z
+# ----
+# levin-phase-floor 08 Part D: census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d None, instrument_d_atol True
+# written 2026-12-08T21:49:32Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 4513df78974803e70054aaa4170f99df7bc042188ab3576b9ea200fb76e5180c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 HEAD 5034f45b95a75ef40f44f542b3b9deac62550dfd (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_atol.json sha256 4d74a1bf336f56e7db0071dcb224252d4908f3f9a3a49b4537b144baf0c9d85e
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 at 5034f45b95a75ef40f44f542b3b9deac62550dfd
+# 100 units in 16 workers: tree-1e-7-k0_101 (10), tree-1e-7-k0_202 (3), tree-1e-7-k1_102 (8), tree-1e-7-k1_301 (3), tree-1e-7-k2_2 (10), tree-1e-7-k2_302 (5), tree-1e-7-k3_1 (4), tree-1e-7-k3_201 (7), tree-1e-8-k0_101 (5), tree-1e-8-k0_202 (10), tree-1e-8-k1_102 (5), tree-1e-8-k1_301 (12), tree-1e-8-k2_2 (2), tree-1e-8-k2_302 (6), tree-1e-8-k3_1 (5), tree-1e-8-k3_201 (5)
+tree-1e-7-k0_101: pid 42871 (10 units)
+tree-1e-7-k0_202: pid 42872 (3 units)
+tree-1e-7-k1_102: pid 42873 (8 units)
+tree-1e-7-k1_301: pid 42874 (3 units)
+tree-1e-7-k1_301: exit 0 after 141.0 s
+tree-1e-7-k2_2: pid 43680 (10 units)
+tree-1e-7-k0_202: exit 0 after 204.1 s
+tree-1e-7-k2_302: pid 44116 (5 units)
+tree-1e-7-k2_302: exit 0 after 271.0 s
+tree-1e-7-k3_1: pid 45336 (4 units)
+tree-1e-7-k1_102: exit 0 after 483.3 s
+tree-1e-7-k3_201: pid 45382 (7 units)
+tree-1e-7-k0_101: exit 0 after 575.4 s
+tree-1e-8-k0_101: pid 45679 (5 units)
+tree-1e-7-k2_2: exit 0 after 520.2 s
+tree-1e-8-k0_202: pid 46011 (10 units)
+tree-1e-7-k3_1: exit 0 after 220.3 s
+tree-1e-8-k1_102: pid 46146 (5 units)
+tree-1e-8-k0_101: exit 0 after 279.5 s
+tree-1e-8-k1_301: pid 46894 (12 units)
+tree-1e-7-k3_201: exit 0 after 448.8 s
+tree-1e-8-k2_2: pid 47300 (2 units)
+tree-1e-8-k1_102: exit 0 after 297.5 s
+tree-1e-8-k2_302: pid 47496 (6 units)
+tree-1e-8-k2_2: exit 0 after 162.1 s
+tree-1e-8-k3_1: pid 47938 (5 units)
+tree-1e-8-k0_202: exit 0 after 483.4 s
+tree-1e-8-k3_201: pid 48082 (5 units)
+tree-1e-8-k2_302: exit 0 after 222.7 s
+tree-1e-8-k3_201: exit 0 after 251.0 s
+tree-1e-8-k3_1: exit 0 after 301.9 s
+tree-1e-8-k1_301: exit 0 after 576.3 s
+exit codes {tree-1e-7-k0_101: 0, tree-1e-7-k0_202: 0, tree-1e-7-k1_102: 0, tree-1e-7-k1_301: 0, tree-1e-7-k2_2: 0, tree-1e-7-k2_302: 0, tree-1e-7-k3_1: 0, tree-1e-7-k3_201: 0, tree-1e-8-k0_101: 0, tree-1e-8-k0_202: 0, tree-1e-8-k1_102: 0, tree-1e-8-k1_301: 0, tree-1e-8-k2_2: 0, tree-1e-8-k2_302: 0, tree-1e-8-k3_1: 0, tree-1e-8-k3_201: 0}
+refused: []
+bye tree-1e-7-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k0_202: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k1_102: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k1_301: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k2_2: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k3_1: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k3_201: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k0_202: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k1_102: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k1_301: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k2_2: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k3_1: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k3_201: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 100 of 100; not done []; wall 1433 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-atol/units.jsonl sha256 e3c783bf4a68bd3c6126624f9fdcdb5defb2408fc0d7cb5135cb40c85a7b25e9
+# ----
+# end 2026-12-08T22:13:27Z
+# exit 0
+=================== d-atol/compare_d (out/cmd/d-atol/compare_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-atol /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-atol.json --expect-equal
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T22:13:27Z
+# ----
+h-1e-7-0-12696: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-12716: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-12916: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-12929: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-13769: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-14053: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-1865: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-2313: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33591: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33828: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33923: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33963: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-0-33980: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-10747: EQUAL; calls 3/3, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-10844: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-10999: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-11250: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-2175: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-2208: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-34522: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-34621: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-35247: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-35288: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-1-35471: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-1406: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-1445: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-1458: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-1700: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21695: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21749: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21753: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21829: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-21888: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-33445: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-34833: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-34979: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-35012: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-37914: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-2-38300: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-1039: EQUAL; calls 10/10, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-1143: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-1228: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-1249: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-13621: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-13829: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-34077: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-34212: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-34253: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-34370: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-7-3-38031: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-10602: EQUAL; calls 3/3, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-12608: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-12708: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-12954: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-14198: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-1791: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33572: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33742: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33751: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33808: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33915: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-33953: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-34041: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-35111: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-0-38996: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-10910: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-11102: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-11174: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-11176: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-14042: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-14046: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-1728: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-20568: EQUAL; calls 18/18, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-2150: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-2266: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-34503: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-34773: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-35220: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-35332: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-38733: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-38739: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-1-38833: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-1291: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-1327: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-1538: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-2084: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-21480: EQUAL; calls 3/3, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-33475: EQUAL; calls 19/19, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-34567: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-2-37922: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-1186: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34076: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34292: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34329: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34385: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34443: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34742: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-34991: EQUAL; calls 21/21, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-831: EQUAL; calls 19/19, differing 0, leaf sets differing 0, result diffs 0
+h-1e-8-3-982: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+100 of 100 units equal the census; wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-atol.json 78149d9160bd96ebe1eb78f89ecf33830423e9d9ef157cc3ed587e8e0c496ce1
+# ----
+# end 2026-12-08T22:13:35Z
+# exit 0
+=================== d-cap28/run_units_d (out/cmd/d-cap28/run_units_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/h/run_units_d.py tree /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap28 --workers 1 --depth-max-d 28
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T22:13:59Z
+# ----
+# levin-phase-floor 08 Part D: census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d 28, instrument_d_atol False
+# written 2026-12-08T22:13:59Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 4513df78974803e70054aaa4170f99df7bc042188ab3576b9ea200fb76e5180c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 HEAD 5034f45b95a75ef40f44f542b3b9deac62550dfd (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json sha256 57b0c9cb9377462fd176144c74261372b8ccdf90a9b0910a01a920f3befe5ca6
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 at 5034f45b95a75ef40f44f542b3b9deac62550dfd
+# 1 units in 1 workers: tree-1e-8-k0_101 (1)
+tree-1e-8-k0_101: pid 49441 (1 units)
+tree-1e-8-k0_101: exit 0 after 167.0 s
+exit codes {tree-1e-8-k0_101: 0}
+refused: []
+bye tree-1e-8-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 1 of 1; not done []; wall 168 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap28/units.jsonl sha256 cbeeac6a6cb8934cddcb47c88652aa3ea106d9d03dd0d2e809fcde5c193d70d4
+# ----
+# end 2026-12-08T22:16:48Z
+# exit 0
+=================== d-cap28/compare_d (out/cmd/d-cap28/compare_d.txt)
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap28 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap28.json --calls 'group|4'
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T22:16:49Z
+# ----
+h-1e-8-0-12783: DIFFERS; calls 1/23, differing 1, leaf sets differing 1, result diffs 6; outside the selection {'calls_differing': ['analytic|10', 'analytic|11', 'analytic|12', 'analytic|13', 'analytic|14', 'analytic|15', 'analytic|16', 'analytic|17', 'analytic|18', 'analytic|19', 'analytic|20', 'analytic|21', 'analytic|22', 'analytic|7', 'analytic|8', 'analytic|9', 'group|0', 'group|1', 'group|2', 'group|3', 'group|5', 'group|6'], 'leaves_differing': []}
+0 of 1 units equal the census; wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap28.json 79028a8f60589dce1c4fbdfe9b58872b61600f76560a50ddbf1929a7d54c3fa9
+# ----
+# end 2026-12-08T22:16:54Z
+# exit 0

@@ -1,0 +1,22 @@
+{
+ "header": {
+  "title": "levin-phase-floor 08 Part D: the runs' unit lists and projections",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/select_d.py",
+  "script_sha256": "d63b76255a2f95c02b882aa145991f6fc73a78e08af91902e5b4bfa26baad682",
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/index/calls.jsonl": "467cb55ebead2eeaccb4419c646d5f7f1ce3f9c9d89e263789d0ae6cff632321",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/index/rows.jsonl": "5e608395e02671be979097c7f7d17c4ee3de67513f8a2a24cf64bcce9b1ac9f4",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/seed_d.txt": "9bd8c786450b932f6a130afd05197a5e6bddf76c0b364601d2fb170b8fa52917"
+  },
+  "git_head": "5034f45b95a75ef40f44f542b3b9deac62550dfd",
+  "levin_quadrature_sha256": "b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194",
+  "QuadSourceIntegral_sha256": "9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923",
+  "utc": "2026-12-08T21:48:53+00:00",
+  "host": "mps026298.phys.susx.ac.uk"
+ },
+ "units": [
+  {
+   "uid": "g-1e-8-0-12783"
+  }
+ ]
+}

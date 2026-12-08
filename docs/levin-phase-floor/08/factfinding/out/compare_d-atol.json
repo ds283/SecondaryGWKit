@@ -1,0 +1,1420 @@
+{
+ "header": {
+  "title": "levin-phase-floor 08 Part D: a replay against Part C's census",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py",
+  "script_sha256": "bdbb6d7c4580e79b69b8bbc8264510dcf46bcc200e696e9cbe95102aa7266190",
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-atol/units.jsonl": "e3c783bf4a68bd3c6126624f9fdcdb5defb2408fc0d7cb5135cb40c85a7b25e9",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl": "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22"
+  },
+  "git_head": "5034f45b95a75ef40f44f542b3b9deac62550dfd",
+  "levin_quadrature_sha256": "b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194",
+  "QuadSourceIntegral_sha256": "9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923",
+  "utc": "2026-12-08T22:13:30+00:00",
+  "host": "mps026298.phys.susx.ac.uk"
+ },
+ "n_units": 100,
+ "n_equal": 100,
+ "units": {
+  "h-1e-7-0-12696": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-12716": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-0-12916": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-12929": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-0-13769": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-14053": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-1865": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-2313": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-33591": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-33828": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-33923": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-33963": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-0-33980": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-1-10747": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 3,
+   "n_calls_compared": 3,
+   "n_leaf_sets_compared": 3,
+   "equal": true
+  },
+  "h-1e-7-1-10844": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-1-10999": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-1-11250": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-1-2175": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-1-2208": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-1-34522": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-1-34621": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-1-35247": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-1-35288": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-1-35471": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-1406": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-2-1445": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-1458": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-1700": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-21695": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-21749": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-2-21753": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-21829": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-21888": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-33445": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-2-34833": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-2-34979": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-35012": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-2-37914": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-2-38300": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-3-1039": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 10,
+   "n_calls_compared": 10,
+   "n_leaf_sets_compared": 10,
+   "equal": true
+  },
+  "h-1e-7-3-1143": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-3-1228": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-3-1249": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-3-13621": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-3-13829": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-3-34077": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-3-34212": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-3-34253": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-7-3-34370": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-7-3-38031": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-0-10602": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 3,
+   "n_calls_compared": 3,
+   "n_leaf_sets_compared": 3,
+   "equal": true
+  },
+  "h-1e-8-0-12608": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-0-12708": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-0-12954": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-0-14198": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-0-1791": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-0-33572": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-0-33742": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-0-33751": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-0-33808": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-0-33915": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-0-33953": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-0-34041": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-0-35111": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-0-38996": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-1-10910": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-11102": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-11174": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-11176": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-1-14042": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-14046": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-1-1728": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-20568": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 18,
+   "n_calls_compared": 18,
+   "n_leaf_sets_compared": 18,
+   "equal": true
+  },
+  "h-1e-8-1-2150": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-1-2266": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-1-34503": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-34773": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-35220": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-35332": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-1-38733": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-38739": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-1-38833": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-2-1291": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-2-1327": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-2-1538": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-2-2084": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-2-21480": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 3,
+   "n_calls_compared": 3,
+   "n_leaf_sets_compared": 3,
+   "equal": true
+  },
+  "h-1e-8-2-33475": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 19,
+   "n_calls_compared": 19,
+   "n_leaf_sets_compared": 19,
+   "equal": true
+  },
+  "h-1e-8-2-34567": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-2-37922": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  },
+  "h-1e-8-3-1186": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-3-34076": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-3-34292": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-3-34329": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-3-34385": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-3-34443": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-3-34742": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-3-34991": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  },
+  "h-1e-8-3-831": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 19,
+   "n_calls_compared": 19,
+   "n_leaf_sets_compared": 19,
+   "equal": true
+  },
+  "h-1e-8-3-982": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 23,
+   "n_leaf_sets_compared": 23,
+   "equal": true
+  }
+ }
+}

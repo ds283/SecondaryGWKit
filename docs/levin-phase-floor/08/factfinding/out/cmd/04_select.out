@@ -1,0 +1,54 @@
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_cap.json 57b0c9cb9377462fd176144c74261372b8ccdf90a9b0910a01a920f3befe5ca6
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/units_d_atol.json 4d74a1bf336f56e7db0071dcb224252d4908f3f9a3a49b4537b144baf0c9d85e
+{
+ "seed": 20261208,
+ "cap_units": [
+  "h-1e-8-0-12783"
+ ],
+ "cap_calls": [
+  "h-1e-8-0-12783|group|4"
+ ],
+ "cap_projection": {
+  "20": {
+   "n_units": 1,
+   "n_groups": 1,
+   "census_wall_sum_s": 88.68564037501346,
+   "projected_s": 193.0284605625202,
+   "workers": 1
+  },
+  "22": {
+   "n_units": 1,
+   "n_groups": 1,
+   "census_wall_sum_s": 88.68564037501346,
+   "projected_s": 196.82396133562168,
+   "workers": 1
+  },
+  "24": {
+   "n_units": 1,
+   "n_groups": 1,
+   "census_wall_sum_s": 88.68564037501346,
+   "projected_s": 212.00596442802765,
+   "workers": 1
+  },
+  "28": {
+   "n_units": 1,
+   "n_groups": 1,
+   "census_wall_sum_s": 88.68564037501346,
+   "projected_s": 515.6460262761468,
+   "workers": 1
+  }
+ },
+ "cap_projection_total_s": 1117.5044126023163,
+ "atol_candidates": {
+  "1e-7": 6791,
+  "1e-8": 6791
+ },
+ "atol_projection": {
+  "n_units": 100,
+  "n_groups": 16,
+  "census_wall_sum_s": 3524.885967918788,
+  "projected_s": 1590.1660777541692,
+  "workers": 4
+ }
+}
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/selection_d.json caa27cabc0e1f1c3edd35531bff9b69e9f8a6603d127e943b5d22eb2682ea813

@@ -1,0 +1,85 @@
+{
+ "header": {
+  "title": "levin-phase-floor 08 Part D: a replay against Part C's census",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py",
+  "script_sha256": "bdbb6d7c4580e79b69b8bbc8264510dcf46bcc200e696e9cbe95102aa7266190",
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap24/units.jsonl": "4c8e7fde9209e2787ea8f9dd6d69ab51d50b6f0ec0f701e18ca0e78e24c91a71",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl": "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22"
+  },
+  "git_head": "5034f45b95a75ef40f44f542b3b9deac62550dfd",
+  "levin_quadrature_sha256": "b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194",
+  "QuadSourceIntegral_sha256": "9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923",
+  "utc": "2026-12-08T22:00:16+00:00",
+  "host": "mps026298.phys.susx.ac.uk"
+ },
+ "n_units": 1,
+ "n_equal": 0,
+ "units": {
+  "h-1e-8-0-12783": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [
+    "result/WKB_Levin_data/evaluations: 7183 vs 7239",
+    "result/WKB_Levin_data/max_depth: 20 vs 22",
+    "result/WKB_Levin_data/num_regions: 1455 vs 1462",
+    "result/WKB_Levin_data/num_simple_regions: 1222 vs 1229",
+    "result/total_abserr/hex: 0x1.3557a9796f3d7p-80 vs 0x1.3557a97821886p-80",
+    "result/total_abserr/repr: 9.995392988564657e-25 vs 9.995392986054123e-25"
+   ],
+   "calls_differing": {
+    "group|4": [
+     "calls[4]/E_share/floor/hex: 0x1.d694d2e34c0e7p-109 vs 0x1.d69493ceb9695p-109",
+     "calls[4]/E_share/floor/repr: 2.832208436090214e-33 vs 2.8322026430738143e-33",
+     "calls[4]/E_unwidened/hex: 0x1.d694d2e34c0e7p-109 vs 0x1.d69493ceb9695p-109",
+     "calls[4]/E_unwidened/repr: 2.832208436090214e-33 vs 2.8322026430738143e-33",
+     "calls[4]/abserr/hex: 0x1.6f3d013d1cfb0p-109 vs 0x1.6f3cfa6659303p-109",
+     "calls[4]/abserr/repr: 2.2102351218358976e-33 vs 2.2102344937798222e-33",
+     "calls[4]/abserr_eprime_sum/hex: 0x1.6deec64eaec67p-109 vs 0x1.6deebebe698c2p-109",
+     "calls[4]/abserr_eprime_sum/repr: 2.202377407580884e-33 vs 2.2023767129779357e-33",
+     "calls[4]/abserr_fallback/hex: 0x1.6d1f852810e89p-109 vs 0x1.6d1f7e3a52b2dp-109",
+     "calls[4]/abserr_fallback/repr: 2.1975048778081798e-33 vs 2.1975042415090815e-33",
+     "calls[4]/abserr_node_signed/hex: 0x1.4e3aee6e3494ep-117 vs 0x1.4e3ba7efa40adp-117",
+     "calls[4]/abserr_node_signed/repr: 7.857714255013532e-36 vs 7.85778080188642e-36"
+    ]
+   },
+   "leaves_differing": [
+    "group|4"
+   ],
+   "chase_differing": [],
+   "n_calls": 23,
+   "n_calls_compared": 1,
+   "n_leaf_sets_compared": 1,
+   "outside_selection": {
+    "calls_differing": [
+     "analytic|10",
+     "analytic|11",
+     "analytic|12",
+     "analytic|13",
+     "analytic|14",
+     "analytic|15",
+     "analytic|16",
+     "analytic|17",
+     "analytic|18",
+     "analytic|19",
+     "analytic|20",
+     "analytic|21",
+     "analytic|22",
+     "analytic|7",
+     "analytic|8",
+     "analytic|9",
+     "group|0",
+     "group|1",
+     "group|2",
+     "group|3",
+     "group|5",
+     "group|6"
+    ],
+    "leaves_differing": []
+   },
+   "equal": false
+  }
+ }
+}

@@ -1,0 +1,45 @@
+# levin-phase-floor 08 Part D: files kept on the Mac Studio (every pickle and every file over 2 MB)
+# root /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding
+# written 2026-12-08T22:18:08+00:00 by scripts/kept_d.py sha256 49eb2c92530d8fd9d1894588e50f27c0947b917d71daab0323cd073aa5f92725
+# 41 files, 808,203,086 bytes; columns: sha256, size in bytes, path under root
+ec6bf426756425a70211b5f4777dd52ae7aad028516f818ee12efe59ad0cc2b2  2399429  out/analysis/analysis_d.json
+622d121dd46e8ced749378603de80242d80c784234197bfadc0ab2d136ca7917  7336429  out/analysis/rows_atol_d_all.json
+cada25f2bcd345814c9c6e58b72e58c02f76bb2dd0c0763b5c0c7e9f3ce862ab  8198561  out/analysis/rowtab_d.json
+44d12394b3c91d23e1194dc614f2fc05fd0b0b978197f9f182d1636aaabac55c  2261093  out/analysis/rtol_pairs_d.json
+27cd5c93a0e5abbd30e9af75a151f2d55da62f69c560a3208bb60baa81867998  2956515  out/runs/d-atol/tree-1e-7-k0_101/emit.jsonl
+582bcba8cf68b1e2a50affb34da8ffc231e9fc46cd07e2c3e0e583ca2aa5cba5  7107667  out/runs/d-atol/tree-1e-7-k0_101/regions_tree-1e-7-k0_101.pkl
+5fbcbf848dd7bceadbf0626721e7f053eeda39ba9ca9123a53ad2aabc6a12c91  2331709  out/runs/d-atol/tree-1e-7-k0_202/regions_tree-1e-7-k0_202.pkl
+a3713b92723087d3e0448bdf83f80fd94134696a7d39dfffcd85b3340f49db80  2430811  out/runs/d-atol/tree-1e-7-k1_102/emit.jsonl
+cdf5b3aed567381911c587f6a56b54da585d51a8cbd1436655f342303a9b6f63  6239827  out/runs/d-atol/tree-1e-7-k1_102/regions_tree-1e-7-k1_102.pkl
+7da8889277a8a6f55289793614a33eca6ad9e3f201b934c42d9440c374f80d4a  1170415  out/runs/d-atol/tree-1e-7-k1_301/regions_tree-1e-7-k1_301.pkl
+ca7f8905a896fdcb8edee5a7454bfa2c85d7e21c99bfb38eab7141ab22b2e454  2997378  out/runs/d-atol/tree-1e-7-k2_2/emit.jsonl
+9fa4da84dbc019cf2d31a584e4b7dc5e93c3d5e5e9631fe983d1b3f62c38ab59  7255131  out/runs/d-atol/tree-1e-7-k2_2/regions_tree-1e-7-k2_2.pkl
+b12233db4708eba7b7c497847ec99b7e60308b95629eb688b09eef739de8e5b8  3924262  out/runs/d-atol/tree-1e-7-k2_302/regions_tree-1e-7-k2_302.pkl
+c9dc619b54aad50a28de706794682150d6ea52352572389f8c5890939b4083bd  2333838  out/runs/d-atol/tree-1e-7-k3_1/regions_tree-1e-7-k3_1.pkl
+470aa0f41342fc9a5a4d29c6f5679cd7699968b73728bb00d267867f093b0727  2166898  out/runs/d-atol/tree-1e-7-k3_201/emit.jsonl
+e08a62ae6f16c498a6a99124a5a19f1f9919068d2e7046a1a4d8d4f74b1f7401  5570054  out/runs/d-atol/tree-1e-7-k3_201/regions_tree-1e-7-k3_201.pkl
+df1d9d23e9416673f79e98011e9f7e01fc12aa7ed14638d5578ffe25df74f68a  3135440  out/runs/d-atol/tree-1e-8-k0_101/regions_tree-1e-8-k0_101.pkl
+939d329cb28f731f171d671c2df8d9423bb879122e410fd5c34785792781c6b2  2637553  out/runs/d-atol/tree-1e-8-k0_202/emit.jsonl
+35437339c1a25ff3cf05bb2b58f3e010b4c3d011b711a2c1db2eb814ccc98ca7  6199481  out/runs/d-atol/tree-1e-8-k0_202/regions_tree-1e-8-k0_202.pkl
+280d7182873dc7fff36590e6197f62e15284a084ca4e821d978aae23a78a85b9  3371255  out/runs/d-atol/tree-1e-8-k1_102/regions_tree-1e-8-k1_102.pkl
+82b0010030d6c871ce350af49979be8a63a1b078cc423cc06cd847160a044eb3  3457396  out/runs/d-atol/tree-1e-8-k1_301/emit.jsonl
+e18623ce2daaa490dc1884b42d6b5b52f9b7f973ef12d3e4f85fd270b53aa1f3  8606941  out/runs/d-atol/tree-1e-8-k1_301/regions_tree-1e-8-k1_301.pkl
+fc32c28a89081a9e168fd541c42d1b7655e3e506ea2d09006479b46e17e268b1  1270672  out/runs/d-atol/tree-1e-8-k2_2/regions_tree-1e-8-k2_2.pkl
+6e931980b51a45608373b7b00ea229f504cba404d55649f5fa21419833c4bed7  3123382  out/runs/d-atol/tree-1e-8-k2_302/regions_tree-1e-8-k2_302.pkl
+a81e90d6987974c438adbfcc863be260ee7a38ba6c911b2b0f709cf83dcb9650  3743398  out/runs/d-atol/tree-1e-8-k3_1/regions_tree-1e-8-k3_1.pkl
+dc21f1710f6bff4a92265551cdf2870b9e32889a0e25bd15792249a3aa4ab905  3102151  out/runs/d-atol/tree-1e-8-k3_201/regions_tree-1e-8-k3_201.pkl
+e3c783bf4a68bd3c6126624f9fdcdb5defb2408fc0d7cb5135cb40c85a7b25e9  27913980  out/runs/d-atol/units.jsonl
+f856be3cbedab8995563588dd54044365d9fa9970a95d93350bd3d2ab7522ce8  1306260  out/runs/d-cap20/tree-1e-8-k0_101/regions_tree-1e-8-k0_101.pkl
+da9eff49484ecb2a65d80b89b003191a2353704576809ea54fa5445e020f3d63  1314205  out/runs/d-cap22/tree-1e-8-k0_101/regions_tree-1e-8-k0_101.pkl
+694e20434346bc46c594fc271584411c52f91ef0c577c2e75b1884d8aa24bec6  1314925  out/runs/d-cap24/tree-1e-8-k0_101/regions_tree-1e-8-k0_101.pkl
+1e7f0a8ab1b16995e7934d7032e69bd2e68bb0e09b4afc334d6fc30f500d18b5  1314925  out/runs/d-cap28/tree-1e-8-k0_101/regions_tree-1e-8-k0_101.pkl
+467cb55ebead2eeaccb4419c646d5f7f1ce3f9c9d89e263789d0ae6cff632321  593445025  state/index/calls.jsonl
+a5879c5ba11a320f61620c9f73391ecb8ff4f796301a0425c1764d429addd0dd  3239445  state/index/leaves.json
+5e608395e02671be979097c7f7d17c4ee3de67513f8a2a24cf64bcce9b1ac9f4  13210678  state/index/rows.jsonl
+d3592b5ac890a50b565832dcf9da090cf544e940aab142918ff3a7bc24109f23  32663173  state/protected_before.txt
+aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417  7796457  state/rows.json
+8af0c64ae4349c61a5364911cbe6bd6a7c5a8dea5e940a0539b50402ebe6e580  27550  state/smoke/s1/tree-1e-7-k0_202/regions_tree-1e-7-k0_202.pkl
+134ec80a05b8e0f1ddda65eb3629042aa17283fba49062857024731881681988  2399878  state/superseded_analysis_v1/analysis_d.json
+cada25f2bcd345814c9c6e58b72e58c02f76bb2dd0c0763b5c0c7e9f3ce862ab  8198561  state/superseded_analysis_v1/rowtab_d.json
+44d12394b3c91d23e1194dc614f2fc05fd0b0b978197f9f182d1636aaabac55c  2261093  state/superseded_analysis_v1/rtol_pairs_d.json
+298a064f82e684ea7051d99d949096753fd6ddcbea2a2f6c6b01b84c5edec5b6  6469245  state/superseded_rows_atol_d_all_v1.json

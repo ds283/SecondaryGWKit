@@ -1,0 +1,4 @@
+my cap 20 vs census | calls 23 | differing call paths: 0 [] | other differing paths: ['/pickle', '/pickle_record_sha256', '/worker_tree', '/modules/files/ComputeTargets.TkSourceFunctions', '/modules/files/ComputeTargets.primitive_phase', '/modules/files/ComputeTargets.QuadSourceIntegral', '/modules/files/StoreFixtures', '/modules/files/ComputeTargets.TkWKBIntegration']
+my cap 28 vs agent's cap 28 | calls 23 | differing call paths: 0 [] | other differing paths: ['/pickle_record_sha256', '/analytic_06h/seconds', '/cache_built[2]/mode_serial', '/cache_built[3]/mode_serial', '/deep_lines/seconds']
+my cap 20 group|4: False 20 14 -0x1.a97b79dd35380p-84 0x1.6f3d013d1cfb0p-109
+my cap 28 group|4: False 22 0 -0x1.a97b79dd353c0p-84 0x1.6f3cfa6659303p-109

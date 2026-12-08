@@ -1,0 +1,11 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/compare_d.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap20 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap20.json --expect-equal
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-08T21:52:26Z
+# ----
+h-1e-8-0-12783: EQUAL; calls 23/23, differing 0, leaf sets differing 0, result diffs 0
+1 of 1 units equal the census; wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/compare_d-cap20.json 05638ceeaefc384c9fd8e93ef0e2857701cd3047ef5d9bba1448e2061c6e6564
+# ----
+# end 2026-12-08T21:52:31Z
+# exit 0

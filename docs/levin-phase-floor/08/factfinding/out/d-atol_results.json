@@ -1,0 +1,17 @@
+{
+ "label": "d-atol",
+ "results": [
+  {
+   "name": "run_units_d",
+   "exit": 0,
+   "wall_s": 1434.5017240047455
+  },
+  {
+   "name": "compare_d",
+   "exit": 0,
+   "wall_s": 7.61607813835144
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-08T22:13:35Z"
+}

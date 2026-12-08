@@ -1,0 +1,17 @@
+# levin-phase-floor 08 Part D: census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d 20, instrument_d_atol True
+# written 2026-12-08T21:47:18Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 4513df78974803e70054aaa4170f99df7bc042188ab3576b9ea200fb76e5180c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 HEAD 5034f45b95a75ef40f44f542b3b9deac62550dfd (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/smoke/units_s1.json sha256 7640e4ce537534f7fd0e6cea900bb2135e03c7cf969040eaddee78764681823a
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45 at 5034f45b95a75ef40f44f542b3b9deac62550dfd
+# 1 units in 1 workers: tree-1e-7-k0_202 (1)
+tree-1e-7-k0_202: pid 42310 (1 units)
+tree-1e-7-k0_202: exit 0 after 59.4 s
+exit codes {tree-1e-7-k0_202: 0}
+refused: []
+bye tree-1e-7-k0_202: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 1 of 1; not done []; wall 60 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/state/smoke/s1/units.jsonl sha256 81a19da0b0e05b2310f925e6d7f403e34ead3e47724d48ed19e603538a24de52

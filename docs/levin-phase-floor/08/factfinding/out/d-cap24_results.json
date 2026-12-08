@@ -1,0 +1,17 @@
+{
+ "label": "d-cap24",
+ "results": [
+  {
+   "name": "run_units_d",
+   "exit": 0,
+   "wall_s": 171.3758828639984
+  },
+  {
+   "name": "compare_d",
+   "exit": 0,
+   "wall_s": 7.057862043380737
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-08T22:00:21Z"
+}

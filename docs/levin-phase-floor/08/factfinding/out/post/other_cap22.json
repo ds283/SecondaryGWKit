@@ -1,0 +1,307 @@
+{
+ "header": {
+  "title": "levin-phase-floor 08 Part D: cap 22 against cap 20, call by call",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/scripts/other_d.py",
+  "script_sha256": "5389a2812b5cc8f0f87a21b1d3e19d4132b7e40b361a3709353cfb6f101bf5f0",
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap20/units.jsonl": "a8a7b405c98f673b85011f59745252705acc45e70bfe752f07bc7f6daea7556f",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/factfinding/out/runs/d-cap22/units.jsonl": "ec92c41b7ed8913bf937ad8d3e0bd65b83a8949049edee934cefdfbc5e1b0e9d"
+  },
+  "git_head": "5034f45b95a75ef40f44f542b3b9deac62550dfd",
+  "levin_quadrature_sha256": "b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194",
+  "QuadSourceIntegral_sha256": "9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923",
+  "utc": "2026-12-08T22:14:18+00:00",
+  "host": "mps026298.phys.susx.ac.uk"
+ },
+ "cap": 22,
+ "units": {
+  "h-1e-8-0-12783": {
+   "result": [
+    "result/WKB_Levin_data/evaluations: 7183 vs 7231",
+    "result/WKB_Levin_data/max_depth: 20 vs 22",
+    "result/WKB_Levin_data/num_regions: 1455 vs 1462",
+    "result/WKB_Levin_data/num_simple_regions: 1222 vs 1229",
+    "result/total_abserr/hex: 0x1.3557a9796f3d7p-80 vs 0x1.3557a97821886p-80",
+    "result/total_abserr/repr: 9.995392988564657e-25 vs 9.995392986054123e-25"
+   ],
+   "calls": {
+    "group|0": {
+     "paths": [
+      "calls[0]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "group|1": {
+     "paths": [
+      "calls[1]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "group|2": {
+     "paths": [
+      "calls[2]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "group|3": {
+     "paths": [
+      "calls[3]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "group|4": {
+     "paths": [
+      "calls[4]/E_share/floor/hex: 0x1.d694d2e34c0e7p-109 vs 0x1.d69493ceb9695p-109",
+      "calls[4]/E_share/floor/repr: 2.832208436090214e-33 vs 2.8322026430738143e-33",
+      "calls[4]/E_unwidened/hex: 0x1.d694d2e34c0e7p-109 vs 0x1.d69493ceb9695p-109",
+      "calls[4]/E_unwidened/repr: 2.832208436090214e-33 vs 2.8322026430738143e-33",
+      "calls[4]/abserr/hex: 0x1.6f3d013d1cfb0p-109 vs 0x1.6f3cfa6659303p-109",
+      "calls[4]/abserr/repr: 2.2102351218358976e-33 vs 2.2102344937798222e-33",
+      "calls[4]/abserr_eprime_sum/hex: 0x1.6deec64eaec67p-109 vs 0x1.6deebebe698c2p-109",
+      "calls[4]/abserr_eprime_sum/repr: 2.202377407580884e-33 vs 2.2023767129779357e-33",
+      "calls[4]/abserr_fallback/hex: 0x1.6d1f852810e89p-109 vs 0x1.6d1f7e3a52b2dp-109",
+      "calls[4]/abserr_fallback/repr: 2.1975048778081798e-33 vs 2.1975042415090815e-33",
+      "calls[4]/abserr_node_signed/hex: 0x1.4e3aee6e3494ep-117 vs 0x1.4e3ba7efa40adp-117",
+      "calls[4]/abserr_node_signed/repr: 7.857714255013532e-36 vs 7.85778080188642e-36",
+      "calls[4]/abserr_roundoff/hex: 0x1.d694d2e34c0e3p-109 vs 0x1.d69493ceb9692p-109",
+      "calls[4]/abserr_roundoff/repr: 2.8322084360902125e-33 vs 2.8322026430738133e-33",
+      "calls[4]/budget/node_error_abs_sum/hex: 0x1.f54dc3cacb765p-111 vs 0x1.f54ce5b995cb2p-111",
+      "calls[4]/budget/node_error_abs_sum/repr: 7.542780777880852e-34 vs 7.542729793746342e-34",
+      "calls[4]/budget/node_error_signed_sum/hex: -0x1.4e3aee6e3494ep-117 vs -0x1.4e3ba7efa40adp-117",
+      "calls[4]/budget/node_error_signed_sum/repr: -7.857714255013532e-36 vs -7.85778080188642e-36",
+      "calls[4]/budget/num_at_depth_max: 14 vs 4",
+      "calls[4]/budget/num_floor_limited: 1132 vs 1149",
+      "calls[4]/budget/num_leaves: 1146 vs 1153",
+      "calls[4]/budget/num_splits: 1145 vs 1152",
+      "calls[4]/budget/num_unchecked_returned: 14 vs 4",
+      "calls[4]/cc_floor/n_cc_leaves: 1027 vs 1034",
+      "calls[4]/cc_floor/n_floor_attributed: 1027 vs 1034",
+      "calls[4]/chase_07c/n_rooted_leaves: 599 vs 601",
+      "calls[4]/checked_06g/n_made: 2291 vs 2305",
+      "calls[4]/declared_06h/request/hex: 0x1.1d894eb161b20p-110 vs 0x1.1d894eb161b4ap-110",
+      "calls[4]/declared_06h/request/repr: 8.592547190211858e-34 vs 8.59254719021193e-34",
+      "calls[4]/depth_hist_levin_cc/20[1]: 14 vs 9",
+      "calls[4]/depth_hist_levin_cc/21: only in replay",
+      "calls[4]/depth_hist_levin_cc/22: only in replay",
+      "calls[4]/depth_max: 20 vs 22",
+      "calls[4]/evaluations: 4719 vs 4767",
+      "calls[4]/leaves/cc: 1027 vs 1034",
+      "calls[4]/leaves/floor_limited: 1132 vs 1149",
+      "calls[4]/leaves/unchecked: 14 vs 4",
+      "calls[4]/max_depth: 20 vs 22",
+      "calls[4]/n_at_depth_max: 14 vs 4",
+      "calls[4]/n_depth_ge_18: 103 vs 110",
+      "calls[4]/n_phase_limited_regions: 1132 vs 1149",
+      "calls[4]/node_error_abs_sum/hex: 0x1.f54dc3cacb765p-111 vs 0x1.f54ce5b995cb2p-111",
+      "calls[4]/node_error_abs_sum/repr: 7.542780777880852e-34 vs 7.542729793746342e-34",
+      "calls[4]/node_error_signed_sum/hex: -0x1.4e3aee6e3494ep-117 vs -0x1.4e3ba7efa40adp-117",
+      "calls[4]/node_error_signed_sum/repr: -7.857714255013532e-36 vs -7.85778080188642e-36",
+      "calls[4]/num_cc_noise_set: 2461 vs 2473",
+      "calls[4]/num_cc_solves: 3923 vs 3971",
+      "calls[4]/num_phase_limited_regions_result: 1132 vs 1149",
+      "calls[4]/num_regions: 1146 vs 1153",
+      "calls[4]/num_simple_regions: 1027 vs 1034",
+      "calls[4]/num_subregion_solves: 4719 vs 4767",
+      "calls[4]/premise_06g/n_checks: 1284 vs 1308",
+      "calls[4]/premise_06g/n_fired: 1132 vs 1149",
+      "calls[4]/premise_06g/n_halving_failed: 152 vs 159",
+      "calls[4]/premise_06g/n_not_fired: 152 vs 159",
+      "calls[4]/premise_checks: 1284 vs 1308",
+      "calls[4]/premise_failed: 152 vs 159",
+      "calls[4]/relerr/hex: 0x1.b9e9a158cd166p-26 vs 0x1.b9e9991e090bep-26",
+      "calls[4]/relerr/repr: 2.5722699834033756e-08 vs 2.5722692524721624e-08",
+      "calls[4]/route_07a/n_by_role/fallback half: 3366 vs 3414",
+      "calls[4]/route_07a/n_solves: 4778 vs 4826",
+      "calls[4]/route_07a_post/cc_floor_terms/n_solves: 1027 vs 1034",
+      "calls[4]/route_07a_post/deep_line/n_solves: 87 vs 95",
+      "calls[4]/solves_by_purpose/fallback half, for _adaptive_levin: 3270 vs 3318",
+      "calls[4]/value/hex: -0x1.a97b79dd35380p-84 vs -0x1.a97b79dd353c0p-84",
+      "calls[4]/value/repr: -8.592547190211857e-26 vs -8.592547190211931e-26",
+      "calls[4]/values_06g/n_own: 1146 vs 1153"
+     ],
+     "leaves_equal": false
+    },
+    "group|5": {
+     "paths": [
+      "calls[5]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "group|6": {
+     "paths": [
+      "calls[6]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|7": {
+     "paths": [
+      "other_calls[7]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|8": {
+     "paths": [
+      "other_calls[8]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|9": {
+     "paths": [
+      "other_calls[9]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|10": {
+     "paths": [
+      "other_calls[10]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|11": {
+     "paths": [
+      "other_calls[11]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|12": {
+     "paths": [
+      "other_calls[12]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|13": {
+     "paths": [
+      "other_calls[13]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|14": {
+     "paths": [
+      "other_calls[14]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|15": {
+     "paths": [
+      "other_calls[15]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|16": {
+     "paths": [
+      "other_calls[16]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|17": {
+     "paths": [
+      "other_calls[17]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|18": {
+     "paths": [
+      "other_calls[18]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|19": {
+     "paths": [
+      "other_calls[19]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|20": {
+     "paths": [
+      "other_calls[20]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|21": {
+     "paths": [
+      "other_calls[21]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    },
+    "analytic|22": {
+     "paths": [
+      "other_calls[22]/depth_max: 20 vs 22"
+     ],
+     "leaves_equal": true
+    }
+   },
+   "differing_keys_count": {
+    "depth_max": 23,
+    "E_share/floor/hex": 1,
+    "E_share/floor/repr": 1,
+    "E_unwidened/hex": 1,
+    "E_unwidened/repr": 1,
+    "abserr/hex": 1,
+    "abserr/repr": 1,
+    "abserr_eprime_sum/hex": 1,
+    "abserr_eprime_sum/repr": 1,
+    "abserr_fallback/hex": 1,
+    "abserr_fallback/repr": 1,
+    "abserr_node_signed/hex": 1,
+    "abserr_node_signed/repr": 1,
+    "abserr_roundoff/hex": 1,
+    "abserr_roundoff/repr": 1,
+    "budget/node_error_abs_sum/hex": 1,
+    "budget/node_error_abs_sum/repr": 1,
+    "budget/node_error_signed_sum/hex": 1,
+    "budget/node_error_signed_sum/repr": 1,
+    "budget/num_at_depth_max": 1,
+    "budget/num_floor_limited": 1,
+    "budget/num_leaves": 1,
+    "budget/num_splits": 1,
+    "budget/num_unchecked_returned": 1,
+    "cc_floor/n_cc_leaves": 1,
+    "cc_floor/n_floor_attributed": 1,
+    "chase_07c/n_rooted_leaves": 1,
+    "checked_06g/n_made": 1,
+    "declared_06h/request/hex": 1,
+    "declared_06h/request/repr": 1,
+    "depth_hist_levin_cc/20[1]": 1,
+    "depth_hist_levin_cc/21": 1,
+    "depth_hist_levin_cc/22": 1,
+    "evaluations": 1,
+    "leaves/cc": 1,
+    "leaves/floor_limited": 1,
+    "leaves/unchecked": 1,
+    "max_depth": 1,
+    "n_at_depth_max": 1,
+    "n_depth_ge_18": 1,
+    "n_phase_limited_regions": 1,
+    "node_error_abs_sum/hex": 1,
+    "node_error_abs_sum/repr": 1,
+    "node_error_signed_sum/hex": 1,
+    "node_error_signed_sum/repr": 1,
+    "num_cc_noise_set": 1,
+    "num_cc_solves": 1,
+    "num_phase_limited_regions_result": 1,
+    "num_regions": 1,
+    "num_simple_regions": 1,
+    "num_subregion_solves": 1,
+    "premise_06g/n_checks": 1,
+    "premise_06g/n_fired": 1,
+    "premise_06g/n_halving_failed": 1,
+    "premise_06g/n_not_fired": 1,
+    "premise_checks": 1,
+    "premise_failed": 1,
+    "relerr/hex": 1,
+    "relerr/repr": 1,
+    "route_07a/n_by_role/fallback half": 1,
+    "route_07a/n_solves": 1,
+    "route_07a_post/cc_floor_terms/n_solves": 1,
+    "route_07a_post/deep_line/n_solves": 1,
+    "solves_by_purpose/fallback half, for _adaptive_levin": 1,
+    "value/hex": 1,
+    "value/repr": 1,
+    "values_06g/n_own": 1
+   },
+   "calls_differing_other_than_depth_max": [
+    "group|4"
+   ]
+  }
+ }
+}

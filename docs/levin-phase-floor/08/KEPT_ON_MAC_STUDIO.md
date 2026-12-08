@@ -42,6 +42,17 @@ byte. 914 files git already held are listed in `laptop_rechecks/DUPLICATES_IN_GI
 - **refs8's and the sine measurement's:** their capture pickles, worker streams and files over 2 MB. Their run
   directories' small files are on the laptop.
 
+## Part D
+
+Copied on 2026-12-08 from an inventory taken on the Mac Studio ([`laptop_rechecks/partD/`](laptop_rechecks/partD/)):
+179 record files of `var/levin-phase-floor-08/factfinding/` into this directory's `factfinding/`, and the five `d-*`
+run directories' 25 files into the laptop's `var/runs/`, each equal to its SHA-256. Left out by the agent's
+[`factfinding/KEPT_ON_MAC_STUDIO.txt`](factfinding/KEPT_ON_MAC_STUDIO.txt) (42 entries, 840.9 MB, `6cb080f2…`): its
+index of the census checkpoint, the runs' region pickles and worker streams, and the protected-file listings. The laptop
+orchestrator's re-runs of the cap unit, in `var/levin-phase-floor-08/factfinding_orchestrator_check/` on the Mac Studio,
+are in [`factfinding_orchestrator_check/reruns/`](factfinding_orchestrator_check/reruns/) but for their two region
+pickles (`7885bc6a…`, 1,306,260 bytes; `f1117d59…`, 1,314,925 bytes), which stay there.
+
 **Kept until the user says otherwise:** R29–R34's stores; the census run directories of 07a, 07b, 07c, 07d and 08
-(08's is Part D's "before"); A3 v2's scratch copy `var/levin-phase-floor-06/wider/state/a3v2_copy/`, which Part D's
-depth-cap experiment reads.
+(08's was Part D's "before"); A3 v2's scratch copy `var/levin-phase-floor-06/wider/state/a3v2_copy/`, which Part D's
+depth-cap experiment read; with 08 done, its retirement is the user's to decide.

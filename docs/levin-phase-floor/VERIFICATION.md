@@ -4640,3 +4640,33 @@ The board's Decisions **08 Part A stop** to **08 Part C**:
   `[08-knot-redeclared-leaves-outside-x9]` and `[08-quadsource-knots-read-through-private-attributes]` open;
   `[07d-knot-readers-miss-the-three-bessel-sine-component]` narrows;
 - R29–R34 are kept, with the census run directories of 07a–08 and A3 v2's scratch copy, for Part D.
+
+### 8.8 The fact-finding for G3 (prompt 08 Part D, Mac Studio, 2026-12-08)
+
+Records: [`08/factfinding/`](08/factfinding/). Log: [`08/factfinding/log.md`](08/factfinding/log.md). By one measuring
+session in the worktree `SecondaryGWKit-lpf08-5034f45` at Part D's dispatch SHA `5034f45b` (code `51ed6f69`), Ray-free,
+with no lock and no store built, on 08's census as its "before"; five registered runs (`d-cap20`, `d-cap22`, `d-cap24`,
+`d-cap28`, `d-atol`), 11.5 minutes of cap runs against the 12-hour stop. Every replay at cap 20 equals the census bit for
+bit (the cap unit's 23 calls; D-atol's 100 units). Ten deviations, each classified. The rules were fixed before any
+replay (`state/rules_d.md`).
+- **D-cap:** one census call has a leaf at `depth_max`, `h-1e-8-0-12783` group #4 (14 unchecked leaves at depth 20);
+  at caps 22, 24 and 28 it stays unconverged at 2.5723 of its request, from cap 24 at depth 22 with no leaf at the cap and
+  every leaf floor-limited; its value moves by $1.7\times10^{-7}$ of the summed abserrs.
+- **D-atol:** the per-region length-share `local_atol` test is gone (since 06c); `atol` enters only as the larger term
+  of each call's request, a share formed before the $1+z$ scaling. Group calls: the larger term on 28,430 / 31,551 of
+  37,325 (`1e-7` / `1e-8`), deciding convergence on 13,180 / 25,952; never on analytic calls. The 210 referenced calls
+  where it decides are honest.
+- **D-conv:** 20 unconverged calls, all over their request (`1e-7`: 1 floor-limited; `1e-8`: 8 node-limited, 1 at the
+  cap, 1 stopped leaf, 9 floor-limited); none within it, none infinite. Rows: `total_converged` false on 1 / 17;
+  `total_abserr > rtol·|total|` on 6,183 / 7,704, mostly where the scaled `atol` shares (4,308 / 5,193) or
+  `numeric_quad` set the error; cancelling with every call within its request on 400 / 264.
+- **D-rtol:** over 9,280 rows $|T_7 - T_8|/e_7$ has median 0, p99 0.278, maximum 26.3; the 49 rows over 1 are all seam
+  rows with no Levin class (26 `numeric_quad` alone); 312 referenced calls honest at both rtols; `1e-7` 2.3 % fewer
+  regions, 0.8 % less wall.
+
+**The laptop orchestrator's checks** (note §D.2; [`08/factfinding_orchestrator_check/`](08/factfinding_orchestrator_check/)):
+scope clean; the D-cap population and the agent's cap records read from the checkpoint; the cap unit re-run at caps 20
+and 28 (on the user's word), all 23 calls equal to the census and to the agent's cap-28 run; the D-atol code reading and
+all record-level counts; D-conv's 20 calls, row counts and classes (five classed by hand); D-rtol's distribution, 20
+rows recomputed exactly and 213 referenced pairs re-scored — every figure equal to the agent's. The copy-back
+(`08/laptop_rechecks/partD/`): 204 files, each equal to its SHA-256. The board's §2.4 is the G3 write-up.

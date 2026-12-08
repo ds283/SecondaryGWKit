@@ -1,0 +1,1 @@
+levin-phase-floor prompt 08 Part D (section 10), on the Mac Studio, Ray-free, no lock, no store: 1 census unit(s) of Part C's census (levin-phase-floor-08-census-20261202T184219) re-run by Part C's census worker at cap 20, read-only on A3 v2's scratch copy; then compared with the census. Projected 193 s, backstop 1800 s, 1 worker(s).
