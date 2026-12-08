@@ -1,0 +1,29 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/compare_08.py calls state/k0/h out/k0/compare_k0_h_calls.json --processes 6
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:55:46Z
+# ----
+# levin-phase-floor 08: h against 07d's census (levin-phase-floor-07d-census-20261125T131837), mode calls
+# written 2026-12-02T15:55:46Z on mps026298.phys.susx.ac.uk
+# script compare_08.py sha256 a7572fc7ae682f72f99982843fb6c5f2a9e5a0c988099585bb1437f3f551cf22
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/k0/h/units.jsonl sha256 375f46bf5cd752b0236c6252ca3535ded1e60d2697a81a80d464f9df3bf103dc
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/index_07d.json sha256 90cfd6198222f79b2689f065cbeb0abc01de9f272e90f8e945fe1d973c4b9fdc
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/compare_k0.py sha256 85cf39b178e149614af23fa90b8d8bdb7ebc42e317fbc9b3c0f6f3ba532c19d7
+# 100 units to compare (0 other records skipped: []), 6 process(es); excluded: 07's ['cache_built', 'compute_time', 'elapsed', 'modules', 'pickle', 'pickle_length', 'pickle_offset', 'pickle_record_sha256', 'rebuild_s', 'route_06k', 'route_06l', 'rows_sha256', 'scripts_sha256', 'seconds', 'tree_head', 'tree_status_short', 'w2_capture_sha256', 'wall_s', 'worker', 'worker_pid', 'worker_tree'] and every key ending _s; set aside as new: ['instrument_08', 'knot_D_08', 'knot_K_08', 'knot_Q_08', 'knot_m_08', 'knot_term_08', 'knots_08', 'knots_inside_08', 'knots_supplied', 'num_knot_checks', 'num_knot_solves', 'num_knot_values'] (prompt 08: 08's)
+units 100; problems 0 []; statuses {'done': 100}
+calls by class: {'untouched': 1357, 'acted': 753}
+equal by class: {'untouched': {'equal': 1357, 'differing': 0}, 'acted': {'equal': 0, 'differing': 753}}
+U1's five outputs equal by rtol|kind|class: {"1e-7|group|untouched": {"equal": 70, "differing": 0}, "1e-7|group|acted": {"equal": 0, "differing": 223}, "1e-7|analytic|untouched": {"equal": 627, "differing": 0}, "1e-7|analytic|acted": {"equal": 100, "differing": 65}, "1e-8|group|untouched": {"equal": 65, "differing": 0}, "1e-8|group|acted": {"equal": 0, "differing": 208}, "1e-8|analytic|untouched": {"equal": 595, "differing": 0}, "1e-8|analytic|acted": {"equal": 83, "differing": 74}}
+differing categories by class: {"untouched": {"none": 1357}, "acted": {"call+harness": 255, "call": 498}}
+units all of W1's classes, reading A (every solve) / B (own solves): {"A": {"n_all_w1": 3, "n_totals_equal": 3, "n_whole_equal": 3, "whole_categories": {"none": 3}}}
+new keys in 07's records 0; phase_span keys 0
+unit evidence (true, false): {'qsi_file_is_expected': [100, 0], 'lq_file_is_expected': [100, 0], 'all_in_tree': [100, 0], 'no_foreign': [100, 0], 'variant_root_as_expected': [100, 0]}
+worker evidence: 15 workers, all hold True
+wrote out/k0/compare_k0_h_calls.calls.jsonl sha256 1da74f252b694a58186960a3c2ef5bca1179e849494678ba19dfa3bbd98a4d7f
+wrote out/k0/compare_k0_h_calls.json sha256 3d0b33dfc741f8e6b9a05e8d08e51d0efeed1ab2a97d97dd41a50ec4ad1680a2
+# ----
+# end 2026-12-02T15:55:50Z
+# exit 0

@@ -1,0 +1,13 @@
+$ (by hand) cp -Rp census/scripts/. refs8/scripts/ ; cp -Rp refs7/scripts/{refs7 files} refs8/scripts/from_07d_refs7/ ; SHA-256 lists
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:59:48Z
+# ----
+08 census harness: 296 files, source == as copied, list sha256 da9d41d298ce5b2dbb5e3b8ac6e53b5fec53b3c0e38c5935186ecd15e8d62b09
+shasum: extract_refs7.py x1_capture_refs7.py check_capture_refs7.py hashes_refs7.sh refs_inputs_refs7.py refs_feats_refs7.py leafref_refs7.py refs_projection_refs7.py plan_refs_refs7.py launch_refs7.py one_reading_07d.py run_07d.py score_refs7.py kept_refs7.py: No such file or directory
+cp: cannot stat '/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/refs7/scripts/extract_refs7.py x1_capture_refs7.py check_capture_refs7.py hashes_refs7.sh refs_inputs_refs7.py refs_feats_refs7.py leafref_refs7.py refs_projection_refs7.py plan_refs_refs7.py launch_refs7.py one_reading_07d.py run_07d.py score_refs7.py kept_refs7.py': No such file or directory
+shasum: extract_refs7.py x1_capture_refs7.py check_capture_refs7.py hashes_refs7.sh refs_inputs_refs7.py refs_feats_refs7.py leafref_refs7.py refs_projection_refs7.py plan_refs_refs7.py launch_refs7.py one_reading_07d.py run_07d.py score_refs7.py kept_refs7.py: No such file or directory
+refs7 scripts: 0 files, source == as copied
+# ----
+# end 2026-12-04T09:59:48Z
+# exit 0

@@ -1,0 +1,19 @@
+$ bash -c H=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\;\ git\ -C\ \$H\ --no-optional-locks\ rev-parse\ HEAD\;\ echo\ \"status\ --ignored\ lines:\ \$\(git\ -C\ \$H\ --no-optional-locks\ status\ --short\ --ignored\ \|\ wc\ -l\)\"\;\ shasum\ -a\ 256\ \$H/AdaptiveLevin/levin_quadrature.py\ \$H/ComputeTargets/QuadSourceIntegral.py\ state/predictions.md\ state/rows.json\ state/x0c3_rule.md\ scripts/knots_add.py\;\ bash\ state/scripts_diff.sh\ \|\ shasum\ -a\ 256\;\ echo\ \"\(stop\ 2:\ bb7b0569...\)\"\;\ diff\ \<\(bash\ state/scripts_diff.sh\)\ out/scripts_diff_at_stop2.txt\ \>\ /dev/null\ \&\&\ echo\ \"scripts\ unchanged\ since\ stop\ 2\"\ \|\|\ echo\ \"SCRIPTS\ CHANGED\ SINCE\ STOP\ 2\"
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T18:42:13Z
+# ----
+2fe8c438e754b73642c482762c6b0c369f0c2a59
+status --ignored lines: 0
+b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/AdaptiveLevin/levin_quadrature.py
+9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/ComputeTargets/QuadSourceIntegral.py
+aea9129059cfc61c42ab27561c6f8f40082be33eca073ade62efe7f1351e7850  state/predictions.md
+aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417  state/rows.json
+c458c0c184a26d0df432090d17952ac070a8e353f57c65dbcd05e812d7543b0a  state/x0c3_rule.md
+b4c346d626602471eea99d11b21ecec3f133f1568beeba7fb0a2025ba3606a04  scripts/knots_add.py
+bb7b05698fac0d2c4d31ce4126c911b26b58899542f0f2d225873cf059a9b8e5  -
+(stop 2: bb7b0569...)
+scripts unchanged since stop 2
+# ----
+# end 2026-12-02T18:42:13Z
+# exit 0

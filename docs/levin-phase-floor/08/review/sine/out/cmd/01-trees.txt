@@ -1,0 +1,16 @@
+$ sh -c hostname\;\ git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ rev-parse\ HEAD\;\ git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ status\ --short\ --ignored\ \|\ wc\ -l\;\ git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ rev-parse\ HEAD\;\ git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ status\ --short\ \|\ wc\ -l\;\ shasum\ -a\ 256\ AdaptiveLevin/levin_quadrature.py\ ComputeTargets/QuadSourceIntegral.py\;\ ps\ -axo\ pid\,command\ \|\ grep\ -i\ \"\[r\]aylet\\\|\[g\]cs_server\"\ \|\ head\;\ echo\ ray-procs-checked
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:00:54Z
+# ----
+mps026298.phys.susx.ac.uk
+2fe8c438e754b73642c482762c6b0c369f0c2a59
+0
+28ebaf0743e0555fb2c4512ce714884005a60eff
+0
+b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194  AdaptiveLevin/levin_quadrature.py
+9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923  ComputeTargets/QuadSourceIntegral.py
+ray-procs-checked
+# ----
+# end 2026-12-04T10:00:55Z
+# exit 0

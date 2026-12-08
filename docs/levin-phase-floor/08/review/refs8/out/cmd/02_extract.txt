@@ -1,0 +1,16 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/extract_refs8.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:03:50Z
+# ----
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/extract_refs8.py", line 32, in <module>
+    from prov import MAIN, header, sha256  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/prov.py", line 313, in <module>
+    assert HERE.parents[3] == MAIN, HERE  # prompt 06b: one directory deeper than 06a's; prompt 06j: var/levin-phase-floor-06j/scripts, one shallower again; prompt 06m: var/levin-phase-floor-06m/census/scripts, one deeper (parents[2] in 06l)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts
+# ----
+# end 2026-12-04T10:03:50Z
+# exit 1

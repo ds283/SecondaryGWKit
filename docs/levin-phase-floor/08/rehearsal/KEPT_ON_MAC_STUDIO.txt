@@ -1,0 +1,73 @@
+# levin-phase-floor 08 Part C, rehearsal R34 (prompt section 5): what stays on the Mac Studio (mps026298), by SHA-256 and size in bytes.
+# Written 2026-12-02T15:04:57Z. Paths relative to the main checkout /Users/ds283/Documents/Code/SecondaryGWKit. Not for copying back: the
+# pickles, every file over 2 MB, state/capture/ (237M), state/inputs/ (3.8M), extract/ (186M, 3244 files, 0 over 2 MB; the readers' outputs),
+# the run directories and the store.
+
+## Pickles (state/capture/ and state/inputs/)
+04db371d9528cfca4fc2a0824876cdb0b9a5faa15383d2c42b877702985fb2c2  159922  var/levin-phase-floor-08/rehearsal/state/capture/blocks1/blocks1-h/regions_blocks1-h.pkl
+7da80bfaad25a5c288e4024a571993b7ab83ce6dd67cb1fa8e6509b5f2050318  88818  var/levin-phase-floor-08/rehearsal/state/capture/blocks2/blocks2-h/inputs_blocks2-h.pkl
+9809d79de94c16f04c93d62b94e9f1ce2fdb4b47768b175cd58e2997dc335221  159922  var/levin-phase-floor-08/rehearsal/state/capture/blocks2/blocks2-h/regions_blocks2-h.pkl
+3646e1139ce0d348141557b66e4b319ecb4cd047df6af61dd31bd813ebb585a0  950602  var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-0/inputs_refcap-h-0.pkl
+202e8654752461b119d528cfa4636ac981e614ea6c2a2ad077306df7cf89f21b  372431  var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-0/regions_refcap-h-0.pkl
+e26fe125f7c581da87c56999b19ba910e6386cc7c3eae5fd700c9b7671c278bd  958518  var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-1/inputs_refcap-h-1.pkl
+a2b926b990c3e7ebbbe909b315e935e25da75b918d9261062409635cd176c453  367380  var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-1/regions_refcap-h-1.pkl
+cce89d8dd24551b866f70ae79f87562709491a74a83182e2b1107e37e41b1da2  955491  var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-2/inputs_refcap-h-2.pkl
+402c7e4140d42aa0c05166f3fd2a61ecde5d7a48a05e7210f6405b5c4fd1bdc0  324830  var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-2/regions_refcap-h-2.pkl
+4d403ed87c7d0a6aa6607a1cebb6b2cf9385e84e69360e2d808e7035bf52cdad  920707  var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-3/inputs_refcap-h-3.pkl
+db4a9748ba58d85064be508b10d10f3395fd63e42a64ecfe0a04911627669f65  190681  var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-3/regions_refcap-h-3.pkl
+26f158d2d4f5d831043b325a66e5c45fd40695c541039ed715539c885b895abd  22824219  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-0/regions_replay-h-0.pkl
+7e7267a9fa82641d31d37b7d27deeb566163c199d2eca0c398659bd9fab62bae  22242986  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-1/regions_replay-h-1.pkl
+148c15c038d01ac39bb9b3dd2c6d6f80e82a16be0bcfef290b7b8e9c19072b12  22176452  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-2/regions_replay-h-2.pkl
+e59be78177cd47cbbad39d7d9d122287d17141bd4da9c8ef5691cb5b9f3626e3  21473930  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-3/regions_replay-h-3.pkl
+87873468e161a69ec73507f671a9d6d922e743b754e411ac549988778a9d00e5  20845738  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-4/regions_replay-h-4.pkl
+b01958287c63e3509fe3b6ea6070dceb7a0bbf5fca1261806434ef85053a0390  19576901  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-5/regions_replay-h-5.pkl
+dac395e69aaadadf83a04f79daf94140bd9ebc36bc5d5da3d38e7bf7314f9f09  22005  var/levin-phase-floor-08/rehearsal/state/inputs/J4-h-0-20285.pkl
+64142800f4b842619effcc012d2e6a0e3fb42356b2aa9cf42cc965dbcf9cf324  22003  var/levin-phase-floor-08/rehearsal/state/inputs/J4-h-1-288.pkl
+3646e1139ce0d348141557b66e4b319ecb4cd047df6af61dd31bd813ebb585a0  950602  var/levin-phase-floor-08/rehearsal/state/inputs/ref-G-q-r-h-0-20804-6.pkl
+e26fe125f7c581da87c56999b19ba910e6386cc7c3eae5fd700c9b7671c278bd  958518  var/levin-phase-floor-08/rehearsal/state/inputs/ref-G-q-r-h-1-10213-6.pkl
+4d403ed87c7d0a6aa6607a1cebb6b2cf9385e84e69360e2d808e7035bf52cdad  920707  var/levin-phase-floor-08/rehearsal/state/inputs/ref-G+q-r-h-1-167-4.pkl
+cce89d8dd24551b866f70ae79f87562709491a74a83182e2b1107e37e41b1da2  955491  var/levin-phase-floor-08/rehearsal/state/inputs/ref-G+q-r-h-1-20505-4.pkl
+bdb98d43674a549ad9ab9bb8f570f312a86619017ae75d18ed8a9813f423158a  22406  var/levin-phase-floor-08/rehearsal/state/inputs/Y4-h-0-20285.pkl
+12ba765f6400e612c83d59f33fe849cbd23ce5fa481741ca7852b4b1bc238e2c  22404  var/levin-phase-floor-08/rehearsal/state/inputs/Y4-h-1-288.pkl
+
+## Files over 2 MB (outside extract/; pickles above)
+87bf61e9e9584e844e7ee45ac8262f1953de71a41d12fb40239a2127e42bf602  22579190  var/levin-phase-floor-08/rehearsal/out/replay_calls.checks.json
+04a369b366b0d75571f9f29e9ad8dccfddd5d5fff5c5c661a33c58e09bd2a664  2425451  var/levin-phase-floor-08/rehearsal/out/replay_calls.csv
+73bf2e08a2981e18dfcaa9024566eb8e0c8e8c51927cbe7f4bd574793578b21c  41116663  var/levin-phase-floor-08/rehearsal/out/store_value_diff_r33_r34.json
+0741125a854a4f49a8b2f87519f8e79892b4f0a503e023ff4def053a6b302a99  27631008  var/levin-phase-floor-08/rehearsal/out/store_value_diff_r33_r34.labels_normalised.json
+e4e44aae66fc26468cf86901c7f23644609c5f0ef2ff8821107570a70978e192  19264984  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-0/emit.jsonl
+2c61b5300512c1fc7e472b936ef62ee41d1694ad5aeab51ff30165f75b2645ec  18949067  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-1/emit.jsonl
+ac8e92fa0fa3de37ed924722692b80846d7d9f2a8a063600ea3a51a9a79b5a19  18841241  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-2/emit.jsonl
+d25ba80305ab8e188774f8070d3eba0f98ebacbed9a66d19348485fb4babe208  18369927  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-3/emit.jsonl
+aa7e8aa7e4fb8f6ab575d44f5bf5ac25ffd4475d9ecc2facbe82fe52a7ac5263  18053297  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-4/emit.jsonl
+52276f8ac9693aaddb1d4c602bdc5684a209be6275ebbb3b72649eed97ff111c  17620994  var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-5/emit.jsonl
+7b03c4117e2311d8f6f7c64d140871b49bc4a55397a694f134e23c290d875d0f  20453988  var/levin-phase-floor-08/rehearsal/state/protected_listing_before.txt
+7b03c4117e2311d8f6f7c64d140871b49bc4a55397a694f134e23c290d875d0f  20453988  var/levin-phase-floor-08/rehearsal/state/protected_listing_end.txt
+7b03c4117e2311d8f6f7c64d140871b49bc4a55397a694f134e23c290d875d0f  20453988  var/levin-phase-floor-08/rehearsal/state/protected_listing_stop1.txt
+fa554216f1869d7575bc079fa6b16d2036310e37fb66c84f1b0f3594209d6161  10653559  var/levin-phase-floor-08/rehearsal/state/replay_rows.json
+
+## Run directories and launch log
+var/runs/levin-phase-floor-08-r34-08-20261202T103054/  (manifest.json status.json stderr.log stdout.log )
+fc4d40c241360c80398df51be7bb9ee34a94aeb2d3dbf4ddf448a5a5fcf0d9d8  5740  var/runs/levin-phase-floor-08-r34-08-20261202T103054/manifest.json
+5dc8e519f116270c82649b76807d9b0f04a404f8e43eb944a3ea3bf2224c1748  10318  var/runs/levin-phase-floor-08-r34-08-20261202T103054/status.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  var/runs/levin-phase-floor-08-r34-08-20261202T103054/stderr.log
+017395635fe14d4b42ba77a6fd52efbc7569bbaea57c35db2acf4c01b812ad7d  10237  var/runs/levin-phase-floor-08-r34-08-20261202T103054/stdout.log
+var/runs/levin-phase-floor-08-r34-replay-20261202T135335/  (checkpoint.jsonl manifest.json status.json stderr.log stdout.log )
+1c527b77c7a38f9b1868a37f5be6f74562a2435fdea810b866503b9bffbdd883  2473  var/runs/levin-phase-floor-08-r34-replay-20261202T135335/checkpoint.jsonl
+261cb7a1a0ba09079d3dd796194f13d6b8bd06fb2476acaebbffa0ae0ca40f21  4222  var/runs/levin-phase-floor-08-r34-replay-20261202T135335/manifest.json
+1d656dbeb325dc27d5cba58521e1c2bc62ff1f7919087fa04074c5d59eec0862  283  var/runs/levin-phase-floor-08-r34-replay-20261202T135335/status.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  var/runs/levin-phase-floor-08-r34-replay-20261202T135335/stderr.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  var/runs/levin-phase-floor-08-r34-replay-20261202T135335/stdout.log
+556683478024d7b2712daef5cbd978de34a4f5d4caee9aa5f286d900b1fb57f2  10338  var/runs/levin-phase-floor-08-r34.launch.log
+
+## var/levin-phase-floor-08/rehearsal/state/stores/r34/  (symbolic links only, to R34's files in var/datastores/)
+
+## The store R34 (kept; built by levin-phase-floor-08-r34-08-20261202T103054, fingerprint 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7):
+7ae326bd055963766a95ab78d8fa52ddae6dd731c9705e03a05b5a7873f5c6d6  26308608  var/datastores/levin-phase-floor-08-r34-shard0000.sqlite
+287bbadd0f654c47657d46d88d199b05058039146e8c5957d3c9a97452b6ae8b  26472448  var/datastores/levin-phase-floor-08-r34-shard0001.sqlite
+fd715515d986adde6a45d1d13671426f031b5ba73d1e8a5c66064725c0a61513  1077248  var/datastores/levin-phase-floor-08-r34-shard0002.sqlite
+816532d2338c03a549c0f853c2ad4f6f554ec9c697503a47fb722d7e6d92aeea  25870336  var/datastores/levin-phase-floor-08-r34-shard0003.sqlite
+2ea1c439a0c6e436596fcf25c47926a243c6afa261c02dbff389a7ad7d04e475  36864  var/datastores/levin-phase-floor-08-r34.sqlite
+
+## Read only, unchanged (state/stores_sha256_final.txt): R29, R30, R31, R32 and R33 (var/datastores/levin-phase-floor-07d-r33*, equal to 07d's
+## rehearsal/KEPT_ON_MAC_STUDIO.txt before and after); R33's run directory and launch log (state/r33_rundir_sha256_before.txt); A3 v2.

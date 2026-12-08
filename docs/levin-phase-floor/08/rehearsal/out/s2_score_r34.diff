@@ -1,0 +1,59 @@
+1c1
+< """[prompt 07d section 5 item 5, rehearsal agent, R33: 07c's rehearsal s2_score_r32.py (4a655c7b), changed where marked "prompt 07d r33" (and the store tags shifted R31 -> R32, R32 -> R33 by scripts/gen/make_scores_07d.py): the replay at h (replay07d_r33.py) and R33's records; R33's call compared with R28's (stop 1) and R32's (07c's rehearsal s2_scores.json, key R32); each call's Clenshaw-Curtis counts recorded; outputs under the 07d rehearsal.]
+---
+> """[prompt 08 section 5 (S2), rehearsal agent, R34: 07d's rehearsal s2_score_r33.py (d3686f96), changed where marked "prompt 08 r34" (and the store tags shifted R32 -> R33, R33 -> R34 by scripts/gen/make_scores_08.py): the replay at h (replay08_r34.py) and R34's records; R34's call compared with R28's (stop 1) and R33's (07d's rehearsal s2_scores.json, key R33); each call's knot counts recorded; outputs under the 08 rehearsal.]
+2a3,4
+> [prompt 07d section 5 item 5, rehearsal agent, R33: 07c's rehearsal s2_score_r32.py (4a655c7b), changed where marked "prompt 07d r33" (and the store tags shifted R31 -> R32, R32 -> R33 by scripts/gen/make_scores_07d.py): the replay at h (replay07d_r33.py) and R33's records; R33's call compared with R28's (stop 1) and R32's (07c's rehearsal s2_scores.json, key R32); each call's Clenshaw-Curtis counts recorded; outputs under the 07d rehearsal.]
+> 
+31,32c33,34
+< Z = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal")  # prompt 07d r33
+< Z32 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/rehearsal")  # prompt 07d r33: R32's s2_scores.json, for R32's call
+---
+> Z = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal")  # prompt 08 r34
+> Z33 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal")  # prompt 08 r34: R33's s2_scores.json, for R33's call
+34c36
+< import replay07d_r33 as RP  # noqa: E402  prompt 07d r33
+---
+> import replay08_r34 as RP  # noqa: E402  prompt 08 r34
+52,54c54,56
+<     s32p = Z32 / "out" / "s2_scores.json"  # prompt 07b r31
+<     print(f"# input {s32p} sha256 {sha256(s32p)}")
+<     s32 = json.loads(s32p.read_text())["rows"]
+---
+>     s33p = Z33 / "out" / "s2_scores.json"  # prompt 07b r31
+>     print(f"# input {s33p} sha256 {sha256(s33p)}")
+>     s33 = json.loads(s33p.read_text())["rows"]
+61,62c63,64
+<         u, _, _ = units[f"h-1e-7-{e['R33']['shard']}-{e['R33']['serial']}"]  # prompt 07b r31
+<         hits = [x for x in u["calls"] if x["notify_label"].endswith("group G+q+r") and RP.stored_form(x, e["key"][3]) == (rec["R33"]["value"], rec["R33"]["abserr"])]  # prompt 07b r31
+---
+>         u, _, _ = units[f"h-1e-7-{e['R34']['shard']}-{e['R34']['serial']}"]  # prompt 07b r31
+>         hits = [x for x in u["calls"] if x["notify_label"].endswith("group G+q+r") and RP.stored_form(x, e["key"][3]) == (rec["R34"]["value"], rec["R34"]["abserr"])]  # prompt 07b r31
+77,80c79,82
+<                "R28_value_stop1": c["R28_value"], "R33_equals_R28": call["value"]["hex"] == c["R28_value"] and call["abserr"]["hex"] == c["R28_abserr"],
+<                "R33_equals_R32": (call["value"]["hex"], call["abserr"]["hex"]) == tuple([r_ for r_ in s32 if r_["p1"] == c["p1"]][0]["R32"][k_] for k_ in ("value", "abserr")),
+<                "R32_ratio": [r_ for r_ in s32 if r_["p1"] == c["p1"]][0]["R32"]["ratio"], "refusals_07b": call.get("refusals_07b"), "chase_07c": call.get("chase_07c"), "cc_07d": call.get("cc_07d")}  # prompt 07d r33
+<         for tag, v_, e_ in (("R27", c["R27_value"], c["R27_abserr"]), ("R33", call["value"]["hex"], call["abserr"]["hex"])):  # prompt 07b r31
+---
+>                "R28_value_stop1": c["R28_value"], "R34_equals_R28": call["value"]["hex"] == c["R28_value"] and call["abserr"]["hex"] == c["R28_abserr"],
+>                "R34_equals_R33": (call["value"]["hex"], call["abserr"]["hex"]) == tuple([r_ for r_ in s33 if r_["p1"] == c["p1"]][0]["R33"][k_] for k_ in ("value", "abserr")),
+>                "R33_ratio": [r_ for r_ in s33 if r_["p1"] == c["p1"]][0]["R33"]["ratio"], "refusals_07b": call.get("refusals_07b"), "chase_07c": call.get("chase_07c"), "cc_07d": call.get("cc_07d"), "knot_08": call.get("knot_08")}  # prompt 08 r34
+>         for tag, v_, e_ in (("R27", c["R27_value"], c["R27_abserr"]), ("R34", call["value"]["hex"], call["abserr"]["hex"])):  # prompt 07b r31
+84c86
+<         row["honesty_ok"] = row["counts"] and row["R33"]["honest"]  # prompt 07b r31
+---
+>         row["honesty_ok"] = row["counts"] and row["R34"]["honest"]  # prompt 07b r31
+87c89
+<         print(f"row {c['p1']} {c['key']}: replay reproduces R33 {row['replay_reproduces_record']}; root at z {row['z']} (|x - x_s| {float(row['abs_x_minus_x_s']):.3g} "
+---
+>         print(f"row {c['p1']} {c['key']}: replay reproduces R34 {row['replay_reproduces_record']}; root at z {row['z']} (|x - x_s| {float(row['abs_x_minus_x_s']):.3g} "
+89,92c91,94
+<               f"ref {row['ref_hex']}; R33 value {row['R33']['value']} abserr {row['R33']['abserr']}: {row['R33']['ratio']} x abserr; "
+<               f"R27 {row['R27']['ratio']}; R32 {row['R32_ratio']}; R33 equals R28 {row['R33_equals_R28']}; R33 equals R32 {row['R33_equals_R32']}; "
+<               f"refusals {row['refusals_07b']}; chase {row['chase_07c']}; cc {row['cc_07d']}")  # prompt 07d r33
+<     print(f"\nS2 on R33 {'HOLDS' if holds else 'FAILS'}")  # prompt 07b r31
+---
+>               f"ref {row['ref_hex']}; R34 value {row['R34']['value']} abserr {row['R34']['abserr']}: {row['R34']['ratio']} x abserr; "
+>               f"R27 {row['R27']['ratio']}; R33 {row['R33_ratio']}; R34 equals R28 {row['R34_equals_R28']}; R34 equals R33 {row['R34_equals_R33']}; "
+>               f"refusals {row['refusals_07b']}; chase {row['chase_07c']}; cc {row['cc_07d']}; knots {row['knot_08']}")  # prompt 08 r34
+>     print(f"\nS2 on R34 {'HOLDS' if holds else 'FAILS'}")  # prompt 07b r31

@@ -1,0 +1,35 @@
+1,6c1,6
+< """levin-phase-floor prompt 07d, refs7 (new in refs7): write KEPT_ON_MAC_STUDIO.txt (every pickle and every file over 2 MB)
+< and COPY_BACK.txt (every other file: scripts, readings, scores, records, the log), each line "SHA-256  size  path", paths
+< relative to the main checkout, over this records directory and the refs7 run's directory. COPY_BACK.txt does not list
+< itself. v2: out/commands.log and this command's own record (out/cmd/12b_*.txt) are written by rec.sh after the listing, so
+< they are listed without a SHA-256 or size (v1, record 12, hashed them before rec.sh appended; v1's lists are in
+< state/superseded/). Refuses to overwrite. Usage: python -B kept_refs7.py
+---
+> """levin-phase-floor prompt 08, refs8: 07d refs7's scripts/kept_refs7.py (copied byte for byte into scripts/from_07d_refs7/)
+> copied, changed only where marked "refs8": the records directory is this one, the run directories are refs8's two
+> (capture and readings), the volatile record is out/cmd/17_*, and the titles name refs8. Writes KEPT_ON_MAC_STUDIO.txt
+> (every pickle and every file over 2 MB) and COPY_BACK.txt (every other file), each line "SHA-256  size  path", paths
+> relative to the main checkout. Neither lists itself; out/commands.log and this command's own record are listed without
+> SHA-256 or size (written by rec.sh after the listing). Refuses to overwrite. Usage: python -B kept_refs8.py
+13c13,14
+< RUN = MAIN / "var" / "runs" / "levin-phase-floor-07d-refs7-20261126T132734"
+---
+> RUNS = [MAIN / "var" / "runs" / "levin-phase-floor-08-refs8-capture-20261204T100715",  # refs8
+>         MAIN / "var" / "runs" / "levin-phase-floor-08-refs8-20261204T103124"]  # refs8
+30c31
+<     files = sorted(p for d in (ROOT, RUN) for p in d.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+---
+>     files = sorted(p for d in [ROOT] + RUNS for p in d.rglob("*") if p.is_file() and "__pycache__" not in p.parts)  # refs8
+34c35
+<         if rel == "out/commands.log" or (rel or "").startswith("out/cmd/12b_"):  # v2
+---
+>         if rel == "out/commands.log" or (rel or "").startswith("out/cmd/17_"):  # refs8 (refs7: 12b_)
+39c40
+<     kept_p.write_text("# levin-phase-floor 07d refs7: kept on the Mac Studio (every pickle and every file over 2 MB)\n"
+---
+>     kept_p.write_text("# levin-phase-floor 08 refs8: kept on the Mac Studio (every pickle and every file over 2 MB)\n"  # refs8
+41c42
+<     back_p.write_text("# levin-phase-floor 07d refs7: to copy back (no pickles, nothing over 2 MB); this file not listed\n"
+---
+>     back_p.write_text("# levin-phase-floor 08 refs8: to copy back (no pickles, nothing over 2 MB); this file and KEPT not listed\n"  # refs8

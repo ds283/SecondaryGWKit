@@ -1,0 +1,40 @@
+1,3c1,3
+< M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-07d/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+< D=$M/var/runs/levin-phase-floor-07d-r33-07d-20261125T024452
+< cp $D/status.json $Z/out/r33_status.json
+---
+> M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-08/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+> D=$M/var/runs/levin-phase-floor-08-r34-08-20261202T103054
+> cp $D/status.json $Z/out/r34_status.json
+12c12
+< print(\"classes equal R32\", o[\"classes\"]==f[\"classes\"], \"digest equal\", o[\"digest\"]==f[\"digest\"])
+---
+> print(\"classes equal R33\", o[\"classes\"]==f[\"classes\"], \"digest equal\", o[\"digest\"]==f[\"digest\"])
+15,18c15,18
+< " $D $M/var/runs/levin-phase-floor-07c-r32-07c-20261119T140417/status.json
+< kill -0 49111 2>&1 || echo "49111 gone"; kill -0 49107 2>&1 || echo "49107 gone"
+< echo "== launch log tail"; tail -3 $M/var/runs/levin-phase-floor-07d-r33.launch.log
+< echo "== Traceback / WARNING / ERROR counts"; for f in $M/var/runs/levin-phase-floor-07d-r33.launch.log $D/stdout.log $D/stderr.log; do echo "$f: Traceback $(grep -c Traceback $f) WARNING $(grep -c WARNING $f) ERROR $(grep -c ERROR $f)"; done
+---
+> " $D $M/var/runs/levin-phase-floor-07d-r33-07d-20261125T024452/status.json
+> kill -0 81525 2>&1 || echo "81525 gone"; kill -0 81521 2>&1 || echo "81521 gone"
+> echo "== launch log tail"; tail -3 $M/var/runs/levin-phase-floor-08-r34.launch.log
+> echo "== Traceback / WARNING / ERROR counts"; for f in $M/var/runs/levin-phase-floor-08-r34.launch.log $D/stdout.log $D/stderr.log; do echo "$f: Traceback $(grep -c Traceback $f) WARNING $(grep -c WARNING $f) ERROR $(grep -c ERROR $f)"; done
+21,22c21,22
+< echo "== registry"; PYTHONPATH=$W $M/venv/bin/python -B -m runregistrykit list > $Z/out/r33_end_registry_list.txt 2>&1; echo "exit $?"; grep "07d-r33" $Z/out/r33_end_registry_list.txt | cut -c1-140; grep "run(s) under" $Z/out/r33_end_registry_list.txt
+< echo "== worktree"; git -C $W --no-optional-locks rev-parse HEAD; git -C $W --no-optional-locks status --short --ignored; echo "(end)"; command find $W -newer $Z/state/r33_launch_marker -not -path "*/.git/*" | head; echo "(end newer)"
+---
+> echo "== registry"; PYTHONPATH=$W $M/venv/bin/python -B -m runregistrykit list > $Z/out/r34_end_registry_list.txt 2>&1; echo "exit $?"; grep "08-r34" $Z/out/r34_end_registry_list.txt | cut -c1-140; grep "run(s) under" $Z/out/r34_end_registry_list.txt
+> echo "== worktree"; git -C $W --no-optional-locks rev-parse HEAD; git -C $W --no-optional-locks status --short --ignored; echo "(end)"; command find $W -newer $Z/state/r34_launch_marker -not -path "*/.git/*" | head; echo "(end newer)"
+24c24
+< echo "== R33 store files"; ls -la $M/var/datastores/ | grep "07d-r33"
+---
+> echo "== R34 store files"; ls -la $M/var/datastores/ | grep "08-r34"
+26,28c26,28
+< echo "== R33 store sha256"; shasum -a 256 var/datastores/levin-phase-floor-07d-r33.sqlite var/datastores/levin-phase-floor-07d-r33-shard000?.sqlite | tee $Z/state/r33_store_sha256_after_build.txt
+< echo "== R29, R30, R31, R32 store sha256 (re-hash)"; shasum -a 256 var/datastores/levin-phase-floor-07-r29.sqlite var/datastores/levin-phase-floor-07-r29-shard000?.sqlite var/datastores/levin-phase-floor-07a-r30.sqlite var/datastores/levin-phase-floor-07a-r30-shard000?.sqlite var/datastores/levin-phase-floor-07b-r31.sqlite var/datastores/levin-phase-floor-07b-r31-shard000?.sqlite var/datastores/levin-phase-floor-07c-r32.sqlite var/datastores/levin-phase-floor-07c-r32-shard000?.sqlite > $Z/state/stores_sha256_after_build.txt; cmp $Z/state/stores_sha256_before.txt $Z/state/stores_sha256_after_build.txt && echo "R29, R30, R31, R32 unchanged"
+< echo "== R32 run dir (re-hash)"; shasum -a 256 var/runs/levin-phase-floor-07c-r32-07c-20261119T140417/* var/runs/levin-phase-floor-07c-r32.launch.log | cmp - $Z/state/r32_rundir_sha256_before.txt && echo "R32 run dir unchanged"
+---
+> echo "== R34 store sha256"; shasum -a 256 var/datastores/levin-phase-floor-08-r34.sqlite var/datastores/levin-phase-floor-08-r34-shard000?.sqlite | tee $Z/state/r34_store_sha256_after_build.txt
+> echo "== R29-R33 store sha256 (re-hash)"; shasum -a 256 var/datastores/levin-phase-floor-07-r29.sqlite var/datastores/levin-phase-floor-07-r29-shard000?.sqlite var/datastores/levin-phase-floor-07a-r30.sqlite var/datastores/levin-phase-floor-07a-r30-shard000?.sqlite var/datastores/levin-phase-floor-07b-r31.sqlite var/datastores/levin-phase-floor-07b-r31-shard000?.sqlite var/datastores/levin-phase-floor-07c-r32.sqlite var/datastores/levin-phase-floor-07c-r32-shard000?.sqlite var/datastores/levin-phase-floor-07d-r33.sqlite var/datastores/levin-phase-floor-07d-r33-shard000?.sqlite > $Z/state/stores_sha256_after_build.txt; cmp $Z/state/stores_sha256_before.txt $Z/state/stores_sha256_after_build.txt && echo "R29, R30, R31, R32, R33 unchanged"
+> echo "== R33 run dir (re-hash)"; shasum -a 256 var/runs/levin-phase-floor-07d-r33-07d-20261125T024452/* var/runs/levin-phase-floor-07d-r33.launch.log | cmp - $Z/state/r33_rundir_sha256_before.txt && echo "R33 run dir unchanged"

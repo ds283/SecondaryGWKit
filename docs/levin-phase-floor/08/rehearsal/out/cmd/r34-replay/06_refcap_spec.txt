@@ -1,0 +1,10 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/capture/replay08_r34.py refcapspec /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/refcap_spec.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T14:56:24Z
+# ----
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/refcap_spec.json sha256 d369a303ed71e2e4d03f24b3b182cfe0d8975e177589d80f5378a87c39ea0a1a: 4 units, 4 captures
+# ----
+# end 2026-12-02T14:56:24Z
+# exit 0

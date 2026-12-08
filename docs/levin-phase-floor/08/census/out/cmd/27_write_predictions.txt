@@ -1,0 +1,15 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/write_predictions_08.py state/predictions.md
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T16:02:55Z
+# ----
+s6: substring of the prompt and of the file: True; first line '**Predictions, fixed before the run,** copied unchanged into `state/predictions.'; last line "**Descriptive, not scored:** as 07d's, against 07d's census; and where the fix a"
+s934: substring of the prompt and of the file: True; first line "#### 9.3.4 Additions to §5's and §6's predictions"; last line '  abserrs, listed for references (orchestrator note §0.1).'
+s94: substring of the prompt and of the file: True; first line "### 9.4 At Part B's landing, 2026-12-02: two rulings for Part C"; last line "- **X0** projects the census with the check on. Part A″ read 4,294 calls' lists "
+s8: substring of the prompt and of the file: True; first line '- **In Part C:** S0′ failing; the projection beyond 48 hours; a call X1 says is '; last line '  failing, before anything else is scored; a lock held; X10 failing, before anyt'
+z6: substring of the prompt and of the file: True; first line '**Predictions, fixed before the run** (README §5 rule 3), copied unchanged into '; last line "- regions and cost against 07c's."
+z945: substring of the prompt and of the file: True; first line "#### 9.4.5 Additions to §5's and §6's predictions"; last line 'The second and third are also scored against their references.'
+wrote state/predictions.md sha256 aea9129059cfc61c42ab27561c6f8f40082be33eca073ade62efe7f1351e7850 mode 0o444 size 22705
+# ----
+# end 2026-12-02T16:02:55Z
+# exit 0

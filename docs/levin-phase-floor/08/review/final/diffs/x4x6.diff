@@ -1,0 +1,149 @@
+1c1,12
+< """Final review (levin-phase-floor 07d Part C, §C.2): my own re-score of Z4 and Z6. Read only but for OUT_JSON.
+---
+> """Final review (levin-phase-floor 08 Part C, §C.2): my own re-score of X4 and X6 (prompt 08: copied from 07d's review
+> final/scripts/z4z6.py, changed where marked "prompt 08": "c" (the after) is 08's census through my index08.json, "b"
+> (the before) is 07d's census through 07d's review's index07d.json (read only); the worktree is 08's; R2-28 is no longer
+> set aside (§9.3.4 predicts it honest), so X4 holds iff every scored call is honest or unconverged; (4) Part A''s
+> scored set added (08 measurement out/tables/t4_variants.json, every record with a reference, Part A's `scored` flag
+> reported): a2 records against 07d Part A's scores_07d.json reference of the V93T10 record they replay, cap records
+> against refs7's (docs 07d/refs7/out/scores.json reference_30) or (Rb)'s, (Rb)'s recomputed from its committed readings
+> (docs 08/measurement/out/refs/readings: fccsplit r2 summed over pieces; spread over every reading) and asserted equal to
+> rb_refs.json; the census call by my X8 mapping; the four knot counts reported. 07d's text follows; in it "07c" reads
+> "08", "07b" reads "07d" (the before) except in (1) and (2), which name the prompts the calls came from.)
+> 
+> Final review (levin-phase-floor 07d Part C, §C.2): my own re-score of Z4 and Z6. Read only but for OUT_JSON.
+45c56
+< import glob, hashlib, json, sys
+---
+> import glob, hashlib, json, os, sys
+51,55c62,66
+< WT = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7")  # prompt 07d
+< FIN = M / "var/levin-phase-floor-07d/review/final"  # prompt 07d
+< FIN07C = M / "var/levin-phase-floor-07c/review/final"  # prompt 07d
+< RC = M / "var/runs/levin-phase-floor-07d-census-20261125T131837"  # prompt 07d
+< RB = M / "var/runs/levin-phase-floor-07c-census-20261119T201419"  # prompt 07d
+---
+> WT = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43")  # prompt 08
+> FIN = M / "var/levin-phase-floor-08/review/final"  # prompt 08
+> FIN07C = M / "var/levin-phase-floor-07d/review/final"  # prompt 08: 07d's review (name kept)
+> RC = M / "var/runs/levin-phase-floor-08-census-20261202T184219"  # prompt 08
+> RB = M / "var/runs/levin-phase-floor-07d-census-20261125T131837"  # prompt 08
+64,66c75,81
+< SHA_C = "529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215"  # prompt 07d: 07d's census
+< SHA_B = "33d94ce21077cd23f29da65ef967b64676db6722c081b999946bbc91c822a38e"  # prompt 07d: 07c's census
+< CC = ("num_cc_solves", "num_cc_gate_route_changes", "num_cc_noise_set", "num_cc_resampled")  # prompt 07d
+---
+> SHA_C = "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22"  # prompt 08: 08's census
+> SHA_B = "529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215"  # prompt 08: 07d's census
+> CC = ("num_knot_checks", "num_knot_values", "num_knot_solves", "knots_supplied")  # prompt 08
+> MEAS8 = M / "var/levin-phase-floor-08/measurement"  # prompt 08
+> REP8 = M / "var/levin-phase-floor-08/measurement-add/out/replays/VKDH5"  # prompt 08
+> RB8 = WT / "docs/levin-phase-floor/08/measurement/out/refs"  # prompt 08
+> R7S = WT / "docs/levin-phase-floor/07d/refs7/out/scores.json"  # prompt 08
+72c87
+< IC = json.load(open(FIN / "index07d.json")); IB = json.load(open(FIN07C / "index07c.json"))  # prompt 07d
+---
+> IC = json.load(open(FIN / "index08.json")); IB = json.load(open(FIN07C / "index07d.json"))  # prompt 08
+112c127
+<                 r228=(key, k, i) in R228, cc_07d=[cc.get(n) for n in CC],  # prompt 07d
+---
+>                 r228=(key, k, i) in R228, knots_08=[cc.get(n) for n in CC],  # prompt 08
+146a162,190
+> def refs_rb(ref_key, problems):
+>     """prompt 08: (Rb)'s reference from its committed readings, as refs_07c: split FCC r2 summed over pieces; spread
+>     over every reading taken (fccsplit r1, r2; qawo r1, r2 where present), each reading's tool and input checked."""
+>     rd = {}
+>     RD = RB8 / "readings"
+>     r = json.load(open(RD / f"{ref_key}-fccsplit.json")); h = r["header"]
+>     cp_ = h["capture"]
+>     with open(cp_["path"], "rb") as fcap:
+>         fcap.seek(cp_["offset"]); blob = fcap.read(cp_["length"])
+>     if not (h["tool_sha256"] == TOOL and r["sid"] == ref_key and hashlib.sha256(blob).hexdigest() == cp_["sha256"]):
+>         problems.append(ref_key + "-fccsplit")
+>     for res in ("1", "2"):
+>         if res in r["readings"]:
+>             rd[f"fccsplit-r{res}"] = sum((F(Decimal(p["value_30"])) for p in r["readings"][res]["pieces"]), F(0))
+>     for res in (1, 2):
+>         pq = RD / f"{ref_key}-qawo-r{res}.json"
+>         if not pq.exists():
+>             continue
+>         q = json.load(open(pq))
+>         ok = (q["tool_sha256"] == TOOL and sha(q["pickle"]) == q["pickle_sha256"] and q["route"] == "B" and q["res"] == res
+>               and q["impl"] == "qawo"
+>               and float(q["value_30"]).hex() == q["value_hex"] and q["sample"] == ref_key)
+>         if ok:
+>             rd[f"qawo-r{res}"] = F(Decimal(q["value_30"]))
+>         else:
+>             problems.append(str(pq))
+>     return rd["fccsplit-r2"], max(rd.values()) - min(rd.values()), "+".join(sorted(rd)), sorted(rd)
+> 
+> 
+239a284,321
+>     # (4) prompt 08: Part A''s set, every record with a reference
+>     t4 = json.load(open(MEAS8 / "out/tables/t4_variants.json"))["calls"]
+>     r7 = {}
+>     for c_ in json.load(open(R7S))["calls"]:
+>         u_, g_ = c_["sid"].split("|g")
+>         r7[("-".join(u_.split("-")[-2:]), int(g_))] = c_
+>     rbj = json.load(open(RB8 / "rb_refs.json"))["calls"]
+>     rb_check = []; a4_aside = []; a4_noref = []
+>     for fn in sorted(os.listdir(REP8)):
+>         r_ = json.load(open(REP8 / fn))
+>         cap = r_["capture"]; t4r = t4[fn]
+>         if r_["sid"].startswith("cap:"):
+>             unit, ck = cap["unit"], ("group", int(cap["index"]))
+>             rowkey = ("-".join(unit.split("-")[-2:]), int(cap["index"]))
+>             if rowkey in r7:
+>                 e = r7[rowkey]; ref, spread, basis, src = F(Decimal(e["reference_30"])), F(Decimal(e["spread"])), "refs7 " + e["reference_key"], "08-A:refs7"
+>             else:
+>                 e = rbj[f"{rowkey[0]}|g{rowkey[1]}"]
+>                 ref, spread, basis, keys = refs_rb(e["key"], problems)
+>                 rb_check.append((e["key"], ref == F(Decimal(e["reference_30"])), spread == F(Decimal(e["spread"])),
+>                                  sorted(e["readings_30"]) == keys))
+>                 src = "08-A:Rb"
+>         else:
+>             cen = cap["census"]
+>             if not (isinstance(cen, str) and cen.startswith("h-") and "|" in cen):
+>                 a4_aside.append((fn, r_["sid"], str(cen))); continue
+>             unit, c_ = cen.split("|"); ck = ({"a": "analytic", "g": "group"}[c_[0]], int(c_[1:]))
+>             srcrec = Path(r_["source"]["record"])
+>             assert sha(srcrec) == r_["source"]["record_sha256"]
+>             v7 = sd["calls"].get(json.load(open(srcrec))["sid"])
+>             if v7 is None:
+>                 a4_noref.append(fn); continue
+>             ref, spread, basis, src = F(Decimal(v7["ref"])), F(v7["spread"]), "07d-A", "08-A:" + v7["set"]
+>         if r_["rtol"] != float(unit.split("-")[1] + "-" + unit.split("-")[2]).hex():
+>             a4_aside.append((fn, r_["sid"], "rtol")); continue
+>         row = score(r_["sid"], src, keyof(unit), ck[1], ck[0], ref, spread, basis)
+>         rows.append(row | {"set": t4r["set"], "t4_scored": t4r["scored"], "t4_carrier": t4r.get("carrier"),
+>                            "census": f"{unit}|{ck[0][0]}{ck[1]}", "file": fn})
+242c324
+<     fail = [r["sid"] for r in rows if r["verdict"] == "NOT honest" and not r["r228"]]
+---
+>     fail = [r["sid"] for r in rows if r["verdict"] == "NOT honest"]  # prompt 08: R2-28 not set aside
+245c327
+<     conv = [r for r in rows if r["converged"] and not r["r228"]]
+---
+>     conv = [r for r in rows if r["converged"]]  # prompt 08
+269c351
+<         inputs={str(p): sha(p) for p in (FIN / "index07d.json", FIN07C / "index07c.json",  # prompt 07d
+---
+>         inputs={str(p): sha(p) for p in (FIN / "index08.json", FIN07C / "index07d.json",  # prompt 08
+274,275c356,358
+<                                          MEASD / "out/tables/scores_07d.json")},  # prompt 07d
+<         checkpoints={"07d": SHA_C, "07c": SHA_B}, reading_problems=problems, ref_recomputed_mismatch=ref_mismatch,
+---
+>                                          MEASD / "out/tables/scores_07d.json", MEAS8 / "out/tables/t4_variants.json",
+>                                          RB8 / "rb_refs.json", R7S)},  # prompt 08
+>         checkpoints={"08": SHA_C, "07d": SHA_B}, reading_problems=problems, ref_recomputed_mismatch=ref_mismatch,  # prompt 08
+278c361,363
+<         Y4=dict(n=len(rows), n_distinct_calls=distinct, n_by_src=nsrc, not_honest_excluding_R2_28=fail, unconverged=unconv,
+---
+>         rb_recomputed=rb_check, rb_recomputed_mismatch=[x for x in rb_check if not all(x[1:])],  # prompt 08
+>         A4_set_aside=a4_aside, A4_no_reference=a4_noref,  # prompt 08
+>         Y4=dict(n=len(rows), n_distinct_calls=distinct, n_by_src=nsrc, not_honest=fail, unconverged=unconv,
+304c389
+<     print("Y4 not honest (excl. R2-28):", fail, " unconverged:", unconv, " holds:", res["Y4"]["holds"])
+---
+>     print("Y4 not honest:", fail, " unconverged:", unconv, " holds:", res["Y4"]["holds"])

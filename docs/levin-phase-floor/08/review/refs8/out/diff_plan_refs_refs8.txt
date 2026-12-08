@@ -1,0 +1,42 @@
+1c1,10
+< """levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/plan_refs_07d.py (a record; copied unchanged into
+---
+> """levin-phase-floor prompt 08, refs8: 07d refs7's scripts/plan_refs_refs7.py (copied byte for byte into
+> scripts/from_07d_refs7/) copied, changed only where marked "refs8": TREE is this worktree (lpf08-2fe8c43 at 2fe8c438;
+> the tool is the same file, d37e633b..., checked by leafref_refs8.py and one_reading_07d.py); the captures are
+> out/capture_refs8.json (each checked against 08's census); the integrands are out/refs/inputs_r8.json's (54, one per
+> integrand, state/grouping_refs8.json); the projection out/refs/refs_projection_refs8.json; Route B's command is
+> leafref_refs8.py; the label is ``refs8``; the backstop is 14,400 s (the coordinator's word; the projection is 9,636 s,
+> refs7's 7,200 s would stop it); the QAWO readings the projection drops (refs7's 30-minute rule, unchanged) are recorded
+> in the plan under ``qawo_dropped``; the title names refs8. refs7's text follows.
+> 
+> levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/plan_refs_07d.py (a record; copied unchanged into
+36c45
+< TREE = "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7"  # refs7 (Part A: -lpf07d-49ce964, removed)
+---
+> TREE = "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43"  # refs8 (refs7: -lpf07d-80804e7)  # refs7 (Part A: -lpf07d-49ce964, removed)
+44c53
+<     caps = json.loads((ROOT / "out" / "capture_refs7.json").read_text())  # refs7: x1_capture_refs7.py's captures
+---
+>     caps = json.loads((ROOT / "out" / "capture_refs8.json").read_text())  # refs8  # refs7: x1_capture_refs7.py's captures
+46c55
+<     proj_p = ROOT / "out" / "refs" / "refs_projection_refs7.json"  # refs7
+---
+>     proj_p = ROOT / "out" / "refs" / "refs_projection_refs8.json"  # refs8  # refs7
+49c58
+<     for s in ("r7",):  # refs7 (Part A: ("ra", "rt"))
+---
+>     for s in ("r8",):  # refs8  # refs7 (Part A: ("ra", "rt"))
+85c94
+<                          "argv": [PY, "-B", str(HERE / "leafref_refs7.py"), str(sp), str(readd / f"{key}-fccsplit.json"),  # refs7: leafref_refs7.py (Part A: leafref_07d.py)
+---
+>                          "argv": [PY, "-B", str(HERE / "leafref_refs8.py"), str(sp), str(readd / f"{key}-fccsplit.json"),  # refs8: leafref_refs8.py  # refs7: leafref_refs7.py (Part A: leafref_07d.py)
+91,93c100,103
+<     backstop = 7200.0  # refs7: the brief's 2 h limit (Part A: its start + 34.5 h, less now)
+<     hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d refs7: the seven calls' readings plan", [proj_p])  # refs7: the title
+<     plan = {"label": "refs7", "header": hdr, "backstop_s": backstop, "backstop_divisor": 3, "check_after_s": 1800.0,  # refs7: the label (Part A: refs)
+---
+>     backstop = 14400.0  # refs8: the coordinator's word (refs7: 7200.0)  # refs7: the brief's 2 h limit (Part A: its start + 34.5 h, less now)
+>     hdr = header(Path(__file__).resolve(), "levin-phase-floor 08 refs8: the readings plan", [proj_p])  # refs7: the title; refs8: the title
+>     plan = {"label": "refs8", "qawo_dropped": {k: {"dropped": v["dropped"], "dropped_s": v["dropped_s"]} for k, v in proj.items() if v["dropped"]},  # refs8
+>              "header": hdr, "backstop_s": backstop, "backstop_divisor": 3, "check_after_s": 1800.0,  # refs7: the label (Part A: refs)

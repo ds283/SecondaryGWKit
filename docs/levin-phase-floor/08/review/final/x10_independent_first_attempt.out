@@ -1,0 +1,26 @@
+1e-7 group non-empty   h-1e-7-2-34839|g3          group n  2339 census  2339 passed True reader True lists_add True cap True span True checks 28 inside_eq True 3
+1e-7 group non-empty   h-1e-7-1-35302|g2          group n  1269 census  1269 passed True reader True lists_add True cap True span True checks 50 inside_eq True 3
+1e-7 group non-empty   h-1e-7-1-2120|g1           group n  2107 census  2107 passed True reader True lists_add True cap True span True checks 55 inside_eq True 3
+1e-7 group non-empty   h-1e-7-2-13663|g4          group n  1965 census  1965 passed True reader True lists_add True cap True span True checks 31 inside_eq True 3
+1e-7 group non-empty   h-1e-7-2-34564|g4          group n  1989 census  1989 passed True reader True lists_add True cap True span True checks 34 inside_eq True 3
+1e-7 J non-empty       h-1e-7-0-33603|a19         J     n     0 census     9 passed False reader False lists_add False cap True span True checks 1 inside_eq False [False, False]
+1e-7 J non-empty       h-1e-7-2-34874|a19         J     n     0 census     8 passed False reader False lists_add False cap True span True checks 1 inside_eq False [False, False]
+1e-7 Y non-empty       h-1e-7-0-33882|a16         Y     n    14 census    14 passed True reader True lists_add True cap True span True checks 1 inside_eq True [False, True]
+1e-7 Y non-empty       h-1e-7-3-35022|a20         Y     n     8 census     8 passed True reader True lists_add True cap True span True checks 1 inside_eq True [False, True]
+1e-7 analytic empty    h-1e-7-3-34134|a8          Y     n     0 census     0 passed True reader True lists_add True cap True span True checks 0 inside_eq True [False, True]
+1e-7 analytic empty    h-1e-7-1-35251|a15         J     n     0 census     0 passed True reader True lists_add True cap True span True checks 0 inside_eq True [False, False]
+1e-7 analytic empty    h-1e-7-2-34576|a11         J     n     0 census     0 passed True reader True lists_add True cap True span True checks 0 inside_eq True [False, False]
+1e-8 group non-empty   h-1e-8-2-14345|g3          group n  2001 census  2001 passed True reader True lists_add True cap True span True checks 39 inside_eq True 3
+1e-8 group non-empty   h-1e-8-0-12775|g0          group n  1097 census  1097 passed True reader True lists_add True cap True span True checks 0 inside_eq True 2
+1e-8 group non-empty   h-1e-8-2-34718|g1          group n  2253 census  2253 passed True reader True lists_add True cap True span True checks 58 inside_eq True 3
+1e-8 group non-empty   h-1e-8-0-2006|g0           group n  1311 census  1311 passed True reader True lists_add True cap True span True checks 0 inside_eq True 2
+1e-8 group non-empty   h-1e-8-0-35067|g4          group n  2311 census  2311 passed True reader True lists_add True cap True span True checks 55 inside_eq True 3
+1e-8 J non-empty       h-1e-8-0-14389|a15         J     n     0 census     3 passed False reader False lists_add False cap True span True checks 0 inside_eq False [False, False]
+1e-8 J non-empty       h-1e-8-3-34134|a17         J     n     0 census     1 passed False reader False lists_add False cap True span True checks 0 inside_eq False [False, False]
+1e-8 Y non-empty       h-1e-8-2-33338|a22         Y     n    12 census    12 passed True reader True lists_add True cap True span True checks 1 inside_eq True [False, True]
+1e-8 Y non-empty       h-1e-8-1-34604|a20         Y     n     8 census     8 passed True reader True lists_add True cap True span True checks 1 inside_eq True [False, True]
+1e-8 analytic empty    h-1e-8-1-20527|a0          J     n     0 census     0 passed True reader True lists_add True cap True span True checks 0 inside_eq True [False, False]
+1e-8 analytic empty    h-1e-8-2-1650|a14          Y     n     0 census     0 passed True reader True lists_add True cap True span True checks 0 inside_eq True [False, True]
+1e-8 analytic empty    h-1e-8-0-34041|a10         Y     n     0 census     0 passed True reader True lists_add True cap True span True checks 0 inside_eq True [False, True]
+strata sizes {'1e-7 group non-empty': 390, '1e-7 J non-empty': 369, '1e-7 Y non-empty': 394, '1e-7 analytic empty': 986, '1e-7 group empty': 0, '1e-8 group non-empty': 391, '1e-8 J non-empty': 369, '1e-8 Y non-empty': 394, '1e-8 analytic empty': 985, '1e-8 group empty': 0}
+summary {'n': 24, 'all_equal': False, 'all_inside_equal': False, 'by_stratum': {'1e-7 group non-empty': 5, '1e-7 J non-empty': 2, '1e-7 Y non-empty': 2, '1e-7 analytic empty': 3, '1e-8 group non-empty': 5, '1e-8 J non-empty': 2, '1e-8 Y non-empty': 2, '1e-8 analytic empty': 3}, 'n_empty': 10}

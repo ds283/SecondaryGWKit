@@ -1,0 +1,10 @@
+$ bash -c grep\ \"\^diff\ -ruN\"\ out/scripts_diff_at_stop2.txt\ \|\ sed\ \"s\|.\*/scripts/\|\|\"\ \|\ tr\ \"\\n\"\ \"\ \"\;\ echo\;\ shasum\ -a\ 256\ out/scripts_diff_at_stop2.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T16:04:09Z
+# ----
+ast_check_08.py census_projection_08.py compare_08.py hash_runs_08.py index_07d_08.py k0_descriptive_08.py knots_add.py launch_08.py launch_census_08.py prov.py run_census.py run_k0.py select_x0_units_08.py variant_loader.py worker.py write_predictions_08.py x0a_imports_08.py 
+bb7b05698fac0d2c4d31ce4126c911b26b58899542f0f2d225873cf059a9b8e5  out/scripts_diff_at_stop2.txt
+# ----
+# end 2026-12-02T16:04:09Z
+# exit 0

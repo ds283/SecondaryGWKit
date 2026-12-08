@@ -1,0 +1,9 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/protected_sine.py compare /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/protected_before.txt /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/protected_at_stop1.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:11:22Z
+# ----
+EQUAL: 62047 lines
+# ----
+# end 2026-12-04T10:11:22Z
+# exit 0

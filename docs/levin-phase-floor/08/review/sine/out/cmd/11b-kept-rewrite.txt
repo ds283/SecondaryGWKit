@@ -1,0 +1,16 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B -c $'\nimport hashlib, datetime, os\nfrom pathlib import Path\nS = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine")\nnow = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")\ndef sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()\nfiles = sorted(p for p in S.rglob("*") if p.is_file() and p.name not in ("KEPT_ON_MAC_STUDIO.txt", "COPY_BACK.txt"))\nkept = [p for p in files if p.stat().st_size > 2 * 1024 * 1024 or p.suffix == ".pkl"]\nback = [p for p in files if p not in kept]\n(S / "KEPT_ON_MAC_STUDIO.txt").write_text(f"# every pickle and file over 2 MB under var/levin-phase-floor-08/review/sine, kept on the Mac Studio (sha256  size  path), written {now} (rewrite of out/cmd/11, whose stat call failed)\\n" + "".join(f"{sha(p)}  {p.stat().st_size}  {p.relative_to(S)}\\n" for p in kept))\n(S / "COPY_BACK.txt").write_text(f"# every other file under var/levin-phase-floor-08/review/sine, to copy back (sha256  size  path), written {now}; log.md, issues.md and this list change after it is written\\n" + "".join(f"{sha(p)}  {p.stat().st_size}  {p.relative_to(S)}\\n" for p in back))\nprint((S / "KEPT_ON_MAC_STUDIO.txt").read_text()); print(len(back), "files to copy back")\n'
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:12:41Z
+# ----
+# every pickle and file over 2 MB under var/levin-phase-floor-08/review/sine, kept on the Mac Studio (sha256  size  path), written 2026-12-04T10:12:41Z (rewrite of out/cmd/11, whose stat call failed)
+eb39961a1c433071b8354e6b88be06de49ba64e0880d74769e1eec7f7fae4578  28079910  out/population/population_calls.json
+33acec4f1632c19133e0fb570b2dbf8f7960c1379935a3fc2be499541df8d660  3283117  out/population/population_leaves.npz
+72bed0e41f2be9286a515896277ebac2c29d7a619dfb69823807557f6a8e9f26  12292733  out/protected_at_stop1.txt
+72bed0e41f2be9286a515896277ebac2c29d7a619dfb69823807557f6a8e9f26  12292733  out/protected_before.txt
+395cb4c4f767faadb112e1802ec5e7ef91ef7f7b5b27023143a98d35f077c445  11093244  state/sample_sine_order.json
+
+28 files to copy back
+# ----
+# end 2026-12-04T10:12:41Z
+# exit 0

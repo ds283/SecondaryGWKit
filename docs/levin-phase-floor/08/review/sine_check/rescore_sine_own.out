@@ -1,0 +1,31 @@
+script 4a1bbb5fb22479bf84a344dbca6e7a8667c9a716aa371d6edcdf1e49553bb0cf
+leaf records 480 distinct ids 480
+problems 176 {'declared_resolution != D+term': 176} (D+term exact Fraction vs the float sum; see classify_probs.out)
+T0 1-4|10-20 {'scored': 48}
+T0 1-4|20-60 {'scored': 43, 'undecided': 5}
+T0 1-4|60-1e3 {'undecided': 138, 'scored': 6}
+T0 5-19|10-20 {'scored': 48}
+T0 5-19|20-60 {'scored': 48}
+T0 5-19|60-1e3 {'undecided': 130, 'scored': 14}
+T2 e08 {'1-4|10-20': {'bounded': 48}, '1-4|20-60': {'bounded': 43, 'undecided': 5}, '1-4|60-1e3': {'undecided': 138, 'bounded': 6}, '5-19|10-20': {'bounded': 48}, '5-19|20-60': {'bounded': 48}, '5-19|60-1e3': {'undecided': 130, 'bounded': 14}, 'all': {'bounded': 207, 'undecided': 273}} largest 0.22385880556691745 5-19|60-1e3#0029
+T2 e08+t {'1-4|10-20': {'bounded': 48}, '1-4|20-60': {'bounded': 43, 'undecided': 5}, '1-4|60-1e3': {'undecided': 138, 'bounded': 6}, '5-19|10-20': {'bounded': 48}, '5-19|20-60': {'bounded': 48}, '5-19|60-1e3': {'undecided': 130, 'bounded': 14}, 'all': {'bounded': 207, 'undecided': 273}} largest 0.192927503085375 5-19|60-1e3#0029
+T2 D+t {'1-4|10-20': {'bounded': 47, 'understates': 1}, '1-4|20-60': {'undecided': 8, 'bounded': 39, 'understates': 1}, '1-4|60-1e3': {'undecided': 142, 'understates': 2}, '5-19|10-20': {'bounded': 48}, '5-19|20-60': {'bounded': 45, 'undecided': 1, 'understates': 2}, '5-19|60-1e3': {'undecided': 131, 'bounded': 7, 'understates': 6}, 'all': {'bounded': 186, 'understates': 12, 'undecided': 282}} largest 9.160294466872477 1-4|60-1e3#0143
+KQ 1-4|10-20 {'Q closer': 28, 'K closer': 14, 'undecided': 6}
+KQ 1-4|20-60 {'undecided': 19, 'K closer': 11, 'Q closer': 18}
+KQ 1-4|60-1e3 {'undecided': 144}
+KQ 5-19|10-20 {'Q closer': 23, 'K closer': 22, 'undecided': 3}
+KQ 5-19|20-60 {'Q closer': 23, 'undecided': 9, 'K closer': 16}
+KQ 5-19|60-1e3 {'undecided': 134, 'Q closer': 9, 'K closer': 1}
+KQ all {'Q closer': 101, 'K closer': 64, 'undecided': 315}
+D+t understates 1-4|10-20#0040 h-1e-7-1-11272 #14 m 3 te/(D+t) 1.11 te/e08 0.00858 e08/(D+t) 129
+D+t understates 1-4|20-60#0003 h-1e-8-2-21680 #14 m 3 te/(D+t) 3.63 te/e08 0.101 e08/(D+t) 35.8
+D+t understates 1-4|60-1e3#0008 h-1e-7-1-35471 #18 m 4 te/(D+t) 3.23 te/e08 0.134 e08/(D+t) 24.1
+D+t understates 5-19|20-60#0010 h-1e-8-2-21860 #18 m 6 te/(D+t) 3.17 te/e08 0.0723 e08/(D+t) 43.8
+D+t understates 5-19|20-60#0044 h-1e-7-3-944 #18 m 6 te/(D+t) 3.51 te/e08 0.0663 e08/(D+t) 52.9
+D+t understates 5-19|60-1e3#0019 h-1e-8-3-1212 #16 m 6 te/(D+t) 1.43 te/e08 0.193 e08/(D+t) 7.43
+D+t understates 5-19|60-1e3#0027 h-1e-8-2-35063 #16 m 6 te/(D+t) 1.48 te/e08 0.0876 e08/(D+t) 16.9
+D+t understates 5-19|60-1e3#0029 h-1e-8-3-13806 #16 m 6 te/(D+t) 1.28 te/e08 0.224 e08/(D+t) 5.73
+D+t understates 1-4|60-1e3#0143 h-1e-8-1-11141 #16 m 3 te/(D+t) 9.16 te/e08 0.152 e08/(D+t) 60.3
+D+t understates 5-19|60-1e3#0049 h-1e-7-0-2240 #16 m 6 te/(D+t) 1.39 te/e08 0.211 e08/(D+t) 6.6
+D+t understates 5-19|60-1e3#0056 h-1e-8-2-38634 #16 m 6 te/(D+t) 1.37 te/e08 0.193 e08/(D+t) 7.08
+D+t understates 5-19|60-1e3#0130 h-1e-8-1-11154 #16 m 6 te/(D+t) 2.67 te/e08 0.0475 e08/(D+t) 56.1

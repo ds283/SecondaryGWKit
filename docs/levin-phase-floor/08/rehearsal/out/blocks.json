@@ -1,0 +1,714 @@
+{
+ "header": [
+  "# prompt 08 r34: the four blocks at h, checked against R34, and each capture against R33's",
+  "# written 2026-12-02T14:56:23Z on mps026298.phys.susx.ac.uk",
+  "# script replay08_r34.py sha256 33f765c018837cf13bd3e4ef96af0a7d8ed19e1b747c0d7842000c91c54d85c0",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json sha256 fa554216f1869d7575bc079fa6b16d2036310e37fb66c84f1b0f3594209d6161",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/blocks1/blocks1-h/emit.jsonl sha256 9bf711e0c485ec6c99c220bdf479b75edcab800a6c8281b390f2f681847c7889",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/blocks2/blocks2-h/emit.jsonl sha256 a6338ac902c217724119a7c9c094123b9df44432efe27cd06eb7670feb97768a"
+ ],
+ "blocks": [
+  {
+   "key": [
+    316227.7660168379,
+    316227.7660168379,
+    316227.7660168379,
+    1329131612.3012946
+   ],
+   "block": "J4",
+   "tree": "h",
+   "store": "R34",
+   "uid": "h-1e-7-0-20285",
+   "store_record": {
+    "value": null,
+    "abserr": "0x1.64a597d1dd4e0p-66",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 6,
+    "stationary_points": 1,
+    "window_pieces": 5,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "pass1": {
+    "n_hits": 1,
+    "row_total_and_analytic_rad_equal": true,
+    "ray_initialized": false,
+    "index": 19,
+    "value": "-0x1.9017c8e4681e6p-30",
+    "abserr": "0x1.64a597d1dd4e0p-66",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 6,
+    "guard_07": {
+     "num_stationary_points": 1,
+     "num_window_pieces": 5,
+     "num_guarded_regions": 0,
+     "num_guard_at_depth_max": 0,
+     "x_span": [
+      {
+       "repr": "-11.21903213251917",
+       "hex": "-0x1.67024facbe2cdp+3"
+      },
+      {
+       "repr": "-7.9612526103732275",
+       "hex": "-0x1.fd8529ab2fd96p+2"
+      }
+     ],
+     "windows": [
+      {
+       "lo": {
+        "repr": "-11.21903213251917",
+        "hex": "-0x1.67024facbe2cdp+3"
+       },
+       "hi": {
+        "repr": "-8.642876223536229",
+        "hex": "-0x1.149271286ed9dp+3"
+       },
+       "n_cuts": 4,
+       "n_points": 1,
+       "iroff1_count": 0,
+       "stopped": false
+      }
+     ],
+     "unlocated_minima": 0,
+     "location_skipped_phases": [],
+     "points": [
+      {
+       "x": {
+        "repr": "-10.568646281054862",
+        "hex": "-0x1.523259af83ecdp+3"
+       },
+       "kind": "root",
+       "found_as": "root",
+       "phase": 0,
+       "theta_deriv": {
+        "repr": "0.0",
+        "hex": "0x0.0p+0"
+       },
+       "lambda": null,
+       "own_window": [
+        {
+         "repr": "-11.21903213251917",
+         "hex": "-0x1.67024facbe2cdp+3"
+        },
+        {
+         "repr": "-8.642876223536229",
+         "hex": "-0x1.149271286ed9dp+3"
+        }
+       ],
+       "window_pieces": 3
+      }
+     ]
+    }
+   },
+   "pass2": {
+    "n_hits": 1,
+    "row_total_and_analytic_rad_equal": true,
+    "ray_initialized": false,
+    "index": 19,
+    "value": "-0x1.9017c8e4681e6p-30",
+    "abserr": "0x1.64a597d1dd4e0p-66",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 6,
+    "guard_07": {
+     "num_stationary_points": 1,
+     "num_window_pieces": 5,
+     "num_guarded_regions": 0,
+     "num_guard_at_depth_max": 0,
+     "x_span": [
+      {
+       "repr": "-11.21903213251917",
+       "hex": "-0x1.67024facbe2cdp+3"
+      },
+      {
+       "repr": "-7.9612526103732275",
+       "hex": "-0x1.fd8529ab2fd96p+2"
+      }
+     ],
+     "windows": [
+      {
+       "lo": {
+        "repr": "-11.21903213251917",
+        "hex": "-0x1.67024facbe2cdp+3"
+       },
+       "hi": {
+        "repr": "-8.642876223536229",
+        "hex": "-0x1.149271286ed9dp+3"
+       },
+       "n_cuts": 4,
+       "n_points": 1,
+       "iroff1_count": 0,
+       "stopped": false
+      }
+     ],
+     "unlocated_minima": 0,
+     "location_skipped_phases": [],
+     "points": [
+      {
+       "x": {
+        "repr": "-10.568646281054862",
+        "hex": "-0x1.523259af83ecdp+3"
+       },
+       "kind": "root",
+       "found_as": "root",
+       "phase": 0,
+       "theta_deriv": {
+        "repr": "0.0",
+        "hex": "0x0.0p+0"
+       },
+       "lambda": null,
+       "own_window": [
+        {
+         "repr": "-11.21903213251917",
+         "hex": "-0x1.67024facbe2cdp+3"
+        },
+        {
+         "repr": "-8.642876223536229",
+         "hex": "-0x1.149271286ed9dp+3"
+        }
+       ],
+       "window_pieces": 3
+      }
+     ]
+    }
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/J4-h-0-20285.pkl",
+   "sha256": "dac395e69aaadadf83a04f79daf94140bd9ebc36bc5d5da3d38e7bf7314f9f09",
+   "bytes": 22005,
+   "r33_pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/J4-h-0-259.pkl",
+   "r33_sha256": "c8413051ba963c43d105ea850b18366a9027b79f1d714bc8e88fa8642595c269",
+   "capture_equals_r33": false,
+   "pass1_pass2_value_equal": true,
+   "reproduces_store": true
+  },
+  {
+   "key": [
+    316227.7660168379,
+    316227.7660168379,
+    316227.7660168379,
+    1329131612.3012946
+   ],
+   "block": "Y4",
+   "tree": "h",
+   "store": "R34",
+   "uid": "h-1e-7-0-20285",
+   "store_record": {
+    "value": null,
+    "abserr": "0x1.7b0e2604309afp-66",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 4,
+    "stationary_points": 1,
+    "window_pieces": 3,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "pass1": {
+    "n_hits": 1,
+    "row_total_and_analytic_rad_equal": true,
+    "ray_initialized": false,
+    "index": 20,
+    "value": "0x1.2018ed31b447cp-27",
+    "abserr": "0x1.7b0e2604309afp-66",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 4,
+    "guard_07": {
+     "num_stationary_points": 1,
+     "num_window_pieces": 3,
+     "num_guarded_regions": 0,
+     "num_guard_at_depth_max": 0,
+     "x_span": [
+      {
+       "repr": "-11.21903213251917",
+       "hex": "-0x1.67024facbe2cdp+3"
+      },
+      {
+       "repr": "-7.9612526103732275",
+       "hex": "-0x1.fd8529ab2fd96p+2"
+      }
+     ],
+     "windows": [
+      {
+       "lo": {
+        "repr": "-11.21903213251917",
+        "hex": "-0x1.67024facbe2cdp+3"
+       },
+       "hi": {
+        "repr": "-8.642876223536229",
+        "hex": "-0x1.149271286ed9dp+3"
+       },
+       "n_cuts": 4,
+       "n_points": 1,
+       "iroff1_count": 0,
+       "stopped": false
+      }
+     ],
+     "unlocated_minima": 0,
+     "location_skipped_phases": [],
+     "points": [
+      {
+       "x": {
+        "repr": "-10.568646281054862",
+        "hex": "-0x1.523259af83ecdp+3"
+       },
+       "kind": "root",
+       "found_as": "root",
+       "phase": 0,
+       "theta_deriv": {
+        "repr": "0.0",
+        "hex": "0x0.0p+0"
+       },
+       "lambda": null,
+       "own_window": [
+        {
+         "repr": "-11.21903213251917",
+         "hex": "-0x1.67024facbe2cdp+3"
+        },
+        {
+         "repr": "-8.642876223536229",
+         "hex": "-0x1.149271286ed9dp+3"
+        }
+       ],
+       "window_pieces": 3
+      }
+     ]
+    }
+   },
+   "pass2": {
+    "n_hits": 1,
+    "row_total_and_analytic_rad_equal": true,
+    "ray_initialized": false,
+    "index": 20,
+    "value": "0x1.2018ed31b447cp-27",
+    "abserr": "0x1.7b0e2604309afp-66",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 4,
+    "guard_07": {
+     "num_stationary_points": 1,
+     "num_window_pieces": 3,
+     "num_guarded_regions": 0,
+     "num_guard_at_depth_max": 0,
+     "x_span": [
+      {
+       "repr": "-11.21903213251917",
+       "hex": "-0x1.67024facbe2cdp+3"
+      },
+      {
+       "repr": "-7.9612526103732275",
+       "hex": "-0x1.fd8529ab2fd96p+2"
+      }
+     ],
+     "windows": [
+      {
+       "lo": {
+        "repr": "-11.21903213251917",
+        "hex": "-0x1.67024facbe2cdp+3"
+       },
+       "hi": {
+        "repr": "-8.642876223536229",
+        "hex": "-0x1.149271286ed9dp+3"
+       },
+       "n_cuts": 4,
+       "n_points": 1,
+       "iroff1_count": 0,
+       "stopped": false
+      }
+     ],
+     "unlocated_minima": 0,
+     "location_skipped_phases": [],
+     "points": [
+      {
+       "x": {
+        "repr": "-10.568646281054862",
+        "hex": "-0x1.523259af83ecdp+3"
+       },
+       "kind": "root",
+       "found_as": "root",
+       "phase": 0,
+       "theta_deriv": {
+        "repr": "0.0",
+        "hex": "0x0.0p+0"
+       },
+       "lambda": null,
+       "own_window": [
+        {
+         "repr": "-11.21903213251917",
+         "hex": "-0x1.67024facbe2cdp+3"
+        },
+        {
+         "repr": "-8.642876223536229",
+         "hex": "-0x1.149271286ed9dp+3"
+        }
+       ],
+       "window_pieces": 3
+      }
+     ]
+    }
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/Y4-h-0-20285.pkl",
+   "sha256": "bdb98d43674a549ad9ab9bb8f570f312a86619017ae75d18ed8a9813f423158a",
+   "bytes": 22406,
+   "r33_pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/Y4-h-0-259.pkl",
+   "r33_sha256": "24bcc2f13cd02a186002d709b7b7f0b2346f0bfd799cdcfc2d7546914c652af0",
+   "capture_equals_r33": false,
+   "pass1_pass2_value_equal": true,
+   "reproduces_store": true
+  },
+  {
+   "key": [
+    1000000.0,
+    1000000.0,
+    1000000.0,
+    4017630440.8276954
+   ],
+   "block": "J4",
+   "tree": "h",
+   "store": "R34",
+   "uid": "h-1e-7-1-288",
+   "store_record": {
+    "value": null,
+    "abserr": "0x1.0994e54628306p-68",
+    "converged": true,
+    "phase_limited": false,
+    "regions": 6,
+    "stationary_points": 1,
+    "window_pieces": 5,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "pass1": {
+    "n_hits": 1,
+    "row_total_and_analytic_rad_equal": true,
+    "ray_initialized": false,
+    "index": 19,
+    "value": "-0x1.e6f859d2f7c5ap-33",
+    "abserr": "0x1.0994e54628306p-68",
+    "converged": true,
+    "phase_limited": false,
+    "regions": 6,
+    "guard_07": {
+     "num_stationary_points": 1,
+     "num_window_pieces": 5,
+     "num_guarded_regions": 0,
+     "num_guard_at_depth_max": 0,
+     "x_span": [
+      {
+       "repr": "-12.370324679016193",
+       "hex": "-0x1.8bd9b32428d70p+3"
+      },
+      {
+       "repr": "-9.067418661762051",
+       "hex": "-0x1.22284b2e6d0f2p+3"
+      }
+     ],
+     "windows": [
+      {
+       "lo": {
+        "repr": "-12.370324679016193",
+        "hex": "-0x1.8bd9b32428d70p+3"
+       },
+       "hi": {
+        "repr": "-9.794168770033254",
+        "hex": "-0x1.3969d49fd9841p+3"
+       },
+       "n_cuts": 4,
+       "n_points": 1,
+       "iroff1_count": 1,
+       "stopped": false
+      }
+     ],
+     "unlocated_minima": 0,
+     "location_skipped_phases": [],
+     "points": [
+      {
+       "x": {
+        "repr": "-11.719938827551886",
+        "hex": "-0x1.7709bd26ee970p+3"
+       },
+       "kind": "root",
+       "found_as": "root",
+       "phase": 0,
+       "theta_deriv": {
+        "repr": "0.0",
+        "hex": "0x0.0p+0"
+       },
+       "lambda": null,
+       "own_window": [
+        {
+         "repr": "-12.370324679016193",
+         "hex": "-0x1.8bd9b32428d70p+3"
+        },
+        {
+         "repr": "-9.794168770033254",
+         "hex": "-0x1.3969d49fd9841p+3"
+        }
+       ],
+       "window_pieces": 3
+      }
+     ]
+    }
+   },
+   "pass2": {
+    "n_hits": 1,
+    "row_total_and_analytic_rad_equal": true,
+    "ray_initialized": false,
+    "index": 19,
+    "value": "-0x1.e6f859d2f7c5ap-33",
+    "abserr": "0x1.0994e54628306p-68",
+    "converged": true,
+    "phase_limited": false,
+    "regions": 6,
+    "guard_07": {
+     "num_stationary_points": 1,
+     "num_window_pieces": 5,
+     "num_guarded_regions": 0,
+     "num_guard_at_depth_max": 0,
+     "x_span": [
+      {
+       "repr": "-12.370324679016193",
+       "hex": "-0x1.8bd9b32428d70p+3"
+      },
+      {
+       "repr": "-9.067418661762051",
+       "hex": "-0x1.22284b2e6d0f2p+3"
+      }
+     ],
+     "windows": [
+      {
+       "lo": {
+        "repr": "-12.370324679016193",
+        "hex": "-0x1.8bd9b32428d70p+3"
+       },
+       "hi": {
+        "repr": "-9.794168770033254",
+        "hex": "-0x1.3969d49fd9841p+3"
+       },
+       "n_cuts": 4,
+       "n_points": 1,
+       "iroff1_count": 1,
+       "stopped": false
+      }
+     ],
+     "unlocated_minima": 0,
+     "location_skipped_phases": [],
+     "points": [
+      {
+       "x": {
+        "repr": "-11.719938827551886",
+        "hex": "-0x1.7709bd26ee970p+3"
+       },
+       "kind": "root",
+       "found_as": "root",
+       "phase": 0,
+       "theta_deriv": {
+        "repr": "0.0",
+        "hex": "0x0.0p+0"
+       },
+       "lambda": null,
+       "own_window": [
+        {
+         "repr": "-12.370324679016193",
+         "hex": "-0x1.8bd9b32428d70p+3"
+        },
+        {
+         "repr": "-9.794168770033254",
+         "hex": "-0x1.3969d49fd9841p+3"
+        }
+       ],
+       "window_pieces": 3
+      }
+     ]
+    }
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/J4-h-1-288.pkl",
+   "sha256": "64142800f4b842619effcc012d2e6a0e3fb42356b2aa9cf42cc965dbcf9cf324",
+   "bytes": 22003,
+   "r33_pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/J4-h-1-20026.pkl",
+   "r33_sha256": "df31600c5b5b338fad22a38794cfad62e0c73ad7bc55a31cb0fbc75e453b385d",
+   "capture_equals_r33": false,
+   "pass1_pass2_value_equal": true,
+   "reproduces_store": true
+  },
+  {
+   "key": [
+    1000000.0,
+    1000000.0,
+    1000000.0,
+    4017630440.8276954
+   ],
+   "block": "Y4",
+   "tree": "h",
+   "store": "R34",
+   "uid": "h-1e-7-1-288",
+   "store_record": {
+    "value": null,
+    "abserr": "0x1.0a3ecdaed167cp-68",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 10,
+    "stationary_points": 1,
+    "window_pieces": 9,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "pass1": {
+    "n_hits": 1,
+    "row_total_and_analytic_rad_equal": true,
+    "ray_initialized": false,
+    "index": 20,
+    "value": "0x1.9714e016a7980p-30",
+    "abserr": "0x1.0a3ecdaed167cp-68",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 10,
+    "guard_07": {
+     "num_stationary_points": 1,
+     "num_window_pieces": 9,
+     "num_guarded_regions": 0,
+     "num_guard_at_depth_max": 0,
+     "x_span": [
+      {
+       "repr": "-12.370324679016193",
+       "hex": "-0x1.8bd9b32428d70p+3"
+      },
+      {
+       "repr": "-9.067418661762051",
+       "hex": "-0x1.22284b2e6d0f2p+3"
+      }
+     ],
+     "windows": [
+      {
+       "lo": {
+        "repr": "-12.370324679016193",
+        "hex": "-0x1.8bd9b32428d70p+3"
+       },
+       "hi": {
+        "repr": "-9.794168770033254",
+        "hex": "-0x1.3969d49fd9841p+3"
+       },
+       "n_cuts": 4,
+       "n_points": 1,
+       "iroff1_count": 5,
+       "stopped": false
+      }
+     ],
+     "unlocated_minima": 0,
+     "location_skipped_phases": [],
+     "points": [
+      {
+       "x": {
+        "repr": "-11.719938827551886",
+        "hex": "-0x1.7709bd26ee970p+3"
+       },
+       "kind": "root",
+       "found_as": "root",
+       "phase": 0,
+       "theta_deriv": {
+        "repr": "0.0",
+        "hex": "0x0.0p+0"
+       },
+       "lambda": null,
+       "own_window": [
+        {
+         "repr": "-12.370324679016193",
+         "hex": "-0x1.8bd9b32428d70p+3"
+        },
+        {
+         "repr": "-9.794168770033254",
+         "hex": "-0x1.3969d49fd9841p+3"
+        }
+       ],
+       "window_pieces": 3
+      }
+     ]
+    }
+   },
+   "pass2": {
+    "n_hits": 1,
+    "row_total_and_analytic_rad_equal": true,
+    "ray_initialized": false,
+    "index": 20,
+    "value": "0x1.9714e016a7980p-30",
+    "abserr": "0x1.0a3ecdaed167cp-68",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 10,
+    "guard_07": {
+     "num_stationary_points": 1,
+     "num_window_pieces": 9,
+     "num_guarded_regions": 0,
+     "num_guard_at_depth_max": 0,
+     "x_span": [
+      {
+       "repr": "-12.370324679016193",
+       "hex": "-0x1.8bd9b32428d70p+3"
+      },
+      {
+       "repr": "-9.067418661762051",
+       "hex": "-0x1.22284b2e6d0f2p+3"
+      }
+     ],
+     "windows": [
+      {
+       "lo": {
+        "repr": "-12.370324679016193",
+        "hex": "-0x1.8bd9b32428d70p+3"
+       },
+       "hi": {
+        "repr": "-9.794168770033254",
+        "hex": "-0x1.3969d49fd9841p+3"
+       },
+       "n_cuts": 4,
+       "n_points": 1,
+       "iroff1_count": 5,
+       "stopped": false
+      }
+     ],
+     "unlocated_minima": 0,
+     "location_skipped_phases": [],
+     "points": [
+      {
+       "x": {
+        "repr": "-11.719938827551886",
+        "hex": "-0x1.7709bd26ee970p+3"
+       },
+       "kind": "root",
+       "found_as": "root",
+       "phase": 0,
+       "theta_deriv": {
+        "repr": "0.0",
+        "hex": "0x0.0p+0"
+       },
+       "lambda": null,
+       "own_window": [
+        {
+         "repr": "-12.370324679016193",
+         "hex": "-0x1.8bd9b32428d70p+3"
+        },
+        {
+         "repr": "-9.794168770033254",
+         "hex": "-0x1.3969d49fd9841p+3"
+        }
+       ],
+       "window_pieces": 3
+      }
+     ]
+    }
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/Y4-h-1-288.pkl",
+   "sha256": "12ba765f6400e612c83d59f33fe849cbd23ce5fa481741ca7852b4b1bc238e2c",
+   "bytes": 22404,
+   "r33_pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/state/inputs/Y4-h-1-20026.pkl",
+   "r33_sha256": "774e5b611eed630a0a91a7f43520b5402568c6541588e2fbcc5dab47eba8c5ad",
+   "capture_equals_r33": false,
+   "pass1_pass2_value_equal": true,
+   "reproduces_store": true
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "header": {
+  "title": "levin-phase-floor 07b Part A: piece references of r8-h-1e-7-0-34030-g1",
+  "written": "2026-12-04T13:15:17Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/leafref_refs8.py",
+  "script_sha256": "80159929913ea83e9596bc32b5be9a146acd255a020ca6cb5017f2091cbe9c53",
+  "tool": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/tools/filon_reference.py",
+  "tool_sha256": "d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be",
+  "spec": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/refs/specs/r8-h-1e-7-0-34030-g1.json",
+  "spec_sha256": "9cf3541feeea0f0f8b7f4e8739d3f96f406c00af61a4d324f971c4a2b2a28fd9",
+  "capture": {
+   "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C01/inputs_C01.pkl",
+   "offset": 1311803,
+   "length": 1332539,
+   "sha256": "71b0145331f98445add288df6d181a73d71ce78dcc2f7c312135319890059c4f",
+   "override": null
+  },
+  "workers": 2
+ },
+ "sid": "r8-h-1e-7-0-34030-g1",
+ "n_points": 2,
+ "n_production_edges": 307,
+ "n_edges": 307,
+ "n_tables": 3,
+ "split_ratio": 1.8,
+ "n_split_edges": 0,
+ "pieces": [
+  {
+   "lo": "0x1.78a11e65a7f80p+4",
+   "hi": "0x1.af89a649ba396p+4",
+   "n_segments": 306
+  }
+ ],
+ "readings": {
+  "1": {
+   "res": 1,
+   "wall_s": 25.837890708004124,
+   "n_jobs": 20,
+   "job_wall_s": [
+    3.864812250016257,
+    3.8345559999579564,
+    2.2303988330531865,
+    2.174032124923542,
+    2.2105720840627328,
+    2.1897120410576463,
+    2.204936958034523,
+    2.198181417072192,
+    2.6348997079767287,
+    2.6760958340018988,
+    2.1283252079738304,
+    2.2195617080433294,
+    2.2832855409942567,
+    2.3561222499702126,
+    2.0877333340467885,
+    2.0990326249739155,
+    2.3003560829674825,
+    2.2641400420106947,
+    2.065308249904774,
+    0.2732896660454571
+   ],
+   "pieces": [
+    {
+     "k": 0,
+     "value_30": "-2.01880492586438605416044827657e-28",
+     "imag_30": "1.00887178895434722330982975278e-28",
+     "fit_noise_var": 6.152233458191783e-85,
+     "jittered_minus_smooth": -2.4221503806214342e-42,
+     "direct_segments": 0,
+     "job_wall_s": 46.295351957087405
+    }
+   ]
+  },
+  "2": {
+   "res": 2,
+   "wall_s": 89.96706783398986,
+   "n_jobs": 20,
+   "job_wall_s": [
+    10.159733875072561,
+    10.146861499990337,
+    8.323557666968554,
+    8.232655875035562,
+    8.187776083010249,
+    8.229608500027098,
+    8.30338020902127,
+    8.310022209072486,
+    8.581291041104123,
+    8.65161329205148,
+    9.307232040911913,
+    9.400371124967933,
+    8.691698750015348,
+    8.857267332961783,
+    8.703586791991256,
+    8.760532374959439,
+    8.986884417012334,
+    9.268170583993196,
+    8.712512584053911,
+    1.123338166042231
+   ],
+   "pieces": [
+    {
+     "k": 0,
+     "value_30": "-2.01880492586438761351394809795e-28",
+     "imag_30": "1.00887178895434515382217747029e-28",
+     "fit_noise_var": 4.873758856130281e-85,
+     "jittered_minus_smooth": -3.149125850283017e-42,
+     "direct_segments": 0,
+     "job_wall_s": 168.93809441826306
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,5 @@
+# K0 at h: returned re-solved leaves by (value_kind code 0 own/1 quarters/2 knots, trusted -1 None/0/1, phase_limited)
+(0, -1, True) 543
+(1, 1, False) 3488
+(2, 1, False) 10177
+h-1e-8-0-34019 #1 k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=2.5249e+07, z in (1.6711e+10, 2.5249e+07), regime Gqr, group value -9.086393700593807e-25 abserr 9.086671129925017e-33 atol 8.002270114456525e-34 rtol 1e-08 ratio to request 1.0000305323916563 counts 34 24 408 untrusted 0 regions 113 depth 11

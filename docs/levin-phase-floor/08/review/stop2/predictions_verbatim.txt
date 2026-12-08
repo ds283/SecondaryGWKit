@@ -1,0 +1,9 @@
+script d3afadf32e8c79a86708dbd8cd9661315668dbcc9158ffbde929f4758213d12c
+input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/predictions.md aea9129059cfc61c42ab27561c6f8f40082be33eca073ade62efe7f1351e7850
+prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md lines 499-509: equal True (11 lines)
+prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md lines 746-772: equal True (27 lines)
+prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md lines 807-830: equal True (24 lines)
+prompts/levin-phase-floor/08-trust-blind-spot-and-g3-fact-finding.md lines 528-529: equal True (2 lines)
+prompts/levin-phase-floor/07d-six-pi-gate-and-cc-estimate.md lines 736-761: equal True (26 lines)
+prompts/levin-phase-floor/07d-six-pi-gate-and-cc-estimate.md lines 1162-1199: equal True (38 lines)
+blocks 6 of 6

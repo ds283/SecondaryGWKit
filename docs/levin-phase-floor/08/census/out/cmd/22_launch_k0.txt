@@ -1,0 +1,18 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/launch_08.py k0
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:26:56Z
+# ----
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/launch_08.py", line 555, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/launch_08.py", line 531, in main
+    run = runregistrykit.begin(
+        campaign="levin-phase-floor", prompt="08", slug=label,  # prompt 08: "08" purpose=PURPOSES[label], argv=argv, cwd=str(ROOT),  # prompt 07b; prompt 07d: "07d"
+        script=str(SCRIPT), unit="commands", expected_units=n, checkpoint=True, results=None, scope=SCOPES[label],
+        heartbeat_means=HEARTBEAT_MEANS)
+TypeError: begin() missing 1 required positional argument: 'purpose'
+# ----
+# end 2026-12-02T15:26:56Z
+# exit 1

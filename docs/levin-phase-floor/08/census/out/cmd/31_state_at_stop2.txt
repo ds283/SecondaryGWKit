@@ -1,0 +1,16 @@
+$ bash -c git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ --no-optional-locks\ rev-parse\ HEAD\;\ echo\ \"status\ --ignored\ lines:\ \$\(git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ --no-optional-locks\ status\ --short\ --ignored\ \|\ wc\ -l\)\"\;\ find\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ -name\ __pycache__\ -not\ -path\ \"\*/.git/\*\"\ \|\ wc\ -l\;\ git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ --no-optional-locks\ rev-parse\ HEAD\;\ echo\ \"main\ status\ lines:\ \$\(git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit\ --no-optional-locks\ status\ --short\ \|\ wc\ -l\)\"\;\ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python\ -B\ -m\ runregistrykit\ list\ \|\ tail\ -n\ 1\;\ ps\ -ef\ \|\ grep\ -c\ \"\[w\]orker.py\"\;\ df\ -h\ /Users/ds283\ \|\ tail\ -1
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T16:04:08Z
+# ----
+2fe8c438e754b73642c482762c6b0c369f0c2a59
+status --ignored lines: 0
+0
+28ebaf0743e0555fb2c4512ce714884005a60eff
+main status lines: 0
+132 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 132 finished; 0 with no host recorded.
+0
+/dev/disk3s3s1  927G  841G   86G  91% /
+# ----
+# end 2026-12-02T16:04:09Z
+# exit 0

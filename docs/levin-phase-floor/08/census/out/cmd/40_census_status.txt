@@ -1,0 +1,46 @@
+$ bash -c cat\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/status.json\;\ echo\;\ tail\ -n\ 8\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/stdout.log\;\ echo\ stderr\ bytes\ \$\(wc\ -c\ \<\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/stderr.log\)\;\ ls\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219\ \|\ wc\ -l\;\ ls\ -la\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl\;\ grep\ -c\ \'\'\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl\;\ head\ -c\ 400\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/manifest.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:31:26Z
+# ----
+{
+  "exit_code": 0,
+  "heartbeat": "2026-12-04T08:48:59+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 30688,
+  "stage": "18560 units recorded; last h-1e-8-3-39148 done",
+  "state": "done",
+  "units_done": 18560,
+  "units_total": 18560
+}
+
+# worker 1e-8-k0_101 exit 0
+# worker 1e-8-k2_2 exit 0
+# worker 1e-8-k1_102 exit 0
+# worker 1e-8-k3_1 exit 0
+# worker 1e-8-k3_201 exit 0
+# over budget in the two sets: 0 []
+
+== run ends: 18560 of 18560 units recorded; units in error 0; problems []
+stderr bytes 0
+150
+-rw-r--r-- 1 ds283 staff 3775913334 Dec  4 08:48 /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl
+18560
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/run_census.py",
+    "--run-dir",
+    "<run dir>",
+    "--projection-s",
+    "132046.0"
+  ],
+  "campaign": "levin-phase-floor",
+  "checkpoint": "var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl",
+  "cre# ----
+# end 2026-12-04T09:31:27Z
+# exit 0

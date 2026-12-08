@@ -1,0 +1,10 @@
+$ bash -c R=/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219\;\ cd\ \$R/..\ \&\&\ find\ levin-phase-floor-08-census-20261202T184219\ -type\ f\ \|\ LC_ALL=C\ sort\ \|\ while\ read\ f\;\ do\ echo\ \"\$\(shasum\ -a\ 256\ \"\$f\"\ \|\ cut\ -c1-64\)\ \ \$\(stat\ -c\ %s\ \"\$f\"\)\ \ \$f\"\;\ done\ \>\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/out/census_run_files.sha256\;\ wc\ -l\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/out/census_run_files.sha256\;\ grep\ checkpoint.jsonl\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/out/census_run_files.sha256
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:32:07Z
+# ----
+150 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/out/census_run_files.sha256
+8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22  3775913334  levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl
+# ----
+# end 2026-12-04T09:33:00Z
+# exit 0

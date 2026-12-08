@@ -1,0 +1,48 @@
+$ bash state/parent_module.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:12:41Z
+# ----
+== state/variants/levin_quadrature_parent.py (git show d4056584:AdaptiveLevin/levin_quadrature.py)
+-r--r--r-- 1 ds283 staff 372314 Dec  2 15:12 state/variants/levin_quadrature_parent.py
+90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  state/variants/levin_quadrature_parent.py
+-- git show d4056584 / 2e6fee05 / 80804e75, sha256
+d4056584 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  -
+2e6fee05 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  -
+80804e75 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  -
+-- blob ids: the tree entries, and the file's (git hash-object, no -w)
+d4056584 99b01b55e922989ae195c85b555d05387875f7bd
+2e6fee05 99b01b55e922989ae195c85b555d05387875f7bd
+80804e75 99b01b55e922989ae195c85b555d05387875f7bd
+file 99b01b55e922989ae195c85b555d05387875f7bd
+-- cmp with git show 2e6fee05 (byte-identical: no output, rc 0)
+rc 0
+-- cmp with the tree's file (expected to differ)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/AdaptiveLevin/levin_quadrature.py state/variants/levin_quadrature_parent.py differ: char 38612, line 541
+rc 1
+== state/variants/QuadSourceIntegral_parent.py (git show d4056584:ComputeTargets/QuadSourceIntegral.py)
+-r--r--r-- 1 ds283 staff 92805 Dec  2 15:12 state/variants/QuadSourceIntegral_parent.py
+33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  state/variants/QuadSourceIntegral_parent.py
+-- git show d4056584 / 2e6fee05 / 80804e75, sha256
+d4056584 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  -
+2e6fee05 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  -
+80804e75 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  -
+-- blob ids: the tree entries, and the file's (git hash-object, no -w)
+d4056584 f5b6500a3e0d86c17cb3b16844c3b2e4a759b40f
+2e6fee05 f5b6500a3e0d86c17cb3b16844c3b2e4a759b40f
+80804e75 f5b6500a3e0d86c17cb3b16844c3b2e4a759b40f
+file f5b6500a3e0d86c17cb3b16844c3b2e4a759b40f
+-- cmp with git show 2e6fee05 (byte-identical: no output, rc 0)
+rc 0
+-- cmp with the tree's file (expected to differ)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/ComputeTargets/QuadSourceIntegral.py state/variants/QuadSourceIntegral_parent.py differ: char 142, line 5
+rc 1
+== 07d's census workers' module (07d's census log: 90e2cd3a...)
+worker_1e-7-k0_101_hello.json
+worker_1e-7-k0_202_hello.json
+"levin_quadrature_sha256": "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd"
+== 07d's census workers' QuadSourceIntegral.py file (as their hello records it)
+"ComputeTargets.QuadSourceIntegral": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/ComputeTargets/QuadSourceIntegral.py"
+# ----
+# end 2026-12-02T15:12:41Z
+# exit 0

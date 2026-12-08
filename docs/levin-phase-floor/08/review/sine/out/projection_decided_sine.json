@@ -1,0 +1,127 @@
+{
+ "header": {
+  "written": "2026-12-07T00:58:51Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/cost_decided_sine.py",
+  "script_sha256": "f6df844ff83a97859e228bcfa27c08b82693c079451c77ada54ed3a9dbdd2fb6",
+  "tree_head": "2fe8c438e754b73642c482762c6b0c369f0c2a59",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/projection_sine.json": "c7cf5348c15818feb7cd8141d903244987dcadd981eda2887a8812fad631d1f0"
+  },
+  "inputs_named": {}
+ },
+ "smoke_rate": 6283.202468194694,
+ "capture_s": 3584.0,
+ "check_s": 2237.8117406922393,
+ "strata": {
+  "1-4|10-20": {
+   "population": 1000,
+   "partA_share": 1.0,
+   "rate": 6283.202468194694,
+   "main_mean_s": 3.1272300650695493,
+   "E": {
+    "draws": 48,
+    "leaf_s": 5790.318731253501,
+    "ref48_s": 5640.211688130163
+   },
+   "W": {
+    "draws": 400,
+    "leaf_s": 46071.40917879032,
+    "ref48_s": 44820.517152762506
+   }
+  },
+  "1-4|20-60": {
+   "population": 426,
+   "partA_share": 0.9166666666666666,
+   "rate": 6283.202468194694,
+   "main_mean_s": 3.6066023375775935,
+   "E": {
+    "draws": 48,
+    "leaf_s": 5785.948931944906,
+    "ref48_s": 5612.832019741181
+   },
+   "W": {
+    "draws": 400,
+    "leaf_s": 48699.94857441288,
+    "ref48_s": 47257.30763938185
+   }
+  },
+  "1-4|60-1e3": {
+   "population": 7018,
+   "partA_share": 0.034722222222222224,
+   "rate": 6283.202468194694,
+   "main_mean_s": 1.3261028263667767,
+   "E": {
+    "draws": 144,
+    "leaf_s": 14346.247364100185,
+    "ref48_s": 14155.28855710337
+   },
+   "W": {
+    "draws": 400,
+    "leaf_s": 39628.60759001211,
+    "ref48_s": 39098.1664594654
+   }
+  },
+  "5-19|10-20": {
+   "population": 1310,
+   "partA_share": 1.0,
+   "rate": 6283.202468194694,
+   "main_mean_s": 4.516778803891309,
+   "E": {
+    "draws": 48,
+    "leaf_s": 11606.747432403034,
+    "ref48_s": 11389.94204981625
+   },
+   "W": {
+    "draws": 400,
+    "leaf_s": 97087.9575152117,
+    "ref48_s": 95281.24599365517
+   }
+  },
+  "5-19|20-60": {
+   "population": 1961,
+   "partA_share": 1.0,
+   "rate": 6283.202468194694,
+   "main_mean_s": 4.455217876762617,
+   "E": {
+    "draws": 48,
+    "leaf_s": 10837.161793009378,
+    "ref48_s": 10623.311334924772
+   },
+   "W": {
+    "draws": 400,
+    "leaf_s": 92408.78951823339,
+    "ref48_s": 90626.70236752834
+   }
+  },
+  "5-19|60-1e3": {
+   "population": 2186,
+   "partA_share": 0.0763888888888889,
+   "rate": 6283.202468194694,
+   "main_mean_s": 2.3025650418906785,
+   "E": {
+    "draws": 144,
+    "leaf_s": 27629.098749846686,
+    "ref48_s": 27297.529383814428
+   },
+   "W": {
+    "draws": 400,
+    "leaf_s": 76160.35474967708,
+    "ref48_s": 75239.32873292081
+   }
+  }
+ },
+ "E": {
+  "summed_s": 81817.33474324993,
+  "six_processes_s": 13636.222457208321,
+  "one_process_s": 81817.33474324993
+ },
+ "W": {
+  "summed_s": 405878.87886702974,
+  "six_processes_s": 67646.47981117162,
+  "one_process_s": 405878.87886702974
+ }
+}

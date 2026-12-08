@@ -1,0 +1,17 @@
+$ bash -c git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ status\ --short\ --ignored\ \|\ wc\ -l\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ rev-parse\ HEAD\;\ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python\ -B\ -m\ runregistrykit\ list\ \|\ grep\ -E\ \'running\|stale\'\ \|\ cut\ -c1-120\;\ pgrep\ -fl\ raylet\ \|\ head\ -3\;\ echo\ done
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T11:24:05Z
+# ----
+0
+2fe8c438e754b73642c482762c6b0c369f0c2a59
+   levin-phase-floor-07d-capture-calls-20261122T091357        done            1/1  15d 02h  levin-phase-floor prompt 07d
+   levin-phase-floor-07c-refs2-20261118T235323                done        123/123  18d 11h  levin-phase-floor prompt 07c
+   levin-phase-floor-07c-refs-20261118T112553                 killed        0/123  18d 23h  levin-phase-floor prompt 07c
+   levin-phase-floor-07c-capture-r5-20261118T105127           done            1/1  19d 00h  levin-phase-floor prompt 07c
+   levin-phase-floor-07c-capture-chase-20261118T101845        done            1/1  19d 01h  levin-phase-floor prompt 07c
+   levin-phase-floor-06h-phase-20261101T033514                done          84/84  36d 07h  levin-phase-floor prompt 06h
+done
+# ----
+# end 2026-12-07T11:24:05Z
+# exit 0

@@ -4484,3 +4484,159 @@ The board's Decisions **07d Part C**:
   gain their newly unconverged calls;
 - `[07d-v4-cannot-reference-high-v-levin-leaves]` opens, not assigned;
 - R29–R33 are kept, with 07a's, 07b's, 07c's and 07d's census run directories and A3 v2's scratch copy.
+
+## 8. The trust check's blind spot (prompt 08, Parts A to C)
+
+*Prompt 08: Part A's measurement on the Mac Studio at 07d's code (`2e6fee05`), 2026-11-30 to 2026-12-01; Part A″, a
+hybrid scored with every analytic component's knots, 2026-12-01; the code on the laptop (`51ed6f69`, variant VKDH5);
+R34 and the census on the Mac Studio, 2026-12-02 to 2026-12-04, through an orchestrator session there, from the
+worktree `SecondaryGWKit-lpf08-2fe8c43` at Part C's dispatch SHA `2fe8c438`; then, on the user's word, references for
+the 55 calls that moved past the sum of the two codes' abserrs (refs8, 2026-12-04) and K and Q measured on the f[1]
+leaves of the three-Bessel Y calls (2026-12-07). Part D, the fact-finding for G3, follows. The records are under
+[`08/`](08/). What stays on the Mac Studio is in [`08/KEPT_ON_MAC_STUDIO.md`](08/KEPT_ON_MAC_STUDIO.md).*
+
+**On the name "sine component."** `adaptive_levin_sincos` integrates $f_0 \sin\theta + f_1 \cos\theta$. The prompt and
+its issues call the three-Bessel calls whose amplitudes are on `f[1]` (the Y calls, `f[0]` the constant 0) the "sine
+component"; that component multiplies $\cos\theta$. The issue identifiers keep the name; the text here says f[1].
+
+### 8.1 Parts A and A″ and the code
+
+**Part A** ([`08/measurement/`](08/measurement/)) replayed its calls at 07d's code, every one reproducing 07d's census.
+- **B-C, the count:** 2,021,782 trusted Levin leaves in 211,579 calls of 07d's census; group leaves over 60+ table knots
+  69,829 / 71,632 (`1e-7` / `1e-8`).
+- **B-M, the mechanism:** of 1,414 scored sample leaves, 86 understate, concentrated over 60+ knots at $V/\pi$
+  60–$10^3$; on all 86 $V_P$, the halves and $Q$ share a sign. Order barely helps ($2N$ leaves 0.19 of the error); the
+  leaf re-solved on its knot intervals, $K$, leaves $8.3\times10^{-5}$. The collocation does not resolve the amplitude
+  tables' piecewise structure.
+- **The variants** on 493 scored referenced calls: 07d's code 480 honest / 12 dishonest / 1 unconverged; the knot
+  variants 492 / 0 / 1.
+
+**Part A″** ([`08/measurement-add/`](08/measurement-add/)): $K$ is less accurate than $Q$ on few-knot leaves, so hybrids
+returning $K$ only at $T$ or more knots were scored, with every analytic component's knots (`f[1]` read on the Y calls).
+Every code is 492 / 0 / 1. Against the reference, VKDH5 ($T = 5$) is closer than VKD on 247 calls and farther on 90,
+closer than VKDH20 on 162 and farther on 99, and more than 10× farther than the better of VKD and VKDV on 13 calls, the
+fewest. The user chose VKDH5.
+
+**The code** ([`logs/08-trust-blind-spot-and-g3-fact-finding.md`](../../prompts/levin-phase-floor/logs/08-trust-blind-spot-and-g3-fact-finding.md),
+[`08/code/`](08/code/)): in `AdaptiveLevin/levin_quadrature.py`, with `knots` given, a trusted Levin leaf over at least
+one knot is re-solved as $K$ on its knot intervals, declares $D + |K-Q|$, and returns $K$ at five or more knots, $Q$
+otherwise (negated on a reversed span, on the user's ruling); the result gains `num_knot_checks`, `num_knot_values`,
+`num_knot_solves` and `knots_supplied`. `ComputeTargets/QuadSourceIntegral.py` supplies every call's knots from the
+objects it holds, equal to the readers'.
+- Equal to VKDH5 bit for bit, counts included, on 15 driver calls and the six review calls of §9.3.5, every leaf
+  included. 15 new tests; breakages (i)–(viii) caught. The seven roots 163, 784, 39, 156, 280, 127 and 64.
+- **The LiouvilleGreen draws:** 4,320 of 4,320 calls bit-identical to the parent; none is given knots.
+
+### 8.2 Rehearsal R34 against R33 (prompt 08 §5, Mac Studio, 2026-12-02)
+
+Records: [`08/rehearsal/`](08/rehearsal/). Log: [`08/rehearsal/log.md`](08/rehearsal/log.md).
+- **The tree:** `SecondaryGWKit-lpf08-2fe8c43`, detached at `2fe8c438`, whose code is `51ed6f69`, parent `d4056584`.
+  **S0′ holds:** `git diff --stat 2e6fee05 d4056584` lists `CLAUDE.md` alone, so R33 is the parent.
+- **The run:** `levin-phase-floor-08-r34-08-20261202T103054`, launched with R33's command line, the names changed.
+  Fingerprint `1b332ffa…`. The lock was held through the replay and the readers and released at 15:04:10Z.
+- **R34 against R33:** outside `QuadSourceIntegral` 360,462 value-table rows identical, 0 unclassified differences.
+  Inside it 536 of 864 rows moved, each with a call with a knot check, and none moved without one; `total_converged`
+  864 → 864; no record's `converged` flipped. The stage took 2.07× R33's.
+- **S3 holds,** scored exactly: 0 violations in 864 rows, the largest 0.0447; 21 rows declare less, none fails.
+- **S1** 12 of 12 located and honest, worst 0.0477; **S2** $5.66\times10^{-5}$ and $1.57\times10^{-4}$; **S4** 4 of 4
+  located, guarding nothing, honest at $2.2\times10^{-5}$–$4.7\times10^{-4}$.
+- **The replay** reproduces R34 on 13,177 of 13,177 Levin records and 864 of 864 row totals, with the knot counts. The
+  six readers exit 0 and leave R34 unchanged.
+
+### 8.3 The census: 07d's census re-run at the code (prompt 08 §6)
+
+This ran on the Mac Studio, 2026-12-02 to 2026-12-04, by Part C's census agent, from the same tree, Ray-free, with no
+lock and no store built, on 06's certified scratch copy of A3 v2. The log is [`08/census/log.md`](08/census/log.md).
+
+**Gate X0:** the parent's code is 07d's; 100 of 100 K0 units (2,110 calls) bit-identical to 07d's census at the parent,
+the knot counts absent; the instrument changes nothing (`h-1e-8-0-33853`, where the fix acts, and `h-1e-8-1-14543`, the
+K0 unit with the most untouched calls: the user's reading); the code is deterministic. **The projection:** 132,046 s
+central, 148,666 s at the highest margin, within 48 h. **The predictions:** `state/predictions.md` (`aea91290…`),
+written before the census, its quoted blocks equal to the prompt's.
+
+**The census:** `levin-phase-floor-08-census-20261202T184219`, checkpoint `8817b441…`, 18,560 of 18,560 units in
+137,200 s (1.039 of the central projection, 1.73× 07d's), none over budget or in error. It is Part D's "before".
+
+| | Verdict | Numbers |
+|---|---|---|
+| X10 | holds | 289,482 calls each given the readers' knot list, by hex; 0 given none; 0 reversed spans |
+| X1 | holds | 194,859 untouched calls equal 07d's in hex value, abserr, `converged`, `num_regions` and maximum depth; 5,242 untouched rows equal in both totals |
+| X8 | holds | 4,293 replay records over 4,278 census calls equal VKDH5's, counts and list SHA-256 included; `R:r31` set aside |
+| X2, X3, X5 | hold | 0 Levin leaves with a sign change; 0 violations, 784 skipped phases, all `zero_rate`; 0 gated-solve faults, 16,340 forced partitions |
+| X4 | holds, as §9.3.4 predicted | 930 scorings on 508 calls, 0 converged and dishonest; R2-28 0.000132 and 0.000133 (07d 1.10); Part A″'s 493: 492 honest, 1 unconverged (07d 480 / 12 / 1); largest converged ratio 0.888 |
+| X6 | holds | 24 of 24 converged and honest against $S_{10}$, at most 0.00137 (07d up to 0.964) |
+| X7 | holds | $r_g \le 1$ on all 2,484 pairs, the largest 0.110 |
+| X9 | holds | 1,520,517 returned trusted Levin leaves over a knot, each re-solved and declaring $D + \|K-Q\|$ with its value kind |
+| `converged` changes, none predicted | fails, descriptively | 7 group calls at `1e-8` newly unconverged at 1.00003–1.0047 of their request; 3 newly converged |
+
+**Descriptive:**
+- **Where the fix acts:** group calls 28,140 / 28,019 of 37,325; J calls 9,663 / 9,667 and Y calls 9,566 / 9,568 of
+  53,708 each; about 20 million knot-interval solves per rtol on group calls.
+- **abserr:** acted group calls median 1.006× 07d's, from 0.235 to 22.5; 35,801 of 38,464 acted analytic calls
+  bit-identical.
+- **Values:** 55 group calls moved past the sum of the two codes' abserrs, all converged at both (§8.5).
+- **Cost:** regions 1.0011× 07d's; unit wall 2.085×.
+
+### 8.4 The review
+
+**The Mac Studio orchestrator** held the agents at planned stops 1, 2 and 3, checked each with readers of its own, and
+reviewed Part C in the note's §C.2 checks, **all passing** ([`08/review/review.md`](08/review/review.md)):
+- scope: the 4,458 recorded inputs (R33's store, 07d's census and K0 run directories, the scratch copy and VKDH5's
+  4,294 replay records) and 61,913 further protected files unchanged by hash before dispatch, at stops 2 and 3 and at
+  the end; the worktree clean with `--ignored`;
+- S3 exactly, S1, S2 and S4 by its own readers;
+- X0 by its own runs (two parent units equal 07d's census; `h-1e-8-0-34019` twice identical and equal to the agent's);
+- X1–X10 re-scored from its own index and extract of the checkpoint by an independent review reader, and X10 by an
+  independent draw of 24 calls re-read from captured integrands: every verdict and figure equal to the agents';
+- the records: every agent's deviations, each classified and accepted.
+
+### 8.5 The 55 calls (refs8) and the f[1] leaves
+
+**refs8** ([`08/review/refs8/`](08/review/refs8/); `levin-phase-floor-08-refs8-20261204T103124`, 3 h 11 m, Ray-free):
+55 captures at the code, each equal to 08's census; split FCC at r1 and r2 on all, QAWO where projected within 30
+minutes; the reference split FCC at r2, its spread at most $7.5\times10^{-5}$ of each move. The agent's scorer and the
+orchestrator's own ([`08/review/refs8_check/`](08/review/refs8_check/)) agree: **07d understates on all 55** (1.676 to
+22.38 times its abserr, median 3.08), **08 is honest on all 55** (at most 0.00293). Five are refs7's; 50 are 07d
+understatements on converged census calls not referenced before.
+
+**The f[1] leaves** ([`08/review/sine/`](08/review/sine/); `levin-phase-floor-08-sine-run-20261207T092949`, 1 h 46 m,
+Ray-free): Part A's leaf measurement on 480 trusted Levin leaves of the Y calls, drawn with a seed written first, every
+capture and re-formed $K$, $Q$ and $m$ equal to the census; all settled, 207 scored. The orchestrator's own re-score
+([`08/review/sine_check/`](08/review/sine_check/)) equals every cell.
+- **Against the leaf's declaration** ($e'_{08}$, its `budget_err`): 207 bounded, 0 understate, the largest 0.224.
+- **Against $D + |K-Q|$ alone:** 12 understate, 1.11–9.16, each bounded by `budget_err`'s other terms.
+- **$K$ against $Q$:** at 5–19 knots, where $K$ is returned, $K$ is closer on 39 leaves and $Q$ on 55; at 1–4 knots 25
+  and 46. On Part A's group and f[0] leaves at 5–19 knots $K$ was closer more often.
+
+### 8.6 The laptop's re-checks (2026-12-08)
+
+By the laptop orchestrator, from the copied records, against committed records the agents did not write
+([`08/laptop_rechecks/`](08/laptop_rechecks/)):
+- **The copy.** An inventory of every file of Part C's records and run directories was taken on the Mac Studio and
+  classified against the agents' kept lists before anything was copied: 1,749 records and 15 run files, all matching
+  the Mac Studio's SHA-256 on the laptop after the copy and after placing (`copy_back.sha256`); 914 files git already
+  holds, listed; the rehearsal's three directories kept whole, listed file by file.
+- **X4** on R2-28 at 0.000132010633471213, equal to §9.3.5's value and abserr, and on (Rb) `h-1e-7-2-21710` #3 at
+  $6.3558\times10^{-5}$, from census records read from the checkpoint (`ck_lines.jsonl`, `525d9410…`, kept on the laptop)
+  against Part A's committed references, each equal to the agent's (`recheck_x4x6.out`).
+- **X6** on `b-1e-7-0-35070` #4 and `b-1e-7-3-38538` #3 against 06b's committed $S_{10}$, equal to the agent's.
+- **Two rehearsal rows,** read from R33's and R34's stores with `immutable=1` (`rows_read.out`): the untouched row
+  $(3.16\times10^5, 10^5, 3.16\times10^5)$, $z = 1.75\times10^9$, equal in hex in both stores and both committed
+  tables; the most-moved row $(10^6, 10^5, 10^6)$, $z = 47846.4$, its three ratios (0.0920, 0.0868, 0.0447) recomputed
+  exactly (`recheck_rows.out`).
+
+### 8.7 The user's rulings
+
+The board's Decisions **08 Part A stop** to **08 Part C**:
+- the fix is VKDH5, with $K$'s own error not added, knots on every analytic component, $K$ negated on a reversed span,
+  and X10 added;
+- at stop 1 *"Yes, please continue"*; at stop 2 *"Yes, please accept these readings and launch the census"*; at stop 3
+  *"Yes, please go ahead with your proposed six steps"*; on the f[1] measurement *"Yes, please send those answers, as you
+  recommend. Fix the naming error at the records commit."*; after the review *"Yes, accept both and start the
+  copy-back"*; on the issues *"Yes, go ahead with the issue rulings as recommended"*;
+- `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`, `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]` and
+  `[08-addendum-k-unmeasured-on-sine-component-leaves]` close;
+- `[08-k-loses-to-q-on-three-bessel-cos-component-leaves]`, `[08-analytic-knot-redeclaration-leaves-abserr-unchanged]`,
+  `[08-knot-redeclared-leaves-outside-x9]` and `[08-quadsource-knots-read-through-private-attributes]` open;
+  `[07d-knot-readers-miss-the-three-bessel-sine-component]` narrows;
+- R29–R34 are kept, with the census run directories of 07a–08 and A3 v2's scratch copy, for Part D.

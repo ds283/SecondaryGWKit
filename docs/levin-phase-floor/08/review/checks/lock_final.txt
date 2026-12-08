@@ -1,0 +1,5 @@
+usage: python -m raypoolkit.rehearsal_lock [-h]
+                                           {acquire,set-pid,release,status,ray-processes} ...
+python -m raypoolkit.rehearsal_lock: error: unrecognized arguments: --project SecondaryGWKit
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes of /tmp/ray-sgk: none

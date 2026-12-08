@@ -1,0 +1,63 @@
+s1_score_r34.py tag shifts 49
+  11: R = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal")  # prompt 08 r34
+  12: R33_S1 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/s1_scores.json")  # prompt 08 r34: R33's, read only
+  14: import replay08_r34 as RP  # noqa: E402  prompt 08 r34
+  28: for f in sorted(RP.STORES["h"].parent.glob("levin-phase-floor-08-r34*.sqlite")):  # prompt 08 r34
+  32: print(f"# input {R33_S1} sha256 {sha256(R33_S1)}")  # prompt 07b r31
+  33: r33 = {r_["wid"]: r_ for r_ in json.loads(R33_S1.read_text())["rows"]}  # prompt 07b r31: its v29/abserr29 hold R33's numbers
+  74: "v34": c["value"]["hex"], "abserr34": c["abserr"]["hex"], "converged34": c["converged"],  # prompt 07b r31: names
+  75: "regions34": c["num_regions"], "max_depth34": c["max_depth"], "store_value34": sv, "store_abserr34": se,
+  78: "cc_07d": c.get("cc_07d"),  # prompt 07d r33
+  79: "knot_08": c.get("knot_08"),  # prompt 08 r34
+  80: "R33": {k_: r33[w["wid"]][k_] for k_ in ("v33", "abserr33", "regions33", "ratio_v33")},  # prompt 08 r34: R33's keys in 07d's s1_scores.json
+  81: "equal_to_R33": (c["value"]["hex"], c["abserr"]["hex"]) == (r33[w["wid"]]["v33"], r33[w["wid"]]["abserr33"]),  # prompt 07b r31
+  83: "ratio_v34": mp.nstr(ratio, 6), "honest": honest,
+  89: f"; v34 {row['v34']} abserr34 {row['abserr34']} ref {w['ref_hex']} ({w['ref_30']}); "
+  90: f"|v34 - ref|/abserr34 {row['ratio_v34']} ({'honest' if honest else 'NOT honest'}); converged {c['converged']}, "
+  92: f"R33: {row['R33']['ratio_v33']} (regions {row['R33']['regions33']}), equal to R33 {row['equal_to_R33']}; "
+  94: worst = max(out, key=lambda r: float(r["ratio_v34"]))
+  96: f"{sum(r['honest'] for r in out)} of 12 honest; largest |v34 - ref|/abserr34 {worst['ratio_v34']} ({worst['wid']}); "
+  97: f"converged {sum(r['converged34'] for r in out)} of 12; equal to R33 {sum(r['equal_to_R33'] for r in out)} of 12")  # prompt 07b r31
+s2_score_r34.py tag shifts 37
+  11: Z = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal")  # prompt 08 r34
+  12: Z33 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal")  # prompt 08 r34: R33's s2_scores.json, for R33's call
+  14: import replay08_r34 as RP  # noqa: E402  prompt 08 r34
+  32: s33p = Z33 / "out" / "s2_scores.json"  # prompt 07b r31
+  33: print(f"# input {s33p} sha256 {sha256(s33p)}")
+  34: s33 = json.loads(s33p.read_text())["rows"]
+  41: u, _, _ = units[f"h-1e-7-{e['R34']['shard']}-{e['R34']['serial']}"]  # prompt 07b r31
+  42: hits = [x for x in u["calls"] if x["notify_label"].endswith("group G+q+r") and RP.stored_form(x, e["key"][3]) == (rec["R34"]["value"], rec["R34"]["abs
+  57: "R28_value_stop1": c["R28_value"], "R34_equals_R28": call["value"]["hex"] == c["R28_value"] and call["abserr"]["hex"] == c["R28_abserr"],
+  58: "R34_equals_R33": (call["value"]["hex"], call["abserr"]["hex"]) == tuple([r_ for r_ in s33 if r_["p1"] == c["p1"]][0]["R33"][k_] for k_ in ("value", "
+  59: "R33_ratio": [r_ for r_ in s33 if r_["p1"] == c["p1"]][0]["R33"]["ratio"], "refusals_07b": call.get("refusals_07b"), "chase_07c": call.get("chase_07c"
+  60: for tag, v_, e_ in (("R27", c["R27_value"], c["R27_abserr"]), ("R34", call["value"]["hex"], call["abserr"]["hex"])):  # prompt 07b r31
+  64: row["honesty_ok"] = row["counts"] and row["R34"]["honest"]  # prompt 07b r31
+  67: print(f"row {c['p1']} {c['key']}: replay reproduces R34 {row['replay_reproduces_record']}; root at z {row['z']} (|x - x_s| {float(row['abs_x_minus_x_s
+  69: f"ref {row['ref_hex']}; R34 value {row['R34']['value']} abserr {row['R34']['abserr']}: {row['R34']['ratio']} x abserr; "
+  70: f"R27 {row['R27']['ratio']}; R33 {row['R33_ratio']}; R34 equals R28 {row['R34_equals_R28']}; R34 equals R33 {row['R34_equals_R33']}; "
+  71: f"refusals {row['refusals_07b']}; chase {row['chase_07c']}; cc {row['cc_07d']}; knots {row['knot_08']}")  # prompt 08 r34
+  72: print(f"\nS2 on R34 {'HOLDS' if holds else 'FAILS'}")  # prompt 07b r31
+block_score_r34.py tag shifts 46
+  8: Z = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal")  # prompt 08 r34
+  9: Z33 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal")  # prompt 08 r34: R33's scores, read only
+  11: # (block, R34's shard-serial, R29's shard-serial)  prompt 07b r31
+  12: BLOCKS = [("J4", "0-20285", "0-157"), ("Y4", "0-20285", "0-157"), ("J4", "1-288", "1-10283"), ("Y4", "1-288", "1-10283")]  # prompt 08 r34: R34's seri
+  28: s33p = Z33 / "out" / "block_scores.json"  # prompt 07b r31
+  29: print(f"# input {s33p} sha256 {sha256(s33p)}")
+  30: s33 = json.loads(s33p.read_text())["blocks"]  # prompt 07b r31
+  41: print(f"#   tree of R34's replay: {h['header']['tree']} HEAD {h['header']['tree_head']} status {h['header']['tree_status_short']!r}; "
+  44: # prompt 08 r34: the keyword arguments compared without "knots" (new at 51ed6f69; R29's calls had none)
+  63: c33 = [r for r in s33 if r["block"] == f"2pt5 {blk}" and r["key"] == b["key"]][0]  # prompt 07b r31
+  65: "capture_reproduces_R34_store": b["reproduces_store"], "integrand_bit_identical_to_R29_capture": same,
+  66: "x_span_kw_equal_to_R29": same_kw, "knots_len": None if h["kw"].get("knots") is None else len(h["kw"]["knots"]),  # prompt 08 r34
+  71: "R34": {"value": h["capture_record"]["value"], "abserr": h["capture_record"]["abserr"],
+  78: "R34_equals_R28": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (ctx["R28"]["value"], ctx["R28"]["abserr"]),
+  79: "context_R33": {k: c33["R33"][k] for k in ("value", "abserr", "regions", "ratio")},  # prompt 07b r31
+  80: "R34_equals_R33": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (c33["R33"]["value"], c33["R33"]["abserr"]),  # prompt 07b r31
+  83: print(f"\n{b['key']} 2pt5 {blk}: replay reproduces capture {row['replay_reproduces_capture']}, capture reproduces R34's store {row['capture_reproduces
+  87: print(f"  R34: value {row['R34']['value']} abserr {row['R34']['abserr']} regions {row['R34']['regions']} converged {row['R34']['converged']}: "
+  88: f"|v - ref| {row['R34']['abs_v_minus_ref']} = {row['R34']['ratio']} x abserr ({'honest' if honest else 'NOT honest'}); "
+  89: f"reference {row['reference']} ({row['reference_repr']}), stated error {row['stated_error']} = {row['R34']['stated_error_over_abserr']} x abserr34")  
+  91: + f"; R33 {row['context_R33']['ratio']} x abserr (regions {row['context_R33']['regions']}); R34 equals R28 bit for bit {row['R34_equals_R28']}; R34 eq
+  93: f"{sum(r['num_guarded_regions'] == 0 for r in out)} of 4 guard no leaf; {sum(r['R34']['honest'] for r in out)} of 4 honest")  # prompt 07b r31
+done

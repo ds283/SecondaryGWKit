@@ -1,0 +1,246 @@
+{
+ "script_sha256": "a62e2ff32670f177ccc4491a603f13dbe98cbf377fe38e3894e2711468af5922",
+ "checkpoint_sha256": "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22",
+ "index_sha256": "ba52b5dd4607ce943b65e19913ae6fd96bd112c870ffa93cd833135097c269bc",
+ "limit": null,
+ "counts": {
+  "units": 18560,
+  "calls": 289482,
+  "regions": 5012086,
+  "regions_no_list": 0
+ },
+ "X9": {
+  "population": {
+   "leaves": 1520517,
+   "resolved": 1520517,
+   "declares": 1520517,
+   "value_kind_ok": 1520517
+  },
+  "by_class_band": {
+   "1e-7 J 1-4": {
+    "leaves": 7818,
+    "resolved": 7818,
+    "declares": 7818,
+    "value_kind_ok": 7818
+   },
+   "1e-7 J 5-19": {
+    "leaves": 3088,
+    "resolved": 3088,
+    "declares": 3088,
+    "value_kind_ok": 3088
+   },
+   "1e-7 Y 1-4": {
+    "leaves": 7622,
+    "resolved": 7622,
+    "declares": 7622,
+    "value_kind_ok": 7622
+   },
+   "1e-7 Y 5-19": {
+    "leaves": 2939,
+    "resolved": 2939,
+    "declares": 2939,
+    "value_kind_ok": 2939
+   },
+   "1e-7 group 1-4": {
+    "leaves": 170256,
+    "resolved": 170256,
+    "declares": 170256,
+    "value_kind_ok": 170256
+   },
+   "1e-7 group 20-59": {
+    "leaves": 137045,
+    "resolved": 137045,
+    "declares": 137045,
+    "value_kind_ok": 137045
+   },
+   "1e-7 group 5-19": {
+    "leaves": 360189,
+    "resolved": 360189,
+    "declares": 360189,
+    "value_kind_ok": 360189
+   },
+   "1e-7 group 60+": {
+    "leaves": 69729,
+    "resolved": 69729,
+    "declares": 69729,
+    "value_kind_ok": 69729
+   },
+   "1e-8 J 1-4": {
+    "leaves": 9086,
+    "resolved": 9086,
+    "declares": 9086,
+    "value_kind_ok": 9086
+   },
+   "1e-8 J 5-19": {
+    "leaves": 3120,
+    "resolved": 3120,
+    "declares": 3120,
+    "value_kind_ok": 3120
+   },
+   "1e-8 Y 1-4": {
+    "leaves": 8957,
+    "resolved": 8957,
+    "declares": 8957,
+    "value_kind_ok": 8957
+   },
+   "1e-8 Y 5-19": {
+    "leaves": 2969,
+    "resolved": 2969,
+    "declares": 2969,
+    "value_kind_ok": 2969
+   },
+   "1e-8 group 1-4": {
+    "leaves": 170979,
+    "resolved": 170979,
+    "declares": 170979,
+    "value_kind_ok": 170979
+   },
+   "1e-8 group 20-59": {
+    "leaves": 131272,
+    "resolved": 131272,
+    "declares": 131272,
+    "value_kind_ok": 131272
+   },
+   "1e-8 group 5-19": {
+    "leaves": 364098,
+    "resolved": 364098,
+    "declares": 364098,
+    "value_kind_ok": 364098
+   },
+   "1e-8 group 60+": {
+    "leaves": 71350,
+    "resolved": 71350,
+    "declares": 71350,
+    "value_kind_ok": 71350
+   }
+  },
+  "n_failures": 0,
+  "failures": [],
+  "holds": true
+ },
+ "outside_population": {
+  "1e-7 J trusted=-1 type=0 value_kind=0 declares_D+T=True": 2210,
+  "1e-7 Y trusted=-1 type=0 value_kind=0 declares_D+T=True": 2315,
+  "1e-7 group trusted=-1 type=0 value_kind=0 declares_D+T=False": 1,
+  "1e-7 group trusted=-1 type=0 value_kind=0 declares_D+T=True": 35708,
+  "1e-8 J trusted=-1 type=0 value_kind=0 declares_D+T=True": 916,
+  "1e-8 Y trusted=-1 type=0 value_kind=0 declares_D+T=True": 954,
+  "1e-8 group trusted=-1 type=0 value_kind=0 declares_D+T=False": 8,
+  "1e-8 group trusted=-1 type=0 value_kind=0 declares_D+T=True": 34755
+ },
+ "D_recomputed": {
+  "population D' == knot_D_08": 1520517,
+  "outside D' == knot_D_08": 76867
+ },
+ "calls_count_mismatch_with_census_summary": [],
+ "n_calls_count_mismatch": 0,
+ "reversed_spans_given_knots": [],
+ "acts": {
+  "1e-7 J": {
+   "calls": 53708,
+   "acted_calls": 9663
+  },
+  "1e-7 J 1-4": {
+   "checks": 9956,
+   "solves": 36458,
+   "values": 0
+  },
+  "1e-7 J 5-19": {
+   "checks": 3160,
+   "solves": 24156,
+   "values": 3160
+  },
+  "1e-7 Y": {
+   "calls": 53708,
+   "acted_calls": 9566
+  },
+  "1e-7 Y 1-4": {
+   "checks": 9865,
+   "solves": 35974,
+   "values": 0
+  },
+  "1e-7 Y 5-19": {
+   "checks": 3011,
+   "solves": 23001,
+   "values": 3011
+  },
+  "1e-7 group": {
+   "calls": 37325,
+   "acted_calls": 28140
+  },
+  "1e-7 group 1-4": {
+   "checks": 179632,
+   "solves": 698899,
+   "values": 0
+  },
+  "1e-7 group 20-59": {
+   "checks": 140386,
+   "solves": 4413341,
+   "values": 140386
+  },
+  "1e-7 group 5-19": {
+   "checks": 367507,
+   "solves": 4318686,
+   "values": 367507
+  },
+  "1e-7 group 60+": {
+   "checks": 86595,
+   "solves": 10513967,
+   "values": 86595
+  },
+  "1e-8 J": {
+   "calls": 53708,
+   "acted_calls": 9667
+  },
+  "1e-8 J 1-4": {
+   "checks": 9962,
+   "solves": 36472,
+   "values": 0
+  },
+  "1e-8 J 5-19": {
+   "checks": 3160,
+   "solves": 24156,
+   "values": 3160
+  },
+  "1e-8 Y": {
+   "calls": 53708,
+   "acted_calls": 9568
+  },
+  "1e-8 Y 1-4": {
+   "checks": 9869,
+   "solves": 35984,
+   "values": 0
+  },
+  "1e-8 Y 5-19": {
+   "checks": 3011,
+   "solves": 23001,
+   "values": 3011
+  },
+  "1e-8 group": {
+   "calls": 37325,
+   "acted_calls": 28019
+  },
+  "1e-8 group 1-4": {
+   "checks": 180408,
+   "solves": 702054,
+   "values": 0
+  },
+  "1e-8 group 20-59": {
+   "checks": 135169,
+   "solves": 4235244,
+   "values": 135169
+  },
+  "1e-8 group 5-19": {
+   "checks": 372187,
+   "solves": 4357933,
+   "values": 372187
+  },
+  "1e-8 group 60+": {
+   "checks": 87860,
+   "solves": 10707908,
+   "values": 87860
+  }
+ },
+ "knots_08_checks_vs_result_counts_mismatch": [],
+ "n_knots_08_checks_vs_result_counts_mismatch": 0
+}

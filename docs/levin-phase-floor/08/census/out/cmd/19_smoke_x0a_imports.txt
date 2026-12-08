@@ -1,0 +1,24 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/x0a_imports_08.py state/smoke/parent state/smoke/x0a_imports.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:26:40Z
+# ----
+# levin-phase-floor 08: Gate X0 (1), the files of h the K0 workers loaded
+# written 2026-12-02T15:26:40Z on mps026298.phys.susx.ac.uk
+# script x0a_imports_08.py sha256 b9e374ac877c64b9b37106c969251b6228af443aaf008912d18fb5234bbd477f
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/variants/levin_quadrature_parent.py sha256 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/variants/QuadSourceIntegral_parent.py sha256 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7
+# workers with a bye: 1; distinct files of h loaded: 101
+# levin_quadrature variants installed (path, sha256 at hello): [('/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/variants/levin_quadrature_parent.py', '90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd')]; the parent's: True
+# QuadSourceIntegral variants installed (path, sha256 at hello, module is it, package class from it): [('/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/variants/QuadSourceIntegral_parent.py', '33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7', True, True)]; the parent's: True
+# h's own ('AdaptiveLevin/levin_quadrature.py', 'ComputeTargets/QuadSourceIntegral.py') among the files loaded: [] (none expected)
+# git diff --name-only d4056584 2fe8c438 -- . ':!docs' ':!prompts': ['AdaptiveLevin/levin_quadrature.py', 'AdaptiveLevin/tests/test_levin_knots.py', 'AdaptiveLevin/tests/test_levin_trust_yardstick.py', 'CLAUDE.md', 'ComputeTargets/QuadSourceIntegral.py', 'ComputeTargets/tests/test_quadsource_knots.py']
+# files both changed (parent to h) and loaded: [] (none expected: both modules are replaced)
+# git diff --name-only 80804e75 2fe8c438 -- . ':!docs' ':!prompts' (07d's census tree to h): ['AdaptiveLevin/levin_quadrature.py', 'AdaptiveLevin/tests/test_levin_knots.py', 'AdaptiveLevin/tests/test_levin_trust_yardstick.py', 'CLAUDE.md', 'ComputeTargets/QuadSourceIntegral.py', 'ComputeTargets/tests/test_quadsource_knots.py']; loaded among them: [] (none expected)
+# verdict: HOLDS (the code the K0 workers executed is the parent code, and the parent is 07ds)
+wrote state/smoke/x0a_imports.txt sha256 34a7df09dc52a90df46b25c44beacb51da3a63e8a4449a84a670517fdc8c0183
+# ----
+# end 2026-12-02T15:26:40Z
+# exit 0

@@ -1,0 +1,9 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B -c $'\nimport hashlib, datetime\nfrom pathlib import Path\nS = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine")\nnow = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")\ndef sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()\nfiles = sorted(p for p in S.rglob("*") if p.is_file() and p.name not in ("KEPT_ON_MAC_STUDIO.txt", "COPY_BACK.txt"))\nkept = [p for p in files if p.stat().st_size > 2 * 1024 * 1024 or p.suffix == ".pkl"]\nback = [p for p in files if p not in kept]\n(S / "KEPT_ON_MAC_STUDIO.txt").write_text(f"# every pickle and file over 2 MB under var/levin-phase-floor-08/review/sine, kept on the Mac Studio (sha256  size  path), written {now}; the run directory var/runs/levin-phase-floor-08-sine-run-20261207T092949 is kept too\\n" + "".join(f"{sha(p)}  {p.stat().st_size}  {p.relative_to(S)}\\n" for p in kept))\n(S / "COPY_BACK.txt").write_text(f"# every other file under var/levin-phase-floor-08/review/sine, to copy back (sha256  size  path), written {now}; commands.log and this list change after it is written\\n" + "".join(f"{sha(p)}  {p.stat().st_size}  {p.relative_to(S)}\\n" for p in back))\nprint(len(kept), "kept;", len(back), "to copy back")\n'
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T11:24:14Z
+# ----
+27 kept; 1010 to copy back
+# ----
+# end 2026-12-07T11:24:14Z
+# exit 0

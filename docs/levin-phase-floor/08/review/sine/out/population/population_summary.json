@@ -1,0 +1,89 @@
+{
+ "header": {
+  "written": "2026-12-04T10:05:12Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/population_sine.py",
+  "script_sha256": "4fdff737b8679ff9ecae12ae2fe8328412e4e9f1d19ba459c6875ff6fcbef0de",
+  "tree_head": "2fe8c438e754b73642c482762c6b0c369f0c2a59",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {},
+  "inputs_named": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl": 3775913334
+  },
+  "census_checkpoint_sha256": "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22"
+ },
+ "units_by_status": {
+  "done": 18560
+ },
+ "cross_all": {
+  "1e-07|J|f0": 21964,
+  "1e-07|J|none": 31744,
+  "1e-07|Y|f1": 21964,
+  "1e-07|Y|none": 31744,
+  "1e-08|J|f0": 21964,
+  "1e-08|J|none": 31744,
+  "1e-08|Y|f1": 21964,
+  "1e-08|Y|none": 31744
+ },
+ "cross_acted": {
+  "1e-07|J|f0": 9663,
+  "1e-07|Y|f1": 9566,
+  "1e-08|J|f0": 9667,
+  "1e-08|Y|f1": 9568
+ },
+ "n_calls_f0_f1_acted": {
+  "f0": 19330,
+  "f1": 19134
+ },
+ "leaves_by_cls_kband_vband_rtol": {
+  "f0|1-4|10-20|1e-07": 548,
+  "f0|1-4|10-20|1e-08": 548,
+  "f0|1-4|20-60|1e-07": 224,
+  "f0|1-4|20-60|1e-08": 235,
+  "f0|1-4|60-1e3|1e-07": 3325,
+  "f0|1-4|60-1e3|1e-08": 3768,
+  "f0|1-4|>=1e3|1e-07": 3721,
+  "f0|1-4|>=1e3|1e-08": 4535,
+  "f0|5-19|10-20|1e-07": 653,
+  "f0|5-19|10-20|1e-08": 653,
+  "f0|5-19|20-60|1e-07": 1065,
+  "f0|5-19|20-60|1e-08": 1065,
+  "f0|5-19|60-1e3|1e-07": 1152,
+  "f0|5-19|60-1e3|1e-08": 1160,
+  "f0|5-19|>=1e3|1e-07": 218,
+  "f0|5-19|>=1e3|1e-08": 242,
+  "f1|1-4|10-20|1e-07": 500,
+  "f1|1-4|10-20|1e-08": 500,
+  "f1|1-4|20-60|1e-07": 208,
+  "f1|1-4|20-60|1e-08": 218,
+  "f1|1-4|60-1e3|1e-07": 3291,
+  "f1|1-4|60-1e3|1e-08": 3727,
+  "f1|1-4|>=1e3|1e-07": 3623,
+  "f1|1-4|>=1e3|1e-08": 4512,
+  "f1|5-19|10-20|1e-07": 655,
+  "f1|5-19|10-20|1e-08": 655,
+  "f1|5-19|20-60|1e-07": 979,
+  "f1|5-19|20-60|1e-08": 982,
+  "f1|5-19|60-1e3|1e-07": 1091,
+  "f1|5-19|60-1e3|1e-08": 1095,
+  "f1|5-19|>=1e3|1e-07": 214,
+  "f1|5-19|>=1e3|1e-08": 237
+ },
+ "leaves_by_cls_label": {
+  "f0|analytic J": 23112,
+  "f1|analytic Y": 22487
+ },
+ "V_missing": {},
+ "x9_fail": 0,
+ "x9_fail_first": [],
+ "resolved_outside_population": {
+  "f0|0|-1|0|True": 3126,
+  "f1|0|-1|0|True": 3269
+ },
+ "max_knots_inside": {
+  "f0": 12,
+  "f1": 12
+ }
+}

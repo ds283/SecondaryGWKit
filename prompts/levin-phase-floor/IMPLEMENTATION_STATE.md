@@ -219,6 +219,7 @@ records in `docs/levin-phase-floor/NN/` ·
 | **08 Part A″** | **K's own error not added; knots on every analytic component; a hybrid scored before §1** (2026-12-01). A fresh laptop orchestrator took over from the handover (`orchestrator/handover-08-2026-12-01.md`); both registries were clear, and `bf5935aa` was pushed on the user's word. Asked whether VKDV's declaration should add $K$'s own error on its knot intervals, the user: *"measure K's error on the carriers first"*. On 1,918 re-solved leaves of 78 calls, $K$'s true error is at most 0.38 of $D + |K-Q|$ where a reference decides, while the intervals' summed own errors exceed the declaration on 380 leaves, by up to 875×, and would move no call past its request. The user: *"Agreed, keep VKDV as replayed"*. Part A's records were copied back (4,826 files by a list made on the Mac Studio, each re-hashed; the replay records kept there, listed) into `docs/levin-phase-floor/08/measurement/`. Read on the whole leaf sample, the declaration bounds $K$ on all 1,790 settled leaves, but $K$ is less accurate than $Q$ on few-knot leaves (2–4 knots: $Q$ closer 33 to 15; 60+: $K$ closer 205 to 0), and VKDV returns a value farther from the reference than VKD's on 100 of 341 decided referenced calls (closer on 239), up to 142×, honest throughout. Asked whether to score a hybrid returning $K$ only on knot-dense leaves, the user: *"yes, let's at least score the hybrid to see what it does"*. On the three-Bessel components Part A's reader could not read, offered (a) the measured knots only or (b) every component's, the user: *"I think we want (b)."* On the proposed issues: *"Issues: fine"*: one opened, `[08-blind-spot-unmeasured-where-leaf-references-reach-their-noise]` (Part A's items 3 and 4 with the under-filled strata); items 1 and 2 folded into `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`; the $D = 0$ leaves into `[07d-v4-cannot-reference-high-v-levin-leaves]`; items 5–8 dropped. So Part A″ (prompt §9.2.4, note §A″) scores VKDH5, VKDH20 and VKDH60 with VKD and VKDV on Part A's 4,294 calls with every analytic component's knots, and stops for the user's choice of $T$ |
 | **08 Part A″ stop** | **The fix is VKDH5; one issue opened for Part C, one item folded into R2-28; a breach of Part A's records repaired** (2026-12-01). Part A″ ran on the Mac Studio on 2026-12-01, 11:32Z–13:40Z, in the worktree `SecondaryGWKit-lpf08-6afe63f` at `6afe63f6` (code `2e6fee05`), Ray-free, with no lock, and stopped at §9.2.4 item 5 with 13 deviations (3 unintended drift). The extended reader equals Part A's on all 2,534 calls Part A read and reads the other 1,760 analytic calls through the sine component's `f[1]`; VKD and VKDV reproduce Part A's records bit for bit. Every code is 492 honest / 0 dishonest / 1 unconverged of 493 scored, with no `converged` change. They differ in accuracy, measured as each code's distance from the reference: against VKD, VKDV is closer on 239 calls and farther on 106, VKDH5 on 247 and 90, VKDH20 on 227 and 101; more than 10× farther than the better of VKD and VKDV on 27 (VKDV), 13 (VKDH5) and 49 (VKDH20) calls. The orchestrator's checks agreed, and found that the agent had run Part A's `rec08.sh` with an empty command before its own snapshot, appending 54 bytes to Part A's `out/commands.log` and creating `out/cmd/.txt`, unreported. Asked whether VKDH20's caution was worth its calls farther from the reference, and how often each of VKDH5 and VKDH20 is closer, the orchestrator scored them head to head: VKDH5 closer on 162, VKDH20 on 99; more than 10× farther, VKDH20 on 36 and VKDH5 on 5. Asked whether the columns were scored against VKD and VKDV rather than the reference, the orchestrator showed the scripts: every comparison is of distances from the reference. The user: *"Go with VKDH5; restore Part A's `commands.log` and delete the stray `cmd/.txt` on the Mac Studio."* Done (the log is again `2cdfa7c2…`). On the sine-component leaves, where $K$ is unmeasured at leaf level, and on VKD's call values: *"Yes to both; open it for Part C and fold into R2-28"*. So prompt §1, §3, §8 and §9.3 specify VKDH5 (`_LEVIN_KNOT_MIN_KNOTS = 1`, `_LEVIN_KNOT_VALUE_MIN_KNOTS = 5`, knots on every analytic component, `num_knot_values` added); `[08-addendum-k-unmeasured-on-sine-component-leaves]` opens, assigned to Part C; Part A″'s records (222 files, each checked by SHA-256; the replays and per-call knot records kept on the Mac Studio, listed) are in `docs/levin-phase-floor/08/measurement-add/`. This commit is Part B's dispatch SHA |
 | **08 Part B lands** | **Part B's code lands as reviewed; K's negation on a reversed span kept; every census call's knot list checked; Part C's dispatch written** (2026-12-02). The code agent was dispatched on Opus at `d4056584` with a brief (`docs/levin-phase-floor/08/code/orchestrator_check/brief_part_b.md`) and the seven roots' baselines, and the six review calls' captures copied to the laptop by SHA-256; it stopped on a usage limit and was resumed on the user's word (*"Try again"*). It committed `51ed6f69`: VKDH5 in `AdaptiveLevin/levin_quadrature.py` and the knots supplied by `ComputeTargets/QuadSourceIntegral.py` from the objects it holds. The orchestrator's review (note §B) passed: every path inside the brief's list and nothing under `var/`; by AST only `_adaptive_levin` and `adaptive_levin_sincos` changed, with the two constants added; the two new test modules, 15 tests, OK; breakages (i), (ii), (iii), (vi) and (vii) at 6 and 1 re-applied and caught; the six review calls of §9.3.5 replayed at the commit equal to VKDH5's records with the readers' lists, R2-28 0.000132, `h-1e-8-0-33853` #4 0.00072 and `d:h-1e-7-2-1577|a18` 0.0036 of their abserrs; the seven roots 163, 784, 39, 156, 280, 127 and 64, all OK; the predictions copied word for word. Two findings were put to the user: the code negates $K$ on a reversed span, which VKDH5 did not and no knotted call has (the agent's deviation 2); and the knot route reads private attributes, so an object of another shape would give a short list silently (its observation 2), while only Part A″'s replayed calls check the lists. The user: *"Keep the negation, add the check, and push it"*. So `51ed6f69` is pushed; prompt §9.4 records the negation and adds X10, every census call's supplied list equal to the readers' by hex, a stop before anything else is scored; and note §C.5 is Part C's dispatch, with §C.0 re-checked read-only on the Mac Studio (4,458 inputs equal to their SHA-256). Part C waits on the user's word that the Mac Studio is free |
+| **08 Part C** | **08's records land: R34 and the census hold every rule, X0–X10; 07d understated on all 55 calls the two censuses disagree on, and 08 is honest on all 55; K is the less accurate value on the Y calls' f[1] leaves at 5–19 knots; three issues close, four open, one narrows** (2026-12-08). Part C was dispatched on the user's word (*"The Mac Studio is available for Part C"*), at `2fe8c438` (code `51ed6f69`), through a Mac Studio orchestrator session in the worktree `SecondaryGWKit-lpf08-2fe8c43`, with planned stops 1, 2 and 3 and its review records under `var/levin-phase-floor-08/review/`. Part A″'s worktree was removed on the user's word (*"Yes, please delete the old Part A'' worktree"*). Usage-limit breaks were resumed on *"Try again"*. At stop 1 (R34 held S0′ and the fingerprint, nothing moved outside `QuadSourceIntegral`): *"Yes, please continue"*. At stop 2 (X0 held; projection 132,046 s; no K0 unit with a Levin call untouched in every call, so the quiet unit read by calls, `h-1e-8-1-14543`): *"Yes, please accept these readings and launch the census"*. At stop 3 (the census done in 137,200 s): *"Yes, please go ahead with your proposed six steps"* (X10, X1, X8, then X2–X9, the review with references for the moved calls, the f[1] measurement). X0–X10 hold by the census agent and by an independent review reader. refs8 (3 h 11 m) decided all 55 moved calls: 07d understates on all 55, at 1.676–22.38; 08 is honest on all, at most 0.00293; 50 were 07d understatements not referenced before. On the f[1] measurement's method, the user: *"Yes, please send those answers, as you recommend. Fix the naming error at the records commit."* ("scored" as Part A read it; v4 and the 48-point rule split at the census's knots); `adaptive_levin_sincos` integrates $f_0\sin\theta + f_1\cos\theta$, so the "sine component" is the Y calls' `f[1]`, which multiplies $\cos\theta$: the issue identifiers kept, the prose corrected (prompt §9.5). It found the declaration bounding every decided leaf (207, at most 0.224), 12 leaves bounded only through `budget_err`'s terms beyond $D + |K-Q|$, and $K$ closer than $Q$ on 39 leaves to 55 at 5–19 knots, against Part A's 55 to 36 on group and J leaves. After the review, *"Yes, accept both and start the copy-back"* (the sine agent's deviations 10 and 11). The laptop's copy (1,764 files by SHA-256) and re-checks (X4 on R2-28 and an (Rb) call, X6 on two calls, two rehearsal rows) agreed with the agents. On the issue rulings, *"Yes, go ahead with the issue rulings as recommended"*: `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`, `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]` and `[08-addendum-k-unmeasured-on-sine-component-leaves]` close; `[08-k-loses-to-q-on-three-bessel-cos-component-leaves]`, `[08-analytic-knot-redeclaration-leaves-abserr-unchanged]`, `[08-knot-redeclared-leaves-outside-x9]` and `[08-quadsource-knots-read-through-private-attributes]` open, none assigned; `[07d-knot-readers-miss-the-three-bessel-sine-component]` narrows; the seven newly unconverged calls go to Part D's §10.3, not opened. R29–R34, the census run directories of 07a–08 and A3 v2's scratch copy are kept for Part D |
 | **06b close** | **06b's records land; its header issue stays open** (2026-10-28). The Mac Studio review stopped on check 10 alone (the census log has no What shipped section, and its deviation 19, no over-budget pass, is unclassified): *"If the only issue is that the agent didn't say whether anything went over budget, then I don't care. Just accept it."* `[07-roundoff-exit-assumes-bisection-cannot-help]`: *"seems that we should keep it open until we've fixed W2 at least."* W2's failure is opened as `[06b-moved-calls-declare-less-than-their-error]`. W4's three depth-20 calls narrow `[06b-premise-check-can-chase-a-flat-residual-to-depth-max]`: *"If we already have this on the board, there's no need to duplicate."* Not opened: C3 (06a's stationary-point calls moving, *"07 will presumably validate with its reference values"*), C4 (the analytic blocks as where the exit fired, *"more a downstream consequence of another issue"*), N1 (the exit now dead on the rehearsal scope, *"not actually a problem"*) and N2 (the analytic blocks' flags not stored, *"not a problem unless we need them later"*). The analytic-block reading of W1 and W4 had been accepted before the launch: *"For 06b, that reading is reasonable."* |
 | **06c stall rule** | **Three failed splits in a row, and an infinite parent never counts as failed** (2026-10-28), after 06c's Part A stopped before committing: two in a row at $\rho = \tfrac12$ stalled `test_levin_quadrature`'s SincIntegral at depth 2, unconverged and dishonest (true error $6.55\times10^{-6}$, declared $4.85\times10^{-6}$), and stalled the stationary-phase oracle, whose $x = 0.5$ is a node with an infinite floor. Of the measured forms the user chose (b): *"Can we try (b)"*; then, on (b2): *"Then it sounds that b2 would likely work effectively in prouction when the stationary phase point is cut out. Would you agree?"* and *"Yes, please do that"*: adopt (b2), add census prediction X6 (no call 06b reported converged has a stalled leaf), and allow 06b test 3's `num_phase_limited_regions == 0` to change. A tuned $\rho$ (0.75) was not taken. The margin is thin: three-in-a-row stalls SincIntegral at $\rho \le 0.30$. 06c §8 |
 | **06c stall withdrawn** | **The stall rule leaves 06c; re-measure after 07** (2026-10-28). Part A stopped a second time: (b2) stalls on lines through a stationary point, where Levin leaves' error estimates rise under bisection until the fallback takes over (about depth 5–6), giving true errors $6.5\times10^3$–$9\times10^{11}$ × the request where the parent's were 0.02–315 ×, and one dishonest result ($c = 10^5$, $x_s = 0.382$: true $4.3\times10^{-3}$, declared $4.1\times10^{-3}$), reproduced by the orchestrator. The global budget without a stall rule reproduces the parent on the converged cases. The user: *"(A). Let's remeasure the stall question after 07"*. A residual flat in $h$, or a request that cannot be met, is chased to `depth_max`: a cost in work, not in honesty. 06c §8; `[06b-premise-check-can-chase-a-flat-residual-to-depth-max]` |
@@ -288,7 +289,7 @@ Q1–Q4, are in README §6.3.
 | 07b | [The Levin leaf beside a window, and how honest the census is](07b-levin-leaf-beside-a-window.md) | `[07a-levin-leaf-beside-a-window-understates-its-error]`: why a trusted Levin leaf touching a window understates (a common error, a pre-asymptotic ratio, or the inputs), measured on V4's five and controls with references on each leaf, its halves and quarters; candidate fixes scored as variants; the fix chosen at a planned stop. With it, `[06b-moved-calls-declare-less-than-their-error]` re-scored and tested for the same mechanism, and references taken once (R1: 30 class-(c) rows; R2: 30 calls at random from the whole census; R3: targeted calls for W7, auxiliary routes, own route changes and the two pairs). R31 against R30; 07a's census re-run, scored U0–U7, which becomes 08's "before" (Decisions, **07b**) | measurement on the Mac Studio; code on the laptop; R31 and the census on the Mac Studio | Opus | ✍️ 2026-11-13, with its orchestrator note; §2.7 (the extension of Part A) 2026-11-15; §1, §3 and §9 (the fix, variant (h)) 2026-11-16; §10 2026-11-16 at Part B's stop | ✅ 2026-11-18. **Part C** on the Mac Studio, 2026-11-16 to 2026-11-18, through an orchestrator session there, from the worktree `SecondaryGWKit-lpf07b-0a103b5` at `0a103b5a` (code `5e19c4b6`), with planned stops 1, 2 and 3 (Decisions, **07b Part C**). **R31** `levin-phase-floor-07b-r31-07b-20261116T191849`, `1b332ffa…`: S0′, S1 (12 of 12, worst 0.067), S2 (0.0202, 0.111), S3 (0 violations, largest 0.128) and S4 hold; outside `QuadSourceIntegral` 360,462 rows identical; 569 of 864 QSI rows moved, the largest 0.278 of R30's abserr; one record unconverged (2 → 143 regions); the seven group records past both errors referenced, R30 understating in all seven (2.91–59.3), R31 honest (0.0014–0.298). **The census** `levin-phase-floor-07b-census-20261117T010200` (checkpoint `396784bc…`, 18,560 of 18,560, 45,016 s against 07a's 23,284 s, none over budget), 08's "before": **U0–U8 hold**; U1 on 60,160 untouched calls (20.8 %); U4 on 190 referenced calls, none converged and dishonest (V4's five at 0.0011–0.044; R2-28 unconverged at 1.107, as predicted); U6 24 of 24 honest; U7 $r_g \le 1$ on all 2,484 pairs; U8 187 of 187. The rules act in 229,322 calls (range 782,001 refusals, edge 868 in 674 `G+q+r` calls); 198 group calls newly unconverged and 5 newly converged; regions 2.08×. The Mac Studio review passed every §C.2 check; on the laptop the copy (763 + 20 files) was checked by SHA-256 and U4, U6 and two rehearsal rows re-checked. Deviations 26 (rehearsal) and 23 (census), all classified and accepted. Closed `[07a-levin-leaf-beside-a-window-understates-its-error]`, `[06b-moved-calls-declare-less-than-their-error]`, `[07-iroff1-window-stop-can-leave-a-call-dishonest]` and `[07a-trust-check-auxiliary-route-moves-the-declared-error]`; narrowed the chase and assigned it to 07c; opened `[07b-large-raw-phase-calls-can-be-marginally-dishonest]`. Before: ⏸ **Part A** stopped at §2.6 on 2026-11-14 on the Mac Studio, in `SecondaryGWKit-lpf07b-436ed5d` at `436ed5d4`; only (f) qualifies; the extension §2.7 chosen (Decisions, **07b Part A stop**). **The extension** stopped on 2026-11-16; the fix is variant (h), §1, §3 and §9 written, Part A's records in `docs/levin-phase-floor/07b/measurement/` (Decisions, **07b extension stop**). **Part B** dispatched at `c768c4ad`, stopped before its commit on a LiouvilleGreen test's premise; §10 written (Decisions, **07b Part B stop**). **Part B, the code, committed 2026-11-16 on the laptop as `5e19c4b6`, reviewed by the orchestrator and pushed on the user's word (Decisions, **07b Part B lands**)**, resumed on §10 at `7b82a0cd`: §1.1–§1.5 in `AdaptiveLevin/levin_quadrature.py` (`_leaf_rate_rule`, `_LEVIN_EDGE_RATE_RATIO_MAX = 2.0`, `_LEVIN_LEAF_RATE_RANGE_MAX = 10.0`, `converged` unchanged, `num_edge_rule_refusals` and `num_range_rule_refusals`), equal to (h) bit for bit on 22 test calls and 4,320 LiouvilleGreen draw calls. Tests: `test_levin_rate_rules.py`, 13 ((a) eight; (b) the edge mechanism and (c) the range mechanism, converged and dishonest at the parent at 7.62 and 102.8 times their abserr, honest and converged at the commit; (d); (e) two); breakages (i)–(vi) caught, (ii) also by the LiouvilleGreen test. Existing assertions changed where the range rule acts: `test_levin_trust_yardstick` test 2 and `test_levin_leaf_values` test 1 (si_1000_exp, 6 refusals), `test_levin_roundoff_exit` test 1 (9 refusals, 9 floor-limited leaves); under §10, `test_three_bessel`'s tenfold improvement restated as a stall (spread 1.04); none converged → unconverged. AdaptiveLevin 116 → 129, the other six roots equal to their baselines. LiouvilleGreen draws: no new failure; 509 of 509 untouched calls bit-identical; the range rule acts in 3,811 calls (no edge refusal), no `converged` change, regions 1.92×. Part C was dispatched from the orchestrator note's §C.5 | code `5e19c4b6`; records in the records commit | [log](logs/07b-levin-leaf-beside-a-window.md) |
 | 07c | [The chase below a refused leaf, and the Clenshaw–Curtis estimate](07c-chase-below-a-refused-leaf.md) | `[07b-rate-range-rule-chases-noise-leaves-beyond-the-window-stop]`: below a leaf 07b's rate rules refuse, noise-level trust checks bisect to the depth cap (198 census calls newly unconverged, 103 integrands); the chase measured at census scale and a stop that reaches the leaves made after it scored as variants; with it `[06d-cc-nested-estimate-measures-the-coarse-rule]`, a sharper Clenshaw–Curtis estimate measured on a stratified sample of the census's leaves and scored as a candidate fix; references for about 30 chase integrands (R4) and about 30 of the 306 unreferenced calls past both errors (R5, item 6); the fix chosen at a planned stop. R32 against R31; 07b's census re-run, which becomes 07d's "before" (Decisions, **07b Part C**, **07c**) | measurement on the Mac Studio; code on the laptop; R32 and the census on the Mac Studio | Opus | ✍️ 2026-11-18, with its orchestrator note; §1, §3 and §9 (the fix, variant (S)) 2026-11-19 | ✅ 2026-11-20. **Part C** on the Mac Studio, 2026-11-19 to 2026-11-20, through an orchestrator session there, from the worktree `SecondaryGWKit-lpf07c-cc3368c` at `cc3368ce` (code `67b5af74`), with planned stops 1, 2 and 3 (Decisions, **07c Part C**). **R32** `levin-phase-floor-07c-r32-07c-20261119T140417`, `1b332ffa…`: S0′, S1 (12 of 12, worst 0.067), S2 (0.0202, 0.111), S3 (0 violations, largest 5.25e-6) and S4 hold; outside `QuadSourceIntegral` 360,462 rows identical; 305 of 864 QSI rows moved, the largest 1.05e-5 of R31's abserr; `total_converged` 1 up, 0 down; R31's unconverged record converged at 86 regions, honest at 0.053. **The census** `levin-phase-floor-07c-census-20261119T201419` (checkpoint `33d94ce2…`, 18,560 of 18,560, 43,080 s, 0.957 of 07b's, none over budget), 07d's "before": **Y0–Y9 hold** (Y9 on the user's reading of a call with no depth-20 leaf); Y1 on 207,310 untouched calls; Y4 on 312 scorings, converged and dishonest only R2-28 at 1.1434, as predicted, R4 58 of 60 converged (07b 2), R5 60 of 60 honest; Y6 24 of 24 honest; Y7 $r_g \le 1$ on all 2,484 pairs; Y8 453 of 453; Y9 none of 178 unconverged calls with a depth-20 leaf below a refused leaf, of 07b's 198 only §9.5's five unconverged. The stop acts in 82,172 calls (57,659 analytic), 977,289 stopped leaves; 193 group calls newly converged, none newly unconverged; regions 0.917×. The Mac Studio review passed every §C.2 check; on the laptop the copy (688 + 15 files) was checked by SHA-256 and Y4, Y6 and two rehearsal rows re-checked. Deviations 28 (rehearsal) and 23 (census), all classified and accepted. Closed `[07b-rate-range-rule-chases-noise-leaves-beyond-the-window-stop]`; narrowed `[06d-cc-nested-estimate-measures-the-coarse-rule]` and `[07-c2-gate-threshold-was-never-measured]`; opened `[07c-chase-stop-acts-on-unreferenced-analytic-calls]`, `[07c-stopped-leaf-declaration-overstates]` and `[07c-integrand-noise-above-the-cc-floor]`. Before: ⏸ **Part A** ran on the Mac Studio from 2026-11-18 in `SecondaryGWKit-lpf07c-2fd979f` at `2fd979fd` and stopped at §2.7 on 2026-11-19; extended on R2-28; the fix is variant (S), §1, §3 and §9 written, Part A's records in `docs/levin-phase-floor/07c/measurement/` (Decisions, **07c Part A stop**). **Part B, the code, committed 2026-11-19 on the laptop on `cff4237f` as `67b5af74`, reviewed by the orchestrator and pushed on the user's word (Decisions, **07c Part B lands**):** §1.1–§1.5 in `AdaptiveLevin/levin_quadrature.py` (the stop below a refused leaf: `_chase_at_noise_level`, `_LEVIN_CHASE_NOISE_FACTOR = 4.0`, `_LEVIN_CHASE_STOP_LIMIT = 6`, `converged` unchanged, `num_chase_stops`, `num_chase_stopped_leaves` and `num_chase_noise_bisections`), equal to (S) bit for bit, counts included, on 29 test calls and 4,320 LiouvilleGreen draw calls. Tests: `test_levin_chase_stop.py`, 12 ((a) four; (b) a chase on a noisy synthetic integrand, unconverged at the parent with its 6 depth-20 leaves below the refused leaf, converged and honest at the commit (2.3e-5 of its abserr); (c) three; (d); (e); (f) two); breakages (i)–(vii) each caught by the test §3 names. Existing assertions changed where the stop acts: `test_levin_trust_yardstick` test 2 (the three counts admitted; si_1000_exp one stop) and `test_levin_roundoff_exit` test 1 (phase-limited leaves 9 → 11). AdaptiveLevin 129 → 141, the other six roots equal to their baselines. LiouvilleGreen draws: no new failure; 1,269 of 1,269 untouched calls bit-identical; the stop acts in 3,051 calls; **26 calls converged → unconverged** (on their budget, no leaf untrusted; the log's Observations 5). Part C was dispatched from the orchestrator note's §C.5 | code `67b5af74`; records in the records commit | [log](logs/07c-chase-below-a-refused-leaf.md) |
 | 07d | [The $6\pi$ gate, the Clenshaw–Curtis estimate and the integrand's noise](07d-six-pi-gate-and-cc-estimate.md) | `[07-c2-gate-threshold-was-never-measured]`, with `[06d-cc-nested-estimate-measures-the-coarse-rule]` and `[07c-integrand-noise-above-the-cc-floor]` (the threshold is chosen against the estimate on both sides of it), and `[07c-chase-stop-acts-on-unreferenced-analytic-calls]`'s references. Part A measures the integrand's noise, the Clenshaw–Curtis estimate against the true error on leaves filled to 40 scored a stratum, and both routes on leaves in bands of $V$ to $20\pi$, solved both ways; scores estimates and thresholds as variants; references (Rt) and (Ra); a planned stop where the user chooses. R33 against R32; 07c's census re-run, which becomes 08's "before". After 07c, before 08 (Decisions, **07b Part C**, **07d**) | Mac Studio (measurement), laptop (code), Mac Studio (R33, census) | Opus | ✍️ 2026-11-21, with [its orchestrator note](orchestrator/prompt-07d.md); §9.1–§9.3, Part A′, 2026-11-22; §9.4 with §1 and §3, V93T10, 2026-11-24 | ✅ 2026-11-30. **Part A** ran on the Mac Studio on 2026-11-22 at `49ce9642` (code `67b5af74`) and stopped at §2.8; its records are in `docs/levin-phase-floor/07d/measurement/` (Decisions, **07d Part A stop**). **Part A′** ran there on 2026-11-23 at `c2c57a36`, with an addendum on 2026-11-24; its records are in `docs/levin-phase-floor/07d/measurement-a2/`. The fix is variant V93T10 (Decisions, **07d Part A′ stop**). **Part B, the code, is `2e6fee05`, committed 2026-11-24 on the laptop on `ca1d8cfa`, reviewed and pushed 2026-11-25 (Decisions, **07d Part B lands**):** §1.1–§1.5 in `AdaptiveLevin/levin_quadrature.py` (the Clenshaw–Curtis rule returns ${\rm CC}_{4N-3}$ and declares $|{\rm CC}_{8N-7} - {\rm CC}_{4N-3}|$ plus $4 s_{\rm own}$ on its estimate and both floors; `CC_GATE_PHASE_VARIATION = 10π`; `num_cc_solves`, `num_cc_gate_route_changes`, `num_cc_noise_set` and `num_cc_resampled`), equal to V93T10 bit for bit, counts included, on 35 driver calls, 14 single solves and 4,320 LiouvilleGreen draw calls. Tests: `test_levin_cc_estimate.py`, 10; breakages (i)–(vi) each caught; 30 existing tests in 11 modules changed, most run on 07c's code path (`cc_rule_07c()`), one call converged → unconverged (honest). AdaptiveLevin 141 → 151, the other six roots equal to their baselines. LiouvilleGreen draws: no new failure; 42 of 42 untouched calls bit-identical; 73 calls converged → unconverged and 35 the reverse (07c's 26 among them); three-Bessel results honest 654 → 547, their errors unchanged (the log's Observations 2). Part C's dispatch is [the orchestrator note](orchestrator/prompt-07d.md)'s §C.5. **Part C** on the Mac Studio, 2026-11-25 to 2026-11-30, through an orchestrator session there, from the worktree `SecondaryGWKit-lpf07d-80804e7` at `80804e75` (code `2e6fee05`), with planned stops 1, 2 and 3 (Decisions, **07d Part C**). **R33** `levin-phase-floor-07d-r33-07d-20261125T024452`, `1b332ffa…`: S0′, S1 (12 of 12, worst 0.0586), S2 (0.0186, 0.167), S3 (0 violations, largest 0.0369) and S4 hold; outside `QuadSourceIntegral` 360,462 rows identical; 659 of 864 QSI rows moved, every row with a Levin call; `total_converged` 862 → 864; the stage 2.27× R32's. **The census** `levin-phase-floor-07d-census-20261125T131837` (checkpoint `529ed915…`, 18,560 of 18,560, 79,457 s, 1.84× 07c's, none over budget), 08's "before": **Z0–Z8 hold** (Z0 (3) on the user's reading of the quiet unit); Z1 on 67,497 untouched calls; Z4 on 432 scorings, converged and dishonest only R2-28 at 1.1001, as predicted, (Rt)/(Ra) 120 of 120 honest; Z5 at $10\pi$; Z6 24 of 24 honest; Z7 all 2,484 pairs; Z8 4,204 calls. The change acts in 76.7 % of calls; 172 group calls newly converged and 10 newly unconverged (178 → 16); the noise term sets 84.8 % of Clenshaw–Curtis declarations and overstates up to 57,180×. **§9.4.5's expectation that calls not replayed rest on Part A′ fails:** references (refs7) on the seven calls that moved past the sum of the two codes' abserrs find 07d dishonest on five converged calls (1.68–4.18) and 07c on two (3.79); the diagnosis (diag5) finds on each a trusted coarse Levin leaf over 79–137 table knots hiding an error shared by its solve, halves and quarters, every Levin sub-solve bit-identical at both codes, the Clenshaw–Curtis leaves and the assembly cleared: `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`, 08's. The Mac Studio review passed every §C.2 check; on the laptop the copy (2,163 records, 34 run files) was checked by SHA-256 and Z4, Z6 and two rehearsal rows re-checked from the copies, every figure equal to the agents'. No revert; V93T10 stands | code `2e6fee05`; records in the records commit | [log](logs/07d-six-pi-gate-and-cc-estimate.md) |
-| 08 | [The trust check's blind spot, then fact-finding for layer 3 and `rtol`](08-trust-blind-spot-and-g3-fact-finding.md) | **First, the blind spot:** `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]` with `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]` (Decisions, **07d Part A′ stop**, **07d Part C**): trusted Levin leaves counted over 07d's census by the table knots they span; the shared error's mechanism on a leaf sample (order, knots, another method, the value returned); candidate trust tests and declarations scored and run as variants on every referenced call, chosen at a planned stop; R34 against R33 and 07d's census re-run. **Then fact-finding on that census:** G2's Q4 (iii)–(v) and Q5, measured with 07's guard in place: the depth cap, with the depth-cap experiment and G2's L2 reopened (whether any call should reach the cap; Decisions, **G2 L2, reopened**), the dead `local_atol` branch, what `total_converged` means (with `[06m-calls-flagged-unconverged-within-their-request]`, `[07c-stopped-leaf-declaration-overstates]` and `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`), and `rtol`; ending at G3 | Mac Studio (measurement), laptop (code), Mac Studio (R34, census, fact-finding) | Opus | ✍️ 2026-11-30, with [its orchestrator note](orchestrator/prompt-08.md) | ⏸ **Part A** ran on the Mac Studio 2026-11-30 to 2026-12-01 at `b97e6198` and stopped at §2.7; its records are in `docs/levin-phase-floor/08/measurement/`. The user chose VKDV (Decisions, **08 Part A stop**; prompt §9.1), then, on its value on few-knot leaves, a hybrid scored first: **Part A″** (prompt §9.2.4; Decisions, **08 Part A″**) ran there on 2026-12-01 at `6afe63f6`; its records are in `docs/levin-phase-floor/08/measurement-add/`. **The fix is VKDH5** (Decisions, **08 Part A″ stop**; prompt §1, §3 and §9.3). **Part B, the code, is `51ed6f69`, committed on the laptop on `d4056584`, reviewed and pushed 2026-12-02 (Decisions, **08 Part B lands**):** VKDH5 in `AdaptiveLevin/levin_quadrature.py` (`knots=` on `adaptive_levin_sincos` and the driver; on a trusted Levin leaf over $m \ge$ `_LEVIN_KNOT_MIN_KNOTS = 1` knots, $K$ on the knot intervals, $D + |K-Q|$ declared, $K$ returned if $m \ge$ `_LEVIN_KNOT_VALUE_MIN_KNOTS = 5`, value kind `"knots"`; `num_knot_checks`, `num_knot_values`, `num_knot_solves`, `knots_supplied`), equal to VKDH5 bit for bit on 15 driver calls and the six review calls of §9.3.5 (every leaf), but for $K$'s sign on a reversed span, which no knotted call has (its log's deviation 2); `ComputeTargets/QuadSourceIntegral.py` supplies every call's knots from the objects it builds the integrand from, equal to `production_edges`' and Part A″'s extended reader's lists. New tests `test_levin_knots.py` (12; (a) reproduces the blind spot at 5.92× a trusted leaf's declaration) and `test_quadsource_knots.py` (3); breakages (i)–(viii) caught; one existing assertion changed (the yardstick test's key set); AdaptiveLevin 151 → 163, ComputeTargets 781 → 784, the other five equal; the LiouvilleGreen draws bit-identical on 4,320 of 4,320 calls. No issue moved. Part C's dispatch is [the orchestrator note](orchestrator/prompt-08.md)'s §C.5, with X10 added (prompt §9.4); Part C (R34, the census) is next | code `51ed6f69` | [log](logs/08-trust-blind-spot-and-g3-fact-finding.md) |
+| 08 | [The trust check's blind spot, then fact-finding for layer 3 and `rtol`](08-trust-blind-spot-and-g3-fact-finding.md) | **First, the blind spot:** `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]` with `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]` (Decisions, **07d Part A′ stop**, **07d Part C**): trusted Levin leaves counted over 07d's census by the table knots they span; the shared error's mechanism on a leaf sample (order, knots, another method, the value returned); candidate trust tests and declarations scored and run as variants on every referenced call, chosen at a planned stop; R34 against R33 and 07d's census re-run. **Then fact-finding on that census:** G2's Q4 (iii)–(v) and Q5, measured with 07's guard in place: the depth cap, with the depth-cap experiment and G2's L2 reopened (whether any call should reach the cap; Decisions, **G2 L2, reopened**), the dead `local_atol` branch, what `total_converged` means (with `[06m-calls-flagged-unconverged-within-their-request]`, `[07c-stopped-leaf-declaration-overstates]` and `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`), and `rtol`; ending at G3 | Mac Studio (measurement), laptop (code), Mac Studio (R34, census, fact-finding) | Opus | ✍️ 2026-11-30, with [its orchestrator note](orchestrator/prompt-08.md) | ⏸ **Part A** ran on the Mac Studio 2026-11-30 to 2026-12-01 at `b97e6198` and stopped at §2.7; its records are in `docs/levin-phase-floor/08/measurement/`. The user chose VKDV (Decisions, **08 Part A stop**; prompt §9.1), then, on its value on few-knot leaves, a hybrid scored first: **Part A″** (prompt §9.2.4; Decisions, **08 Part A″**) ran there on 2026-12-01 at `6afe63f6`; its records are in `docs/levin-phase-floor/08/measurement-add/`. **The fix is VKDH5** (Decisions, **08 Part A″ stop**; prompt §1, §3 and §9.3). **Part B, the code, is `51ed6f69`, committed on the laptop on `d4056584`, reviewed and pushed 2026-12-02 (Decisions, **08 Part B lands**):** VKDH5 in `AdaptiveLevin/levin_quadrature.py` (`knots=` on `adaptive_levin_sincos` and the driver; on a trusted Levin leaf over $m \ge$ `_LEVIN_KNOT_MIN_KNOTS = 1` knots, $K$ on the knot intervals, $D + |K-Q|$ declared, $K$ returned if $m \ge$ `_LEVIN_KNOT_VALUE_MIN_KNOTS = 5`, value kind `"knots"`; `num_knot_checks`, `num_knot_values`, `num_knot_solves`, `knots_supplied`), equal to VKDH5 bit for bit on 15 driver calls and the six review calls of §9.3.5 (every leaf), but for $K$'s sign on a reversed span, which no knotted call has (its log's deviation 2); `ComputeTargets/QuadSourceIntegral.py` supplies every call's knots from the objects it builds the integrand from, equal to `production_edges`' and Part A″'s extended reader's lists. New tests `test_levin_knots.py` (12; (a) reproduces the blind spot at 5.92× a trusted leaf's declaration) and `test_quadsource_knots.py` (3); breakages (i)–(viii) caught; one existing assertion changed (the yardstick test's key set); AdaptiveLevin 151 → 163, ComputeTargets 781 → 784, the other five equal; the LiouvilleGreen draws bit-identical on 4,320 of 4,320 calls. No issue moved. Part C's dispatch is [the orchestrator note](orchestrator/prompt-08.md)'s §C.5, with X10 added (prompt §9.4). **Part C** on the Mac Studio, 2026-12-02 to 2026-12-07, through an orchestrator session there, from the worktree `SecondaryGWKit-lpf08-2fe8c43` at `2fe8c438` (code `51ed6f69`), with planned stops 1, 2 and 3 (Decisions, **08 Part C**). **R34** `levin-phase-floor-08-r34-08-20261202T103054`, `1b332ffa…`: S0′, S1 (12 of 12, worst 0.0477), S2 ($5.7\times10^{-5}$, $1.6\times10^{-4}$), S3 (0 violations, largest 0.0447) and S4 hold; outside `QuadSourceIntegral` 360,462 rows identical; 536 of 864 QSI rows moved, each with a knot check, none without; `total_converged` 864 → 864; the stage 2.07× R33's. **The census** `levin-phase-floor-08-census-20261202T184219` (checkpoint `8817b441…`, 18,560 of 18,560, 137,200 s, 1.73× 07d's, none over budget), Part D's "before": **X0–X10 hold** (X0 (3) on the user's reading of the quiet unit); X10 on all 289,482 calls; X1 on 194,859 untouched calls; X4 on 930 scorings, none converged and dishonest, R2-28 0.000132 (07d 1.10); X8 4,293 records; X9 1,520,517 re-declared leaves. 7 group calls at `1e-8` newly unconverged at 1.00003–1.0047 of their request, 3 newly converged. **refs8:** of the 55 calls moved past the sum of the two codes' abserrs, 07d understates on all 55 (1.676–22.38), 08 is honest on all 55 (at most 0.00293). **The f[1] leaves** (the Y calls): honest against their declaration on all 207 scored leaves (at most 0.224); at 5–19 knots $K$ closer on 39, $Q$ on 55. The Mac Studio review passed every §C.2 check; on the laptop the copy (1,749 records, 15 run files) was checked by SHA-256 and X4, X6 and two rehearsal rows re-checked from the copies, every figure equal to the agents'. Three issues close, four open, one narrows. **Part D** (§10, the fact-finding toward G3) is next | code `51ed6f69` | [log](logs/08-trust-blind-spot-and-g3-fact-finding.md) |
 
 **Legend.** ✍️ written · ⏸ held, with what it waits on · ⬜ not yet · 🟡 partly landed, with what is pending · ✅ landed · ⛔ stopped and superseded.
 
@@ -1233,132 +1234,6 @@ regions harder.
   leaves), then reference production calls at the largest raw phases. Not assigned. The user: *"Yes,
   items 6–8 as revised"*.
 
-- **[07c-r2-28-trusted-levin-leaf-hides-a-common-error]** *(opened 2026-11-19 by the orchestrator on
-  the user's word, from 07c's Part A `issues.md` items 7, 11 and 12)* — a trusted Levin leaf whose
-  phase rates range by less than the range rule's 10 can carry an error common to its halves and
-  quarters, which its trust check cannot see.
-  - **Where seen.** R2-28 (census call `c-*-0-13757-5`, both rtols). One depth-4 trusted Levin leaf
-    on [22.3567, 23.5393] carries −2.338×10⁻³⁷ against an $e'$ of 1.874×10⁻³⁷ (1.25), and the call's
-    error, −2.30×10⁻³⁷, is 1.10–1.14 of its abserr under every 07b-lineage code (07b's tree and all
-    seven of 07c's variants make this leaf, equal in hex). Its halves and quarters agree ($r =
-    0.0048$, partly by cancellation), so $e' \approx \delta_1$, the difference of two same-signed
-    errors, is below the error; $q = 3.26$. Levin solves at $N \pm 8$ on its pieces scatter at about
-    $10^{-37}$, $10^3$–$10^4$ times their floor. Re-measured by the orchestrator against its own
-    Gauss–Legendre reference.
-  - **Why 07a's code was honest:** its single region declared the root's floor, $8.68\times10^{-34}$,
-    $1.8\times10^4$ times its error.
-  - **One call so far.** Of 07c Part A's 299 scored calls, only R2-28 has every code above its abserr;
-    four others share an error across all eight codes at 0.54–0.83 of it. At leaf level only R2-28's
-    leaves have references. 07b's Part A recorded carriers of the same kind at 1.17–2.66 of $e'$.
-  - **Not the chase's stop:** 07c's (S) does not stop this leaf ($\delta_1/\nu_B = 2.7\times10^4$); it
-    converges the call onto the leaf's error, at 1.143, where 07b's code is unconverged at 1.107. 07c's
-    Y4 reports R2-28 against this issue (07c §9.5).
-
-  **Impact:** a declared error short by about 14% on R2-28; the error is $1.6\times10^{-4}$ of the
-  call's request.
-
-  **Next step:** find a way to surface such a leaf's true error. The user: *"We can look at `R2-28`
-  later; it's still a relatively small error in the big picture, and the fix is to find a way of
-  surfacing the true error"*. Not assigned.
-
-  **Narrowed (2026-11-24), from 07d's Part A′ and its addendum** (Part A′ `issues.md` item 5, the
-  addendum's `issues_add.md` items 1–3; `docs/levin-phase-floor/07d/measurement-a2/`; prompt 07d
-  §9.4.2–§9.4.3). The mechanism is the trust check's blind spot: when $V_P$, the halves and the
-  quarters share an error, the check passes and the leaf declares about $\delta_1$, below its error.
-  - **A second call.** On `R:a:W2-0-12977-5` a region with $V = 59.4\pi$ at depth 4 has $V_P$, its
-    halves and three Levin quarters sharing an error of $-3.6$ to $-4.0\times10^{-31}$. At $6$–$10\pi$
-    the fourth quarter's own Levin error, $+2.13\times10^{-31}$, makes the check refuse the region. At
-    $12\pi$ that quarter goes to ${\rm CC}_{93}$, the check trusts the region with $D$ 0.12 of its true
-    error, and the call is converged and dishonest at 2.79
-    (`addendum/out/dissect_b.md`). `band_20_32v|group|1e-7#43` ($V = 21.7\pi$) is refused at
-    $6$–$10\pi$ ($r = 3.83$) and trusted at $12\pi$ ($r = 0.135$), at 0.76 of its true error.
-  - **Near the edge.** On 49 trusted checks with $D/\text{true}$ in $[0.95, 1.05]$, the returned $Q$
-    carries the halves' error, $D \approx \delta_1$ follows it by construction, and $V_P$ is about 35×
-    more accurate than $Q$ (`addendum/out/edge_vp_add.json`).
-  - **Under the ${\rm CC}_{47}$ fallback** two trusted checks understate:
-    `band_20_32v|group|1e-7#79` at $8\pi$ (0.91, on both references; visited, not returned) and
-    `band_8_10|group|1e-8#23` at $6\pi$ and $8\pi$ (0.51, on the smooth-phase reference). Under the
-    ${\rm CC}_{93}$ fallback both checks are untrusted.
-  - **Under V93T10,** R2-28 is predicted converged and dishonest at 1.10 (07d §9.4.5). The fix does
-    not change the Levin route's declarations, and the gate at $10\pi$ does not reproduce the two
-    $12\pi$ cases above.
-
-  **Assigned (2026-11-24): prompt 08** (Decisions, **07d Part A′ stop**): the trust check's blind spot,
-  a check that passes when $V_P$, the halves and the quarters share an error and returns $Q$ where
-  $V_P$ is the better value, with `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]`. The user: *"Go
-  with V93T10, and put the blind spot in 08"*.
-
-  **Evidence added (2026-11-30), from 07d's Part C** (Decisions, **07d Part C**; `VERIFICATION.md` §7d.5;
-  `docs/levin-phase-floor/07d/refs7/` and `diag5/`). **The blind spot at census scale.** Seven census
-  calls moved past the sum of 07c's and 07d's abserrs; references (refs7) decide all seven. 07d
-  understates on five, each converged at both codes and honest at 07c: `h-1e-8-0-33853` #4 (4.18),
-  `h-1e-8-3-37337` #1 (2.99), `h-1e-8-0-12591` #5 (2.87), `h-1e-7-0-12977` #3 (2.35) and
-  `h-1e-8-0-33699` #4 (1.68). 07c understates on `h-1e-8-3-13905` #2 and #3 (3.79), where 07d is honest.
-  diag5 replayed the six at both codes and referenced all 841 returned leaves:
-  - **On each, one trusted coarse Levin leaf carries the call's error:** depth 1–4, $V/\pi$ 58–344, 79–137
-    amplitude-table knots inside, $r$ 0.03–0.20, true error 2.6–15× its $D$, a share 0.967–1.004. Its
-    solve, halves and quarters carry errors of one size and mostly one sign, so $\delta_1$ and $\delta_2$
-    are 10–15× smaller than the shared error. Every Levin sub-solve involved is bit-identical at the two
-    codes; 07c's tree covers the same span with 5–22 leaves at depths 3–10. The control is the mirror
-    image: 07c's leaf over 178 knots, 9.9×.
-  - **The code changes which calls expose it,** not the leaf. On 33853, 12591 and 33699 07d's other
-    leaves meet the request before the leaf is bisected. On 37337 and 12977 the leaf's last quarter
-    ($V = 9.20\pi$, $9.95\pi$) now goes to ${\rm CC}_{93}$, which is accurate, and the check trusts the
-    leaf that 07c's inaccurate Levin quarter made it refuse. Part A′'s addendum saw this at $12\pi$, and
-    07d §9.4.5 said $10\pi$ did not reproduce it; the census shows it does.
-  - **The knots, a correlation:** all 7 Levin leaves that understate on these calls, across both codes,
-    hold 60 or more knots; none of 249 with fewer than 20 does. No solve split at the knots was run.
-  - **Not closed:** the full per-leaf sum on 37337, 12977 and the control, whose leaves of $V/\pi$
-    $10^3$–$1.6\times10^8$ v4 cannot reference (`[07d-v4-cannot-reference-high-v-levin-leaves]`).
-
-  diag5's proposed `[07d-levin-trust-blind-to-shared-error]` and `[07d-cc-quarter-flips-levin-trust]` are
-  this issue and are folded into it. **For 08,** besides the fix: count the census calls (07d's census,
-  08's "before") that carry a trusted Levin leaf over a knot-dense span, from the census records, and score
-  any fix on these six calls and R2-28. 07d's code is not reverted: the same change corrects the control
-  and 172 unconverged calls. The user: *"Yes, those rulings can stand"*.
-
-  **Narrowed (2026-12-01), by 08's Part A** (prompt 08 §9.1–§9.2; `docs/levin-phase-floor/08/measurement/`,
-  its `issues.md` items 1 and 2 folded in on the user's word). **The mechanism is the amplitude tables' knots.**
-  - **The count:** 2,021,782 trusted Levin leaves in 211,579 calls of 07d's census; group leaves over 60+ knots
-    69,829 / 71,632 and over 20–59 knots 136,960 / 131,055 (`1e-7` / `1e-8`); in 1,428 / 1,298 calls the 60+-knot
-    leaves declare 0.9 or more of the call's abserr. 272,609 leaves are on analytic calls whose knots were not read.
-  - **On 1,414 scored sample leaves, 86 understate,** 50 of the 97 scored in group 60+ knots at $V/\pi$ 60–$10^3$.
-    On all 86 $V_P$, the halves and $Q$ share a sign (shared part a median 1.6 $\delta_1$). Order barely helps ($2N$
-    leaves 0.19 of the error); the split at the knot nearest the midpoint (07d's (K)) leaves 1.00; **the leaf
-    re-solved on its knot intervals leaves $8.3\times10^{-5}$.**
-  - **No signal catches all 86.** The best, $|K-Q| > D$ with $K$ the knot re-solve, catches 84 with 11 false
-    refusals against $e'$ (54 against $D$); its misses are an analytic leaf with no knots on an unsettled reference,
-    and a leaf at 1.011 with ratio 0.978; its smallest detection margin is 1.0045.
-  - **Variants:** VKR, VKR5, VKD and VKDV make all 493 scored referenced calls honest or unconverged (07d's code: 12
-    dishonest), with no `converged` change on 4,294 calls; group wall 2.21–2.50× on the replayed set.
-  - **The value returned** (the orchestrator, §9.2.3): $K$ is closer to the reference than $Q$ on knot-dense
-    leaves (60+ knots: 205 to 0) and often farther on few-knot ones (2–4 knots: 15 to 33); on 341 scored referenced
-    calls VKDV is closer than VKD on 239 and farther on 100, by up to 142×, honest throughout. The declaration
-    $D + |K - Q|$ bounds $K$ on every one of 1,790 settled leaves (worst 0.950).
-
-  The user chose VKDV (*"OK, let's go for VKDV"*), kept its declaration without $K$'s own error (*"Agreed, keep
-  VKDV as replayed"*), and on the value finding asked for a hybrid to be scored first (*"yes, let's at least score
-  the hybrid to see what it does"*): prompt 08 §9.2.4, Part A″.
-
-  **Narrowed (2026-12-01), by 08's Part A″** (prompt 08 §9.3; `docs/levin-phase-floor/08/measurement-add/`, its
-  `issues.md` item 2 folded in on the user's word). **The fix is VKDH5:** every trusted Levin leaf spanning a knot
-  declares $D + |K-Q|$, and returns $K$ only if it spans five or more knots.
-  - **Honesty:** VKD, VKDV, VKDH5, VKDH20 and VKDH60 each make 492 of 493 scored referenced calls honest and 1
-    unconverged, and the 82 referenced analytic calls whose knots are on the three-Bessel sine component honest, with
-    no `converged` change on 4,294 calls. R2-28 under VKDH5 is at 0.000132 of its abserr.
-  - **Accuracy** (each code's distance from the reference compared with another's, decided beyond twice the
-    reference's spread): VKDH5 is closer than VKD on 247 calls and farther on 90, closer than VKDV on 148 and farther
-    on 109, closer than VKDH20 on 162 and farther on 99; more than 10× farther than the better of VKD and VKDV on 13
-    calls (VKD 153, VKDV 27, VKDH20 49). Its returned value against $e' + |K-Q|$ is bounded on every settled leaf
-    (worst 0.743).
-  - **VKD's value is not 07d's call by call** (Part A″'s item 2): although every leaf returns $Q$, the wider
-    declarations move where the driver refines, and VKD's call value differs from 07d's on 33 of 4,294 calls (of
-    the 21 scored, closer on 19, farther on 1 by a factor of 1.000, undecided on 1). Under VKDH5, 88 of the 440
-    touched calls whose leaves all return $Q$ differ from 07d's at call level. Part C's X1 counts these as touched.
-
-  The user: *"Go with VKDH5"*; *"Yes to both; open it for Part C and fold into R2-28"*. Closes or narrows at 08's
-  records commit, as the prompt's header says.
-
 - **[07c-stopped-leaf-declaration-overstates]** *(opened 2026-11-20 by the orchestrator on the user's
   word, from 07c's census agent's `issues.md` item 2, the Mac Studio review's observation 2 and 07c's
   Part B log, Observations 5)* — a leaf 07c's stop returns untrusted declares
@@ -1557,6 +1432,17 @@ regions harder.
 
   **Next step:** for `tools/filon_reference.py`'s owner. Not assigned.
 
+  **On the name.** `adaptive_levin_sincos` integrates $f_0 \sin\theta + f_1 \cos\theta$. The calls with
+  `f = [lambda x: 0.0, lambda x: -Levin_f(x)]` are the three-Bessel **Y** calls, and their component multiplies
+  $\cos\theta$; "sine component" and "J call" above are misnomers. The identifier is kept.
+
+  **Narrowed 2026-12-08 by prompt 08** (Decisions, **08 Part C**). Part A″'s extended reader
+  (`docs/levin-phase-floor/08/measurement-add/scripts/knots_add.py`) reads every component, `f[1]` included, and
+  `ComputeTargets/QuadSourceIntegral.py` (code `51ed6f69`) supplies every three-Bessel call's knots from the objects it
+  holds; X10 shows them equal on all 289,482 census calls. `tools/filon_reference.production_edges` and Part A's reader
+  are unchanged, so a tool that walks `f[0]` alone still misses them. The user: *"Yes, go ahead with the issue rulings as
+  recommended"*.
+
 - **[07d-leaf-reference-understates-its-own-error]** *(opened 2026-11-24 by the orchestrator on the
   user's word, from 07d's Part A′ `issues.md` item 3, the addendum's `issues_add.md` item 5 and the
   orchestrator's check of v4)* — the leaf references 07d measured against can understate their own
@@ -1621,28 +1507,6 @@ regions harder.
 
   **Next step:** with the Levin solve's error model. Not assigned.
 
-- **[07d-trusted-q-beats-cc93-on-knotted-group-leaves]** *(opened 2026-11-24 by the orchestrator on
-  the user's word, from 07d's Part A′ `issues.md` item 7)* — on knotted group leaves a trusted Levin
-  $Q$ is usually more accurate than ${\rm CC}_{93}$, which is more accurate than $V_P$.
-  - **Where seen** (Part A′'s table 4b,
-    `docs/levin-phase-floor/07d/measurement-a2/out/tables/t4b_routes_by_kind_knots.md`). On group
-    leaves with 5+ knots, ${\rm CC}_{93}$ is closer than $V_P$ on 515 of 516. $Q$ is closer than
-    ${\rm CC}_{93}$ on 310, against 37.
-  - **Under V93T10,** regions below $10\pi$ that the tree solved by Levin, with a trusted $Q$, return
-    ${\rm CC}_{93}$. pair93 bounds its error, so this is accuracy, not honesty.
-  - **With the blind spot.** Where $V_P$, the halves and the quarters share an error, $Q$ carries the
-    halves' error and $V_P$ is the better value
-    (`[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`).
-
-  **Impact:** on knotted group leaves between $6\pi$ and $10\pi$, a returned value less accurate than a
-  trusted $Q$ could be, within its declaration.
-
-  **Next step:** which value a region returns, with the trust check's blind spot.
-
-  **Assigned (2026-11-24): prompt 08** (Decisions, **07d Part A′ stop**), with
-  `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`. The user: *"I am happy with your proposed
-  rulings, so open them in this commit"*.
-
 - **[07d-high-v-levin-leaves-understate-far-below-budget]** *(opened 2026-11-24 by the orchestrator on
   the user's word, from 07d's Part A′ addendum `issues_add.md` item 4 and the orchestrator's
   observation)* — Levin leaves at very large phase variation understate on their own, far below the
@@ -1677,25 +1541,64 @@ regions harder.
   `[07d-leaf-reference-understates-its-own-error]` and `[07d-v4-cannot-reference-high-v-levin-leaves]`), then
   the strata filled. Not assigned. The user: *"for now, just record these and move on"*; *"Issues: fine"*.
 
-- **[08-addendum-k-unmeasured-on-sine-component-leaves]** *(opened 2026-12-01 by the orchestrator on the
-  user's word, from 08's Part A″ `issues.md` item 1)* — on the three-Bessel calls whose knots are on the sine
-  component, the knot re-solve $K$ is not measured against $Q$ at leaf level, and VKDH5 returns it there.
-  - **Why unmeasured.** Part A's leaf sample read its knots with Part A's reader, which reads only `f[0]`; on these
-    calls `f[0]` is `lambda x: 0.0` and the amplitudes are `f[1]`'s. So its 238 sampled leaves on these calls carry
-    no $K$ (`docs/levin-phase-floor/08/measurement-add/out/tables/a2_leaves.md`). Part A″'s extended reader reads
-    them: of the 1,760 such calls replayed, 972 have no knot inside the span, 160 have 1–4 and 628 have 5–19.
-  - **Where VKDH5 acts on them:** 90 leaves return $K$ (5–19 knots) of the 4,294 replays. At call level the 82
-    referenced ones are honest under every code; VKDH5 is farther from the reference than 07d's code on two,
-    `d:h-1e-*-2-1577|a18` (0.0023 → 0.0036 and 0.0010 → 0.0023 of the abserr), and equals it on four of the six
-    where VKDV moves (the log's observation 2).
+- **[08-k-loses-to-q-on-three-bessel-cos-component-leaves]** *(opened 2026-12-08 by the orchestrator on the user's
+  word, from 08's Part C f[1] measurement)* — on the trusted Levin leaves of the three-Bessel Y calls (amplitudes on
+  `f[1]`, which multiplies $\cos\theta$; the prompt's "sine component") at 5–19 knots, the knot re-solve $K$ is less
+  accurate than $Q$ more often than not, and VKDH5 returns $K$ there.
+  - **Measured** (`docs/levin-phase-floor/08/review/sine/out/tables/tables_sine.md`, T1; 480 settled leaves): at 5–9
+    knots $K$ closer on 37 and $Q$ on 47; at 10–19, 2 and 8; at 1–4, where $Q$ is returned, 25 and 46. On Part A's group
+    and f[0] (J-call) leaves at 5–19 knots $K$ was closer more often (55 to 36 pooled; 11 to 4 on the J calls), which is
+    the evidence $T = 5$ rests on.
+  - **Honest throughout:** the value returned is bounded by the leaf's declaration on all 207 decided leaves (at most
+    0.224). But on 12 leaves (3–6 knots) $D + |K-Q|$ alone understates, 1.11–9.16, and the declaration holds only through
+    `budget_err`'s other terms (5.7–129 times $D + |K-Q|$). Not attributed.
 
-  **Impact:** the leaf-level case for returning $K$ at five or more knots covers the group calls and the cosine
-  component only. On the sine component it rests on call-level references.
+  **Impact:** on the Y calls, VKDH5 gives up accuracy on leaves of 5–19 knots, within the declared error.
 
-  **Next step:** Part A's B-M measurement ($K$ and $Q$ against v4, or the 48-point rule) on a stratified sample of
-  these calls' trusted Levin leaves, with the knots the census supplied. **Assigned (2026-12-01):** to 08's Part C,
-  beside the census (prompt 08 §9.3.6; orchestrator note §C.1), because the census is the first run of the code on
-  every such call. The user: *"Yes to both; open it for Part C and fold into R2-28"*.
+  **Next step:** a later prompt measures and chooses the value threshold by call kind (or component), with the 12
+  leaves' declaration attributed. Not assigned. The user: *"Yes, go ahead with the issue rulings as recommended"*.
+
+- **[08-analytic-knot-redeclaration-leaves-abserr-unchanged]** *(opened 2026-12-08 by the orchestrator on the user's
+  word, from 08's rehearsal agent's `issues.md` item 1 and its census agent's item 3)* — most analytic calls whose leaves
+  are re-solved on their knots keep a stored abserr bit-identical to 07d's.
+  - **Measured:** in the census, 35,801 of 38,464 acted analytic calls keep their abserr bit-identical, though their
+    49,179 re-solved leaves each add $|K-Q|$ to their declaration (per call, the largest $|K-Q|/D$: median 1.14, p90 39).
+    In R34, 1,466 of 1,713 acted analytic calls keep their block record; 25 rows did not move although a call in each
+    had a check (`docs/levin-phase-floor/08/rehearsal/out/knot_counts.txt`).
+  - **Expected otherwise:** §1.1 re-declares every re-solved leaf, so a call's abserr should move unless $|K-Q|$ falls
+    below the resolution of the call's sum, or unless the abserr is not the leaf declarations' sum. The re-solved leaves
+    declare a median 0.005 of an analytic call's abserr.
+
+  **Impact:** none on honesty seen (X4 holds); what the analytic call's abserr is made of is not shown.
+
+  **Next step:** from the census records, $|K-Q|$ against the call's abserr and its other terms on the analytic leaves
+  with a knot check. Not assigned. The user: *"Yes, go ahead with the issue rulings as recommended"*.
+
+- **[08-knot-redeclared-leaves-outside-x9]** *(opened 2026-12-08 by the orchestrator on the user's word, from 08's
+  census agent's `issues.md` item 4 and the Mac Studio review's observation 4)* — re-solved leaves returned
+  floor-limited are outside X9's population.
+  - **Measured:** 76,867 re-solved leaves are returned floor-limited (`trusted` None, value kind "own"; group 70,472, J
+    3,126, Y 3,269). On K0 their declaration was checked to include $|K-Q|$. Nine of them record no declared resolution
+    (NaN), in calls unconverged under both codes (`h-1e-*-0-14051` #6, `h-1e-8-0-14312` #5).
+
+  **Impact:** X9's statement covers trusted leaves only; these are counted, not scored.
+
+  **Next step:** X9's check extended to floor-limited re-solved leaves, and the nine NaN records explained. Not
+  assigned. The user: *"Yes, go ahead with the issue rulings as recommended"*.
+
+- **[08-quadsource-knots-read-through-private-attributes]** *(opened 2026-12-08 by the orchestrator on the user's word,
+  from 08 Part B's log, observation 2)* — `QuadSourceIntegral` reads the integrand's knots through attributes the objects
+  keep private.
+  - **Where:** `_phase_group_knots` and `_three_bessel_knots` read `PrimitivePhase._spline` and `._leading`,
+    `TkSourceFunctions._friction_F`, `ZSplineWrapper._spline` and the Bessel objects' `_corrections`, as 08's readers
+    do. An object without the representation contributes no knots, without an error (Part B's deviation 4).
+  - **Checked so far:** X10, every census call's list equal to the readers' (289,482 calls).
+
+  **Impact:** a production object of another shape would give a short knot list silently, and the fix would not act
+  where it should.
+
+  **Next step:** a public knot accessor on each class (beside `z_samples`), and `QuadSourceIntegral` reading it. Not
+  assigned. The user: *"Yes, go ahead with the issue rulings as recommended"*.
 
 - **[06-time-integrals-must-reach-late-resonances]** *(opened 2026-10-27 by the orchestrator,
   from the user's decision on 06's P1, Decisions **06 P1** and **07 scope**)* — the time integrals
@@ -1827,6 +1730,206 @@ regions harder.
 01 confirms whether it reaches A3 v2, and narrows it there.
 
 ## 4. Resolved issues
+
+- **[07c-r2-28-trusted-levin-leaf-hides-a-common-error]** *(opened 2026-11-19 by the orchestrator on
+  the user's word, from 07c's Part A `issues.md` items 7, 11 and 12)* — a trusted Levin leaf whose
+  phase rates range by less than the range rule's 10 can carry an error common to its halves and
+  quarters, which its trust check cannot see.
+  - **Where seen.** R2-28 (census call `c-*-0-13757-5`, both rtols). One depth-4 trusted Levin leaf
+    on [22.3567, 23.5393] carries −2.338×10⁻³⁷ against an $e'$ of 1.874×10⁻³⁷ (1.25), and the call's
+    error, −2.30×10⁻³⁷, is 1.10–1.14 of its abserr under every 07b-lineage code (07b's tree and all
+    seven of 07c's variants make this leaf, equal in hex). Its halves and quarters agree ($r =
+    0.0048$, partly by cancellation), so $e' \approx \delta_1$, the difference of two same-signed
+    errors, is below the error; $q = 3.26$. Levin solves at $N \pm 8$ on its pieces scatter at about
+    $10^{-37}$, $10^3$–$10^4$ times their floor. Re-measured by the orchestrator against its own
+    Gauss–Legendre reference.
+  - **Why 07a's code was honest:** its single region declared the root's floor, $8.68\times10^{-34}$,
+    $1.8\times10^4$ times its error.
+  - **One call so far.** Of 07c Part A's 299 scored calls, only R2-28 has every code above its abserr;
+    four others share an error across all eight codes at 0.54–0.83 of it. At leaf level only R2-28's
+    leaves have references. 07b's Part A recorded carriers of the same kind at 1.17–2.66 of $e'$.
+  - **Not the chase's stop:** 07c's (S) does not stop this leaf ($\delta_1/\nu_B = 2.7\times10^4$); it
+    converges the call onto the leaf's error, at 1.143, where 07b's code is unconverged at 1.107. 07c's
+    Y4 reports R2-28 against this issue (07c §9.5).
+
+  **Impact:** a declared error short by about 14% on R2-28; the error is $1.6\times10^{-4}$ of the
+  call's request.
+
+  **Next step:** find a way to surface such a leaf's true error. The user: *"We can look at `R2-28`
+  later; it's still a relatively small error in the big picture, and the fix is to find a way of
+  surfacing the true error"*. Not assigned.
+
+  **Narrowed (2026-11-24), from 07d's Part A′ and its addendum** (Part A′ `issues.md` item 5, the
+  addendum's `issues_add.md` items 1–3; `docs/levin-phase-floor/07d/measurement-a2/`; prompt 07d
+  §9.4.2–§9.4.3). The mechanism is the trust check's blind spot: when $V_P$, the halves and the
+  quarters share an error, the check passes and the leaf declares about $\delta_1$, below its error.
+  - **A second call.** On `R:a:W2-0-12977-5` a region with $V = 59.4\pi$ at depth 4 has $V_P$, its
+    halves and three Levin quarters sharing an error of $-3.6$ to $-4.0\times10^{-31}$. At $6$–$10\pi$
+    the fourth quarter's own Levin error, $+2.13\times10^{-31}$, makes the check refuse the region. At
+    $12\pi$ that quarter goes to ${\rm CC}_{93}$, the check trusts the region with $D$ 0.12 of its true
+    error, and the call is converged and dishonest at 2.79
+    (`addendum/out/dissect_b.md`). `band_20_32v|group|1e-7#43` ($V = 21.7\pi$) is refused at
+    $6$–$10\pi$ ($r = 3.83$) and trusted at $12\pi$ ($r = 0.135$), at 0.76 of its true error.
+  - **Near the edge.** On 49 trusted checks with $D/\text{true}$ in $[0.95, 1.05]$, the returned $Q$
+    carries the halves' error, $D \approx \delta_1$ follows it by construction, and $V_P$ is about 35×
+    more accurate than $Q$ (`addendum/out/edge_vp_add.json`).
+  - **Under the ${\rm CC}_{47}$ fallback** two trusted checks understate:
+    `band_20_32v|group|1e-7#79` at $8\pi$ (0.91, on both references; visited, not returned) and
+    `band_8_10|group|1e-8#23` at $6\pi$ and $8\pi$ (0.51, on the smooth-phase reference). Under the
+    ${\rm CC}_{93}$ fallback both checks are untrusted.
+  - **Under V93T10,** R2-28 is predicted converged and dishonest at 1.10 (07d §9.4.5). The fix does
+    not change the Levin route's declarations, and the gate at $10\pi$ does not reproduce the two
+    $12\pi$ cases above.
+
+  **Assigned (2026-11-24): prompt 08** (Decisions, **07d Part A′ stop**): the trust check's blind spot,
+  a check that passes when $V_P$, the halves and the quarters share an error and returns $Q$ where
+  $V_P$ is the better value, with `[07d-trusted-q-beats-cc93-on-knotted-group-leaves]`. The user: *"Go
+  with V93T10, and put the blind spot in 08"*.
+
+  **Evidence added (2026-11-30), from 07d's Part C** (Decisions, **07d Part C**; `VERIFICATION.md` §7d.5;
+  `docs/levin-phase-floor/07d/refs7/` and `diag5/`). **The blind spot at census scale.** Seven census
+  calls moved past the sum of 07c's and 07d's abserrs; references (refs7) decide all seven. 07d
+  understates on five, each converged at both codes and honest at 07c: `h-1e-8-0-33853` #4 (4.18),
+  `h-1e-8-3-37337` #1 (2.99), `h-1e-8-0-12591` #5 (2.87), `h-1e-7-0-12977` #3 (2.35) and
+  `h-1e-8-0-33699` #4 (1.68). 07c understates on `h-1e-8-3-13905` #2 and #3 (3.79), where 07d is honest.
+  diag5 replayed the six at both codes and referenced all 841 returned leaves:
+  - **On each, one trusted coarse Levin leaf carries the call's error:** depth 1–4, $V/\pi$ 58–344, 79–137
+    amplitude-table knots inside, $r$ 0.03–0.20, true error 2.6–15× its $D$, a share 0.967–1.004. Its
+    solve, halves and quarters carry errors of one size and mostly one sign, so $\delta_1$ and $\delta_2$
+    are 10–15× smaller than the shared error. Every Levin sub-solve involved is bit-identical at the two
+    codes; 07c's tree covers the same span with 5–22 leaves at depths 3–10. The control is the mirror
+    image: 07c's leaf over 178 knots, 9.9×.
+  - **The code changes which calls expose it,** not the leaf. On 33853, 12591 and 33699 07d's other
+    leaves meet the request before the leaf is bisected. On 37337 and 12977 the leaf's last quarter
+    ($V = 9.20\pi$, $9.95\pi$) now goes to ${\rm CC}_{93}$, which is accurate, and the check trusts the
+    leaf that 07c's inaccurate Levin quarter made it refuse. Part A′'s addendum saw this at $12\pi$, and
+    07d §9.4.5 said $10\pi$ did not reproduce it; the census shows it does.
+  - **The knots, a correlation:** all 7 Levin leaves that understate on these calls, across both codes,
+    hold 60 or more knots; none of 249 with fewer than 20 does. No solve split at the knots was run.
+  - **Not closed:** the full per-leaf sum on 37337, 12977 and the control, whose leaves of $V/\pi$
+    $10^3$–$1.6\times10^8$ v4 cannot reference (`[07d-v4-cannot-reference-high-v-levin-leaves]`).
+
+  diag5's proposed `[07d-levin-trust-blind-to-shared-error]` and `[07d-cc-quarter-flips-levin-trust]` are
+  this issue and are folded into it. **For 08,** besides the fix: count the census calls (07d's census,
+  08's "before") that carry a trusted Levin leaf over a knot-dense span, from the census records, and score
+  any fix on these six calls and R2-28. 07d's code is not reverted: the same change corrects the control
+  and 172 unconverged calls. The user: *"Yes, those rulings can stand"*.
+
+  **Narrowed (2026-12-01), by 08's Part A** (prompt 08 §9.1–§9.2; `docs/levin-phase-floor/08/measurement/`,
+  its `issues.md` items 1 and 2 folded in on the user's word). **The mechanism is the amplitude tables' knots.**
+  - **The count:** 2,021,782 trusted Levin leaves in 211,579 calls of 07d's census; group leaves over 60+ knots
+    69,829 / 71,632 and over 20–59 knots 136,960 / 131,055 (`1e-7` / `1e-8`); in 1,428 / 1,298 calls the 60+-knot
+    leaves declare 0.9 or more of the call's abserr. 272,609 leaves are on analytic calls whose knots were not read.
+  - **On 1,414 scored sample leaves, 86 understate,** 50 of the 97 scored in group 60+ knots at $V/\pi$ 60–$10^3$.
+    On all 86 $V_P$, the halves and $Q$ share a sign (shared part a median 1.6 $\delta_1$). Order barely helps ($2N$
+    leaves 0.19 of the error); the split at the knot nearest the midpoint (07d's (K)) leaves 1.00; **the leaf
+    re-solved on its knot intervals leaves $8.3\times10^{-5}$.**
+  - **No signal catches all 86.** The best, $|K-Q| > D$ with $K$ the knot re-solve, catches 84 with 11 false
+    refusals against $e'$ (54 against $D$); its misses are an analytic leaf with no knots on an unsettled reference,
+    and a leaf at 1.011 with ratio 0.978; its smallest detection margin is 1.0045.
+  - **Variants:** VKR, VKR5, VKD and VKDV make all 493 scored referenced calls honest or unconverged (07d's code: 12
+    dishonest), with no `converged` change on 4,294 calls; group wall 2.21–2.50× on the replayed set.
+  - **The value returned** (the orchestrator, §9.2.3): $K$ is closer to the reference than $Q$ on knot-dense
+    leaves (60+ knots: 205 to 0) and often farther on few-knot ones (2–4 knots: 15 to 33); on 341 scored referenced
+    calls VKDV is closer than VKD on 239 and farther on 100, by up to 142×, honest throughout. The declaration
+    $D + |K - Q|$ bounds $K$ on every one of 1,790 settled leaves (worst 0.950).
+
+  The user chose VKDV (*"OK, let's go for VKDV"*), kept its declaration without $K$'s own error (*"Agreed, keep
+  VKDV as replayed"*), and on the value finding asked for a hybrid to be scored first (*"yes, let's at least score
+  the hybrid to see what it does"*): prompt 08 §9.2.4, Part A″.
+
+  **Narrowed (2026-12-01), by 08's Part A″** (prompt 08 §9.3; `docs/levin-phase-floor/08/measurement-add/`, its
+  `issues.md` item 2 folded in on the user's word). **The fix is VKDH5:** every trusted Levin leaf spanning a knot
+  declares $D + |K-Q|$, and returns $K$ only if it spans five or more knots.
+  - **Honesty:** VKD, VKDV, VKDH5, VKDH20 and VKDH60 each make 492 of 493 scored referenced calls honest and 1
+    unconverged, and the 82 referenced analytic calls whose knots are on the three-Bessel sine component honest, with
+    no `converged` change on 4,294 calls. R2-28 under VKDH5 is at 0.000132 of its abserr.
+  - **Accuracy** (each code's distance from the reference compared with another's, decided beyond twice the
+    reference's spread): VKDH5 is closer than VKD on 247 calls and farther on 90, closer than VKDV on 148 and farther
+    on 109, closer than VKDH20 on 162 and farther on 99; more than 10× farther than the better of VKD and VKDV on 13
+    calls (VKD 153, VKDV 27, VKDH20 49). Its returned value against $e' + |K-Q|$ is bounded on every settled leaf
+    (worst 0.743).
+  - **VKD's value is not 07d's call by call** (Part A″'s item 2): although every leaf returns $Q$, the wider
+    declarations move where the driver refines, and VKD's call value differs from 07d's on 33 of 4,294 calls (of
+    the 21 scored, closer on 19, farther on 1 by a factor of 1.000, undecided on 1). Under VKDH5, 88 of the 440
+    touched calls whose leaves all return $Q$ differ from 07d's at call level. Part C's X1 counts these as touched.
+
+  The user: *"Go with VKDH5"*; *"Yes to both; open it for Part C and fold into R2-28"*. Closes or narrows at 08's
+  records commit, as the prompt's header says.
+
+  **Closed 2026-12-08 by prompt 08** (Decisions, **08 Part C**; `VERIFICATION.md` §8). The prompt's header set three
+  conditions, and all hold. **Every carrier is honest:** R2-28 at 0.000132 and 0.000133 of its abserr (1.10 under every
+  code since 07b), `R:a:W2-0-12977-5` at 0.00033 and 0.00215, refs7's seven at both rtols at $9.9\times10^{-7}$–0.00072,
+  and (Rb)'s `h-1e-*-2-21710` #3 at $6.4\times10^{-5}$. **§6's predictions hold:** X0–X10 by the census agent and by the
+  Mac Studio orchestrator's independent reader; X4 has no converged and dishonest call in 930 scorings. **The kind of
+  leaf that carries the error is re-declared:** X9, every one of 1,520,517 returned trusted Levin leaves over a knot is
+  re-solved as $K$ on its knot intervals and declares $D + |K-Q|$ (code `51ed6f69`, variant VKDH5). **The closing
+  evidence,** refs8: of the 55 census calls whose values moved past the sum of the two codes' abserrs, 07d's census
+  understates on all 55 (1.676–22.38) and 08's is honest on all 55 (at most 0.00293); 50 of them were 07d
+  understatements not referenced before. What it leaves is opened apart: the f[1] leaves where $K$ is the less accurate
+  value (`[08-k-loses-to-q-on-three-bessel-cos-component-leaves]`), the analytic calls whose stored abserr does not move
+  (`[08-analytic-knot-redeclaration-leaves-abserr-unchanged]`), and the re-solved leaves outside X9's population
+  (`[08-knot-redeclared-leaves-outside-x9]`). The user: *"Yes, go ahead with the issue rulings as recommended"*.
+
+- **[07d-trusted-q-beats-cc93-on-knotted-group-leaves]** *(opened 2026-11-24 by the orchestrator on
+  the user's word, from 07d's Part A′ `issues.md` item 7)* — on knotted group leaves a trusted Levin
+  $Q$ is usually more accurate than ${\rm CC}_{93}$, which is more accurate than $V_P$.
+  - **Where seen** (Part A′'s table 4b,
+    `docs/levin-phase-floor/07d/measurement-a2/out/tables/t4b_routes_by_kind_knots.md`). On group
+    leaves with 5+ knots, ${\rm CC}_{93}$ is closer than $V_P$ on 515 of 516. $Q$ is closer than
+    ${\rm CC}_{93}$ on 310, against 37.
+  - **Under V93T10,** regions below $10\pi$ that the tree solved by Levin, with a trusted $Q$, return
+    ${\rm CC}_{93}$. pair93 bounds its error, so this is accuracy, not honesty.
+  - **With the blind spot.** Where $V_P$, the halves and the quarters share an error, $Q$ carries the
+    halves' error and $V_P$ is the better value
+    (`[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`).
+
+  **Impact:** on knotted group leaves between $6\pi$ and $10\pi$, a returned value less accurate than a
+  trusted $Q$ could be, within its declaration.
+
+  **Next step:** which value a region returns, with the trust check's blind spot.
+
+  **Assigned (2026-11-24): prompt 08** (Decisions, **07d Part A′ stop**), with
+  `[07c-r2-28-trusted-levin-leaf-hides-a-common-error]`. The user: *"I am happy with your proposed
+  rulings, so open them in this commit"*.
+
+  **Closed 2026-12-08 by prompt 08** (Decisions, **08 Part C**; `VERIFICATION.md` §8). The prompt's header closes it if
+  the value a region returns is chosen on §2.4's measurement, whether or not it changes. It was: Part A measured which of
+  $V_P$, $Q$ and ${\rm CC}_{93}$ is closest by knot band (§2.3 item 5) and the knot re-solve $K$, and Part A″ scored the
+  hybrids; the user chose VKDH5, which returns $K$ on a trusted Levin leaf over five or more knots and $Q$ otherwise. The
+  route below $10\pi$ is unchanged. The user: *"Yes, go ahead with the issue rulings as recommended"*.
+
+- **[08-addendum-k-unmeasured-on-sine-component-leaves]** *(opened 2026-12-01 by the orchestrator on the
+  user's word, from 08's Part A″ `issues.md` item 1)* — on the three-Bessel calls whose knots are on the sine
+  component, the knot re-solve $K$ is not measured against $Q$ at leaf level, and VKDH5 returns it there.
+  - **Why unmeasured.** Part A's leaf sample read its knots with Part A's reader, which reads only `f[0]`; on these
+    calls `f[0]` is `lambda x: 0.0` and the amplitudes are `f[1]`'s. So its 238 sampled leaves on these calls carry
+    no $K$ (`docs/levin-phase-floor/08/measurement-add/out/tables/a2_leaves.md`). Part A″'s extended reader reads
+    them: of the 1,760 such calls replayed, 972 have no knot inside the span, 160 have 1–4 and 628 have 5–19.
+  - **Where VKDH5 acts on them:** 90 leaves return $K$ (5–19 knots) of the 4,294 replays. At call level the 82
+    referenced ones are honest under every code; VKDH5 is farther from the reference than 07d's code on two,
+    `d:h-1e-*-2-1577|a18` (0.0023 → 0.0036 and 0.0010 → 0.0023 of the abserr), and equals it on four of the six
+    where VKDV moves (the log's observation 2).
+
+  **Impact:** the leaf-level case for returning $K$ at five or more knots covers the group calls and the cosine
+  component only. On the sine component it rests on call-level references.
+
+  **Next step:** Part A's B-M measurement ($K$ and $Q$ against v4, or the 48-point rule) on a stratified sample of
+  these calls' trusted Levin leaves, with the knots the census supplied. **Assigned (2026-12-01):** to 08's Part C,
+  beside the census (prompt 08 §9.3.6; orchestrator note §C.1), because the census is the first run of the code on
+  every such call. The user: *"Yes to both; open it for Part C and fold into R2-28"*.
+
+  **On the name.** `adaptive_levin_sincos` integrates $f_0 \sin\theta + f_1 \cos\theta$. The "sine component" of this
+  identifier is the Y calls' `f[1]` (with `f[0]` the constant 0), which multiplies $\cos\theta$. The identifier is
+  kept; the text says f[1].
+
+  **Closed 2026-12-08 by prompt 08's Part C** (Decisions, **08 Part C**; `VERIFICATION.md` §8.5;
+  `docs/levin-phase-floor/08/review/sine/`). Measured: 480 trusted Levin leaves of the census's Y calls, drawn with a
+  seed written first, all settled, 207 scored (settled and decided against the leaf's declaration, on the user's word).
+  Against 08's declaration 207 bounded, 0 understate, the largest 0.224. $K$ against $Q$: at 5–19 knots, where VKDH5
+  returns $K$, $K$ closer on 39 and $Q$ on 55; at 1–4 knots 25 and 46. That finding is opened as
+  `[08-k-loses-to-q-on-three-bessel-cos-component-leaves]`. The user: *"Yes, go ahead with the issue rulings as
+  recommended"*.
 
 - **[07-c2-gate-threshold-was-never-measured]** *(opened 2026-11-08 by the orchestrator on the
   user's word, from 07's Part B stop 1)* — the C2 gate sends a region whose phase span is below

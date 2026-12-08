@@ -1,0 +1,217 @@
+{
+ "label": "sine-run",
+ "results": [
+  {
+   "name": "capture-cap_1e-7_0_101",
+   "exit": 0,
+   "wall_s": 119.22952604293823
+  },
+  {
+   "name": "capture-cap_1e-7_2_302",
+   "exit": 0,
+   "wall_s": 124.81106400489807
+  },
+  {
+   "name": "capture-cap_1e-7_1_102",
+   "exit": 0,
+   "wall_s": 128.87053084373474
+  },
+  {
+   "name": "capture-cap_1e-7_1_301",
+   "exit": 0,
+   "wall_s": 132.9088327884674
+  },
+  {
+   "name": "capture-cap_1e-7_2_2",
+   "exit": 0,
+   "wall_s": 134.93360376358032
+  },
+  {
+   "name": "capture-cap_1e-7_0_202",
+   "exit": 0,
+   "wall_s": 138.47819685935974
+  },
+  {
+   "name": "capture-cap_1e-7_3_1",
+   "exit": 0,
+   "wall_s": 90.51185727119446
+  },
+  {
+   "name": "capture-cap_1e-8_0_101",
+   "exit": 0,
+   "wall_s": 125.12032628059387
+  },
+  {
+   "name": "capture-cap_1e-7_3_201",
+   "exit": 0,
+   "wall_s": 151.50271105766296
+  },
+  {
+   "name": "capture-cap_1e-8_1_102",
+   "exit": 0,
+   "wall_s": 146.93126773834229
+  },
+  {
+   "name": "capture-cap_1e-8_0_202",
+   "exit": 0,
+   "wall_s": 153.01644802093506
+  },
+  {
+   "name": "capture-cap_1e-8_1_301",
+   "exit": 0,
+   "wall_s": 151.9962501525879
+  },
+  {
+   "name": "capture-cap_1e-8_2_2",
+   "exit": 0,
+   "wall_s": 147.33135104179382
+  },
+  {
+   "name": "capture-cap_1e-8_3_1",
+   "exit": 0,
+   "wall_s": 84.30275201797485
+  },
+  {
+   "name": "capture-cap_1e-8_2_302",
+   "exit": 0,
+   "wall_s": 126.79585981369019
+  },
+  {
+   "name": "capture-cap_1e-8_3_201",
+   "exit": 0,
+   "wall_s": 115.5984890460968
+  },
+  {
+   "name": "check-5",
+   "exit": 0,
+   "wall_s": 174.91127181053162
+  },
+  {
+   "name": "check-4",
+   "exit": 0,
+   "wall_s": 186.00956988334656
+  },
+  {
+   "name": "check-2",
+   "exit": 0,
+   "wall_s": 189.04716897010803
+  },
+  {
+   "name": "check-0",
+   "exit": 0,
+   "wall_s": 202.6903190612793
+  },
+  {
+   "name": "check-3",
+   "exit": 0,
+   "wall_s": 257.18038415908813
+  },
+  {
+   "name": "check-1",
+   "exit": 0,
+   "wall_s": 281.9445068836212
+  },
+  {
+   "name": "leaves-b1-2",
+   "exit": 0,
+   "wall_s": 3146.2512788772583
+  },
+  {
+   "name": "leaves-b1-5",
+   "exit": 0,
+   "wall_s": 3257.7179181575775
+  },
+  {
+   "name": "leaves-b1-0",
+   "exit": 0,
+   "wall_s": 3513.4561591148376
+  },
+  {
+   "name": "leaves-b1-1",
+   "exit": 0,
+   "wall_s": 3574.025449991226
+  },
+  {
+   "name": "leaves-b1-3",
+   "exit": 0,
+   "wall_s": 3684.060225009918
+  },
+  {
+   "name": "leaves-b1-4",
+   "exit": 0,
+   "wall_s": 3719.880427122116
+  },
+  {
+   "name": "topup-2",
+   "exit": 0,
+   "wall_s": 1.5173678398132324
+  },
+  {
+   "name": "leaves-b2-3",
+   "exit": 0,
+   "wall_s": 1811.3550388813019
+  },
+  {
+   "name": "leaves-b2-1",
+   "exit": 0,
+   "wall_s": 1833.065281867981
+  },
+  {
+   "name": "leaves-b2-2",
+   "exit": 0,
+   "wall_s": 1884.56747508049
+  },
+  {
+   "name": "leaves-b2-4",
+   "exit": 0,
+   "wall_s": 1903.2477378845215
+  },
+  {
+   "name": "leaves-b2-5",
+   "exit": 0,
+   "wall_s": 1932.5266921520233
+  },
+  {
+   "name": "leaves-b2-0",
+   "exit": 0,
+   "wall_s": 1963.8375339508057
+  },
+  {
+   "name": "topup-3",
+   "exit": 0,
+   "wall_s": 1.5296499729156494
+  },
+  {
+   "name": "leaves-b3-0",
+   "exit": 0,
+   "wall_s": 3.176176071166992
+  },
+  {
+   "name": "leaves-b3-1",
+   "exit": 0,
+   "wall_s": 3.163756847381592
+  },
+  {
+   "name": "leaves-b3-2",
+   "exit": 0,
+   "wall_s": 3.1548192501068115
+  },
+  {
+   "name": "leaves-b3-3",
+   "exit": 0,
+   "wall_s": 3.0736472606658936
+  },
+  {
+   "name": "leaves-b3-4",
+   "exit": 0,
+   "wall_s": 3.0671141147613525
+  },
+  {
+   "name": "leaves-b3-5",
+   "exit": 0,
+   "wall_s": 3.0519919395446777
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-07T11:16:04Z"
+}

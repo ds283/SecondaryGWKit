@@ -1,0 +1,36 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/score_x4_partA2_08.py out/stop3/census_calls.jsonl out/stop3/compare_census_calls.calls.jsonl out/scores/x4c_scores.json out/scores/x4c_report.md
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:47:38Z
+# ----
+492 scored calls (487 distinct census calls): 08 {'honest': 491, 'unconverged': 1}; 07d's census {'honest': 479, 'dishonest': 12, 'unconverged': 1}.
+By set: {'regression': {'honest': 293, 'unconverged': 1}, 'regression R2-28': {'honest': 4}, 'Rt': {'honest': 60}, 'Ra': {'honest': 60}, 'refs7': {'honest': 14}, 'Rb': {'honest': 60}}. Largest honest ratio 0.8878.
+In Part A's scored set but not a census call (not scored here): [{'file': 'a2_R_r31.json', 'sid': 'a2:R_r31', 'name': 'R:r31', 'census': 'r32:h-1e-7-3-122', 'set': 'regression'}].
+
+| carrier | census call | ratio 08 | verdict | ratio 07d | verdict 07d | checks/values/solves |
+|---|---|---|---|---|---|---|
+| R:a:R2-28 | h-1e-7-0-13757|group|5 | 0.000132 | honest | 1.1 | dishonest | 15/9/488 |
+| R:a:R2-28~o | h-1e-8-0-13757|group|5 | 0.000133 | honest | 1.1 | dishonest | 14/8/282 |
+| R:a:W2-0-12977-5 | h-1e-7-0-12977|group|5 | 0.00033 | honest | 0.0498 | honest | 15/14/848 |
+| R:a:W2-0-12977-5~o | h-1e-8-0-12977|group|5 | 0.00215 | honest | 0.00531 | honest | 35/29/1012 |
+| R:c-1e-7-0-13757-5 | h-1e-7-0-13757|group|5 | 0.000132 | honest | 1.1 | dishonest | 15/9/488 |
+| R:c-1e-8-0-13757-5 | h-1e-8-0-13757|group|5 | 0.000133 | honest | 1.1 | dishonest | 14/8/282 |
+| h-1e-7-0-12591|g5 | h-1e-7-0-12591|group|5 | 4.1e-06 | honest | 0.851 | honest | 15/9/406 |
+| h-1e-7-0-12977|g3 | h-1e-7-0-12977|group|3 | 0.000149 | honest | 2.35 | dishonest | 59/43/1111 |
+| h-1e-7-0-33699|g4 | h-1e-7-0-33699|group|4 | 9.9e-07 | honest | 0.344 | honest | 12/12/389 |
+| h-1e-7-0-33853|g4 | h-1e-7-0-33853|group|4 | 2.83e-05 | honest | 0.418 | honest | 20/16/371 |
+| h-1e-7-3-13905|g2 | h-1e-7-3-13905|group|2 | 1.18e-05 | honest | 0.536 | honest | 40/32/1089 |
+| h-1e-7-3-13905|g3 | h-1e-7-3-13905|group|3 | 1.18e-05 | honest | 0.536 | honest | 40/32/1089 |
+| h-1e-7-3-37337|g1 | h-1e-7-3-37337|group|1 | 8.48e-05 | honest | 1.12 | dishonest | 42/28/1139 |
+| h-1e-8-0-12591|g5 | h-1e-8-0-12591|group|5 | 4.05e-05 | honest | 2.87 | dishonest | 23/17/427 |
+| h-1e-8-0-12977|g3 | h-1e-8-0-12977|group|3 | 0.000637 | honest | 0.000267 | honest | 55/39/946 |
+| h-1e-8-0-33699|g4 | h-1e-8-0-33699|group|4 | 9.4e-05 | honest | 1.68 | dishonest | 9/9/244 |
+| h-1e-8-0-33853|g4 | h-1e-8-0-33853|group|4 | 0.00072 | honest | 4.18 | dishonest | 15/11/255 |
+| h-1e-8-3-13905|g2 | h-1e-8-3-13905|group|2 | 0.00016 | honest | 0.000917 | honest | 40/32/1034 |
+| h-1e-8-3-13905|g3 | h-1e-8-3-13905|group|3 | 0.00016 | honest | 0.000917 | honest | 40/32/1034 |
+| h-1e-8-3-37337|g1 | h-1e-8-3-37337|group|1 | 0.000311 | honest | 2.99 | dishonest | 43/29/1115 |
+X4 on Part A''s set: holds; dishonest []; unconverged [('R:c-1e-8-3-13490-2', 0.003499618566522064)]
+wrote out/scores/x4c_scores.json sha256 143c55092206db2d51062ecf8d40571002fb9c90085dbae13db172ee9fe21906; out/scores/x4c_report.md sha256 08627bf4e402d5b2cf19c7450eb00a4f8c878272cfee5b208b5f26f82a44fe53
+# ----
+# end 2026-12-04T09:48:05Z
+# exit 0

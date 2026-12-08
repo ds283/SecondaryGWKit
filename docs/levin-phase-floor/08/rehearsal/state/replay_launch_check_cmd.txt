@@ -1,0 +1,12 @@
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-08/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+D=$M/var/runs/levin-phase-floor-08-r34-replay-20261202T135335
+echo "== lock.log tail"; tail -3 $Z/state/lock.log
+echo "== registry"; PYTHONPATH=$W $M/venv/bin/python -B -m runregistrykit list > $Z/out/replay_launch_registry_list.txt 2>&1; echo "exit $?"; grep "r34-replay" $Z/out/replay_launch_registry_list.txt | cut -c1-160; grep "run(s) under" $Z/out/replay_launch_registry_list.txt
+echo "== run dir"; ls -la $D
+echo "== status.json"; cat $D/status.json; echo
+echo "== checkpoint.jsonl"; cat $D/checkpoint.jsonl 2>&1 | cut -c1-300
+echo "== stdout / stderr"; tail -5 $D/stdout.log | cut -c1-200; wc -c $D/stderr.log
+echo "== driver.log of the replay"; cat $Z/state/capture/replay/driver.log 2>&1 | cut -c1-200
+echo "== pids"; ps -o pid,ppid,etime,pcpu,command -p 97737,97741 | cut -c1-140; echo "== harness workers"; ps -Ao pid,ppid,etime,pcpu,command | grep "capture/worker.py" | grep -v grep | cut -c1-140
+echo "== W status --short --ignored"; git -C $W --no-optional-locks status --short --ignored; echo "(end)"
+echo "== Ray processes (any)"; ps -Ao pid,command | grep -iE "ray::|raylet|gcs_server" | grep -v grep | cut -c1-160; echo "(end)"

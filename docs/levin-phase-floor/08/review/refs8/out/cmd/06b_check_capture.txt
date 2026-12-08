@@ -1,0 +1,79 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/check_capture_refs8.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:26:54Z
+# ----
+h-1e-7-0-12677|g4        route B; blob True; summary True; knots 605 6d4fe592d237; integrand 36b7834f6f1c0af3; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-0-12977|g3        route B; blob True; summary True; knots 1253 e622d9fe4f2d; integrand 40cf79239bb657cb; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-0-2006|g4         route B; blob True; summary True; knots 1493 84f5e7dd72a2; integrand 1a2217f8022547e4; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-0-33980|g4        route B; blob True; summary True; knots 461 4f16c1b971c1; integrand 723d7ad87ca35838; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-12591|g5        route B; blob True; summary True; knots 413 950a0414cfb1; integrand cc3f944ae7653030; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-12678|g4        route B; blob True; summary True; knots 835 f72beddc05a7; integrand be4d0c4554479dd1; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-12723|g3        route B; blob True; summary True; knots 797 d9570707df0b; integrand 630389eb4821656f; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-12956|g4        route B; blob True; summary True; knots 1291 281b4e6ecb1c; integrand e32fe46e1035b56d; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-12975|g2        route B; blob True; summary True; knots 1305 77d50bc4d18b; integrand dda08a5e764b090c; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-12975|g3        route B; blob True; summary True; knots 1305 77d50bc4d18b; integrand f4dbe4b798aac312; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-1956|g4         route B; blob True; summary True; knots 1761 1740c6627625; integrand fa6fd09f20dec5bd; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-33699|g4        route B; blob True; summary True; knots 343 62a049807fee; integrand ca06ce66b2068dea; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-33739|g5        route B; blob True; summary True; knots 269 5f6d9fae9014; integrand 304b5fb960b440f9; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-33814|g5        route B; blob True; summary True; knots 221 d28a133ed4a0; integrand 300d9a36d5f785bc; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-33831|g4        route B; blob True; summary True; knots 307 2fd9ceb04a03; integrand bac1e0848ea776f2; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-33853|g4        route B; blob True; summary True; knots 273 7775f6d670d4; integrand 8dc06418870fbf7f; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-34020|g4        route B; blob True; summary True; knots 619 62d5dd5793e8; integrand d57546c4ef3116c0; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-0-33843|g1        route B; blob True; summary True; knots 305 a440f5a0d0f4; integrand 81d6c646fb10d1c1; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-0-34030|g1        route B; blob True; summary True; knots 305 a440f5a0d0f4; integrand 1ba8f4e453693439; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-33843|g1        route B; blob True; summary True; knots 305 a440f5a0d0f4; integrand e896f294af772730; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-0-34030|g1        route B; blob True; summary True; knots 305 a440f5a0d0f4; integrand 11e962dfb5c7c824; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-1-11119|g5        route B; blob True; summary True; knots 101 e49ae89d3fce; integrand 161a66da0c6b4a5f; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-1-11248|g5        route B; blob True; summary True; knots 317 97f1a5458314; integrand c8b531db3e5718ee; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-1-11268|g5        route B; blob True; summary True; knots 413 950a0414cfb1; integrand 97e9a30b8ff4b3c3; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-1-1750|g4         route B; blob True; summary True; knots 1507 7539daff88d1; integrand 93bd295a0a7cf515; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-1-2229|g4         route B; blob True; summary True; knots 1881 dac00563763b; integrand 14bc4468c8b54149; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-1-34520|g5        route B; blob True; summary True; knots 1301 2a97a418e7bc; integrand f7d96268b20f6e25; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-1-35388|g5        route B; blob True; summary True; knots 1013 512cc0633a73; integrand adf4f927e4bca75a; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-1-35404|g6        route B; blob True; summary True; knots 993 e9e19942d95e; integrand 316a5fa98fc08b37; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-1-37657|g6        route B; blob True; summary True; knots 1593 cbb32f169446; integrand f3733a75484cad4b; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-10990|g4        route B; blob True; summary True; knots 345 5ea3eb542f51; integrand 0d4b00b596f3c09f; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-11081|g6        route B; blob True; summary True; knots 153 16e53e72d95f; integrand 2fcdb53f36533288; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-1750|g4         route B; blob True; summary True; knots 1507 7539daff88d1; integrand 9b443b03650155d8; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-1849|g4         route B; blob True; summary True; knots 1411 585523cf5673; integrand 0b2e0fe3f9dc580c; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-20691|g4        route B; blob True; summary True; knots 199 be0550816c95; integrand cda6146be4a59173; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-2263|g6         route B; blob True; summary True; knots 1929 9aa03768be57; integrand 20abb908815dd47b; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-35266|g6        route B; blob True; summary True; knots 849 ef4944613106; integrand 30591e55a01444f3; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-35361|g4        route B; blob True; summary True; knots 917 556b8f8394af; integrand fe84c27976ee4624; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-35368|g4        route B; blob True; summary True; knots 1061 64d68c110115; integrand b736e1981983f967; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-1-37657|g6        route B; blob True; summary True; knots 1593 cbb32f169446; integrand e54c490b5a089a25; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-2-21681|g5        route B; blob True; summary True; knots 249 f22e421f6085; integrand 6144d233594367ff; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-2-21780|g5        route B; blob True; summary True; knots 273 7775f6d670d4; integrand 29ee5b2015299d17; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-2-21848|g3        route B; blob True; summary True; knots 369 dea911fa4b62; integrand 481a58ab58d4e09b; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-2-21970|g5        route B; blob True; summary True; knots 489 4fd08853238a; integrand 91437c29067773fe; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-2-34702|g5        route B; blob True; summary True; knots 1593 cbb32f169446; integrand 01f529ca212e33cc; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-3-34192|g4        route B; blob True; summary True; knots 763 63a3e39bf96d; integrand 431ebfa63a42a62c; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-3-34434|g1        route B; blob True; summary True; knots 1159 afa954881158; integrand 346d8e48d0108dad; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-3-13489|g2        route B; blob True; summary True; knots 1325 ca7dabb3d364; integrand db5161b2f4f9c628; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-3-13489|g3        route B; blob True; summary True; knots 1325 ca7dabb3d364; integrand 20403b72c43a73e8; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-3-13508|g4        route B; blob True; summary True; knots 1411 585523cf5673; integrand 0ed6959ddf2ce8b9; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-3-34157|g1        route B; blob True; summary True; knots 1087 1b6d2bcdee05; integrand bb995bff8fb1929e; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-3-35036|g1        route B; blob True; summary True; knots 1997 4ce2962ff126; integrand a472e54b59d61909; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-3-37337|g1        route B; blob True; summary True; knots 1543 605c3ed10460; integrand ac168a348fa6b6c7; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-7-3-663|g2          route B; blob True; summary True; knots 227 5b32be123cf1; integrand 7022c7af8e9fb631; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+h-1e-8-3-663|g2          route B; blob True; summary True; knots 227 5b32be123cf1; integrand 7022c7af8e9fb631; whole-summary keys differing ['elapsed', 'knots_08.x10.reader_s']; check True
+# levin-phase-floor 08 refs8: the captures checked against 08's census
+# written 2026-12-04T10:27:00Z on mps026298.phys.susx.ac.uk
+# script check_capture_refs8.py sha256 fa44042b2397db2e534d7c17dc8cb6ee996fb022b759777e30cbafb4b6ab9f17
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/capture_refs8.json sha256 6baa33dd4c6b867a6916fd7d112c5d1340173b1cac4e68737398af3e5bc3774e
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/census_calls_refs8.json sha256 91390b06581816e2a08ebfc3fd191bf43c11ee30491de1e89352c8cc0f21e9bb
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl sha256 8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22
+55 captures; all check: True; ray initialized: False; workers' byes: {'/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C00': False, '/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C01': False, '/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C02': False, '/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C03': False, '/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C04': False, '/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C05': False}
+54 distinct integrands; shared by more than one call: {
+ "7022c7af8e9fb63199e8a71949599ae918ecf5122e3912242ac9978fb278b648": [
+  "h-1e-7-3-663|g2",
+  "h-1e-8-3-663|g2"
+ ]
+}
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/capture_check_refs8.json ade09dddac564a5debabc3cb08c7ff6d3d8d671e0fcf91d0233b66427b8cd8f2
+# ----
+# end 2026-12-04T10:27:03Z
+# exit 0

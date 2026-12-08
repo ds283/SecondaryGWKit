@@ -227,10 +227,10 @@ As 07d's note §C.1, with R33 as the parent rehearsal, R34 as the new one, R33's
 - **References:** X4 on every referenced set of prompt §2.1 with (Rb); X6 on 06b's $S_{10}$. **The calls that move
   past the sum of the two codes' abserrs** are referenced in the review by refs7's method, projected first, and
   scored for which code understates.
-- **The sine-component leaves** (`[08-addendum-k-unmeasured-on-sine-component-leaves]`, assigned to Part C, prompt
+- **The Y calls' `f[1]` leaves** (`[08-addendum-k-unmeasured-on-sine-component-leaves]`, assigned to Part C, prompt
   §9.3.6): after stop 3, Part A's B-M measurement ($K$ and $Q$ against v4, or the 48-point rule where v4 is
   undecided) on a stratified sample of the trusted Levin leaves of the census's three-Bessel calls whose knots are on
-  the sine component, with the knots the census supplied; by knot band (1–4, 5–19) and $V/\pi$ band, at least 40
+  `f[1]` (the Y calls; the $\cos\theta$ component, prompt §9.5), with the knots the census supplied; by knot band (1–4, 5–19) and $V/\pi$ band, at least 40
   scored a stratum or exhausted, the seed written first; projected first, beyond 12 hours a stop. Reported beside
   X1–X9, with $K$ against $Q$ and the returned value against $e' + |K-Q|$, as Part A″'s table A2 at leaf level.
 
@@ -309,7 +309,7 @@ SHA>`. Its code is `51ed6f69`'s.
   census could reach about 49 h if every call cost as those group calls did (prompt §9.3.3). **The census projects its
   wall from X0's K0 run at the new code, with the knot-list check on, before the full run.** Beyond 48 hours is a stop,
   reported with what would be cut.
-- **The sine-component leaves** (§C.1): after stop 3.
+- **The Y calls' `f[1]` leaves** (§C.1): after stop 3.
 - **Not Part C's:** Part B's observations 2–6 (the private attributes, the test fixture's shape, the Clenshaw–Curtis
   intervals in test (a), the doubled crossovers, the absolute merge tolerance) and its one changed existing
   assertion. They are put to the user at the records commit (§C.4).
@@ -341,6 +341,11 @@ SHA>`. Its code is `51ed6f69`'s.
 3. starts the Mac Studio orchestrator session in that worktree, through the saved `MacStudio` connection, with this
    note's §C as its brief and its review records directory `var/levin-phase-floor-08/review/` named. The folder must
    be trusted in the app first.
+
+*Done 2026-12-02 to 2026-12-08.* Part C was dispatched on the user's word (*"The Mac Studio is available for Part C"*);
+Part A″'s worktree was removed on the user's word. The Mac Studio orchestrator passed every §C.2 check, and §C.4's
+copy-back and re-checks agreed with the agents (`docs/levin-phase-floor/08/laptop_rechecks/`). The records commit
+carries the board's Decisions row **08 Part C** and `VERIFICATION.md` §8. Part D is next.
 
 ---
 

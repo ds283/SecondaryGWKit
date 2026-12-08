@@ -1,0 +1,9 @@
+$ env PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/run_k0.py parent state/smoke/units.json state/smoke/parent --workers 1 --tree h
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:22:35Z
+# ----
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/variants/levin_quadrature_parent.py has sha256 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd, not the parent's d141a80bf0484058a0d7f625926b2e283a4bb64114bc84ccfd81339a6f249be6
+# ----
+# end 2026-12-02T15:22:35Z
+# exit 1

@@ -1,0 +1,30 @@
+1c1,3
+< """[prompt 07d section 5 rehearsal agent, R33: 07c's rehearsal copy (6b65f1a7), changed where marked "prompt 07d r33": one tree, h (80804e75, code 2e6fee05), reading R33; the parents assertion unchanged (the same depth).]
+---
+> """[prompt 08 section 5 rehearsal agent, R34: 07d's rehearsal copy (2ad0f6e7), changed where marked "prompt 08 r34": one tree, h (2fe8c438, code 51ed6f69), reading R34; the parents assertion unchanged (the same depth).]
+> 
+> [prompt 07d section 5 rehearsal agent, R33: 07c's rehearsal copy (6b65f1a7), changed where marked "prompt 07d r33": one tree, h (80804e75, code 2e6fee05), reading R33; the parents assertion unchanged (the same depth).]
+329a332,339
+> # prompt 08 r34: R33's tree and store are kept above, by name, for the record; one tree, h, the worktree at Part C's
+> # dispatch SHA 2fe8c438 (code 51ed6f69, R34's tree), reading R34 through a directory of symbolic links in
+> # var/levin-phase-floor-08/rehearsal/state/stores/r34 (as R33's), opened read-only
+> H07D_TREE, H07D_SHA = H_TREE, H_SHA  # prompt 08 r34: not used
+> H_TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43")  # prompt 08 r34
+> H_SHA = "2fe8c438e754b73642c482762c6b0c369f0c2a59"  # prompt 08 r34 (code 51ed6f69)
+> TREES = {"h": (H_TREE, H_SHA)}  # prompt 08 r34
+> STORE_DIR_BY_TREE = {"h": MAIN / "var" / "levin-phase-floor-08" / "rehearsal" / "state" / "stores" / "r34"}  # prompt 08 r34
+1c1,3
+< """[prompt 07d section 5 rehearsal agent, R33: 07c's rehearsal copy (a5fdb18a), changed where marked "prompt 07d r33": each summarised call (group and other) gains ``cc_07d``, the result dict's num_cc_solves, num_cc_gate_route_changes, num_cc_noise_set and num_cc_resampled (prompt 07d section 1.4), read after the timed section, beside chase_07c; and route_07a's gate threshold is LQ.CC_GATE_PHASE_VARIATION where the module has it (SIX_PI where it does not). Nothing else changes.]
+---
+> """[prompt 08 section 5 rehearsal agent, R34: 07d's rehearsal copy (856ff14d), changed where marked "prompt 08 r34": each summarised call (group and other) gains ``knot_08``, the result dict's num_knot_checks, num_knot_values, num_knot_solves and knots_supplied (prompt 08 section 1.4; None where absent), the length of the knots list passed (None if none), and whether the span is reversed, read after the timed section, beside cc_07d. Nothing else changes.]
+> 
+> [prompt 07d section 5 rehearsal agent, R33: 07c's rehearsal copy (a5fdb18a), changed where marked "prompt 07d r33": each summarised call (group and other) gains ``cc_07d``, the result dict's num_cc_solves, num_cc_gate_route_changes, num_cc_noise_set and num_cc_resampled (prompt 07d section 1.4), read after the timed section, beside chase_07c; and route_07a's gate threshold is LQ.CC_GATE_PHASE_VARIATION where the module has it (SIX_PI where it does not). Nothing else changes.]
+1716a1719,1726
+>     # prompt 08 r34: the knot counts (prompt 08 section 1.4), from the call's own result dict (None where absent); the
+>     # number of knots the call was given (None if no knots argument was passed) and whether its span is reversed
+>     out["knot_08"] = {k_: (int(res_[k_]) if k_ in res_ else None)
+>                       for k_ in ("num_knot_checks", "num_knot_values", "num_knot_solves")}
+>     out["knot_08"]["knots_supplied"] = bool(res_["knots_supplied"]) if "knots_supplied" in res_ else None
+>     kn_ = (call.get("kw") or {}).get("knots")
+>     out["knot_08"]["knots_len"] = None if kn_ is None else len(kn_)
+>     out["knot_08"]["span_reversed"] = bool(float(call["x_span"][0]) > float(call["x_span"][1]))

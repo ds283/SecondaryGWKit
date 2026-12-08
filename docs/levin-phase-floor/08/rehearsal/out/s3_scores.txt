@@ -1,0 +1,27 @@
+# script /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/s3_score.py sha256 2e7530a26ed29953838cfd1f288ac3e7cecea7fe886656cd4b4aca0f3ff6f3a8
+# module /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/tabulate_qsi_r33_r34.py sha256 dfe89c3e665a8c87a795003a902a4bd81cb4b2e0f4eba77f7711e395d5933093
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite sha256 4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite sha256 3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite sha256 65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite sha256 fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite sha256 e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0000.sqlite sha256 7ae326bd055963766a95ab78d8fa52ddae6dd731c9705e03a05b5a7873f5c6d6
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0001.sqlite sha256 287bbadd0f654c47657d46d88d199b05058039146e8c5957d3c9a97452b6ae8b
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0002.sqlite sha256 fd715515d986adde6a45d1d13671426f031b5ba73d1e8a5c66064725c0a61513
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0003.sqlite sha256 816532d2338c03a549c0f853c2ad4f6f554ec9c697503a47fb722d7e6d92aeea
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite sha256 2ea1c439a0c6e436596fcf25c47926a243c6afa261c02dbff389a7ad7d04e475
+rows 864; scored (finite total_abserr and total in both) 864; not scored 0
+rows with total moved: 528; violations 0
+largest |total_34 - total_33| / (abserr_33 + abserr_34): 0.04465847702183709 at (1000000.0, 100000.0, 1000000.0, 47846.42586643397); total -0x1.c255bb483079ap-64 -> -0x1.c255bad31a9c5p-64, abserr 0x1.3e459db501f21p-86 / 0x1.512d50f1c8ff1p-86
+prompt 07d (a): rows whose new declaration is smaller (e34 < e33): 21; of them failing S3: 0
+prompt 07d (b): Levin records scored {'group': 3105, 'analytic': 0}; not scored (no finite stored value) {'group': 0, 'analytic': 10072}; with a smaller declaration {'group': 48, 'analytic': 0}; beyond e33 + e34: 4
+  largest |v34 - v33| / (e33 + e34), group: (1.1451675503935934, [1000000.0, 316227.7660168379, 1000000.0, 760071.5863905636], 'WKB_Levin.subintervals[2].groups[1]', 'G+q-r', '0x1.1afcade2747b7p-65', '0x1.1afcab227fc50p-65', '0x1.5b03432866446p-89', '0x1.0bb4b99e25d24p-89')
+  largest |v34 - v33| / (e33 + e34), analytic: None
+  record beyond its bound: {'key': [316227.7660168379, 100000.0, 316227.7660168379, 755.6870974333904], 'record': 'WKB_Levin.subintervals[2].groups[3]', 'label': 'G-q-r', 'ratio': 1.0185101156112448, 'v33': '0x1.1e5ea6b18571cp-70', 'v34': '0x1.1e5ea49ca350cp-70', 'e33': '0x1.47aebf3bb1494p-95', 'e34': '0x1.675b87e28a21ap-94', 'smaller_declaration': False}
+  record beyond its bound: {'key': [1000000.0, 316227.7660168379, 1000000.0, 755.6870974333904], 'record': 'WKB_Levin.subintervals[2].groups[3]', 'label': 'G-q-r', 'ratio': 1.0876660454277163, 'v33': '0x1.3b4bf58a7efd9p-76', 'v34': '0x1.3b4bf25f669c6p-76', 'e33': '0x1.d42f7f02ba82ap-100', 'e34': '0x1.158909b6d6945p-100', 'smaller_declaration': True}
+  record beyond its bound: {'key': [1000000.0, 316227.7660168379, 1000000.0, 1313.8415928578513], 'record': 'WKB_Levin.subintervals[2].groups[1]', 'label': 'G+q-r', 'ratio': 1.065155897875126, 'v33': '0x1.a389196951628p-75', 'v34': '0x1.a3891c52c85bfp-75', 'e33': '0x1.32a756658aa5bp-100', 'e34': '0x1.1144d09b0b5a8p-98', 'smaller_declaration': False}
+  record beyond its bound: {'key': [1000000.0, 316227.7660168379, 1000000.0, 760071.5863905636], 'record': 'WKB_Levin.subintervals[2].groups[1]', 'label': 'G+q-r', 'ratio': 1.1451675503935934, 'v33': '0x1.1afcade2747b7p-65', 'v34': '0x1.1afcab227fc50p-65', 'e33': '0x1.5b03432866446p-89', 'e34': '0x1.0bb4b99e25d24p-89', 'smaller_declaration': True}
+prompt 07d (c): analytic sums scored 864; not scored 0; beyond analytic.abserr_33 + _34: 0; largest (0.0004509514429360965, [316227.7660168379, 100000.0, 316227.7660168379, 6904.718924492998], '0x1.215af60d154f3p-62', '0x1.215af60d157ddp-62', '0x1.93e081aab79bbp-95', '0x1.93e081aab79bbp-95')
+S3 HOLDS
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/s3_scores.json sha256 e2d4fa7182c1bf78ded6f8aa38b9f650659b4c2b66b7c91eae0fe64f1c58999c
+exit 0

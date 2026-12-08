@@ -1,0 +1,9 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/protected_sine.py write /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/protected_at_stop1.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:10:55Z
+# ----
+62047 files; written /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/protected_at_stop1.txt sha256 72bed0e41f2be9286a515896277ebac2c29d7a619dfb69823807557f6a8e9f26
+# ----
+# end 2026-12-04T10:11:22Z
+# exit 0

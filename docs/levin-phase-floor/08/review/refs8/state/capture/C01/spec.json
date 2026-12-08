@@ -1,0 +1,88 @@
+{
+ "tree": "h",
+ "name": "C01",
+ "units": [
+  {
+   "uid": "h-1e-7-0-33843",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "0-33843",
+   "names05": null,
+   "shard": 0,
+   "serial": 33843,
+   "k_key": "0:202",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     1,
+     "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=5.2796e+08, z in (5.169e+11, 1.6711e+10), regime Gr, group G+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-0-34030",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "0-34030",
+   "names05": null,
+   "shard": 0,
+   "serial": 34030,
+   "k_key": "0:202",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     1,
+     "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=6.34e+06, z in (5.169e+11, 1.6711e+10), regime Gr, group G+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-33843",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-33843",
+   "names05": null,
+   "shard": 0,
+   "serial": 33843,
+   "k_key": "0:202",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     1,
+     "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=5.2796e+08, z in (5.169e+11, 1.6711e+10), regime Gr, group G+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-34030",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-34030",
+   "names05": null,
+   "shard": 0,
+   "serial": 34030,
+   "k_key": "0:202",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     1,
+     "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=6.34e+06, z in (5.169e+11, 1.6711e+10), regime Gr, group G+r"
+    ]
+   ]
+  }
+ ],
+ "out_dir": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C01",
+ "emit_fd": null,
+ "emit_file": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C01/emit.jsonl",
+ "rows_sha256": "aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417",
+ "w2_capture_sha256": null,
+ "variant": null
+}

@@ -1,0 +1,17 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/index_07d_08.py state/index_07d.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:19:36Z
+# ----
+# levin-phase-floor 08: an index of 07d's census checkpoint
+# written 2026-12-02T15:19:36Z on mps026298.phys.susx.ac.uk
+# script index_07d_08.py sha256 f1f5e9f06bc703dcc642f450114167a6815b37e1b387d5a840e6203265c03942
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/checkpoint.jsonl sha256 529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215
+units 18560; statuses {'done': 18560}; wall_s max 74.8 p99 34.2 median 11.55 sum 214504
+rebuild_s max 58.3 p99 0.32 median 0.049 sum 2150
+wrote state/index_07d.json sha256 90cfd6198222f79b2689f065cbeb0abc01de9f272e90f8e945fe1d973c4b9fdc
+# ----
+# end 2026-12-02T15:20:07Z
+# exit 0

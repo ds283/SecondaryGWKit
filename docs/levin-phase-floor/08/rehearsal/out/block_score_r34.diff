@@ -1,0 +1,80 @@
+1c1
+< """[prompt 07d section 5 item 5 (S4), rehearsal agent, R33: 07c's rehearsal block_score_r32.py (6debd7ad), changed where marked "prompt 07d r33" (and the store tags shifted R31 -> R32, R32 -> R33 by scripts/gen/make_scores_07d.py): R33's block replays and blocks.json; R33's shard-serials; R32's block_scores.json (07c's rehearsal, read only, key R32) as context with R33_equals_R32. The integrand is still compared with R29's capture, on which the references were taken.]
+---
+> """[prompt 08 section 5 (S4), rehearsal agent, R34: 07d's rehearsal block_score_r33.py (cfb752b5), changed where marked "prompt 08 r34" (and the store tags shifted R32 -> R33, R33 -> R34 by scripts/gen/make_scores_08.py): R34's block replays and blocks.json; R34's shard-serials; R33's block_scores.json (07d's rehearsal, read only, key R33) as context with R34_equals_R33; the call's keyword arguments compared with R29's capture without ``knots`` (a new argument at 51ed6f69), whose length is recorded. The integrand is still compared with R29's capture, on which the references were taken.]
+2a3,4
+> [prompt 07d section 5 item 5 (S4), rehearsal agent, R33: 07c's rehearsal block_score_r32.py (6debd7ad), changed where marked "prompt 07d r33" (and the store tags shifted R31 -> R32, R32 -> R33 by scripts/gen/make_scores_07d.py): R33's block replays and blocks.json; R33's shard-serials; R32's block_scores.json (07c's rehearsal, read only, key R32) as context with R33_equals_R32. The integrand is still compared with R29's capture, on which the references were taken.]
+> 
+31,32c33,34
+< Z = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal")  # prompt 07d r33
+< Z32 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/rehearsal")  # prompt 07d r33: R32's scores, read only
+---
+> Z = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal")  # prompt 08 r34
+> Z33 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal")  # prompt 08 r34: R33's scores, read only
+34,35c36,37
+< # (block, R33's shard-serial, R29's shard-serial)  prompt 07b r31
+< BLOCKS = [("J4", "0-259", "0-157"), ("Y4", "0-259", "0-157"), ("J4", "1-20026", "1-10283"), ("Y4", "1-20026", "1-10283")]  # prompt 07d r33: R33's serials
+---
+> # (block, R34's shard-serial, R29's shard-serial)  prompt 07b r31
+> BLOCKS = [("J4", "0-20285", "0-157"), ("Y4", "0-20285", "0-157"), ("J4", "1-288", "1-10283"), ("Y4", "1-288", "1-10283")]  # prompt 08 r34: R34's serials
+51,53c53,55
+<     s32p = Z32 / "out" / "block_scores.json"  # prompt 07b r31
+<     print(f"# input {s32p} sha256 {sha256(s32p)}")
+<     s32 = json.loads(s32p.read_text())["blocks"]  # prompt 07b r31
+---
+>     s33p = Z33 / "out" / "block_scores.json"  # prompt 07b r31
+>     print(f"# input {s33p} sha256 {sha256(s33p)}")
+>     s33 = json.loads(s33p.read_text())["blocks"]  # prompt 07b r31
+64c66
+<         print(f"#   tree of R33's replay: {h['header']['tree']} HEAD {h['header']['tree_head']} status {h['header']['tree_status_short']!r}; "
+---
+>         print(f"#   tree of R34's replay: {h['header']['tree']} HEAD {h['header']['tree_head']} status {h['header']['tree_status_short']!r}; "
+67c69,71
+<         same_kw = h["x_span"] == g["x_span"] and h["kw"] == g["kw"]
+---
+>         # prompt 08 r34: the keyword arguments compared without "knots" (new at 51ed6f69; R29's calls had none)
+>         kw_h = {k_: v_ for k_, v_ in h["kw"].items() if k_ != "knots"}
+>         same_kw = h["x_span"] == g["x_span"] and kw_h == g["kw"] and "knots" not in g["kw"]
+84c88
+<         c32 = [r for r in s32 if r["block"] == f"2pt5 {blk}" and r["key"] == b["key"]][0]  # prompt 07b r31
+---
+>         c33 = [r for r in s33 if r["block"] == f"2pt5 {blk}" and r["key"] == b["key"]][0]  # prompt 07b r31
+86,87c90,92
+<                "capture_reproduces_R33_store": b["reproduces_store"], "integrand_bit_identical_to_R29_capture": same,
+<                "x_span_kw_equal_to_R29": same_kw, "points": pts, "root_reference": g["roots"][0],
+---
+>                "capture_reproduces_R34_store": b["reproduces_store"], "integrand_bit_identical_to_R29_capture": same,
+>                "x_span_kw_equal_to_R29": same_kw, "knots_len": None if h["kw"].get("knots") is None else len(h["kw"]["knots"]),  # prompt 08 r34
+>                "points": pts, "root_reference": g["roots"][0],
+91c96
+<                "R33": {"value": h["capture_record"]["value"], "abserr": h["capture_record"]["abserr"],
+---
+>                "R34": {"value": h["capture_record"]["value"], "abserr": h["capture_record"]["abserr"],
+98,100c103,105
+<                "R33_equals_R28": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (ctx["R28"]["value"], ctx["R28"]["abserr"]),
+<                "context_R32": {k: c32["R32"][k] for k in ("value", "abserr", "regions", "ratio")},  # prompt 07b r31
+<                "R33_equals_R32": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (c32["R32"]["value"], c32["R32"]["abserr"]),  # prompt 07b r31
+---
+>                "R34_equals_R28": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (ctx["R28"]["value"], ctx["R28"]["abserr"]),
+>                "context_R33": {k: c33["R33"][k] for k in ("value", "abserr", "regions", "ratio")},  # prompt 07b r31
+>                "R34_equals_R33": (h["capture_record"]["value"], h["capture_record"]["abserr"]) == (c33["R33"]["value"], c33["R33"]["abserr"]),  # prompt 07b r31
+103c108
+<         print(f"\n{b['key']} 2pt5 {blk}: replay reproduces capture {row['replay_reproduces_capture']}, capture reproduces R33's store {row['capture_reproduces_R33_store']}; "
+---
+>         print(f"\n{b['key']} 2pt5 {blk}: replay reproduces capture {row['replay_reproduces_capture']}, capture reproduces R34's store {row['capture_reproduces_R34_store']}; "
+107,109c112,114
+<         print(f"  R33: value {row['R33']['value']} abserr {row['R33']['abserr']} regions {row['R33']['regions']} converged {row['R33']['converged']}: "
+<               f"|v - ref| {row['R33']['abs_v_minus_ref']} = {row['R33']['ratio']} x abserr ({'honest' if honest else 'NOT honest'}); "
+<               f"reference {row['reference']} ({row['reference_repr']}), stated error {row['stated_error']} = {row['R33']['stated_error_over_abserr']} x abserr33")  # prompt 07b r31
+---
+>         print(f"  R34: value {row['R34']['value']} abserr {row['R34']['abserr']} regions {row['R34']['regions']} converged {row['R34']['converged']}: "
+>               f"|v - ref| {row['R34']['abs_v_minus_ref']} = {row['R34']['ratio']} x abserr ({'honest' if honest else 'NOT honest'}); "
+>               f"reference {row['reference']} ({row['reference_repr']}), stated error {row['stated_error']} = {row['R34']['stated_error_over_abserr']} x abserr34")  # prompt 07b r31
+111c116
+<               + f"; R32 {row['context_R32']['ratio']} x abserr (regions {row['context_R32']['regions']}); R33 equals R28 bit for bit {row['R33_equals_R28']}; R33 equals R32 {row['R33_equals_R32']}")  # prompt 07b r31
+---
+>               + f"; R33 {row['context_R33']['ratio']} x abserr (regions {row['context_R33']['regions']}); R34 equals R28 bit for bit {row['R34_equals_R28']}; R34 equals R33 {row['R34_equals_R33']}")  # prompt 07b r31
+113c118
+<           f"{sum(r['num_guarded_regions'] == 0 for r in out)} of 4 guard no leaf; {sum(r['R33']['honest'] for r in out)} of 4 honest")  # prompt 07b r31
+---
+>           f"{sum(r['num_guarded_regions'] == 0 for r in out)} of 4 guard no leaf; {sum(r['R34']['honest'] for r in out)} of 4 honest")  # prompt 07b r31

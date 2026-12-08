@@ -1,0 +1,70 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/run_k0.py parent /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/06l/out/k0/units.json state/k0/parent --workers 6 --tree h
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:27:05Z
+# ----
+# levin-phase-floor 08: census units at the tree h under the variant parent, instrument_07a, instrument_07b, instrument_07c and instrument_08 True
+# written 2026-12-02T15:27:05Z on mps026298.phys.susx.ac.uk
+# script run_k0.py sha256 1006a4ce058964ffe19b367cefe2922c0b52bb98a68655f903288e9c4a1ced2c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/06l/out/k0/units.json sha256 20c772f8dc466968c0dbd4888a1d4bac7507e25a61d8860c8b75a496b3266699
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/variants/levin_quadrature_parent.py sha256 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/variants/QuadSourceIntegral_parent.py sha256 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7
+# variant {"name": "parent", "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/variants/levin_quadrature_parent.py", "sha256": "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd", "qsi": {"path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/variants/QuadSourceIntegral_parent.py", "sha256": "33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7"}}
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 at 2fe8c438e754b73642c482762c6b0c369f0c2a59
+# 100 units in 15 workers: parent-1e-7-k0_101 (5), parent-1e-7-k0_202 (8), parent-1e-7-k1_102 (10), parent-1e-7-k1_301 (3), parent-1e-7-k2_2 (4), parent-1e-7-k2_302 (6), parent-1e-7-k3_1 (10), parent-1e-7-k3_201 (4), parent-1e-8-k0_101 (14), parent-1e-8-k0_202 (8), parent-1e-8-k1_102 (9), parent-1e-8-k2_2 (3), parent-1e-8-k2_302 (4), parent-1e-8-k3_1 (6), parent-1e-8-k3_201 (6)
+parent-1e-7-k0_101: pid 12758 (5 units)
+parent-1e-7-k0_202: pid 12759 (8 units)
+parent-1e-7-k1_102: pid 12760 (10 units)
+parent-1e-7-k1_301: pid 12761 (3 units)
+parent-1e-7-k2_2: pid 12762 (4 units)
+parent-1e-7-k2_302: pid 12763 (6 units)
+parent-1e-7-k1_301: exit 0 after 132.3 s
+parent-1e-7-k3_1: pid 12912 (10 units)
+parent-1e-7-k2_2: exit 0 after 190.3 s
+parent-1e-7-k3_201: pid 12982 (4 units)
+parent-1e-7-k2_302: exit 0 after 216.6 s
+parent-1e-8-k0_101: pid 13036 (14 units)
+parent-1e-7-k0_101: exit 0 after 224.7 s
+parent-1e-8-k0_202: pid 13061 (8 units)
+parent-1e-7-k0_202: exit 0 after 291.6 s
+parent-1e-8-k1_102: pid 13173 (9 units)
+parent-1e-7-k3_201: exit 0 after 162.9 s
+parent-1e-8-k2_2: pid 13217 (3 units)
+parent-1e-7-k1_102: exit 0 after 401.6 s
+parent-1e-8-k2_302: pid 13254 (4 units)
+parent-1e-8-k0_202: exit 0 after 234.6 s
+parent-1e-8-k3_1: pid 13294 (6 units)
+parent-1e-8-k2_2: exit 0 after 120.8 s
+parent-1e-8-k3_201: pid 13310 (6 units)
+parent-1e-7-k3_1: exit 0 after 378.9 s
+parent-1e-8-k2_302: exit 0 after 198.8 s
+parent-1e-8-k1_102: exit 0 after 314.4 s
+parent-1e-8-k3_201: exit 0 after 203.3 s
+parent-1e-8-k3_1: exit 0 after 221.7 s
+parent-1e-8-k0_101: exit 0 after 465.3 s
+exit codes {parent-1e-7-k0_101: 0, parent-1e-7-k0_202: 0, parent-1e-7-k1_102: 0, parent-1e-7-k1_301: 0, parent-1e-7-k2_2: 0, parent-1e-7-k2_302: 0, parent-1e-7-k3_1: 0, parent-1e-7-k3_201: 0, parent-1e-8-k0_101: 0, parent-1e-8-k0_202: 0, parent-1e-8-k1_102: 0, parent-1e-8-k2_2: 0, parent-1e-8-k2_302: 0, parent-1e-8-k3_1: 0, parent-1e-8-k3_201: 0}
+refused: []
+bye parent-1e-7-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-7-k0_202: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-7-k1_102: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-7-k1_301: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-7-k2_2: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-7-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-7-k3_1: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-7-k3_201: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-8-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-8-k0_202: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-8-k1_102: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-8-k2_2: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-8-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-8-k3_1: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye parent-1e-8-k3_201: ray_initialized False; foreign modules []; by root {'own tree': 101, 'variant': 2, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 100 of 100; not done []; wall 683 s
+wrote state/k0/parent/units.jsonl sha256 cec08ef7c706a8fe62dafbf7d4cc1e3a4df7f3e6606e750d85e3d24c2f592337
+# ----
+# end 2026-12-02T15:38:29Z
+# exit 0

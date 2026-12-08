@@ -1,0 +1,20 @@
+5c5
+< "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite"
+---
+> "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite"
+7c7
+< "levin-phase-floor-07d"
+---
+> "levin-phase-floor-08"
+15c15
+< "r33-07d"
+---
+> "r34-08"
+17c17
+< "levin-phase-floor prompt 07d section 5 (Part C), R33 on the Mac Studio (mps026298; tree 80804e75 in the worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7, Part C's dispatch SHA, whose code is the code commit 2e6fee05 (variant V93T10: the Clenshaw-Curtis fallback returns CC_{4N-3} with a nested estimate |CC_185 - CC_93| plus a noise term, and the gate at CC_GATE_PHASE_VARIATION = 10 pi), parent ca1d8cfa, levin_quadrature.py 90e2cd3a, QuadSourceIntegral.py 33cb161e; Python 3.13.16): rehearsal build at the code commit (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint must equal 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7 (R8's, R23-R32's); compared with the parent rehearsal R32 (levin-phase-floor-07c-r32-07c-20261119T140417, built at cc3368ce, code 67b5af74, whose build differs from the code commit's parent's only in CLAUDE.md), from which it should differ only inside QuadSourceIntegral"
+---
+> "levin-phase-floor prompt 08 section 5 (Part C), R34 on the Mac Studio (mps026298; tree 2fe8c438 in the worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43, Part C's dispatch SHA, whose code is the code commit 51ed6f69 (variant VKDH5: a trusted Levin leaf spanning one or more of the integrand's knots, supplied by QuadSourceIntegral, is re-solved on its knot intervals and declares D + |K - Q|, returning K at five or more knots and Q otherwise), parent d4056584, levin_quadrature.py b472367d, QuadSourceIntegral.py 9bf305e2; Python 3.13.16): rehearsal build at the code commit (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint must equal 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7 (R8's, R23-R33's); compared with the parent rehearsal R33 (levin-phase-floor-07d-r33-07d-20261125T024452, built at 80804e75, code 2e6fee05, whose build differs from the code commit's parent's only in CLAUDE.md), from which it should differ only inside QuadSourceIntegral, and there only in rows with a call whose num_knot_checks is above 0"
+21c21
+< "07d"
+---
+> "08"

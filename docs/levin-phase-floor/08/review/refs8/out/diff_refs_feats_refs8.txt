@@ -1,0 +1,11 @@
+1c1,4
+< """levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/refs_feats_07d.py (a record; copied unchanged into
+---
+> """levin-phase-floor prompt 08, refs8: 07d refs7's scripts/refs_feats_refs7.py (copied byte for byte into scripts/from_07d_refs7/)
+> copied, changed only where marked "refs8": ``split_steep`` is imported from leafref_refs8 (the function unchanged). refs7's text follows.
+> 
+> levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/refs_feats_07d.py (a record; copied unchanged into
+16c19
+< from leafref_refs7 import split_steep  # refs7 (Part A: leafref_07d)
+---
+> from leafref_refs8 import split_steep  # refs8  # refs7 (Part A: leafref_07d)

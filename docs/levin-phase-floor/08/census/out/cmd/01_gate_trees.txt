@@ -1,0 +1,101 @@
+$ bash state/gate_trees.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:12:24Z
+# ----
+== /Users/ds283/Documents/Code/SecondaryGWKit
+28ebaf0743e0555fb2c4512ce714884005a60eff
+status --short --ignored: [!! .DS_Store;!! .idea/;!! AdaptiveLevin/__pycache__/;!! AdaptiveLevin/tests/__pycache__/;!! Analytical_OmegaGW_LISA_Taiji_TianQin.pdf;!! Analytical_OmegaGW_LISA_Taiji_TianQin.png;!! ComputeTargets/__pycache__/;!! CosmologyConcepts/__pycache__/;!! CosmologyModels/GenericEOS/__pycache__/;!! CosmologyModels/LambdaCDM/__pycache__/;!! CosmologyModels/__pycache__/;!! Datastore/;!! GkSource-out/;!! LiouvilleGreen/.DS_Store;!! LiouvilleGreen/__pycache__/;!! LiouvilleGreen/tests/.DS_Store;!! LiouvilleGreen/tests/__pycache__/;!! LiouvilleGreen/tests/test_3bessel_analytic/;!! LiouvilleGreen/tests/three_b]
+status --short: []
+== /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+2fe8c438e754b73642c482762c6b0c369f0c2a59
+status --short --ignored: []
+status --short: []
+== worktree list
+/Users/ds283/Documents/Code/SecondaryGWKit               28ebaf074 [handover-remedial]
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 2fe8c438e (detached HEAD)
+== git log --oneline -6 at the tree
+2fe8c438e Land levin-phase-floor 08's Part B; write Part C's dispatch
+51ed6f69f Re-solve trusted Levin leaves on the integrand's knots (VKDH5)
+d4056584e Choose VKDH5 for levin-phase-floor 08; land Part A″'s records
+6afe63f65 Score a hybrid before levin-phase-floor 08's code; land Part A's records
+bf5935aab Record 08 Part A's stop and the user's rulings, with a handover
+b97e6198d Write levin-phase-floor prompt 08 and its orchestrator note
+== parents: 2fe8c438^ 51ed6f69^ d4056584^
+51ed6f69f20991d8f822c6ca07216093d1f8de22
+d4056584e694aab49f6af69871b129df5732964e
+6afe63f65d16a241f30279250678a398c9642ac7
+== X0 (1), S0': git diff --stat 2e6fee05 d4056584 -- . ':!docs' ':!prompts'
+ CLAUDE.md | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+(end)
+== the same, --name-status
+M	CLAUDE.md
+(end)
+== git diff --stat d4056584 51ed6f69 -- . ':!docs' ':!prompts' (the code commit)
+ AdaptiveLevin/levin_quadrature.py                 | 220 ++++++++-
+ AdaptiveLevin/tests/test_levin_knots.py           | 576 ++++++++++++++++++++++
+ AdaptiveLevin/tests/test_levin_trust_yardstick.py |  18 +-
+ ComputeTargets/QuadSourceIntegral.py              | 149 ++++++
+ ComputeTargets/tests/test_quadsource_knots.py     | 280 +++++++++++
+ 5 files changed, 1231 insertions(+), 12 deletions(-)
+(end)
+== git diff --stat 51ed6f69 2fe8c438 -- . ':!docs' ':!prompts' (the dispatch against the code commit)
+ CLAUDE.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+(end)
+== git diff --stat 80804e75 2fe8c438 -- . ':!docs' ':!prompts' (07d's census tree against h)
+ AdaptiveLevin/levin_quadrature.py                 | 220 ++++++++-
+ AdaptiveLevin/tests/test_levin_knots.py           | 576 ++++++++++++++++++++++
+ AdaptiveLevin/tests/test_levin_trust_yardstick.py |  18 +-
+ CLAUDE.md                                         |  16 +-
+ ComputeTargets/QuadSourceIntegral.py              | 149 ++++++
+ ComputeTargets/tests/test_quadsource_knots.py     | 280 +++++++++++
+ 6 files changed, 1244 insertions(+), 15 deletions(-)
+(end)
+== git diff --stat 80804e75 d4056584 -- . ':!docs' ':!prompts' (07d's census tree against the parent)
+ CLAUDE.md | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+(end)
+== module hashes (files in the tree)
+b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/AdaptiveLevin/levin_quadrature.py
+9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/ComputeTargets/QuadSourceIntegral.py
+b492d99e27532a674a17cfcdcb30f615c43e78575828a7bfc1a950c0dd44a489  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/LiouvilleGreen/three_bessel_integrals.py
+c0108c2ea8b1e5e686075c711fcffebd1b49612802d3771ed3275d7d6c6a38d9  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/LiouvilleGreen/bessel_phase.py
+4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/AdaptiveLevin/__init__.py
+f67154d5e6558d5316fdfb7f00351621e748d75974ac43211bbddc0ce130205c  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/ComputeTargets/__init__.py
+d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/tools/filon_reference.py
+AdaptiveLevin/levin_quadrature.py at 2e6fee05: 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  blob 99b01b55e922989ae195c85b555d05387875f7bd
+AdaptiveLevin/levin_quadrature.py at 80804e75: 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  blob 99b01b55e922989ae195c85b555d05387875f7bd
+AdaptiveLevin/levin_quadrature.py at d4056584: 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd  blob 99b01b55e922989ae195c85b555d05387875f7bd
+AdaptiveLevin/levin_quadrature.py at 51ed6f69: b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194  blob d1a30308630bbc37bf4e94c454366ad9b0445e29
+AdaptiveLevin/levin_quadrature.py at 2fe8c438: b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194  blob d1a30308630bbc37bf4e94c454366ad9b0445e29
+ComputeTargets/QuadSourceIntegral.py at 2e6fee05: 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  blob f5b6500a3e0d86c17cb3b16844c3b2e4a759b40f
+ComputeTargets/QuadSourceIntegral.py at 80804e75: 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  blob f5b6500a3e0d86c17cb3b16844c3b2e4a759b40f
+ComputeTargets/QuadSourceIntegral.py at d4056584: 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7  blob f5b6500a3e0d86c17cb3b16844c3b2e4a759b40f
+ComputeTargets/QuadSourceIntegral.py at 51ed6f69: 9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923  blob ab5ec76987221c7320c0cfb0c44cf86ecc585bda
+ComputeTargets/QuadSourceIntegral.py at 2fe8c438: 9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923  blob ab5ec76987221c7320c0cfb0c44cf86ecc585bda
+tools/filon_reference.py at 2e6fee05: d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  blob e6d65a4cc13b11ed691215775c4921a857153b05
+tools/filon_reference.py at 80804e75: d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  blob e6d65a4cc13b11ed691215775c4921a857153b05
+tools/filon_reference.py at d4056584: d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  blob e6d65a4cc13b11ed691215775c4921a857153b05
+tools/filon_reference.py at 51ed6f69: d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  blob e6d65a4cc13b11ed691215775c4921a857153b05
+tools/filon_reference.py at 2fe8c438: d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  blob e6d65a4cc13b11ed691215775c4921a857153b05
+AdaptiveLevin/__init__.py at 2e6fee05: 4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  blob 17bb3cf7e06284580f1108b4424deb6408ae0f8b
+AdaptiveLevin/__init__.py at 80804e75: 4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  blob 17bb3cf7e06284580f1108b4424deb6408ae0f8b
+AdaptiveLevin/__init__.py at d4056584: 4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  blob 17bb3cf7e06284580f1108b4424deb6408ae0f8b
+AdaptiveLevin/__init__.py at 51ed6f69: 4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  blob 17bb3cf7e06284580f1108b4424deb6408ae0f8b
+AdaptiveLevin/__init__.py at 2fe8c438: 4cebf6e3bcae4f464a81cadc5e3205d53015cfc139e8f93f2fdf8dfb1d83b878  blob 17bb3cf7e06284580f1108b4424deb6408ae0f8b
+ComputeTargets/__init__.py at 2e6fee05: f67154d5e6558d5316fdfb7f00351621e748d75974ac43211bbddc0ce130205c  blob b03ccb5fd0fad689076cf22c488670ee37e69f49
+ComputeTargets/__init__.py at 80804e75: f67154d5e6558d5316fdfb7f00351621e748d75974ac43211bbddc0ce130205c  blob b03ccb5fd0fad689076cf22c488670ee37e69f49
+ComputeTargets/__init__.py at d4056584: f67154d5e6558d5316fdfb7f00351621e748d75974ac43211bbddc0ce130205c  blob b03ccb5fd0fad689076cf22c488670ee37e69f49
+ComputeTargets/__init__.py at 51ed6f69: f67154d5e6558d5316fdfb7f00351621e748d75974ac43211bbddc0ce130205c  blob b03ccb5fd0fad689076cf22c488670ee37e69f49
+ComputeTargets/__init__.py at 2fe8c438: f67154d5e6558d5316fdfb7f00351621e748d75974ac43211bbddc0ce130205c  blob b03ccb5fd0fad689076cf22c488670ee37e69f49
+== __pycache__ in the tree (expected none)
+(end)
+== python
+3.13.16 (main, Oct  3 2026, 08:14:15) [Clang 21.0.0 (clang-2100.3.34.2)]
+== load
+15:12  up 9 days,  4:58, 1 user, load averages: 2.94 3.87 5.25
+# ----
+# end 2026-12-02T15:12:27Z
+# exit 0

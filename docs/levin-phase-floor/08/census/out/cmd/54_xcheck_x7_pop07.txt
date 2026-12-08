@@ -1,0 +1,233 @@
+$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43:scripts /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/xcheck_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219 07d 07 out/xcheck/x7_vs_07d_pop07
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:48:13Z
+# ----
+# levin-phase-floor 08: the cross-rtol check at 08, before 07d, population 07
+# written 2026-12-04T09:48:17Z on mps026298.phys.susx.ac.uk
+# script xcheck_08.py sha256 0fdc34174cbae271d5979a05ace405ba8ad7519b5240dabe4c443eba55b71437
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07/census/state/xcheck_rule_20261109.md sha256 e06a105856046714465fdac0e89d282ee2ed167faca0885b840dadb2f3db8504
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/index_07d.json sha256 90cfd6198222f79b2689f065cbeb0abc01de9f272e90f8e945fe1d973c4b9fdc
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07/census/state/v4_selection.json sha256 15a4391b8e49c547a0557bc20829faf5c2323f0e826420ef0e21d694b134d6c8
+# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/06g/references/out/scores_stage3/scores.json sha256 73c18680d266b1a0fdf11123c104d20e822658047dd7c36e1c814db9ffcad912
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl sha256 8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22 (h's census, read before)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/checkpoint.jsonl sha256 529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215 (the before, 07d, checked before)
+{
+ "A": {
+  "population_calls": 4968,
+  "pairs": 2484,
+  "unpaired": [],
+  "overall": {
+   "pairs": 2484,
+   "r_g<=1": 2484,
+   "r_m<=1": 2484
+  },
+  "by_kind": {
+   "G": {
+    "pairs": 236,
+    "r_g<=1": 236,
+    "r_m<=1": 236
+   },
+   "G+q+r": {
+    "pairs": 720,
+    "r_g<=1": 720,
+    "r_m<=1": 720
+   },
+   "analytic J4": {
+    "pairs": 764,
+    "r_g<=1": 764,
+    "r_m<=1": 764
+   },
+   "analytic Y4": {
+    "pairs": 764,
+    "r_g<=1": 764,
+    "r_m<=1": 764
+   }
+  },
+  "by_band": {
+   "low": {
+    "pairs": 735,
+    "r_g<=1": 735,
+    "r_m<=1": 735
+   },
+   "mid": {
+    "pairs": 935,
+    "r_g<=1": 935,
+    "r_m<=1": 935
+   },
+   "seam": {
+    "pairs": 814,
+    "r_g<=1": 814,
+    "r_m<=1": 814
+   }
+  },
+  "by_k": {
+   "100000.0": {
+    "pairs": 341,
+    "r_g<=1": 341,
+    "r_m<=1": 341
+   },
+   "313856.84721559234": {
+    "pairs": 433,
+    "r_g<=1": 433,
+    "r_m<=1": 433
+   },
+   "985061.2054411147": {
+    "pairs": 281,
+    "r_g<=1": 281,
+    "r_m<=1": 281
+   },
+   "3091682.0425413917": {
+    "pairs": 289,
+    "r_g<=1": 289,
+    "r_m<=1": 289
+   },
+   "9703455.784651041": {
+    "pairs": 299,
+    "r_g<=1": 299,
+    "r_m<=1": 299
+   },
+   "30454960.396664713": {
+    "pairs": 296,
+    "r_g<=1": 296,
+    "r_m<=1": 296
+   },
+   "95584978.52172911": {
+    "pairs": 283,
+    "r_g<=1": 283,
+    "r_m<=1": 283
+   },
+   "300000000.0000001": {
+    "pairs": 262,
+    "r_g<=1": 262,
+    "r_m<=1": 262
+   }
+  },
+  "dist": {
+   "r_g": {
+    "n": 2484,
+    "q0": 0.0,
+    "q10": 0.0,
+    "q50": 1.677162300592153e-07,
+    "q90": 0.00035706517088594824,
+    "q99": 0.009570597825894644,
+    "q100": 0.11044292857849865,
+    "bins": {
+     "<=0.01": 2459,
+     "(0.01,0.1]": 23,
+     "(0.1,1]": 2,
+     "(1,10]": 0,
+     ">10": 0
+    }
+   },
+   "r_m": {
+    "n": 2484,
+    "q0": 0.0,
+    "q10": 0.0,
+    "q50": 1.8314597947533966e-07,
+    "q90": 0.000466413047204874,
+    "q99": 0.014352597765356443,
+    "q100": 0.43301766546234005,
+    "bins": {
+     "<=0.01": 2440,
+     "(0.01,0.1]": 30,
+     "(0.1,1]": 14,
+     "(1,10]": 0,
+     ">10": 0
+    }
+   },
+   "d8_g": {
+    "n": 2484,
+    "q0": 0.0,
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.002982476743818169,
+    "q99": 0.2564888155561216,
+    "q100": 2.4070861699568487,
+    "bins": {
+     "<=0.01": 2312,
+     "(0.01,0.1]": 112,
+     "(0.1,1]": 54,
+     "(1,10]": 6,
+     ">10": 0
+    }
+   },
+   "d8_m": {
+    "n": 2484,
+    "q0": 0.0,
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.003038356937618087,
+    "q99": 0.2974635473345369,
+    "q100": 2.0450912659034315,
+    "bins": {
+     "<=0.01": 2308,
+     "(0.01,0.1]": 112,
+     "(0.1,1]": 57,
+     "(1,10]": 7,
+     ">10": 0
+    }
+   }
+  }
+ },
+ "B": {
+  "n_listed_calls": 6,
+  "by_class": {
+   "c": 6
+  },
+  "by_class_rtol": {
+   "c|1e-8": 6
+  },
+  "by_class_band_k": {
+   "c|low|100000.0": 4,
+   "c|mid|100000.0": 2
+  },
+  "by_class_kind": {
+   "c|G+q+r": 6
+  },
+  "in_v4": [],
+  "row_totals_summary": {
+   "rows": 6,
+   "dtotal_over_abserr_06m": {
+    "n": 6,
+    "q0": 0.01795885030398068,
+    "q10": 0.08184969150195369,
+    "q50": 0.1770396600829759,
+    "q90": 0.21982694955783286,
+    "q99": 0.21982694955783286,
+    "q100": 0.21982694955783286,
+    "bins": {
+     "<=0.01": 0,
+     "(0.01,0.1]": 2,
+     "(0.1,1]": 4,
+     "(1,10]": 0,
+     ">10": 0
+    }
+   },
+   "dtotal_over_abserr_g": {
+    "n": 6,
+    "q0": 0.01790649595486439,
+    "q10": 0.08039487907260862,
+    "q50": 0.17923986263687347,
+    "q90": 0.2296491746513048,
+    "q99": 0.2296491746513048,
+    "q100": 0.2296491746513048,
+    "bins": {
+     "<=0.01": 0,
+     "(0.01,0.1]": 2,
+     "(0.1,1]": 4,
+     "(1,10]": 0,
+     ">10": 0
+    }
+   }
+  }
+ },
+ "unchanged": true
+}
+wrote out/xcheck/x7_vs_07d_pop07/xcheck.json sha256 699e706c309f8c4b024bb3672f1cadc28a49cd5e4e206bf345af7e6c6b594375
+# ----
+# end 2026-12-04T09:48:46Z
+# exit 0

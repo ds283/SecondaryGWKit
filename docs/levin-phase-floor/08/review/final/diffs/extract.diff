@@ -1,0 +1,53 @@
+1,2c1,3
+< """Final review (levin-phase-floor 07d Part C, §C.2; copied from 07c's review, "prompt 07d": the 07d census added, the
+< index read from 07d's review, and the four cc counts kept per call): my own compact extract of one census checkpoint. Read only but for
+---
+> """Final review (levin-phase-floor 08 Part C, §C.2; copied from 07d's review, "prompt 08": the 08 census added and read
+> through my index08.json, 07d's through 07d's review's index07d.json; the four knot counts, X10's record, X9's per-call
+> summary, the request and the unit's wall kept): my own compact extract of one census checkpoint. Read only but for
+5c6
+< usage: python -I -B extract.py 07d OUT_JSONL
+---
+> usage: python -I -B extract.py 08 OUT_JSONL
+18,23c19,24
+< FIN = M / "var/levin-phase-floor-07d/review/final"  # prompt 07d
+< RUNS = {"07d": ("levin-phase-floor-07d-census-20261125T131837", None),  # prompt 07d: hash taken from my index
+<         "07c": ("levin-phase-floor-07c-census-20261119T201419", "33d94ce21077cd23f29da65ef967b64676db6722c081b999946bbc91c822a38e"),
+<         "07b": ("levin-phase-floor-07b-census-20261117T010200", "396784bcf2dff82267f37caf3b547c786aaac86e7abacd37afab72596cd88253"),
+<         "07a": ("levin-phase-floor-07a-census-20261112T132744", "461df2ec66969a113e9f6d590f05a4d5b300d7c1e0cb62d05c7385d23e8de56b"),
+<         "07": ("levin-phase-floor-07-census-20261108T171137", "03dfe786f69343a0e86f436936161ace728630f26d687061e186d0883dd5cb10")}
+---
+> FIN = M / "var/levin-phase-floor-08/review/final"  # prompt 08
+> IXP = {"08": FIN / "index08.json", "07d": M / "var/levin-phase-floor-07d/review/final/index07d.json"}  # prompt 08
+> RUNS = {"08": ("levin-phase-floor-08-census-20261202T184219",
+>                "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22"),  # prompt 08
+>         "07d": ("levin-phase-floor-07d-census-20261125T131837",
+>                 "529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215")}  # prompt 08
+26c27,32
+<              "num_cc_solves", "num_cc_gate_route_changes", "num_cc_noise_set", "num_cc_resampled")  # prompt 07d
+---
+>              "num_cc_solves", "num_cc_gate_route_changes", "num_cc_noise_set", "num_cc_resampled",
+>              "num_knot_checks", "num_knot_values", "num_knot_solves", "knots_supplied")  # prompt 08
+> K08_KEYS = ("n_checks", "n_solves", "n_values", "n_unrecorded", "counts_equal_result", "n_returned", "n_not_returned",
+>             "n_returned_twice", "n_decl_equal", "n_value_equal", "returned_by_kind", "n_reversed", "n_m_mismatch",
+>             "n_spans_not_tiling", "n_returned_trusted_levin_over_knots", "n_returned_trusted_levin_over_knots_unresolved",
+>             "n_inside_differs_from_m", "max_inside")  # prompt 08
+36c42
+<     ixp = FIN / f"index{which}.json"
+---
+>     ixp = IXP[which]  # prompt 08
+38d43
+<     want = want or ix["sha256"]  # prompt 07d
+53c58,59
+<                    "total_converged": r.get("total_converged"), "calls": []}
+---
+>                    "total_converged": r.get("total_converged"), "wall_s": d.get("wall_s"),  # prompt 08
+>                    "calls": []}
+61a68,74
+>                     x["has_count_keys"] = all(k in c for k in ("num_knot_checks", "num_knot_values", "num_knot_solves",
+>                                                                 "knots_supplied"))  # prompt 08
+>                     x["request"] = hx((c.get("declared_06h") or {}).get("request"))  # prompt 08
+>                     k8 = c.get("knots_08")  # prompt 08
+>                     if k8 is not None:
+>                         x["x10"] = k8.get("x10")
+>                         x["k08"] = {k: k8.get(k) for k in K08_KEYS}

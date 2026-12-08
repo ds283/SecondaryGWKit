@@ -1,0 +1,19 @@
+$ env PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/compare_08.py instr state/smoke/h state/smoke/h_off state/smoke/compare_instr.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:26:25Z
+# ----
+# levin-phase-floor 08: Gate X0 (3), the instrument on against off, h against h_off
+# written 2026-12-02T15:26:25Z on mps026298.phys.susx.ac.uk
+# script compare_08.py sha256 a7572fc7ae682f72f99982843fb6c5f2a9e5a0c988099585bb1437f3f551cf22
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/smoke/h/units.jsonl sha256 0073b1bc774fed72aa1bd464f175a2b96950160ed729f3662468f332e40e21c4
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/smoke/h_off/units.jsonl sha256 3ee6df421c65fb85da89db35fc64f8f5045fe966190c04780fb136951002f641
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/compare_k0.py sha256 85cf39b178e149614af23fa90b8d8bdb7ebc42e317fbc9b3c0f6f3ba532c19d7
+h-1e-8-0-33853: IDENTICAL; status ['done', 'done']; calls 21; windowed 3 [(0, 1, {'minimum': 6}), (19, 1, {'root': 1}), (20, 1, {'root': 1})]; route-changed 0 []; wall [18.65316158393398, 19.828799791052006]; differing []; excluded keys differing ['data.analytic_06h.seconds', 'data.calls[].chase_07c', 'data.calls[].elapsed', 'data.calls[].knots_08', 'data.calls[].rate_rule_07b', 'data.calls[].route_07a', 'data.calls[].route_07a_post', 'data.cc_floor_s', 'data.checked_06g_s', 'data.declared_06h_s', 'data.deep_lines.seconds', 'data.instrument_07a', 'data.instrument_07b', 'data.instrument_07c', 'data.instrument_08', 'data.knots_08_s', 'data.modules.counts_by_root.own tree', 'data.modules.n_own_tree', 'data.other_calls[].chase_07c', 'data.other_calls[].elapsed', 'data.other_calls[].knots_08', 'data.other_calls[].rate_rule_07b', 'data.other_calls[].route_07a', 'data.other_calls[].route_07a_post', 'data.pickle_length', 'data.pickle_record_sha256', 'data.rebuild_s', 'data.result.compute_time', 'data.route_07a_post_unit', 'data.scan_07_s', 'data.scripts_sha256.worker.py', 'data.wall_s', 'data.worker_pid', 'pickle.chase_07c', 'pickle.knots_08', 'pickle.other_regions[].knot_D_08', 'pickle.other_regions[].knot_K_08', 'pickle.other_regions[].knot_Q_08', 'pickle.other_regions[].knot_m_08', 'pickle.other_regions[].knot_term_08', 'pickle.other_regions[].knots_inside_08', 'pickle.rate_rule_07b', 'pickle.regions[].knot_D_08', 'pickle.regions[].knot_K_08', 'pickle.regions[].knot_Q_08', 'pickle.regions[].knot_m_08', 'pickle.regions[].knot_term_08', 'pickle.regions[].knots_inside_08', 'pickle.result_full.WKB_Levin_subintervals[].groups[].elapsed', 'pickle.result_full.compute_time', 'pickle.route_07a', 'pickle.route_07a_post', 'pickle.scan_07[].scan.seconds']; on/off True/True; chase_07c on/off True/True; stops (index, stops, stopped leaves, counted) [(5, 0, 0, 1), (6, 0, 0, 1), (7, 0, 0, 1), (9, 0, 0, 1)]; calls acted (num_cc_solves > 0) 21 of 21; calls acted (num_knot_checks > 0) 6 of 21; knots_08 on/off True/True
+worker evidence all hold True
+wrote state/smoke/compare_instr.json sha256 fa3dd43784d24afec399ee88f0c2040208d3911b4f5f8c7a174ad97b1841d48b
+# ----
+# end 2026-12-02T15:26:26Z
+# exit 0

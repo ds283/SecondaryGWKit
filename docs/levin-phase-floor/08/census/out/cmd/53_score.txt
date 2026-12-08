@@ -1,0 +1,9 @@
+$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43:scripts nice /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/score_08.py /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219 state/score_08_units.json --processes 6
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:40:43Z
+# ----
+units 18560; statuses ['done']; wrote state/score_08_units.json sha256 6957e5c4d5a3578974e7cb36353d63e474b637028bde39a82594bb1bcd6523a8
+# ----
+# end 2026-12-04T09:42:07Z
+# exit 0

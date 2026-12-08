@@ -1,0 +1,311 @@
+script 52772d6ce743cca0ae661f714cdbf16a7cb47ba6f6954c73906e0f4f17e8f480
+07d units 18560
+{
+ "script_sha256": "52772d6ce743cca0ae661f714cdbf16a7cb47ba6f6954c73906e0f4f17e8f480",
+ "inputs": {
+  "07d": [
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/review/final/extract_07d.jsonl",
+   "4515eb511192afe9f4826dc6741ebeab29f3d16aec86fb89870cf96bcdceef82"
+  ],
+  "08": [
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/final/extract_08.jsonl",
+   "234c0b4ed72ae54e1dd4f1286a3e87c8be2fc01b15bad04f67bec88328de6597"
+  ]
+ },
+ "status_not_done": [],
+ "X10": {
+  "counts": {
+   "calls": 289482,
+   "given": 289482,
+   "equal": 289482,
+   "empty_sha_consistent": 289482
+  },
+  "by_class": {
+   "1e-7 analytic J": {
+    "calls": 53708,
+    "empty": 31744
+   },
+   "1e-7 analytic Y": {
+    "calls": 53708,
+    "empty": 31744
+   },
+   "1e-7 group": {
+    "calls": 37325,
+    "empty": 0
+   },
+   "1e-8 analytic J": {
+    "calls": 53708,
+    "empty": 31744
+   },
+   "1e-8 analytic Y": {
+    "calls": 53708,
+    "empty": 31744
+   },
+   "1e-8 group": {
+    "calls": 37325,
+    "empty": 0
+   }
+  },
+  "failures": [],
+  "n_failures": 0,
+  "no_list": [],
+  "reversed": [],
+  "supplied_mismatch": [],
+  "holds": true
+ },
+ "X1": {
+  "by_class": {
+   "1e-7 analytic": {
+    "untouched": 88187,
+    "untouched_equal": 88187,
+    "acted": 19229,
+    "acted_equal_five": 12644
+   },
+   "1e-7 group": {
+    "untouched": 9185,
+    "untouched_equal": 9185,
+    "acted": 28140,
+    "acted_equal_five": 339
+   },
+   "1e-8 analytic": {
+    "untouched": 88181,
+    "untouched_equal": 88181,
+    "acted": 19235,
+    "acted_equal_five": 12530
+   },
+   "1e-8 group": {
+    "untouched": 9306,
+    "untouched_equal": 9306,
+    "acted": 28019,
+    "acted_equal_five": 329
+   }
+  },
+  "untouched_total": 194859,
+  "untouched_differing": [],
+  "rows": {
+   "1e-7 untouched without Levin calls": 2215,
+   "1e-7 untouched without Levin calls, totals equal": 2215,
+   "1e-8 untouched without Levin calls": 2215,
+   "1e-8 untouched without Levin calls, totals equal": 2215,
+   "1e-7 untouched with Levin calls": 402,
+   "1e-7 untouched with Levin calls, totals equal": 402,
+   "1e-8 untouched with Levin calls": 410,
+   "1e-8 untouched with Levin calls, totals equal": 410
+  },
+  "rows_differing": [],
+  "units_with_call_key_mismatch": [],
+  "calls_label_differs": [],
+  "calls_missing_a_count": [],
+  "holds": true
+ },
+ "converged_transitions_vs_07d": {
+  "1e-7 analytic": {
+   "True->True": 107416
+  },
+  "1e-7 group": {
+   "True->True": 37324,
+   "False->False": 1
+  },
+  "1e-8 analytic": {
+   "True->True": 107416
+  },
+  "1e-8 group": {
+   "True->True": 37303,
+   "False->False": 12,
+   "False->True": 3,
+   "True->False": 7
+  }
+ },
+ "converged_lists": {
+  "newly_unconverged": [
+   [
+    "h-1e-8-0-2281",
+    [
+     "group",
+     2
+    ],
+    "0x1.b38814e2404f4p-107",
+    "0x1.b36f4e8e65c76p-107",
+    "0x1.8ce0d9b3404f4p-107",
+    {
+     "num_knot_checks": 33,
+     "num_knot_values": 27,
+     "num_knot_solves": 1345,
+     "knots_supplied": true
+    }
+   ],
+   [
+    "h-1e-8-0-2281",
+    [
+     "group",
+     3
+    ],
+    "0x1.b38814e2404f4p-107",
+    "0x1.b36f4e8e65c76p-107",
+    "0x1.8ce0d9b3404f4p-107",
+    {
+     "num_knot_checks": 33,
+     "num_knot_values": 27,
+     "num_knot_solves": 1345,
+     "knots_supplied": true
+    }
+   ],
+   [
+    "h-1e-8-0-34019",
+    [
+     "group",
+     1
+    ],
+    "0x1.79720fad1a6adp-107",
+    "0x1.796f1c7113cf5p-107",
+    "0x1.78a9ed6a1a6adp-107",
+    {
+     "num_knot_checks": 34,
+     "num_knot_values": 24,
+     "num_knot_solves": 408,
+     "knots_supplied": true
+    }
+   ],
+   [
+    "h-1e-8-0-38941",
+    [
+     "group",
+     4
+    ],
+    "0x1.41df7535b89d7p-109",
+    "0x1.40d305fd209f9p-109",
+    "0x1.36d88571b89d6p-109",
+    {
+     "num_knot_checks": 49,
+     "num_knot_values": 30,
+     "num_knot_solves": 1129,
+     "knots_supplied": true
+    }
+   ],
+   [
+    "h-1e-8-1-35228",
+    [
+     "group",
+     4
+    ],
+    "0x1.31b8f39dcdbf6p-109",
+    "0x1.31b0fab310777p-109",
+    "0x1.2b7312e1cdbf6p-109",
+    {
+     "num_knot_checks": 28,
+     "num_knot_values": 19,
+     "num_knot_solves": 532,
+     "knots_supplied": true
+    }
+   ],
+   [
+    "h-1e-8-3-34155",
+    [
+     "group",
+     4
+    ],
+    "0x1.03a4d8c2f59c5p-107",
+    "0x1.026badc6e2853p-107",
+    "0x1.f9cf77c16b38dp-108",
+    {
+     "num_knot_checks": 44,
+     "num_knot_values": 26,
+     "num_knot_solves": 485,
+     "knots_supplied": true
+    }
+   ],
+   [
+    "h-1e-8-3-38797",
+    [
+     "group",
+     4
+    ],
+    "0x1.50ca2e3d49850p-108",
+    "0x1.508197757f387p-108",
+    "0x1.4a32de022991fp-108",
+    {
+     "num_knot_checks": 53,
+     "num_knot_values": 26,
+     "num_knot_solves": 1506,
+     "knots_supplied": true
+    }
+   ]
+  ],
+  "newly_converged": [
+   [
+    "h-1e-8-0-12720",
+    [
+     "group",
+     4
+    ],
+    "0x1.b1af07660bc08p-108",
+    "0x1.c7554c6edea09p-108",
+    "0x1.c79ab48f7e0adp-108",
+    {
+     "num_knot_checks": 39,
+     "num_knot_values": 30,
+     "num_knot_solves": 680,
+     "knots_supplied": true
+    }
+   ],
+   [
+    "h-1e-8-1-10926",
+    [
+     "group",
+     6
+    ],
+    "0x1.7b82ba6b0fe29p-112",
+    "0x1.af4bec7d25f23p-112",
+    "0x1.af719e3178509p-112",
+    {
+     "num_knot_checks": 15,
+     "num_knot_values": 15,
+     "num_knot_solves": 110,
+     "knots_supplied": true
+    }
+   ],
+   [
+    "h-1e-8-3-38017",
+    [
+     "group",
+     4
+    ],
+    "0x1.6dc5084cdeba9p-109",
+    "0x1.9c122b436c889p-109",
+    "0x1.9c29b179e1bd6p-109",
+    {
+     "num_knot_checks": 44,
+     "num_knot_values": 33,
+     "num_knot_solves": 985,
+     "knots_supplied": true
+    }
+   ]
+  ]
+ },
+ "X8": {
+  "counts": {
+   "files": 4294,
+   "files_listed": 4294,
+   "files_not_listed": 0,
+   "listed_not_files": 0,
+   "file_sha_equal_list": 4294,
+   "scored": 4293,
+   "equal": 4293,
+   "equal_acted": 1323,
+   "equal_untouched": 2970,
+   "equal_empty_list": 1973
+  },
+  "set_aside": [
+   [
+    "a2_R_r31.json",
+    "a2:R_r31",
+    "names no census call: r32:h-1e-7-3-122"
+   ]
+  ],
+  "failures": [],
+  "distinct_census_calls": 4278,
+  "calls_with_several_records": 15,
+  "calls_whose_records_differ": [],
+  "holds": true
+ }
+}

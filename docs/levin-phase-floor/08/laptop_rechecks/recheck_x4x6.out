@@ -1,0 +1,10 @@
+X4: R2-28 against Part A's committed reference (07d/measurement/out/tables/scores_07d.json)
+  value -0x1.654fbb8b39413p-96 abserr 0x1.2fe1f1b98b719p-121 converged True ratio 0.000132010633471213
+  agent x4b value/abserr equal: True; agent x4c ratio 0.000132010633471213 equal: True
+  equal to prompt 08 §9.3.5's value -0x1.654fbb8b39413p-96 and abserr 0x1.2fe1f1b98b719p-121: True
+X4: (Rb) h-1e-7-2-21710 #3 against Part A's committed (Rb) reference (08/measurement/out/refs/rb_refs.json)
+  value 0x1.234c0bed4eb00p-89 abserr 0x1.218864c992e32p-111 converged True ratio 6.355793515879413e-05; spread/abserr 6.31339419811529e-07
+  agent ratio 6.355793515879413e-05 equal: True
+X6: against 06b's committed S10 (06b/census/out/w2_reference.json)
+  b-1e-7-0-35070#4 (06b unit b-1e-7-0-35070): value 0x1.1c47a1ce5e94cp-85 abserr 0x1.aabec7a1a5483p-109 converged True ratio 7.222305986916159e-05; agent 7.222305986916159e-05; value/abserr equal agent's: True; ratio equal: True
+  b-1e-7-3-38538#3 (06b unit b-1e-7-3-38538): value 0x1.345fa457f1faep-90 abserr 0x1.5d9b2f7bf2141p-114 converged True ratio 0.0013662179154186776; agent 0.0013662179154186776; value/abserr equal agent's: True; ratio equal: True

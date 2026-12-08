@@ -1,0 +1,69 @@
+1,2c1,4
+< """levin-phase-floor 07d Part C, prompt section 5 item 1 (S0'), and the tree's code clauses. Prompt 07d: after 07c's
+< rehearsal's s0prime.py (17f73ca4), with 07d's commits; the logic is unchanged.
+---
+> """levin-phase-floor 08 Part C, prompt section 5 (07d section 5 item 1 with R33 for R32: S0'), and the tree's code
+> clauses. Prompt 08: after 07d's rehearsal's s0prime.py (06e90fbf), with 08's commits. S0' is unchanged. The tree's
+> clauses are changed where marked "prompt 08", because 08's code commit 51ed6f69 touches ComputeTargets/
+> QuadSourceIntegral.py and its tests as well as AdaptiveLevin, and the dispatch 2fe8c438 changes CLAUDE.md after it.
+28,35c30,41
+< W = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7")  # prompt 07d
+< DISPATCH = "80804e750add041405155ffda31b1d5bb7fa4346"  # prompt 07d
+< # prompt 07d: the parent rehearsal's code (R32, 67b5af74) and 07d's code commit (2e6fee05); the names are kept.
+< CODE07B = "67b5af74"
+< CODE07C = "2e6fee05"
+< PARENT_EXPECTED = "ca1d8cfa"
+< R31_TREE = "cc3368ce"  # prompt 07d: R32's tree
+< LQ_SHA = "90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd"  # prompt 07d
+---
+> W = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43")  # prompt 08
+> DISPATCH = "2fe8c438e754b73642c482762c6b0c369f0c2a59"  # prompt 08
+> # prompt 08: the parent rehearsal's code (R33, 2e6fee05) and 08's code commit (51ed6f69); the names are kept.
+> CODE07B = "2e6fee05"
+> CODE07C = "51ed6f69"
+> PARENT_EXPECTED = "d4056584"
+> R31_TREE = "80804e75"  # prompt 08: R33's tree
+> LQ_SHA = "b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194"  # prompt 08
+> QSI_SHA = "9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923"  # prompt 08
+> # prompt 08: the code commit's files outside docs and prompts, as the dispatch states them.
+> CODE_FILES_08 = ["AdaptiveLevin/levin_quadrature.py", "ComputeTargets/QuadSourceIntegral.py"]
+> CODE_TEST_DIRS_08 = ["AdaptiveLevin/tests/", "ComputeTargets/tests/"]
+37,38c43,46
+< BUILD_PATHS = ["ComputeTargets", "ObjectFactories", "LiouvilleGreen", "RunDrivers", "main.py", "tools", "config",
+<                "CosmologyModels", "requirements.txt"]
+---
+> # prompt 08: ComputeTargets is taken out (QuadSourceIntegral.py moves at the code commit) and checked apart, outside
+> # its tests; runregistrykit.toml is added.
+> BUILD_PATHS = ["ObjectFactories", "LiouvilleGreen", "RunDrivers", "main.py", "tools", "config",
+>                "CosmologyModels", "requirements.txt", "runregistrykit.toml"]
+93a102,109
+>     # prompt 08: the dispatch's diff from the code commit (expected: CLAUDE.md only), and R33's tree to the dispatch
+>     # under ComputeTargets outside its tests (expected: QuadSourceIntegral.py only).
+>     afiles = [l for l in git("diff", "--name-only", CODE07C, DISPATCH, *PATHSPEC).splitlines() if l]
+>     res["after_code_commit_files"] = afiles
+>     ctfiles = [l for l in git("diff", "--name-only", R31_TREE, DISPATCH, "--", "ComputeTargets",
+>                               ":!ComputeTargets/tests").splitlines() if l]
+>     res["r31_tree_to_dispatch_computetargets_nontest_files"] = ctfiles
+>     qsi = sha(W / "ComputeTargets/QuadSourceIntegral.py")
+97,98c113,115
+<         "code_commit_touches_only_levin_quadrature_and_its_tests": all(
+<             f == "AdaptiveLevin/levin_quadrature.py" or f.startswith("AdaptiveLevin/tests/") for f in cfiles
+---
+>         # prompt 08: the code commit touches levin_quadrature.py, QuadSourceIntegral.py and tests only.
+>         "code_commit_touches_only_levin_quadrature_quadsourceintegral_and_tests": all(
+>             f in CODE_FILES_08 or any(f.startswith(d) for d in CODE_TEST_DIRS_08) for f in cfiles
+100c117
+<         "after_code_commit_empty": res["after_code_commit_stat"] == "",
+---
+>         "after_code_commit_only_CLAUDE_md": afiles in ([], ["CLAUDE.md"]),  # prompt 08
+101a119
+>         "r31_tree_to_dispatch_computetargets_only_quadsourceintegral": ctfiles == ["ComputeTargets/QuadSourceIntegral.py"],  # prompt 08
+103a122,123
+>         "quadsourceintegral_sha256": qsi,  # prompt 08
+>         "quadsourceintegral_expected": qsi == QSI_SHA,  # prompt 08
+105c125,127
+<     res["tree"]["holds"] = all(v for k, v in res["tree"].items() if k != "levin_quadrature_sha256")
+---
+>     res["tree"]["holds"] = all(
+>         v for k, v in res["tree"].items() if k not in ("levin_quadrature_sha256", "quadsourceintegral_sha256")
+>     )

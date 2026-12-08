@@ -1,0 +1,35 @@
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0000.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0001.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0002.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0003.sqlite: OK
+var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite: OK
+shasum: WARNING: 1 line is improperly formatted
+copy check exit 0
+## 08 census run directory (sha256 size path), against out/census_run_files.sha256
+08 census run files: DIFFER
+8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22    File: levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl
+Inodes: Total: 704027973  Free: 697351240  levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl
+expected 08 8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22
+## 07d census checkpoint
+529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837/checkpoint.jsonl
+expected 07d 529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215
+## modules and tool
+b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/AdaptiveLevin/levin_quadrature.py
+9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/ComputeTargets/QuadSourceIntegral.py
+d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/tools/filon_reference.py
+## 08 census records read here
+scripts list da9d41d298ce5b2dbb5e3b8ac6e53b5fec53b3c0e38c5935186ecd15e8d62b09 (296 files)
+aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/rows.json
+1d1aec9940c770b7b1b68695998c9f0cbdbe5697f601ff97f310dd456f589de4  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/out/scores/summary.json
+d6603df463869ed6ce3ed8a6350ca0d8a73bc03099dcebde36ae958c83defcb5  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/out/scores/values_past_the_sum.md
+a856a9d16de1bddc625020a9bc778aef4ad0caad68533c714f82a65cbe161366  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/out/census_run_files.sha256
+7c21b2132ac33130582e61c73b639097c8f78abc76a61dfd9c63494f532a35df  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/log.md
+## refs7 scripts and the projection model's inputs
+refs7 scripts list 4b842968ec1c153489f1c59430f15eb2a22df5e3f6272f0802c6987c83f1dcb0 (306 files)
+77effdb59cbc37b5094c9546b6f28412028e884f25c229bd53fbcb0cca7bd81f  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/measurement/out/refs/refs_projection.json
+e762816b187d4056fc8b9ea22f0dfa5b9ce323e5885ac2a40117ad0c80714065  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement/out/refs/costA.json
+## trees
+worktree HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59
+worktree status --short --ignored: []
+main HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff branch handover-remedial
+main status --short: []

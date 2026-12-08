@@ -1,0 +1,10 @@
+529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215  runs/levin-phase-floor-07d-census-20261125T131837/checkpoint.jsonl
+  File: runs/levin-phase-floor-07d-census-20261125T131837/checkpoint.jsonl
+    ID: 10000110000001a Namelen: ?       Type: apfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 242837545  Free: 17433583   Available: 17433583
+Inodes: Total: 704020055  Free: 697343320
+14787a9c84508b88aedb4056564e58c4a0821ddff190f13af181362dc3fc9946  index07d.json
+4515eb511192afe9f4826dc6741ebeab29f3d16aec86fb89870cf96bcdceef82  extract_07d.jsonl
+14787a9c84508b88aedb4056564e58c4a0821ddff190f13af181362dc3fc9946  index07d.json
+4515eb511192afe9f4826dc6741ebeab29f3d16aec86fb89870cf96bcdceef82  extract_07d.jsonl

@@ -1,0 +1,35 @@
+$ bash -c date\ -u\;\ cat\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/status.json\;\ echo\;\ wc\ -c\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/stderr.log\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/stdout.log\;\ wc\ -l\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/checkpoint.jsonl\;\ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python\ -B\ -m\ runregistrykit\ list\ \|\ grep\ sine-run\ \|\ cut\ -c1-200\;\ kill\ -0\ 68800\ 2\>\&1\;\ kill\ -0\ 68796\ 2\>\&1\;\ ls\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b1\ \|\ wc\ -l\;\ ls\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b2\ \|\ wc\ -l\;\ ls\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b3\ \|\ wc\ -l\;\ grep\ -h\ \'\"exit\"\'\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/sine-run_results.json\ \|\ sort\ \|\ uniq\ -c\;\ uptime
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T11:19:42Z
+# ----
+Mon Dec  7 11:19:42 UTC 2026
+{
+  "exit_code": 0,
+  "heartbeat": "2026-12-07T11:16:04+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 68800,
+  "stage": "sine-run finished: all exit 0",
+  "state": "done",
+  "units_done": 42,
+  "units_total": 42
+}
+
+0 /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/stderr.log
+0 /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/stdout.log
+0 total
+42 /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/checkpoint.jsonl
+   levin-phase-floor-08-sine-run-20261207T092949              done          42/42   1h 49m  levin-phase-floor prompt 08 Part C, the f[1] (Y-call; the prompt's 'sine component') leaf measurement [08-ad
+bash: line 1: kill: (68800) - No such process
+bash: line 1: kill: (68796) - No such process
+288
+192
+0
+     42    "exit": 0,
+11:19  up 14 days,  1:05, 4 users, load averages: 6.71 10.82 18.14
+# ----
+# end 2026-12-07T11:19:42Z
+# exit 0

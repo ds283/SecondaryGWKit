@@ -1,0 +1,39 @@
+$ bash -c R=/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219\;\ cat\ \$R/status.json\;\ echo\;\ ls\ \$R\ \|\ head\;\ echo\ \"stderr\ bytes:\ \$\(wc\ -c\ \<\ \$R/stderr.log\)\"\;\ ps\ -o\ pid\,ppid\,command\ -p\ 30683\ \|\ cut\ -c1-160\;\ echo\ \"children\ of\ sh:\ \$\(pgrep\ -P\ 30683\ \|\ tr\ \"\\n\"\ \"\ \"\)\"\;\ echo\ \"workers:\ \$\(ps\ -ef\ \|\ grep\ -c\ \"\[w\]orker.py\"\)\"\;\ echo\ \"worktree\ status\ --ignored\ lines:\ \$\(git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ --no-optional-locks\ status\ --short\ --ignored\ \|\ wc\ -l\)\"\;\ ls\ -la\ state/scripts_sha256_at_census_launch.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T18:42:23Z
+# ----
+{
+  "exit_code": null,
+  "heartbeat": "2026-12-02T18:42:19+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 30688,
+  "stage": "started worker 1e-7-k2_302 (1160 units)",
+  "state": "running",
+  "units_done": 0,
+  "units_total": 18560
+}
+
+manifest.json
+spec_1e-7-k0_101.json
+spec_1e-7-k0_202.json
+spec_1e-7-k1_102.json
+spec_1e-7-k1_301.json
+spec_1e-7-k2_2.json
+spec_1e-7-k2_302.json
+status.json
+stderr.log
+stdout.log
+stderr bytes: 0
+  PID  PPID COMMAND
+30683     1 sh -c /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scrip
+children of sh: 30688 
+workers: 6
+worktree status --ignored lines: 0
+-rw-r--r-- 1 ds283 staff 22866 Dec  2 18:42 state/scripts_sha256_at_census_launch.txt
+# ----
+# end 2026-12-02T18:42:24Z
+# exit 0

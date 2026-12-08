@@ -1,0 +1,11 @@
+$ sh -c cp\ -p\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/rows.json\ state/rows.json\ \&\&\ chmod\ a-w\ state/rows.json\ \&\&\ ls\ -la\ state/rows.json\ \&\&\ shasum\ -a\ 256\ state/rows.json\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/rows.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:19:36Z
+# ----
+-r--r--r-- 1 ds283 staff 7796457 Oct 27 02:17 state/rows.json
+aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417  state/rows.json
+aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census/state/rows.json
+# ----
+# end 2026-12-02T15:19:36Z
+# exit 0

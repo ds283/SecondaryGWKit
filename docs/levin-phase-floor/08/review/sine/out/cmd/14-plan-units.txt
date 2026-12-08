@@ -1,0 +1,27 @@
+$ env PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/plan_units_sine.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T00:51:38Z
+# ----
+units 2064; calls to capture 2353; capture specs 16 (1e-7|0:101:97, 1e-7|0:202:156, 1e-7|1:102:134, 1e-7|1:301:146, 1e-7|2:2:147, 1e-7|2:302:126, 1e-7|3:1:48, 1e-7|3:201:151, 1e-8|0:101:95, 1e-8|0:202:146, 1e-8|1:102:141, 1e-8|1:301:155, 1e-8|2:2:160, 1e-8|2:302:154, 1e-8|3:1:52, 1e-8|3:201:156); census elapsed of those calls 1119 s; batch 1 288 leaves
+units_sine.json sha256 53d5246831c5089d69e54635ea9467e03d9e4d46fa51a24f90e1308854ce83b2
+batch_1.json sha256 7e8fdf9d47f7f177c28ec543394201785a3e9d3c0dc2679f382f0c6847ae64b5
+cap_1e-7_0:101.json sha256 51a1dd40a21acc975fb01f41e6a40de7944b37ed603510322b70702e7e279185
+cap_1e-7_0:202.json sha256 8a227e020f2703ae37ce0fdb570a776b969d31aaab66ace9c474716cc58365e3
+cap_1e-7_1:102.json sha256 3b36e743920ad3284878be6a39c76a8d132dee1c1118f6a593b2f67f91d90723
+cap_1e-7_1:301.json sha256 86f707c0d5a0204506fa8c645a8220941e4d179915b169ec91d7e51613e79baf
+cap_1e-7_2:2.json sha256 fadba9354a2313fbf97267d9898159398247e20226b1e2da4a460df61233f8aa
+cap_1e-7_2:302.json sha256 31676c74224874cb48186fe8490d2af2328ad2da3ce25459ce969151ec5fbe3a
+cap_1e-7_3:1.json sha256 ff999fe54b5419a26a604c45c1fbd47c50a181b54e0a30ab0b72af0d1ed19624
+cap_1e-7_3:201.json sha256 fef710ebf370929474907fafb115937aee8e435524a805f8557fcfbcb2ce7fab
+cap_1e-8_0:101.json sha256 13e01b4047719657eb1210a49e14da8a826bf02a563de6d12897d36966a8a5d5
+cap_1e-8_0:202.json sha256 ead36f59de85170ab3d8aef199100a3d22c4c7eded32962746d788898e3bb464
+cap_1e-8_1:102.json sha256 092f3bc0c5e10cc6a38e5ab323d50e2dcac32a654a625d41849958a594c267dc
+cap_1e-8_1:301.json sha256 97c22d7426c6600afb79bfc055687a043191c17b11132b85c5542d71d9ce1985
+cap_1e-8_2:2.json sha256 edc6167a48a6212651951f51346face25ae18a49cea1ceefbc5f84d269e468e6
+cap_1e-8_2:302.json sha256 c6bea475be878cd17427bad83db214e6c8e7d3dec12aca6bacf29b00613fe7f3
+cap_1e-8_3:1.json sha256 5b651ce172ad13a15914687b7c37e898f4701c1855760c68af179e33fd1349b3
+cap_1e-8_3:201.json sha256 3ce2e21faa50bc93ba517b4fb3f35fd9cb7c3cddb8005c4b91618b2d4ac84c1c
+# ----
+# end 2026-12-07T00:52:07Z
+# exit 0

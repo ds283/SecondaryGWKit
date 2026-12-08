@@ -1,0 +1,22 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/capture/replay08_r34.py blockcheck /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/blocks.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T14:56:23Z
+# ----
+# prompt 08 r34: the four blocks at h, checked against R34, and each capture against R33's
+# written 2026-12-02T14:56:23Z on mps026298.phys.susx.ac.uk
+# script replay08_r34.py sha256 33f765c018837cf13bd3e4ef96af0a7d8ed19e1b747c0d7842000c91c54d85c0
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json sha256 fa554216f1869d7575bc079fa6b16d2036310e37fb66c84f1b0f3594209d6161
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/blocks1/blocks1-h/emit.jsonl sha256 9bf711e0c485ec6c99c220bdf479b75edcab800a6c8281b390f2f681847c7889
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/blocks2/blocks2-h/emit.jsonl sha256 a6338ac902c217724119a7c9c094123b9df44432efe27cd06eb7670feb97768a
+[316227.7660168379, 316227.7660168379, 316227.7660168379, 1329131612.3012946] J4 h (R34): REPRODUCES the store's record (pass 1 and 2); value -0x1.9017c8e4681e6p-30 abserr 0x1.64a597d1dd4e0p-66 regions 6; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/J4-h-0-20285.pkl; capture equals R33's False
+[316227.7660168379, 316227.7660168379, 316227.7660168379, 1329131612.3012946] Y4 h (R34): REPRODUCES the store's record (pass 1 and 2); value 0x1.2018ed31b447cp-27 abserr 0x1.7b0e2604309afp-66 regions 4; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/Y4-h-0-20285.pkl; capture equals R33's False
+[1000000.0, 1000000.0, 1000000.0, 4017630440.8276954] J4 h (R34): REPRODUCES the store's record (pass 1 and 2); value -0x1.e6f859d2f7c5ap-33 abserr 0x1.0994e54628306p-68 regions 6; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/J4-h-1-288.pkl; capture equals R33's False
+[1000000.0, 1000000.0, 1000000.0, 4017630440.8276954] Y4 h (R34): REPRODUCES the store's record (pass 1 and 2); value 0x1.9714e016a7980p-30 abserr 0x1.0a3ecdaed167cp-68 regions 10; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/Y4-h-1-288.pkl; capture equals R33's False
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/blocks.json sha256 9ad339a90f7eba132ca4c0b0b0fdb25964e3abc30936f721168e6752fce5c9b2; all reproduce: True
+# ----
+# end 2026-12-02T14:56:23Z
+# exit 0

@@ -1,0 +1,22 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/select_x0_units_08.py state/k0/h
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:55:50Z
+# ----
+# levin-phase-floor 08: Gate X0's clause 3 and 4 units
+# written 2026-12-02T15:55:50Z on mps026298.phys.susx.ac.uk
+# script select_x0_units_08.py sha256 3eb917b682d56267417e54af2c495be8e000ef41c3a1380224fb6d91f741aac8
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/06l/out/k0/units.json sha256 20c772f8dc466968c0dbd4888a1d4bac7507e25a61d8860c8b75a496b3266699
+# input state/k0/h/units.jsonl sha256 375f46bf5cd752b0236c6252ca3535ded1e60d2697a81a80d464f9df3bf103dc
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/x0c3_rule.md sha256 c458c0c184a26d0df432090d17952ac070a8e353f57c65dbcd05e812d7543b0a
+K0 units at h with a Levin call (not the acts unit): 97; untouched in every call: 0
+acts unit g-1e-8-0-33853; quiet unit g-1e-8-1-14543 by reading 2.2: the most Levin calls untouched (no K0 unit is untouched in every call): 23 Levin calls, 18 untouched (num_knot_checks 0), 15 given a non-empty list
+K0 units at h where the fix acts: 97
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/x0c3_units.json sha256 ca37f8ad641e5cb7c727ce582db4fe96bdb142b1251218a0dd17d8662af23d24
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/x0c4_units.json sha256 5d6571994f1a732342923ec2b190a4534dfe02dc2f7c3013bb1bfd81b7793242
+# ----
+# end 2026-12-02T15:55:51Z
+# exit 0

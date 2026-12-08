@@ -1,0 +1,50 @@
+1,2c1,2
+< ** quadsource_atol_sweep --build: registered as levin-phase-floor-07d-r33-07d-20261125T024452
+< **   manifest /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-r33-07d-20261125T024452/manifest.json
+---
+> ** quadsource_atol_sweep --build: registered as levin-phase-floor-08-r34-08-20261202T103054
+> **   manifest /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-r34-08-20261202T103054/manifest.json
+9c9
+< ** quadsource_atol_sweep --build: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite', '--job-name', 'levin-phase-floor-07d', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+---
+> ** quadsource_atol_sweep --build: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite', '--job-name', 'levin-phase-floor-08', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+14c14
+<    -- ALL WORK ITEMS COMPLETE in time 0.442s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 0.58s
+16c16
+<    -- ALL WORK ITEMS COMPLETE in time 0.0136s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 0.0184s
+21c21
+<    -- ALL WORK ITEMS COMPLETE in time 0.969s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 1s
+23c23
+<    -- ALL WORK ITEMS COMPLETE in time 0.293s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 0.296s
+25c25
+<    -- ALL WORK ITEMS COMPLETE in time 0.982s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 1.03s
+27c27
+<    -- ALL WORK ITEMS COMPLETE in time 21.1s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 22.1s
+29c29
+<    -- ALL WORK ITEMS COMPLETE in time 1m 1.59s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 1m 3.79s
+31c31
+<    -- ALL WORK ITEMS COMPLETE in time 21.9s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 22.8s
+33c33
+<    -- ALL WORK ITEMS COMPLETE in time 8.42s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 8.79s
+36c36
+<    -- ALL WORK ITEMS COMPLETE in time 25m 41.4s
+---
+>    -- ALL WORK ITEMS COMPLETE in time 53m 3.95s

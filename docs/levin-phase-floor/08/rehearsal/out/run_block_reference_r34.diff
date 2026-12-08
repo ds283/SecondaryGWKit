@@ -1,0 +1,12 @@
+2,4c2,4
+< # prompt 07d r33: 07c's rehearsal run_block_reference_r32.sh (6db5cd4f) for R33: block_reference_r30.py (R30's, changed only where marked "prompt 07d r33";
+< # no --reference) on R33's four block captures at the tree h (80804e75), one process each, at most four at once. Ray-free.
+< Z=/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal
+---
+> # prompt 08 r34: 07d's rehearsal run_block_reference_r33.sh for R34: block_reference_r30.py (07d's copy f5ec8773, unchanged;
+> # no --reference) on R34's four block captures at the tree h (2fe8c438), one process each, at most four at once. Ray-free.
+> Z=/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal
+6c6
+< T=/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7
+---
+> T=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43

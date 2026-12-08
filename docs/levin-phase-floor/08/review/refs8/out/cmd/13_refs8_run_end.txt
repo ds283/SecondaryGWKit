@@ -1,0 +1,45 @@
+$ /bin/bash /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/check_refs8_run_end.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T00:49:48Z
+# ----
+{
+  "exit_code": 0,
+  "heartbeat": "2026-12-04T13:42:01+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 74876,
+  "stage": "refs8 finished: all exit 0",
+  "state": "done",
+  "units_done": 160,
+  "units_total": 160
+}
+
+stderr bytes 0
+total 60
+drwxr-xr-x   7 ds283 staff   224 Dec  4 13:42 .
+drwxr-xr-x 174 ds283 staff  5568 Dec  4 10:31 ..
+-rw-r--r--   1 ds283 staff 51767 Dec  4 13:42 checkpoint.jsonl
+-rw-r--r--   1 ds283 staff  3856 Dec  4 10:31 manifest.json
+-rw-r--r--   1 ds283 staff   282 Dec  4 13:42 status.json
+-rw-r--r--   1 ds283 staff     0 Dec  4 10:31 stderr.log
+-rw-r--r--   1 ds283 staff     0 Dec  4 10:31 stdout.log
+## pid 74871: gone
+ok True commands 160 exit0 160 summed wall 34221 longest 3372 ended 2026-12-04T13:42:01Z
+   r8-h-1e-8-2-34702-g5-qawo-r2 3372
+   r8-h-1e-8-1-2263-g6-qawo-r1 1881
+   r8-h-1e-7-1-2229-g4-qawo-r1 1638
+   r8-h-1e-8-1-37657-g6-qawo-r2 1617
+   r8-h-1e-7-1-37657-g6-qawo-r2 1570
+   r8-h-1e-8-0-1956-g4-qawo-r2 1431
+## readings files: 160
+## references_monitor.log
+2026-12-04T11:01:24Z elapsed 1800 s; running r8-h-1e-8-2-34702-g5-qawo-r2 for 1800 s (projected 1345 s); commands done 2/160; projected finish P 8491 s (summed projection 24089 s)
+2026-12-04T11:11:25Z elapsed 2400 s; running r8-h-1e-8-2-34702-g5-qawo-r2 for 2400 s (projected 1345 s); commands done 3/160; projected finish P 8918 s (summed projection 24089 s)
+2026-12-04T11:21:25Z elapsed 3001 s; running r8-h-1e-8-2-34702-g5-qawo-r2 for 3001 s (projected 1345 s); commands done 5/160; projected finish P 9206 s (summed projection 24089 s)
+## processes
+# ----
+# end 2026-12-07T00:49:48Z
+# exit 0

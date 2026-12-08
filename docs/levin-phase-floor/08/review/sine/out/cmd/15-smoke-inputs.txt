@@ -1,0 +1,9 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/smoke_units_sine.py 5-19\|20-60 500
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T00:55:09Z
+# ----
+5-19|20-60#0500 h-1e-7-3-14488 16 analytic Y1 knots 6 V 74.01960446964586
+# ----
+# end 2026-12-07T00:55:22Z
+# exit 0

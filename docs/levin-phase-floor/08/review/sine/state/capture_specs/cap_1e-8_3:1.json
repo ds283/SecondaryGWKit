@@ -1,0 +1,477 @@
+{
+"name": "cap_1e-8_3:1",
+"units": [
+{
+"uid": "h-1e-8-3-1027",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1027,
+"capture": [
+11
+]
+},
+{
+"uid": "h-1e-8-3-1092",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1092,
+"capture": [
+14,
+20
+]
+},
+{
+"uid": "h-1e-8-3-1106",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1106,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-8-3-1147",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1147,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-1149",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1149,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-1151",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1151,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-8-3-1180",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1180,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-8-3-1204",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1204,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-1208",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1208,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-1260",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1260,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-1272",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 1272,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-8-3-13481",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 13481,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-13527",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 13527,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-13528",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 13528,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-13609",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 13609,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-8-3-13825",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 13825,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-13826",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 13826,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-13905",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 13905,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-8-3-14099",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 14099,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34049",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34049,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-8-3-34054",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34054,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-8-3-34062",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34062,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34072",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34072,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34087",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34087,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34099",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34099,
+"capture": [
+14,
+20
+]
+},
+{
+"uid": "h-1e-8-3-34131",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34131,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34205",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34205,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34295",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34295,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-8-3-34299",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34299,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34315",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34315,
+"capture": [
+14,
+20
+]
+},
+{
+"uid": "h-1e-8-3-34327",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34327,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34432",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34432,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34451",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34451,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34452",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34452,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-34684",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 34684,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-8-3-35022",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 35022,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-35037",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 35037,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-35040",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 35040,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-35992",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 35992,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-8-3-38024",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 38024,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-785",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 785,
+"capture": [
+11
+]
+},
+{
+"uid": "h-1e-8-3-871",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 871,
+"capture": [
+11
+]
+},
+{
+"uid": "h-1e-8-3-898",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 898,
+"capture": [
+17
+]
+},
+{
+"uid": "h-1e-8-3-901",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 901,
+"capture": [
+17
+]
+},
+{
+"uid": "h-1e-8-3-910",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 910,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-8-3-914",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 914,
+"capture": [
+11
+]
+},
+{
+"uid": "h-1e-8-3-957",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 957,
+"capture": [
+16,
+18
+]
+},
+{
+"uid": "h-1e-8-3-970",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 970,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-972",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 972,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-988",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 988,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-989",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 989,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-8-3-995",
+"rtol": "1e-8",
+"shard": 3,
+"serial": 995,
+"capture": [
+16
+]
+}
+]
+}

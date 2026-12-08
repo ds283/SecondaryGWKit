@@ -1,0 +1,41 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_2.json 4 6 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b2
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T10:43:14Z
+# ----
+1-4|60-1e3#0052: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 39.0 s 
+1-4|60-1e3#0058: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 26.1 s 
+1-4|60-1e3#0064: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 55.7 s 
+1-4|60-1e3#0070: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 31.8 s 
+1-4|60-1e3#0076: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 37.9 s 
+1-4|60-1e3#0082: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 32.6 s 
+1-4|60-1e3#0088: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 48.6 s 
+1-4|60-1e3#0094: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 27.7 s 
+1-4|60-1e3#0100: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 29.1 s 
+1-4|60-1e3#0106: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 35.2 s 
+1-4|60-1e3#0112: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 29.7 s 
+1-4|60-1e3#0118: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 37.2 s 
+1-4|60-1e3#0124: reproduces True K/Q True rule v4 (ref48 moving at 2048) reasons ['a', 'k'] scored False 48.2 s 
+1-4|60-1e3#0130: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 34.7 s 
+1-4|60-1e3#0136: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 48.3 s 
+1-4|60-1e3#0142: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 50.1 s 
+5-19|60-1e3#0052: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 98.9 s 
+5-19|60-1e3#0058: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 68.1 s 
+5-19|60-1e3#0064: reproduces True K/Q True rule ref48 reasons ['k'] scored True 148.4 s 
+5-19|60-1e3#0070: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 57.8 s 
+5-19|60-1e3#0076: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 94.1 s 
+5-19|60-1e3#0082: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 57.9 s 
+5-19|60-1e3#0088: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 96.9 s 
+5-19|60-1e3#0094: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 62.6 s 
+5-19|60-1e3#0100: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 64.2 s 
+5-19|60-1e3#0106: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 97.0 s 
+5-19|60-1e3#0112: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 60.5 s 
+5-19|60-1e3#0118: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 73.0 s 
+5-19|60-1e3#0124: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 85.0 s 
+5-19|60-1e3#0130: reproduces True K/Q True rule ref48 (in one_leaf) reasons ['u'] scored True 87.3 s 
+5-19|60-1e3#0136: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 79.8 s 
+5-19|60-1e3#0142: reproduces True K/Q True rule ref48 reasons ['a', 'k'] scored False 56.9 s 
+# ----
+# end 2026-12-07T11:14:57Z
+# exit 0

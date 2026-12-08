@@ -1,0 +1,32 @@
+$ sh -c R=/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-k0-20261202T152705\;\ cat\ \$R/status.json\;\ echo\;\ ls\ \$R\;\ echo\ \"stderr\ bytes:\ \$\(wc\ -c\ \<\ \$R/stderr.log\)\"\;\ ps\ -o\ pid\,ppid\,command\ -p\ 12744\ \|\ cut\ -c1-200\;\ pgrep\ -P\ 12744\ \|\ head\;\ ps\ -ef\ \|\ grep\ \"\[w\]orker.py\"\ \|\ wc\ -l\;\ git\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ --no-optional-locks\ status\ --short\ --ignored\ \|\ wc\ -l
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:27:09Z
+# ----
+{
+  "exit_code": null,
+  "heartbeat": "2026-12-02T15:27:05+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 12749,
+  "stage": "41_k0_run_parent started",
+  "state": "running",
+  "units_done": 0,
+  "units_total": 11
+}
+
+manifest.json
+status.json
+stderr.log
+stdout.log
+stderr bytes: 0
+  PID  PPID COMMAND
+12744     1 sh -c /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/run_06j.py --run-dir /Users/ds283/Doc
+12749
+6
+0
+# ----
+# end 2026-12-02T15:27:09Z
+# exit 0

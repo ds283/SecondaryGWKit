@@ -1,0 +1,29 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/run_k0.py tree state/x0c3_units.json state/x0c3/off --workers 2 --tree h --no-instrument
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:55:52Z
+# ----
+# levin-phase-floor 08: census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 False
+# written 2026-12-02T15:55:52Z on mps026298.phys.susx.ac.uk
+# script run_k0.py sha256 1006a4ce058964ffe19b367cefe2922c0b52bb98a68655f903288e9c4a1ced2c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input state/x0c3_units.json sha256 ca37f8ad641e5cb7c727ce582db4fe96bdb142b1251218a0dd17d8662af23d24
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 at 2fe8c438e754b73642c482762c6b0c369f0c2a59
+# 2 units in 2 workers: tree-1e-8-k0_101 (1), tree-1e-8-k1_102 (1)
+tree-1e-8-k0_101: pid 14526 (1 units)
+tree-1e-8-k1_102: pid 14528 (1 units)
+tree-1e-8-k0_101: exit 0 after 87.1 s
+tree-1e-8-k1_102: exit 0 after 111.6 s
+exit codes {tree-1e-8-k0_101: 0, tree-1e-8-k1_102: 0}
+refused: []
+bye tree-1e-8-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 102, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k1_102: ray_initialized False; foreign modules []; by root {'own tree': 102, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 2 of 2; not done []; wall 112 s
+wrote state/x0c3/off/units.jsonl sha256 787158674c0af63f04e3cb8cd3e07ea856695374b7ecaa8aba6b931cce2a12b1
+# ----
+# end 2026-12-02T15:57:45Z
+# exit 0

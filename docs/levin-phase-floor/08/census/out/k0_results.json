@@ -1,0 +1,62 @@
+{
+ "label": "k0",
+ "results": [
+  {
+   "name": "41_k0_run_parent",
+   "exit": 0,
+   "wall_s": 684.0979781150818
+  },
+  {
+   "name": "51_k0_compare_parent_whole",
+   "exit": 0,
+   "wall_s": 3.5689289569854736
+  },
+  {
+   "name": "61_k0_run_h",
+   "exit": 0,
+   "wall_s": 1031.1630771160126
+  },
+  {
+   "name": "71_k0_compare_h_calls",
+   "exit": 0,
+   "wall_s": 4.078009843826294
+  },
+  {
+   "name": "75_x0_select",
+   "exit": 0,
+   "wall_s": 1.0200588703155518
+  },
+  {
+   "name": "82_x0c3_off",
+   "exit": 0,
+   "wall_s": 113.06013083457947
+  },
+  {
+   "name": "81_x0c3_on",
+   "exit": 0,
+   "wall_s": 113.58670115470886
+  },
+  {
+   "name": "85_x0c3_compare_instr",
+   "exit": 0,
+   "wall_s": 1.5395631790161133
+  },
+  {
+   "name": "91_x0c4_run1",
+   "exit": 0,
+   "wall_s": 82.55407810211182
+  },
+  {
+   "name": "92_x0c4_run2",
+   "exit": 0,
+   "wall_s": 82.54770708084106
+  },
+  {
+   "name": "95_x0c4_compare_det",
+   "exit": 0,
+   "wall_s": 1.5350210666656494
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-02T15:59:13Z"
+}

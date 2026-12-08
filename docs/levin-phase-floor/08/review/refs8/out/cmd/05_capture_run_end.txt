@@ -1,0 +1,151 @@
+$ /bin/bash /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/check_capture_run_end.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:25:33Z
+# ----
+{
+  "exit_code": 0,
+  "heartbeat": "2026-12-04T10:25:02+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 69090,
+  "stage": "refs8-capture finished: all exit 0",
+  "state": "done",
+  "units_done": 1,
+  "units_total": 1
+}
+
+stderr bytes 0
+total 12
+drwxr-xr-x   7 ds283 staff  224 Dec  4 10:25 .
+drwxr-xr-x 173 ds283 staff 5536 Dec  4 10:07 ..
+-rw-r--r--   1 ds283 staff  312 Dec  4 10:25 checkpoint.jsonl
+-rw-r--r--   1 ds283 staff 3971 Dec  4 10:07 manifest.json
+-rw-r--r--   1 ds283 staff  286 Dec  4 10:25 status.json
+-rw-r--r--   1 ds283 staff    0 Dec  4 10:07 stderr.log
+-rw-r--r--   1 ds283 staff    0 Dec  4 10:07 stdout.log
+## pid 69085: /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/check_capture_run_end.sh: line 4: kill: (69085) - No such process
+gone
+{
+ "label": "refs8-capture",
+ "results": [
+  {
+   "name": "x1_capture_refs8",
+   "exit": 0,
+   "wall_s": 1066.0094110965729
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-04T10:25:02Z"
+}## the command's record
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/x1_capture_refs8.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/selection_refs8.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/capture_refs8.json --workers 6
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:07:16Z
+# ----
+# levin-phase-floor 08 refs8: the calls moved past the sum captured at h, variant None (06c X1 capture)
+# written 2026-12-04T10:07:16Z on mps026298.phys.susx.ac.uk
+# script x1_capture_refs8.py sha256 bb534078a70a640e67b97d72ac34aed004aa46e018e4d57ba59ee948b6a58043
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/selection_refs8.json sha256 b2dc017532df18c9a48c90a5df4fb5a7ba7a70d8a127663dd4ebe257508dda17
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+C00: pid 69099
+C01: pid 69100
+C02: pid 69101
+C03: pid 69102
+C04: pid 69103
+C05: pid 69104
+exit codes {'C05': 0, 'C01': 0, 'C03': 0, 'C04': 0, 'C00': 0, 'C02': 0}
+captured and matching the census bit for bit: 55 of 55
+   h-1e-7-0-12677 4: matches True; error None; ray_initialized False
+   h-1e-7-0-12977 3: matches True; error None; ray_initialized False
+   h-1e-7-0-2006 4: matches True; error None; ray_initialized False
+   h-1e-7-0-33980 4: matches True; error None; ray_initialized False
+   h-1e-8-0-12591 5: matches True; error None; ray_initialized False
+   h-1e-8-0-12678 4: matches True; error None; ray_initialized False
+   h-1e-8-0-12723 3: matches True; error None; ray_initialized False
+   h-1e-8-0-12956 4: matches True; error None; ray_initialized False
+   h-1e-8-0-12975 2: matches True; error None; ray_initialized False
+   h-1e-8-0-12975 3: matches True; error None; ray_initialized False
+   h-1e-8-0-1956 4: matches True; error None; ray_initialized False
+   h-1e-8-0-33699 4: matches True; error None; ray_initialized False
+   h-1e-8-0-33739 5: matches True; error None; ray_initialized False
+   h-1e-8-0-33814 5: matches True; error None; ray_initialized False
+   h-1e-8-0-33831 4: matches True; error None; ray_initialized False
+   h-1e-8-0-33853 4: matches True; error None; ray_initialized False
+   h-1e-8-0-34020 4: matches True; error None; ray_initialized False
+   h-1e-7-0-33843 1: matches True; error None; ray_initialized False
+   h-1e-7-0-34030 1: matches True; error None; ray_initialized False
+   h-1e-8-0-33843 1: matches True; error None; ray_initialized False
+   h-1e-8-0-34030 1: matches True; error None; ray_initialized False
+   h-1e-7-1-11119 5: matches True; error None; ray_initialized False
+   h-1e-7-1-11248 5: matches True; error None; ray_initialized False
+   h-1e-7-1-11268 5: matches True; error None; ray_initialized False
+   h-1e-7-1-1750 4: matches True; error None; ray_initialized False
+   h-1e-7-1-2229 4: matches True; error None; ray_initialized False
+   h-1e-7-1-34520 5: matches True; error None; ray_initialized False
+   h-1e-7-1-35388 5: matches True; error None; ray_initialized False
+   h-1e-7-1-35404 6: matches True; error None; ray_initialized False
+   h-1e-7-1-37657 6: matches True; error None; ray_initialized False
+   h-1e-8-1-10990 4: matches True; error None; ray_initialized False
+   h-1e-8-1-11081 6: matches True; error None; ray_initialized False
+   h-1e-8-1-1750 4: matches True; error None; ray_initialized False
+   h-1e-8-1-1849 4: matches True; error None; ray_initialized False
+   h-1e-8-1-20691 4: matches True; error None; ray_initialized False
+   h-1e-8-1-2263 6: matches True; error None; ray_initialized False
+   h-1e-8-1-35266 6: matches True; error None; ray_initialized False
+   h-1e-8-1-35361 4: matches True; error None; ray_initialized False
+   h-1e-8-1-35368 4: matches True; error None; ray_initialized False
+   h-1e-8-1-37657 6: matches True; error None; ray_initialized False
+   h-1e-8-2-21681 5: matches True; error None; ray_initialized False
+   h-1e-8-2-21780 5: matches True; error None; ray_initialized False
+   h-1e-8-2-21848 3: matches True; error None; ray_initialized False
+   h-1e-8-2-21970 5: matches True; error None; ray_initialized False
+   h-1e-8-2-34702 5: matches True; error None; ray_initialized False
+   h-1e-7-3-34192 4: matches True; error None; ray_initialized False
+   h-1e-7-3-34434 1: matches True; error None; ray_initialized False
+   h-1e-8-3-13489 2: matches True; error None; ray_initialized False
+   h-1e-8-3-13489 3: matches True; error None; ray_initialized False
+   h-1e-8-3-13508 4: matches True; error None; ray_initialized False
+   h-1e-8-3-34157 1: matches True; error None; ray_initialized False
+   h-1e-8-3-35036 1: matches True; error None; ray_initialized False
+   h-1e-8-3-37337 1: matches True; error None; ray_initialized False
+   h-1e-7-3-663 2: matches True; error None; ray_initialized False
+   h-1e-8-3-663 2: matches True; error None; ray_initialized False
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/capture_refs8.json sha256 6baa33dd4c6b867a6916fd7d112c5d1340173b1cac4e68737398af3e5bc3774e
+# ----
+# end 2026-12-04T10:25:02Z
+# exit 0
+## workers' logs tails
+-- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C00
+== unit h-1e-8-0-34020 (0-34020: shard 0, serial 34020)
+unit h-1e-8-0-34020: done; wall 47.961 s; rebuild 0.178 s; total -5.825837885153763e-16 abserr 4.218295666330049e-24 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 403, 'num_simple_regions': 266, 'evaluations': 3217}; policy warnings 0; cache built 1
+
+-- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C01
+== unit h-1e-8-0-34030 (0-34030: shard 0, serial 34030)
+unit h-1e-8-0-34030: done; wall 34.559 s; rebuild 0.337 s; total -9.218579090147182e-22 abserr 1.8909817681133506e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 288, 'num_simple_regions': 134, 'evaluations': 2297}; policy warnings 0; cache built 1
+
+-- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C02
+== unit h-1e-8-1-37657 (1-37657: shard 1, serial 37657)
+unit h-1e-8-1-37657: done; wall 55.616 s; rebuild 0.214 s; total -1.9973945002560851e-22 abserr 2.5252940040932413e-30 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 482, 'num_simple_regions': 264, 'evaluations': 3849}; policy warnings 0; cache built 1
+
+-- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C03
+== unit h-1e-8-2-34702 (2-34702: shard 2, serial 34702)
+unit h-1e-8-2-34702: done; wall 53.023 s; rebuild 0.238 s; total -8.937039974438904e-24 abserr 3.1590454274153575e-31 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 422, 'num_simple_regions': 211, 'evaluations': 3369}; policy warnings 0; cache built 1
+
+-- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C04
+== unit h-1e-8-3-37337 (3-37337: shard 3, serial 37337)
+unit h-1e-8-3-37337: done; wall 39.881 s; rebuild 0.244 s; total 4.6859298694646377e-20 abserr 3.5819762965023856e-28 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 238, 'num_simple_regions': 70, 'evaluations': 1899}; policy warnings 0; cache built 1
+
+-- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C05
+== unit h-1e-8-3-663 (3-663: shard 3, serial 663)
+unit h-1e-8-3-663: done; wall 6.008 s; rebuild 0.05 s; total 8.38018598004226e-17 abserr 9.465376219694007e-23 converged True WKB_Levin_data {'max_depth': 6, 'num_regions': 20, 'num_simple_regions': 9, 'evaluations': 157}; policy warnings 0; cache built 0
+
+72544 /bin/bash /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/rec.sh 05_capture_run_end /bin/bash /Users/ds
+# ----
+# end 2026-12-04T10:25:34Z
+# exit 0

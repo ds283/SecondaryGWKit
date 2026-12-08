@@ -1,0 +1,150 @@
+0 0-10001@1e-7 {'units': 1}
+2000 0-12850@1e-7 {'units': 2001, 'calls': 15995, 'regions': 233053, 'regions_no_list': 0}
+4000 0-33911@1e-7 {'units': 4001, 'calls': 57503, 'regions': 951716, 'regions_no_list': 0}
+6000 1-1763@1e-7 {'units': 6001, 'calls': 99377, 'regions': 1621370, 'regions_no_list': 0}
+8000 1-34590@1e-7 {'units': 8001, 'calls': 116795, 'regions': 1920021, 'regions_no_list': 0}
+10000 2-1534@1e-7 {'units': 10001, 'calls': 161059, 'regions': 2819701, 'regions_no_list': 0}
+12000 2-32956@1e-7 {'units': 12001, 'calls': 195450, 'regions': 3328132, 'regions_no_list': 0}
+14000 3-1037@1e-7 {'units': 14001, 'calls': 222295, 'regions': 3802606, 'regions_no_list': 0}
+16000 3-342@1e-7 {'units': 16001, 'calls': 253944, 'regions': 4395302, 'regions_no_list': 0}
+18000 3-749@1e-7 {'units': 18001, 'calls': 281242, 'regions': 4965703, 'regions_no_list': 0}
+{
+ "script_sha256": "a62e2ff32670f177ccc4491a603f13dbe98cbf377fe38e3894e2711468af5922",
+ "checkpoint_sha256": "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22",
+ "index_sha256": "ba52b5dd4607ce943b65e19913ae6fd96bd112c870ffa93cd833135097c269bc",
+ "limit": null,
+ "counts": {
+  "units": 18560,
+  "calls": 289482,
+  "regions": 5012086,
+  "regions_no_list": 0
+ },
+ "X9": {
+  "population": {
+   "leaves": 1520517,
+   "resolved": 1520517,
+   "declares": 1520517,
+   "value_kind_ok": 1520517
+  },
+  "by_class_band": {
+   "1e-7 J 1-4": {
+    "leaves": 7818,
+    "resolved": 7818,
+    "declares": 7818,
+    "value_kind_ok": 7818
+   },
+   "1e-7 J 5-19": {
+    "leaves": 3088,
+    "resolved": 3088,
+    "declares": 3088,
+    "value_kind_ok": 3088
+   },
+   "1e-7 Y 1-4": {
+    "leaves": 7622,
+    "resolved": 7622,
+    "declares": 7622,
+    "value_kind_ok": 7622
+   },
+   "1e-7 Y 5-19": {
+    "leaves": 2939,
+    "resolved": 2939,
+    "declares": 2939,
+    "value_kind_ok": 2939
+   },
+   "1e-7 group 1-4": {
+    "leaves": 170256,
+    "resolved": 170256,
+    "declares": 170256,
+    "value_kind_ok": 170256
+   },
+   "1e-7 group 20-59": {
+    "leaves": 137045,
+    "resolved": 137045,
+    "declares": 137045,
+    "value_kind_ok": 137045
+   },
+   "1e-7 group 5-19": {
+    "leaves": 360189,
+    "resolved": 360189,
+    "declares": 360189,
+    "value_kind_ok": 360189
+   },
+   "1e-7 group 60+": {
+    "leaves": 69729,
+    "resolved": 69729,
+    "declares": 69729,
+    "value_kind_ok": 69729
+   },
+   "1e-8 J 1-4": {
+    "leaves": 9086,
+    "resolved": 9086,
+    "declares": 9086,
+    "value_kind_ok": 9086
+   },
+   "1e-8 J 5-19": {
+    "leaves": 3120,
+    "resolved": 3120,
+    "declares": 3120,
+    "value_kind_ok": 3120
+   },
+   "1e-8 Y 1-4": {
+    "leaves": 8957,
+    "resolved": 8957,
+    "declares": 8957,
+    "value_kind_ok": 8957
+   },
+   "1e-8 Y 5-19": {
+    "leaves": 2969,
+    "resolved": 2969,
+    "declares": 2969,
+    "value_kind_ok": 2969
+   },
+   "1e-8 group 1-4": {
+    "leaves": 170979,
+    "resolved": 170979,
+    "declares": 170979,
+    "value_kind_ok": 170979
+   },
+   "1e-8 group 20-59": {
+    "leaves": 131272,
+    "resolved": 131272,
+    "declares": 131272,
+    "value_kind_ok": 131272
+   },
+   "1e-8 group 5-19": {
+    "leaves": 364098,
+    "resolved": 364098,
+    "declares": 364098,
+    "value_kind_ok": 364098
+   },
+   "1e-8 group 60+": {
+    "leaves": 71350,
+    "resolved": 71350,
+    "declares": 71350,
+    "value_kind_ok": 71350
+   }
+  },
+  "n_failures": 0,
+  "failures": [],
+  "holds": true
+ },
+ "outside_population": {
+  "1e-7 J trusted=-1 type=0 value_kind=0 declares_D+T=True": 2210,
+  "1e-7 Y trusted=-1 type=0 value_kind=0 declares_D+T=True": 2315,
+  "1e-7 group trusted=-1 type=0 value_kind=0 declares_D+T=False": 1,
+  "1e-7 group trusted=-1 type=0 value_kind=0 declares_D+T=True": 35708,
+  "1e-8 J trusted=-1 type=0 value_kind=0 declares_D+T=True": 916,
+  "1e-8 Y trusted=-1 type=0 value_kind=0 declares_D+T=True": 954,
+  "1e-8 group trusted=-1 type=0 value_kind=0 declares_D+T=False": 8,
+  "1e-8 group trusted=-1 type=0 value_kind=0 declares_D+T=True": 34755
+ },
+ "D_recomputed": {
+  "population D' == knot_D_08": 1520517,
+  "outside D' == knot_D_08": 76867
+ },
+ "calls_count_mismatch_with_census_summary": [],
+ "n_calls_count_mismatch": 0,
+ "reversed_spans_given_knots": [],
+ "knots_08_checks_vs_result_counts_mismatch": [],
+ "n_knots_08_checks_vs_result_counts_mismatch": 0
+}

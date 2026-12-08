@@ -1,0 +1,154 @@
+{
+ "header": [
+  "# levin-phase-floor 08: K0 at h, descriptive (X10, the counts, the knot bands)",
+  "# written 2026-12-02T16:00:30Z on mps026298.phys.susx.ac.uk",
+  "# script k0_descriptive_08.py sha256 b4b8e1be3205ec0f044c2cdc3ffdc03f76ffcbf0969f67f96e0a14850d402831",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input state/k0/h/units.jsonl sha256 375f46bf5cd752b0236c6252ca3535ded1e60d2697a81a80d464f9df3bf103dc",
+  "# input out/k0/compare_k0_h_calls.calls.jsonl sha256 1da74f252b694a58186960a3c2ef5bca1179e849494678ba19dfa3bbd98a4d7f"
+ ],
+ "x10": {
+  "calls": 2110,
+  "supplied": 2110,
+  "not_supplied": [],
+  "equal": 2110,
+  "differs": [],
+  "reader_error": [],
+  "reversed": [],
+  "empty_list": 880
+ },
+ "counts": {
+  "1e-7|group": {
+   "calls": 293,
+   "acted": 223,
+   "checks": 6998,
+   "values": 5268,
+   "solves": 169147,
+   "with_list": 293,
+   "list_len_sum": 303357
+  },
+  "1e-7|analytic": {
+   "calls": 792,
+   "acted": 165,
+   "checks": 205,
+   "values": 58,
+   "solves": 1006,
+   "with_list": 336,
+   "list_len_sum": 2976
+  },
+  "1e-8|group": {
+   "calls": 273,
+   "acted": 208,
+   "checks": 6867,
+   "values": 5253,
+   "solves": 184160,
+   "with_list": 273,
+   "list_len_sum": 328957
+  },
+  "1e-8|analytic": {
+   "calls": 752,
+   "acted": 157,
+   "checks": 200,
+   "values": 64,
+   "solves": 991,
+   "with_list": 328,
+   "list_len_sum": 2688
+  }
+ },
+ "checks_by_band": {
+  "1e-7|analytic|1-4": 147,
+  "1e-7|analytic|5-19": 58,
+  "1e-7|group|1-4": 1730,
+  "1e-7|group|20-59": 1157,
+  "1e-7|group|5-19": 3421,
+  "1e-7|group|60+": 690,
+  "1e-8|analytic|1-4": 136,
+  "1e-8|analytic|5-19": 64,
+  "1e-8|group|1-4": 1614,
+  "1e-8|group|20-59": 934,
+  "1e-8|group|5-19": 3502,
+  "1e-8|group|60+": 817
+ },
+ "returned_resolved_by_band_kind": {
+  "1e-7|analytic|1-4|own": 16,
+  "1e-7|analytic|1-4|quarters": 131,
+  "1e-7|analytic|5-19|knots": 55,
+  "1e-7|analytic|5-19|own": 3,
+  "1e-7|group|1-4|own": 61,
+  "1e-7|group|1-4|quarters": 1669,
+  "1e-7|group|20-59|knots": 1132,
+  "1e-7|group|20-59|own": 20,
+  "1e-7|group|5-19|knots": 3352,
+  "1e-7|group|5-19|own": 66,
+  "1e-7|group|60+|knots": 564,
+  "1e-7|group|60+|own": 125,
+  "1e-8|analytic|1-4|own": 9,
+  "1e-8|analytic|1-4|quarters": 127,
+  "1e-8|analytic|5-19|knots": 62,
+  "1e-8|analytic|5-19|own": 2,
+  "1e-8|group|1-4|own": 51,
+  "1e-8|group|1-4|quarters": 1561,
+  "1e-8|group|20-59|knots": 904,
+  "1e-8|group|20-59|own": 18,
+  "1e-8|group|5-19|knots": 3430,
+  "1e-8|group|5-19|own": 44,
+  "1e-8|group|60+|knots": 678,
+  "1e-8|group|60+|own": 128
+ },
+ "calls_by_top_band": {
+  "1e-7|analytic|1-4": 108,
+  "1e-7|analytic|5-19": 57,
+  "1e-7|analytic|none": 627,
+  "1e-7|group|20-59": 32,
+  "1e-7|group|5-19": 2,
+  "1e-7|group|60+": 189,
+  "1e-7|group|none": 70,
+  "1e-8|analytic|1-4": 97,
+  "1e-8|analytic|5-19": 60,
+  "1e-8|analytic|none": 595,
+  "1e-8|group|20-59": 21,
+  "1e-8|group|5-19": 2,
+  "1e-8|group|60+": 185,
+  "1e-8|group|none": 65
+ },
+ "instrument_consistency": {
+  "counts_equal_result_false": [],
+  "n_unrecorded": 0,
+  "decl_not_equal": 0,
+  "value_not_equal": 543,
+  "returned_twice": 0,
+  "m_mismatch": 0,
+  "spans_not_tiling": 0,
+  "unresolved": 0,
+  "inside_differs": 0,
+  "n_returned": 14208,
+  "n_checks": 14270
+ },
+ "converged_vs_07d": {
+  "newly_unconverged": [
+   [
+    "h-1e-8-0-34019",
+    "group",
+    1,
+    [
+     "0x1.79720fad1a6adp-107",
+     "0x1.78a9ed6a1a6adp-107"
+    ],
+    34
+   ]
+  ],
+  "newly_converged": []
+ },
+ "x1": {
+  "untouched": 1357,
+  "untouched_u1_equal": 1357,
+  "acted": 753,
+  "acted_u1_equal": 183
+ },
+ "walls": {
+  "wall_s": 3854.4229717496783,
+  "knots_08_s": 1.7229364548111334,
+  "reader_s": 0.9201282256981358
+ }
+}

@@ -1,0 +1,88 @@
+1,4c1,4
+< """levin-phase-floor prompt 07d section 5 (Part C), the R33 rehearsal agent: write a plan and launch 07b Part A's plan driver
+< run_06j.py (07c's rehearsal copy, unchanged, scripts/run_06j.py) on it as one registered, detached run (campaign
+< levin-phase-floor, prompt 07d). Prompt 07d: 07c's rehearsal launch_r32.py (145c59c8) with the r32-replay plan carried over
+< as r33-replay (paths, tree, replay module, purpose and scope changed): ``runregistrykit.begin`` first (manifest, script run_06j.py), then
+---
+> """levin-phase-floor prompt 08 section 5 (Part C), the R34 rehearsal agent: write a plan and launch 07b Part A's plan driver
+> run_06j.py (07d's rehearsal copy, unchanged, scripts/run_06j.py) on it as one registered, detached run (campaign
+> levin-phase-floor, prompt 08). Prompt 08: 07d's rehearsal launch_r33.py (0f4e8fad) with the r33-replay plan carried over
+> as r34-replay (paths, tree, replay module, purpose and scope changed): ``runregistrykit.begin`` first (manifest, script run_06j.py), then
+8,11c8,11
+< Plan ``r33-replay`` (slug ``r33-replay``): the replay of every R33 row (864), at the tree h (80804e75, code 2e6fee05), by
+< the capture harness copied from 07c's rehearsal (scripts/capture/, changed where marked "prompt 07d r33"), then its check
+< against R33 (every Levin record), the four-block check's pass 2 and check, and the capture of the two group records of
+< interest (converged changed) and its check. Each stage one command, ``stop_on_fail``. The
+---
+> Plan ``r34-replay`` (slug ``r34-replay``): the replay of every R34 row (864), at the tree h (2fe8c438, code 51ed6f69), by
+> the capture harness copied from 07d's rehearsal (scripts/capture/, changed where marked "prompt 08 r34"), then its check
+> against R34 (every Levin record, with every call's knot counts), the four-block check's pass 2 and check, and the capture
+> of the four group records of interest (|dv| > e33 + e34) and its check. Each stage one command, ``stop_on_fail``. The
+15c15
+< Usage (any cwd): python -B launch_r33.py r33-replay
+---
+> Usage (any cwd): python -B launch_r34.py r34-replay
+28c28
+< ROOT = HERE.parent  # var/levin-phase-floor-07d/rehearsal
+---
+> ROOT = HERE.parent  # var/levin-phase-floor-08/rehearsal
+31c31
+< TREE = "/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7"  # prompt 07d
+---
+> TREE = "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43"  # prompt 08
+33c33
+< RP = HERE / "capture" / "replay07d_r33.py"  # prompt 07d
+---
+> RP = HERE / "capture" / "replay08_r34.py"  # prompt 08
+52c52
+<     return {"label": "r33-replay", "stages": [
+---
+>     return {"label": "r34-replay", "stages": [
+58,70c58,70
+< PURPOSES = {
+<     "r33-replay": (
+<         "levin-phase-floor prompt 07d section 5 (Part C), the R33 rehearsal agent, on the Mac Studio (mps026298; Python "
+<         "3.13.16): the replay behind S1, S2 and S4 and the per-call Clenshaw-Curtis counts (num_cc_solves, "
+<         "num_cc_gate_route_changes, num_cc_noise_set, num_cc_resampled; the store does not keep them), as 07c's rehearsal "
+<         "replayed R32. 07c's rehearsal capture harness (scripts/capture/, changed where marked 'prompt 07d r33': "
+<         f"tree h = the worktree {TREE} at 80804e75, code 2e6fee05 (V93T10); R33's store read-only through state/stores/r33; "
+<         "each call's four counts recorded beside its chase stops and refusals; route_07a's gate at CC_GATE_PHASE_VARIATION) "
+<         "re-runs every R33 row (864, including 202 located, P1, the w rows, the two block rows and the rows of the 2 "
+<         "records of interest: converged changed) and checks every Levin record bit for bit against R33; then the four S4 "
+<         "blocks' pass 2 and check (each capture against R32's), and the capture of the two group records of interest, "
+<         "checked against R33. Ray-free (never initialised), at most six worker processes, under the held rehearsal lock, "
+<         "no store written, nothing written in a tree"),
+---
+> PURPOSES = {  # prompt 08
+>     "r34-replay": (
+>         "levin-phase-floor prompt 08 section 5 (Part C), the R34 rehearsal agent, on the Mac Studio (mps026298; Python "
+>         "3.13.16): the replay behind S1, S2 and S4 and the per-call knot counts (num_knot_checks, num_knot_values, "
+>         "num_knot_solves, knots_supplied; the store does not keep them), as 07d's rehearsal replayed R33, to score section "
+>         "9.3.4's 'a row may move only if one of its calls has num_knot_checks above 0'. 07d's rehearsal capture harness "
+>         "(scripts/capture/, changed where marked 'prompt 08 r34': "
+>         f"tree h = the worktree {TREE} at 2fe8c438, code 51ed6f69 (VKDH5); R34's store read-only through state/stores/r34; "
+>         "each call's knot counts, knots list length and span direction recorded beside its CC counts, chase stops and "
+>         "refusals) re-runs every R34 row (864) and checks every Levin record bit for bit against R34; then the four S4 "
+>         "blocks' pass 2 and check (each capture against R33's), and the capture of the four group records of interest "
+>         "(|dv| > e33 + e34), checked against R34. Ray-free (never initialised), at most six worker processes, under the held "
+>         "rehearsal lock, no store written, nothing written in a tree"),
+72,75c72,75
+< SCOPES = {
+<     "r33-replay": ("state/replay_spec.json (864 units), state/blocks2_spec.json, state/refcap_spec.json; outputs under "
+<                    "var/levin-phase-floor-07d/rehearsal/: state/capture/{replay,blocks2,refcap}, state/inputs/, "
+<                    "out/replay_calls.csv, out/replay_calls.checks.json, out/blocks.json, out/refcap.json, out/cmd/r33-replay"),
+---
+> SCOPES = {  # prompt 08
+>     "r34-replay": ("state/replay_spec.json (864 units), state/blocks2_spec.json, state/refcap_spec.json; outputs under "
+>                    "var/levin-phase-floor-08/rehearsal/: state/capture/{replay,blocks2,refcap}, state/inputs/, "
+>                    "out/replay_calls.csv, out/replay_calls.checks.json, out/blocks.json, out/refcap.json, out/cmd/r34-replay"),
+84,85c84,85
+<         raise SystemExit(f"usage: launch_r33.py {'|'.join(PURPOSES)}")
+<     plan = {"r33-replay": plan_replay}[label]()
+---
+>         raise SystemExit(f"usage: launch_r34.py {'|'.join(PURPOSES)}")
+>     plan = {"r34-replay": plan_replay}[label]()
+93c93
+<         campaign="levin-phase-floor", prompt="07d", slug=label, purpose=PURPOSES[label], argv=argv, cwd=str(ROOT),
+---
+>         campaign="levin-phase-floor", prompt="08", slug=label, purpose=PURPOSES[label], argv=argv, cwd=str(ROOT),

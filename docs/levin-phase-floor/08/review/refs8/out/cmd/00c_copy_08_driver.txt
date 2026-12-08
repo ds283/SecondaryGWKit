@@ -1,0 +1,11 @@
+$ /bin/bash /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/copy_from_08_00c.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:06:36Z
+# ----
+08 Part A's run_08.py, launch_08.py: source == as copied
+9c7469e908d5015f149dfcf60244794445c6d17b844f176aef8b0fa03690f2ca  run_08.py
+eb103a91c32ea48d1f1a58f2132534633924a998f4e26ee4671477d31b69aa88  launch_08.py
+# ----
+# end 2026-12-04T10:06:36Z
+# exit 0

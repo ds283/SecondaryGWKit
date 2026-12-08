@@ -1,0 +1,75 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/refs_projection_refs8.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:28:37Z
+# ----
+# levin-phase-floor 08 refs8: the calls moved past the sum, projected
+# written 2026-12-04T10:28:37Z on mps026298.phys.susx.ac.uk
+# script refs_projection_refs8.py sha256 aeb443cd9896b5b3b8a608fd45ff283747dda00d1009f96850319e4af632be11
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/measurement/out/refs/refs_projection.json sha256 77effdb59cbc37b5094c9546b6f28412028e884f25c229bd53fbcb0cca7bd81f
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/measurement/out/refs/costA.json sha256 e762816b187d4056fc8b9ea22f0dfa5b9ce323e5885ac2a40117ad0c80714065
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/refs/inputs_r8.json sha256 7d3cea2537622e5334100877d0f6150262e143dcb9c2d0f1c3074609c1e42923
+Route A wall per panel (largest measured): {'fcc_r1': 0.3542397153408577, 'fcc_r2': 0.11587378468054037, 'qawo_r1': 0.003688666969537735, 'qawo_r2': 0.0029488326981663704}
+r8-h-1e-8-2-34702-g5         B fccsplit_r1 109 fccsplit_r2 433 qawo_r1 306 qawo_r2 1345 | 2193 s; dropped [] (0 s)
+r8-h-1e-8-1-2263-g6          B fccsplit_r1 132 fccsplit_r2 524 qawo_r1 691 | 1347 s; dropped ['qawo_r2'] (3.06e+03 s)
+r8-h-1e-8-1-37657-g6         B fccsplit_r1 109 fccsplit_r2 433 qawo_r1 149 qawo_r2 640 | 1331 s; dropped [] (0 s)
+r8-h-1e-7-1-37657-g6         B fccsplit_r1 109 fccsplit_r2 433 qawo_r1 149 qawo_r2 640 | 1331 s; dropped [] (0 s)
+r8-h-1e-8-0-1956-g4          B fccsplit_r1 120 fccsplit_r2 478 qawo_r1 127 qawo_r2 540 | 1266 s; dropped [] (0 s)
+r8-h-1e-7-1-2229-g4          B fccsplit_r1 128 fccsplit_r2 511 qawo_r1 571 | 1211 s; dropped ['qawo_r2'] (2.53e+03 s)
+r8-h-1e-8-3-35036-g1         B fccsplit_r1 137 fccsplit_r2 546 qawo_r1 91 qawo_r2 371 | 1145 s; dropped [] (0 s)
+r8-h-1e-8-1-1750-g4          B fccsplit_r1 103 fccsplit_r2 409 qawo_r1 59 qawo_r2 239 | 811 s; dropped [] (0 s)
+r8-h-1e-7-1-1750-g4          B fccsplit_r1 103 fccsplit_r2 409 qawo_r1 59 qawo_r2 239 | 811 s; dropped [] (0 s)
+r8-h-1e-8-3-37337-g1         B fccsplit_r1 105 fccsplit_r2 419 qawo_r1 50 qawo_r2 198 | 773 s; dropped [] (0 s)
+r8-h-1e-7-0-2006-g4          B fccsplit_r1 102 fccsplit_r2 406 qawo_r1 51 qawo_r2 201 | 760 s; dropped [] (0 s)
+r8-h-1e-8-1-1849-g4          B fccsplit_r1 96 fccsplit_r2 383 qawo_r1 34 qawo_r2 129 | 643 s; dropped [] (0 s)
+r8-h-1e-7-1-34520-g5         B fccsplit_r1 89 fccsplit_r2 353 qawo_r1 30 qawo_r2 110 | 583 s; dropped [] (0 s)
+r8-h-1e-8-3-13508-g4         B fccsplit_r1 96 fccsplit_r2 383 qawo_r1 23 qawo_r2 77 | 579 s; dropped [] (0 s)
+r8-h-1e-8-3-13489-g2         B fccsplit_r1 91 fccsplit_r2 360 qawo_r1 13 qawo_r2 36 | 500 s; dropped [] (0 s)
+r8-h-1e-8-3-13489-g3         B fccsplit_r1 91 fccsplit_r2 360 qawo_r1 13 qawo_r2 36 | 500 s; dropped [] (0 s)
+r8-h-1e-8-0-12956-g4         B fccsplit_r1 88 fccsplit_r2 351 qawo_r1 15 qawo_r2 44 | 498 s; dropped [] (0 s)
+r8-h-1e-8-0-12975-g2         B fccsplit_r1 89 fccsplit_r2 355 qawo_r1 14 qawo_r2 38 | 496 s; dropped [] (0 s)
+r8-h-1e-8-0-12975-g3         B fccsplit_r1 89 fccsplit_r2 355 qawo_r1 14 qawo_r2 38 | 496 s; dropped [] (0 s)
+r8-h-1e-7-0-12977-g3         B fccsplit_r1 86 fccsplit_r2 340 qawo_r1 12 qawo_r2 33 | 471 s; dropped [] (0 s)
+r8-h-1e-7-3-34434-g1         B fccsplit_r1 79 fccsplit_r2 315 qawo_r1 10 qawo_r2 22 | 426 s; dropped [] (0 s)
+r8-h-1e-8-1-35368-g4         B fccsplit_r1 72 fccsplit_r2 288 qawo_r1 12 qawo_r2 37 | 410 s; dropped [] (0 s)
+r8-h-1e-8-3-34157-g1         B fccsplit_r1 74 fccsplit_r2 295 qawo_r1 8 qawo_r2 19 | 397 s; dropped [] (0 s)
+r8-h-1e-7-1-35388-g5         B fccsplit_r1 69 fccsplit_r2 275 qawo_r1 8 qawo_r2 20 | 373 s; dropped [] (0 s)
+r8-h-1e-7-1-35404-g6         B fccsplit_r1 68 fccsplit_r2 270 qawo_r1 8 qawo_r2 19 | 365 s; dropped [] (0 s)
+r8-h-1e-8-1-35361-g4         B fccsplit_r1 63 fccsplit_r2 249 qawo_r1 8 qawo_r2 18 | 338 s; dropped [] (0 s)
+r8-h-1e-8-1-35266-g6         B fccsplit_r1 58 fccsplit_r2 231 qawo_r1 6 qawo_r2 14 | 309 s; dropped [] (0 s)
+r8-h-1e-8-0-12678-g4         B fccsplit_r1 57 fccsplit_r2 227 qawo_r1 6 qawo_r2 13 | 303 s; dropped [] (0 s)
+r8-h-1e-8-0-12723-g3         B fccsplit_r1 54 fccsplit_r2 217 qawo_r1 6 qawo_r2 12 | 289 s; dropped [] (0 s)
+r8-h-1e-7-3-34192-g4         B fccsplit_r1 52 fccsplit_r2 207 qawo_r1 6 qawo_r2 12 | 277 s; dropped [] (0 s)
+r8-h-1e-8-0-34020-g4         B fccsplit_r1 42 fccsplit_r2 168 qawo_r1 5 qawo_r2 9 | 225 s; dropped [] (0 s)
+r8-h-1e-7-0-12677-g4         B fccsplit_r1 41 fccsplit_r2 165 qawo_r1 4 qawo_r2 9 | 220 s; dropped [] (0 s)
+r8-h-1e-8-2-21970-g5         B fccsplit_r1 33 fccsplit_r2 133 qawo_r1 4 qawo_r2 8 | 178 s; dropped [] (0 s)
+r8-h-1e-7-0-33980-g4         B fccsplit_r1 32 fccsplit_r2 125 qawo_r1 3 qawo_r2 7 | 167 s; dropped [] (0 s)
+r8-h-1e-7-1-11268-g5         B fccsplit_r1 28 fccsplit_r2 112 qawo_r1 3 qawo_r2 6 | 150 s; dropped [] (0 s)
+r8-h-1e-8-0-12591-g5         B fccsplit_r1 28 fccsplit_r2 112 qawo_r1 3 qawo_r2 6 | 150 s; dropped [] (0 s)
+r8-h-1e-8-2-21848-g3         B fccsplit_r1 25 fccsplit_r2 100 qawo_r1 3 qawo_r2 6 | 134 s; dropped [] (0 s)
+r8-h-1e-8-1-10990-g4         B fccsplit_r1 24 fccsplit_r2 94 qawo_r1 3 qawo_r2 5 | 125 s; dropped [] (0 s)
+r8-h-1e-8-0-33699-g4         B fccsplit_r1 23 fccsplit_r2 93 qawo_r1 3 qawo_r2 5 | 125 s; dropped [] (0 s)
+r8-h-1e-7-1-11248-g5         B fccsplit_r1 22 fccsplit_r2 86 qawo_r1 2 qawo_r2 5 | 115 s; dropped [] (0 s)
+r8-h-1e-8-0-33831-g4         B fccsplit_r1 21 fccsplit_r2 84 qawo_r1 2 qawo_r2 5 | 112 s; dropped [] (0 s)
+r8-h-1e-7-0-33843-g1         B fccsplit_r1 21 fccsplit_r2 83 qawo_r1 2 qawo_r2 5 | 111 s; dropped [] (0 s)
+r8-h-1e-8-0-33843-g1         B fccsplit_r1 21 fccsplit_r2 83 qawo_r1 2 qawo_r2 5 | 111 s; dropped [] (0 s)
+r8-h-1e-7-0-34030-g1         B fccsplit_r1 21 fccsplit_r2 83 qawo_r1 2 qawo_r2 5 | 111 s; dropped [] (0 s)
+r8-h-1e-8-0-34030-g1         B fccsplit_r1 21 fccsplit_r2 83 qawo_r1 2 qawo_r2 5 | 111 s; dropped [] (0 s)
+r8-h-1e-8-2-21780-g5         B fccsplit_r1 19 fccsplit_r2 74 qawo_r1 2 qawo_r2 4 | 99 s; dropped [] (0 s)
+r8-h-1e-8-0-33853-g4         B fccsplit_r1 19 fccsplit_r2 74 qawo_r1 2 qawo_r2 4 | 99 s; dropped [] (0 s)
+r8-h-1e-8-0-33739-g5         B fccsplit_r1 18 fccsplit_r2 73 qawo_r1 2 qawo_r2 4 | 98 s; dropped [] (0 s)
+r8-h-1e-8-2-21681-g5         B fccsplit_r1 17 fccsplit_r2 68 qawo_r1 2 qawo_r2 4 | 91 s; dropped [] (0 s)
+r8-h-1e-7-3-663-g2           B fccsplit_r1 16 fccsplit_r2 62 qawo_r1 2 qawo_r2 3 | 83 s; dropped [] (0 s)
+r8-h-1e-8-0-33814-g5         B fccsplit_r1 15 fccsplit_r2 60 qawo_r1 2 qawo_r2 3 | 80 s; dropped [] (0 s)
+r8-h-1e-8-1-20691-g4         B fccsplit_r1 14 fccsplit_r2 54 qawo_r1 1 qawo_r2 3 | 72 s; dropped [] (0 s)
+r8-h-1e-8-1-11081-g6         B fccsplit_r1 11 fccsplit_r2 42 qawo_r1 1 qawo_r2 2 | 56 s; dropped [] (0 s)
+r8-h-1e-7-1-11119-g5         B fccsplit_r1 7 fccsplit_r2 28 qawo_r1 1 qawo_r2 2 | 37 s; dropped [] (0 s)
+by set and route: {"r8|B": {"n": 54, "readings": 214, "wall_s": 24088.890676386844, "qawo_dropped": 2}}
+214 readings; job wall 24089 s (6.69 h); longest reading 1345 s
+elapsed, 3 at once, x1.2: 9636 s = 2.68 h; with 07c's measured 0.65 on split FCC: 2.05 h
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/refs/refs_projection_refs8.json sha256 e8661d646542612fb5b3c8e530dadd6fd53baf3cd02943b7d7a6d1b97686d54f
+# ----
+# end 2026-12-04T10:28:37Z
+# exit 0

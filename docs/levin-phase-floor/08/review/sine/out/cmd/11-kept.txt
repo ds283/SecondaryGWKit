@@ -1,0 +1,68 @@
+$ sh -c cd\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine\ \&\&\ \{\ echo\ \"#\ files\ over\ 2\ MB\ or\ pickles\ under\ var/levin-phase-floor-08/review/sine\,\ kept\ on\ the\ Mac\ Studio\ \(sha256\ \ size\ \ path\)\,\ written\ \$\(date\ -u\ +%Y-%m-%dT%H:%M:%SZ\)\"\;\ find\ .\ -type\ f\ \\\(\ -size\ +2M\ -o\ -name\ \"\*.pkl\"\ \\\)\ \!\ -name\ KEPT_ON_MAC_STUDIO.txt\ \|\ sort\ \|\ while\ read\ f\;\ do\ echo\ \"\$\(shasum\ -a\ 256\ \"\$f\"\ \|\ cut\ -d\"\ \"\ -f1\)\ \ \$\(stat\ -f\ %z\ \"\$f\"\)\ \ \$f\"\;\ done\;\ \}\ \>\ KEPT_ON_MAC_STUDIO.txt\;\ \{\ echo\ \"#\ to\ copy\ back\ to\ the\ laptop\ \(every\ file\ here\ not\ in\ KEPT_ON_MAC_STUDIO.txt\)\,\ sha256\ \ size\ \ path\"\;\ find\ .\ -type\ f\ \!\ -name\ COPY_BACK.txt\ \|\ sort\ \|\ while\ read\ f\;\ do\ grep\ -q\ \"\ \ \$f\\\$\"\ KEPT_ON_MAC_STUDIO.txt\ \&\&\ continue\;\ echo\ \"\$\(shasum\ -a\ 256\ \"\$f\"\ \|\ cut\ -d\"\ \"\ -f1\)\ \ \$\(stat\ -f\ %z\ \"\$f\"\)\ \ \$f\"\;\ done\;\ \}\ \>\ COPY_BACK.txt\;\ cat\ KEPT_ON_MAC_STUDIO.txt\;\ wc\ -l\ COPY_BACK.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:12:30Z
+# ----
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+stat: cannot read file system information for '%z': No such file or directory
+# files over 2 MB or pickles under var/levin-phase-floor-08/review/sine, kept on the Mac Studio (sha256  size  path), written 2026-12-04T10:12:30Z
+eb39961a1c433071b8354e6b88be06de49ba64e0880d74769e1eec7f7fae4578    File: ./out/population/population_calls.json
+    ID: 10000110000001a Namelen: ?       Type: apfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 242837545  Free: 17279611   Available: 17279611
+Inodes: Total: 697861733  Free: 691184440  ./out/population/population_calls.json
+33acec4f1632c19133e0fb570b2dbf8f7960c1379935a3fc2be499541df8d660    File: ./out/population/population_leaves.npz
+    ID: 10000110000001a Namelen: ?       Type: apfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 242837545  Free: 17279611   Available: 17279611
+Inodes: Total: 697861733  Free: 691184440  ./out/population/population_leaves.npz
+72bed0e41f2be9286a515896277ebac2c29d7a619dfb69823807557f6a8e9f26    File: ./out/protected_at_stop1.txt
+    ID: 10000110000001a Namelen: ?       Type: apfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 242837545  Free: 17279526   Available: 17279526
+Inodes: Total: 697858339  Free: 691181040  ./out/protected_at_stop1.txt
+72bed0e41f2be9286a515896277ebac2c29d7a619dfb69823807557f6a8e9f26    File: ./out/protected_before.txt
+    ID: 10000110000001a Namelen: ?       Type: apfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 242837545  Free: 17279523   Available: 17279523
+Inodes: Total: 697858227  Free: 691180920  ./out/protected_before.txt
+395cb4c4f767faadb112e1802ec5e7ef91ef7f7b5b27023143a98d35f077c445    File: ./state/sample_sine_order.json
+    ID: 10000110000001a Namelen: ?       Type: apfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 242837545  Free: 17279520   Available: 17279520
+Inodes: Total: 697858111  Free: 691180800  ./state/sample_sine_order.json
+141 COPY_BACK.txt
+# ----
+# end 2026-12-04T10:12:33Z
+# exit 0

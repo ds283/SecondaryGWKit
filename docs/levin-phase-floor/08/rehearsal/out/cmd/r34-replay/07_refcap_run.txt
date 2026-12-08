@@ -1,0 +1,25 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/capture/replay08_r34.py run /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/refcap_spec.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T14:56:25Z
+# ----
+2026-12-02T14:56:25Z # prompt 08 r34: run refcap
+2026-12-02T14:56:25Z # written 2026-12-02T14:56:25Z on mps026298.phys.susx.ac.uk
+2026-12-02T14:56:25Z # script replay08_r34.py sha256 33f765c018837cf13bd3e4ef96af0a7d8ed19e1b747c0d7842000c91c54d85c0
+2026-12-02T14:56:25Z # tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+2026-12-02T14:56:25Z # main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+2026-12-02T14:56:25Z # input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/refcap_spec.json sha256 d369a303ed71e2e4d03f24b3b182cfe0d8975e177589d80f5378a87c39ea0a1a
+2026-12-02T14:56:25Z 4 workers, 4 units, at most 6 at once
+2026-12-02T14:56:25Z start refcap-h-0 (h, 1 units): pid 7857
+2026-12-02T14:56:25Z start refcap-h-1 (h, 1 units): pid 7858
+2026-12-02T14:56:25Z start refcap-h-2 (h, 1 units): pid 7859
+2026-12-02T14:56:25Z start refcap-h-3 (h, 1 units): pid 7860
+2026-12-02T14:57:28Z end refcap-h-3: rc 0 after 62.6 s
+2026-12-02T14:57:40Z end refcap-h-2: rc 0 after 74.7 s
+2026-12-02T14:57:45Z end refcap-h-1: rc 0 after 79.8 s
+2026-12-02T14:57:47Z end refcap-h-0: rc 0 after 81.8 s
+2026-12-02T14:57:48Z done in 82.8 s; return codes {0: 4}
+# ----
+# end 2026-12-02T14:57:48Z
+# exit 0

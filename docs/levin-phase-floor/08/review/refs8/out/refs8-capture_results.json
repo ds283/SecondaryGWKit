@@ -1,0 +1,12 @@
+{
+ "label": "refs8-capture",
+ "results": [
+  {
+   "name": "x1_capture_refs8",
+   "exit": 0,
+   "wall_s": 1066.0094110965729
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-04T10:25:02Z"
+}

@@ -1,0 +1,15 @@
+1c1,4
+< """levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/leafref_07d.py (a record; copied unchanged into
+---
+> """levin-phase-floor prompt 08, refs8: 07d refs7's scripts/leafref_refs7.py (copied byte for byte into scripts/from_07d_refs7/)
+> copied, changed only where marked "refs8": TREE is this worktree (lpf08-2fe8c43 at 2fe8c438, 08's code); its tools/filon_reference.py is the same file (d37e633b..., checked, as before); and the worker's loader module is this one, leafref_refs8. refs7's text follows.
+> 
+> levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/leafref_07d.py (a record; copied unchanged into
+59c62
+< TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7")  # refs7 (Part A: -lpf07d-49ce964, removed); prompt 07d (07c: -lpf07c-2fd979f)
+---
+> TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43")  # refs8 (refs7: -lpf07d-80804e7)  # refs7 (Part A: -lpf07d-49ce964, removed); prompt 07d (07c: -lpf07c-2fd979f)
+194c197
+<     call_source = ("leafref_refs7", "load_call", src_args)  # refs7: this module.  # prompt 07d: this module.  # prompt 07c v2: this module (v1 named 07b's, not on the path)
+---
+>     call_source = ("leafref_refs8", "load_call", src_args)  # refs8: this module  # refs7: this module.  # prompt 07d: this module.  # prompt 07c v2: this module (v1 named 07b's, not on the path)

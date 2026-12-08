@@ -1,0 +1,4 @@
+313c313
+< assert HERE.parents[3] == MAIN, HERE  # prompt 06b: one directory deeper than 06a's; prompt 06j: var/levin-phase-floor-06j/scripts, one shallower again; prompt 06m: var/levin-phase-floor-06m/census/scripts, one deeper (parents[2] in 06l)
+---
+> assert HERE.parents[4] == MAIN, HERE  # refs8: var/levin-phase-floor-08/review/refs8/scripts, one level deeper than 08's census (parents[3]); prompt 06b: one directory deeper than 06a's; prompt 06j: var/levin-phase-floor-06j/scripts, one shallower again; prompt 06m: var/levin-phase-floor-06m/census/scripts, one deeper (parents[2] in 06l)

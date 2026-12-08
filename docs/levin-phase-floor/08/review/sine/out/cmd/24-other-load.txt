@@ -1,0 +1,25 @@
+$ sh -c date\ -u\;\ uptime\;\ ps\ -axo\ pid\,ppid\,etime\,pcpu\,command\ -r\ \|\ head\ -14\ \|\ cut\ -c1-160\;\ lsof\ -p\ 17387\ 2\>/dev/null\ \|\ grep\ cwd
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T01:01:03Z
+# ----
+Mon Dec  7 01:01:03 UTC 2026
+ 1:01  up 13 days, 14:46, 1 user, load averages: 13.47 8.39 5.17
+  PID  PPID     ELAPSED  %CPU COMMAND
+17588 17387       02:36  83.7 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+17580 17387       02:36  80.4 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+17581 17387       02:36  78.7 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+17582 17387       02:36  74.7 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+17587 17387       02:36  74.3 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+17589 17387       02:36  73.3 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+17585 17387       02:36  73.0 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+17586 17387       02:36  72.9 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+17584 17387       02:36  69.8 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+17583 17387       02:36  65.8 /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -B -c from multiprocessing
+32855     1 13-12:48:52  53.1 /Applications/OrbStack.app/Contents/Frameworks/OrbStack Helper.app/Contents/MacOS/OrbStack Helper vmgr -build-id macho:f05617e057d
+13439 13299       14:37   8.5 /Users/ds283/.claude/remote/ccd-cli/2.1.335-f17f2e191abb --output-format stream-json --verbose --input-format stream-json --effort
+  763     1 13-14:45:29   5.6 /usr/libexec/trustd
+Python  17387 ds283  cwd      DIR               1,17      512          1249368510 /Users/ds283/Documents/Code/KYLoopTransport
+# ----
+# end 2026-12-07T01:01:03Z
+# exit 0

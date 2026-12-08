@@ -1,0 +1,38 @@
+$ /bin/bash /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/check_launch_capture.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:07:23Z
+# ----
+## registry
+   RUN                                                        STATE      PROGRESS      AGE  PURPOSE · STAGE
+   levin-phase-floor-08-refs8-capture-20261204T100715         running         0/1       9s  levin-phase-floor prompt 08, Part C review, refs8 (the orchestrator's step 5, on the user's word at stop 3), on the Mac Studio (mps026298; Python 3.13.16): capture, at 08's code, the 55 census group calls (53 units) whose values moved past the sum of the two codes' abserrs between 07d's census (levin-phase-floor-07d-census-20261125T131837, checkpoint 529ed915) and 08's (levin-phase-floor-08-census-20261202T184219, checkpoint 8817b441), each re-run in a fresh census worker with 08's census harness (copied; changed only in the depth check, marked refs8) in the worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 (h, at 2fe8c438, code 51ed6f69's, levin_quadrature.py b472367d), its instruments on as in the census, and matched to 08's census record bit for bit. Reads 06's certified scratch copy of A3 v2 read-only on a stand-in ShardedPool. At most six worker processes; Ray-free, no lock, nothing written in a tree.  · x1_capture_refs8 started
+## run dir
+total 8
+drwxr-xr-x   6 ds283 staff  192 Dec  4 10:07 .
+drwxr-xr-x 173 ds283 staff 5536 Dec  4 10:07 ..
+-rw-r--r--   1 ds283 staff 3971 Dec  4 10:07 manifest.json
+-rw-r--r--   1 ds283 staff  282 Dec  4 10:07 status.json
+-rw-r--r--   1 ds283 staff    0 Dec  4 10:07 stderr.log
+-rw-r--r--   1 ds283 staff    0 Dec  4 10:07 stdout.log
+## stderr.log bytes: 0
+## processes (pid ppid etime command)
+69085     1       00:10 sh -c /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/run_refs8.py --run-dir /Users/ds283/Doc
+69090 69085       00:09 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/
+69094 69090       00:09 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/
+69099 69094       00:09 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/
+69100 69094       00:09 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/
+69101 69094       00:09 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/
+69102 69094       00:09 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/
+69103 69094       00:09 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/
+69104 69094       00:09 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/
+## capture dir
+C00
+C01
+C02
+C03
+C04
+C05
+## worktree status --short --ignored: []
+# ----
+# end 2026-12-04T10:07:25Z
+# exit 0

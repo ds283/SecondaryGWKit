@@ -1,0 +1,15 @@
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-08/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+echo "== lock.log tail"; tail -3 $Z/state/lock.log
+echo "== registry list"; PYTHONPATH=$W $M/venv/bin/python -B -m runregistrykit list > $Z/out/r34_launch_registry_list.txt 2>&1; echo "exit $?"; grep -E "r34" $Z/out/r34_launch_registry_list.txt | cut -c1-200; grep "run(s) under" $Z/out/r34_launch_registry_list.txt
+R=$(ls -d $M/var/runs/levin-phase-floor-08-r34-08-* ); echo "== run dir $R"; ls -la $R
+echo "== status.json"; $M/venv/bin/python -I -B -c "import json,sys;s=json.load(open(sys.argv[1]));print(json.dumps({k:s[k] for k in s if k not in (\"fingerprint\",)},indent=1))" $R/status.json
+echo "== manifest (git, cwd, script, host)"; $M/venv/bin/python -I -B -c "import json,sys;m=json.load(open(sys.argv[1]));print(json.dumps({k:m[k] for k in m if k not in (\"argv\",\"distributions\",\"environment\",\"packages\")},indent=1)[:3000])" $R/manifest.json
+echo "== manifest argv"; $M/venv/bin/python -I -B -c "import json,sys;m=json.load(open(sys.argv[1]));print(json.dumps(m[\"argv\"],indent=1))" $R/manifest.json
+echo "== R34's argv against R33's, one element per line (out/launch_r34_argv.diff)"; $M/venv/bin/python -I -B -c "import json,sys;[print(json.dumps(a)) for a in json.load(open(sys.argv[1]))[\"argv\"]]" $M/var/runs/levin-phase-floor-07d-r33-07d-20261125T024452/manifest.json > $Z/state/r33_argv_lines.txt; $M/venv/bin/python -I -B -c "import json,sys;[print(json.dumps(a)) for a in json.load(open(sys.argv[1]))[\"argv\"]]" $R/manifest.json > $Z/state/r34_argv_lines.txt; diff $Z/state/r33_argv_lines.txt $Z/state/r34_argv_lines.txt > $Z/out/launch_r34_argv.diff; echo "diff exit $?"; cut -c1-160 $Z/out/launch_r34_argv.diff
+echo "== launch log"; cat $M/var/runs/levin-phase-floor-08-r34.launch.log | cut -c1-200 | head -60
+echo "== stdout tail"; tail -5 $R/stdout.log | cut -c1-200; echo "== stderr size"; wc -c $R/stderr.log
+echo "== Traceback count"; grep -c Traceback $M/var/runs/levin-phase-floor-08-r34.launch.log $R/stdout.log $R/stderr.log
+echo "== pids"; ps -o pid,ppid,etime,pcpu,command -p 81521,81525 | cut -c1-120
+echo "== R34 store files"; ls -la $M/var/datastores | grep levin-phase-floor-08-r34
+echo "== W status --short --ignored"; git -C $W --no-optional-locks status --short --ignored; echo "(end)"
+echo "== M HEAD, status"; git -C $M --no-optional-locks rev-parse HEAD; git -C $M --no-optional-locks status --short; echo "(end)"

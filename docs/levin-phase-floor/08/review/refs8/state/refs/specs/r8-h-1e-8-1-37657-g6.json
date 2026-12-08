@@ -1,0 +1,20 @@
+{
+ "sid": "r8-h-1e-8-1-37657-g6",
+ "capture": {
+  "path": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C02/inputs_C02.pkl",
+  "offset": 24212378,
+  "length": 1384839,
+  "sha256": "e5a788371e14051ff3bf7be91ec089924e8e06d76501200ec4e1c45080a08588",
+  "override": null
+ },
+ "spans": [
+  [
+   "0x1.0492a60d970cap+2",
+   "0x1.6692804ff16adp+4"
+  ]
+ ],
+ "points": [
+  "0x1.0492a60d970cap+2",
+  "0x1.6692804ff16adp+4"
+ ]
+}

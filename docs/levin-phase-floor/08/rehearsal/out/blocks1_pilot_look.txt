@@ -1,0 +1,15 @@
+# script /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/pilot_look_blocks1.py sha256 0d7985cbb18f4b5e47beffda482230c91e2aabe7b551792579030b2dc7d558f1
+== h-1e-7-0-20285 [316227.7660168379, 316227.7660168379, 316227.7660168379, 1329131612.3012946]: status done; ray_initialized False
+   total -0x1.6eae875304493p-43 == R34 True; analytic_rad == R34 True
+   calls 21 (group 5, other 16); keys present {'knot_08': 21, 'cc_07d': 21, 'chase_07c': 21, 'refusals_07b': 21, 'route_07a': 21, 'guard_07': 21}
+   diagnostic errors: [] (0)
+   knot counts {'num_knot_checks': 7, 'num_knot_values': 5, 'num_knot_solves': 134, 'knots_supplied True': 21, 'calls with a check': 5, 'span reversed': 0}
+   2pt5 J4: matched by 1 call(s); knot_08 [{'num_knot_checks': 0, 'num_knot_values': 0, 'num_knot_solves': 0, 'knots_supplied': True, 'knots_len': 7, 'span_reversed': False}]
+   2pt5 Y4: matched by 1 call(s); knot_08 [{'num_knot_checks': 0, 'num_knot_values': 0, 'num_knot_solves': 0, 'knots_supplied': True, 'knots_len': 7, 'span_reversed': False}]
+== h-1e-7-1-288 [1000000.0, 1000000.0, 1000000.0, 4017630440.8276954]: status done; ray_initialized False
+   total -0x1.200f38a192421p-45 == R34 True; analytic_rad == R34 True
+   calls 21 (group 5, other 16); keys present {'knot_08': 21, 'cc_07d': 21, 'chase_07c': 21, 'refusals_07b': 21, 'route_07a': 21, 'guard_07': 21}
+   diagnostic errors: [] (0)
+   knot counts {'num_knot_checks': 8, 'num_knot_values': 6, 'num_knot_solves': 279, 'knots_supplied True': 21, 'calls with a check': 5, 'span reversed': 0}
+   2pt5 J4: matched by 1 call(s); knot_08 [{'num_knot_checks': 0, 'num_knot_values': 0, 'num_knot_solves': 0, 'knots_supplied': True, 'knots_len': 7, 'span_reversed': False}]
+   2pt5 Y4: matched by 1 call(s); knot_08 [{'num_knot_checks': 0, 'num_knot_values': 0, 'num_knot_solves': 0, 'knots_supplied': True, 'knots_len': 7, 'span_reversed': False}]

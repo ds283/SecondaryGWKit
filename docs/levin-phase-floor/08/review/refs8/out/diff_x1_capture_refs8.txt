@@ -1,0 +1,17 @@
+1c1,10
+< """levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/x1_capture_07d.py (a record; copied unchanged into
+---
+> """levin-phase-floor prompt 08, refs8: 07d refs7's scripts/x1_capture_refs7.py (copied byte for byte into
+> scripts/from_07d_refs7/) copied, changed only where marked "refs8" (its title). It runs from this records directory's
+> scripts/, which hold 08's census harness (var/levin-phase-floor-08/census/scripts/) byte for byte but for the depth
+> check in prov.py and refs_common.py (marked "refs8"), so prov.TREES["h"] is this worktree at 2fe8c438 (08's code,
+> 51ed6f69, module b472367d...), the worker is 08's census worker (its instruments on by default, as the census ran),
+> and ROWS_JSON this directory's state/rows.json (aa523d28..., copied from 08's census). The selection's census_*
+> fields are 08's census records (extract_refs8.py), so each capture is matched to 08's census bit for bit. refs7's
+> text follows.
+> 
+> levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/x1_capture_07d.py (a record; copied unchanged into
+105c114
+<     for l in header(Path(__file__).resolve(), f"levin-phase-floor 07d refs7: the seven calls captured at h, variant {args.variant} (06c X1 capture)", [Path(args.selection), ROWS_JSON]):  # prompt 06g; prompt 07: the title; prompt 07b: the title; prompt 07c: the title; prompt 07d: the title; refs7: the title
+---
+>     for l in header(Path(__file__).resolve(), f"levin-phase-floor 08 refs8: the calls moved past the sum captured at h, variant {args.variant} (06c X1 capture)", [Path(args.selection), ROWS_JSON]):  # prompt 06g; prompt 07: the title; prompt 07b: the title; prompt 07c: the title; prompt 07d: the title; refs7: the title; refs8: the title

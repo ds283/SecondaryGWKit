@@ -1,0 +1,30 @@
+{
+ "var/datastores/levin-phase-floor-07d-r33.sqlite": {
+  "(316227.7660168379, 100000.0, 316227.7660168379, 1752542211.3413053)": {
+   "total": "0x1.6b1905065d584p-42",
+   "total_abserr": "0x1.b13dce4852d15p-66",
+   "total_converged": 1,
+   "total_phase_limited": 0
+  },
+  "(1000000.0, 100000.0, 1000000.0, 47846.42586643397)": {
+   "total": "-0x1.c255bb483079ap-64",
+   "total_abserr": "0x1.3e459db501f21p-86",
+   "total_converged": 1,
+   "total_phase_limited": 1
+  }
+ },
+ "var/datastores/levin-phase-floor-08-r34.sqlite": {
+  "(316227.7660168379, 100000.0, 316227.7660168379, 1752542211.3413053)": {
+   "total": "0x1.6b1905065d584p-42",
+   "total_abserr": "0x1.b13dce4852d15p-66",
+   "total_converged": 1,
+   "total_phase_limited": 0
+  },
+  "(1000000.0, 100000.0, 1000000.0, 47846.42586643397)": {
+   "total": "-0x1.c255bad31a9c5p-64",
+   "total_abserr": "0x1.512d50f1c8ff1p-86",
+   "total_converged": 1,
+   "total_phase_limited": 1
+  }
+ }
+}

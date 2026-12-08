@@ -1,0 +1,573 @@
+{
+ "header": [
+  "# levin-phase-floor 08: the census's stop check, descriptive (X1's counts, converged against 07d, the newly unconverged calls, cost)",
+  "# written 2026-12-04T09:43:56Z on mps026298.phys.susx.ac.uk",
+  "# script stop3_08.py sha256 f6bc6ae54b87cd5ad851a4b761622b1a74f96d6fbaec6fd0faf858c3b77899f9",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input out/stop3/compare_census_calls.calls.jsonl sha256 f5d4a29b3ad467f3ce52463865a7ab9cff6db9f72a74c1e801f88f689d3dd09a",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/out/census_projection.json sha256 9867dcc38d51ae71d2c8cb634fe285553361451a07f883a05f0fc029394f3179"
+ ],
+ "y1_counts": {
+  "1e-7|analytic|acted|differing": 6585,
+  "1e-7|analytic|acted|equal": 12644,
+  "1e-7|analytic|untouched|equal": 88187,
+  "1e-7|group|acted|differing": 27801,
+  "1e-7|group|acted|equal": 339,
+  "1e-7|group|untouched|equal": 9185,
+  "1e-8|analytic|acted|differing": 6705,
+  "1e-8|analytic|acted|equal": 12530,
+  "1e-8|analytic|untouched|equal": 88181,
+  "1e-8|group|acted|differing": 27690,
+  "1e-8|group|acted|equal": 329,
+  "1e-8|group|untouched|equal": 9306
+ },
+ "converged_changes": {
+  "1e-7|analytic|07d True -> 08 True": 107416,
+  "1e-7|group|07d False -> 08 False": 1,
+  "1e-7|group|07d True -> 08 True": 37324,
+  "1e-8|analytic|07d True -> 08 True": 107416,
+  "1e-8|group|07d False -> 08 False": 12,
+  "1e-8|group|07d False -> 08 True": 3,
+  "1e-8|group|07d True -> 08 False": 7,
+  "1e-8|group|07d True -> 08 True": 37303
+ },
+ "newly_unconverged": [
+  {
+   "unit": "h-1e-8-0-34019",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 1,
+   "label": "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=2.5249e+07, z in (1.6711e+10, 2.5249e+07), regime Gqr, group G+q+r",
+   "class": "acted",
+   "counts": [
+    0,
+    0,
+    0
+   ],
+   "counts_08": [
+    34,
+    24,
+    408,
+    true
+   ],
+   "class_07d": "acted",
+   "rate_rule_refusals": [
+    0,
+    0
+   ],
+   "regions": [
+    113,
+    113
+   ],
+   "max_depth": [
+    11,
+    11
+   ],
+   "untrusted": [
+    0,
+    0
+   ],
+   "abserr_ratio_07b": 1.0020755189007218,
+   "value": "-0x1.1935d3e2b34c9p-80",
+   "abserr": "0x1.79720fad1a6adp-107",
+   "moved_past_sum": false,
+   "move_over_sum": 0.0009594646696433028,
+   "n_stopped": 0,
+   "by_route": {},
+   "share_sum": null,
+   "carrier": null,
+   "request": 9.086393700593806e-33,
+   "abserr_over_request": 1.0000305323916563,
+   "untrusted_leaves": 0,
+   "n_at_depth_max": 0
+  },
+  {
+   "unit": "h-1e-8-1-35228",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 4,
+   "label": "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.3232e+05, z in (1.709e+09, 1.3232e+05), regime Gqr, group G+q-r",
+   "class": "acted",
+   "counts": [
+    0,
+    0,
+    3
+   ],
+   "counts_08": [
+    28,
+    19,
+    532,
+    true
+   ],
+   "class_07d": "acted",
+   "rate_rule_refusals": [
+    0,
+    2
+   ],
+   "regions": [
+    46,
+    46
+   ],
+   "max_depth": [
+    13,
+    13
+   ],
+   "untrusted": [
+    0,
+    0
+   ],
+   "abserr_ratio_07b": 1.0209483077466084,
+   "value": "0x1.c783fc7e421e4p-83",
+   "abserr": "0x1.31b8f39dcdbf6p-109",
+   "moved_past_sum": false,
+   "move_over_sum": 0.008587216912512831,
+   "n_stopped": 0,
+   "by_route": {},
+   "share_sum": null,
+   "carrier": null,
+   "request": 1.8398127414691935e-33,
+   "abserr_over_request": 1.0001018737486485,
+   "untrusted_leaves": 0,
+   "n_at_depth_max": 0
+  },
+  {
+   "unit": "h-1e-8-0-38941",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 4,
+   "label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.7567, z in (5.406e+09, 2.7567), regime Gqr, group G-q-r",
+   "class": "acted",
+   "counts": [
+    1,
+    7,
+    7
+   ],
+   "counts_08": [
+    49,
+    30,
+    1129,
+    true
+   ],
+   "class_07d": "acted",
+   "rate_rule_refusals": [
+    0,
+    2
+   ],
+   "regions": [
+    128,
+    128
+   ],
+   "max_depth": [
+    14,
+    14
+   ],
+   "untrusted": [
+    0,
+    0
+   ],
+   "abserr_ratio_07b": 1.0354744909622127,
+   "value": "0x1.de10c30949b40p-83",
+   "abserr": "0x1.41df7535b89d7p-109",
+   "moved_past_sum": false,
+   "move_over_sum": 0.009193299883806181,
+   "n_stopped": 7,
+   "by_route": {
+    "Levin:trusted": 6,
+    "Levin:untrusted": 1
+   },
+   "share_sum": "0.00011403804735721432",
+   "carrier": {
+    "seq": 104,
+    "start": "11.86715050875725",
+    "end": "13.185102557584283",
+    "depth": 4,
+    "type": "Levin",
+    "forced_direct": false,
+    "window_index": null,
+    "trusted_before": true,
+    "r": "0.42387543252595156",
+    "delta1": "4.665314951307327e-40",
+    "delta2": "1.977512392855182e-40",
+    "nu_B": "2.039346438892766e-37",
+    "residual": "4.665314951307327e-40",
+    "declared_resolution": "8.178020255482876e-40",
+    "e_prime_returned": "1.293377141359649e-37",
+    "share": "6.676522007270086e-05",
+    "root": 4
+   },
+   "request": 1.9308910805302006e-33,
+   "abserr_over_request": 1.0032683685921573,
+   "untrusted_leaves": 0,
+   "n_at_depth_max": 0
+  },
+  {
+   "unit": "h-1e-8-0-2281",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 2,
+   "label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=0.52504, z in (5.406e+09, 0.52504), regime Gqr, group G+q-r",
+   "class": "acted",
+   "counts": [
+    0,
+    0,
+    2
+   ],
+   "counts_08": [
+    33,
+    27,
+    1345,
+    true
+   ],
+   "class_07d": "acted",
+   "rate_rule_refusals": [
+    0,
+    1
+   ],
+   "regions": [
+    57,
+    57
+   ],
+   "max_depth": [
+    9,
+    9
+   ],
+   "untrusted": [
+    0,
+    0
+   ],
+   "abserr_ratio_07b": 1.0973931925549123,
+   "value": "-0x1.446c987949ee8p-80",
+   "abserr": "0x1.b38814e2404f4p-107",
+   "moved_past_sum": false,
+   "move_over_sum": 0.03957493332770118,
+   "n_stopped": 0,
+   "by_route": {},
+   "share_sum": null,
+   "carrier": null,
+   "request": 1.0482711319446195e-32,
+   "abserr_over_request": 1.0002222519651267,
+   "untrusted_leaves": 0,
+   "n_at_depth_max": 0
+  },
+  {
+   "unit": "h-1e-8-0-2281",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 3,
+   "label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=0.52504, z in (5.406e+09, 0.52504), regime Gqr, group G-q+r",
+   "class": "acted",
+   "counts": [
+    0,
+    0,
+    2
+   ],
+   "counts_08": [
+    33,
+    27,
+    1345,
+    true
+   ],
+   "class_07d": "acted",
+   "rate_rule_refusals": [
+    0,
+    1
+   ],
+   "regions": [
+    57,
+    57
+   ],
+   "max_depth": [
+    9,
+    9
+   ],
+   "untrusted": [
+    0,
+    0
+   ],
+   "abserr_ratio_07b": 1.0973931925549123,
+   "value": "-0x1.446c987949ee8p-80",
+   "abserr": "0x1.b38814e2404f4p-107",
+   "moved_past_sum": false,
+   "move_over_sum": 0.03957493332770118,
+   "n_stopped": 0,
+   "by_route": {},
+   "share_sum": null,
+   "carrier": null,
+   "request": 1.0482711319446195e-32,
+   "abserr_over_request": 1.0002222519651267,
+   "untrusted_leaves": 0,
+   "n_at_depth_max": 0
+  },
+  {
+   "unit": "h-1e-8-3-34155",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 4,
+   "label": "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=3.032e+05, z in (5.406e+09, 3.032e+05), regime Gqr, group G-q-r",
+   "class": "acted",
+   "counts": [
+    1,
+    8,
+    6
+   ],
+   "counts_08": [
+    44,
+    26,
+    485,
+    true
+   ],
+   "class_07d": "acted",
+   "rate_rule_refusals": [
+    0,
+    2
+   ],
+   "regions": [
+    177,
+    177
+   ],
+   "max_depth": [
+    12,
+    12
+   ],
+   "untrusted": [
+    0,
+    0
+   ],
+   "abserr_ratio_07b": 1.0266452477089285,
+   "value": "0x1.8113a4b55fcc2p-81",
+   "abserr": "0x1.03a4d8c2f59c5p-107",
+   "moved_past_sum": false,
+   "move_over_sum": 0.006840045335156403,
+   "n_stopped": 8,
+   "by_route": {
+    "Levin:trusted": 4,
+    "Levin:untrusted": 4
+   },
+   "share_sum": "0.0002776449462314279",
+   "carrier": {
+    "seq": 279,
+    "start": "17.01938788325637",
+    "end": "17.05762461386713",
+    "depth": 8,
+    "type": "Levin",
+    "forced_direct": false,
+    "window_index": null,
+    "trusted_before": true,
+    "r": "0.1574185765983112",
+    "delta1": "3.8065813157487357e-38",
+    "delta2": "5.992266124308927e-39",
+    "nu_B": "2.0888725706812292e-38",
+    "residual": "3.8065813157487357e-38",
+    "declared_resolution": "5.537568458892801e-37",
+    "e_prime_returned": "5.537568458892801e-37",
+    "share": "8.859116878746238e-05",
+    "root": 2
+   },
+   "request": 6.221250137840972e-33,
+   "abserr_over_request": 1.0047338023652326,
+   "untrusted_leaves": 0,
+   "n_at_depth_max": 0
+  },
+  {
+   "unit": "h-1e-8-3-38797",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 4,
+   "label": "k=1e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=0.39825, z in (5.406e+09, 0.39825), regime Gqr, group G-q-r",
+   "class": "acted",
+   "counts": [
+    0,
+    0,
+    2
+   ],
+   "counts_08": [
+    53,
+    26,
+    1506,
+    true
+   ],
+   "class_07d": "acted",
+   "rate_rule_refusals": [
+    0,
+    2
+   ],
+   "regions": [
+    137,
+    138
+   ],
+   "max_depth": [
+    14,
+    14
+   ],
+   "untrusted": [
+    0,
+    0
+   ],
+   "abserr_ratio_07b": 1.0199609143695592,
+   "value": "0x1.f56eef4943480p-82",
+   "abserr": "0x1.50ca2e3d49850p-108",
+   "moved_past_sum": false,
+   "move_over_sum": 0.0017320740802704345,
+   "n_stopped": 0,
+   "by_route": {},
+   "share_sum": null,
+   "carrier": null,
+   "request": 4.050546252683209e-33,
+   "abserr_over_request": 1.0008426314646859,
+   "untrusted_leaves": 0,
+   "n_at_depth_max": 0
+  }
+ ],
+ "newly_unconverged_counts": {
+  "1e-8|group": 7
+ },
+ "newly_unconverged_by_carrier_route": {
+  "no stopped leaf": 5,
+  "Levin trusted": 2
+ },
+ "newly_converged": [
+  {
+   "unit": "h-1e-8-1-10926",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 6,
+   "class": "acted",
+   "regions": [
+    30,
+    26
+   ],
+   "max_depth": [
+    7,
+    5
+   ],
+   "counts_08": [
+    15,
+    15,
+    110,
+    true
+   ],
+   "abserr": [
+    "0x1.7b82ba6b0fe29p-112",
+    "0x1.af719e3178509p-112"
+   ]
+  },
+  {
+   "unit": "h-1e-8-0-12720",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 4,
+   "class": "acted",
+   "regions": [
+    112,
+    103
+   ],
+   "max_depth": [
+    12,
+    12
+   ],
+   "counts_08": [
+    39,
+    30,
+    680,
+    true
+   ],
+   "abserr": [
+    "0x1.b1af07660bc08p-108",
+    "0x1.c79ab48f7e0adp-108"
+   ]
+  },
+  {
+   "unit": "h-1e-8-3-38017",
+   "rtol": "1e-8",
+   "kind": "group",
+   "index": 4,
+   "class": "acted",
+   "regions": [
+    84,
+    83
+   ],
+   "max_depth": [
+    12,
+    12
+   ],
+   "counts_08": [
+    44,
+    33,
+    985,
+    true
+   ],
+   "abserr": [
+    "0x1.6dc5084cdeba9p-109",
+    "0x1.9c29b179e1bd6p-109"
+   ]
+  }
+ ],
+ "newly_converged_counts": {
+  "1e-8|group": 3
+ },
+ "regions": {
+  "1e-7|analytic": {
+   "08": 1015081,
+   "07d": 1015081,
+   "ratio": 1.0
+  },
+  "1e-7|group": {
+   "08": 1462221,
+   "07d": 1461054,
+   "ratio": 1.0007987384449857
+  },
+  "1e-8|analytic": {
+   "08": 1008874,
+   "07d": 1008874,
+   "ratio": 1.0
+  },
+  "1e-8|group": {
+   "08": 1525910,
+   "07d": 1521542,
+   "ratio": 1.0028707718879926
+  }
+ },
+ "regions_total": {
+  "08": 5012086,
+  "07d": 5006551,
+  "ratio": 1.0011055515064162
+ },
+ "08": {
+  "created": "2026-12-02T18:42:19+00:00",
+  "last_heartbeat": "2026-12-04T08:48:59+00:00",
+  "wall_s": 137200.0,
+  "n_records": 18560,
+  "n_over_budget": 0,
+  "unit_wall_sum_s": {
+   "1e-7": 222766.22521462385,
+   "1e-8": 224498.77785225317
+  },
+  "largest_unit_wall_s": 88.68564037501346
+ },
+ "07d": {
+  "created": "2026-11-25T13:18:37+00:00",
+  "last_heartbeat": "2026-11-26T11:22:54+00:00",
+  "wall_s": 79457.0,
+  "n_records": 18560,
+  "n_over_budget": 0,
+  "unit_wall_sum_s": {
+   "1e-7": 105027.02739446372,
+   "1e-8": 109477.26572441388
+  },
+  "largest_unit_wall_s": 74.82237058298779
+ },
+ "wall_against_projection": {
+  "wall_s": 137200.0,
+  "central_s": 132045.88057958928,
+  "wall_over_central": 1.0390327922218228,
+  "central_x_shortfall_s": 132045.88057958928,
+  "highest_s": 148666.4434869798,
+  "wall_over_07d_census": 1.726720112765395,
+  "wall_over_highest": 0.9228713405793955,
+  "unit_wall_over_07d": {
+   "1e-7": 2.121037134355442,
+   "1e-8": 2.050642901672224
+  }
+ }
+}

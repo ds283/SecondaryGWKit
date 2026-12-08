@@ -1,0 +1,11 @@
+$ bash -c grep\ \"\^diff\ -ruN\"\ out/scripts_diff_at_end.txt\ \|\ sed\ \"s\|.\*/scripts/\|\|\"\ \|\ tr\ \"\\n\"\ \"\ \"\;\ echo\;\ shasum\ -a\ 256\ out/scripts_diff_at_end.txt\;\ cd\ scripts\;\ n=0\;\ bad=0\;\ while\ read\ h\ f\;\ do\ n=\$\(\(n+1\)\)\;\ \[\ \"\$\(shasum\ -a\ 256\ \"\$f\"\ \|\ cut\ -c1-64\)\"\ =\ \"\$h\"\ \]\ \|\|\ \{\ bad=\$\(\(bad+1\)\)\;\ echo\ \"CHANGED\ since\ launch:\ \$f\"\;\ \}\;\ done\ \<\ ../state/scripts_sha256_at_census_launch.txt\;\ echo\ \"\$n\ scripts\ listed\ at\ launch\,\ \$bad\ changed\ since\"
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:53:32Z
+# ----
+ast_check_08.py census_projection_08.py compare_08.py hash_runs_08.py index_07d_08.py k0_descriptive_08.py knots_add.py launch_08.py launch_census_08.py prov.py run_census.py run_k0.py score_08.py score_refs_08.py score_refs_partA_08.py score_v4_08.py score_x4_partA2_08.py score_x8_08.py select_x0_units_08.py stop3_08.py summarise_08.py variant_loader.py worker.py write_predictions_08.py x0a_imports_08.py x10_08.py xcheck_08.py 
+07679f5bb0c41a1920419ac09ce8d39b0c5f80c8851212c58e634fccf3546819  out/scripts_diff_at_end.txt
+277 scripts listed at launch, 0 changed since
+# ----
+# end 2026-12-04T09:53:39Z
+# exit 0

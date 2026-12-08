@@ -1,0 +1,278 @@
+1c1,5
+< """levin-phase-floor prompt 07d, refs7 (new in refs7): check the run's 28 readings and score the seven calls at both codes.
+---
+> """levin-phase-floor prompt 08, refs8: check the run's readings and score the 55 calls at 07d's code and at 08's. After
+> 07d refs7's score_refs7.py (copied byte for byte into scripts/from_07d_refs7/), whose checks and rules are kept; it is
+> rewritten rather than edited because the codes (07d, 08), the call list (55 calls on 54 integrands, read from
+> state/grouping_refs8.json), the dropped QAWO readings and the refs7 cross-check differ throughout (diff in
+> out/diff_score_refs8.txt).
+3,6c7,10
+< **Readings checked** (each a failure if not so; Part A's score_07d.py ``my_refs`` read the values without these checks,
+< so they are added here):
+< - the run: registry state ``done``, exit 0; every planned command in out/refs7_results.json with exit 0;
+< - every planned reading present: per call, fccsplit (resolutions 1 and 2, one file) and QAWO r1 and r2;
+---
+> **Readings checked** (each a failure if not so), refs7's checks:
+> - the run: registry state ``done``, exit 0; every planned command in out/refs8_results.json with exit 0;
+> - every planned reading present: per integrand, fccsplit (resolutions 1 and 2, one file) and each QAWO the plan holds
+>   (the plan's ``qawo_dropped`` are the only ones absent);
+8,12c12,17
+< - the input: QAWO's ``pickle_sha256`` equal to the capture's blob SHA-256 (out/capture_refs7.json) and to the pickle
+<   file's SHA-256 now; fccsplit's header ``capture.sha256`` equal to the capture's, its ``spec_sha256`` equal to the spec
+<   file's now, and its ``script_sha256`` equal to leafref_refs7.py's now;
+< - the call: sid, unit and index (QAWO) as planned; ``route_of`` and ``route`` B (QAWO); fccsplit's one piece spanning the
+<   captured x_span exactly (hex), at split ratio 1.8, both resolutions present; Ray uninitialised (QAWO);
+---
+> - the input: QAWO's ``pickle_sha256`` equal to the read call's capture blob SHA-256 (out/capture_refs8.json) and to the
+>   pickle file's SHA-256 now; fccsplit's header ``capture.sha256`` equal to the capture's, its ``spec_sha256`` equal to
+>   the spec file's now, and its ``script_sha256`` equal to leafref_refs8.py's now;
+> - the call: sample, unit and index (QAWO) as planned; ``route_of`` and ``route`` B (QAWO); fccsplit's one piece spanning
+>   the captured x_span exactly (hex) of the read call and of every call scored on it, at split ratio 1.8, both
+>   resolutions present; Ray uninitialised (QAWO);
+15,18c20,21
+< **The reference** (07d Part A's rule, state/refs_rule_calls_07d.txt, as its scorer formed it): split FCC resolution 2
+< (``fccsplit-r2``; FCC resolution 2 where there is no split FCC), the sum of its pieces' ``value_30`` (one piece here). Its
+< **spread** is the largest minus the smallest value over every reading taken (fccsplit r1, r2, QAWO r1, r2), computed
+< exactly from the 30-digit strings (Decimal, 60 digits); Part A's float(max - min) is recorded beside it.
+---
+> **The reference** (refs7's): fccsplit-r2 (fcc-r2 where there is no split FCC), the sum of its pieces' ``value_30``.
+> **Spread**: max - min over every reading taken, exact (Decimal, 60 digits, then Fraction); float beside it.
+20,25c23,30
+< **Scores** (the brief): v and e of each code from its census checkpoint record (hex, out/census_calls_refs7.json, read by
+< extract_refs7.py from the SHA-256-checked checkpoints); |v - ref| / e at 07c and at 07d as exact Fractions (the reference
+< by Fraction(Decimal(value_30))); **decided** iff spread < 0.1 |v07c - v07d|, else undecided, not scored; on a decided call
+< the code with ratio > 1 understates. Beside: Part A's "scored" rule (spread <= min(e07c, e07d)/100), each reading's offset
+< from the reference over |v07c - v07d| and over min(e), and whether #2 and #3 of h-1e-8-3-13905 read the same.
+< Writes out/scores.json and out/scores.md (refusing to overwrite). Usage: PYTHONPATH=<tree>:<scripts> python -B score_refs7.py
+---
+> **Scores**: v and e of each code from the census checkpoint records (hex; out/census_calls_refs8.json, read by
+> extract_refs8.py from the SHA-256-checked checkpoints); |v - ref| / e at 07d and at 08 as exact Fractions; **decided**
+> iff spread < 0.1 |v07d - v08| (refs7's), else not scored; on a decided call each code with ratio > 1 understates
+> ("neither" if none). Beside: Part A's "scored" rule (spread <= min(e07d, e08)/100). Descriptive: each reading's offset
+> from the reference over |dv| and over min(e); calls with equal census records and whether their readings are equal digit
+> for digit; for refs7's calls among the 55, refs7's reference (docs/levin-phase-floor/07d/refs7/out/scores.json, read
+> only) against this one.
+> Writes out/scores.json and out/scores.md (refusing to overwrite). Usage: PYTHONPATH=<tree>:<scripts> python -B score_refs8.py
+40c45
+< TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7")
+---
+> TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43")
+43c48,49
+< RUN = MAIN / "var" / "runs" / "levin-phase-floor-07d-refs7-20261126T132734"
+---
+> RUN = MAIN / "var" / "runs" / "levin-phase-floor-08-refs8-20261204T103124"
+> REFS7_SCORES = TREE / "docs" / "levin-phase-floor" / "07d" / "refs7" / "out" / "scores.json"
+53a60,63
+> def fr(x):
+>     return f"{x.numerator}/{x.denominator}"
+> 
+> 
+67c77
+<     res_p = ROOT / "out" / "refs7_results.json"
+---
+>     res_p = ROOT / "out" / "refs8_results.json"
+70a81
+>     jobs = {j["name"] for j in plan["stages"][0]["jobs"]}
+74,76c85,87
+<     leaf_sha = sha256(HERE / "leafref_refs7.py")
+<     caps = {c["sid"]: c for c in json.loads((ROOT / "out" / "capture_refs7.json").read_text())}
+<     cen_p = ROOT / "out" / "census_calls_refs7.json"
+---
+>     leaf_sha = sha256(HERE / "leafref_refs8.py")
+>     caps = {c["sid"]: c for c in json.loads((ROOT / "out" / "capture_refs8.json").read_text())}
+>     cen_p = ROOT / "out" / "census_calls_refs8.json"
+78c89,92
+<     inputs = json.loads((ROOT / "out" / "refs" / "inputs_r7.json").read_text())["inputs"]
+---
+>     grp_p = ROOT / "state" / "grouping_refs8.json"
+>     reading_of = json.loads(grp_p.read_text())["reading_of"]
+>     inp_p = ROOT / "out" / "refs" / "inputs_r8.json"
+>     inputs = json.loads(inp_p.read_text())["inputs"]
+80,85c94,103
+<     srcs = [res_p, plan_p, cen_p, ROOT / "out" / "capture_refs7.json", ROOT / "out" / "refs" / "inputs_r7.json"]
+<     rows = []
+<     for c in cen:
+<         sid = c["sid"]
+<         key = "r7-" + sid.replace("|", "-")
+<         cap = caps[sid]
+---
+>     srcs = [res_p, plan_p, cen_p, ROOT / "out" / "capture_refs8.json", inp_p, grp_p, REFS7_SCORES]
+>     span_of = {c["sid"]: c["at_08"]["x_span"] for c in cen}
+>     read_cache = {}
+> 
+>     def read_integrand(rsid):
+>         """Every reading of the integrand read as call rsid, checked."""
+>         if rsid in read_cache:
+>             return read_cache[rsid]
+>         key = "r8-" + rsid.replace("|", "-")
+>         cap = caps[rsid]
+89d106
+<         # split FCC, resolutions 1 and 2
+98c115
+<               and [d["pieces"][0]["lo"], d["pieces"][0]["hi"]] == c["at_07d"]["x_span"]
+---
+>               and [d["pieces"][0]["lo"], d["pieces"][0]["hi"]] == span_of[rsid]
+107c124
+<         # QAWO, resolutions 1 and 2
+---
+>         unit, index = rsid.split("|")[0], int(rsid.split("|g")[1])
+109c126,133
+<             qp = rd / f"{key}-qawo-r{r}.json"
+---
+>             name = f"{key}-qawo-r{r}"
+>             dropped = f"qawo_r{r}" in (plan.get("qawo_dropped", {}).get(key, {}).get("dropped") or [])
+>             qp = rd / f"{name}.json"
+>             if dropped:
+>                 need(name not in jobs and not qp.exists(), f"{name}: dropped but planned or present")
+>                 checks.append({"file": qp.name, "dropped_by_30_min_rule": True})
+>                 continue
+>             need(name in jobs, f"{name}: not planned")
+114c138,139
+<                   and q["sample"] == key and q["unit"] == c["unit"] and q["index"] == c["index"] and q["route_of"] == "B"
+---
+>                   and sha256(q["pickle"]) == cap["sha256"]
+>                   and q["sample"] == key and q["unit"] == unit and q["index"] == index and q["route_of"] == "B"
+117c142
+<             need(ok, f"{key}-qawo-r{r}: tool, input, call, route, Ray or value_30/value_hex")
+---
+>             need(ok, f"{name}: tool, input, call, route, Ray or value_30/value_hex")
+119a145,153
+>         read_cache[rsid] = (key, vals, checks)
+>         return read_cache[rsid]
+> 
+>     rows = []
+>     for c in cen:
+>         sid = c["sid"]
+>         rsid = reading_of[sid]
+>         need(span_of[sid] == span_of[rsid], f"{sid}: span differs from its reading's call {rsid}")
+>         key, vals, checks = read_integrand(rsid)
+124,127c158,161
+<         v7c, e7c = F(c["at_07c"]["value"]), F(c["at_07c"]["abserr"])
+<         v7d, e7d = F(c["at_07d"]["value"]), F(c["at_07d"]["abserr"])
+<         dv = abs(v7c - v7d)
+<         r7c, r7d = abs(v7c - refF) / e7c, abs(v7d - refF) / e7d
+---
+>         v7, e7 = F(c["at_07d"]["value"]), F(c["at_07d"]["abserr"])
+>         v8, e8 = F(c["at_08"]["value"]), F(c["at_08"]["abserr"])
+>         dv = abs(v7 - v8)
+>         r7, r8 = abs(v7 - refF) / e7, abs(v8 - refF) / e8
+131,132c165,166
+<             under = [n for n, rr in (("07c", r7c), ("07d", r7d)) if rr > 1] or ["neither"]
+<         emin = min(e7c, e7d)
+---
+>             under = [n for n, rr in (("07d", r7), ("08", r8)) if rr > 1] or ["neither"]
+>         emin = min(e7, e8)
+134c168,170
+<             "sid": sid, "group": c["group"], "rtol": c["at_07d"]["rtol"], "reference_key": key2, "reference_30": str(ref),
+---
+>             "sid": sid, "read_as": key, "group": c["at_08"]["group"], "rtol": c["at_08"]["rtol"],
+>             "move_over_sum": c["ratio"], "move_over_sum_fraction": c["ratio_fraction"],
+>             "reference_key": key2, "reference_30": str(ref),
+135a172
+>             "readings_taken": sorted(vals),
+138,144c175,181
+<             "spread": str(spread_d), "spread_partA_float": float(spread_d), "abs_dv": g(dv),
+<             "spread_over_dv": g(spreadF / dv), "decided": decided,
+<             "v07c": c["at_07c"]["value"], "e07c": c["at_07c"]["abserr"], "v07d": c["at_07d"]["value"],
+<             "e07d": c["at_07d"]["abserr"], "converged_07c": c["at_07c"]["converged"], "converged_07d": c["at_07d"]["converged"],
+<             "ratio_07c": g(r7c), "ratio_07d": g(r7d),
+<             "ratio_07c_fraction": f"{r7c.numerator}/{r7c.denominator}", "ratio_07d_fraction": f"{r7d.numerator}/{r7d.denominator}",
+<             "understates": under, "e07c_over_e07d": g(e7c / e7d),
+---
+>             "spread": str(spread_d), "spread_float": float(spread_d), "abs_dv": g(dv),
+>             "abs_dv_fraction": fr(dv),
+>             "spread_over_dv": g(spreadF / dv), "spread_over_dv_fraction": fr(spreadF / dv), "decided": decided,
+>             "v07d": c["at_07d"]["value"], "e07d": c["at_07d"]["abserr"], "v08": c["at_08"]["value"],
+>             "e08": c["at_08"]["abserr"], "converged_07d": c["at_07d"]["converged"], "converged_08": c["at_08"]["converged"],
+>             "ratio_07d": g(r7), "ratio_08": g(r8), "ratio_07d_fraction": fr(r7), "ratio_08_fraction": fr(r8),
+>             "understates": under, "e08_over_e07d": g(e8 / e7),
+146c183,185
+<             "v07c_minus_ref_over_dv": g((v7c - refF) / dv), "v07d_minus_ref_over_dv": g((v7d - refF) / dv),
+---
+>             "v07d_minus_ref_over_dv": g((v7 - refF) / dv), "v08_minus_ref_over_dv": g((v8 - refF) / dv),
+>             "knot_counts_08": [c["at_08"].get("num_knot_checks"), c["at_08"].get("num_knot_values"),
+>                                c["at_08"].get("num_knot_solves")],
+149,157c188,217
+<     by = {r["sid"]: r for r in rows}
+<     a, b = by["h-1e-8-3-13905|g2"], by["h-1e-8-3-13905|g3"]
+<     same23 = {"readings_identical": a["readings_30"] == b["readings_30"],
+<               "census_07c_identical": (a["v07c"], a["e07c"]) == (b["v07c"], b["e07c"]),
+<               "census_07d_identical": (a["v07d"], a["e07d"]) == (b["v07d"], b["e07d"])}
+<     flag = [r["sid"] for r in rows if r["decided"] and r["converged_07d"] and r["ratio_07d"] > 1]
+<     hdr = header(Path(__file__).resolve(), "levin-phase-floor 07d refs7: the seven calls scored at 07c and 07d", srcs)
+<     doc = {"header": hdr, "problems": problems, "all_readings_check": not problems,
+<            "seven_07d_understates_converged_decided": flag, "h13905_g2_g3": same23, "calls": rows}
+---
+>     # descriptive: calls with equal census records at both codes, and whether their readings are equal
+>     by_rec = {}
+>     for r in rows:
+>         by_rec.setdefault((r["v07d"], r["e07d"], r["v08"], r["e08"]), []).append(r)
+>     same_records = [{"calls": [r["sid"] for r in rs], "read_as": sorted({r["read_as"] for r in rs}),
+>                      "readings_identical": all(r["readings_30"] == rs[0]["readings_30"] for r in rs)}
+>                     for rs in by_rec.values() if len(rs) > 1]
+>     # descriptive: refs7's references of the same calls
+>     r7s = {x["sid"]: x for x in json.loads(REFS7_SCORES.read_text())["calls"]}
+>     cross7 = []
+>     for r in rows:
+>         x = r7s.get(r["sid"])
+>         if x is None:
+>             continue
+>         d_ = Fraction(Decimal(r["reference_30"])) - Fraction(Decimal(x["reference_30"]))
+>         cross7.append({"sid": r["sid"], "refs8_reference_30": r["reference_30"], "refs7_reference_30": x["reference_30"],
+>                        "identical": r["reference_30"] == x["reference_30"],
+>                        "difference_over_dv_08": g(d_ / Fraction(r["abs_dv_fraction"])),
+>                        "refs7_readings_identical": x["readings_30"] == r["readings_30"],
+>                        "refs7_ratio_07d": x["ratio_07d"], "refs8_ratio_07d": r["ratio_07d"]})
+>     dec = [r for r in rows if r["decided"]]
+>     cnt = {"n_calls": len(rows), "n_integrands_read": len(read_cache), "decided": len(dec),
+>            "undecided": len(rows) - len(dec), "partA_scored": sum(r["partA_scored"] for r in rows),
+>            "understates_08_only": sum(1 for r in dec if r["understates"] == ["08"]),
+>            "understates_07d_only": sum(1 for r in dec if r["understates"] == ["07d"]),
+>            "understates_both": sum(1 for r in dec if r["understates"] == ["07d", "08"]),
+>            "understates_neither": sum(1 for r in dec if r["understates"] == ["neither"])}
+>     hdr = header(Path(__file__).resolve(), "levin-phase-floor 08 refs8: the 55 calls scored at 07d and 08", srcs)
+>     doc = {"header": hdr, "problems": problems, "all_readings_check": not problems, "counts": cnt,
+>            "same_census_records": same_records, "refs7_cross_check": cross7, "calls": rows}
+159c219,220
+<     L = ["# levin-phase-floor 07d refs7: the seven calls scored", ""] + [f"<!-- {l[2:]} -->" for l in hdr] + [""]
+---
+>     L = ["# levin-phase-floor 08 refs8: the 55 calls moved past the sum, scored at 07d and 08", ""]
+>     L += [f"<!-- {l[2:]} -->" for l in hdr] + [""]
+161,163c222,234
+<     L += ["**07d understates on a decided converged call: " + (", ".join(flag) if flag else "none") + ".**", ""]
+<     L += ["| call | group | reference (fccsplit-r2) | spread | spread / abs(dv) | decided | ratio 07c | ratio 07d | understates |",
+<           "|---|---|---|---|---|---|---|---|---|"]
+---
+>     L += [f"Counts: {json.dumps(cnt)}", ""]
+>     L += ["Reference = fccsplit-r2; spread = max − min over every reading, exact; decided iff spread < 0.1 |v07d − v08|; "
+>           "ratio = |v − ref| / abserr (exact Fraction, shown rounded); Part A's rule: spread ≤ min(e)/100.", ""]
+>     L += ["| # | call | group | move/sum | reference (fccsplit-r2) | spread/abs(dv) | decided | Part A | ratio 07d | ratio 08 | understates |",
+>           "|---|---|---|---|---|---|---|---|---|---|---|"]
+>     for i, r in enumerate(rows, 1):
+>         L.append(f"| {i} | `{r['sid']}` | {r['group']} | {r['move_over_sum']:.4g} | {Decimal(r['reference_30']):.20e} | "
+>                  f"{r['spread_over_dv']:.3g} | {'yes' if r['decided'] else 'no (not scored)'} | "
+>                  f"{'yes' if r['partA_scored'] else 'no'} | {r['ratio_07d']:.4g} | {r['ratio_08']:.4g} | "
+>                  f"{', '.join(r['understates']) if r['understates'] else '—'} |")
+>     L += ["", "Each reading's offset from the reference, over |v07d − v08| (— where not taken):", "",
+>           "| call | fccsplit-r1 | qawo-r1 | qawo-r2 | (v07d − ref)/abs(dv) | (v08 − ref)/abs(dv) | spread/min(e) |",
+>           "|---|---|---|---|---|---|---|"]
+165,170d235
+<         L.append(f"| `{r['sid']}` | {r['group']} | {Decimal(r['reference_30']):.20e} | {r['spread_partA_float']:.3g} | "
+<                  f"{r['spread_over_dv']:.3g} | {'yes' if r['decided'] else 'no (not scored)'} | {r['ratio_07c']:.4g} | "
+<                  f"{r['ratio_07d']:.4g} | {', '.join(r['understates']) if r['understates'] else '—'} |")
+<     L += ["", "Each reading's offset from the reference, over |v07c − v07d|:", "",
+<           "| call | fccsplit-r1 | qawo-r1 | qawo-r2 | (v07c − ref)/abs(dv) | (v07d − ref)/abs(dv) |", "|---|---|---|---|---|---|"]
+<     for r in rows:
+172,174c237,244
+<         L.append(f"| `{r['sid']}` | {o['fccsplit-r1']:.3g} | {o['qawo-r1']:.3g} | {o['qawo-r2']:.3g} | "
+<                  f"{r['v07c_minus_ref_over_dv']:.4g} | {r['v07d_minus_ref_over_dv']:.4g} |")
+<     L += ["", f"#2 and #3 of h-1e-8-3-13905: {same23}.", ""]
+---
+>         f_ = lambda k: f"{o[k]:.3g}" if k in o else "—"  # noqa: E731
+>         L.append(f"| `{r['sid']}` | {f_('fccsplit-r1')} | {f_('qawo-r1')} | {f_('qawo-r2')} | "
+>                  f"{r['v07d_minus_ref_over_dv']:.4g} | {r['v08_minus_ref_over_dv']:.4g} | {r['spread_over_min_e']:.3g} |")
+>     L += ["", "Calls with equal census records at both codes:", ""]
+>     L += [f"- {s['calls']}: read as {s['read_as']}; readings identical {s['readings_identical']}" for s in same_records]
+>     L += ["", "refs7's calls among the 55 (refs7's reference against this one):", ""]
+>     L += [f"- `{x['sid']}`: identical {x['identical']}; (refs8 − refs7)/abs(dv08) {x['difference_over_dv_08']:.3g}; "
+>           f"ratio 07d refs7 {x['refs7_ratio_07d']:.4g}, refs8 {x['refs8_ratio_07d']:.4g}" for x in cross7]

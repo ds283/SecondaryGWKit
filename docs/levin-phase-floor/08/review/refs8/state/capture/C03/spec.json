@@ -1,0 +1,107 @@
+{
+ "tree": "h",
+ "name": "C03",
+ "units": [
+  {
+   "uid": "h-1e-8-2-21681",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "2-21681",
+   "names05": null,
+   "shard": 2,
+   "serial": 21681,
+   "k_key": "2:2",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     5,
+     "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=3.0377e+08, z in (5.406e+09, 3.0377e+08), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-2-21780",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "2-21780",
+   "names05": null,
+   "shard": 2,
+   "serial": 21780,
+   "k_key": "2:2",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     5,
+     "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-2-21848",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "2-21848",
+   "names05": null,
+   "shard": 2,
+   "serial": 21848,
+   "k_key": "2:2",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     3,
+     "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=7.6274e+07, z in (5.406e+09, 7.6274e+07), regime Gqr, group G+q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-2-21970",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "2-21970",
+   "names05": null,
+   "shard": 2,
+   "serial": 21970,
+   "k_key": "2:2",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     5,
+     "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.9152e+07, z in (5.406e+09, 1.9152e+07), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-2-34702",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "2-34702",
+   "names05": null,
+   "shard": 2,
+   "serial": 34702,
+   "k_key": "2:2",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     5,
+     "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G-q+r"
+    ]
+   ]
+  }
+ ],
+ "out_dir": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C03",
+ "emit_fd": null,
+ "emit_file": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C03/emit.jsonl",
+ "rows_sha256": "aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417",
+ "w2_capture_sha256": null,
+ "variant": null
+}

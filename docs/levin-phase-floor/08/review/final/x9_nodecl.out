@@ -1,0 +1,13 @@
+script c4f6085ffa197f21e945d5dfcfc0ffef2da4f78250b9e5200cc29e7ca5b8245e
+0-14051@1e-7 6 leaf 9 type 0 trusted -1 value_kind 0 m 90 declared_resolution nan D+T 1.3156158136421099e-38 abserr 9.398071595105679e-39
+  call converged False budget {'num_floor_limited': 592, 'budget_met': False}
+0-14051@1e-8 6 leaf 8 type 0 trusted -1 value_kind 0 m 90 declared_resolution nan D+T 1.3156158136421099e-38 abserr 9.398071595105679e-39
+  call converged False budget {'num_floor_limited': 591, 'budget_met': False}
+0-14312@1e-8 5 leaf 1 type 0 trusted -1 value_kind 0 m 107 declared_resolution nan D+T 3.612722603337419e-46 abserr 1.642146637880645e-46
+0-14312@1e-8 5 leaf 2 type 0 trusted -1 value_kind 0 m 106 declared_resolution nan D+T 4.68422328455454e-44 abserr 4.7950681826114834e-45
+0-14312@1e-8 5 leaf 3 type 0 trusted -1 value_kind 0 m 104 declared_resolution nan D+T 1.4091203673907683e-43 abserr 6.866362475191604e-44
+0-14312@1e-8 5 leaf 5 type 0 trusted -1 value_kind 0 m 105 declared_resolution nan D+T 2.9950413532795617e-41 abserr 1.4607135192121893e-41
+0-14312@1e-8 5 leaf 6 type 0 trusted -1 value_kind 0 m 104 declared_resolution nan D+T 2.1330476458918905e-40 abserr 1.924150947333693e-40
+0-14312@1e-8 5 leaf 8 type 0 trusted -1 value_kind 0 m 104 declared_resolution nan D+T 1.7437610226151572e-38 abserr 6.650540090910153e-39
+0-14312@1e-8 5 leaf 136 type 0 trusted -1 value_kind 0 m 1 declared_resolution nan D+T 5.000444534591068e-39 abserr 4.276090289856466e-39
+  call converged False budget {'num_floor_limited': 691, 'budget_met': False}

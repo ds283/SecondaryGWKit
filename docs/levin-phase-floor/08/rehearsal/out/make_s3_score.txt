@@ -1,0 +1,20 @@
+body line 9: 2: from tabulate_qsi_r33_r34 import read, fields, levin_records  # noqa: E402  (prompt 07d: fields, levin_records)
+body line 22: 2: tq = Path(__file__).resolve().parent / "tabulate_qsi_r33_r34.py"
+body line 42: 2: t33, t34 = A[key]["total"], B[key]["total"]
+body line 43: 2: e33, e34 = A[key]["total_abserr"], B[key]["total_abserr"]
+body line 44: 4: if not all(isinstance(x, float) and math.isfinite(x) for x in (e33, e34, t33, t34)):
+body line 45: 4: not_finite.append((key, e33, e34, t33, t34))
+body line 48: 2: d = abs(Fraction(t34) - Fraction(t33))
+body line 49: 2: s = Fraction(e33) + Fraction(e34)
+body line 52: 8: named.append({"key": list(key), "ratio": float(d / s) if s else 0.0, "within_bound": ok, "t33": t33.hex(), "t34": t34.hex(), "e33": e33.hex(), "e34": 
+body line 56: 4: worst = (r, key, t33.hex(), t34.hex(), e33.hex(), e34.hex())
+body line 59: 2: if Fraction(e34) < Fraction(e33):  # prompt 07d (a): the new declaration is smaller
+body line 62: 8: smaller_fail.append({"key": list(key), "ratio": r, "t33": t33.hex(), "t34": t34.hex(), "e33": e33.hex(), "e34": e34.hex()})
+body line 82: 4: rec_viol.append({"key": list(key), "record": name, "label": xa.get("label"), "ratio": rr, "v33": va.hex(), "v34": vb.hex(), "e33": ea.hex(), "e34": eb
+body line 100: 4: print(f"largest |total_34 - total_33| / (abserr_33 + abserr_34): {worst[0]!r} at {worst[1]}; total {worst[2]} -> {worst[3]}, abserr {worst[4]} / {wors
+body line 102: 6: print(f"  section 9.5's named row {x['key']}: |d|/(e33 + e34) {x['ratio']!r}, within the bound {x['within_bound']}; total {x['t33']} -> {x['t34']}, ab
+body line 103: 2: print(f"prompt 07d (a): rows whose new declaration is smaller (e34 < e33): {smaller}; of them failing S3: {len(smaller_fail)}")
+body line 106: 2: print(f"prompt 07d (b): Levin records scored {rec_n}; not scored (no finite stored value) {rec_not_scored}; with a smaller declaration {rec_smaller}; 
+body line 108: 4: print(f"  largest |v34 - v33| / (e33 + e34), {kind}: {rec_worst[kind]}")
+body line 111: 2: print(f"prompt 07d (c): analytic sums scored {an_n}; not scored {len(an_not)}; beyond analytic.abserr_33 + _34: {len(an_viol)}; largest {an_worst}")
+tag shifts 66

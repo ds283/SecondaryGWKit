@@ -1,0 +1,9 @@
+$ bash -c diff\ \<\(grep\ -v\ \"\^#\"\ out/runs_hashed_before.txt\)\ \<\(grep\ -v\ \"\^#\"\ out/runs_hashed_after.txt\)\ \&\&\ echo\ \"EQUAL\ \(every\ file\ line\,\ \$\(grep\ -vc\ \"\^#\"\ out/runs_hashed_before.txt\)\ lines\)\"\ \|\|\ echo\ DIFFER
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:32:06Z
+# ----
+EQUAL (every file line, 65518 lines)
+# ----
+# end 2026-12-04T09:32:07Z
+# exit 0

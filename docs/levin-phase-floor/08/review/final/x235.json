@@ -1,0 +1,55 @@
+{
+ "script_sha256": "2b7cb836926c82063001d680526ed7670a0d2eb0d5273c47af8bf9c40196c33d",
+ "index_sha256": "ba52b5dd4607ce943b65e19913ae6fd96bd112c870ffa93cd833135097c269bc",
+ "checkpoint_sha256": "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22",
+ "counts": {
+  "units": 18560,
+  "units_done": 18560,
+  "calls": 289482,
+  "scanned_analytic_1e-7": 107416,
+  "y3_scored": 182066,
+  "scanned_group_1e-7": 37325,
+  "scanned_group_1e-8": 37325,
+  "y3_with_change_or_root": 3122,
+  "pickles_read": 1945,
+  "pickle_scan_keyed_by_kind": 1945,
+  "y2_calls_with_sign_change": 3122,
+  "y2_calls_with_nonempty_grid_set": 0,
+  "y2_sign_changes": 3122
+ },
+ "Y2": {
+  "n": 0,
+  "holds": true,
+  "violations": [],
+  "ends_levin": [],
+  "n_grid_mismatch": 0,
+  "grid_mismatch": [],
+  "nonlevin_by_tag": {},
+  "scan_listings_by_how_branch": {
+   "('ends', 'CC')": 2734
+  }
+ },
+ "Y3": {
+  "n": 0,
+  "holds": true,
+  "violations": [],
+  "skipped_by_reason": {
+   "zero_rate": 784
+  },
+  "bad_reason": [],
+  "skipped_with_sign_change": [],
+  "calls_with_end_points": 0
+ },
+ "Y5": {
+  "sums": {
+   "cc_with_levin_half": 0,
+   "partition_nonforced": 0,
+   "partition_forced": 16340,
+   "num_guarded_regions": 0
+  },
+  "holds": true,
+  "calls_with_forced": 4416,
+  "calls": {},
+  "n_calls": {}
+ }
+}

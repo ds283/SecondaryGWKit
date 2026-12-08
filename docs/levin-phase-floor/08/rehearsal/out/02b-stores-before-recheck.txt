@@ -1,0 +1,21 @@
+# host: mps026298.phys.susx.ac.uk
+# start: 2026-12-02T10:30:34Z
+# cwd: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# command:
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-08/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43; D=$W/docs/levin-phase-floor/07d/rehearsal
+echo "== (02-stores-before's first comparison, made exact: 07d's stores_sha256_final.txt holds R29-R32 only, R33 being in its r33_store_sha256_final.txt)"
+echo "== 07d's stores_sha256_final.txt: line count and stores named"; wc -l < $D/state/stores_sha256_final.txt; awk '{print $2}' $D/state/stores_sha256_final.txt | sed -E 's/-shard000[0-9]//' | sort -u
+grep -v 07d-r33 $Z/state/stores_sha256_before.txt | sort -k2 > $Z/state/r29_r32_sha256_before.sorted.txt; sort -k2 $D/state/stores_sha256_final.txt | diff $Z/state/r29_r32_sha256_before.sorted.txt - && echo "R29, R30, R31, R32 equal to 07d's stores_sha256_final.txt ($(wc -l < $Z/state/r29_r32_sha256_before.sorted.txt) files)"
+diff $Z/state/r33_store_sha256_before.txt $D/state/r33_store_sha256_final.txt && echo "R33 equal to 07d's r33_store_sha256_final.txt (5 files)"
+# output:
+== (02-stores-before's first comparison, made exact: 07d's stores_sha256_final.txt holds R29-R32 only, R33 being in its r33_store_sha256_final.txt)
+== 07d's stores_sha256_final.txt: line count and stores named
+20
+var/datastores/levin-phase-floor-07-r29.sqlite
+var/datastores/levin-phase-floor-07a-r30.sqlite
+var/datastores/levin-phase-floor-07b-r31.sqlite
+var/datastores/levin-phase-floor-07c-r32.sqlite
+R29, R30, R31, R32 equal to 07d's stores_sha256_final.txt (20 files)
+R33 equal to 07d's r33_store_sha256_final.txt (5 files)
+# exit: 0
+# end: 2026-12-02T10:30:34Z

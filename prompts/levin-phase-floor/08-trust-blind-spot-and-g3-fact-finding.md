@@ -243,8 +243,8 @@ deviation 17), so they are **outside every existing count** (`num_cc_solves` amo
   - **analytic calls** (`_three_bessel_Levin`): what Part A″'s extended reader (`measurement-add/scripts/knots_add.py`,
     `call_knots`) reads, **on every component**: each component's $\log(x_*/c)$ and its near-region interpolants'
     breakpoints less $\log c$, for the components whose near region the span reaches, strictly inside the span. On
-    the three-Bessel cosine component the amplitudes are `f[0]`'s; on the sine component `f[0]` is the constant
-    `lambda x: 0.0` and they are `f[1]`'s. The call's list is the union over components (no call of Part A″'s has two
+    the three-Bessel J calls the amplitudes are `f[0]`'s (the $\sin\theta$ component); on the Y calls `f[0]` is the constant
+    `lambda x: 0.0` and they are `f[1]`'s (the $\cos\theta$ component). The call's list is the union over components (no call of Part A″'s has two
     components with knots, its deviation 5). An analytic call whose span reaches no near region gets an empty list.
 
   `production_edges` and the extended reader read these by walking a captured integrand's closures. **Part B finds
@@ -299,7 +299,7 @@ A call is **untouched** iff `num_knot_checks` is 0. On the 4,294: 26,955 checks,
   5 is the lowest band edge above which $K$ is closer more often than $Q$.
 
 The comments state both, that the margin is thinnest on 1–4-knot leaves at $V/\pi$ 10–20, and that $K$ is
-unmeasured at leaf level on the three-Bessel sine component
+unmeasured at leaf level on the three-Bessel Y calls' `f[1]` component
 (`[08-addendum-k-unmeasured-on-sine-component-leaves]`).
 
 ### 1.6 Docstrings and comments
@@ -441,10 +441,10 @@ otherwise. Ray-free and store-free, as every test root is.
   (an interval below the gate goes to Clenshaw–Curtis without being counted there), as in the variant.
 - **(e) `QuadSourceIntegral`'s knots,** in `ComputeTargets/tests/`, with the stand-in model pattern or
   `StoreFixtures/`: on a constructed group call, a constructed three-Bessel analytic call whose knots are on the
-  cosine component (`f[0]`) and one whose knots are on the sine component (`f[1]`, with `f[0]` constant), the list
+  J calls' `f[0]` and one whose knots are on the Y calls' `f[1]` (with `f[0]` constant), the list
   the caller passes equals §1.2's readers' (`production_edges`' interior edges; the extended reader's), value for
   value; and an analytic call whose span reaches no near region gets an empty list, not `None`.
-- **(f) The captured integrands** (R2-28, diag5's `h-1e-8-0-33853` #4 and the sine-component call
+- **(f) The captured integrands** (R2-28, diag5's `h-1e-8-0-33853` #4 and the Y call (`f[1]`)
   `d:h-1e-7-2-1577|a18`): captures are pickles on the Mac Studio and cannot be test fixtures, so these are **replays
   in Part B's records**, not unit tests: a script in `docs/levin-phase-floor/08/code/` runs them at the commit from
   hashed copies of their captures, each equal to VKDH5's replay record (§9.3.5's table) and honest against its
@@ -459,7 +459,7 @@ otherwise. Ray-free and store-free, as every test root is.
 - **(v)** the interval solves counted in `num_cc_solves` or the driver's own solve counts: (d) must fail;
 - **(vi)** `QuadSourceIntegral` passing no knots: (e) must fail;
 - **(vii)** `_LEVIN_KNOT_VALUE_MIN_KNOTS` set to 1 (VKDV) and, separately, to 6: (c) must fail each time;
-- **(viii)** `QuadSourceIntegral` reading only `f[0]` on analytic calls (Part A's reader): (e)'s sine-component case
+- **(viii)** `QuadSourceIntegral` reading only `f[0]` on analytic calls (Part A's reader): (e)'s `f[1]` case
   must fail.
 
 **Existing tests are predicted unchanged:** no existing test passes `knots`, so every existing assertion holds at the
@@ -604,8 +604,8 @@ The user: *"Agreed, keep VKDV as replayed"*: the declaration is $D + |K-Q|$, whi
 
 #### 9.2.2 Knots on every analytic component: (b)
 
-Part A's analytic reader reads no knots on 1,760 of the 3,499 analytic calls it replayed: on a three-Bessel call's
-sine component `f[0]` is `lambda x: 0.0`, with no closure, and the knots are in `f[1]`
+Part A's analytic reader reads no knots on 1,760 of the 3,499 analytic calls it replayed: on a three-Bessel Y call
+`f[0]` is `lambda x: 0.0`, with no closure, and the knots are in `f[1]`
 (`[07d-knot-readers-miss-the-three-bessel-sine-component]`). `QuadSourceIntegral` has every component's tables in
 hand. Offered (a), supplying only what Part A's reader read, so that the code is what was replayed, or (b), supplying
 every component's knots, the user: *"I think we want (b)."* So the addendum reads them (§9.2.4 item 1), and §1
@@ -641,7 +641,7 @@ On the Mac Studio, as Part A ran (§2's rules: Ray-free, no lock, A3 v2's scratc
 worktree at this amendment's commit, whose code is 07d's. Records under `var/levin-phase-floor-08/measurement-add/`;
 long steps registered (slug prefix `add-`), launched detached, projected first. **Part A's records are read-only**:
 its harness is copied, changed where marked "prompt 08 addendum".
-1. **The reader.** Part A's analytic reader extended to the sine component (read from `f[1]` where `f[0]` has no
+1. **The reader.** Part A's analytic reader extended to the Y calls' `f[1]` component (read from `f[1]` where `f[0]` has no
    closure), with the knots it reads stated per component. On every analytic call Part A's reader read, the new
    reader's list equals the old one value for value; a difference is a stop. Every one of the 4,294 calls' knot lists
    recorded with its SHA-256.
@@ -731,7 +731,7 @@ and VKDH20 are each closer to the reference, the orchestrator scored them head t
 (`orchestrator_check/stop/chk_h5_h20.out`): VKDH5 closer on 162 calls, VKDH20 on 99, the same value on 162,
 undecided on 70; the loser more than 10× farther on 36 calls for VKDH20 and 5 for VKDH5. The two differ only on
 leaves of 5–19 knots. VKDH20's one advantage is caution: no analytic leaf spans 20 knots, so it never returns $K$ on
-the sine component, where $K$ is unmeasured at leaf level. The user: *"Go with VKDH5"*. §1 and §3 are written for
+the Y calls' `f[1]` leaves, where $K$ is unmeasured at leaf level. The user: *"Go with VKDH5"*. §1 and §3 are written for
 it above.
 
 #### 9.3.3 The census's cost
@@ -761,7 +761,7 @@ is a stop, reported with what would be cut.
 - **X9 — the blind spot under the fix.** §2.2's count re-taken on the census, with the knots `QuadSourceIntegral`
   supplied: every returned trusted Levin leaf that spans one or more knots declares $D + |K - Q|$; it has value kind
   `"knots"` if it spans five or more, and `"quarters"` if it spans 1–4. **Holds** if so. Reported by knot band, kind
-  and $V/\pi$ band, with the sine-component calls apart. A census call given no list (`knots_supplied` false) is
+  and $V/\pi$ band, with the Y calls (`f[1]`) apart. A census call given no list (`knots_supplied` false) is
   listed: none is predicted.
 - **§5, R34 against R33.** Outside `QuadSourceIntegral` nothing moves (no provider changes). Inside it, a row may move
   only if one of its calls has `num_knot_checks` above 0; every other row equals R33's. S3 is scored as written; a row
@@ -780,10 +780,10 @@ record (`measurement-add/out/replays/VKDH5/`) in `float.hex`, counts included:
 |---|---|---|---|---|---|---|---|
 | R2-28 (`c-1e-7-0-13757-5`) | a carrier; scored against its reference | `-0x1.654fbb8b39413p-96` | `0x1.2fe1f1b98b719p-121` | 92 | 12 | yes | 15 / 9 / 488 |
 | `h-1e-8-0-33853` #4 | refs7's worst (4.18 at 07d's code); scored | `-0x1.bdb2b1ad905b4p-81` | `0x1.2670d0ec16d1ep-107` | 43 | 8 | yes | 15 / 11 / 255 |
-| `d:h-1e-7-2-1577\|a18` | sine-component knots (14); one leaf returns $K$, one $Q$; referenced | `0x1.3f74fdfb0edfap-45` | `0x1.4974601cc5487p-81` | 15 | 4 | yes | 2 / 1 / 11 |
+| `d:h-1e-7-2-1577\|a18` | knots on `f[1]` (14); one leaf returns $K$, one $Q$; referenced | `0x1.3f74fdfb0edfap-45` | `0x1.4974601cc5487p-81` | 15 | 4 | yes | 2 / 1 / 11 |
 | `R:a:R2-21` | one leaf re-solved, under five knots, returns $Q$; equal to 07d's at call level | `0x1.2ee37d4214665p-47` | `0x1.27e222c031f6ap-84` | 5 | 3 | yes | 1 / 0 / 4 |
 | `R:a:R2-27` | an empty list; equal to 07d's | `0x1.3d166564682cep-50` | `0x1.e975a4fc38548p-86` | 1 | 0 | yes | 0 / 0 / 0 |
-| `R:a:R2-23` | sine-component knots (3), none inside a trusted Levin leaf; equal to 07d's | `0x1.0ad00b751b38ep-38` | `0x1.d8f1ca6d0c9abp-77` | 1 | 0 | yes | 0 / 0 / 0 |
+| `R:a:R2-23` | knots on `f[1]` (3), none inside a trusted Levin leaf; equal to 07d's | `0x1.0ad00b751b38ep-38` | `0x1.d8f1ca6d0c9abp-77` | 1 | 0 | yes | 0 / 0 / 0 |
 
 Each of these must also make `QuadSourceIntegral`'s list equal the readers' (its SHA-256 in
 `measurement-add/state/knots_lists_add.json`).
@@ -793,7 +793,7 @@ Each of these must also make `QuadSourceIntegral`'s list equal the readers' (its
 Part A″'s `issues.md` proposes two. The user: *"Yes to both; open it for Part C and fold into R2-28"*:
 - **Opened, assigned to Part C:** `[08-addendum-k-unmeasured-on-sine-component-leaves]`. Part A's B-M sample read its
   knots with Part A's reader, so its 238 sampled leaves on the newly knotted analytic calls carry no $K$, and $K$
-  against $Q$ is unmeasured at leaf level on the sine component. VKDH5 returns $K$ on 90 such leaves of the 4,294
+  against $Q$ is unmeasured at leaf level on the Y calls' `f[1]` leaves. VKDH5 returns $K$ on 90 such leaves of the 4,294
   replays; at call level, the 82 referenced calls are honest under every code, and VKDH5 is farther from the
   reference than 07d's code on two (`d:h-1e-*-2-1577|a18`, 0.0023 → 0.0036 and 0.0010 → 0.0023 of the abserr). Part C
   runs the B-M measurement ($K$ and $Q$ against v4 or the 48-point rule) on a stratified sample of these calls'
@@ -828,6 +828,20 @@ test (e) and X8 check lists only on calls Part A″ replayed. The user: *"add th
   **Holds** if every call's lists are equal. A call where they differ is a stop before anything else is scored, as
   X8 is.
 - **X0** projects the census with the check on. Part A″ read 4,294 calls' lists in 7 s.
+
+### 9.5 At Part C's records, 2026-12-08: the name of the component, and the issues
+
+**The name.** `adaptive_levin_sincos` integrates $f_0 \sin\theta + f_1 \cos\theta$. The three-Bessel J calls carry
+their amplitudes on `f[0]`, the $\sin\theta$ component; the Y calls on `f[1]` (with `f[0]` the constant
+`lambda x: 0.0`), the $\cos\theta$ component. Until Part C this prompt called the Y calls' component the "sine
+component" and the J calls' the "cosine component". The user: *"Fix the naming error at the records commit."* The
+prose above is corrected; the issue identifiers `[07d-knot-readers-miss-the-three-bessel-sine-component]` and
+`[08-addendum-k-unmeasured-on-sine-component-leaves]` keep their names, each with a note on the board. Every reader and
+measurement selected the component by index, so nothing computed depends on the name.
+
+**Part C's result and the issues** are on the board (Decisions, **08 Part C**) and in `VERIFICATION.md` §8. The user,
+on the orchestrator's proposed rulings: *"Yes, go ahead with the issue rulings as recommended"*. The header's two
+issues close, with `[08-addendum-k-unmeasured-on-sine-component-leaves]`; four open, none assigned; one narrows.
 
 ## 10. The fact-finding — Part D, on the Mac Studio, after Part C
 

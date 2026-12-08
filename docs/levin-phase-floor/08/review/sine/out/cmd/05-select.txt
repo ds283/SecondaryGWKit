@@ -1,0 +1,17 @@
+$ env PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/select_sine.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:05:43Z
+# ----
+1-4|10-20: population 1,000; first ['1-4|10-20#0000 h-1e-7-1-10824#10', '1-4|10-20#0001 h-1e-8-3-748#14', '1-4|10-20#0002 h-1e-7-1-11203#18']
+1-4|20-60: population 426; first ['1-4|20-60#0000 h-1e-8-1-2208#18', '1-4|20-60#0001 h-1e-7-1-35384#14', '1-4|20-60#0002 h-1e-7-3-563#17']
+1-4|60-1e3: population 7,018; first ['1-4|60-1e3#0000 h-1e-7-1-11037#22', '1-4|60-1e3#0001 h-1e-7-0-33712#20', '1-4|60-1e3#0002 h-1e-7-2-35060#16']
+5-19|10-20: population 1,310; first ['5-19|10-20#0000 h-1e-8-2-1427#22', '5-19|10-20#0001 h-1e-7-0-33570#18', '5-19|10-20#0002 h-1e-7-1-35499#18']
+5-19|20-60: population 1,961; first ['5-19|20-60#0000 h-1e-8-2-36982#18', '5-19|20-60#0001 h-1e-7-0-34048#16', '5-19|20-60#0002 h-1e-8-1-35466#14']
+5-19|60-1e3: population 2,186; first ['5-19|60-1e3#0000 h-1e-8-2-34666#20', '5-19|60-1e3#0001 h-1e-8-1-10901#18', '5-19|60-1e3#0002 h-1e-8-2-21946#22']
+f1 leaves by band: {'1-4|10-20': 1000, '5-19|10-20': 1310, '1-4|20-60': 426, '5-19|20-60': 1961, '1-4|60-1e3': 7018, '5-19|60-1e3': 2186, '1-4|>=1e3': 8135, '5-19|>=1e3': 451}
+not sampled: {'1-4|>=1e3': 8135, '5-19|>=1e3': 451}
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/sample_sine_order.json sha256 395cb4c4f767faadb112e1802ec5e7ef91ef7f7b5b27023143a98d35f077c445
+# ----
+# end 2026-12-04T10:10:31Z
+# exit 0

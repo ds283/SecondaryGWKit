@@ -1,0 +1,5 @@
+2026-12-07T10:11:50Z elapsed 2520 s; running leaves-b1-0 for 1839 s (projected 8002 s); commands done 22/42; projected finish P 13417 s (summed projection 82237 s)
+2026-12-07T10:21:50Z elapsed 3120 s; running leaves-b1-0 for 2439 s (projected 8002 s); commands done 22/42; projected finish P 13417 s (summed projection 82237 s)
+2026-12-07T10:31:50Z elapsed 3720 s; running leaves-b1-0 for 3039 s (projected 8002 s); commands done 22/42; projected finish P 13417 s (summed projection 82237 s)
+2026-12-07T10:41:50Z elapsed 4321 s; running leaves-b1-3 for 3639 s (projected 8002 s); commands done 26/42; projected finish P 10509 s (summed projection 82237 s)
+2026-12-07T11:13:51Z elapsed 6241 s; running leaves-b2-0 for 1837 s (projected 4664 s); commands done 31/42; projected finish P 8191 s (summed projection 82237 s)

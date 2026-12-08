@@ -1,0 +1,43 @@
+# levin-phase-floor 08 Part C, orchestrator's review: files kept on the Mac Studio, not copied back to git.
+# Directory: /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/ (Mac Studio). Written 2026-12-08T20:48:02Z.
+# review/sine/ and review/refs8/ have their own KEPT_ON_MAC_STUDIO.txt and are not listed here.
+# Why each stays:
+#  - final/extract_08.jsonl, final/index08.json: my compact extract and byte index of 08's census checkpoint (8817b441...,
+#    which stays here); regenerable by final/scripts/{build_index,extract}.py; useless without the checkpoint. Readers'
+#    outputs that are copied back (final/*.out, final/sha256.txt) record the extract's SHA-256.
+#  - stop1/svd_r33_r34.json: tools.store_value_diff R33 R34 --json (41 MB); its reading is in stop1/outside_qsi.txt,
+#    stop1/qsi_compare.txt and stop1/notes.md.
+#  - checks/extra_{before,stop2,stop3,final}.sha256: hash listings of 61,913 protected files, byte-identical to one
+#    another (SHA-256 67089a25...); the summaries and check files that are copied back record the result.
+#  - stop2/{h1,h2,parent}/ worker outputs (pickles among them), stop2/ck07d_lines.jsonl (07d census checkpoint lines,
+#    grepped read-only) and stop2/k0h_34019.jsonl (the census agent's K0-at-h record of h-1e-8-0-34019): raw re-run
+#    records and inputs; stop2/compare_stop2.txt (copied back) records the comparison and these inputs' SHA-256.
+# sha256  bytes  path
+234c0b4ed72ae54e1dd4f1286a3e87c8be2fc01b15bad04f67bec88328de6597  531107706  final/extract_08.jsonl
+ba52b5dd4607ce943b65e19913ae6fd96bd112c870ffa93cd833135097c269bc  1942229  final/index08.json
+73bf2e08a2981e18dfcaa9024566eb8e0c8e8c51927cbe7f4bd574793578b21c  41116663  stop1/svd_r33_r34.json
+67089a25d30807a6c6641587c7d920fd2ecd256056d969fdc3f062dccbe2d730  11869127  checks/extra_before.sha256
+67089a25d30807a6c6641587c7d920fd2ecd256056d969fdc3f062dccbe2d730  11869127  checks/extra_stop2.sha256
+67089a25d30807a6c6641587c7d920fd2ecd256056d969fdc3f062dccbe2d730  11869127  checks/extra_stop3.sha256
+67089a25d30807a6c6641587c7d920fd2ecd256056d969fdc3f062dccbe2d730  11869127  checks/extra_final.sha256
+b9b165e93cd65ef3a7a05d501d4dcd8f9e79956da0839580419b966a22a6b89a  759228  stop2/ck07d_lines.jsonl
+45b4caf3f84feaf193098e7768bf0604aa3f34dd43c0b654006516349babaf9c  270548  stop2/k0h_34019.jsonl
+526783780b9477eb7928db3311e6e01bb6c1b4cdfbbc3073f3c0644b6e097cfd  297425  stop2/h1/tree-1e-8-k0_101/emit.jsonl
+ad71c686c80e3cc4405e195994cd749a868b57f7b169312ac13ddc6fec465281  550343  stop2/h1/tree-1e-8-k0_101/regions_tree-1e-8-k0_101.pkl
+9adc3a197772fc9332ce18e6c4afb5f4c878400a997491a241f47b5aa2945080  794  stop2/h1/tree-1e-8-k0_101/spec.json
+7b2b3ea12ac4a16813f6d2f0030f60522fcb5de51c6786281cea302e7e4a5af5  9500  stop2/h1/tree-1e-8-k0_101/worker.log
+07f633fc07ab1ea6d0523fdc190df4bd98ce9d5c35ca70539bd8e230a7f3e8e5  270688  stop2/h1/units.jsonl
+07686387927450a4f5b869bb806c00599e711cf2bccd218de94cadd8c8fb592e  297424  stop2/h2/tree-1e-8-k0_101/emit.jsonl
+b712e3bb59c8a29cdea45426a8cefbea8a7474403c0c6b34e103374911f705cf  550343  stop2/h2/tree-1e-8-k0_101/regions_tree-1e-8-k0_101.pkl
+571711df3830c8e835bc84cce55b9fdb3339a80763cda11314a561d668732373  794  stop2/h2/tree-1e-8-k0_101/spec.json
+3559403857af53dbc64360032eefcbc572b871b5cbd5f8332497bf3d9b89425f  9500  stop2/h2/tree-1e-8-k0_101/worker.log
+8a243fe45800669e62c06306f98880c266971bb1f8aadc558e0005c835db953c  270684  stop2/h2/units.jsonl
+27cce1a17fa684ad490c3f8522279f7c1243aeb377888c63f6af48f2737340f6  317900  stop2/parent/parent-1e-7-k1_102/emit.jsonl
+a54c83b07e13f4d2410421949c7d493e38925343dcfa60899bffde39776d4ab2  803475  stop2/parent/parent-1e-7-k1_102/regions_parent-1e-7-k1_102.pkl
+942e62477f598a4f37330c449a6ecd28ac0699da6058ac688f39c3935bb459b3  1264  stop2/parent/parent-1e-7-k1_102/spec.json
+87a2b00359918a3f8a4602af935c713abbefa61e4f678470c338c6f33c6bb3e5  11007  stop2/parent/parent-1e-7-k1_102/worker.log
+563b72b902e4a9c15a62aedded7c10560800dc750cc0088aa61d31c74cb3fc93  302196  stop2/parent/parent-1e-8-k3_1/emit.jsonl
+3204df3bc39ba4cce7b7d31aeaad816ecabeb01a9d6269b8ee4fe4909e1056b0  627080  stop2/parent/parent-1e-8-k3_1/regions_parent-1e-8-k3_1.pkl
+7e30d516c2295c7056cf3ba1da2c99a4834aeaf91da9618e4740da329b000e40  1258  stop2/parent/parent-1e-8-k3_1/spec.json
+718140eec9dfe6ca3fa901137a55f6c2c6a939f14c4ecda107054f76e8768d80  10988  stop2/parent/parent-1e-8-k3_1/worker.log
+bfe9765fc86ebe55f47075ccc7728203792ae205d2091a87e61820ca96347edb  564109  stop2/parent/units.jsonl

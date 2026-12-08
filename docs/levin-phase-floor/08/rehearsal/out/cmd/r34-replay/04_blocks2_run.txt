@@ -1,0 +1,19 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/capture/replay08_r34.py run /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/blocks2_spec.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T14:55:14Z
+# ----
+2026-12-02T14:55:14Z # prompt 08 r34: run blocks2
+2026-12-02T14:55:14Z # written 2026-12-02T14:55:14Z on mps026298.phys.susx.ac.uk
+2026-12-02T14:55:14Z # script replay08_r34.py sha256 33f765c018837cf13bd3e4ef96af0a7d8ed19e1b747c0d7842000c91c54d85c0
+2026-12-02T14:55:14Z # tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+2026-12-02T14:55:14Z # main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+2026-12-02T14:55:14Z # input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/blocks2_spec.json sha256 2a5cded0f1ca20aefa0e82d352875cddce72fd178994c2952654d89e04f0c1fe
+2026-12-02T14:55:14Z 1 workers, 2 units, at most 6 at once
+2026-12-02T14:55:14Z start blocks2-h (h, 2 units): pid 7819
+2026-12-02T14:56:21Z end blocks2-h: rc 0 after 66.5 s
+2026-12-02T14:56:22Z done in 67.6 s; return codes {0: 1}
+# ----
+# end 2026-12-02T14:56:22Z
+# exit 0

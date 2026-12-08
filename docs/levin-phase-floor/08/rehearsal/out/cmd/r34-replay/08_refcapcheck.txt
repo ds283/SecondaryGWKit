@@ -1,0 +1,24 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/capture/replay08_r34.py refcapcheck /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/refcap.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T14:57:49Z
+# ----
+# prompt 08 r34: the captures of the group records of interest, checked against R34
+# written 2026-12-02T14:57:50Z on mps026298.phys.susx.ac.uk
+# script replay08_r34.py sha256 33f765c018837cf13bd3e4ef96af0a7d8ed19e1b747c0d7842000c91c54d85c0
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json sha256 fa554216f1869d7575bc079fa6b16d2036310e37fb66c84f1b0f3594209d6161
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-0/emit.jsonl sha256 2b2651f5b159553007bd390ae6d970031192bbd79ccc852d7ca6d3f29fae011f
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-1/emit.jsonl sha256 df7bcf1bf8bca8cb89c1f730373025065b45dbdf85e75bfcf735202436601736
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-2/emit.jsonl sha256 47cc48c1f191ea433c5354470722b19732b9c4f8da5a032da7d1912d63af11e2
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-3/emit.jsonl sha256 bb92e1062b0fea045353dfdbd865d43ae689b9e159574c2d06f771286bcc85e5
+[316227.7660168379, 100000.0, 316227.7660168379, 755.6870974333904] WKB_Levin.subintervals[2].groups[3] G-q-r: REPRODUCES R34's record; value 0x1.8388e7b54f3d0p-80 abserr 0x1.e64e8e1a95521p-104 regions 54 converged True; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 0}; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/ref-G-q-r-h-0-20804-6.pkl
+[1000000.0, 316227.7660168379, 1000000.0, 755.6870974333904] WKB_Levin.subintervals[2].groups[3] G-q-r: REPRODUCES R34's record; value 0x1.aaae42ee92ba0p-86 abserr 0x1.779459409853fp-110 regions 70 converged True; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 2}; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/ref-G-q-r-h-1-10213-6.pkl
+[1000000.0, 316227.7660168379, 1000000.0, 1313.8415928578513] WKB_Levin.subintervals[2].groups[1] G+q-r: REPRODUCES R34's record; value 0x1.46bc18bf1a5acp-85 abserr 0x1.a9a4e15ea05c6p-109 regions 56 converged True; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 2}; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/ref-G+q-r-h-1-20505-4.pkl
+[1000000.0, 316227.7660168379, 1000000.0, 760071.5863905636] WKB_Levin.subintervals[2].groups[1] G+q-r: REPRODUCES R34's record; value 0x1.8666bebacf04cp-85 abserr 0x1.7151ee79c1354p-109 regions 28 converged True; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 1}; pickle /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/ref-G+q-r-h-1-167-4.pkl
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/refcap.json sha256 b3bb1f2c990c5759032e1495da949a8a6a95a1e594feb2517bc3647b527252de; all reproduce: True
+# ----
+# end 2026-12-02T14:57:51Z
+# exit 0

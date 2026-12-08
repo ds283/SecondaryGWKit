@@ -1,0 +1,14 @@
+$ sh -c ls\ -la\ state/predictions.md\;\ shasum\ -a\ 256\ state/predictions.md\;\ stat\ -f\ \"%Sm\"\ -t\ \"%Y-%m-%dT%H:%M:%S\"\ state/predictions.md\;\ date\ -u\ +%Y-%m-%dT%H:%M:%SZ
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T16:02:55Z
+# ----
+-r--r--r-- 1 ds283 staff 22705 Dec  2 16:02 state/predictions.md
+aea9129059cfc61c42ab27561c6f8f40082be33eca073ade62efe7f1351e7850  state/predictions.md
+stat: cannot read file system information for '%Sm': No such file or directory
+stat: cannot read file system information for '%Y-%m-%dT%H:%M:%S': No such file or directory
+state/predictions.md 10000110000001a ? 1a 4096 4096 242837545 22416983 22416983 903221161 896679320
+2026-12-02T16:02:55Z
+# ----
+# end 2026-12-02T16:02:55Z
+# exit 0

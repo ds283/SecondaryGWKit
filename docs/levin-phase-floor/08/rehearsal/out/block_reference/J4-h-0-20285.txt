@@ -1,0 +1,63 @@
+{
+ "header": {
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/block_reference_r30.py",
+  "script_sha256": "f5ec87734aea07753d11186a02771afbc04d371b0db6db0fb0e9ac0356047c74",
+  "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/J4-h-0-20285.pkl",
+  "pickle_sha256": "dac395e69aaadadf83a04f79daf94140bd9ebc36bc5d5da3d38e7bf7314f9f09",
+  "tree": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+  "tree_head": "2fe8c438e754b73642c482762c6b0c369f0c2a59",
+  "tree_status_short": "",
+  "levin_quadrature_sha256": "b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194",
+  "host": "mps026298.phys.susx.ac.uk",
+  "written": "2026-12-02T15:00:14Z"
+ },
+ "unit": "h-1e-7-0-20285",
+ "notify_label": "analytic J4",
+ "x_span": [
+  "-0x1.67024facbe2cdp+3",
+  "-0x1.fd8529ab2fd96p+2"
+ ],
+ "kw": {
+  "atol": "0x1.9f623d5a8a733p-107",
+  "rtol": "0x1.ad7f29abcaf48p-24",
+  "chebyshev_order": 24,
+  "knots": [
+   -10.769126840726894,
+   -10.319221548934621,
+   -9.869316257142346,
+   -9.419410965350071,
+   -8.969505673557798,
+   -8.519600381765523,
+   -8.069695089973248
+  ],
+  "notify_label": "analytic J4"
+ },
+ "capture_record": {
+  "value": "-0x1.9017c8e4681e6p-30",
+  "abserr": "0x1.64a597d1dd4e0p-66",
+  "num_regions": 6,
+  "converged": true,
+  "max_depth": 1
+ },
+ "replay": {
+  "value": "-0x1.9017c8e4681e6p-30",
+  "abserr": "0x1.64a597d1dd4e0p-66",
+  "num_regions": 6,
+  "converged": true,
+  "phase_limited": true,
+  "seconds": 1.4670259952545166,
+  "stationary_points": 1,
+  "num_guarded_regions": 0,
+  "location_skipped_phases": [],
+  "points": [
+   {
+    "x": "-0x1.523259af83ecdp+3",
+    "kind": "root",
+    "found_as": "root",
+    "phase": 0
+   }
+  ]
+ },
+ "replay_reproduces_capture": true,
+ "ray_initialized": false
+}

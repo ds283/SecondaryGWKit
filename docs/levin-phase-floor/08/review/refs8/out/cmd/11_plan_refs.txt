@@ -1,0 +1,10 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/plan_refs_refs8.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:31:13Z
+# ----
+160 commands over 54 integrands; projected job wall 24089 s; three at a time x1.2: 2.68 h; backstop 14400 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/plan_refs.json f8abd3494c4d058ea65060daa542e820f1a57e265416f3c6f8ebbf17f2c91a6c
+# ----
+# end 2026-12-04T10:31:16Z
+# exit 0

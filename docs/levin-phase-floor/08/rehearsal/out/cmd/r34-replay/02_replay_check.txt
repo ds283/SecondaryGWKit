@@ -1,0 +1,98 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/capture/replay08_r34.py check /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/replay /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/replay_calls.csv
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T14:55:10Z
+# ----
+# prompt 08 r34: the replay checked against R34, record by record
+# written 2026-12-02T14:55:11Z on mps026298.phys.susx.ac.uk
+# script replay08_r34.py sha256 33f765c018837cf13bd3e4ef96af0a7d8ed19e1b747c0d7842000c91c54d85c0
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json sha256 fa554216f1869d7575bc079fa6b16d2036310e37fb66c84f1b0f3594209d6161
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-0/emit.jsonl sha256 e4e44aae66fc26468cf86901c7f23644609c5f0ef2ff8821107570a70978e192
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-1/emit.jsonl sha256 2c61b5300512c1fc7e472b936ef62ee41d1694ad5aeab51ff30165f75b2645ec
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-2/emit.jsonl sha256 ac8e92fa0fa3de37ed924722692b80846d7d9f2a8a063600ea3a51a9a79b5a19
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-3/emit.jsonl sha256 d25ba80305ab8e188774f8070d3eba0f98ebacbed9a66d19348485fb4babe208
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-4/emit.jsonl sha256 aa7e8aa7e4fb8f6ab575d44f5bf5ac25ffd4475d9ecc2facbe82fe52a7ac5263
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/replay/replay-h-5/emit.jsonl sha256 52276f8ac9693aaddb1d4c602bdc5684a209be6275ebbb3b72649eed97ff111c
+records checked 13177; reproduce bit for bit 13177; not 0
+workers' ray_initialized at exit: {'False': 864}
+route_07a over 13177 replayed calls (solve caller || class: solves):
+  <called from _check_leaf> || LU differs | not returned: 3
+  <called from _check_leaf> || same | not returned: 1341035
+  Levin left-comparison region || LU differs | not returned: 262
+  Levin left-comparison region || LU differs | returned: 133
+  Levin left-comparison region || route differs | not returned: 8
+  Levin left-comparison region || route differs | returned: 212
+  Levin left-comparison region || same | not returned: 21011
+  Levin left-comparison region || same | returned: 6965
+  Levin right-comparison region || LU differs | not returned: 35
+  Levin right-comparison region || LU differs | returned: 76
+  Levin right-comparison region || route differs | not returned: 11
+  Levin right-comparison region || route differs | returned: 39
+  Levin right-comparison region || same | not returned: 23494
+  Levin right-comparison region || same | returned: 4936
+  Levin subregion || LU differs | not returned: 49
+  Levin subregion || LU differs | returned: 46
+  Levin subregion || route differs | not returned: 373
+  Levin subregion || route differs | returned: 62
+  Levin subregion || same | not returned: 10460
+  Levin subregion || same | returned: 2185
+  left half of fallback region || route differs | not returned: 371
+  left half of fallback region || same | not returned: 17979
+  left half of fallback region || same | returned: 5015
+  right half of fallback region || route differs | not returned: 3
+  right half of fallback region || route differs | returned: 3
+  right half of fallback region || same | not returned: 16407
+  right half of fallback region || same | returned: 6952
+  stationary-point window piece || same | not returned: 268
+  stationary-point window piece || same | returned: 867
+  trust check: a quarter || LU differs | not returned: 357
+  trust check: a quarter || LU differs | returned: 165
+  trust check: a quarter || route differs | not returned: 355
+  trust check: a quarter || route differs | returned: 160
+  trust check: a quarter || same | not returned: 1181589
+  trust check: a quarter || same | returned: 156122
+refusals over the replayed calls ({'group': 3105, 'other': 10072}): {('group', 'calls acted'): 1123, ('group', 'calls with an edge refusal'): 0, ('group', 'edge'): 0, ('group', 'range'): 1781, ('other', 'calls acted'): 8039, ('other', 'calls with an edge refusal'): 0, ('other', 'edge'): 0, ('other', 'range'): 20431}
+chase stops over the replayed calls: {('group', 'calls with a chase stop'): 393, ('group', 'calls with a rate-rule refusal'): 1123, ('group', 'num_chase_noise_bisections'): 4659, ('group', 'num_chase_stopped_leaves'): 8124, ('group', 'num_chase_stops'): 409, ('other', 'calls with a chase stop'): 763, ('other', 'calls with a rate-rule refusal'): 8039, ('other', 'num_chase_noise_bisections'): 24513, ('other', 'num_chase_stopped_leaves'): 5115, ('other', 'num_chase_stops'): 765}
+Clenshaw-Curtis counts over the replayed calls: {('group', 'calls'): 3105, ('group', 'calls resampled'): 0, ('group', 'calls with a CC solve'): 3093, ('group', 'calls with a gate route change'): 2832, ('group', 'calls with the noise term set'): 3087, ('group', 'num_cc_gate_route_changes'): 89514, ('group', 'num_cc_noise_set'): 515390, ('group', 'num_cc_resampled'): 0, ('group', 'num_cc_solves'): 570990, ('other', 'calls'): 10072, ('other', 'calls resampled'): 0, ('other', 'calls with a CC solve'): 9808, ('other', 'calls with a gate route change'): 8040, ('other', 'calls with the noise term set'): 3282, ('other', 'num_cc_gate_route_changes'): 13149, ('other', 'num_cc_noise_set'): 4256, ('other', 'num_cc_resampled'): 0, ('other', 'num_cc_solves'): 78415}
+knot counts over the replayed calls: {('group', 'calls'): 3105, ('group', 'calls given an empty list'): 0, ('group', 'calls returning K'): 2081, ('group', 'calls with a knot check'): 2081, ('group', 'knots_supplied True'): 3105, ('group', 'num_knot_checks'): 60882, ('group', 'num_knot_solves'): 1329496, ('group', 'num_knot_values'): 47567, ('other', 'calls'): 10072, ('other', 'calls given an empty list'): 5360, ('other', 'calls returning K'): 763, ('other', 'calls with a knot check'): 1713, ('other', 'knots_supplied True'): 10072, ('other', 'num_knot_checks'): 2005, ('other', 'num_knot_solves'): 11542, ('other', 'num_knot_values'): 832}
+calls given no knots (knots_supplied not true): 0; calls given knots with a reversed span: 0
+records matched by more than one call of their name (analytic blocks only are accepted so): 0; of them group records: 0
+the records of interest: 4; reproduced 4
+  [316227.7660168379, 100000.0, 316227.7660168379, 755.6870974333904] WKB_Levin.subintervals[2].groups[3] G-q-r: reproduces True; call index 6; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 0}; chase {'num_chase_stops': 0, 'num_chase_stopped_leaves': 0, 'num_chase_noise_bisections': 0}; cc {'num_cc_solves': 123, 'num_cc_gate_route_changes': 28, 'num_cc_noise_set': 118, 'num_cc_resampled': 0}; knots {'num_knot_checks': 41, 'num_knot_values': 35, 'num_knot_solves': 1178, 'knots_supplied': True, 'knots_len': 1269, 'span_reversed': False}
+  [1000000.0, 316227.7660168379, 1000000.0, 755.6870974333904] WKB_Levin.subintervals[2].groups[3] G-q-r: reproduces True; call index 6; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 2}; chase {'num_chase_stops': 0, 'num_chase_stopped_leaves': 0, 'num_chase_noise_bisections': 5}; cc {'num_cc_solves': 278, 'num_cc_gate_route_changes': 70, 'num_cc_noise_set': 259, 'num_cc_resampled': 0}; knots {'num_knot_checks': 48, 'num_knot_values': 39, 'num_knot_solves': 1548, 'knots_supplied': True, 'knots_len': 1369, 'span_reversed': False}
+  [1000000.0, 316227.7660168379, 1000000.0, 1313.8415928578513] WKB_Levin.subintervals[2].groups[1] G+q-r: reproduces True; call index 4; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 2}; chase {'num_chase_stops': 0, 'num_chase_stopped_leaves': 0, 'num_chase_noise_bisections': 5}; cc {'num_cc_solves': 152, 'num_cc_gate_route_changes': 22, 'num_cc_noise_set': 139, 'num_cc_resampled': 0}; knots {'num_knot_checks': 37, 'num_knot_values': 35, 'num_knot_solves': 1054, 'knots_supplied': True, 'knots_len': 1321, 'span_reversed': False}
+  [1000000.0, 316227.7660168379, 1000000.0, 760071.5863905636] WKB_Levin.subintervals[2].groups[1] G+q-r: reproduces True; call index 4; refusals {'num_edge_rule_refusals': 0, 'num_range_rule_refusals': 1}; chase {'num_chase_stops': 1, 'num_chase_stopped_leaves': 9, 'num_chase_noise_bisections': 6}; cc {'num_cc_solves': 80, 'num_cc_gate_route_changes': 15, 'num_cc_noise_set': 74, 'num_cc_resampled': 0}; knots {'num_knot_checks': 19, 'num_knot_values': 18, 'num_knot_solves': 833, 'knots_supplied': True, 'knots_len': 769, 'span_reversed': False}
+calls with a phase skipped (location_skipped_phases non-empty) in the replayed rows: 26
+  [100000.0, 100000.0, 100000.0, 1329131612.3012946] 291e+09, z in (1.7126e+09, 1.3291e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 1329131612.3012946] 3291e+09, z in (5.421e+09, 1.3291e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 1752542211.3413053] 7525e+09, z in (5.421e+09, 1.7525e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 2310835265.753073] 3108e+09, z in (5.421e+09, 2.3108e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 3046979177.3866296] 3.047e+09, z in (5.421e+09, 3.047e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 4017630440.8276954] 0176e+09, z in (5.421e+09, 4.0176e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 316227.7660168379, 316227.7660168379, 5297494147.272005] 2975e+09, z in (5.421e+09, 5.2975e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 1329131612.3012946] 291e+09, z in (1.7159e+10, 1.3291e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 1752542211.3413053] 525e+09, z in (1.7159e+10, 1.7525e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 2310835265.753073] 108e+09, z in (1.7159e+10, 2.3108e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 3046979177.3866296] .047e+09, z in (1.7159e+10, 3.047e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 4017630440.8276954] 176e+09, z in (1.7159e+10, 4.0176e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 5297494147.272005] 975e+09, z in (1.7159e+10, 5.2975e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 6985073578.494601] 851e+09, z in (1.7159e+10, 6.9851e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 9210251401.997091] 103e+09, z in (1.7159e+10, 9.2103e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 12144285945.556408] 144e+10, z in (1.7159e+10, 1.2144e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [100000.0, 1000000.0, 1000000.0, 13627426843.66573] 627e+10, z in (1.7159e+10, 1.3627e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 316227.7660168379, 316227.7660168379, 4017630440.8276954] 0176e+09, z in (5.421e+09, 4.3052e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 316227.7660168379, 316227.7660168379, 5297494147.272005] 2975e+09, z in (5.421e+09, 5.2975e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 4017630440.8276954] 176e+09, z in (1.7159e+10, 4.3052e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 5297494147.272005] 975e+09, z in (1.7159e+10, 5.2975e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 6985073578.494601] 851e+09, z in (1.7159e+10, 6.9851e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 9210251401.997091] 103e+09, z in (1.7159e+10, 9.2103e+09), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 12144285945.556408] 144e+10, z in (1.7159e+10, 1.2144e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [316227.7660168379, 1000000.0, 1000000.0, 13627426843.66573] 627e+10, z in (1.7159e+10, 1.3627e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+  [1000000.0, 1000000.0, 1000000.0, 13627426843.66573] 627e+10, z in (1.7159e+10, 1.3627e+10), regime qr, group q-r: skipped [{'phase': 0, 'variation': None, 'reason': 'zero_rate'}]; points 0, guarded 0
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/replay_calls.csv sha256 04a369b366b0d75571f9f29e9ad8dccfddd5d5fff5c5c661a33c58e09bd2a664 (13177 lines) and /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/replay_calls.checks.json sha256 87bf61e9e9584e844e7ee45ac8262f1953de71a41d12fb40239a2127e42bf602
+# ----
+# end 2026-12-02T14:55:12Z
+# exit 0

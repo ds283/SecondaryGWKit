@@ -1,0 +1,16 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/tables_sine.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T11:21:56Z
+# ----
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/tables_sine.py", line 500, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/tables_sine.py", line 98, in main
+    n_unit_calls = sum(len(u.get("calls", [])) for u in units) if units and isinstance(units[0], dict) else None
+                                                                                       ~~~~~^^^
+KeyError: 0
+# ----
+# end 2026-12-07T11:21:57Z
+# exit 1

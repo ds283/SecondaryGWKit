@@ -1,0 +1,50 @@
+$ /bin/bash /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/check_launch_refs8.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:31:31Z
+# ----
+## registry
+   RUN                                                        STATE      PROGRESS      AGE  PURPOSE · STAGE
+   levin-phase-floor-08-refs8-20261204T103124                 running       0/160       8s  levin-phase-floor prompt 08, Part C review, refs8 (the orchestrator's step 5, on the user's word at stop 3),
+{
+  "exit_code": null,
+  "heartbeat": "2026-12-04T10:31:24+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 74876,
+  "stage": "r8-h-1e-8-3-35036-g1-fccsplit started",
+  "state": "running",
+  "units_done": 0,
+  "units_total": 160
+}
+
+## stderr.log bytes: 0
+## processes (pid ppid etime command)
+74871     1       00:07 sh -c /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/run_refs8.py --run-dir /Users/ds283/Documents/Cod
+74876 74871       00:07 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/run_refs8.
+74880 74876       00:07 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/one_readin
+74881 74876       00:07 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/one_readin
+74882 74876       00:07 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/leafref_re
+## worker processes of the readings: 9
+## cmd dir
+r8-h-1e-8-1-2263-g6-qawo-r1.txt
+r8-h-1e-8-2-34702-g5-qawo-r2.txt
+r8-h-1e-8-3-35036-g1-fccsplit.txt
+-- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/cmd/refs8/r8-h-1e-8-1-2263-g6-qawo-r1.txt
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:31:24Z
+# ----
+-- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/cmd/refs8/r8-h-1e-8-2-34702-g5-qawo-r2.txt
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:31:24Z
+# ----
+-- /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/cmd/refs8/r8-h-1e-8-3-35036-g1-fccsplit.txt
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:31:24Z
+# ----
+## worktree status --short --ignored: []
+# ----
+# end 2026-12-04T10:31:32Z
+# exit 0

@@ -1,0 +1,24 @@
+$ /bin/bash /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/diffs_refs8.sh
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T00:50:14Z
+# ----
+prov: diff rc 1 (4 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/prov.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/prov.py
+refs_common: diff rc 1 (4 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/refs_common.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/refs_common.py
+x1_capture: diff rc 1 (17 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/from_07d_refs7/x1_capture_refs7.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/x1_capture_refs8.py
+run: diff rc 1 (12 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/from_08_measurement/run_08.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/run_refs8.py
+launch: diff rc 1 (17 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/from_08_measurement/launch_08.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/launch_refs8.py
+refs_inputs: diff rc 1 (19 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/from_07d_refs7/refs_inputs_refs7.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/refs_inputs_refs8.py
+refs_feats: diff rc 1 (11 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/from_07d_refs7/refs_feats_refs7.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/refs_feats_refs8.py
+leafref: diff rc 1 (15 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/from_07d_refs7/leafref_refs7.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/leafref_refs8.py
+refs_projection: diff rc 1 (19 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/from_07d_refs7/refs_projection_refs7.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/refs_projection_refs8.py
+plan_refs: diff rc 1 (42 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/from_07d_refs7/plan_refs_refs7.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/plan_refs_refs8.py
+score: diff rc 1 (278 lines) /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/from_07d_refs7/score_refs7.py -> /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/score_refs8.py
+## the copied harness against 08's census harness, every file (only prov.py and refs_common.py may differ):
+Files /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/prov.py and /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/prov.py differ
+Files /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/refs_common.py and /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/refs_common.py differ
+# diff -rq rc (1 expected)
+one_reading_07d.py == refs7's
+# ----
+# end 2026-12-07T00:50:14Z
+# exit 0

@@ -1,0 +1,27 @@
+$ bash -c date\ -u\;\ pgrep\ -P\ 68796\ -l\;\ ps\ -o\ pid\,ppid\,etime\,command\ -p\ \$\(pgrep\ -P\ 68796\)\ \|\ cut\ -c1-140\;\ ls\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949\;\ cat\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/heartbeat\*\ 2\>/dev/null\ \|\ tail\ -3\;\ wc\ -c\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/stderr\*\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/stdout\*\ 2\>/dev/null\;\ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python\ -B\ -m\ runregistrykit\ list\ \|\ grep\ sine-run\ \|\ cut\ -c1-220\;\ ls\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/cmd/sine-run/\ 2\>/dev/null\ \|\ head\;\ uptime
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T09:29:55Z
+# ----
+Mon Dec  7 09:29:55 UTC 2026
+68800 Python
+  PID  PPID ELAPSED COMMAND
+68800 68796   00:05 /opt/local/Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B /Users/ds283/
+manifest.json
+status.json
+stderr.log
+stdout.log
+0 /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/stderr.log
+0 /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-sine-run-20261207T092949/stdout.log
+0 total
+   levin-phase-floor-08-sine-run-20261207T092949              running        0/42       7s  levin-phase-floor prompt 08 Part C, the f[1] (Y-call; the prompt's 'sine component') leaf measurement [08-addendum-k-unmeasured-
+capture-cap_1e-7_0_101.txt
+capture-cap_1e-7_0_202.txt
+capture-cap_1e-7_1_102.txt
+capture-cap_1e-7_1_301.txt
+capture-cap_1e-7_2_2.txt
+capture-cap_1e-7_2_302.txt
+ 9:29  up 13 days, 23:15, 1 user, load averages: 14.61 17.00 10.44
+# ----
+# end 2026-12-07T09:29:56Z
+# exit 0

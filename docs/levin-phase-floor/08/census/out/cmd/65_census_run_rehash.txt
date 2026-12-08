@@ -1,0 +1,9 @@
+$ bash -c cd\ /Users/ds283/Documents/Code/SecondaryGWKit/var/runs\ \&\&\ find\ levin-phase-floor-08-census-20261202T184219\ -type\ f\ \|\ LC_ALL=C\ sort\ \|\ while\ read\ f\;\ do\ echo\ \"\$\(shasum\ -a\ 256\ \"\$f\"\ \|\ cut\ -c1-64\)\ \ \$\(stat\ -c\ %s\ \"\$f\"\)\ \ \$f\"\;\ done\ \|\ diff\ -\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/out/census_run_files.sha256\ \&\&\ echo\ \"census\ run\ directory\ unchanged\ since\ 09:33Z\ \(150\ files\)\"
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:52:37Z
+# ----
+census run directory unchanged since 09:33Z (150 files)
+# ----
+# end 2026-12-04T09:53:25Z
+# exit 0

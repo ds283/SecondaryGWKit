@@ -1,0 +1,1157 @@
+{
+"name": "cap_1e-7_2:302",
+"units": [
+{
+"uid": "h-1e-7-2-1313",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1313,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-1346",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1346,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-1351",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1351,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-13630",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 13630,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-1381",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1381,
+"capture": [
+16,
+22
+]
+},
+{
+"uid": "h-1e-7-2-1397",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1397,
+"capture": [
+18,
+20
+]
+},
+{
+"uid": "h-1e-7-2-1398",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1398,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-1435",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1435,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-14403",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 14403,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-14410",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 14410,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-1458",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1458,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-1462",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1462,
+"capture": [
+16,
+18
+]
+},
+{
+"uid": "h-1e-7-2-1486",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1486,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-1492",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1492,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-1496",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1496,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-1508",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1508,
+"capture": [
+16,
+18
+]
+},
+{
+"uid": "h-1e-7-2-1512",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1512,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-1534",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1534,
+"capture": [
+16,
+20
+]
+},
+{
+"uid": "h-1e-7-2-1569",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1569,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-1576",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1576,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-1586",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1586,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-1603",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1603,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-1607",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1607,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-1615",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1615,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-1620",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1620,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-1631",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1631,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-1635",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1635,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-1648",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1648,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-1658",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1658,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-1661",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1661,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-1662",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1662,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-1693",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1693,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-1724",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 1724,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-2080",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 2080,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21457",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21457,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-21461",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21461,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-21464",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21464,
+"capture": [
+18,
+20,
+22
+]
+},
+{
+"uid": "h-1e-7-2-21478",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21478,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21486",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21486,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-21487",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21487,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21524",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21524,
+"capture": [
+16,
+18,
+20
+]
+},
+{
+"uid": "h-1e-7-2-21530",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21530,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21538",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21538,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-21544",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21544,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21547",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21547,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-21563",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21563,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21572",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21572,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21574",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21574,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-21576",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21576,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-21578",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21578,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-21581",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21581,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-21591",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21591,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-21610",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21610,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-21626",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21626,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-21644",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21644,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-21657",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21657,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21665",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21665,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21685",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21685,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21692",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21692,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-21694",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21694,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21700",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21700,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-21703",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21703,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21719",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21719,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21721",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21721,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-21742",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21742,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21753",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21753,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21756",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21756,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-21767",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21767,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-21770",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21770,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-21771",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21771,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21817",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21817,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21828",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21828,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-21830",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21830,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-21850",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21850,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21852",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21852,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21860",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21860,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21872",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21872,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21891",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21891,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21893",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21893,
+"capture": [
+14,
+18
+]
+},
+{
+"uid": "h-1e-7-2-21914",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21914,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-21916",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21916,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-21917",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21917,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-21935",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21935,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-21936",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21936,
+"capture": [
+16,
+22
+]
+},
+{
+"uid": "h-1e-7-2-21939",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21939,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-21951",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21951,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-2196",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 2196,
+"capture": [
+16,
+18
+]
+},
+{
+"uid": "h-1e-7-2-21985",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 21985,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-2199",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 2199,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-2333",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 2333,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-2345",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 2345,
+"capture": [
+16,
+22
+]
+},
+{
+"uid": "h-1e-7-2-33067",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33067,
+"capture": [
+12
+]
+},
+{
+"uid": "h-1e-7-2-33130",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33130,
+"capture": [
+9
+]
+},
+{
+"uid": "h-1e-7-2-33156",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33156,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-33271",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33271,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-33315",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33315,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-33321",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33321,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-33334",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33334,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-33347",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33347,
+"capture": [
+14,
+20
+]
+},
+{
+"uid": "h-1e-7-2-33391",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33391,
+"capture": [
+18,
+22
+]
+},
+{
+"uid": "h-1e-7-2-33404",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33404,
+"capture": [
+14,
+20
+]
+},
+{
+"uid": "h-1e-7-2-33430",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33430,
+"capture": [
+16,
+18
+]
+},
+{
+"uid": "h-1e-7-2-33431",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33431,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-33436",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33436,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-33454",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33454,
+"capture": [
+12,
+14
+]
+},
+{
+"uid": "h-1e-7-2-33463",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33463,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-33471",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33471,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-33472",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 33472,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-34572",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 34572,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-34574",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 34574,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-34575",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 34575,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-34679",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 34679,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-34841",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 34841,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-34872",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 34872,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-34898",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 34898,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-35088",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 35088,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-35089",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 35089,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-36970",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 36970,
+"capture": [
+22
+]
+},
+{
+"uid": "h-1e-7-2-36973",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 36973,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-37513",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 37513,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-37523",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 37523,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-37727",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 37727,
+"capture": [
+16
+]
+},
+{
+"uid": "h-1e-7-2-37922",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 37922,
+"capture": [
+18
+]
+},
+{
+"uid": "h-1e-7-2-38343",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 38343,
+"capture": [
+20
+]
+},
+{
+"uid": "h-1e-7-2-38646",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 38646,
+"capture": [
+14
+]
+},
+{
+"uid": "h-1e-7-2-39046",
+"rtol": "1e-7",
+"shard": 2,
+"serial": 39046,
+"capture": [
+18
+]
+}
+]
+}

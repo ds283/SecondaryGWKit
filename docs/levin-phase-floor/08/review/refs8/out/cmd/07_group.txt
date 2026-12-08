@@ -1,0 +1,19 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/group_refs8.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:27:53Z
+# ----
+# levin-phase-floor 08 refs8: the calls grouped by integrand
+# written 2026-12-04T10:27:53Z on mps026298.phys.susx.ac.uk
+# script group_refs8.py sha256 7cffee96aee54752a8f03308dc39fed50fb8acb42234e5278dc15552a9e46817
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/capture_check_refs8.json sha256 ade09dddac564a5debabc3cb08c7ff6d3d8d671e0fcf91d0233b66427b8cd8f2
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/selection_refs8.json sha256 b2dc017532df18c9a48c90a5df4fb5a7ba7a70d8a127663dd4ebe257508dda17
+55 calls, 54 integrands read
+  one integrand (7022c7af8e9fb631): ['h-1e-7-3-663|g2', 'h-1e-8-3-663|g2']; read as h-1e-7-3-663|g2
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/grouping_refs8.json 554c3713e45a93a1f59fc8367f6fa9dcd5f4097ee173cf08cd5e6dae9c52cb40
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/selection_readings_refs8.json 5ccf7f5bcde6fed44b2d015dd43e5c3508437899c5b9e3fe852d005d800422a1
+# ----
+# end 2026-12-04T10:27:53Z
+# exit 0

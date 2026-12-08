@@ -1,0 +1,12 @@
+$ bash -c cd\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts\ \&\&\ find\ .\ -type\ f\ \|\ sort\ \|\ xargs\ shasum\ -a\ 256\ \>\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/scripts_sha256_final.txt\;\ wc\ -l\ \<\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/scripts_sha256_final.txt\;\ diff\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/scripts_sha256_at_launch.txt\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/scripts_sha256_final.txt\;\ find\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine\ -name\ __pycache__\ \|\ wc\ -l
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T11:23:09Z
+# ----
+368
+366a367
+> 99c032b67489c4a9bd1d9a16aae9ca7acf049b4a4c94e7925ff7d1748d819dad  ./tables_sine.py
+0
+# ----
+# end 2026-12-07T11:23:10Z
+# exit 0

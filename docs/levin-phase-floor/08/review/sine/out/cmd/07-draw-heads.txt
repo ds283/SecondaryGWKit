@@ -1,0 +1,15 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B -c $'\nimport json\nfrom collections import Counter\nd=json.load(open("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/sample_sine_order.json"))\nallc=set(); allu=set()\nfor n,s in d["strata"].items():\n    h=s["order"][:48]\n    c={(x["uid"],x["index"]) for x in h}; u={x["uid"] for x in h}\n    allc|=c; allu|=u\n    print(n, "first 48: calls", len(c), "units", len(u), "rtol", dict(Counter(x["rtol"] for x in h)), "labels", dict(Counter(x["label"] for x in h)), "knots", dict(sorted(Counter(x["census"]["knots_inside_08"] for x in h).items())), "kinds", dict(Counter(x["census"]["value_kind"] for x in h)))\nprint("all heads: calls", len(allc), "units", len(allu))\n'
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:10:48Z
+# ----
+1-4|10-20 first 48: calls 48 units 48 rtol {'1e-7': 23, '1e-8': 25} labels {'analytic Y1': 33, 'analytic Y3': 7, 'analytic Y2': 4, 'analytic Y4': 4} knots {1: 2, 2: 3, 3: 22, 4: 21} kinds {1: 48}
+1-4|20-60 first 48: calls 48 units 48 rtol {'1e-8': 28, '1e-7': 20} labels {'analytic Y3': 1, 'analytic Y1': 30, 'analytic Y4': 17} knots {2: 4, 3: 27, 4: 17} kinds {1: 48}
+1-4|60-1e3 first 48: calls 48 units 48 rtol {'1e-7': 23, '1e-8': 25} labels {'analytic Y4': 12, 'analytic Y2': 11, 'analytic Y3': 7, 'analytic Y1': 18} knots {1: 7, 2: 16, 3: 13, 4: 12} kinds {1: 48}
+5-19|10-20 first 48: calls 48 units 48 rtol {'1e-8': 28, '1e-7': 20} labels {'analytic Y4': 19, 'analytic Y2': 25, 'analytic Y1': 1, 'analytic Y3': 3} knots {5: 10, 6: 8, 7: 4, 8: 9, 9: 7, 10: 3, 11: 7} kinds {2: 48}
+5-19|20-60 first 48: calls 48 units 48 rtol {'1e-8': 29, '1e-7': 19} labels {'analytic Y2': 13, 'analytic Y1': 14, 'analytic Y3': 8, 'analytic Y4': 13} knots {5: 6, 6: 7, 7: 22, 8: 4, 9: 8, 10: 1} kinds {2: 48}
+5-19|60-1e3 first 48: calls 47 units 47 rtol {'1e-8': 27, '1e-7': 21} labels {'analytic Y3': 15, 'analytic Y2': 9, 'analytic Y4': 5, 'analytic Y1': 19} knots {5: 22, 6: 17, 7: 8, 9: 1} kinds {2: 48}
+all heads: calls 287 units 284
+# ----
+# end 2026-12-04T10:10:49Z
+# exit 0

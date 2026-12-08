@@ -1,0 +1,815 @@
+{
+ "label": "sine-run",
+ "header": {
+  "written": "2026-12-07T01:00:03Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/plan_run_sine.py",
+  "script_sha256": "8d35fcfa37358c05c36f27090e3a60839936f969c8aa420d5352b224240f426e",
+  "tree_head": "2fe8c438e754b73642c482762c6b0c369f0c2a59",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/projection_decided_sine.json": "454340f458f574c6d9b55a1908133188f8c1c83b604dc4d065031959fae25007",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/rule_ref48_and_topup_sine.md": "29ae2979a2eb460d2b00961902fe0290eeee15ae02d98a4227b35a9c35822f55",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/columns_tables_sine.md": "a341c55801479e2aba0a9f4181c3a2f3fb29091f67ad6a65b990a5b189372149",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_1.json": "7e8fdf9d47f7f177c28ec543394201785a3e9d3c0dc2679f382f0c6847ae64b5",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/units_sine.json": "53d5246831c5089d69e54635ea9467e03d9e4d46fa51a24f90e1308854ce83b2",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_0:101.json": "51a1dd40a21acc975fb01f41e6a40de7944b37ed603510322b70702e7e279185",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_0:202.json": "8a227e020f2703ae37ce0fdb570a776b969d31aaab66ace9c474716cc58365e3",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_1:102.json": "3b36e743920ad3284878be6a39c76a8d132dee1c1118f6a593b2f67f91d90723",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_1:301.json": "86f707c0d5a0204506fa8c645a8220941e4d179915b169ec91d7e51613e79baf",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_2:2.json": "fadba9354a2313fbf97267d9898159398247e20226b1e2da4a460df61233f8aa",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_2:302.json": "31676c74224874cb48186fe8490d2af2328ad2da3ce25459ce969151ec5fbe3a",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_3:1.json": "ff999fe54b5419a26a604c45c1fbd47c50a181b54e0a30ab0b72af0d1ed19624",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_3:201.json": "fef710ebf370929474907fafb115937aee8e435524a805f8557fcfbcb2ce7fab",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_0:101.json": "13e01b4047719657eb1210a49e14da8a826bf02a563de6d12897d36966a8a5d5",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_0:202.json": "ead36f59de85170ab3d8aef199100a3d22c4c7eded32962746d788898e3bb464",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_1:102.json": "092f3bc0c5e10cc6a38e5ab323d50e2dcac32a654a625d41849958a594c267dc",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_1:301.json": "97c22d7426c6600afb79bfc055687a043191c17b11132b85c5542d71d9ce1985",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_2:2.json": "edc6167a48a6212651951f51346face25ae18a49cea1ceefbc5f84d269e468e6",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_2:302.json": "c6bea475be878cd17427bad83db214e6c8e7d3dec12aca6bacf29b00613fe7f3",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_3:1.json": "5b651ce172ad13a15914687b7c37e898f4701c1855760c68af179e33fd1349b3",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_3:201.json": "3ce2e21faa50bc93ba517b4fb3f35fd9cb7c3cddb8005c4b91618b2d4ac84c1c"
+  },
+  "inputs_named": {}
+ },
+ "backstop_s": 43200.0,
+ "backstop_divisor": 6,
+ "check_after_s": 1800.0,
+ "stages": [
+  {
+   "name": "capture",
+   "max_parallel": 6,
+   "stop_on_fail": true,
+   "jobs": [
+    {
+     "name": "capture-cap_1e-7_0_101",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 192.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_0:101.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-7_0_202",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 251.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_0:202.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-7_1_102",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 229.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_1:102.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-7_1_301",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 241.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_1:301.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-7_2_2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 242.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_2:2.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-7_2_302",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 221.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_2:302.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-7_3_1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 143.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_3:1.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-7_3_201",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 246.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_3:201.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-8_0_101",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 190.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_0:101.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-8_0_202",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 241.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_0:202.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-8_1_102",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 236.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_1:102.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-8_1_301",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 250.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_1:301.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-8_2_2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 255.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_2:2.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-8_2_302",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 249.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_2:302.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-8_3_1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 147.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_3:1.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    },
+    {
+     "name": "capture-cap_1e-8_3_201",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 251.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-8_3:201.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "check",
+   "max_parallel": 6,
+   "stop_on_fail": true,
+   "jobs": [
+    {
+     "name": "check-0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 372.9686234487065,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/check_sine.py",
+      "0",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/checks"
+     ]
+    },
+    {
+     "name": "check-1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 372.9686234487065,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/check_sine.py",
+      "1",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/checks"
+     ]
+    },
+    {
+     "name": "check-2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 372.9686234487065,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/check_sine.py",
+      "2",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/checks"
+     ]
+    },
+    {
+     "name": "check-3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 372.9686234487065,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/check_sine.py",
+      "3",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/checks"
+     ]
+    },
+    {
+     "name": "check-4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 372.9686234487065,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/check_sine.py",
+      "4",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/checks"
+     ]
+    },
+    {
+     "name": "check-5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 372.9686234487065,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/check_sine.py",
+      "5",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/checks"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "leaves-b1",
+   "max_parallel": 6,
+   "stop_on_fail": true,
+   "jobs": [
+    {
+     "name": "leaves-b1-0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 8001.993154432184,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_1.json",
+      "0",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b1"
+     ]
+    },
+    {
+     "name": "leaves-b1-1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 8001.993154432184,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_1.json",
+      "1",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b1"
+     ]
+    },
+    {
+     "name": "leaves-b1-2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 8001.993154432184,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_1.json",
+      "2",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b1"
+     ]
+    },
+    {
+     "name": "leaves-b1-3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 8001.993154432184,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_1.json",
+      "3",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b1"
+     ]
+    },
+    {
+     "name": "leaves-b1-4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 8001.993154432184,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_1.json",
+      "4",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b1"
+     ]
+    },
+    {
+     "name": "leaves-b1-5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 8001.993154432184,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_1.json",
+      "5",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b1"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "topup-2",
+   "max_parallel": 1,
+   "stop_on_fail": true,
+   "jobs": [
+    {
+     "name": "topup-2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 30.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/topup_sine.py",
+      "2"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "leaves-b2",
+   "max_parallel": 6,
+   "stop_on_fail": true,
+   "jobs": [
+    {
+     "name": "leaves-b2-0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 4663.927345994097,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_2.json",
+      "0",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b2"
+     ],
+     "requires": "state/batch_2.json"
+    },
+    {
+     "name": "leaves-b2-1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 4663.927345994097,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_2.json",
+      "1",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b2"
+     ],
+     "requires": "state/batch_2.json"
+    },
+    {
+     "name": "leaves-b2-2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 4663.927345994097,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_2.json",
+      "2",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b2"
+     ],
+     "requires": "state/batch_2.json"
+    },
+    {
+     "name": "leaves-b2-3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 4663.927345994097,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_2.json",
+      "3",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b2"
+     ],
+     "requires": "state/batch_2.json"
+    },
+    {
+     "name": "leaves-b2-4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 4663.927345994097,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_2.json",
+      "4",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b2"
+     ],
+     "requires": "state/batch_2.json"
+    },
+    {
+     "name": "leaves-b2-5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 4663.927345994097,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_2.json",
+      "5",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b2"
+     ],
+     "requires": "state/batch_2.json"
+    }
+   ]
+  },
+  {
+   "name": "topup-3",
+   "max_parallel": 1,
+   "stop_on_fail": true,
+   "jobs": [
+    {
+     "name": "topup-3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 30.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/topup_sine.py",
+      "3"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "leaves-b3",
+   "max_parallel": 6,
+   "stop_on_fail": true,
+   "jobs": [
+    {
+     "name": "leaves-b3-0",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 60.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_3.json",
+      "0",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b3"
+     ],
+     "requires": "state/batch_3.json"
+    },
+    {
+     "name": "leaves-b3-1",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 60.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_3.json",
+      "1",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b3"
+     ],
+     "requires": "state/batch_3.json"
+    },
+    {
+     "name": "leaves-b3-2",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 60.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_3.json",
+      "2",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b3"
+     ],
+     "requires": "state/batch_3.json"
+    },
+    {
+     "name": "leaves-b3-3",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 60.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_3.json",
+      "3",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b3"
+     ],
+     "requires": "state/batch_3.json"
+    },
+    {
+     "name": "leaves-b3-4",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 60.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_3.json",
+      "4",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b3"
+     ],
+     "requires": "state/batch_3.json"
+    },
+    {
+     "name": "leaves-b3-5",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+     "projected_s": 60.0,
+     "argv": [
+      "/usr/bin/env",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_3.json",
+      "5",
+      "6",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/leaves/b3"
+     ],
+     "requires": "state/batch_3.json"
+    }
+   ]
+  }
+ ]
+}

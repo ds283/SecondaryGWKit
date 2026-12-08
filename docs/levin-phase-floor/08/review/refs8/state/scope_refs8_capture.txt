@@ -1,0 +1,1 @@
+One command (x1_capture_refs8.py, six workers at most, units sharing a k_key in one worker, at most 20 per worker), 53 units, 55 calls (state/selection_refs8.json); outputs under var/levin-phase-floor-08/review/refs8/state/capture/ and out/capture_refs8.json. No reading.

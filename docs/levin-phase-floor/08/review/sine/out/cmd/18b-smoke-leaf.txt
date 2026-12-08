@@ -1,0 +1,9 @@
+$ env SINE_CAPTURES=/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/smoke/captures SINE_CHECKS=/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/smoke/checks PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 OMP_NUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/leaf_sine.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/smoke/batch_smoke.json 0 1 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/smoke/leaves
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T00:56:51Z
+# ----
+5-19|20-60#0500: reproduces True K/Q True rule ref48 reasons ['k'] scored True 85.5 s 
+# ----
+# end 2026-12-07T00:58:18Z
+# exit 0

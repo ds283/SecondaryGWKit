@@ -1,0 +1,24 @@
+1c1,5
+< """Final review (levin-phase-floor 07d Part C, §C.2): my own re-score of Z7, and rows' total_converged against 07c's
+---
+> """Final review (levin-phase-floor 08 Part C, §C.2; "prompt 08": copied from 07d's review final/scripts/z7.py, with 08's
+> census (my extract_08.jsonl) as the after and 07d's (07d's review's extract_07d.jsonl, read only) as the before, under the
+> keys "07d" and "07c" respectively, which below read "08" and "07d"; Z7 is X7).
+> 
+> 07d's text: my own re-score of Z7, and rows' total_converged against 07c's
+19,21c23,25
+< EX = {"07d": (M / "levin-phase-floor-07d/review/final/extract_07d.jsonl", None),
+<       "07c": (M / "levin-phase-floor-07c/review/final/extract_07c.jsonl",
+<               "df174c7f2d5659497e65040de6785e09847ea3fcd6ec9562cdb9ae6a40f165d1"),
+---
+> EX = {"07d": (M / "levin-phase-floor-08/review/final/extract_08.jsonl", None),  # prompt 08: 08's census, keyed "07d"
+>       "07c": (M / "levin-phase-floor-07d/review/final/extract_07d.jsonl",  # prompt 08: 07d's census, keyed "07c"
+>               "4515eb511192afe9f4826dc6741ebeab29f3d16aec86fb89870cf96bcdceef82"),
+35c39
+<         assert hd["header"] and hd["census"] == which
+---
+>         assert hd["header"] and hd["census"] == {"07d": "08", "07c": "07d"}.get(which, which)  # prompt 08
+74c78
+<                        cc_solves=[d7["num_cc_solves"], d8["num_cc_solves"]]))
+---
+>                        cc_solves=[d7["num_knot_checks"], d8["num_knot_checks"]]))  # prompt 08: knot checks

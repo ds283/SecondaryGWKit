@@ -1,0 +1,373 @@
+{
+ "tree": "h",
+ "name": "C02",
+ "units": [
+  {
+   "uid": "h-1e-7-1-11119",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "1-11119",
+   "names05": null,
+   "shard": 1,
+   "serial": 11119,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     5,
+     "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=5.2796e+08, z in (1.709e+09, 5.2796e+08), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-1-11248",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "1-11248",
+   "names05": null,
+   "shard": 1,
+   "serial": 11248,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     5,
+     "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=4.3885e+07, z in (1.709e+09, 4.3885e+07), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-1-11268",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "1-11268",
+   "names05": null,
+   "shard": 1,
+   "serial": 11268,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     5,
+     "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-1-1750",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "1-1750",
+   "names05": null,
+   "shard": 1,
+   "serial": 1750,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     4,
+     "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=526.01, z in (1.6711e+10, 526.01), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-1-2229",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "1-2229",
+   "names05": null,
+   "shard": 1,
+   "serial": 2229,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     4,
+     "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=2.091, z in (5.406e+09, 2.091), regime Gqr, group G+q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-1-34520",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "1-34520",
+   "names05": null,
+   "shard": 1,
+   "serial": 34520,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     5,
+     "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=526.01, z in (1.709e+09, 526.01), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-1-35388",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "1-35388",
+   "names05": null,
+   "shard": 1,
+   "serial": 35388,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     5,
+     "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.709e+09, 14500), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-1-35404",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "1-35404",
+   "names05": null,
+   "shard": 1,
+   "serial": 35404,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     6,
+     "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=57749, z in (5.406e+09, 57749), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-1-37657",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "1-37657",
+   "names05": null,
+   "shard": 1,
+   "serial": 37657,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     6,
+     "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-10990",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-10990",
+   "names05": null,
+   "shard": 1,
+   "serial": 10990,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.0056e+08, z in (5.406e+09, 1.0056e+08), regime Gqr, group G+q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-11081",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-11081",
+   "names05": null,
+   "shard": 1,
+   "serial": 11081,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     6,
+     "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=9.1763e+08, z in (5.406e+09, 9.1763e+08), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-1750",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-1750",
+   "names05": null,
+   "shard": 1,
+   "serial": 1750,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=526.01, z in (1.6711e+10, 526.01), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-1849",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-1849",
+   "names05": null,
+   "shard": 1,
+   "serial": 1849,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=1589, z in (1.6711e+10, 1589), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-20691",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-20691",
+   "names05": null,
+   "shard": 1,
+   "serial": 20691,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=6.3517e+09, z in (5.2861e+10, 6.3517e+09), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-2263",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-2263",
+   "names05": null,
+   "shard": 1,
+   "serial": 2263,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     6,
+     "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.2031, z in (5.406e+09, 1.2031), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-35266",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-35266",
+   "names05": null,
+   "shard": 1,
+   "serial": 35266,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     6,
+     "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=3.032e+05, z in (5.406e+09, 3.032e+05), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-35361",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-35361",
+   "names05": null,
+   "shard": 1,
+   "serial": 35361,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=43804, z in (1.709e+09, 43804), regime Gqr, group G+q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-35368",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-35368",
+   "names05": null,
+   "shard": 1,
+   "serial": 35368,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=8342.9, z in (1.709e+09, 8342.9), regime Gqr, group G+q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-1-37657",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "1-37657",
+   "names05": null,
+   "shard": 1,
+   "serial": 37657,
+   "k_key": "1:102",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     6,
+     "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G-q-r"
+    ]
+   ]
+  }
+ ],
+ "out_dir": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C02",
+ "emit_fd": null,
+ "emit_file": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C02/emit.jsonl",
+ "rows_sha256": "aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417",
+ "w2_capture_sha256": null,
+ "variant": null
+}

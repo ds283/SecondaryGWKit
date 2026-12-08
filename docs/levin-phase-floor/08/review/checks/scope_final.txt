@@ -1,0 +1,15 @@
+var/datastores
+var/datastores/levin-phase-floor-08-r34-shard0000.sqlite
+var/datastores/levin-phase-floor-08-r34-shard0001.sqlite
+var/datastores/levin-phase-floor-08-r34-shard0002.sqlite
+var/datastores/levin-phase-floor-08-r34-shard0003.sqlite
+var/datastores/levin-phase-floor-08-r34.sqlite
+var/runs
+var/runs/levin-phase-floor-08-census-20261202T184219
+var/runs/levin-phase-floor-08-k0-20261202T152705
+var/runs/levin-phase-floor-08-r34-08-20261202T103054
+var/runs/levin-phase-floor-08-r34-replay-20261202T135335
+var/runs/levin-phase-floor-08-r34.launch.log
+var/runs/levin-phase-floor-08-refs8-20261204T103124
+var/runs/levin-phase-floor-08-refs8-capture-20261204T100715
+var/runs/levin-phase-floor-08-sine-run-20261207T092949

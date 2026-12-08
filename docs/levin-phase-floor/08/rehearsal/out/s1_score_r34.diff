@@ -1,0 +1,68 @@
+1c1
+< """[prompt 07d section 5 item 5, rehearsal agent, R33: 07c's rehearsal s1_score_r32.py (8609e7fb), changed where marked "prompt 07d r33" (and the store tags shifted R31 -> R32, R32 -> R33 by scripts/gen/make_scores_07d.py): R33's store, the replay at h (replay07d_r33.py), 06g's scores.json read from the 07d worktree's docs; the keys v32/abserr32/... renamed v33/abserr33/... (they hold R33's numbers); each call's Clenshaw-Curtis counts recorded; each row compared with R32's s1_scores.json (07c's rehearsal, keys v32/abserr32/regions32/ratio_v32).]
+---
+> """[prompt 08 section 5 (S1), rehearsal agent, R34: 07d's rehearsal s1_score_r33.py (d91c180b), changed where marked "prompt 08 r34" (and the store tags shifted R32 -> R33, R33 -> R34 by scripts/gen/make_scores_08.py): R34's store, the replay at h (replay08_r34.py), 06g's scores.json read from the 08 worktree's docs; the keys v33/abserr33/... renamed v34/abserr34/... (they hold R34's numbers); each call's knot counts recorded; each row compared with R33's s1_scores.json (07d's rehearsal, keys v33/abserr33/regions33/ratio_v33).]
+2a3,4
+> [prompt 07d section 5 item 5, rehearsal agent, R33: 07c's rehearsal s1_score_r32.py (8609e7fb), changed where marked "prompt 07d r33" (and the store tags shifted R31 -> R32, R32 -> R33 by scripts/gen/make_scores_07d.py): R33's store, the replay at h (replay07d_r33.py), 06g's scores.json read from the 07d worktree's docs; the keys v32/abserr32/... renamed v33/abserr33/... (they hold R33's numbers); each call's Clenshaw-Curtis counts recorded; each row compared with R32's s1_scores.json (07c's rehearsal, keys v32/abserr32/regions32/ratio_v32).]
+> 
+38,39c40,41
+< R = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal")  # prompt 07d r33
+< R32_S1 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07c/rehearsal/out/s1_scores.json")  # prompt 07d r33: R32's, read only
+---
+> R = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal")  # prompt 08 r34
+> R33_S1 = Path("/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/rehearsal/out/s1_scores.json")  # prompt 08 r34: R33's, read only
+41c43
+< import replay07d_r33 as RP  # noqa: E402  prompt 07d r33
+---
+> import replay08_r34 as RP  # noqa: E402  prompt 08 r34
+43c45
+< SCORES = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf07d-80804e7/docs/levin-phase-floor/06g/references/out/scores_stage3/scores.json")  # prompt 07a r30
+---
+> SCORES = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/06g/references/out/scores_stage3/scores.json")  # prompt 07a r30
+55c57
+<     for f in sorted(RP.STORES["h"].parent.glob("levin-phase-floor-07d-r33*.sqlite")):  # prompt 07d r33
+---
+>     for f in sorted(RP.STORES["h"].parent.glob("levin-phase-floor-08-r34*.sqlite")):  # prompt 08 r34
+59,60c61,62
+<     print(f"# input {R32_S1} sha256 {sha256(R32_S1)}")  # prompt 07b r31
+<     r32 = {r_["wid"]: r_ for r_ in json.loads(R32_S1.read_text())["rows"]}  # prompt 07b r31: its v29/abserr29 hold R32's numbers
+---
+>     print(f"# input {R33_S1} sha256 {sha256(R33_S1)}")  # prompt 07b r31
+>     r33 = {r_["wid"]: r_ for r_ in json.loads(R33_S1.read_text())["rows"]}  # prompt 07b r31: its v29/abserr29 hold R33's numbers
+101,102c103,104
+<                "v33": c["value"]["hex"], "abserr33": c["abserr"]["hex"], "converged33": c["converged"],  # prompt 07b r31: names
+<                "regions33": c["num_regions"], "max_depth33": c["max_depth"], "store_value33": sv, "store_abserr33": se,
+---
+>                "v34": c["value"]["hex"], "abserr34": c["abserr"]["hex"], "converged34": c["converged"],  # prompt 07b r31: names
+>                "regions34": c["num_regions"], "max_depth34": c["max_depth"], "store_value34": sv, "store_abserr34": se,
+106,107c108,110
+<                "R32": {k_: r32[w["wid"]][k_] for k_ in ("v32", "abserr32", "regions32", "ratio_v32")},  # prompt 07d r33: R32's keys in 07c's s1_scores.json
+<                "equal_to_R32": (c["value"]["hex"], c["abserr"]["hex"]) == (r32[w["wid"]]["v32"], r32[w["wid"]]["abserr32"]),  # prompt 07b r31
+---
+>                "knot_08": c.get("knot_08"),  # prompt 08 r34
+>                "R33": {k_: r33[w["wid"]][k_] for k_ in ("v33", "abserr33", "regions33", "ratio_v33")},  # prompt 08 r34: R33's keys in 07d's s1_scores.json
+>                "equal_to_R33": (c["value"]["hex"], c["abserr"]["hex"]) == (r33[w["wid"]]["v33"], r33[w["wid"]]["abserr33"]),  # prompt 07b r31
+109c112
+<                "ratio_v33": mp.nstr(ratio, 6), "honest": honest,
+---
+>                "ratio_v34": mp.nstr(ratio, 6), "honest": honest,
+115,118c118,121
+<               f"; v33 {row['v33']} abserr33 {row['abserr33']} ref {w['ref_hex']} ({w['ref_30']}); "
+<               f"|v33 - ref|/abserr33 {row['ratio_v33']} ({'honest' if honest else 'NOT honest'}); converged {c['converged']}, "
+<               f"regions {c['num_regions']}, max depth {c['max_depth']}; refusals {row['refusals_07b']}; chase {row['chase_07c']}; cc {row['cc_07d']}; "
+<               f"R32: {row['R32']['ratio_v32']} (regions {row['R32']['regions32']}), equal to R32 {row['equal_to_R32']}; "
+---
+>               f"; v34 {row['v34']} abserr34 {row['abserr34']} ref {w['ref_hex']} ({w['ref_30']}); "
+>               f"|v34 - ref|/abserr34 {row['ratio_v34']} ({'honest' if honest else 'NOT honest'}); converged {c['converged']}, "
+>               f"regions {c['num_regions']}, max depth {c['max_depth']}; refusals {row['refusals_07b']}; chase {row['chase_07c']}; cc {row['cc_07d']}; knots {row['knot_08']}; "
+>               f"R33: {row['R33']['ratio_v33']} (regions {row['R33']['regions33']}), equal to R33 {row['equal_to_R33']}; "
+120c123
+<     worst = max(out, key=lambda r: float(r["ratio_v33"]))
+---
+>     worst = max(out, key=lambda r: float(r["ratio_v34"]))
+122,123c125,126
+<           f"{sum(r['honest'] for r in out)} of 12 honest; largest |v33 - ref|/abserr33 {worst['ratio_v33']} ({worst['wid']}); "
+<           f"converged {sum(r['converged33'] for r in out)} of 12; equal to R32 {sum(r['equal_to_R32'] for r in out)} of 12")  # prompt 07b r31
+---
+>           f"{sum(r['honest'] for r in out)} of 12 honest; largest |v34 - ref|/abserr34 {worst['ratio_v34']} ({worst['wid']}); "
+>           f"converged {sum(r['converged34'] for r in out)} of 12; equal to R33 {sum(r['equal_to_R33'] for r in out)} of 12")  # prompt 07b r31

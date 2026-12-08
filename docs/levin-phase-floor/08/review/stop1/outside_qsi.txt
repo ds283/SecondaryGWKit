@@ -1,0 +1,68 @@
+input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/stop1/svd_r33_r34.json 73bf2e08a2981e18dfcaa9024566eb8e0c8e8c51927cbe7f4bd574793578b21c
+a /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite
+b /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite
+not_compared []
+version: identical=True rows id/diff 1/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+store_tag: identical=True rows id/diff 10/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+redshift: identical=True rows id/diff 1159/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+wavenumber: identical=True rows id/diff 3/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+tolerance: identical=True rows id/diff 7/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+LambdaCDM: identical=True rows id/diff 1/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+QCD_Cosmology: identical=True rows id/diff 1/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+IntegrationSolver: identical=True rows id/diff 7/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+GkSourcePolicy: identical=True rows id/diff 2/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+QuadSourcePolicy: identical=True rows id/diff 2/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+wavenumber_exit_time: identical=False rows id/diff 0/3 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {'compute_time': (3, [])}
+   values {}
+BackgroundModel: identical=False rows id/diff 0/1 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {'compute_time': (1, []), 'max_RHS_time': (1, []), 'mean_RHS_time': (1, []), 'min_RHS_time': (1, [])}
+   values {'BackgroundModelValue': (1159, 0, 0, 0, 0, [], [])}
+TkNumericIntegration: identical=False rows id/diff 0/3 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {'compute_time': (3, []), 'label': (3, []), 'max_RHS_time': (3, []), 'mean_RHS_time': (3, []), 'min_RHS_time': (3, [])}
+   values {'TkNumericValue': (1478, 0, 0, 0, 0, [], [])}
+TkWKBIntegration: identical=False rows id/diff 0/3 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {'label': (3, []), 'stage_1_compute_time': (3, [])}
+   values {'TkWKBValue': (2209, 0, 0, 0, 0, [], [])}
+GkNumericIntegration: identical=False rows id/diff 0/1368 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {'compute_time': (1368, []), 'label': (1368, []), 'max_RHS_time': (1368, []), 'mean_RHS_time': (1368, []), 'min_RHS_time': (1358, [])}
+   values {'GkNumericValue': (35874, 0, 0, 0, 0, [], [])}
+GkWKBIntegration: identical=False rows id/diff 0/3477 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {'label': (3477, []), 'metadata': (24, ['rho_evals', 'rho_reused']), 'stage_1_RHS_evaluations': (24, []), 'stage_1_compute_time': (3474, [])}
+   values {'GkWKBValue': (147642, 0, 0, 0, 0, [], [])}
+GkSource: identical=False rows id/diff 0/291 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {'label': (291, []), 'parents_digest': (291, [])}
+   values {'GkSourceValue': (169653, 0, 0, 0, 0, [], [])}
+GkSourcePolicyData: identical=True rows id/diff 291/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+QuadSource: identical=False rows id/diff 0/6 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {'compute_time': (6, []), 'label': (6, [])}
+   values {'QuadSourceValue': (2447, 0, 0, 0, 0, [], [])}
+QuadSourceIntegral: rows identical 0 differ 864 only 0/0 unmatched 0 (read separately)
+OneLoopIntegral: identical=True rows id/diff 0/0 only 0/0 unmatched 0 colonly [] [] unres []
+   cols {}
+   values {}
+value-table rows identical 360462 differ 0
+differing columns outside QSI: {'compute_time': ['BackgroundModel', 'GkNumericIntegration', 'QuadSource', 'TkNumericIntegration', 'wavenumber_exit_time'], 'max_RHS_time': ['BackgroundModel', 'GkNumericIntegration', 'TkNumericIntegration'], 'mean_RHS_time': ['BackgroundModel', 'GkNumericIntegration', 'TkNumericIntegration'], 'min_RHS_time': ['BackgroundModel', 'GkNumericIntegration', 'TkNumericIntegration'], 'label': ['GkNumericIntegration', 'GkSource', 'GkWKBIntegration', 'QuadSource', 'TkNumericIntegration', 'TkWKBIntegration'], 'stage_1_compute_time': ['GkWKBIntegration', 'TkWKBIntegration'], 'metadata': ['GkWKBIntegration'], 'stage_1_RHS_evaluations': ['GkWKBIntegration'], 'parents_digest': ['GkSource']}
+structural problems: none

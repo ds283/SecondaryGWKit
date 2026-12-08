@@ -1,0 +1,25 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/score_x8_08.py out/stop3/census_calls.jsonl out/stop3/compare_census_calls.calls.jsonl out/stop3/x8.json
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:37:49Z
+# ----
+# levin-phase-floor 08: X8, the census against VKDH5's replays
+# written 2026-12-04T09:37:49Z on mps026298.phys.susx.ac.uk
+# script score_x8_08.py sha256 4e5b8ff00427a8483778e551929250c1b6539c39d4af112699a434dad6a1d81b
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/08/measurement-add/KEPT_REPLAYS_ON_MAC_STUDIO/VKDH5.txt sha256 cb6e1d31dd68309a01659e7c14879aa406e6ae84c47fc22988eb3f73bf48b9ab
+# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/08/measurement-add/state/knots_lists_add.json sha256 89ae77e06b75bcd0f74fe5f874ca4634e064a6037d0ad143d2af3eabcede27a4
+# input out/stop3/census_calls.jsonl sha256 d7cc4fddf1cc9a28c313f8d61e193546ea1e09c5443f22155b99fb4f7d7d1fe6
+# input out/stop3/compare_census_calls.calls.jsonl sha256 f5d4a29b3ad467f3ce52463865a7ab9cff6db9f72a74c1e801f88f689d3dd09a
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/score_x8_08.py", line 127, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/score_x8_08.py", line 67, in main
+    u, rest = cen.split("|")
+    ^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 1)
+# ----
+# end 2026-12-04T09:38:21Z
+# exit 1

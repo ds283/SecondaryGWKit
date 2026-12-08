@@ -1,0 +1,9 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/kept_list_08.py KEPT_ON_MAC_STUDIO.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T09:53:50Z
+# ----
+102 files under census/; wrote KEPT_ON_MAC_STUDIO.txt sha256 320c6310a1c9d2fa784dc0bba6de94701eda61a66da128a1f82a8d84d7907d7f
+# ----
+# end 2026-12-04T09:53:59Z
+# exit 0

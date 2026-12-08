@@ -1,0 +1,20 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/compare_08.py det state/x0c4/run1 state/x0c4/run2 out/x0c4/compare_det.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43:/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:59:11Z
+# ----
+# levin-phase-floor 08: Gate X0 (4), determinism, run1 against run2
+# written 2026-12-02T15:59:11Z on mps026298.phys.susx.ac.uk
+# script compare_08.py sha256 a7572fc7ae682f72f99982843fb6c5f2a9e5a0c988099585bb1437f3f551cf22
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/x0c4/run1/units.jsonl sha256 f9ec5c7ce6cfd72ac3631403fbe55325e56376d0fd92f8ca0f4fd36fd6c0c472
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/x0c4/run2/units.jsonl sha256 135f90e2adf28ba49bf13f00d4a93098efdfcb960260b588c4eb426de8fcc0c8
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/scripts/compare_k0.py sha256 85cf39b178e149614af23fa90b8d8bdb7ebc42e317fbc9b3c0f6f3ba532c19d7
+h-1e-8-0-33853: IDENTICAL; status ['done', 'done']; calls 21; windowed 3 [(0, 1, {'minimum': 6}), (19, 1, {'root': 1}), (20, 1, {'root': 1})]; route-changed 0 []; wall [18.947022832930088, 19.065621500019915]; differing []; excluded keys differing ['data.analytic_06h.seconds', 'data.calls[].elapsed', 'data.calls[].knots_08.x10.reader_s', 'data.cc_floor_s', 'data.checked_06g_s', 'data.declared_06h_s', 'data.deep_lines.seconds', 'data.knots_08_s', 'data.other_calls[].elapsed', 'data.other_calls[].knots_08.x10.reader_s', 'data.pickle_record_sha256', 'data.rebuild_s', 'data.result.compute_time', 'data.scan_07_s', 'data.wall_s', 'data.worker_pid', 'pickle.result_full.WKB_Levin_subintervals[].groups[].elapsed', 'pickle.result_full.compute_time', 'pickle.scan_07[].scan.seconds']; stops (index, stops, stopped leaves, counted) [(5, 0, 0, 1), (6, 0, 0, 1), (7, 0, 0, 1), (9, 0, 0, 1)]; calls acted (num_cc_solves > 0) 21 of 21; calls acted (num_knot_checks > 0) 6 of 21
+worker evidence all hold True
+wrote out/x0c4/compare_det.json sha256 488ba0b667e70c6a24d57537a3b0b00cf8cd8004094d106282a1f17849adb3d1
+# ----
+# end 2026-12-02T15:59:13Z
+# exit 0

@@ -1,0 +1,13 @@
+$ sh -c chmod\ 0444\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/rule_ref48_and_topup_sine.md\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/columns_tables_sine.md\ \&\&\ ls\ -l\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/\*.md\ \&\&\ shasum\ -a\ 256\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/rule_ref48_and_topup_sine.md\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/columns_tables_sine.md\ \&\&\ date\ -u
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T00:51:15Z
+# ----
+-r--r--r-- 1 ds283 staff 2345 Dec  7 00:51 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/columns_tables_sine.md
+-r--r--r-- 1 ds283 staff 6793 Dec  7 00:51 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/rule_ref48_and_topup_sine.md
+29ae2979a2eb460d2b00961902fe0290eeee15ae02d98a4227b35a9c35822f55  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/rule_ref48_and_topup_sine.md
+a341c55801479e2aba0a9f4181c3a2f3fb29091f67ad6a65b990a5b189372149  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/columns_tables_sine.md
+Mon Dec  7 00:51:16 UTC 2026
+# ----
+# end 2026-12-07T00:51:16Z
+# exit 0

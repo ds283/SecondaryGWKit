@@ -1,0 +1,24 @@
+1c1,5
+< """Final review (levin-phase-floor 07d Part C, §C.2): my own re-score of Z2, Z3 and Z5 on 07d's census ("prompt 07d":
+---
+> """Final review (levin-phase-floor 08 Part C, §C.2): my own re-score of X2, X3 and X5 on 08's census ("prompt 08": copied
+> from 07d's review final/scripts/z235.py with 08's census, its hash and my 08 index; Z2/Z3/Z5 are X2/X3/X5, Z5 at
+> CC_GATE_PHASE_VARIATION (10 pi) as 07d's; the knot interval solves make no returned region and enter none of the three).
+> 
+> 07d's text: my own re-score of Z2, Z3 and Z5 on 07d's census ("prompt 07d":
+26,28c30,32
+< FIN = M / "var/levin-phase-floor-07d/review/final"  # prompt 07d
+< RC = M / "var/runs/levin-phase-floor-07d-census-20261125T131837"  # prompt 07d
+< SHA_C = "529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215"  # prompt 07d
+---
+> FIN = M / "var/levin-phase-floor-08/review/final"  # prompt 08
+> RC = M / "var/runs/levin-phase-floor-08-census-20261202T184219"  # prompt 08
+> SHA_C = "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22"  # prompt 08
+37c41
+<     ix = json.load(open(FIN / "index07d.json"))
+---
+>     ix = json.load(open(FIN / "index08.json"))  # prompt 08
+145c149
+<         index_sha256=hashlib.sha256((FIN / "index07d.json").read_bytes()).hexdigest(), checkpoint_sha256=SHA_C,
+---
+>         index_sha256=hashlib.sha256((FIN / "index08.json").read_bytes()).hexdigest(), checkpoint_sha256=SHA_C,

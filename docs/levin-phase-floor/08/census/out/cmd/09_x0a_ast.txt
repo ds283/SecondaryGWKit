@@ -1,0 +1,30 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/ast_check_08.py out/x0/x0a_ast.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:20:22Z
+# ----
+# levin-phase-floor 08: Gate X0 (1), the parent's code is 07d's (S0', AST check)
+# written 2026-12-02T15:20:22Z on mps026298.phys.susx.ac.uk
+# script ast_check_08.py sha256 ba157801fddb206a00d1fcb786f4c994348ea9c72f3fcac7ab82ff002d7b9abf
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# S0': git diff --name-only 2e6fee05 d4056584 -- . ':!docs' ':!prompts': 1 files
+  CLAUDE.md: expected (CLAUDE.md, not code)
+# S0' lists only CLAUDE.md: True
+# the build imports none of S0''s files: True
+# files differing between 07d's census tree 80804e75 and h 2fe8c438 outside docs/ and prompts/: 6
+  AdaptiveLevin/levin_quadrature.py: replaced in the K0 run at the parent by the parent's file (variant_loader); h's own at the code
+  AdaptiveLevin/tests/test_levin_knots.py: a test module (not imported by the harness)
+  AdaptiveLevin/tests/test_levin_trust_yardstick.py: a test module (not imported by the harness)
+  CLAUDE.md: not code
+  ComputeTargets/QuadSourceIntegral.py: replaced in the K0 run at the parent by the parent's file (variant_loader); h's own at the code
+  ComputeTargets/tests/test_quadsource_knots.py: a test module (not imported by the harness)
+# AdaptiveLevin/levin_quadrature.py at d4056584 sha256 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd, at 2e6fee05 90e2cd3ab17747b55cdfa36a5efaa6b409d360fb714be0fa88ac0a6bc90979fd: byte-identical True
+# ComputeTargets/QuadSourceIntegral.py at d4056584 sha256 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7, at 2e6fee05 33cb161e5aedbfa11f68fbf768b20144fa57b1e47ec2436405e4d00cf66076d7: byte-identical True
+# '__doc__' read in h's .py files outside docs/, prompts/ and tests: 1 lines
+  ./RunDrivers/quadsource_atol_sweep.py:1008:    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+# verdict: HOLDS
+wrote out/x0/x0a_ast.txt sha256 6438bf50d97fe7e8eaa2e9cc4227d95576bae0782610a2ffea6850a477c4811d
+# ----
+# end 2026-12-02T15:20:25Z
+# exit 0

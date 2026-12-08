@@ -1,0 +1,20 @@
+# prompt 08 r34: the rows to replay (every row), the four-block rows and the records of interest
+# written 2026-12-02T13:51:32Z on mps026298.phys.susx.ac.uk
+# script replay08_r34.py sha256 33f765c018837cf13bd3e4ef96af0a7d8ed19e1b747c0d7842000c91c54d85c0
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/06g/references/v1/out/v1_rows.json sha256 2df277bce398565b835040b62b0bf024e32745c85fecc4a1da7c595299d5b4d0
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/qsi_records_r33_r34.csv sha256 9dd7b59396f70fbf8d901ec6cd9c48b8ae5107d497a9d2f8a7d4e4fb1421be7c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0000.sqlite sha256 7ae326bd055963766a95ab78d8fa52ddae6dd731c9705e03a05b5a7873f5c6d6
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0001.sqlite sha256 287bbadd0f654c47657d46d88d199b05058039146e8c5957d3c9a97452b6ae8b
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0002.sqlite sha256 fd715515d986adde6a45d1d13671426f031b5ba73d1e8a5c66064725c0a61513
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0003.sqlite sha256 816532d2338c03a549c0f853c2ad4f6f554ec9c697503a47fb722d7e6d92aeea
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite sha256 2ea1c439a0c6e436596fcf25c47926a243c6afa261c02dbff389a7ad7d04e475
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite sha256 4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite sha256 3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite sha256 65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite sha256 fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite sha256 e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990
+records of interest (R34 vs R33) 4 in 4 rows, all kept: 4
+rows 864 (touched 206; with a located record 202; P1 2; w 12; block rows 2); records 13177, nonzero 444 (group 44, analytic 400)
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json sha256 fa554216f1869d7575bc079fa6b16d2036310e37fb66c84f1b0f3594209d6161

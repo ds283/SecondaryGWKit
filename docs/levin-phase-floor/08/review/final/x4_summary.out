@@ -1,0 +1,63 @@
+script 334bcec1f3f35769b9c501ae9f60e3cc8c7321f3a208c1849f392800609c3234
+x4x6.json a8c4a104311dca64a38b85d378e33dd603eace2fb9802957d99fc0d45e4fbb76
+  07b-A:R1                                     {'honest': 60, '07d:honest': 60, 'converged_false': 0}
+  07b-A:R2                                     {'honest': 30, '07d:honest': 29, 'converged_false': 0, '07d:NOT honest': 1}
+  07b-A:R2~o                                   {'honest': 30, '07d:honest': 29, 'converged_false': 0, '07d:NOT honest': 1}
+  07b-A:R3-aux                                 {'honest': 6, '07d:honest': 6, 'converged_false': 0}
+  07b-A:R3-aux~o                               {'honest': 6, '07d:honest': 6, 'converged_false': 0}
+  07b-A:R3-own                                 {'honest': 3, '07d:honest': 3, 'converged_false': 0}
+  07b-A:R3-own~o                               {'honest': 3, '07d:honest': 3, 'converged_false': 0}
+  07b-A:R3-W7                                  {'honest': 3, '07d:honest': 3, 'converged_false': 0}
+  07b-A:R3-W7~o                                {'honest': 3, '07d:honest': 3, 'converged_false': 0}
+  07b-A:v4                                     {'honest': 25, '07d:honest': 25, 'converged_false': 0}
+  07b-A:item3                                  {'honest': 1, '07d:honest': 1, 'converged_false': 0}
+  07b-A:pairs                                  {'honest': 4, '07d:honest': 4, 'converged_false': 0}
+  06g                                          {'honest': 8, '07d:honest': 8, 'converged_false': 0}
+  07a refs                                     {'honest': 8, '07d:honest': 8, 'converged_false': 0}
+  07c-A:R4                                     {'honest': 60, '07d:honest': 60, 'converged_false': 1}
+  07c-A:R2-28                                  {'honest': 2, '07d:NOT honest': 2, 'converged_false': 0}
+  07c-A:R5                                     {'honest': 60, '07d:honest': 60, 'converged_false': 0}
+  07d-A:Rt                                     {'honest': 60, '07d:honest': 60, 'converged_false': 0}
+  07d-A:Ra                                     {'honest': 60, '07d:honest': 60, 'converged_false': 0}
+  08-A (Part A'' set) scored                   {'honest': 492, '07d:honest': 480, 'converged_false': 1, '07d:NOT honest': 12}
+  08-A (Part A'' set) NOT scored by Part A     {'honest': 6, '07d:honest': 6, 'converged_false': 0}
+Part A'' set: rows 498 scored 492 distinct calls scored 487
+  scored at 08: {'honest': 492}  converged false: [('a2:R_c-1e-8-3-13490-2', 0.003499618566522064)]
+  scored at 07d: {'honest': 480, 'NOT honest': 12}
+  dishonest at 07d (sid, ratio 07d -> 08): [('a2:R_a_R2-28', 1.1001, 0.000132010633471213), ('a2:R_a_R2-28~o', 1.1001, 0.0001326070627743624), ('a2:R_c-1e-7-0-13757-5', 1.1001, 0.000132010633471213), ('a2:R_c-1e-8-0-13757-5', 1.1001, 0.0001326070627743624), ('e1/captures_capture1-1e-7-k0_101.json#65', 2.348, 0.00014873036179643102), ('ture2/captures_capture2-1e-7-k2_2.json#5', 1.0968, 6.355793515879413e-05), ('ure1/captures_capture1-1e-7-k3_1.json#34', 1.1233, 8.48334079916448e-05), ('e1/captures_capture1-1e-8-k0_101.json#32', 2.8721, 4.0470053557536346e-05), ('re1/captures_capture1-1e-8-k0_101.json#7', 1.676, 9.398779344561167e-05), ('e1/captures_capture1-1e-8-k0_101.json#14', 4.1767, 0.0007203956801171517), ('rerb/captures_capturerb-1e-8-k2_2.json#0', 1.0968, 6.355793515879413e-05), ('ure1/captures_capture1-1e-8-k3_1.json#39', 2.9872, 0.0003111414656502916)]
+  not scored by Part A: [('a2:R_a_R2-27', 'regression', 0.010223673079746977, 'honest', False), ('a2:R_a_R2-27~o', 'regression', 0.010223673079746977, 'honest', False), ('a2:R_a_R2-29', 'regression', 0.14761718436263704, 'honest', False), ('a2:R_a_R2-29~o', 'regression', 0.14761718436263704, 'honest', False), ('a2:R_a_R3a-0-33666-a13', 'regression', 0.029574446831513387, 'honest', False), ('a2:R_a_R3a-0-33666-a13~o', 'regression', 0.029574446831513387, 'honest', False)]
+  carrier R2-28          pred 0.000132 and 0.000133  h-1e-7-0-13757     #5 ratio 08 0.000132 (07d 1.1) honest conv True  [R2-28]
+  carrier R2-28          pred 0.000132 and 0.000133  h-1e-8-0-13757     #5 ratio 08 0.0001326 (07d 1.1) honest conv True  [R2-28~o]
+  carrier R2-28          pred 0.000132 and 0.000133  h-1e-7-0-13757     #5 ratio 08 0.000132 (07d 1.1) honest conv True  [a2:R_a_R2-28]
+  carrier R2-28          pred 0.000132 and 0.000133  h-1e-8-0-13757     #5 ratio 08 0.0001326 (07d 1.1) honest conv True  [a2:R_a_R2-28~o]
+  carrier R2-28          pred 0.000132 and 0.000133  h-1e-7-0-13757     #5 ratio 08 0.000132 (07d 1.1) honest conv True  [a2:R_c-1e-7-0-13757-5]
+  carrier R2-28          pred 0.000132 and 0.000133  h-1e-8-0-13757     #5 ratio 08 0.0001326 (07d 1.1) honest conv True  [a2:R_c-1e-8-0-13757-5]
+  carrier R2-28          pred 0.000132 and 0.000133  h-1e-7-0-13757     #5 ratio 08 0.000132 (07d 1.1) honest conv True  [c-1e-7-0-13757-5]
+  carrier R2-28          pred 0.000132 and 0.000133  h-1e-8-0-13757     #5 ratio 08 0.0001326 (07d 1.1) honest conv True  [c-1e-8-0-13757-5]
+  carrier Rb 2-21710 #3  pred 6.4e-5                 h-1e-8-2-21710     #3 ratio 08 6.356e-05 (07d 1.097) honest conv True  [state/captures/capturerb/captures_capturerb-1e-8-k2_2.json#0]
+  carrier Rb 2-21710 #3  pred 6.4e-5                 h-1e-7-2-21710     #3 ratio 08 6.356e-05 (07d 1.097) honest conv True  [t/state/captures/capture2/captures_capture2-1e-7-k2_2.json#5]
+  carrier W2-0-12977-5   pred 0.00033 and 0.00215    h-1e-7-0-12977     #5 ratio 08 0.0003298 (07d 0.04976) honest conv True  [a2:R_a_W2-0-12977-5]
+  carrier W2-0-12977-5   pred 0.00033 and 0.00215    h-1e-8-0-12977     #5 ratio 08 0.002147 (07d 0.005311) honest conv True  [a2:R_a_W2-0-12977-5~o]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-7-3-37337     #1 ratio 08 8.483e-05 (07d 1.123) honest conv True  [/state/captures/capture1/captures_capture1-1e-7-k3_1.json#34]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-7-3-13905     #2 ratio 08 1.181e-05 (07d 0.5356) honest conv True  [/state/captures/capture1/captures_capture1-1e-7-k3_1.json#44]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-7-3-13905     #3 ratio 08 1.181e-05 (07d 0.5356) honest conv True  [/state/captures/capture1/captures_capture1-1e-7-k3_1.json#45]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-8-3-37337     #1 ratio 08 0.0003111 (07d 2.987) honest conv True  [/state/captures/capture1/captures_capture1-1e-8-k3_1.json#39]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-8-3-13905     #2 ratio 08 0.0001601 (07d 0.0009166) honest conv True  [/state/captures/capture1/captures_capture1-1e-8-k3_1.json#53]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-8-3-13905     #3 ratio 08 0.0001601 (07d 0.0009166) honest conv True  [/state/captures/capture1/captures_capture1-1e-8-k3_1.json#54]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-7-0-33699     #4 ratio 08 9.898e-07 (07d 0.3444) honest conv True  [state/captures/capture1/captures_capture1-1e-7-k0_101.json#8]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-8-0-33699     #4 ratio 08 9.399e-05 (07d 1.676) honest conv True  [state/captures/capture1/captures_capture1-1e-8-k0_101.json#7]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-7-0-33853     #4 ratio 08 2.834e-05 (07d 0.4176) honest conv True  [tate/captures/capture1/captures_capture1-1e-7-k0_101.json#20]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-7-0-12591     #5 ratio 08 4.1e-06 (07d 0.8511) honest conv True  [tate/captures/capture1/captures_capture1-1e-7-k0_101.json#35]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-7-0-12977     #3 ratio 08 0.0001487 (07d 2.348) honest conv True  [tate/captures/capture1/captures_capture1-1e-7-k0_101.json#65]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-8-0-33853     #4 ratio 08 0.0007204 (07d 4.177) honest conv True  [tate/captures/capture1/captures_capture1-1e-8-k0_101.json#14]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-8-0-12591     #5 ratio 08 4.047e-05 (07d 2.872) honest conv True  [tate/captures/capture1/captures_capture1-1e-8-k0_101.json#32]
+  carrier refs7          pred 9.9e-7 to 0.00072      h-1e-8-0-12977     #3 ratio 08 0.0006367 (07d 0.0002666) honest conv True  [tate/captures/capture1/captures_capture1-1e-8-k0_101.json#64]
+  carrier R2-28: n 8 min 0.000132 max 0.0001326
+  carrier W2-0-12977-5: n 2 min 0.0003298 max 0.002147
+  carrier refs7: n 14 min 9.898e-07 max 0.0007204
+  carrier Rb 2-21710 #3: n 2 min 6.356e-05 max 6.356e-05
+newly read (old_n None): referenced rows 82 distinct 82 scored 82 {'honest': 82} max ratio (0.5623397173418382, 'a2:d_h-1e-8-0-12921_a20')
+newly read and given knots (old_n None, new_n > 0): referenced rows 40 distinct 40 scored 40 {'honest': 40} max ratio (0.5623397173418382, 'a2:d_h-1e-8-0-12921_a20')
+largest converged ratios at 08: [('d:h-1e-7-1-35390|a15', '07d-A:Rt', 0.88782, 0.88782), ('a2:d_h-1e-7-1-35390_a15', '08-A:Rt', 0.88782, 0.88782), ('d:h-1e-8-1-35390|a15', '07d-A:Rt', 0.88657, 0.88657), ('a2:d_h-1e-8-1-35390_a15', '08-A:Rt~o', 0.88657, 0.88657), ('d:h-1e-7-0-12921|a20', '07d-A:Rt', 0.56234, 0.56234), ('d:h-1e-8-0-12921|a20', '07d-A:Rt', 0.56234, 0.56234)]
+converged and dishonest at 08: []
+distinct calls overall 508 rows 930 R2-28 rows [('R2-28', 0.000132010633471213), ('R2-28~o', 0.0001326070627743624), ('c-1e-7-0-13757-5', 0.000132010633471213), ('c-1e-8-0-13757-5', 0.0001326070627743624), ('a2:R_a_R2-28', 0.000132010633471213), ('a2:R_a_R2-28~o', 0.0001326070627743624), ('a2:R_c-1e-7-0-13757-5', 0.000132010633471213), ('a2:R_c-1e-8-0-13757-5', 0.0001326070627743624)]

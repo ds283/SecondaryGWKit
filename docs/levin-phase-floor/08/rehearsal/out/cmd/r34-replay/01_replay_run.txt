@@ -1,0 +1,29 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/capture/replay08_r34.py run /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_spec.json
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T13:53:36Z
+# ----
+2026-12-02T13:53:36Z # prompt 08 r34: run replay
+2026-12-02T13:53:36Z # written 2026-12-02T13:53:36Z on mps026298.phys.susx.ac.uk
+2026-12-02T13:53:36Z # script replay08_r34.py sha256 33f765c018837cf13bd3e4ef96af0a7d8ed19e1b747c0d7842000c91c54d85c0
+2026-12-02T13:53:36Z # tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+2026-12-02T13:53:36Z # main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+2026-12-02T13:53:36Z # input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_spec.json sha256 38cd17cad6140584bc62df83b5e5f0d2f7b7ca114f3b62f0e94f7959e3477efa
+2026-12-02T13:53:36Z 6 workers, 864 units, at most 6 at once
+2026-12-02T13:53:36Z start replay-h-0 (h, 144 units): pid 97750
+2026-12-02T13:53:36Z start replay-h-1 (h, 144 units): pid 97751
+2026-12-02T13:53:36Z start replay-h-2 (h, 144 units): pid 97752
+2026-12-02T13:53:36Z start replay-h-3 (h, 144 units): pid 97753
+2026-12-02T13:53:36Z start replay-h-4 (h, 144 units): pid 97754
+2026-12-02T13:53:36Z start replay-h-5 (h, 144 units): pid 97755
+2026-12-02T14:48:08Z end replay-h-5: rc 0 after 3271.7 s
+2026-12-02T14:50:37Z end replay-h-4: rc 0 after 3421.1 s
+2026-12-02T14:52:20Z end replay-h-3: rc 0 after 3524.1 s
+2026-12-02T14:53:46Z end replay-h-2: rc 0 after 3609.8 s
+2026-12-02T14:54:33Z end replay-h-1: rc 0 after 3657.3 s
+2026-12-02T14:55:08Z end replay-h-0: rc 0 after 3691.6 s
+2026-12-02T14:55:09Z done in 3692.6 s; return codes {0: 6}
+# ----
+# end 2026-12-02T14:55:09Z
+# exit 0

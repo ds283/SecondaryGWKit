@@ -1,0 +1,66 @@
+{
+ "header": [
+  "# levin-phase-floor 08: X10 on every census call",
+  "# written 2026-12-04T09:33:25Z on mps026298.phys.susx.ac.uk",
+  "# script x10_08.py sha256 b3ddaa614c083394318ded123a1b5d946072311a6d41c812e21cf9f43e5b9ff3",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl sha256 8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22"
+ ],
+ "checkpoint_sha256": "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22",
+ "counts": {
+  "units": 18560,
+  "units_done": 18560,
+  "calls": 289482,
+  "supplied": 289482,
+  "equal": 289482,
+  "empty_list": 126976
+ },
+ "by_rtol_kind": {
+  "1e-7|analytic": {
+   "calls": 107416,
+   "equal": 107416,
+   "empty": 63488
+  },
+  "1e-7|group": {
+   "calls": 37325,
+   "equal": 37325,
+   "empty": 0
+  },
+  "1e-8|analytic": {
+   "calls": 107416,
+   "equal": 107416,
+   "empty": 63488
+  },
+  "1e-8|group": {
+   "calls": 37325,
+   "equal": 37325,
+   "empty": 0
+  }
+ },
+ "listed": {
+  "differs": {
+   "n": 0,
+   "first": []
+  },
+  "reader_error": {
+   "n": 0,
+   "first": []
+  },
+  "not_supplied": {
+   "n": 0,
+   "first": []
+  },
+  "reversed": {
+   "n": 0,
+   "first": []
+  },
+  "no_record": {
+   "n": 0,
+   "first": []
+  }
+ },
+ "x10_holds": true,
+ "calls_jsonl": "out/stop3/census_calls.jsonl",
+ "calls_jsonl_sha256": "d7cc4fddf1cc9a28c313f8d61e193546ea1e09c5443f22155b99fb4f7d7d1fe6"
+}

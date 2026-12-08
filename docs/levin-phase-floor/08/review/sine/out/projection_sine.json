@@ -1,0 +1,224 @@
+{
+ "header": {
+  "written": "2026-12-04T10:10:37Z",
+  "host": "mps026298.phys.susx.ac.uk",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/cost_sine.py",
+  "script_sha256": "58c742899a624aeb51aa58499c996e31c73576fe56ece6550917a241d3bdced5",
+  "tree_head": "2fe8c438e754b73642c482762c6b0c369f0c2a59",
+  "tree_status_empty": true,
+  "main_head": "28ebaf0743e0555fb2c4512ce714884005a60eff",
+  "main_status_empty": true,
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/sample_sine_order.json": "395cb4c4f767faadb112e1802ec5e7ef91ef7f7b5b27023143a98d35f077c445"
+  },
+  "inputs_named": {}
+ },
+ "strata": {
+  "1-4|10-20": {
+   "n_population": 1000,
+   "proxy": "1-4|a|10-20",
+   "proxy_n": 48,
+   "proxy_main_mean_s": 3.1272300650695493,
+   "proxy_main_median_s": 2.924178625456989,
+   "proxy_main_max_s": 6.489628541981801,
+   "proxy_v3v4_mean_s": 2.62190936551148,
+   "unread_main_mean_s": 2.103722344552807,
+   "proxy_settled": [
+    48,
+    48
+   ],
+   "partA_decided_share": 1.0,
+   "ref48_rate": 15107.082620759273,
+   "cases": {
+    "central_48": {
+     "draws": 48,
+     "main_s": 150.10704312333837,
+     "ref48_all_s": 2345.8263180014883,
+     "leaf_s": 2495.9333611248267,
+     "mean_knots": 3.2916666666666665
+    },
+    "decided_reading": {
+     "draws": 40,
+     "main_s": 125.08920260278197,
+     "ref48_all_s": 1935.8760876711312,
+     "leaf_s": 2060.965290273913,
+     "mean_knots": 3.25
+    }
+   }
+  },
+  "1-4|20-60": {
+   "n_population": 426,
+   "proxy": "1-4|a|20-60",
+   "proxy_n": 48,
+   "proxy_main_mean_s": 3.6066023375775935,
+   "proxy_main_median_s": 2.6693705834914,
+   "proxy_main_max_s": 45.359291291912086,
+   "proxy_v3v4_mean_s": 2.3530036961698593,
+   "unread_main_mean_s": 1.7737462863272715,
+   "proxy_settled": [
+    48,
+    48
+   ],
+   "partA_decided_share": 0.9166666666666666,
+   "ref48_rate": 14949.713498729372,
+   "cases": {
+    "central_48": {
+     "draws": 48,
+     "main_s": 173.1169122037245,
+     "ref48_all_s": 2359.012432110985,
+     "leaf_s": 2532.1293443147097,
+     "mean_knots": 3.2708333333333335
+    },
+    "decided_reading": {
+     "draws": 44,
+     "main_s": 158.6905028534141,
+     "ref48_all_s": 2174.894388629152,
+     "leaf_s": 2333.5848914825665,
+     "mean_knots": 3.2954545454545454
+    }
+   }
+  },
+  "1-4|60-1e3": {
+   "n_population": 7018,
+   "proxy": "1-4|a|60-1e3",
+   "proxy_n": 144,
+   "proxy_main_mean_s": 1.3261028263667767,
+   "proxy_main_median_s": 1.3322578335064463,
+   "proxy_main_max_s": 3.2050156659679487,
+   "proxy_v3v4_mean_s": 1.1975700567159544,
+   "unread_main_mean_s": 1.5215269300730092,
+   "proxy_settled": [
+    144,
+    144
+   ],
+   "partA_decided_share": 0.034722222222222224,
+   "ref48_rate": 9889.854490116732,
+   "cases": {
+    "central_48": {
+     "draws": 48,
+     "main_s": 63.652935665605284,
+     "ref48_all_s": 3026.694480683577,
+     "leaf_s": 3090.347416349182,
+     "mean_knots": 2.625
+    },
+    "decided_reading": {
+     "draws": 1152,
+     "main_s": 1527.6704559745267,
+     "ref48_all_s": 70361.94927796016,
+     "leaf_s": 71889.61973393468,
+     "mean_knots": 2.5112847222222223
+    }
+   }
+  },
+  "5-19|10-20": {
+   "n_population": 1310,
+   "proxy": "5-19|a|10-20",
+   "proxy_n": 48,
+   "proxy_main_mean_s": 4.516778803891309,
+   "proxy_main_median_s": 4.056715686980169,
+   "proxy_main_max_s": 7.602254583034664,
+   "proxy_v3v4_mean_s": 3.7627916597969793,
+   "unread_main_mean_s": 2.103722344552807,
+   "proxy_settled": [
+    48,
+    48
+   ],
+   "partA_decided_share": 1.0,
+   "ref48_rate": 15107.082620759273,
+   "cases": {
+    "central_48": {
+     "draws": 48,
+     "main_s": 216.8053825867828,
+     "ref48_all_s": 4737.202661595239,
+     "leaf_s": 4954.008044182022,
+     "mean_knots": 7.666666666666667
+    },
+    "decided_reading": {
+     "draws": 40,
+     "main_s": 180.67115215565235,
+     "ref48_all_s": 3917.302200934524,
+     "leaf_s": 4097.973353090177,
+     "mean_knots": 7.6
+    }
+   }
+  },
+  "5-19|20-60": {
+   "n_population": 1961,
+   "proxy": "5-19|a|20-60",
+   "proxy_n": 48,
+   "proxy_main_mean_s": 4.455217876762617,
+   "proxy_main_median_s": 4.368649457988795,
+   "proxy_main_max_s": 8.238754833932035,
+   "proxy_v3v4_mean_s": 3.838459455696769,
+   "unread_main_mean_s": 1.7737462863272715,
+   "proxy_settled": [
+    48,
+    48
+   ],
+   "partA_decided_share": 1.0,
+   "ref48_rate": 14949.713498729372,
+   "cases": {
+    "central_48": {
+     "draws": 48,
+     "main_s": 213.85045808460563,
+     "ref48_all_s": 4464.8625544344495,
+     "leaf_s": 4678.713012519055,
+     "mean_knots": 7.083333333333333
+    },
+    "decided_reading": {
+     "draws": 40,
+     "main_s": 178.2087150705047,
+     "ref48_all_s": 3716.8830027895033,
+     "leaf_s": 3895.091717860008,
+     "mean_knots": 7.075
+    }
+   }
+  },
+  "5-19|60-1e3": {
+   "n_population": 2186,
+   "proxy": "5-19|a|60-1e3",
+   "proxy_n": 144,
+   "proxy_main_mean_s": 2.3025650418906785,
+   "proxy_main_median_s": 2.164782873936929,
+   "proxy_main_max_s": 5.333646875107661,
+   "proxy_v3v4_mean_s": 2.031708999944385,
+   "unread_main_mean_s": 1.5215269300730092,
+   "proxy_settled": [
+    144,
+    144
+   ],
+   "partA_decided_share": 0.0763888888888889,
+   "ref48_rate": 9889.854490116732,
+   "cases": {
+    "central_48": {
+     "draws": 48,
+     "main_s": 110.52312201075256,
+     "ref48_all_s": 5653.30865644921,
+     "leaf_s": 5763.831778459962,
+     "mean_knots": 5.770833333333333
+    },
+    "decided_reading": {
+     "draws": 524,
+     "main_s": 1206.5440819507155,
+     "ref48_all_s": 62429.92236306527,
+     "leaf_s": 63636.46644501598,
+     "mean_knots": 5.849236641221374
+    }
+   }
+  }
+ },
+ "rates_ref48_evals_per_s": {
+  "10-20": 15107.082620759273,
+  "20-60": 14949.713498729372,
+  "60-1e3": 9889.854490116732
+ },
+ "capture_upper_s": 1520.0,
+ "central_48": {
+  "one_process_s": 25034.962956949756,
+  "six_processes_s": 4172.493826158293
+ },
+ "decided_reading": {
+  "one_process_s": 149433.70143165733,
+  "six_processes_s": 24905.61690527622
+ }
+}

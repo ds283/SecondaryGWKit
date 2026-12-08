@@ -1,0 +1,37 @@
+script ef4491849f7c4ed7885176ca071ff100a92fa24594372c22614244a77302f416
+input e23f46b74828c68a8c5aeb2a826aa34668a3cbf89faf8bf0c448a4b03681a990 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33.sqlite
+input 4280001eb5d57495cc8f3666c11ed573f81d0eb2d5c99b7a0150a8a566b7bcec /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0000.sqlite
+input 3988a6a3bf53f7a576f31ba29db45e34ef8777fd23fa8b63a5edabf92cf8093c /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0001.sqlite
+input 65a8413f5963a7e3372d2dffa59b48ffe1132c4dba5a1bf295c4d3cddfcdbcf7 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0002.sqlite
+input fe4baddc2324561e38e068cc78fbfc0d126b895c6c0a97a68512ea072e3b9fc9 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-07d-r33-shard0003.sqlite
+input 2ea1c439a0c6e436596fcf25c47926a243c6afa261c02dbff389a7ad7d04e475 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite
+input 7ae326bd055963766a95ab78d8fa52ddae6dd731c9705e03a05b5a7873f5c6d6 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0000.sqlite
+input 287bbadd0f654c47657d46d88d199b05058039146e8c5957d3c9a97452b6ae8b /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0001.sqlite
+input fd715515d986adde6a45d1d13671426f031b5ba73d1e8a5c66064725c0a61513 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0002.sqlite
+input 816532d2338c03a549c0f853c2ad4f6f554ec9c697503a47fb722d7e6d92aeea /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0003.sqlite
+rows 864 864 keys equal True
+identical rows 328 moved rows 536
+  column total moved in 528 rows
+  column total_abserr moved in 528 rows
+  column total_converged moved in 0 rows
+  column analytic_rad moved in 203 rows
+  column WKB_Levin moved in 528 rows
+  column numeric_quad moved in 0 rows
+  column WKB_Levin_num_regions moved in 61 rows
+  column WKB_Levin_max_depth moved in 1 rows
+  column total_phase_limited moved in 1 rows
+total_converged up 0 down 0 converged R29 864 R30 864
+largest |dtotal|/abserr29 0.0919696  /abserr30 0.086813  at k=1000000.0 z=47846.42586643397
+rows with |dtotal| > abserr29+abserr30: 0 (S3's quantity; not scored here)
+phase_limited flips (kind, A, B): {('group', False, True): 3}
+record converged flips (kind, A, B): {}
+records with |dv| > abserrA + abserrB: 4
+   1.145 k=1e+06 q=316228 r=1e+06 z=760071.5863905636 rtol=-7.0 ('group', (2, 'G+q-r')) regions 15 -> 28
+   1.088 k=1e+06 q=316228 r=1e+06 z=755.6870974333904 rtol=-7.0 ('group', (2, 'G-q-r')) regions 50 -> 70
+   1.065 k=1e+06 q=316228 r=1e+06 z=1313.8415928578513 rtol=-7.0 ('group', (2, 'G+q-r')) regions 42 -> 56
+   1.019 k=316228 q=100000 r=316228 z=755.6870974333904 rtol=-7.0 ('group', (2, 'G-q-r')) regions 47 -> 54
+summed regions over Levin records A 183569 B 183938
+R29 group {'stationary_points': 44, 'window_pieces': 273, 'guarded_regions': 0, 'guard_at_depth_max': 0} analytic {'stationary_points': 400, 'window_pieces': 1902, 'guarded_regions': 0, 'guard_at_depth_max': 0} rows with a located point 202
+R30 group {'stationary_points': 44, 'window_pieces': 273, 'guarded_regions': 0, 'guard_at_depth_max': 0} analytic {'stationary_points': 400, 'window_pieces': 1902, 'guarded_regions': 0, 'guard_at_depth_max': 0} rows with a located point 202
+Levin records differing (non-timing): {'group': 2081, 'analytic': 247}
+group records: value bit-equal, abserr differs, no location in either: 0

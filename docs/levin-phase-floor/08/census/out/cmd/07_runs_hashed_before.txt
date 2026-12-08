@@ -1,0 +1,34 @@
+$ env PYTHONDONTWRITEBYTECODE=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B scripts/hash_runs_08.py before out/runs_hashed_before.txt
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-02T15:19:02Z
+# ----
+# levin-phase-floor 08: 07d's census and K0 run directories and working records, Part A''s VKDH5 replays, and 08's Part A, Part A'' and rehearsal records, before
+# written 2026-12-02T15:19:02Z on mps026298.phys.susx.ac.uk
+# script hash_runs_08.py sha256 a90129764beceab4e86d53846e5434a45d18a973fadfafb462bbd74d71a1acc6
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/07d/census/KEPT_ON_MAC_STUDIO.txt sha256 fb9924d1f8cdf1ba1f1680e9893c9f75280a30feecabc2d9abb187999b864455
+# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/08/measurement-add/KEPT_REPLAYS_ON_MAC_STUDIO/VKDH5.txt sha256 cb6e1d31dd68309a01659e7c14879aa406e6ae84c47fc22988eb3f73bf48b9ab
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-census-20261125T131837: 149 files, 10023130361 bytes
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-07d-k0-20261125T100420: 5 files, 8385 bytes
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census: 575 files, 1289876239 bytes
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays/VKDH5: 4294 files, 88228445 bytes
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement: 35275 files, 4089293046 bytes
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add: 21705 files, 436128347 bytes (less /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays/VKDH5, hashed above)
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal: 3515 files, 770373240 bytes
+# levin-phase-floor-07d-census-20261125T131837: checkpoint sha256 529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215 EQUAL 529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215
+# levin-phase-floor-07d-census-20261125T131837: 16 region pickles
+# levin-phase-floor-07d-census-20261125T131837: against 07d's KEPT_ON_MAC_STUDIO.txt: 149 listed, 149 present, 0 differing or missing [], 0 not listed []
+# levin-phase-floor-07d-k0-20261125T100420: 0 region pickles
+# levin-phase-floor-07d-k0-20261125T100420: against 07d's KEPT_ON_MAC_STUDIO.txt: 5 listed, 5 present, 0 differing or missing [], 0 not listed []
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-07d/census: against 07d's KEPT_ON_MAC_STUDIO.txt (pickles, files over 2 MB, raw streams): 99 listed, 0 differing or missing []; 575 files hashed in all; out/stop3/compare_census_calls.calls.jsonl listed True and equal True
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add/out/replays/VKDH5: against KEPT_REPLAYS_ON_MAC_STUDIO/VKDH5.txt: 4294 listed, 4294 present, 0 differing or missing [], 0 not listed []
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement: 35275 files hashed (compared before against after)
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/measurement-add: 21705 files hashed (compared before against after)
+# /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal: 3515 files hashed (compared before against after)
+# verdict: ALL HOLD
+wrote out/runs_hashed_before.txt sha256 17861f09f2d4fb34608db13dce287f93c097046dbef6ef10c463d91838d2994f
+# ----
+# end 2026-12-02T15:19:25Z
+# exit 0

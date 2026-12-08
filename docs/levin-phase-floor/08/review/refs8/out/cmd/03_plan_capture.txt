@@ -1,0 +1,15 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/plan_capture_refs8.py
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:07:08Z
+# ----
+# levin-phase-floor 08 refs8: the capture's plan
+# written 2026-12-04T10:07:08Z on mps026298.phys.susx.ac.uk
+# script plan_capture_refs8.py sha256 121924a7d35c01ac3f02ad7648c818dcd1ed2b1ea812ffa637091ebd6fb38a8c
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/selection_refs8.json sha256 b2dc017532df18c9a48c90a5df4fb5a7ba7a70d8a127663dd4ebe257508dda17
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/plan_capture_refs8.json 2532846c1562e85efce043e1177071ebef8aa71b6b9651d05212f3eade6ce95d
+# ----
+# end 2026-12-04T10:07:09Z
+# exit 0

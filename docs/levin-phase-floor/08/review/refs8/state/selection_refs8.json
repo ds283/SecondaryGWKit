@@ -1,0 +1,1762 @@
+[
+ {
+  "unit": "h-1e-7-0-33843",
+  "index": 1,
+  "kind": "group",
+  "notify_label": "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=5.2796e+08, z in (5.169e+11, 1.6711e+10), regime Gr, group G+r",
+  "census_value": "0x1.021e64882c838p-92",
+  "census_abserr": "0x1.7198329a21f0ap-111",
+  "census_num_regions": 12,
+  "census_max_depth": 5,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.78a11e65a7f80p+4",
+   "0x1.af89a649ba396p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 6,
+   "num_knot_values": 6,
+   "num_knot_solves": 337,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 305,
+    "sha256_passed": "a440f5a0d0f49947c8f50b0578588c27f400197f4335d9cc0c66407c98a6f989",
+    "n_reader": 305,
+    "sha256_reader": "a440f5a0d0f49947c8f50b0578588c27f400197f4335d9cc0c66407c98a6f989",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-0-33843|g1"
+ },
+ {
+  "unit": "h-1e-8-0-33843",
+  "index": 1,
+  "kind": "group",
+  "notify_label": "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=5.2796e+08, z in (5.169e+11, 1.6711e+10), regime Gr, group G+r",
+  "census_value": "0x1.021e64882c838p-92",
+  "census_abserr": "0x1.7198329a21f0ap-111",
+  "census_num_regions": 12,
+  "census_max_depth": 5,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.78a11e65a7f80p+4",
+   "0x1.af89a649ba396p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 6,
+   "num_knot_values": 6,
+   "num_knot_solves": 337,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 305,
+    "sha256_passed": "a440f5a0d0f49947c8f50b0578588c27f400197f4335d9cc0c66407c98a6f989",
+    "n_reader": 305,
+    "sha256_reader": "a440f5a0d0f49947c8f50b0578588c27f400197f4335d9cc0c66407c98a6f989",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-33843|g1"
+ },
+ {
+  "unit": "h-1e-7-0-34030",
+  "index": 1,
+  "kind": "group",
+  "notify_label": "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=6.34e+06, z in (5.169e+11, 1.6711e+10), regime Gr, group G+r",
+  "census_value": "-0x1.ffd3ee518ea5cp-93",
+  "census_abserr": "0x1.ad475f7c9d311p-111",
+  "census_num_regions": 9,
+  "census_max_depth": 5,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.78a11e65a7f80p+4",
+   "0x1.af89a649ba396p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 7,
+   "num_knot_values": 7,
+   "num_knot_solves": 376,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 305,
+    "sha256_passed": "a440f5a0d0f49947c8f50b0578588c27f400197f4335d9cc0c66407c98a6f989",
+    "n_reader": 305,
+    "sha256_reader": "a440f5a0d0f49947c8f50b0578588c27f400197f4335d9cc0c66407c98a6f989",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-0-34030|g1"
+ },
+ {
+  "unit": "h-1e-8-0-34030",
+  "index": 1,
+  "kind": "group",
+  "notify_label": "k=3.05e+07/Mpc, q=9.85e+05/Mpc, r=3.05e+07/Mpc @ z_response=6.34e+06, z in (5.169e+11, 1.6711e+10), regime Gr, group G+r",
+  "census_value": "-0x1.ffd3ee518ea5cp-93",
+  "census_abserr": "0x1.ad475f7c9d311p-111",
+  "census_num_regions": 9,
+  "census_max_depth": 5,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.78a11e65a7f80p+4",
+   "0x1.af89a649ba396p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 7,
+   "num_knot_values": 7,
+   "num_knot_solves": 376,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 305,
+    "sha256_passed": "a440f5a0d0f49947c8f50b0578588c27f400197f4335d9cc0c66407c98a6f989",
+    "n_reader": 305,
+    "sha256_reader": "a440f5a0d0f49947c8f50b0578588c27f400197f4335d9cc0c66407c98a6f989",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-34030|g1"
+ },
+ {
+  "unit": "h-1e-8-0-33739",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=7.6274e+07, z in (1.709e+09, 7.6274e+07), regime Gqr, group G-q+r",
+  "census_value": "-0x1.5d4dfdd2ffe78p-78",
+  "census_abserr": "0x1.65c634400d936p-105",
+  "census_num_regions": 30,
+  "census_max_depth": 6,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.2265c2fc155acp+4",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 12,
+   "num_knot_values": 12,
+   "num_knot_solves": 256,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 269,
+    "sha256_passed": "5f6d9fae90149e2a033b5788aee60db3d0a90e17348f7a875d806fb7603d3b3a",
+    "n_reader": 269,
+    "sha256_reader": "5f6d9fae90149e2a033b5788aee60db3d0a90e17348f7a875d806fb7603d3b3a",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-33739|g5"
+ },
+ {
+  "unit": "h-1e-8-1-37657",
+  "index": 6,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G-q-r",
+  "census_value": "-0x1.fc36b1700b20cp-85",
+  "census_abserr": "0x1.970e9429a2927p-110",
+  "census_num_regions": 74,
+  "census_max_depth": 14,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.0492a60d970cap+2",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 47,
+   "num_knot_values": 39,
+   "num_knot_solves": 1622,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1593,
+    "sha256_passed": "cbb32f1694463fd6449987d4b47ce772107ebffccbfe1632deef4620887b0d11",
+    "n_reader": 1593,
+    "sha256_reader": "cbb32f1694463fd6449987d4b47ce772107ebffccbfe1632deef4620887b0d11",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-37657|g6"
+ },
+ {
+  "unit": "h-1e-8-1-35266",
+  "index": 6,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=3.032e+05, z in (5.406e+09, 3.032e+05), regime Gqr, group G-q-r",
+  "census_value": "-0x1.43e9941dcd8afp-83",
+  "census_abserr": "0x1.7b8c197c4d0edp-110",
+  "census_num_regions": 66,
+  "census_max_depth": 12,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.93e8c4308d6d0p+3",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 35,
+   "num_knot_values": 22,
+   "num_knot_solves": 706,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 849,
+    "sha256_passed": "ef49446131067c408c5559c1788c12fbee0f1e16b8dbfe0954fefea8f844baf0",
+    "n_reader": 849,
+    "sha256_reader": "ef49446131067c408c5559c1788c12fbee0f1e16b8dbfe0954fefea8f844baf0",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-35266|g6"
+ },
+ {
+  "unit": "h-1e-8-1-10990",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.0056e+08, z in (5.406e+09, 1.0056e+08), regime Gqr, group G+q-r",
+  "census_value": "0x1.a585b70aa8650p-83",
+  "census_abserr": "0x1.ace831cd30127p-110",
+  "census_num_regions": 44,
+  "census_max_depth": 10,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.26d1d4cc507bcp+4",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 26,
+   "num_knot_values": 22,
+   "num_knot_solves": 490,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 345,
+    "sha256_passed": "5ea3eb542f513f922b9e74022c4d708d74de92e87c6f091839aa1803300bbe20",
+    "n_reader": 345,
+    "sha256_reader": "5ea3eb542f513f922b9e74022c4d708d74de92e87c6f091839aa1803300bbe20",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-10990|g4"
+ },
+ {
+  "unit": "h-1e-8-1-2263",
+  "index": 6,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.2031, z in (5.406e+09, 1.2031), regime Gqr, group G-q-r",
+  "census_value": "0x1.4211af5b0a8fcp-83",
+  "census_abserr": "0x1.862c290f810ddp-110",
+  "census_num_regions": 72,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.94672aae90c1dp-1",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 40,
+   "num_knot_values": 29,
+   "num_knot_solves": 1657,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1929,
+    "sha256_passed": "9aa03768be57fbf1bafced792ab00daa7d37449d7d65e5fa6f3b816294608efc",
+    "n_reader": 1929,
+    "sha256_reader": "9aa03768be57fbf1bafced792ab00daa7d37449d7d65e5fa6f3b816294608efc",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-2263|g6"
+ },
+ {
+  "unit": "h-1e-7-1-37657",
+  "index": 6,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G-q-r",
+  "census_value": "-0x1.fc36b170049f4p-85",
+  "census_abserr": "0x1.16bf7b2f56684p-108",
+  "census_num_regions": 64,
+  "census_max_depth": 14,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.0492a60d970cap+2",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 43,
+   "num_knot_values": 35,
+   "num_knot_solves": 1605,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1593,
+    "sha256_passed": "cbb32f1694463fd6449987d4b47ce772107ebffccbfe1632deef4620887b0d11",
+    "n_reader": 1593,
+    "sha256_reader": "cbb32f1694463fd6449987d4b47ce772107ebffccbfe1632deef4620887b0d11",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-1-37657|g6"
+ },
+ {
+  "unit": "h-1e-8-0-12678",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.2075e+06, z in (1.6711e+10, 1.2075e+06), regime Gqr, group G-q-r",
+  "census_value": "0x1.7bbfa84210f92p-82",
+  "census_abserr": "0x1.cce138796f012p-109",
+  "census_num_regions": 68,
+  "census_max_depth": 11,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.c021712d4efddp+3",
+   "0x1.78a11e65a7f80p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 36,
+   "num_knot_values": 26,
+   "num_knot_solves": 656,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 835,
+    "sha256_passed": "f72beddc05a7135a524095b30d0df9f7e25892d0c4f0a2d847af464c81995cba",
+    "n_reader": 835,
+    "sha256_reader": "f72beddc05a7135a524095b30d0df9f7e25892d0c4f0a2d847af464c81995cba",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-12678|g4"
+ },
+ {
+  "unit": "h-1e-8-0-12956",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=6328.3, z in (1.6711e+10, 6328.3), regime Gqr, group G-q-r",
+  "census_value": "0x1.12efdeb6a0953p-82",
+  "census_abserr": "0x1.6756df3c18e67p-109",
+  "census_num_regions": 98,
+  "census_max_depth": 12,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.181815c5db24fp+3",
+   "0x1.78a11e65a7f80p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 39,
+   "num_knot_values": 32,
+   "num_knot_solves": 1284,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1291,
+    "sha256_passed": "281b4e6ecb1c6fb8c13d8d74b07c70b919067340173e64146ec187aecd1c4323",
+    "n_reader": 1291,
+    "sha256_reader": "281b4e6ecb1c6fb8c13d8d74b07c70b919067340173e64146ec187aecd1c4323",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-12956|g4"
+ },
+ {
+  "unit": "h-1e-8-3-34157",
+  "index": 1,
+  "kind": "group",
+  "notify_label": "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=2.2999e+05, z in (5.2861e+10, 2.2999e+05), regime Gqr, group G+q+r",
+  "census_value": "-0x1.008ff7d715388p-85",
+  "census_abserr": "0x1.7ee2a9e8a9175p-111",
+  "census_num_regions": 133,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.8b10a2c215f75p+3",
+   "0x1.8b0e134cd0b2cp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 45,
+   "num_knot_values": 28,
+   "num_knot_solves": 770,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1087,
+    "sha256_passed": "1b6d2bcdee053d683b9a5d07ef4f5e86fca70822e4e00810cdb3226ce60748e1",
+    "n_reader": 1087,
+    "sha256_reader": "1b6d2bcdee053d683b9a5d07ef4f5e86fca70822e4e00810cdb3226ce60748e1",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-3-34157|g1"
+ },
+ {
+  "unit": "h-1e-8-0-33853",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r",
+  "census_value": "-0x1.bdb2b1ad905b4p-81",
+  "census_abserr": "0x1.2670d0ec16d1ep-107",
+  "census_num_regions": 43,
+  "census_max_depth": 8,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.34160a3e0d67fp+4",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 15,
+   "num_knot_values": 11,
+   "num_knot_solves": 255,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 273,
+    "sha256_passed": "7775f6d670d45e55a53f0b4625cc918528efd843a106ce948c2d4d83b9d637d3",
+    "n_reader": 273,
+    "sha256_reader": "7775f6d670d45e55a53f0b4625cc918528efd843a106ce948c2d4d83b9d637d3",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-33853|g4"
+ },
+ {
+  "unit": "h-1e-7-0-12677",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.5919e+06, z in (1.709e+09, 1.5919e+06), regime Gqr, group G+q-r",
+  "census_value": "-0x1.ab6764238cf04p-80",
+  "census_abserr": "0x1.a90e7991e8994p-105",
+  "census_num_regions": 67,
+  "census_max_depth": 12,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.c8f994641b8f9p+3",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 33,
+   "num_knot_values": 26,
+   "num_knot_solves": 696,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 605,
+    "sha256_passed": "6d4fe592d237bbcdd011c2156b1a1eb7eab1bedaa5f69cbbd63b58ed4abe49a7",
+    "n_reader": 605,
+    "sha256_reader": "6d4fe592d237bbcdd011c2156b1a1eb7eab1bedaa5f69cbbd63b58ed4abe49a7",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-0-12677|g4"
+ },
+ {
+  "unit": "h-1e-8-0-34020",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.4527e+07, z in (1.6711e+10, 1.4527e+07), regime Gqr, group G-q-r",
+  "census_value": "-0x1.6d4eeb292d694p-82",
+  "census_abserr": "0x1.acceba8fa2e0cp-109",
+  "census_num_regions": 84,
+  "census_max_depth": 10,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.07dd58248ea21p+4",
+   "0x1.78a11e65a7f80p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 42,
+   "num_knot_values": 28,
+   "num_knot_solves": 627,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 619,
+    "sha256_passed": "62d5dd5793e82f705fe1dc1c117be9c41ba3de60f2e162e1badfb395b65c6d2e",
+    "n_reader": 619,
+    "sha256_reader": "62d5dd5793e82f705fe1dc1c117be9c41ba3de60f2e162e1badfb395b65c6d2e",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-34020|g4"
+ },
+ {
+  "unit": "h-1e-8-2-21780",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q+r",
+  "census_value": "-0x1.678c401f738c9p-86",
+  "census_abserr": "0x1.a62191bc6c6d4p-112",
+  "census_num_regions": 36,
+  "census_max_depth": 8,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.34160a3e0d67fp+4",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 23,
+   "num_knot_values": 16,
+   "num_knot_solves": 362,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 273,
+    "sha256_passed": "7775f6d670d45e55a53f0b4625cc918528efd843a106ce948c2d4d83b9d637d3",
+    "n_reader": 273,
+    "sha256_reader": "7775f6d670d45e55a53f0b4625cc918528efd843a106ce948c2d4d83b9d637d3",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-2-21780|g5"
+ },
+ {
+  "unit": "h-1e-7-1-11268",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r",
+  "census_value": "0x1.50fb743c702a4p-82",
+  "census_abserr": "0x1.83aae5426ce87p-107",
+  "census_num_regions": 47,
+  "census_max_depth": 12,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.07dd58248ea21p+4",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 33,
+   "num_knot_values": 22,
+   "num_knot_solves": 529,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 413,
+    "sha256_passed": "950a0414cfb1787c8e32a94d5048eff65d7f89d950345ea0727a8e25ad089517",
+    "n_reader": 413,
+    "sha256_reader": "950a0414cfb1787c8e32a94d5048eff65d7f89d950345ea0727a8e25ad089517",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-1-11268|g5"
+ },
+ {
+  "unit": "h-1e-8-1-11081",
+  "index": 6,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=9.1763e+08, z in (5.406e+09, 9.1763e+08), regime Gqr, group G-q-r",
+  "census_value": "0x1.7b25eebec0200p-83",
+  "census_abserr": "0x1.fba91ec458469p-110",
+  "census_num_regions": 19,
+  "census_max_depth": 7,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.4a326352957fcp+4",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 13,
+   "num_knot_values": 12,
+   "num_knot_solves": 281,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 153,
+    "sha256_passed": "16e53e72d95fc83578944260173f0e843325f74848809fb5444d48af4883870b",
+    "n_reader": 153,
+    "sha256_reader": "16e53e72d95fc83578944260173f0e843325f74848809fb5444d48af4883870b",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-11081|g6"
+ },
+ {
+  "unit": "h-1e-8-2-21848",
+  "index": 3,
+  "kind": "group",
+  "notify_label": "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=7.6274e+07, z in (5.406e+09, 7.6274e+07), regime Gqr, group G+q+r",
+  "census_value": "0x1.9a6fad964fb6cp-87",
+  "census_abserr": "0x1.4370016ffec74p-113",
+  "census_num_regions": 75,
+  "census_max_depth": 11,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.2265c2fc155acp+4",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 32,
+   "num_knot_values": 20,
+   "num_knot_solves": 478,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 369,
+    "sha256_passed": "dea911fa4b62bb86949ad9e63440e6f054842f124761012b6162cd1aa8162f43",
+    "n_reader": 369,
+    "sha256_reader": "dea911fa4b62bb86949ad9e63440e6f054842f124761012b6162cd1aa8162f43",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-2-21848|g3"
+ },
+ {
+  "unit": "h-1e-8-0-33814",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.3257e+08, z in (1.709e+09, 1.3257e+08), regime Gqr, group G-q+r",
+  "census_value": "-0x1.ce216946bb421p-77",
+  "census_abserr": "0x1.0af263dec2466p-103",
+  "census_num_regions": 12,
+  "census_max_depth": 4,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.2b3de69cc0261p+4",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 6,
+   "num_knot_values": 6,
+   "num_knot_solves": 228,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 221,
+    "sha256_passed": "d28a133ed4a0d80e6498bd195e81a32d93d29eca2afcaee34e424d43a2bc0a59",
+    "n_reader": 221,
+    "sha256_reader": "d28a133ed4a0d80e6498bd195e81a32d93d29eca2afcaee34e424d43a2bc0a59",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-33814|g5"
+ },
+ {
+  "unit": "h-1e-8-0-1956",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=8.3275, z in (5.406e+09, 8.3275), regime Gqr, group G-q-r",
+  "census_value": "-0x1.201d06ea38ba1p-78",
+  "census_abserr": "0x1.4aeb8a9c5518fp-105",
+  "census_num_regions": 90,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.1dd1d1a820b9fp+1",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 50,
+   "num_knot_values": 35,
+   "num_knot_solves": 1436,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1761,
+    "sha256_passed": "1740c66276253e513f372d340ddbefdf89b601843f8d948f78626ed5e72bfd22",
+    "n_reader": 1761,
+    "sha256_reader": "1740c66276253e513f372d340ddbefdf89b601843f8d948f78626ed5e72bfd22",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-1956|g4"
+ },
+ {
+  "unit": "h-1e-8-1-35361",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=43804, z in (1.709e+09, 43804), regime Gqr, group G+q-r",
+  "census_value": "0x1.2b95788fce28ep-85",
+  "census_abserr": "0x1.f4b9c8fac4d0ep-111",
+  "census_num_regions": 67,
+  "census_max_depth": 14,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.55fff3b6f165dp+3",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 45,
+   "num_knot_values": 32,
+   "num_knot_solves": 833,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 917,
+    "sha256_passed": "556b8f8394af988d99fc7074cca8fec2f2286fb122986990bf6c2c33ac060a6e",
+    "n_reader": 917,
+    "sha256_reader": "556b8f8394af988d99fc7074cca8fec2f2286fb122986990bf6c2c33ac060a6e",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-35361|g4"
+ },
+ {
+  "unit": "h-1e-8-2-21681",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=3.0377e+08, z in (5.406e+09, 3.0377e+08), regime Gqr, group G-q+r",
+  "census_value": "-0x1.5c3348808bd35p-86",
+  "census_abserr": "0x1.6922a77048db5p-112",
+  "census_num_regions": 18,
+  "census_max_depth": 6,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.38821c0eda138p+4",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 15,
+   "num_knot_values": 13,
+   "num_knot_solves": 356,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 249,
+    "sha256_passed": "f22e421f6085954921ae9de2afcebf557ef44e9e1dfa931fcbb86024a83d8d2a",
+    "n_reader": 249,
+    "sha256_reader": "f22e421f6085954921ae9de2afcebf557ef44e9e1dfa931fcbb86024a83d8d2a",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-2-21681|g5"
+ },
+ {
+  "unit": "h-1e-8-0-12591",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r",
+  "census_value": "-0x1.9bf525ef97a69p-77",
+  "census_abserr": "0x1.04288dd9196e2p-103",
+  "census_num_regions": 60,
+  "census_max_depth": 10,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.07dd58248ea21p+4",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 23,
+   "num_knot_values": 17,
+   "num_knot_solves": 427,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 413,
+    "sha256_passed": "950a0414cfb1787c8e32a94d5048eff65d7f89d950345ea0727a8e25ad089517",
+    "n_reader": 413,
+    "sha256_reader": "950a0414cfb1787c8e32a94d5048eff65d7f89d950345ea0727a8e25ad089517",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-12591|g5"
+ },
+ {
+  "unit": "h-1e-7-3-34434",
+  "index": 1,
+  "kind": "group",
+  "notify_label": "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1.0037e+05, z in (5.2861e+10, 1.0037e+05), regime Gqr, group G+q+r",
+  "census_value": "-0x1.60b12aef52818p-86",
+  "census_abserr": "0x1.b4ef3dfa97772p-110",
+  "census_num_regions": 59,
+  "census_max_depth": 9,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.708843a21cc1fp+3",
+   "0x1.8b0e134cd0b2cp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 43,
+   "num_knot_values": 32,
+   "num_knot_solves": 1042,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1159,
+    "sha256_passed": "afa9548811589381207eb98baac46471013a93dfa234d3385e7c22b339c7aeeb",
+    "n_reader": 1159,
+    "sha256_reader": "afa9548811589381207eb98baac46471013a93dfa234d3385e7c22b339c7aeeb",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-3-34434|g1"
+ },
+ {
+  "unit": "h-1e-7-0-2006",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=57.642, z in (1.709e+09, 57.642), regime Gqr, group G+q-r",
+  "census_value": "-0x1.da8caa8a4e690p-80",
+  "census_abserr": "0x1.8d1ad57ce9badp-103",
+  "census_num_regions": 68,
+  "census_max_depth": 12,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.0492a60d970cap+2",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 48,
+   "num_knot_values": 34,
+   "num_knot_solves": 1229,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1493,
+    "sha256_passed": "84f5e7dd72a22e4c01a8e5797a661a942e59f98a76e9f37ea38146437755a93a",
+    "n_reader": 1493,
+    "sha256_reader": "84f5e7dd72a22e4c01a8e5797a661a942e59f98a76e9f37ea38146437755a93a",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-0-2006|g4"
+ },
+ {
+  "unit": "h-1e-7-1-34520",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=526.01, z in (1.709e+09, 526.01), regime Gqr, group G-q+r",
+  "census_value": "0x1.1f6479b3446fcp-82",
+  "census_abserr": "0x1.74c93cb11fc6ap-106",
+  "census_num_regions": 63,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.911a319d4c4f8p+2",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 42,
+   "num_knot_values": 39,
+   "num_knot_solves": 1126,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1301,
+    "sha256_passed": "2a97a418e7bc01062feb4f4f76b869855964c920b8ddd2fbb523771346794f14",
+    "n_reader": 1301,
+    "sha256_reader": "2a97a418e7bc01062feb4f4f76b869855964c920b8ddd2fbb523771346794f14",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-1-34520|g5"
+ },
+ {
+  "unit": "h-1e-8-0-12975",
+  "index": 2,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=1589, z in (5.406e+09, 1589), regime Gqr, group G+q-r",
+  "census_value": "0x1.11c1abd3fe864p-78",
+  "census_abserr": "0x1.433ac70e72863p-105",
+  "census_num_regions": 113,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.d7c67f3abf1ebp+2",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 52,
+   "num_knot_values": 37,
+   "num_knot_solves": 1026,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1305,
+    "sha256_passed": "77d50bc4d18b0b0c29a196315c95eeee37438fce3a721bccd622171c37467562",
+    "n_reader": 1305,
+    "sha256_reader": "77d50bc4d18b0b0c29a196315c95eeee37438fce3a721bccd622171c37467562",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-12975|g2"
+ },
+ {
+  "unit": "h-1e-8-0-12975",
+  "index": 3,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=1589, z in (5.406e+09, 1589), regime Gqr, group G-q+r",
+  "census_value": "0x1.11c1abd3fe864p-78",
+  "census_abserr": "0x1.433ac70e72863p-105",
+  "census_num_regions": 113,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.d7c67f3abf1ebp+2",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 52,
+   "num_knot_values": 37,
+   "num_knot_solves": 1026,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1305,
+    "sha256_passed": "77d50bc4d18b0b0c29a196315c95eeee37438fce3a721bccd622171c37467562",
+    "n_reader": 1305,
+    "sha256_reader": "77d50bc4d18b0b0c29a196315c95eeee37438fce3a721bccd622171c37467562",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-12975|g3"
+ },
+ {
+  "unit": "h-1e-7-0-33980",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G+q-r",
+  "census_value": "0x1.4c598428e1a60p-79",
+  "census_abserr": "0x1.6aaae4a923fffp-103",
+  "census_num_regions": 29,
+  "census_max_depth": 11,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.fe0a69201115bp+3",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 20,
+   "num_knot_values": 19,
+   "num_knot_solves": 575,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 461,
+    "sha256_passed": "4f16c1b971c1966de22b143d3e2ad7be2199f2e4bb857922ceb6acbfbe8cb47c",
+    "n_reader": 461,
+    "sha256_reader": "4f16c1b971c1966de22b143d3e2ad7be2199f2e4bb857922ceb6acbfbe8cb47c",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-0-33980|g4"
+ },
+ {
+  "unit": "h-1e-8-1-35368",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=8342.9, z in (1.709e+09, 8342.9), regime Gqr, group G+q-r",
+  "census_value": "-0x1.328b897d5e6bbp-84",
+  "census_abserr": "0x1.5defb1aec9c7cp-110",
+  "census_num_regions": 94,
+  "census_max_depth": 12,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.20efe9649135fp+3",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 53,
+   "num_knot_values": 27,
+   "num_knot_solves": 772,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1061,
+    "sha256_passed": "64d68c11011540edd3f597e1a19c5d237f9fd12f8fc47c7bb1cb9bb3e55dcb90",
+    "n_reader": 1061,
+    "sha256_reader": "64d68c11011540edd3f597e1a19c5d237f9fd12f8fc47c7bb1cb9bb3e55dcb90",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-35368|g4"
+ },
+ {
+  "unit": "h-1e-8-3-37337",
+  "index": 1,
+  "kind": "group",
+  "notify_label": "k=1e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1205.3, z in (5.2861e+10, 1205.3), regime Gqr, group G+q+r",
+  "census_value": "0x1.9bfd3824999ccp-84",
+  "census_abserr": "0x1.a737b2fc17ed1p-110",
+  "census_num_regions": 62,
+  "census_max_depth": 10,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.c6197fac4837bp+2",
+   "0x1.8b0e134cd0b2cp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 43,
+   "num_knot_values": 29,
+   "num_knot_solves": 1115,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1543,
+    "sha256_passed": "605c3ed10460c6bda6a410ba9a1f5a9b8fdf2f8bec71cff3f89c821af1db2024",
+    "n_reader": 1543,
+    "sha256_reader": "605c3ed10460c6bda6a410ba9a1f5a9b8fdf2f8bec71cff3f89c821af1db2024",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-3-37337|g1"
+ },
+ {
+  "unit": "h-1e-7-1-35404",
+  "index": 6,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=57749, z in (5.406e+09, 57749), regime Gqr, group G-q-r",
+  "census_value": "0x1.a434a9d603aa0p-84",
+  "census_abserr": "0x1.0062810d02fe8p-107",
+  "census_num_regions": 70,
+  "census_max_depth": 12,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.5ed80bc986ac4p+3",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 33,
+   "num_knot_values": 19,
+   "num_knot_solves": 851,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 993,
+    "sha256_passed": "e9e19942d95e6897eccbbd0aa9e2049e7b22c9b7fa2bd862d95bcfe04674c1cf",
+    "n_reader": 993,
+    "sha256_reader": "e9e19942d95e6897eccbbd0aa9e2049e7b22c9b7fa2bd862d95bcfe04674c1cf",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-1-35404|g6"
+ },
+ {
+  "unit": "h-1e-8-0-12723",
+  "index": 3,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.7445e+05, z in (1.709e+09, 1.7445e+05), regime Gqr, group G+q+r",
+  "census_value": "0x1.f35415e3aa75bp-77",
+  "census_abserr": "0x1.4235c048081bap-103",
+  "census_num_regions": 80,
+  "census_max_depth": 12,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.8238820712ad9p+3",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 37,
+   "num_knot_values": 29,
+   "num_knot_solves": 717,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 797,
+    "sha256_passed": "d9570707df0b7f1a64c62c248ad4ef61233fd74cf622bdb436506aeae864961c",
+    "n_reader": 797,
+    "sha256_reader": "d9570707df0b7f1a64c62c248ad4ef61233fd74cf622bdb436506aeae864961c",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-12723|g3"
+ },
+ {
+  "unit": "h-1e-7-3-34192",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=2.7669e+06, z in (1.6711e+10, 2.7669e+06), regime Gqr, group G-q-r",
+  "census_value": "0x1.1a3071347bf68p-82",
+  "census_abserr": "0x1.7f549f67ac401p-106",
+  "census_num_regions": 36,
+  "census_max_depth": 8,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.daa9db1938f9cp+3",
+   "0x1.78a11e65a7f80p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 31,
+   "num_knot_values": 29,
+   "num_knot_solves": 774,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 763,
+    "sha256_passed": "63a3e39bf96d695e478612aab9702ac96333b53f820b006faafdc1eb17511588",
+    "n_reader": 763,
+    "sha256_reader": "63a3e39bf96d695e478612aab9702ac96333b53f820b006faafdc1eb17511588",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-3-34192|g4"
+ },
+ {
+  "unit": "h-1e-7-1-11248",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=4.3885e+07, z in (1.709e+09, 4.3885e+07), regime Gqr, group G-q+r",
+  "census_value": "-0x1.cfd8de5f64990p-83",
+  "census_abserr": "0x1.3283e8a257e3bp-106",
+  "census_num_regions": 14,
+  "census_max_depth": 5,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.198d9f5c84ee3p+4",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 12,
+   "num_knot_values": 12,
+   "num_knot_solves": 379,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 317,
+    "sha256_passed": "97f1a54583146109a9e2bc6ead82681ec9908806db5499b60a4113f19527ba1c",
+    "n_reader": 317,
+    "sha256_reader": "97f1a54583146109a9e2bc6ead82681ec9908806db5499b60a4113f19527ba1c",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-1-11248|g5"
+ },
+ {
+  "unit": "h-1e-8-1-1750",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=526.01, z in (1.6711e+10, 526.01), regime Gqr, group G-q-r",
+  "census_value": "0x1.ebeefc76d6cd0p-88",
+  "census_abserr": "0x1.938475194f74cp-110",
+  "census_num_regions": 96,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.911a319d4c4f8p+2",
+   "0x1.78a11e65a7f80p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 50,
+   "num_knot_values": 34,
+   "num_knot_solves": 866,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1507,
+    "sha256_passed": "7539daff88d1ded9237cb7ae6ecd842fb843f3b73b320b8cbf7eb84314b2f093",
+    "n_reader": 1507,
+    "sha256_reader": "7539daff88d1ded9237cb7ae6ecd842fb843f3b73b320b8cbf7eb84314b2f093",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-1750|g4"
+ },
+ {
+  "unit": "h-1e-7-1-1750",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=526.01, z in (1.6711e+10, 526.01), regime Gqr, group G-q-r",
+  "census_value": "0x1.ebeefc76d9e10p-88",
+  "census_abserr": "0x1.93850d1946ddcp-110",
+  "census_num_regions": 95,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.911a319d4c4f8p+2",
+   "0x1.78a11e65a7f80p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 51,
+   "num_knot_values": 35,
+   "num_knot_solves": 1055,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1507,
+    "sha256_passed": "7539daff88d1ded9237cb7ae6ecd842fb843f3b73b320b8cbf7eb84314b2f093",
+    "n_reader": 1507,
+    "sha256_reader": "7539daff88d1ded9237cb7ae6ecd842fb843f3b73b320b8cbf7eb84314b2f093",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-1-1750|g4"
+ },
+ {
+  "unit": "h-1e-8-1-1849",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=1589, z in (1.6711e+10, 1589), regime Gqr, group G-q-r",
+  "census_value": "-0x1.cfc0e3312ea25p-84",
+  "census_abserr": "0x1.655f4dce17a45p-110",
+  "census_num_regions": 86,
+  "census_max_depth": 14,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.d7c67f3abf1ebp+2",
+   "0x1.78a11e65a7f80p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 36,
+   "num_knot_values": 28,
+   "num_knot_solves": 1300,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1411,
+    "sha256_passed": "585523cf567341763d2e2f241e949a5dcd0cb09f7a47cd4350a6d7489d8c9b42",
+    "n_reader": 1411,
+    "sha256_reader": "585523cf567341763d2e2f241e949a5dcd0cb09f7a47cd4350a6d7489d8c9b42",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-1849|g4"
+ },
+ {
+  "unit": "h-1e-7-3-663",
+  "index": 2,
+  "kind": "group",
+  "notify_label": "k=9.7e+06/Mpc, q=3.14e+05/Mpc, r=9.7e+06/Mpc @ z_response=1.3427e+10, z in (1.6721e+11, 1.3427e+10), regime Gr, group G-r",
+  "census_value": "0x1.24e4ba939ec31p-90",
+  "census_abserr": "0x1.01cb1b76abfdcp-110",
+  "census_num_regions": 9,
+  "census_max_depth": 5,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.7520e5a02342fp+4",
+   "0x1.9d7b0833fb59fp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 10,
+   "num_knot_values": 10,
+   "num_knot_solves": 355,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 227,
+    "sha256_passed": "5b32be123cf13c1d229343f42e162982d38f42a8e90d235330a3a4f8c63b0bc7",
+    "n_reader": 227,
+    "sha256_reader": "5b32be123cf13c1d229343f42e162982d38f42a8e90d235330a3a4f8c63b0bc7",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-3-663|g2"
+ },
+ {
+  "unit": "h-1e-8-3-663",
+  "index": 2,
+  "kind": "group",
+  "notify_label": "k=9.7e+06/Mpc, q=3.14e+05/Mpc, r=9.7e+06/Mpc @ z_response=1.3427e+10, z in (1.6721e+11, 1.3427e+10), regime Gr, group G-r",
+  "census_value": "0x1.24e4ba939ec31p-90",
+  "census_abserr": "0x1.01cb1b76abfdcp-110",
+  "census_num_regions": 9,
+  "census_max_depth": 5,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.7520e5a02342fp+4",
+   "0x1.9d7b0833fb59fp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 10,
+   "num_knot_values": 10,
+   "num_knot_solves": 355,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 227,
+    "sha256_passed": "5b32be123cf13c1d229343f42e162982d38f42a8e90d235330a3a4f8c63b0bc7",
+    "n_reader": 227,
+    "sha256_reader": "5b32be123cf13c1d229343f42e162982d38f42a8e90d235330a3a4f8c63b0bc7",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-3-663|g2"
+ },
+ {
+  "unit": "h-1e-7-0-12977",
+  "index": 3,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=914.24, z in (1.709e+09, 914.24), regime Gqr, group G+q+r",
+  "census_value": "-0x1.8dff4c0cd5330p-79",
+  "census_abserr": "0x1.0140959d7238bp-102",
+  "census_num_regions": 137,
+  "census_max_depth": 14,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.b46d8b2f5c086p+2",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 59,
+   "num_knot_values": 43,
+   "num_knot_solves": 1111,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1253,
+    "sha256_passed": "e622d9fe4f2d1fc6c12f54b3f762eb2ef11c256afb656453c16f9ebe0d10fc22",
+    "n_reader": 1253,
+    "sha256_reader": "e622d9fe4f2d1fc6c12f54b3f762eb2ef11c256afb656453c16f9ebe0d10fc22",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-0-12977|g3"
+ },
+ {
+  "unit": "h-1e-7-1-11119",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=5.2796e+08, z in (1.709e+09, 5.2796e+08), regime Gqr, group G-q+r",
+  "census_value": "0x1.26005b745f457p-81",
+  "census_abserr": "0x1.85396ddc4d83dp-106",
+  "census_num_regions": 5,
+  "census_max_depth": 3,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.415a3fb0a3640p+4",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 6,
+   "num_knot_values": 6,
+   "num_knot_solves": 208,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 101,
+    "sha256_passed": "e49ae89d3fcedbda2d686bb25221096757054f3ad7a7654d20b0e68ccd6fefbd",
+    "n_reader": 101,
+    "sha256_reader": "e49ae89d3fcedbda2d686bb25221096757054f3ad7a7654d20b0e68ccd6fefbd",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-1-11119|g5"
+ },
+ {
+  "unit": "h-1e-8-1-20691",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=6.3517e+09, z in (5.2861e+10, 6.3517e+09), regime Gqr, group G-q-r",
+  "census_value": "-0x1.9b226c69f2ee8p-86",
+  "census_abserr": "0x1.e5ad4793c8638p-113",
+  "census_num_regions": 9,
+  "census_max_depth": 4,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.6926e009e642ap+4",
+   "0x1.8b0e134cd0b2cp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 7,
+   "num_knot_values": 7,
+   "num_knot_solves": 230,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 199,
+    "sha256_passed": "be0550816c95a118d1296d5a4820ab7a2c4213910a65a49f87ec4758c13cea64",
+    "n_reader": 199,
+    "sha256_reader": "be0550816c95a118d1296d5a4820ab7a2c4213910a65a49f87ec4758c13cea64",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-1-20691|g4"
+ },
+ {
+  "unit": "h-1e-7-1-35388",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=14500, z in (1.709e+09, 14500), regime Gqr, group G-q+r",
+  "census_value": "-0x1.84c2cf166ad48p-83",
+  "census_abserr": "0x1.2e96ca4c80d04p-106",
+  "census_num_regions": 60,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.329fc5ed4906ap+3",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 34,
+   "num_knot_values": 24,
+   "num_knot_solves": 880,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1013,
+    "sha256_passed": "512cc0633a73adf90491b79a5fdb320e82e7b0e1cc63c1bd96171b79bb75d39a",
+    "n_reader": 1013,
+    "sha256_reader": "512cc0633a73adf90491b79a5fdb320e82e7b0e1cc63c1bd96171b79bb75d39a",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-1-35388|g5"
+ },
+ {
+  "unit": "h-1e-8-0-33831",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=5.2796e+08, z in (1.6711e+10, 5.2796e+08), regime Gqr, group G-q-r",
+  "census_value": "0x1.3e9e5be739fc4p-81",
+  "census_abserr": "0x1.a6a396c469240p-108",
+  "census_num_regions": 27,
+  "census_max_depth": 6,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.415a3fb0a3640p+4",
+   "0x1.78a11e65a7f80p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 14,
+   "num_knot_values": 12,
+   "num_knot_solves": 295,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 307,
+    "sha256_passed": "2fd9ceb04a03fc92f459ffc41f828540ef8ea55ec4437f33795e04fcd9a8a296",
+    "n_reader": 307,
+    "sha256_reader": "2fd9ceb04a03fc92f459ffc41f828540ef8ea55ec4437f33795e04fcd9a8a296",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-33831|g4"
+ },
+ {
+  "unit": "h-1e-8-3-35036",
+  "index": 1,
+  "kind": "group",
+  "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=0.17381, z in (1.709e+09, 0.17381), regime Gqr, group G+q+r",
+  "census_value": "0x1.a5bdede486a40p-73",
+  "census_abserr": "0x1.8a046a74622d5p-100",
+  "census_num_regions": 123,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.4831d34c84efap-3",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 53,
+   "num_knot_values": 33,
+   "num_knot_solves": 1609,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1997,
+    "sha256_passed": "4ce2962ff126311d6ea7ab955df119bc1d1b645f871b2eddbe26d7d628d5e9e4",
+    "n_reader": 1997,
+    "sha256_reader": "4ce2962ff126311d6ea7ab955df119bc1d1b645f871b2eddbe26d7d628d5e9e4",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-3-35036|g1"
+ },
+ {
+  "unit": "h-1e-7-1-2229",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=9.85e+05/Mpc, q=3.14e+05/Mpc, r=9.85e+05/Mpc @ z_response=2.091, z in (5.406e+09, 2.091), regime Gqr, group G+q-r",
+  "census_value": "-0x1.ce5a2aaec1d07p-83",
+  "census_abserr": "0x1.6067ab8dca15fp-107",
+  "census_num_regions": 100,
+  "census_max_depth": 14,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.20e4f52bd7468p+0",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 47,
+   "num_knot_values": 37,
+   "num_knot_solves": 1120,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1881,
+    "sha256_passed": "dac00563763bbeae992e6a0c16e54536fa6dd199789ec0c1897d766db5e339b6",
+    "n_reader": 1881,
+    "sha256_reader": "dac00563763bbeae992e6a0c16e54536fa6dd199789ec0c1897d766db5e339b6",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-7-1-2229|g4"
+ },
+ {
+  "unit": "h-1e-8-3-13508",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=1e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=1589, z in (1.6711e+10, 1589), regime Gqr, group G-q-r",
+  "census_value": "-0x1.4549ddeb3fea5p-80",
+  "census_abserr": "0x1.7eb67bf2dba06p-107",
+  "census_num_regions": 89,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.d7c67f3abf1ebp+2",
+   "0x1.78a11e65a7f80p+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 43,
+   "num_knot_values": 32,
+   "num_knot_solves": 1183,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1411,
+    "sha256_passed": "585523cf567341763d2e2f241e949a5dcd0cb09f7a47cd4350a6d7489d8c9b42",
+    "n_reader": 1411,
+    "sha256_reader": "585523cf567341763d2e2f241e949a5dcd0cb09f7a47cd4350a6d7489d8c9b42",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-3-13508|g4"
+ },
+ {
+  "unit": "h-1e-8-2-34702",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=57.642, z in (5.406e+09, 57.642), regime Gqr, group G-q+r",
+  "census_value": "-0x1.794d770b7476dp-86",
+  "census_abserr": "0x1.094543d3008fap-110",
+  "census_num_regions": 84,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.0492a60d970cap+2",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 48,
+   "num_knot_values": 39,
+   "num_knot_solves": 1296,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1593,
+    "sha256_passed": "cbb32f1694463fd6449987d4b47ce772107ebffccbfe1632deef4620887b0d11",
+    "n_reader": 1593,
+    "sha256_reader": "cbb32f1694463fd6449987d4b47ce772107ebffccbfe1632deef4620887b0d11",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-2-34702|g5"
+ },
+ {
+  "unit": "h-1e-8-2-21970",
+  "index": 5,
+  "kind": "group",
+  "notify_label": "k=3.09e+06/Mpc, q=3.14e+05/Mpc, r=3.09e+06/Mpc @ z_response=1.9152e+07, z in (5.406e+09, 1.9152e+07), regime Gqr, group G-q+r",
+  "census_value": "0x1.d531e8581f377p-87",
+  "census_abserr": "0x1.7237c9227c886p-111",
+  "census_num_regions": 31,
+  "census_max_depth": 8,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.0c4969f12d0a2p+4",
+   "0x1.6692804ff16adp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 30,
+   "num_knot_values": 23,
+   "num_knot_solves": 637,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 489,
+    "sha256_passed": "4fd08853238adb4400aa18efadf6fbb7052bc4384d378b0425368738927c19f4",
+    "n_reader": 489,
+    "sha256_reader": "4fd08853238adb4400aa18efadf6fbb7052bc4384d378b0425368738927c19f4",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-2-21970|g5"
+ },
+ {
+  "unit": "h-1e-8-3-13489",
+  "index": 2,
+  "kind": "group",
+  "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=398.99, z in (1.709e+09, 398.99), regime Gqr, group G+q-r",
+  "census_value": "-0x1.8970a216ad478p-73",
+  "census_abserr": "0x1.1a201c66bef39p-100",
+  "census_num_regions": 107,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.7f73cf4065c67p+2",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 43,
+   "num_knot_values": 33,
+   "num_knot_solves": 1302,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1325,
+    "sha256_passed": "ca7dabb3d364691e58a5ea2ce5bf524598fd642e09bc2c0c9cdc9bad7a00d40b",
+    "n_reader": 1325,
+    "sha256_reader": "ca7dabb3d364691e58a5ea2ce5bf524598fd642e09bc2c0c9cdc9bad7a00d40b",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-3-13489|g2"
+ },
+ {
+  "unit": "h-1e-8-3-13489",
+  "index": 3,
+  "kind": "group",
+  "notify_label": "k=1e+05/Mpc, q=1e+05/Mpc, r=1e+05/Mpc @ z_response=398.99, z in (1.709e+09, 398.99), regime Gqr, group G-q+r",
+  "census_value": "-0x1.8970a216ad478p-73",
+  "census_abserr": "0x1.1a201c66bef39p-100",
+  "census_num_regions": 107,
+  "census_max_depth": 13,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.7f73cf4065c67p+2",
+   "0x1.54258b68e15fbp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 43,
+   "num_knot_values": 33,
+   "num_knot_solves": 1302,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 1325,
+    "sha256_passed": "ca7dabb3d364691e58a5ea2ce5bf524598fd642e09bc2c0c9cdc9bad7a00d40b",
+    "n_reader": 1325,
+    "sha256_reader": "ca7dabb3d364691e58a5ea2ce5bf524598fd642e09bc2c0c9cdc9bad7a00d40b",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-3-13489|g3"
+ },
+ {
+  "unit": "h-1e-8-0-33699",
+  "index": 4,
+  "kind": "group",
+  "notify_label": "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1.2098e+09, z in (5.2861e+10, 1.2098e+09), regime Gqr, group G-q-r",
+  "census_value": "0x1.1e50e28520a46p-85",
+  "census_abserr": "0x1.a3d68353b9918p-112",
+  "census_num_regions": 19,
+  "census_max_depth": 5,
+  "census_converged": true,
+  "census_unit_budget_s": 300.0,
+  "census_x_span": [
+   "0x1.4e9e7523981afp+4",
+   "0x1.8b0e134cd0b2cp+4"
+  ],
+  "census_knots": {
+   "num_knot_checks": 9,
+   "num_knot_values": 9,
+   "num_knot_solves": 244,
+   "knots_supplied": true,
+   "x10": {
+    "supplied": true,
+    "n_passed": 343,
+    "sha256_passed": "62a049807feead55678afd45f32d43089c2921bfd0f7e6111e8ce1ec42a25b25",
+    "n_reader": 343,
+    "sha256_reader": "62a049807feead55678afd45f32d43089c2921bfd0f7e6111e8ce1ec42a25b25",
+    "equal": true,
+    "x_span_reversed": false
+   }
+  },
+  "sid": "h-1e-8-0-33699|g4"
+ }
+]

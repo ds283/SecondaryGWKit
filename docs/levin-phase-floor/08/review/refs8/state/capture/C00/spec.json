@@ -1,0 +1,320 @@
+{
+ "tree": "h",
+ "name": "C00",
+ "units": [
+  {
+   "uid": "h-1e-7-0-12677",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "0-12677",
+   "names05": null,
+   "shard": 0,
+   "serial": 12677,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.5919e+06, z in (1.709e+09, 1.5919e+06), regime Gqr, group G+q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-0-12977",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "0-12977",
+   "names05": null,
+   "shard": 0,
+   "serial": 12977,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     3,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=914.24, z in (1.709e+09, 914.24), regime Gqr, group G+q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-0-2006",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "0-2006",
+   "names05": null,
+   "shard": 0,
+   "serial": 2006,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=57.642, z in (1.709e+09, 57.642), regime Gqr, group G+q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-7-0-33980",
+   "tree": "h",
+   "rtol": "1e-7",
+   "row": "0-33980",
+   "names05": null,
+   "shard": 0,
+   "serial": 33980,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": true,
+   "w3": true,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=8.3583e+06, z in (1.709e+09, 8.3583e+06), regime Gqr, group G+q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-12591",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-12591",
+   "names05": null,
+   "shard": 0,
+   "serial": 12591,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     5,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.4527e+07, z in (1.709e+09, 1.4527e+07), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-12678",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-12678",
+   "names05": null,
+   "shard": 0,
+   "serial": 12678,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.2075e+06, z in (1.6711e+10, 1.2075e+06), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-12723",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-12723",
+   "names05": null,
+   "shard": 0,
+   "serial": 12723,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     3,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.7445e+05, z in (1.709e+09, 1.7445e+05), regime Gqr, group G+q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-12956",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-12956",
+   "names05": null,
+   "shard": 0,
+   "serial": 12956,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=6328.3, z in (1.6711e+10, 6328.3), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-12975",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-12975",
+   "names05": null,
+   "shard": 0,
+   "serial": 12975,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     2,
+     "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=1589, z in (5.406e+09, 1589), regime Gqr, group G+q-r"
+    ],
+    [
+     3,
+     "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=1589, z in (5.406e+09, 1589), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-1956",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-1956",
+   "names05": null,
+   "shard": 0,
+   "serial": 1956,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=8.3275, z in (5.406e+09, 8.3275), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-33699",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-33699",
+   "names05": null,
+   "shard": 0,
+   "serial": 33699,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=3.09e+06/Mpc, r=3.09e+06/Mpc @ z_response=1.2098e+09, z in (5.2861e+10, 1.2098e+09), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-33739",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-33739",
+   "names05": null,
+   "shard": 0,
+   "serial": 33739,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     5,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=7.6274e+07, z in (1.709e+09, 7.6274e+07), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-33814",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-33814",
+   "names05": null,
+   "shard": 0,
+   "serial": 33814,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     5,
+     "k=3.14e+05/Mpc, q=1e+05/Mpc, r=3.14e+05/Mpc @ z_response=1.3257e+08, z in (1.709e+09, 1.3257e+08), regime Gqr, group G-q+r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-33831",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-33831",
+   "names05": null,
+   "shard": 0,
+   "serial": 33831,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=5.2796e+08, z in (1.6711e+10, 5.2796e+08), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-33853",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-33853",
+   "names05": null,
+   "shard": 0,
+   "serial": 33853,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=3.14e+05/Mpc, r=3.14e+05/Mpc @ z_response=2.3041e+08, z in (5.406e+09, 2.3041e+08), regime Gqr, group G-q-r"
+    ]
+   ]
+  },
+  {
+   "uid": "h-1e-8-0-34020",
+   "tree": "h",
+   "rtol": "1e-8",
+   "row": "0-34020",
+   "names05": null,
+   "shard": 0,
+   "serial": 34020,
+   "k_key": "0:101",
+   "budget": 300.0,
+   "scan": false,
+   "w3": false,
+   "capture": [
+    [
+     4,
+     "k=3.14e+05/Mpc, q=9.85e+05/Mpc, r=9.85e+05/Mpc @ z_response=1.4527e+07, z in (1.6711e+10, 1.4527e+07), regime Gqr, group G-q-r"
+    ]
+   ]
+  }
+ ],
+ "out_dir": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C00",
+ "emit_fd": null,
+ "emit_file": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture/C00/emit.jsonl",
+ "rows_sha256": "aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417",
+ "w2_capture_sha256": null,
+ "variant": null
+}

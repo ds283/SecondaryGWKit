@@ -1,0 +1,47 @@
+{
+ "label": "r34-replay",
+ "results": [
+  {
+   "name": "01_replay_run",
+   "exit": 0,
+   "wall_s": 3693.47363615036
+  },
+  {
+   "name": "02_replay_check",
+   "exit": 0,
+   "wall_s": 2.572629928588867
+  },
+  {
+   "name": "03_blocks2_spec",
+   "exit": 0,
+   "wall_s": 0.5231828689575195
+  },
+  {
+   "name": "04_blocks2_run",
+   "exit": 0,
+   "wall_s": 68.28683400154114
+  },
+  {
+   "name": "05_blockcheck",
+   "exit": 0,
+   "wall_s": 0.5172030925750732
+  },
+  {
+   "name": "06_refcap_spec",
+   "exit": 0,
+   "wall_s": 0.5267279148101807
+  },
+  {
+   "name": "07_refcap_run",
+   "exit": 0,
+   "wall_s": 83.59231090545654
+  },
+  {
+   "name": "08_refcapcheck",
+   "exit": 0,
+   "wall_s": 2.032032012939453
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-02T14:57:51Z"
+}

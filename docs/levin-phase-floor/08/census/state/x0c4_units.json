@@ -1,0 +1,478 @@
+{
+ "basis": {
+  "rule": "# levin-phase-floor 08, Part C census: Gate X0 (3) and (4) \u2014 the units, by a rule fixed before the K0 run at the new code\n\nWritten by the census agent on 2026-12-02, before the `k0` run is launched (so before any unit runs at the new code).\n`scripts/select_x0_units_08.py` applies it, unchanged, inside the `k0` run (stage `x0_select`, after the K0 pass at h),\nand writes `state/x0c3_units.json` and `state/x0c4_units.json`. A call is **untouched** iff its `num_knot_checks` is 0\n(08 \u00a71.4, \u00a79.3.4); a call is **given a non-empty list** iff X10's record has `n_passed` > 0. \"Levin calls\" are the unit's\nrecorded `adaptive_levin_sincos` calls (group and analytic, the record's `calls` and `other_calls`).\n\n1. **The unit where the fix acts** (clauses 3 and 4): `g-1e-8-0-33853` (run at h as `h-1e-8-0-33853`), fixed by name.\n   It holds `h-1e-8-0-33853` #4, refs7's worst call (4.18 of its abserr at 07d's code) and one of \u00a79.3.5's review calls\n   (15 knot checks / 11 values / 255 solves at the code commit). It is the cheapest of the units holding a \u00a79.3.5 review\n   call in 07d's census (11.8 s; R2-28's `h-1e-7-0-13757` 18.7 s, `h-1e-7-2-1577` 22.0 s). That the fix acts in it at h\n   (some call's `num_knot_checks` > 0) is read from the clause runs' own records; if it does not act, the clause is not\n   met and the agent stops.\n2. **The unit where the fix does not act** (clause 3), chosen from the K0 units at h (`state/k0/h/units.jsonl`), each\n   recorded `done`, with at least one Levin call, other than the unit of item 1:\n   1. **if some such unit has `num_knot_checks` 0 in every Levin call**, the one with the most Levin calls given a\n      non-empty knot list (so that the knot check ran over knots on them and re-solved nothing), then the most Levin\n      calls, then the most group calls, then the first in 06k's K0 order. Clause 3 is then read on that unit whole;\n   2. **otherwise**, the unit with the most untouched Levin calls, then the most untouched calls given a non-empty list,\n      then the fewest acted calls, then the most group calls, then the first in 06k's K0 order. Clause 3 is then read on\n      that unit whole and, for \"where it does not act\", on each of its untouched calls, each compared with the\n      instruments on and off (as the whole unit must be).\n   A call whose four counts (`num_knot_checks`, `num_knot_values`, `num_knot_solves`, `knots_supplied`) are missing at h\n   is a fault: the script exits 1 and writes nothing.\n3. **Clause 4** runs the unit of item 1 twice at h, in two fresh workers at once.\n\nThe stop-2 report says which reading (2.1 or 2.2) was used and why.\n",
+  "rule_sha256": "c458c0c184a26d0df432090d17952ac070a8e353f57c65dbcd05e812d7543b0a",
+  "header": [
+   "# levin-phase-floor 08: Gate X0's clause 3 and 4 units",
+   "# written 2026-12-02T15:55:50Z on mps026298.phys.susx.ac.uk",
+   "# script select_x0_units_08.py sha256 3eb917b682d56267417e54af2c495be8e000ef41c3a1380224fb6d91f741aac8",
+   "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)",
+   "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+   "# input /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/docs/levin-phase-floor/06l/out/k0/units.json sha256 20c772f8dc466968c0dbd4888a1d4bac7507e25a61d8860c8b75a496b3266699",
+   "# input state/k0/h/units.jsonl sha256 375f46bf5cd752b0236c6252ca3535ded1e60d2697a81a80d464f9df3bf103dc",
+   "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/census/state/x0c3_rule.md sha256 c458c0c184a26d0df432090d17952ac070a8e353f57c65dbcd05e812d7543b0a"
+  ],
+  "acts_unit": "g-1e-8-0-33853",
+  "quiet_unit": "g-1e-8-1-14543",
+  "reading": "2.2: the most Levin calls untouched (no K0 unit is untouched in every call)",
+  "quiet_unit_calls": [
+   [
+    0,
+    "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.22914, z in (1.6391e+16, 1.6711e+10), regime G, group G",
+    0,
+    0,
+    0,
+    true,
+    1205,
+    25
+   ],
+   [
+    1,
+    "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.22914, z in (1.6711e+10, 1.709e+09), regime Gr, group G+r",
+    0,
+    0,
+    0,
+    true,
+    205,
+    28
+   ],
+   [
+    2,
+    "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.22914, z in (1.6711e+10, 1.709e+09), regime Gr, group G-r",
+    0,
+    0,
+    0,
+    true,
+    205,
+    52
+   ],
+   [
+    3,
+    "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.22914, z in (1.709e+09, 0.22914), regime Gqr, group G+q+r",
+    47,
+    38,
+    1105,
+    true,
+    1973,
+    79
+   ],
+   [
+    4,
+    "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.22914, z in (1.709e+09, 0.22914), regime Gqr, group G+q-r",
+    37,
+    31,
+    1403,
+    true,
+    1973,
+    71
+   ],
+   [
+    5,
+    "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.22914, z in (1.709e+09, 0.22914), regime Gqr, group G-q+r",
+    57,
+    37,
+    1422,
+    true,
+    1973,
+    118
+   ],
+   [
+    6,
+    "k=9.85e+05/Mpc, q=1e+05/Mpc, r=9.85e+05/Mpc @ z_response=0.22914, z in (1.709e+09, 0.22914), regime Gqr, group G-q-r",
+    46,
+    34,
+    1008,
+    true,
+    1973,
+    73
+   ],
+   [
+    7,
+    "analytic J1",
+    0,
+    0,
+    0,
+    true,
+    0,
+    14
+   ],
+   [
+    8,
+    "analytic Y1",
+    0,
+    0,
+    0,
+    true,
+    0,
+    14
+   ],
+   [
+    9,
+    "analytic J2",
+    0,
+    0,
+    0,
+    true,
+    0,
+    15
+   ],
+   [
+    10,
+    "analytic Y2",
+    0,
+    0,
+    0,
+    true,
+    0,
+    15
+   ],
+   [
+    11,
+    "analytic J3",
+    0,
+    0,
+    0,
+    true,
+    0,
+    14
+   ],
+   [
+    12,
+    "analytic Y3",
+    0,
+    0,
+    0,
+    true,
+    0,
+    14
+   ],
+   [
+    13,
+    "analytic J4",
+    0,
+    0,
+    0,
+    true,
+    0,
+    14
+   ],
+   [
+    14,
+    "analytic Y4",
+    0,
+    0,
+    0,
+    true,
+    0,
+    14
+   ],
+   [
+    15,
+    "analytic J1",
+    0,
+    0,
+    0,
+    true,
+    11,
+    14
+   ],
+   [
+    16,
+    "analytic Y1",
+    0,
+    0,
+    0,
+    true,
+    11,
+    14
+   ],
+   [
+    17,
+    "analytic J2",
+    1,
+    0,
+    4,
+    true,
+    11,
+    16
+   ],
+   [
+    18,
+    "analytic Y2",
+    0,
+    0,
+    0,
+    true,
+    11,
+    15
+   ],
+   [
+    19,
+    "analytic J3",
+    0,
+    0,
+    0,
+    true,
+    11,
+    14
+   ],
+   [
+    20,
+    "analytic Y3",
+    0,
+    0,
+    0,
+    true,
+    11,
+    14
+   ],
+   [
+    21,
+    "analytic J4",
+    0,
+    0,
+    0,
+    true,
+    11,
+    15
+   ],
+   [
+    22,
+    "analytic Y4",
+    0,
+    0,
+    0,
+    true,
+    11,
+    15
+   ]
+  ],
+  "candidates_full": [],
+  "candidates_partial_top": [
+   {
+    "unit": "g-1e-8-1-14543",
+    "untouched": 18,
+    "untouched_with_list": 10,
+    "acted": 5
+   },
+   {
+    "unit": "g-1e-7-1-14039",
+    "untouched": 17,
+    "untouched_with_list": 9,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-8-0-12681",
+    "untouched": 17,
+    "untouched_with_list": 9,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-8-3-37323",
+    "untouched": 17,
+    "untouched_with_list": 9,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-7-3-34950",
+    "untouched": 17,
+    "untouched_with_list": 9,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-7-1-37614",
+    "untouched": 17,
+    "untouched_with_list": 9,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-7-3-35986",
+    "untouched": 17,
+    "untouched_with_list": 9,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-8-0-13772",
+    "untouched": 17,
+    "untouched_with_list": 9,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-8-3-34739",
+    "untouched": 17,
+    "untouched_with_list": 9,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-7-1-2142",
+    "untouched": 17,
+    "untouched_with_list": 9,
+    "acted": 6
+   },
+   {
+    "unit": "g-1e-7-3-1040",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 1
+   },
+   {
+    "unit": "g-1e-7-0-37232",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-7-3-34738",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-7-3-38477",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-8-3-14505",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-8-0-38451",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-7-3-34748",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-7-3-13829",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-7-1-10963",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 4
+   },
+   {
+    "unit": "g-1e-8-1-2177",
+    "untouched": 17,
+    "untouched_with_list": 1,
+    "acted": 4
+   }
+  ],
+  "acted_units": [
+   "g-1e-7-0-12727",
+   "g-1e-7-0-12778",
+   "g-1e-7-0-12935",
+   "g-1e-7-0-12959",
+   "g-1e-7-0-14529",
+   "g-1e-7-0-1814",
+   "g-1e-7-0-1873",
+   "g-1e-7-0-2108",
+   "g-1e-7-0-33730",
+   "g-1e-7-0-33892",
+   "g-1e-7-0-33997",
+   "g-1e-7-0-37211",
+   "g-1e-7-0-37232",
+   "g-1e-7-1-10846",
+   "g-1e-7-1-10963",
+   "g-1e-7-1-11199",
+   "g-1e-7-1-11214",
+   "g-1e-7-1-11233",
+   "g-1e-7-1-14039",
+   "g-1e-7-1-1849",
+   "g-1e-7-1-20582",
+   "g-1e-7-1-2142",
+   "g-1e-7-1-35052",
+   "g-1e-7-1-35492",
+   "g-1e-7-1-35497",
+   "g-1e-7-1-37614",
+   "g-1e-7-2-1427",
+   "g-1e-7-2-1448",
+   "g-1e-7-2-1458",
+   "g-1e-7-2-1634",
+   "g-1e-7-2-2078",
+   "g-1e-7-2-21696",
+   "g-1e-7-2-21857",
+   "g-1e-7-2-21980",
+   "g-1e-7-2-33416",
+   "g-1e-7-2-35010",
+   "g-1e-7-3-1040",
+   "g-1e-7-3-1188",
+   "g-1e-7-3-13481",
+   "g-1e-7-3-13606",
+   "g-1e-7-3-13829",
+   "g-1e-7-3-34254",
+   "g-1e-7-3-34298",
+   "g-1e-7-3-34738",
+   "g-1e-7-3-34748",
+   "g-1e-7-3-34950",
+   "g-1e-7-3-34969",
+   "g-1e-7-3-35986",
+   "g-1e-7-3-38477",
+   "g-1e-7-3-761",
+   "g-1e-8-0-12617",
+   "g-1e-8-0-12681",
+   "g-1e-8-0-12778",
+   "g-1e-8-0-12959",
+   "g-1e-8-0-12965",
+   "g-1e-8-0-13772",
+   "g-1e-8-0-13954",
+   "g-1e-8-0-14054",
+   "g-1e-8-0-1873",
+   "g-1e-8-0-2106",
+   "g-1e-8-0-2108",
+   "g-1e-8-0-33648",
+   "g-1e-8-0-33730",
+   "g-1e-8-0-33906",
+   "g-1e-8-0-33945",
+   "g-1e-8-0-33980",
+   "g-1e-8-0-34019",
+   "g-1e-8-0-34037",
+   "g-1e-8-0-35102",
+   "g-1e-8-0-38451",
+   "g-1e-8-1-14543",
+   "g-1e-8-1-2158",
+   "g-1e-8-1-2177",
+   "g-1e-8-1-34781",
+   "g-1e-8-1-35136",
+   "g-1e-8-1-35446",
+   "g-1e-8-1-35480",
+   "g-1e-8-1-37676",
+   "g-1e-8-2-13642",
+   "g-1e-8-2-1391",
+   "g-1e-8-2-1626",
+   "g-1e-8-2-21692",
+   "g-1e-8-2-21897",
+   "g-1e-8-2-34906",
+   "g-1e-8-2-39047",
+   "g-1e-8-3-1264",
+   "g-1e-8-3-13600",
+   "g-1e-8-3-13606",
+   "g-1e-8-3-13830",
+   "g-1e-8-3-14505",
+   "g-1e-8-3-14589",
+   "g-1e-8-3-2324",
+   "g-1e-8-3-34272",
+   "g-1e-8-3-34298",
+   "g-1e-8-3-34739",
+   "g-1e-8-3-37323",
+   "g-1e-8-3-37338"
+  ]
+ },
+ "units": [
+  {
+   "uid": "g-1e-8-0-33853"
+  }
+ ]
+}

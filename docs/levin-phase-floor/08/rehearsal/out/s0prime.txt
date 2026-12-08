@@ -1,0 +1,54 @@
+{
+ "header": {
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/scripts/s0prime.py",
+  "script_sha256": "2481fdbbf9cc0438f4cbaf901029e709a3ebe83548796883668cca302e600761",
+  "host": "mps026298.phys.susx.ac.uk",
+  "tree": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43",
+  "tree_head": "2fe8c438e754b73642c482762c6b0c369f0c2a59",
+  "utc": "2026-12-02T10:29:37Z"
+ },
+ "code_commit": "51ed6f69f20991d8f822c6ca07216093d1f8de22",
+ "code_commit_parent": "d4056584e694aab49f6af69871b129df5732964e",
+ "parent_is_expected": true,
+ "s0prime_command": "git diff --stat 2e6fee05 d4056584 -- . ':!docs' ':!prompts'",
+ "s0prime_stat": " CLAUDE.md | 16 +++++++++++++---\n 1 file changed, 13 insertions(+), 3 deletions(-)\n",
+ "s0prime": {
+  "files": [
+   "CLAUDE.md"
+  ],
+  "files_the_build_imports": [],
+  "only_CLAUDE_md_as_the_dispatch_expects": true,
+  "holds": true
+ },
+ "code_commit_stat": " AdaptiveLevin/levin_quadrature.py                 | 220 ++++++++-\n AdaptiveLevin/tests/test_levin_knots.py           | 576 ++++++++++++++++++++++\n AdaptiveLevin/tests/test_levin_trust_yardstick.py |  18 +-\n ComputeTargets/QuadSourceIntegral.py              | 149 ++++++\n ComputeTargets/tests/test_quadsource_knots.py     | 280 +++++++++++\n 5 files changed, 1231 insertions(+), 12 deletions(-)\n",
+ "code_commit_files": [
+  "AdaptiveLevin/levin_quadrature.py",
+  "AdaptiveLevin/tests/test_levin_knots.py",
+  "AdaptiveLevin/tests/test_levin_trust_yardstick.py",
+  "ComputeTargets/QuadSourceIntegral.py",
+  "ComputeTargets/tests/test_quadsource_knots.py"
+ ],
+ "after_code_commit_stat": " CLAUDE.md | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)\n",
+ "r31_tree_to_dispatch_build_paths_stat": "",
+ "after_code_commit_files": [
+  "CLAUDE.md"
+ ],
+ "r31_tree_to_dispatch_computetargets_nontest_files": [
+  "ComputeTargets/QuadSourceIntegral.py"
+ ],
+ "tree": {
+  "head_is_dispatch": true,
+  "code_commit_touches_only_levin_quadrature_quadsourceintegral_and_tests": true,
+  "after_code_commit_only_CLAUDE_md": true,
+  "r31_tree_to_dispatch_build_paths_empty": true,
+  "r31_tree_to_dispatch_computetargets_only_quadsourceintegral": true,
+  "levin_quadrature_sha256": "b472367dfadb6e03f792fa8a5527ee8f67fcac3a007d49bee023592609b9e194",
+  "levin_quadrature_expected": true,
+  "quadsourceintegral_sha256": "9bf305e2a2cc18b20649a867cf7fe83171610fefb1d35c6b4f884d42adb31923",
+  "quadsourceintegral_expected": true,
+  "holds": true
+ },
+ "holds": true
+}
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/out/s0prime.json 0a91128ac146395303a8153147861df0e5707ec6bfc16f8c1b1d65b88ace52a2
+exit 0

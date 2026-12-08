@@ -1,0 +1,174 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/capture_sine.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/capture_specs/cap_1e-7_2:2.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/captures
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T09:29:50Z
+# ----
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+h-1e-7-2-1290: done matched True captured 1 72.58 s
+h-1e-7-2-1296: done matched True captured 1 0.27 s
+h-1e-7-2-1297: done matched True captured 2 0.27 s
+h-1e-7-2-1299: done matched True captured 1 0.46 s
+h-1e-7-2-1300: done matched True captured 1 0.50 s
+h-1e-7-2-1305: done matched True captured 2 0.49 s
+h-1e-7-2-1310: done matched True captured 1 0.29 s
+h-1e-7-2-1331: done matched True captured 1 0.50 s
+h-1e-7-2-1344: done matched True captured 1 0.33 s
+h-1e-7-2-1345: done matched True captured 1 0.62 s
+h-1e-7-2-1361: done matched True captured 1 0.38 s
+h-1e-7-2-1362: done matched True captured 1 0.17 s
+h-1e-7-2-13636: done matched True captured 1 0.35 s
+h-1e-7-2-13652: done matched True captured 1 0.40 s
+h-1e-7-2-13654: done matched True captured 1 0.65 s
+h-1e-7-2-13655: done matched True captured 1 0.18 s
+h-1e-7-2-13656: done matched True captured 1 0.37 s
+h-1e-7-2-13657: done matched True captured 1 0.23 s
+h-1e-7-2-13668: done matched True captured 1 0.39 s
+h-1e-7-2-13671: done matched True captured 2 0.61 s
+h-1e-7-2-13672: done matched True captured 1 0.40 s
+h-1e-7-2-13963: done matched True captured 1 0.46 s
+h-1e-7-2-13965: done matched True captured 1 0.73 s
+h-1e-7-2-1407: done matched True captured 1 0.32 s
+h-1e-7-2-1414: done matched True captured 1 0.29 s
+h-1e-7-2-1422: done matched True captured 1 0.35 s
+h-1e-7-2-1427: done matched True captured 1 0.33 s
+h-1e-7-2-1428: done matched True captured 1 0.66 s
+h-1e-7-2-14363: done matched True captured 1 0.36 s
+h-1e-7-2-1439: done matched True captured 1 0.29 s
+h-1e-7-2-14413: done matched True captured 1 0.37 s
+h-1e-7-2-1443: done matched True captured 1 0.50 s
+h-1e-7-2-1450: done matched True captured 1 0.30 s
+h-1e-7-2-1482: done matched True captured 1 0.16 s
+h-1e-7-2-1504: done matched True captured 1 0.30 s
+h-1e-7-2-1513: done matched True captured 1 0.27 s
+h-1e-7-2-1533: done matched True captured 1 0.67 s
+h-1e-7-2-1545: done matched True captured 1 0.28 s
+h-1e-7-2-1547: done matched True captured 1 0.38 s
+h-1e-7-2-1559: done matched True captured 1 0.29 s
+h-1e-7-2-1560: done matched True captured 1 0.28 s
+h-1e-7-2-1565: done matched True captured 1 0.69 s
+h-1e-7-2-1608: done matched True captured 1 0.39 s
+h-1e-7-2-1614: done matched True captured 1 0.36 s
+h-1e-7-2-1621: done matched True captured 1 0.37 s
+h-1e-7-2-1628: done matched True captured 1 0.74 s
+h-1e-7-2-1642: done matched True captured 1 0.56 s
+h-1e-7-2-1645: done matched True captured 1 0.63 s
+h-1e-7-2-1660: done matched True captured 1 0.36 s
+h-1e-7-2-1665: done matched True captured 1 0.34 s
+h-1e-7-2-1672: done matched True captured 1 0.54 s
+h-1e-7-2-1680: done matched True captured 1 0.15 s
+h-1e-7-2-1687: done matched True captured 2 0.32 s
+h-1e-7-2-1727: done matched True captured 1 0.30 s
+h-1e-7-2-2085: done matched True captured 1 0.59 s
+h-1e-7-2-2096: done matched True captured 1 0.63 s
+h-1e-7-2-21460: done matched True captured 1 0.29 s
+h-1e-7-2-21484: done matched True captured 1 0.25 s
+h-1e-7-2-21492: done matched True captured 1 0.26 s
+h-1e-7-2-21505: done matched True captured 1 0.37 s
+h-1e-7-2-21555: done matched True captured 1 0.26 s
+h-1e-7-2-21559: done matched True captured 1 0.53 s
+h-1e-7-2-21569: done matched True captured 1 0.22 s
+h-1e-7-2-21588: done matched True captured 1 0.30 s
+h-1e-7-2-21606: done matched True captured 1 0.33 s
+h-1e-7-2-21630: done matched True captured 1 0.28 s
+h-1e-7-2-21666: done matched True captured 1 0.31 s
+h-1e-7-2-21670: done matched True captured 1 0.26 s
+h-1e-7-2-21680: done matched True captured 1 0.26 s
+h-1e-7-2-21681: done matched True captured 1 0.54 s
+h-1e-7-2-21686: done matched True captured 2 0.32 s
+h-1e-7-2-21688: done matched True captured 1 0.29 s
+h-1e-7-2-21709: done matched True captured 1 0.31 s
+h-1e-7-2-21710: done matched True captured 1 0.32 s
+h-1e-7-2-21739: done matched True captured 1 0.31 s
+h-1e-7-2-21747: done matched True captured 1 0.27 s
+h-1e-7-2-21759: done matched True captured 1 0.52 s
+h-1e-7-2-21761: done matched True captured 1 0.22 s
+h-1e-7-2-21776: done matched True captured 1 0.24 s
+h-1e-7-2-21780: done matched True captured 1 0.25 s
+h-1e-7-2-21807: done matched True captured 1 0.23 s
+h-1e-7-2-21814: done matched True captured 2 0.28 s
+h-1e-7-2-21816: done matched True captured 1 0.23 s
+h-1e-7-2-21821: done matched True captured 1 0.53 s
+h-1e-7-2-21826: done matched True captured 1 0.25 s
+h-1e-7-2-21829: done matched True captured 1 0.24 s
+h-1e-7-2-21831: done matched True captured 2 0.28 s
+h-1e-7-2-21834: done matched True captured 1 0.26 s
+h-1e-7-2-21844: done matched True captured 1 0.24 s
+h-1e-7-2-21846: done matched True captured 1 0.27 s
+h-1e-7-2-21903: done matched True captured 2 0.51 s
+h-1e-7-2-21910: done matched True captured 2 0.26 s
+h-1e-7-2-21919: done matched True captured 1 0.32 s
+h-1e-7-2-21922: done matched True captured 2 0.30 s
+h-1e-7-2-21927: done matched True captured 1 0.26 s
+h-1e-7-2-21946: done matched True captured 1 0.29 s
+h-1e-7-2-21957: done matched True captured 1 0.55 s
+h-1e-7-2-21961: done matched True captured 1 0.31 s
+h-1e-7-2-21968: done matched True captured 1 0.28 s
+h-1e-7-2-21980: done matched True captured 2 0.29 s
+h-1e-7-2-21982: done matched True captured 2 0.27 s
+h-1e-7-2-21987: done matched True captured 2 0.29 s
+h-1e-7-2-21989: done matched True captured 2 0.59 s
+h-1e-7-2-2342: done matched True captured 1 0.33 s
+h-1e-7-2-33238: done matched True captured 1 0.22 s
+h-1e-7-2-33261: done matched True captured 1 0.18 s
+h-1e-7-2-33281: done matched True captured 1 0.20 s
+h-1e-7-2-33441: done matched True captured 1 0.28 s
+h-1e-7-2-33446: done matched True captured 2 0.31 s
+h-1e-7-2-34462: done matched True captured 1 0.71 s
+h-1e-7-2-34463: done matched True captured 1 0.16 s
+h-1e-7-2-34473: done matched True captured 1 0.30 s
+h-1e-7-2-34477: done matched True captured 1 0.30 s
+h-1e-7-2-34480: done matched True captured 1 0.34 s
+h-1e-7-2-34481: done matched True captured 1 0.62 s
+h-1e-7-2-34561: done matched True captured 2 0.33 s
+h-1e-7-2-34659: done matched True captured 3 0.35 s
+h-1e-7-2-34660: done matched True captured 1 0.36 s
+h-1e-7-2-34683: done matched True captured 1 0.63 s
+h-1e-7-2-34730: done matched True captured 1 0.36 s
+h-1e-7-2-34788: done matched True captured 1 0.34 s
+h-1e-7-2-34824: done matched True captured 1 0.36 s
+h-1e-7-2-34830: done matched True captured 1 0.59 s
+h-1e-7-2-34838: done matched True captured 1 0.36 s
+h-1e-7-2-34890: done matched True captured 1 0.38 s
+h-1e-7-2-34891: done matched True captured 1 0.46 s
+h-1e-7-2-34908: done matched True captured 1 0.36 s
+h-1e-7-2-35016: done matched True captured 1 0.34 s
+h-1e-7-2-35060: done matched True captured 1 0.34 s
+h-1e-7-2-35100: done matched True captured 1 0.38 s
+h-1e-7-2-36958: done matched True captured 2 0.59 s
+h-1e-7-2-36959: done matched True captured 1 0.29 s
+h-1e-7-2-36965: done matched True captured 1 0.32 s
+h-1e-7-2-36966: done matched True captured 1 0.37 s
+h-1e-7-2-36977: done matched True captured 2 0.60 s
+h-1e-7-2-36986: done matched True captured 1 0.41 s
+h-1e-7-2-37527: done matched True captured 1 0.38 s
+h-1e-7-2-37720: done matched True captured 1 0.63 s
+h-1e-7-2-37721: done matched True captured 1 0.38 s
+h-1e-7-2-37734: done matched True captured 2 0.35 s
+h-1e-7-2-37916: done matched True captured 1 0.37 s
+h-1e-7-2-37919: done matched True captured 1 0.36 s
+h-1e-7-2-37928: done matched True captured 1 0.66 s
+h-1e-7-2-38335: done matched True captured 1 0.35 s
+h-1e-7-2-38634: done matched True captured 1 0.35 s
+h-1e-7-2-38636: done matched True captured 1 0.58 s
+h-1e-7-2-39233: done matched True captured 1 0.33 s
+cap_1e-7_2:2: 147 units, 168 captures, 0 unmatched or missing, 0 unit errors, 134 s
+# ----
+# end 2026-12-07T09:32:05Z
+# exit 0

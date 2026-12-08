@@ -1,0 +1,16 @@
+$ /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts/topup_sine.py 2
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T10:43:12Z
+# ----
+batch 2: 1-4|10-20: drawn 48, scored 48; take False (0 leaves)
+batch 2: 1-4|20-60: drawn 48, scored 43; take False (0 leaves)
+batch 2: 1-4|60-1e3: drawn 48, scored 2; take True (96 leaves)
+batch 2: 5-19|10-20: drawn 48, scored 48; take False (0 leaves)
+batch 2: 5-19|20-60: drawn 48, scored 48; take False (0 leaves)
+batch 2: 5-19|60-1e3: drawn 48, scored 6; take True (96 leaves)
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_2.json (192 leaves) sha256 615e818da3d945ca495db532a216620f3fef654843d95d0685ad5ce6d7c8ea00
+# ----
+# end 2026-12-07T10:43:13Z
+# exit 0

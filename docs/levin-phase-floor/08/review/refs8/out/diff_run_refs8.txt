@@ -1,0 +1,12 @@
+1c1,5
+< """levin-phase-floor prompt 08 Part A: 07d diag5's scripts/run_07d.py (byte-identical to refs7's and 07d Part A's;
+---
+> """levin-phase-floor prompt 08, refs8: 08 Part A's scripts/run_08.py (copied byte for byte into from_08_measurement/)
+> copied, changed only where marked "refs8": CWD is this worktree (lpf08-2fe8c43, at 2fe8c438, 08's code); ROOT, where
+> its records go, is var/levin-phase-floor-08/review/refs8. 08 Part A's text follows.
+> 
+> levin-phase-floor prompt 08 Part A: 07d diag5's scripts/run_07d.py (byte-identical to refs7's and 07d Part A's;
+59c63
+< CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-b97e619")  # prompt 08: the worktree
+---
+> CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43")  # refs8 (08 Part A: -lpf08-b97e619)  # prompt 08: the worktree

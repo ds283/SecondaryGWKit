@@ -1,0 +1,7 @@
+      1 extract_Gk_data.log:!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+      1 extract_GkSource_data.log:!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+      2 extract_GkSource_data.log:(plot_Gk pid=N) /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43/extract_GkSource_data.py:671: MatplotlibDeprecationWarning: The x parameter as float was deprecated in Matplotlib 3.10 an
+      1 extract_GkWKB_data.log:!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+      1 extract_QuadSourceIntegral_data.log:!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+      1 extract_tensor_source_data.log:!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+      1 extract_TkWKB_data.log:!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)

@@ -1,0 +1,13 @@
+$ sh -c git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ rev-parse\ HEAD\;\ git\ --no-optional-locks\ -C\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ status\ --short\ --ignored\ \|\ wc\ -l\;\ find\ /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43\ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine\ -name\ __pycache__\ \|\ wc\ -l\;\ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python\ -B\ -m\ runregistrykit\ list\ \|\ tail\ -1\;\ ps\ -axo\ pid\,command\ \|\ grep\ -c\ \"\[r\]aylet\\\|\[g\]cs_server\"
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:11:22Z
+# ----
+2fe8c438e754b73642c482762c6b0c369f0c2a59
+0
+0
+134 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 1 alive, 133 finished; 0 with no host recorded.
+0
+# ----
+# end 2026-12-04T10:11:24Z
+# exit 1

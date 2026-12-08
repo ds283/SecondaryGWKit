@@ -1,0 +1,23 @@
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-08/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+echo "== hostname"; hostname
+echo "== main checkout HEAD / branch / status --short"; git -C $M --no-optional-locks rev-parse HEAD; git -C $M --no-optional-locks rev-parse --abbrev-ref HEAD; git -C $M --no-optional-locks status --short; echo "(end)"
+echo "== worktree HEAD / status --short --ignored"; git -C $W --no-optional-locks rev-parse HEAD; git -C $W --no-optional-locks status --short --ignored; echo "(end)"
+echo "== worktree log -6"; git -C $W --no-optional-locks log --oneline -6
+echo "== 51ed6f69 and its parent"; git -C $W --no-optional-locks rev-parse 51ed6f69 51ed6f69^
+echo "== S0prime (section 5, 07d section 5 item 1 with R33 for R32): git diff --stat 2e6fee05 d4056584 -- . :!docs :!prompts"; git -C $W --no-optional-locks diff --stat 2e6fee05 d4056584 -- . ":!docs" ":!prompts"; echo "(end S0prime)"
+echo "== code commit: git diff --stat d4056584 51ed6f69 -- . :!docs :!prompts"; git -C $W --no-optional-locks diff --stat d4056584 51ed6f69 -- . ":!docs" ":!prompts"
+echo "== after the code commit: git diff --stat 51ed6f69 2fe8c438 -- . :!docs :!prompts"; git -C $W --no-optional-locks diff --stat 51ed6f69 2fe8c438 -- . ":!docs" ":!prompts"; echo "(end)"
+echo "== 80804e75 (R33 tree)..2fe8c438 outside docs/prompts"; git -C $W --no-optional-locks diff --stat 80804e75 2fe8c438 -- . ":!docs" ":!prompts"; echo "(end)"
+echo "== 80804e75..2fe8c438 under ObjectFactories LiouvilleGreen RunDrivers main.py tools config CosmologyModels requirements.txt runregistrykit.toml"; git -C $W --no-optional-locks diff --stat 80804e75 2fe8c438 -- ObjectFactories LiouvilleGreen RunDrivers main.py tools config CosmologyModels requirements.txt runregistrykit.toml; echo "(end)"
+echo "== 80804e75..2fe8c438 under ComputeTargets (non-test)"; git -C $W --no-optional-locks diff --stat 80804e75 2fe8c438 -- ComputeTargets ":!ComputeTargets/tests"; echo "(end)"
+echo "== key file hashes in the worktree"; cd $W && shasum -a 256 AdaptiveLevin/levin_quadrature.py ComputeTargets/QuadSourceIntegral.py RunDrivers/quadsource_atol_sweep.py RunDrivers/scoped_pipeline_run.py main.py tools/store_value_diff.py
+echo "== the knot constants and the gate"; grep -n "^_LEVIN_KNOT_MIN_KNOTS\|^_LEVIN_KNOT_VALUE_MIN_KNOTS\|^CC_GATE_PHASE_VARIATION\|^KNOT_MERGE_SEPARATION" $W/AdaptiveLevin/levin_quadrature.py $W/ComputeTargets/QuadSourceIntegral.py
+echo "== worktree list"; git -C $W --no-optional-locks worktree list
+echo "== python"; $M/venv/bin/python -B -c "import sys; print(sys.version)"
+echo "== auth token"; ls -l ~/.ray/auth_token
+echo "== lock dir"; ls -la ~/.raypoolkit; ls -d ~/ScienceData/.rehearsal-lock 2>&1
+echo "== load / disk"; uptime; df -h $M | tail -1
+echo "== R32/R33/R34 stores"; ls -l $M/var/datastores/ | grep -E "07c-r32|07d-r33|levin-phase-floor-08"; echo "(end)"
+echo "== runs named r34 or levin-phase-floor-08-r34"; ls $M/var/runs | grep -E "r34" ; echo "(end)"
+echo "== var/levin-phase-floor-08"; ls -la $M/var/levin-phase-floor-08
+echo "== ray processes on the machine (any temp dir)"; ps -Ao pid,command | grep -iE "ray::|raylet|gcs_server" | grep -v grep | cut -c1-160; echo "(end)"

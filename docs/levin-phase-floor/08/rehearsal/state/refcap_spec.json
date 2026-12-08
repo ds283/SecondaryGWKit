@@ -1,0 +1,105 @@
+{
+ "name": "refcap",
+ "workers": [
+  {
+   "name": "refcap-h-0",
+   "tree": "h",
+   "units": [
+    {
+     "uid": "h-1e-7-0-20804",
+     "tree": "h",
+     "rtol": "1e-7",
+     "row": "0-20804",
+     "names05": null,
+     "shard": 0,
+     "serial": 20804,
+     "k_key": "0:2",
+     "budget": null,
+     "scan": false,
+     "w3": false,
+     "capture": [
+      [
+       6,
+       "k=3.16e+05/Mpc, q=1e+05/Mpc, r=3.16e+05/Mpc @ z_response=755.69, z in (1.7126e+09, 755.69), regime Gqr, group G-q-r"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "refcap-h-1",
+   "tree": "h",
+   "units": [
+    {
+     "uid": "h-1e-7-1-10213",
+     "tree": "h",
+     "rtol": "1e-7",
+     "row": "1-10213",
+     "names05": null,
+     "shard": 1,
+     "serial": 10213,
+     "k_key": "1:101",
+     "budget": null,
+     "scan": false,
+     "w3": false,
+     "capture": [
+      [
+       6,
+       "k=1e+06/Mpc, q=3.16e+05/Mpc, r=1e+06/Mpc @ z_response=755.69, z in (5.421e+09, 755.69), regime Gqr, group G-q-r"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "refcap-h-2",
+   "tree": "h",
+   "units": [
+    {
+     "uid": "h-1e-7-1-20505",
+     "tree": "h",
+     "rtol": "1e-7",
+     "row": "1-20505",
+     "names05": null,
+     "shard": 1,
+     "serial": 20505,
+     "k_key": "1:101",
+     "budget": null,
+     "scan": false,
+     "w3": false,
+     "capture": [
+      [
+       4,
+       "k=1e+06/Mpc, q=3.16e+05/Mpc, r=1e+06/Mpc @ z_response=1313.8, z in (5.421e+09, 1313.8), regime Gqr, group G+q-r"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "refcap-h-3",
+   "tree": "h",
+   "units": [
+    {
+     "uid": "h-1e-7-1-167",
+     "tree": "h",
+     "rtol": "1e-7",
+     "row": "1-167",
+     "names05": null,
+     "shard": 1,
+     "serial": 167,
+     "k_key": "1:101",
+     "budget": null,
+     "scan": false,
+     "w3": false,
+     "capture": [
+      [
+       4,
+       "k=1e+06/Mpc, q=3.16e+05/Mpc, r=1e+06/Mpc @ z_response=7.6007e+05, z in (5.421e+09, 7.6007e+05), regime Gqr, group G+q-r"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

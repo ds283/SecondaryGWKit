@@ -1,0 +1,40 @@
+## lock 1 (look) status 2026-12-02T10:29:10Z
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes of /tmp/ray-sgk: none
+exit 0
+## lock 2 (look) ray-processes 2026-12-02T10:29:12Z
+exit 0
+## lock 3 acquire 2026-12-02T10:30:39Z
+acquired the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock) for SecondaryGWKit: levin-phase-floor prompt 08 section 5 (Part C): rehearsal R34 on the Mac Studio (mps026298; worktree 2fe8c438, code commit 51ed6f69 (VKDH5), parent d4056584), fingerprint 1b332ffa required; then R34 against R33, S3, S1, S2, S4 and the readers
+exit 0
+## lock 4 set-pid 81525 2026-12-02T10:30:59Z
+recorded pid 81525 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+exit 0
+## lock 5 (look) ray-processes 2026-12-02T13:44:17Z
+exit 0
+## lock 6 (look) status 2026-12-02T13:44:19Z
+lock: HELD (/Users/ds283/.raypoolkit/rehearsal-lock)
+    project: SecondaryGWKit
+    purpose: levin-phase-floor prompt 08 section 5 (Part C): rehearsal R34 on the Mac Studio (mps026298; worktree 2fe8c438, code commit 51ed6f69 (VKDH5), parent d4056584), fingerprint 1b332ffa required; then R34 against R33, S3, S1, S2, S4 and the readers
+    acquired: 2026-12-02T10:30:40+00:00
+    host: mps026298
+    ray_temp_dir: /tmp/ray-sgk
+    ray_address: in-process
+    pid: 81525
+owner pid 81525: NOT alive
+Ray processes of /tmp/ray-sgk: none
+exit 0
+## lock 7 set-pid 97741 2026-12-02T13:53:41Z
+recorded pid 97741 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+exit 0
+## lock 8 (look) ray-processes 2026-12-02T15:04:00Z
+exit 0
+## lock 9 release 2026-12-02T15:04:10Z
+released the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock)
+exit 0
+## lock 10 (look) status 2026-12-02T15:04:12Z
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes of /tmp/ray-sgk: none
+exit 0
+## lock 11 (look) ray-processes 2026-12-02T15:04:12Z
+exit 0

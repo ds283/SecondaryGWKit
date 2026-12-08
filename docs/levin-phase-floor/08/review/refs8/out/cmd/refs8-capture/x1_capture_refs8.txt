@@ -1,0 +1,80 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/scripts/x1_capture_refs8.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/selection_refs8.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/capture /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/capture_refs8.json --workers 6
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-04T10:07:16Z
+# ----
+# levin-phase-floor 08 refs8: the calls moved past the sum captured at h, variant None (06c X1 capture)
+# written 2026-12-04T10:07:16Z on mps026298.phys.susx.ac.uk
+# script x1_capture_refs8.py sha256 bb534078a70a640e67b97d72ac34aed004aa46e018e4d57ba59ee948b6a58043
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/selection_refs8.json sha256 b2dc017532df18c9a48c90a5df4fb5a7ba7a70d8a127663dd4ebe257508dda17
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+C00: pid 69099
+C01: pid 69100
+C02: pid 69101
+C03: pid 69102
+C04: pid 69103
+C05: pid 69104
+exit codes {'C05': 0, 'C01': 0, 'C03': 0, 'C04': 0, 'C00': 0, 'C02': 0}
+captured and matching the census bit for bit: 55 of 55
+   h-1e-7-0-12677 4: matches True; error None; ray_initialized False
+   h-1e-7-0-12977 3: matches True; error None; ray_initialized False
+   h-1e-7-0-2006 4: matches True; error None; ray_initialized False
+   h-1e-7-0-33980 4: matches True; error None; ray_initialized False
+   h-1e-8-0-12591 5: matches True; error None; ray_initialized False
+   h-1e-8-0-12678 4: matches True; error None; ray_initialized False
+   h-1e-8-0-12723 3: matches True; error None; ray_initialized False
+   h-1e-8-0-12956 4: matches True; error None; ray_initialized False
+   h-1e-8-0-12975 2: matches True; error None; ray_initialized False
+   h-1e-8-0-12975 3: matches True; error None; ray_initialized False
+   h-1e-8-0-1956 4: matches True; error None; ray_initialized False
+   h-1e-8-0-33699 4: matches True; error None; ray_initialized False
+   h-1e-8-0-33739 5: matches True; error None; ray_initialized False
+   h-1e-8-0-33814 5: matches True; error None; ray_initialized False
+   h-1e-8-0-33831 4: matches True; error None; ray_initialized False
+   h-1e-8-0-33853 4: matches True; error None; ray_initialized False
+   h-1e-8-0-34020 4: matches True; error None; ray_initialized False
+   h-1e-7-0-33843 1: matches True; error None; ray_initialized False
+   h-1e-7-0-34030 1: matches True; error None; ray_initialized False
+   h-1e-8-0-33843 1: matches True; error None; ray_initialized False
+   h-1e-8-0-34030 1: matches True; error None; ray_initialized False
+   h-1e-7-1-11119 5: matches True; error None; ray_initialized False
+   h-1e-7-1-11248 5: matches True; error None; ray_initialized False
+   h-1e-7-1-11268 5: matches True; error None; ray_initialized False
+   h-1e-7-1-1750 4: matches True; error None; ray_initialized False
+   h-1e-7-1-2229 4: matches True; error None; ray_initialized False
+   h-1e-7-1-34520 5: matches True; error None; ray_initialized False
+   h-1e-7-1-35388 5: matches True; error None; ray_initialized False
+   h-1e-7-1-35404 6: matches True; error None; ray_initialized False
+   h-1e-7-1-37657 6: matches True; error None; ray_initialized False
+   h-1e-8-1-10990 4: matches True; error None; ray_initialized False
+   h-1e-8-1-11081 6: matches True; error None; ray_initialized False
+   h-1e-8-1-1750 4: matches True; error None; ray_initialized False
+   h-1e-8-1-1849 4: matches True; error None; ray_initialized False
+   h-1e-8-1-20691 4: matches True; error None; ray_initialized False
+   h-1e-8-1-2263 6: matches True; error None; ray_initialized False
+   h-1e-8-1-35266 6: matches True; error None; ray_initialized False
+   h-1e-8-1-35361 4: matches True; error None; ray_initialized False
+   h-1e-8-1-35368 4: matches True; error None; ray_initialized False
+   h-1e-8-1-37657 6: matches True; error None; ray_initialized False
+   h-1e-8-2-21681 5: matches True; error None; ray_initialized False
+   h-1e-8-2-21780 5: matches True; error None; ray_initialized False
+   h-1e-8-2-21848 3: matches True; error None; ray_initialized False
+   h-1e-8-2-21970 5: matches True; error None; ray_initialized False
+   h-1e-8-2-34702 5: matches True; error None; ray_initialized False
+   h-1e-7-3-34192 4: matches True; error None; ray_initialized False
+   h-1e-7-3-34434 1: matches True; error None; ray_initialized False
+   h-1e-8-3-13489 2: matches True; error None; ray_initialized False
+   h-1e-8-3-13489 3: matches True; error None; ray_initialized False
+   h-1e-8-3-13508 4: matches True; error None; ray_initialized False
+   h-1e-8-3-34157 1: matches True; error None; ray_initialized False
+   h-1e-8-3-35036 1: matches True; error None; ray_initialized False
+   h-1e-8-3-37337 1: matches True; error None; ray_initialized False
+   h-1e-7-3-663 2: matches True; error None; ray_initialized False
+   h-1e-8-3-663 2: matches True; error None; ray_initialized False
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/refs8/out/capture_refs8.json sha256 6baa33dd4c6b867a6916fd7d112c5d1340173b1cac4e68737398af3e5bc3774e
+# ----
+# end 2026-12-04T10:25:02Z
+# exit 0

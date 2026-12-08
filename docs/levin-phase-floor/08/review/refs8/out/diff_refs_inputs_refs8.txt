@@ -1,0 +1,19 @@
+1c1,4
+< """levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/refs_inputs_07d.py (a record; copied unchanged into
+---
+> """levin-phase-floor prompt 08, refs8: 07d refs7's scripts/refs_inputs_refs7.py (copied byte for byte into scripts/from_07d_refs7/)
+> copied, changed only where marked "refs8": the captures are out/capture_refs8.json (x1_capture_refs8.py's, each checked against 08's census by check_capture_refs8.py); features from refs_feats_refs8; the set name ``r8``; the title names refs8. refs7's text follows.
+> 
+> levin-phase-floor prompt 07d, refs7: 07d Part A's scripts/refs_inputs_07d.py (a record; copied unchanged into
+74c77
+<     caps = json.loads((ROOT / "out" / "capture_refs7.json").read_text())  # refs7
+---
+>     caps = json.loads((ROOT / "out" / "capture_refs8.json").read_text())  # refs8  # refs7
+105c108
+<             from refs_feats_refs7 import feats  # refs7: refs_feats_07d's copy; 07c's, copied (refs_projection_07c cannot be imported here)
+---
+>             from refs_feats_refs8 import feats  # refs8  # refs7: refs_feats_07d's copy; 07c's, copied (refs_projection_07c cannot be imported here)
+112c115
+<     hdr = header(Path(__file__).resolve(), f"levin-phase-floor 07d refs7: reference inputs ({set_})", [sel_p])  # refs7: the title
+---
+>     hdr = header(Path(__file__).resolve(), f"levin-phase-floor 08 refs8: reference inputs ({set_})", [sel_p])  # refs7: the title; refs8: the title

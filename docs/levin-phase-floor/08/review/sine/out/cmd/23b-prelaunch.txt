@@ -1,0 +1,20 @@
+$ bash -c $'\ncomm -23 <(sort /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/protected_at_stop1.txt) <(sort /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/out/protected_before_run.txt) | wc -l | sed \'s/^/stop1 lines missing from before_run: /\'\ngit --no-optional-locks -C /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 rev-parse HEAD; git --no-optional-locks -C /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 status --short --ignored | wc -l\nfind /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine -name __pycache__ | wc -l\n/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B -m runregistrykit list | tail -1\nps -axo pid,command | grep -c \'[r]aylet\\|[g]cs_server\'\nuptime\n(cd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/scripts && find . -type f | sort | xargs shasum -a 256) > /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/scripts_sha256_at_launch.txt; wc -l < /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/scripts_sha256_at_launch.txt\nshasum -a 256 /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/plan_sine-run.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/rule_ref48_and_topup_sine.md /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/columns_tables_sine.md /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_1.json\n'
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-07T01:00:44Z
+# ----
+stop1 lines missing from before_run: 0
+2fe8c438e754b73642c482762c6b0c369f0c2a59
+0
+0
+135 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 135 finished; 0 with no host recorded.
+0
+ 1:00  up 13 days, 14:46, 1 user, load averages: 11.31 7.72 4.88
+367
+2eb5fc27cb90bee5709a6efc3404d05f0658f344fd118dcea91bc9b9e82814dd  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/plan_sine-run.json
+29ae2979a2eb460d2b00961902fe0290eeee15ae02d98a4227b35a9c35822f55  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/rule_ref48_and_topup_sine.md
+a341c55801479e2aba0a9f4181c3a2f3fb29091f67ad6a65b990a5b189372149  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/columns_tables_sine.md
+7e8fdf9d47f7f177c28ec543394201785a3e9d3c0dc2679f382f0c6847ae64b5  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/review/sine/state/batch_1.json
+# ----
+# end 2026-12-07T01:00:46Z
+# exit 0

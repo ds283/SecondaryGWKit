@@ -1,0 +1,1 @@
+42 commands in 7 stages (16 captures, 6 checks, 3 x 6 leaf workers, 2 top-up decisions); writes only under var/levin-phase-floor-08/review/sine/ and this run directory.

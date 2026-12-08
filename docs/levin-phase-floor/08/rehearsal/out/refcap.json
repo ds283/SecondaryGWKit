@@ -1,0 +1,384 @@
+{
+ "header": [
+  "# prompt 08 r34: the captures of the group records of interest, checked against R34",
+  "# written 2026-12-02T14:57:50Z on mps026298.phys.susx.ac.uk",
+  "# script replay08_r34.py sha256 33f765c018837cf13bd3e4ef96af0a7d8ed19e1b747c0d7842000c91c54d85c0",
+  "# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43 HEAD 2fe8c438e754b73642c482762c6b0c369f0c2a59 (status --short: empty)",
+  "# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 28ebaf0743e0555fb2c4512ce714884005a60eff (status --short: empty)",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/replay_rows.json sha256 fa554216f1869d7575bc079fa6b16d2036310e37fb66c84f1b0f3594209d6161",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-0/emit.jsonl sha256 2b2651f5b159553007bd390ae6d970031192bbd79ccc852d7ca6d3f29fae011f",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-1/emit.jsonl sha256 df7bcf1bf8bca8cb89c1f730373025065b45dbdf85e75bfcf735202436601736",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-2/emit.jsonl sha256 47cc48c1f191ea433c5354470722b19732b9c4f8da5a032da7d1912d63af11e2",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/capture/refcap/refcap-h-3/emit.jsonl sha256 bb92e1062b0fea045353dfdbd865d43ae689b9e159574c2d06f771286bcc85e5"
+ ],
+ "captures": [
+  {
+   "key": [
+    316227.7660168379,
+    100000.0,
+    316227.7660168379,
+    755.6870974333904
+   ],
+   "record": "WKB_Levin.subintervals[2].groups[3]",
+   "label": "G-q-r",
+   "uid": "h-1e-7-0-20804",
+   "R34": {
+    "value": "0x1.1e5ea49ca350cp-70",
+    "abserr": "0x1.675b87e28a21ap-94",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 54,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "R33": {
+    "value": "0x1.1e5ea6b18571cp-70",
+    "abserr": "0x1.47aebf3bb1494p-95",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 47,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "n_candidates": 1,
+   "ray_initialized": false,
+   "index": 6,
+   "notify_label": "k=3.16e+05/Mpc, q=1e+05/Mpc, r=3.16e+05/Mpc @ z_response=755.69, z in (1.7126e+09, 755.69), regime Gqr, group G-q-r",
+   "value": "0x1.8388e7b54f3d0p-80",
+   "abserr": "0x1.e64e8e1a95521p-104",
+   "converged": true,
+   "regions": 54,
+   "refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 0
+   },
+   "chase_07c": {
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 0
+   },
+   "replay_chase_07c": {
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 0
+   },
+   "cc_07d": {
+    "num_cc_solves": 123,
+    "num_cc_gate_route_changes": 28,
+    "num_cc_noise_set": 118,
+    "num_cc_resampled": 0
+   },
+   "replay_cc_07d": {
+    "num_cc_solves": 123,
+    "num_cc_gate_route_changes": 28,
+    "num_cc_noise_set": 118,
+    "num_cc_resampled": 0
+   },
+   "knot_08": {
+    "num_knot_checks": 41,
+    "num_knot_values": 35,
+    "num_knot_solves": 1178,
+    "knots_supplied": true,
+    "knots_len": 1269,
+    "span_reversed": false
+   },
+   "replay_knot_08": {
+    "num_knot_checks": 41,
+    "num_knot_values": 35,
+    "num_knot_solves": 1178,
+    "knots_supplied": true,
+    "knots_len": 1269,
+    "span_reversed": false
+   },
+   "replay_index": 6,
+   "replay_refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 0
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/ref-G-q-r-h-0-20804-6.pkl",
+   "sha256": "3646e1139ce0d348141557b66e4b319ecb4cd047df6af61dd31bd813ebb585a0",
+   "bytes": 950602,
+   "reproduces_store": true
+  },
+  {
+   "key": [
+    1000000.0,
+    316227.7660168379,
+    1000000.0,
+    755.6870974333904
+   ],
+   "record": "WKB_Levin.subintervals[2].groups[3]",
+   "label": "G-q-r",
+   "uid": "h-1e-7-1-10213",
+   "R34": {
+    "value": "0x1.3b4bf25f669c6p-76",
+    "abserr": "0x1.158909b6d6945p-100",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 70,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "R33": {
+    "value": "0x1.3b4bf58a7efd9p-76",
+    "abserr": "0x1.d42f7f02ba82ap-100",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 50,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "n_candidates": 1,
+   "ray_initialized": false,
+   "index": 6,
+   "notify_label": "k=1e+06/Mpc, q=3.16e+05/Mpc, r=1e+06/Mpc @ z_response=755.69, z in (5.421e+09, 755.69), regime Gqr, group G-q-r",
+   "value": "0x1.aaae42ee92ba0p-86",
+   "abserr": "0x1.779459409853fp-110",
+   "converged": true,
+   "regions": 70,
+   "refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 2
+   },
+   "chase_07c": {
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 5
+   },
+   "replay_chase_07c": {
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 5
+   },
+   "cc_07d": {
+    "num_cc_solves": 278,
+    "num_cc_gate_route_changes": 70,
+    "num_cc_noise_set": 259,
+    "num_cc_resampled": 0
+   },
+   "replay_cc_07d": {
+    "num_cc_solves": 278,
+    "num_cc_gate_route_changes": 70,
+    "num_cc_noise_set": 259,
+    "num_cc_resampled": 0
+   },
+   "knot_08": {
+    "num_knot_checks": 48,
+    "num_knot_values": 39,
+    "num_knot_solves": 1548,
+    "knots_supplied": true,
+    "knots_len": 1369,
+    "span_reversed": false
+   },
+   "replay_knot_08": {
+    "num_knot_checks": 48,
+    "num_knot_values": 39,
+    "num_knot_solves": 1548,
+    "knots_supplied": true,
+    "knots_len": 1369,
+    "span_reversed": false
+   },
+   "replay_index": 6,
+   "replay_refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 2
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/ref-G-q-r-h-1-10213-6.pkl",
+   "sha256": "e26fe125f7c581da87c56999b19ba910e6386cc7c3eae5fd700c9b7671c278bd",
+   "bytes": 958518,
+   "reproduces_store": true
+  },
+  {
+   "key": [
+    1000000.0,
+    316227.7660168379,
+    1000000.0,
+    1313.8415928578513
+   ],
+   "record": "WKB_Levin.subintervals[2].groups[1]",
+   "label": "G+q-r",
+   "uid": "h-1e-7-1-20505",
+   "R34": {
+    "value": "0x1.a3891c52c85bfp-75",
+    "abserr": "0x1.1144d09b0b5a8p-98",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 56,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "R33": {
+    "value": "0x1.a389196951628p-75",
+    "abserr": "0x1.32a756658aa5bp-100",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 42,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "n_candidates": 1,
+   "ray_initialized": false,
+   "index": 4,
+   "notify_label": "k=1e+06/Mpc, q=3.16e+05/Mpc, r=1e+06/Mpc @ z_response=1313.8, z in (5.421e+09, 1313.8), regime Gqr, group G+q-r",
+   "value": "0x1.46bc18bf1a5acp-85",
+   "abserr": "0x1.a9a4e15ea05c6p-109",
+   "converged": true,
+   "regions": 56,
+   "refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 2
+   },
+   "chase_07c": {
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 5
+   },
+   "replay_chase_07c": {
+    "num_chase_stops": 0,
+    "num_chase_stopped_leaves": 0,
+    "num_chase_noise_bisections": 5
+   },
+   "cc_07d": {
+    "num_cc_solves": 152,
+    "num_cc_gate_route_changes": 22,
+    "num_cc_noise_set": 139,
+    "num_cc_resampled": 0
+   },
+   "replay_cc_07d": {
+    "num_cc_solves": 152,
+    "num_cc_gate_route_changes": 22,
+    "num_cc_noise_set": 139,
+    "num_cc_resampled": 0
+   },
+   "knot_08": {
+    "num_knot_checks": 37,
+    "num_knot_values": 35,
+    "num_knot_solves": 1054,
+    "knots_supplied": true,
+    "knots_len": 1321,
+    "span_reversed": false
+   },
+   "replay_knot_08": {
+    "num_knot_checks": 37,
+    "num_knot_values": 35,
+    "num_knot_solves": 1054,
+    "knots_supplied": true,
+    "knots_len": 1321,
+    "span_reversed": false
+   },
+   "replay_index": 4,
+   "replay_refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 2
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/ref-G+q-r-h-1-20505-4.pkl",
+   "sha256": "cce89d8dd24551b866f70ae79f87562709491a74a83182e2b1107e37e41b1da2",
+   "bytes": 955491,
+   "reproduces_store": true
+  },
+  {
+   "key": [
+    1000000.0,
+    316227.7660168379,
+    1000000.0,
+    760071.5863905636
+   ],
+   "record": "WKB_Levin.subintervals[2].groups[1]",
+   "label": "G+q-r",
+   "uid": "h-1e-7-1-167",
+   "R34": {
+    "value": "0x1.1afcab227fc50p-65",
+    "abserr": "0x1.0bb4b99e25d24p-89",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 28,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "R33": {
+    "value": "0x1.1afcade2747b7p-65",
+    "abserr": "0x1.5b03432866446p-89",
+    "converged": true,
+    "phase_limited": true,
+    "regions": 15,
+    "stationary_points": 0,
+    "window_pieces": 0,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0
+   },
+   "n_candidates": 1,
+   "ray_initialized": false,
+   "index": 4,
+   "notify_label": "k=1e+06/Mpc, q=3.16e+05/Mpc, r=1e+06/Mpc @ z_response=7.6007e+05, z in (5.421e+09, 7.6007e+05), regime Gqr, group G+q-r",
+   "value": "0x1.8666bebacf04cp-85",
+   "abserr": "0x1.7151ee79c1354p-109",
+   "converged": true,
+   "regions": 28,
+   "refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 1
+   },
+   "chase_07c": {
+    "num_chase_stops": 1,
+    "num_chase_stopped_leaves": 9,
+    "num_chase_noise_bisections": 6
+   },
+   "replay_chase_07c": {
+    "num_chase_stops": 1,
+    "num_chase_stopped_leaves": 9,
+    "num_chase_noise_bisections": 6
+   },
+   "cc_07d": {
+    "num_cc_solves": 80,
+    "num_cc_gate_route_changes": 15,
+    "num_cc_noise_set": 74,
+    "num_cc_resampled": 0
+   },
+   "replay_cc_07d": {
+    "num_cc_solves": 80,
+    "num_cc_gate_route_changes": 15,
+    "num_cc_noise_set": 74,
+    "num_cc_resampled": 0
+   },
+   "knot_08": {
+    "num_knot_checks": 19,
+    "num_knot_values": 18,
+    "num_knot_solves": 833,
+    "knots_supplied": true,
+    "knots_len": 769,
+    "span_reversed": false
+   },
+   "replay_knot_08": {
+    "num_knot_checks": 19,
+    "num_knot_values": 18,
+    "num_knot_solves": 833,
+    "knots_supplied": true,
+    "knots_len": 769,
+    "span_reversed": false
+   },
+   "replay_index": 4,
+   "replay_refusals_07b": {
+    "num_edge_rule_refusals": 0,
+    "num_range_rule_refusals": 1
+   },
+   "pickle": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-08/rehearsal/state/inputs/ref-G+q-r-h-1-167-4.pkl",
+   "sha256": "4d403ed87c7d0a6aa6607a1cebb6b2cf9385e84e69360e2d808e7035bf52cdad",
+   "bytes": 920707,
+   "reproduces_store": true
+  }
+ ]
+}
