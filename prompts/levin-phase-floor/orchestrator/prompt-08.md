@@ -382,6 +382,54 @@ evidence after 08**, as G2's §2.3 was: Q4 (iii) with L2, Q4 (iv), Q4 (v) and Q5
 options, and the orchestrator's recommendation apart from the evidence. Commit it with Part D's records, pushed on
 the user's word. **The user answers G3;** the issues at G3 close or narrow on the answers.
 
+### D.4 Addendum: Part D's dispatch
+
+*Written 2026-12-08, after Part C's records commit `4b82821a` was pushed.* The user: *"Yes, archive the Part C session
+and dispatch Part D"*.
+
+**The tree.** Part D runs at **this addendum's commit**, in the worktree `SecondaryGWKit-lpf08-<this commit's short
+SHA>`. Its code is Part B's, `51ed6f69`: nothing under `AdaptiveLevin/`, `ComputeTargets/`, `LiouvilleGreen/` or
+`tools/` changed since. Part C's worktree `SecondaryGWKit-lpf08-2fe8c43` is removed at dispatch.
+
+**The "before" is Part C's census:** `levin-phase-floor-08-census-20261202T184219`, 150 files, checkpoint
+`8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22` (3,775,913,334 bytes), its run files listed with
+SHA-256 in `docs/levin-phase-floor/08/census/out/census_run_files.sha256`. Its harness is
+`docs/levin-phase-floor/08/census/scripts/` (`worker.py`, `run_census.py`, `prov.py` and the scorers), copied, changed
+where marked "prompt 08 Part D"; the cap is a harness variant, the module's `DEFAULT_LEVIN_MAX_DEPTH` left as it is
+(prompt §0.4). It reads A3 v2's certified scratch copy read-only, as the census did.
+
+**What Part C found that Part D carries:**
+- **Unconverged calls at 08's code:** 1 at `1e-7` and 19 at `1e-8` (12 unconverged at 07d's code too; 7 newly
+  unconverged, group calls at 1.00003–1.0047 of their request, listed in
+  `docs/levin-phase-floor/08/census/out/stop3/newly_unconverged.md`). Rows' `total_converged` against 07d's: 3 gained, 6
+  lost. D-conv classifies them all.
+- **Nine re-solved leaves record no declared resolution** (NaN), floor-limited, in calls unconverged under both codes
+  (`h-1e-*-0-14051` #6, `h-1e-8-0-14312` #5; `[08-knot-redeclared-leaves-outside-x9]`). D-conv says which class they
+  fall in; it does not repair them.
+- **References:** X4's sets as Part C scored them (`docs/levin-phase-floor/08/census/out/scores/`), and refs8's 55
+  (`docs/levin-phase-floor/08/review/refs8/`), for D-rtol's referenced calls and D-conv's honesty per class. New
+  references for D-cap use refs7's and refs8's method (split FCC at r1 and r2, QAWO where projected within 30
+  minutes), the seed written first.
+- **Cost:** Part C's census took 137,200 s with six workers. The D-cap population is unknown until counted; each cap's
+  run is projected before it starts, and beyond 12 hours in all is a stop.
+
+**The machine.** At 21:14Z on 2026-12-08 another project's job (Python 3.14, multiprocessing, one worker busy, running
+for 37 hours) was on the Mac Studio, the load 4.9 on 10 cores. Part D uses at most six processes, and fewer if the
+machine is busier when it projects; it projects with the load it sees, and says so.
+
+**§D.0, checked read-only on the Mac Studio at 21:13Z, 2026-12-08:** the main checkout is `handover-remedial` at
+`28ebaf07`, clean; worktrees: it and Part C's (clean with `--ignored`); the registry 136 runs, all finished; the lock
+free; `var/levin-phase-floor-08/` holds `measurement/`, `measurement-add/`, `rehearsal/`, `census/` and `review/`, with
+no `factfinding/`; the census checkpoint hashes to `8817b441…` and its run directory holds 150 files; the scratch
+copy's five files equal their certification (`docs/levin-phase-floor/06e/review/checks/a3v2_copy_after.sha256`); 67 GiB
+free.
+
+**The dispatch** (§D.1): the laptop fetches into the Mac Studio's main checkout, removes Part C's worktree, makes the
+one worktree at this commit, detached and with no venv, and starts one measuring session in it over the saved
+`MacStudio` connection, on Opus, with prompt §10 its whole scope and this section. It writes only
+`var/levin-phase-floor-08/factfinding/` and its own registered runs (slugs `d-*`), recommends nothing, and ends with
+§10.6's report, stopping at any of prompt §8's Part D conditions.
+
 ## 5. Stop and ask the user
 
 - At Part A's planned stop, always; and at G3.
