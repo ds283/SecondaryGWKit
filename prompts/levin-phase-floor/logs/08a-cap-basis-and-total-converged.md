@@ -11,7 +11,8 @@ dispatch; the first two stopped under §4 with nothing written).
   (pre-registry), nothing `running` or stale; the seven roots taken at the dispatch `HEAD` (below). No Ray was started,
   no store was opened, no run was registered, nothing was written under `var/`.
 
-**Commit:** the one commit of this log, on `c1e45039` (not pushed).
+**Commit:** `6cd4257f`, the one commit of this log, on `c1e45039`. Reviewed by the orchestrator and pushed
+2026-12-09, through the merge `f915e65c` (`prompts/levin-phase-floor/orchestrator/prompt-08a.md` §A.7).
 
 **Result:** text only. `DEFAULT_LEVIN_MAX_DEPTH`'s comment states that it is a cost guard, the rule at the cap as the
 code has it, and its basis on 08's census and Part D's D-cap. `QuadSourceIntegral.total_converged`'s docstring states

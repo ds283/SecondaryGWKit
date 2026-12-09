@@ -137,3 +137,55 @@ statement's conclusion is now written as the code has it and logged as `IMPLEMEN
 the substantive contradictions §6 point 7 lists remain stops. §A.3 check 6 now checks each such
 deviation. The re-dispatch uses a fresh agent at this amendment's commit; §A.1's baselines still
 apply.
+
+## A.7 The third dispatch, and the review (2026-12-09)
+
+The third agent, at `c1e45039`, passed the Gate and did not stop. Its commit is `6cd4257f`, with
+five deviations: one `STRUCTURALLY REQUIRED` (the persisted-columns comment's one line for three
+columns was split, so that only `total_converged`'s entry changed) and four `IMPLEMENTATION CHOICE`.
+The review of §A.3, on the laptop:
+1. **Scope:** `git show --stat` lists only §A.2's paths; the checkout was clean; nothing under
+   `var/` is newer than the marker; `git log c1e45039..HEAD` holds only `6cd4257f`.
+2. **Nothing but text moved:** the agent's `ast_check.py` (SHA-256 `db20ca14…`), run here against
+   `c1e45039`, reports both files EQUAL; so does the orchestrator's own comparison, run on the two
+   commits' blobs, with docstrings removed.
+3. **The breakage:** `DEFAULT_LEVIN_MAX_DEPTH = 21`, re-applied here, is reported UNEQUAL (exit 1);
+   the file was then restored with `git checkout --`.
+4. **The text** was read against prompt §1, §6 and §6a, statement by statement, at the code:
+   - the step-1 stop (`levin_quadrature.py` 5840–5878): when the $e'$ budget passes on both the
+     running and the re-summed sums, every unchecked leaf that is not floor-limited is checked
+     before the loop can stop, so an unchecked leaf is returned only after the step-3 break;
+   - an untrusted leaf can be returned only at `depth_max`: `_exempt_floor_limited` and the
+     stopped-window path reset a floor-limited leaf's trust to `None` (5612–5625, 5674–5684), and
+     `num_untrusted` counts `trusted is False` (6126);
+   - the `atol` share's `total_log_width` sums every sub-interval, `numeric_quad`'s included
+     (`QuadSourceIntegral.py` 795, 821); `phase_group_Levin_integral` scales value and `abserr` by
+     `1 + z_response` after the calls (1078–1081); so the row bound
+     $\sum_i \max((1+z)\,\mathrm{atol}_i, \mathrm{rtol}\,|V_i|)$ holds as written;
+   - every number traces: 289,482 calls (`out/cmd/02_index.out`); 14 leaves at depth 20, 2.5723,
+     depth 22 from cap 24 and $1.662\times10^{-7}$, given as $1.7\times10^{-7}$ (`D-cap.md`);
+     6,183 and 7,704 rows, with 1 and 17 `total_converged` False (`D-conv.md`);
+   - the four issue IDs are spelled as on the board; no text says the code sets $a_0 = 1$;
+   - each `IMPLEMENTATION CHOICE` was checked at the lines it cites. The chase stop's leaves are
+     returned floor-limited, so §1.2 point 5's "stopped-leaf" class is no class of its own. None
+     of the four changes what a statement concludes.
+5. **The roots, re-run here at `6cd4257f`:** AdaptiveLevin 163, ComputeTargets 784, CosmologyModels
+   39, LiouvilleGreen 156 (skipped=1), ObjectFactories 280, RunDrivers 127, tools 64: all OK, all
+   equal to the baselines.
+6. **The records:** the log has README §5.1's headings, and every deviation is classified;
+   `black --check` passes on all three `.py` files; the commit message is in `CLAUDE.md`'s form; the
+   board's 08a row is filled in; no §3 or §4 entry moved.
+
+**Landing.** On the user's word the commits were pushed. The push met `48b93a2c`, the retirement of
+A3 v2's scratch copy, pushed from the Mac Studio meanwhile. It was merged, not rebased, because the
+08a commits' hashes are cited in the prompt, this note and the board (`f915e65c`). Its one conflict
+was the board's neighbouring 08 and 08a rows, and each side's own row was kept. This residue commit
+puts `6cd4257f` on the board's row and in the log.
+
+**A correction to §A.0.** Its last point on the driver ("an unchecked leaf is returned only by a
+call that did not meet its budget") is loose in the way prompt §6 point 1 and §6a point 6 (c)
+record: the rounding edge, and the re-sum rejection path. It is left as written, and corrected here.
+
+**The agent's observations not acted on** (log items 1–3 and 5–7) are stale comment and docstring
+text in the two modules and in one test. On the user's word they go to prompt 08b. Item 4, the
+rounding edge, stays an observation.
