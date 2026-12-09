@@ -4670,3 +4670,14 @@ and 28 (on the user's word), all 23 calls equal to the census and to the agent's
 all record-level counts; D-conv's 20 calls, row counts and classes (five classed by hand); D-rtol's distribution, 20
 rows recomputed exactly and 213 referenced pairs re-scored — every figure equal to the agent's. The copy-back
 (`08/laptop_rechecks/partD/`): 204 files, each equal to its SHA-256. The board's §2.4 is the G3 write-up.
+
+### 8.9 Gate G3, answered (2026-12-08)
+
+The board's §2.4 and Decisions **G3**. On the orchestrator's recommendation, as given: L2 closed (layer 2 not needed);
+`DEFAULT_LEVIN_MAX_DEPTH = 20` kept as a cost guard; the `local_atol` question closed, and what absolute bound a row
+requests opened (`[08D-atol-share-is-formed-in-unscaled-units]`); `total_converged` documented as meaning that every
+Levin call met its own request, a row-level definition after the `atol` question (`[08D-total-converged-does-not-speak-for-numeric-quad]`
+opened; `[06m-calls-flagged-unconverged-within-their-request]` closed; `[07c-stopped-leaf-declaration-overstates]` and
+`[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]` narrowed); `rtol = 1e-7` kept
+(`[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]` opened). The constant's comment and
+`total_converged`'s documentation are for a short prompt of their own.

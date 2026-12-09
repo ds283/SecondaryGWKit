@@ -432,8 +432,8 @@ one worktree at this commit, detached and with no venv, and starts one measuring
 
 *Done 2026-12-08.* Part D passed (§D.1); §D.2's checks agreed with it on every figure, the cap unit re-run at caps 20
 and 28 by the laptop on the user's word (`docs/levin-phase-floor/08/factfinding_orchestrator_check/`); §D.3's copy-back
-is in `docs/levin-phase-floor/08/laptop_rechecks/partD/`, and the G3 write-up is the board's §2.4. **G3 waits on the
-user's answers.**
+is in `docs/levin-phase-floor/08/laptop_rechecks/partD/`, and the G3 write-up is the board's §2.4. **G3 was answered on 2026-12-08** on the orchestrator's
+recommendation (Decisions, **G3**). Prompt 08 is complete; remind the user to retire A3 v2's scratch copy (§0 item 7).
 
 ## 5. Stop and ask the user
 
