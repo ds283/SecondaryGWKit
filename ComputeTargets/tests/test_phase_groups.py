@@ -807,7 +807,8 @@ class TestStructure(unittest.TestCase):
     def test_G_only_regime_is_the_current_Levin_integrand(self):
         """
         With both T smooth the single group must be f_sin = A_G f / H^2, f_cos = 0, the
-        integrand WKB_Levin_integral hands to the driver today (QuadSourceIntegral.py:1099-1105).
+        integrand phase_group_Levin_integral (QuadSourceIntegral.py) hands to the driver for a
+        sub-interval in this regime.
         """
         for w in W_VALUES:
             case = Case.get(w)

@@ -811,8 +811,12 @@ def evaluate_QuadSource_integral(
         for item in subintervals:
             z_hi = item["z_max"]
             z_lo = item["z_min"]
-            # the caller's atol bounds the whole integral; each sub-interval gets its share by
-            # length in log(1+z') (prompts/levin-refactor prompt 05, audit C3). This once matched
+            # each sub-interval gets a share of the row's atol by its length in log(1+z')
+            # (prompts/levin-refactor prompt 05, audit C3). The shares sum to atol over every
+            # sub-interval, numeric_quad's included, and are in the integral's unscaled units:
+            # numeric_quad_integral and phase_group_Levin_integral multiply value and abserr by
+            # (1 + z_response) after their calls. For the bound the row then meets, see
+            # QuadSourceIntegral.total_converged's docstring. This once matched
             # how adaptive_levin_sincos distributed atol over its own sub-regions; since
             # prompts/levin-phase-floor 06c it does not -- the driver holds one budget,
             # max(atol, rtol*|value|), for each call, met by the summed error of its regions.
@@ -1033,9 +1037,12 @@ def phase_group_Levin_integral(
     linearly (the groups share a phase construction, so an inaccurate phase produces a common
     drift, not independent noise -- the same reasoning as _three_bessel_Levin below).
 
-    atol is the absolute tolerance for this sub-interval; each group receives atol / n_groups so
-    that the linear sum of the groups' error bounds is bounded by atol. rtol is passed to every
-    group unchanged (a relative tolerance has no additive share).
+    atol is the absolute tolerance for this sub-interval, in the integral's unscaled units; each
+    group receives atol / n_groups, so the groups' shares sum to atol. rtol is passed to every
+    group unchanged (a relative tolerance has no additive share). A group's request is the larger
+    of its share and rtol times its own unscaled value, so the groups' errors are not bounded by
+    atol alone; and the returned "abserr", like "value", is scaled by (1 + z_response). See
+    QuadSourceIntegral.total_converged for the bound a row meets.
 
     :param Tq_f, Tr_f: TkSourceFunctions-protocol objects whose numeric accessors are read if
         the factor is smooth in `regime`, WKB accessors if not. build_partition has checked that

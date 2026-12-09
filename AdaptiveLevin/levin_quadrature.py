@@ -6181,8 +6181,9 @@ def _adaptive_levin(
 
     if not converged:
         _logger.warning(
-            "!! WARNING (adaptive_levin, %s): the aggregate error estimate exceeds what was "
-            "requested | abserr_total=%.3g > requested=%.3g (atol=%.3g, rtol=%.3g)",
+            "!! WARNING (adaptive_levin, %s): the call is not converged | abserr_total=%.3g, "
+            "requested=%.3g (atol=%.3g, rtol=%.3g) | converged needs abserr_total <= requested, "
+            "no leaf returned untrusted, and no guarded leaf returned re-solved at depth_max",
             _format_label(notify_label, id_label),
             abserr_total,
             requested_total,
@@ -6200,10 +6201,11 @@ def _adaptive_levin(
             )
         else:
             _logger.warning(
-                "   -- no leaf of the partition could be refined further: of %d leaves, %d are at "
-                "depth_max (%d of them with an error estimate that failed the trust check one "
-                "level down) and %d are limited by the round-off floor (Chen et al. eq. 151); "
-                "consider a looser atol/rtol, a larger depth_max, or a smaller chebyshev_order",
+                "   -- of %d leaves returned, %d are at depth_max (%d of them with an error "
+                "estimate that failed the trust check one level down) and %d are limited by the "
+                "round-off floor (Chen et al. eq. 151); none of these is refined further. If "
+                "abserr_total exceeds requested, consider a looser atol/rtol, or a smaller "
+                "chebyshev_order where floor-limited leaves hold it back",
                 num_used_regions,
                 num_at_depth_max,
                 num_untrusted,
@@ -6221,7 +6223,10 @@ def _adaptive_levin(
     # asked for an accuracy the phase function cannot deliver -- the bisection runs to the depth
     # limit along the lines holding the total back. The answer is usually still good, but the cost
     # can be two orders of magnitude higher than necessary, so it is worth saying so rather than
-    # letting it pass silently.
+    # letting it pass silently. Reaching the limit does not by itself mean the budget was unmet: an
+    # untrusted leaf, or a guarded one, is refined whatever the budget says and can be chased to
+    # depth_max, and a call can return such a leaf at depth_max, or a leaf trusted there, with its
+    # budget met. "converged" and the warnings above say whether it was.
     #
     # Note we deliberately do NOT warn on a high proportion of direct-quadrature subintervals. When the
     # integration variable is log(x) (as it is for the Bessel integrals this module was written for),
@@ -6232,9 +6237,9 @@ def _adaptive_levin(
     # returned dictionary for callers who want to look.
     if max_depth >= depth_max:
         _logger.warning(
-            "!! WARNING (adaptive_levin, %s): bisection reached the maximum depth %d while the "
-            "call's error budget was unmet | %d subintervals (%d direct), %d Levin solves | "
-            "atol=%.3g, rtol=%.3g",
+            "!! WARNING (adaptive_levin, %s): bisection reached the maximum depth %d, which "
+            "alone does not mean the call's error budget was unmet | %d subintervals (%d "
+            "direct), %d Levin solves | atol=%.3g, rtol=%.3g",
             _format_label(notify_label, id_label),
             depth_max,
             num_used_regions,
@@ -6302,10 +6307,12 @@ def _adaptive_levin(
         # errors met it, every leaf was checked or floor-limited, and no refinable leaf was
         # untrusted. "converged" is then False.
         "node_limited": bool(node_limited),
-        # True if the aggregate abserr meets max(atol, rtol*|value|) -- the call's budget, which
-        # the loop refines until it is met or no leaf is refinable (06c) -- and no leaf returned is
-        # untrusted. False means every leaf still holding error back is at depth_max or
-        # floor-limited, or a leaf at depth_max failed the trust check one level down.
+        # True iff the aggregate abserr meets max(atol, rtol*|value|) -- the call's budget (06c)
+        # -- and no leaf returned is untrusted or a guarded leaf re-solved at depth_max: the three
+        # terms of converged above. The budget is missed only by a call that stopped node-limited
+        # or with no leaf refinable (each at depth_max or floor-limited). An untrusted or guarded
+        # leaf at depth_max makes it False by its own term and does not hold the stop open. See
+        # adaptive_levin_sincos's docstring.
         "converged": bool(converged),
         # True if at least one leaf the loop chose while the budget was unmet was found
         # floor-limited: limited by the round-off floor rather than by resolution, on a floor its
@@ -6887,11 +6894,15 @@ def adaptive_levin_sincos(
             bisection (a tighter atol/rtol) could still help; a large abserr_roundoff means it
             cannot; a large abserr_truncation means a smaller rtol would recover more modes.
           * "relerr" -- "abserr" divided by max(|value|, atol).
-          * "converged" -- True if "abserr" <= max(atol, rtol*|value|), i.e. whether the request
-            was met in aggregate, and no subinterval returned failed the trust check. The driver
-            refines until both hold, so False means no subinterval could be refined further:
-            every one still holding error back is at depth_max or floor-limited, or one at
-            depth_max is untrusted; or the call stopped node-limited (see "node_limited").
+          * "converged" -- True iff its three terms hold: "abserr" <= max(atol, rtol*|value|)
+            (the call's budget), no subinterval returned is untrusted ("num_untrusted_regions"),
+            and none returned is guarded and re-solved at depth_max ("num_guard_at_depth_max").
+            The budget is missed only by a call that stopped with no subinterval refinable (each
+            at depth_max or floor-limited; the window and chase stops return their stopped ones
+            floor-limited) or node-limited (see "node_limited"). An untrusted or re-solved guarded
+            subinterval at depth_max is a term of its own, not a budget miss: it is not refined,
+            so it does not hold the stop open, and a call can stop with its budget met and be
+            False by it alone. See DEFAULT_LEVIN_MAX_DEPTH's comment for the rule at the cap.
           * "phase_limited" -- True if at least one subinterval the driver chose to refine while
             the budget was unmet was found floor-limited: its achievable accuracy was set by the
             round-off floor rather than by lack of resolution, on a floor that bisecting it would

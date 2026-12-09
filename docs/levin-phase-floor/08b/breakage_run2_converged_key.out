@@ -1,0 +1,51 @@
+# levin-phase-floor 08b section 3: AST comparison with docstrings removed and the string
+# constants of _logger.warning calls replaced by a placeholder
+
+script: docs/levin-phase-floor/08b/scripts/ast_check.py
+script sha256: 3eba75a5078b1b80c4131cfa1ce19ce67446e92edfe773851f5e01748bb22a65
+dispatch SHA (base): dac8ac474e910d9d75690620aa39720166c7aac7
+HEAD at run: dac8ac474e910d9d75690620aa39720166c7aac7
+python: 3.13.16
+placeholder: '<<08b: _logger.warning string constant>>'
+changed log strings allowed only in: _logger.warning calls in the module-level _adaptive_levin
+
+modified tracked .py files: 3
+
+## AdaptiveLevin/levin_quadrature.py
+  blob at base:         d51660e423909f01770be68001adc23bb14fea96
+  blob in working tree: 4580012861551a88fdcf1b4fdf7fc62eb890a77c
+  _logger.warning calls: 21 at base, 21 in working tree
+  AST (docstrings removed, log strings replaced) equal: False
+  changed string constants: 0 (not matched: the masked ASTs differ)
+  changed string constants outside the allowed calls: 0
+  verdict: UNEQUAL
+  docstrings changed: 1
+    - adaptive_levin_sincos (changed)
+
+## ComputeTargets/QuadSourceIntegral.py
+  blob at base:         205f5fcd41cbe5104c55fc6f773a19ca16b8e291
+  blob in working tree: f7ebea8287d04c6776916177b86f6116ca919a2b
+  _logger.warning calls: 0 at base, 0 in working tree
+  AST (docstrings removed, log strings replaced) equal: True
+  changed string constants: 0
+  changed string constants outside the allowed calls: 0
+  verdict: EQUAL
+  docstrings changed: 1
+    - phase_group_Levin_integral (changed)
+
+## ComputeTargets/tests/test_phase_groups.py
+  blob at base:         edeecec3a797e05ba9f30313f4bc39b680b1bb9d
+  blob in working tree: 74d0065cc7f2902d7faf4fc89c39cf6b78ad13fe
+  _logger.warning calls: 0 at base, 0 in working tree
+  AST (docstrings removed, log strings replaced) equal: True
+  changed string constants: 0
+  changed string constants outside the allowed calls: 0
+  verdict: EQUAL
+  docstrings changed: 1
+    - TestStructure.test_G_only_regime_is_the_current_Levin_integrand (changed)
+
+other .py changes against base (added, deleted, renamed, ...): 0
+untracked .py files: 1
+  docs/levin-phase-floor/08b/scripts/ast_check.py
+
+OVERALL: SOME FILE UNEQUAL
