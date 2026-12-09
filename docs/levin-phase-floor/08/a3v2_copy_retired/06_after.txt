@@ -1,0 +1,394 @@
+# 2026-12-09T02:05:32Z: ls -la var/levin-phase-floor-06/wider/state/a3v2_copy/ after the retire
+total 16
+drwxr-xr-x  3 ds283 staff    96 Dec  9 02:05 .
+drwxr-xr-x 12 ds283 staff   384 Nov 10 10:00 ..
+-rw-r--r--  1 ds283 staff 12435 Dec  9 02:05 handover-A3-v2-lambdacdm.manifest.json
+# store show
+retirement:
+  state:     retired
+  when:      2026-12-09T02:05:32+00:00 at 1d05f841ed0f24769959da0804681c8ea670db49 (dirty)
+  reason:    levin-phase-floor 06 route (B): A3 v2's certified scratch copy (fingerprint 0e32f24a), read read-only by 06 through 08's re-measurements; prompt 08 complete (1d05f841, G3 answered 2026-12-08), no later prompt needs it; retired on the user's word (2026-12-09)
+  completed: 2026-12-09T02:05:32+00:00
+  fingerprint:
+  matched: a fresh read-only fingerprint matched the recorded one, digest 0e32f24a2dc2f4c9ac34f7522f9c228da790096c068b8c3109d58416f8b21d56
+  files (every file of the store):
+    var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0000.sqlite
+    var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0001.sqlite
+    var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0002.sqlite
+    var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0003.sqlite
+    var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite
+  references, when it was retired:
+  runs naming it, under var/runs: 0
+  sidecars naming it, under var/datastores: 0
+  not searched: sidecars outside var/datastores, and the `.tmp` and `.incomplete-move` files beside sidecars; run manifests outside var/runs; and every reference that is not in a run manifest or a sidecar, such as docs, boards, logs and other committed files
+sidecar:  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.manifest.json
+kind:     registry
+problems: none
+datastore: 'handover-A3-v2-lambdacdm.sqlite'
+fields:
+  {
+    "created": "2026-12-09T02:04:44+00:00",
+    "datastore": "handover-A3-v2-lambdacdm.sqlite",
+    "fingerprint": {
+      "classes": {
+        "BackgroundModel": {
+          "count": 1,
+          "digest": "e3fb6cb1cf7e179e1f4c94d9b27a1deaccf9d9e1c9cf9613ec2cf8fde51827d7",
+          "tag_sets": [
+            {
+              "count": 1,
+              "digest": "e3fb6cb1cf7e179e1f4c94d9b27a1deaccf9d9e1c9cf9613ec2cf8fde51827d7",
+              "tags": [
+                "LargestSourceRedshift_2.0636e+16",
+                "Run_default",
+                "SmallestSourceRedshift_0.1",
+                "SourceGridConstruction_2"
+              ]
+            }
+          ]
+        },
+        "GkNumericIntegration": {
+          "count": 4549,
+          "digest": "c123f591d2b04a2d8358825c64340cfad5a60f8f57bfb9f0a6bb527f820e5bfe",
+          "tag_sets": [
+            {
+              "count": 4549,
+              "digest": "c123f591d2b04a2d8358825c64340cfad5a60f8f57bfb9f0a6bb527f820e5bfe",
+              "tags": [
+                "GkOneLoopDensity",
+                "LargestSourceRedshift_2.0636e+16",
+                "ResponseRedshiftGrid_145_c51d43ac",
+                "ResponseSparsenessZ_12",
+                "Run_default",
+                "SmallestSourceRedshift_0.1",
+                "SourceGridConstruction_2",
+                "SourceRedshiftGrid_1740_8d1d43b6"
+              ]
+            }
+          ]
+        },
+        "GkSource": {
+          "count": 1160,
+          "digest": "d4826c22a7756eeb7784eee12bec07fb21f4d0af18eab7d394314fd7dfb21e13",
+          "tag_sets": [
+            {
+              "count": 1160,
+              "digest": "d4826c22a7756eeb7784eee12bec07fb21f4d0af18eab7d394314fd7dfb21e13",
+              "tags": [
+                "GkOneLoopDensity",
+                "LargestSourceRedshift_2.0636e+16",
+                "ResponseRedshiftGrid_145_c51d43ac",
+                "ResponseSparsenessZ_12",
+                "Run_default",
+                "SmallestSourceRedshift_0.1",
+                "SourceGridConstruction_2",
+                "SourceRedshiftGrid_1740_8d1d43b6"
+              ]
+            }
+          ]
+        },
+        "GkSourcePolicy": {
+          "count": 2,
+          "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+          "tag_sets": [
+            {
+              "count": 2,
+              "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+              "tags": []
+            }
+          ]
+        },
+        "GkSourcePolicyData": {
+          "count": 1160,
+          "digest": "95597c5bbddc5aff39c15f17e2a473713e579e3cdedc25de70153895b8f39d1f",
+          "tag_sets": [
+            {
+              "count": 1160,
+              "digest": "95597c5bbddc5aff39c15f17e2a473713e579e3cdedc25de70153895b8f39d1f",
+              "tags": []
+            }
+          ]
+        },
+        "GkWKBIntegration": {
+          "count": 13920,
+          "digest": "7dec4350b90ce6518a80f48bd9d5cd2d22f0fcb17225a28cdb3f8c79b296a60a",
+          "tag_sets": [
+            {
+              "count": 13920,
+              "digest": "7dec4350b90ce6518a80f48bd9d5cd2d22f0fcb17225a28cdb3f8c79b296a60a",
+              "tags": [
+                "GkOneLoopDensity",
+                "LargestSourceRedshift_2.0636e+16",
+                "ResponseRedshiftGrid_145_c51d43ac",
+                "ResponseSparsenessZ_12",
+                "Run_default",
+                "SmallestSourceRedshift_0.1",
+                "SourceGridConstruction_2",
+                "SourceRedshiftGrid_1740_8d1d43b6"
+              ]
+            }
+          ]
+        },
+        "IntegrationSolver": {
+          "count": 7,
+          "digest": "317b009bb7febb1b3e0980794a994f6d8bdeed3ca784464e2bc462acef1c18c1",
+          "tag_sets": [
+            {
+              "count": 7,
+              "digest": "317b009bb7febb1b3e0980794a994f6d8bdeed3ca784464e2bc462acef1c18c1",
+              "tags": []
+            }
+          ]
+        },
+        "LambdaCDM": {
+          "count": 1,
+          "digest": "dcbaa9d413d45bf56b63a2a6ac1da865159e363f8b5ea2a479265113b82091b2",
+          "tag_sets": [
+            {
+              "count": 1,
+              "digest": "dcbaa9d413d45bf56b63a2a6ac1da865159e363f8b5ea2a479265113b82091b2",
+              "tags": []
+            }
+          ]
+        },
+        "OneLoopIntegral": {
+          "count": 0,
+          "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tag_sets": []
+        },
+        "QCD_Cosmology": {
+          "count": 1,
+          "digest": "178439a39e42aacff29617bf4fafae2d6b4f2faa27a5a8337781de080355fb4f",
+          "tag_sets": [
+            {
+              "count": 1,
+              "digest": "178439a39e42aacff29617bf4fafae2d6b4f2faa27a5a8337781de080355fb4f",
+              "tags": []
+            }
+          ]
+        },
+        "QuadSource": {
+          "count": 36,
+          "digest": "7e6b5a68b3e09d991d6b9cbd35a38e701d28ca24780c09237982134eb08bde14",
+          "tag_sets": [
+            {
+              "count": 36,
+              "digest": "7e6b5a68b3e09d991d6b9cbd35a38e701d28ca24780c09237982134eb08bde14",
+              "tags": [
+                "LargestSourceRedshift_2.0636e+16",
+                "OutsideHorizonEfolds_e3",
+                "Run_default",
+                "SmallestSourceRedshift_0.1",
+                "SourceGridConstruction_2",
+                "SourceRedshiftGrid_1740_8d1d43b6",
+                "TkOneLoopDensity"
+              ]
+            }
+          ]
+        },
+        "QuadSourceIntegral": {
+          "count": 9280,
+          "digest": "1ae722d5fbcbfb7cc062b0c396355c41ee4386284faf02a57022b3653198efa7",
+          "tag_sets": [
+            {
+              "count": 9280,
+              "digest": "1ae722d5fbcbfb7cc062b0c396355c41ee4386284faf02a57022b3653198efa7",
+              "tags": [
+                "GkOneLoopDensity",
+                "LargestSourceRedshift_2.0636e+16",
+                "ResponseRedshiftGrid_145_c51d43ac",
+                "ResponseSparsenessZ_12",
+                "Run_default",
+                "SmallestSourceRedshift_0.1",
+                "SourceGridConstruction_2",
+                "SourceRedshiftGrid_1740_8d1d43b6",
+                "TkOneLoopDensity"
+              ]
+            }
+          ]
+        },
+        "QuadSourcePolicy": {
+          "count": 2,
+          "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+          "tag_sets": [
+            {
+              "count": 2,
+              "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+              "tags": []
+            }
+          ]
+        },
+        "TkNumericIntegration": {
+          "count": 8,
+          "digest": "07061fe0dd0fd8890f3b210fa0ea48bc7845ca7bb6a6787be6f639202363b4f8",
+          "tag_sets": [
+            {
+              "count": 8,
+              "digest": "07061fe0dd0fd8890f3b210fa0ea48bc7845ca7bb6a6787be6f639202363b4f8",
+              "tags": [
+                "LargestSourceRedshift_2.0636e+16",
+                "OutsideHorizonEfolds_e3",
+                "Run_default",
+                "SmallestSourceRedshift_0.1",
+                "SourceGridConstruction_2",
+                "SourceRedshiftGrid_1740_8d1d43b6",
+                "TkOneLoopDensity"
+              ]
+            }
+          ]
+        },
+        "TkWKBIntegration": {
+          "count": 8,
+          "digest": "eeb4f2f07e7bc3fb3006c3d7ad186ca7ea97a14790ee7c757cf712cf68d67008",
+          "tag_sets": [
+            {
+              "count": 8,
+              "digest": "eeb4f2f07e7bc3fb3006c3d7ad186ca7ea97a14790ee7c757cf712cf68d67008",
+              "tags": [
+                "LargestSourceRedshift_2.0636e+16",
+                "OutsideHorizonEfolds_e3",
+                "Run_default",
+                "SmallestSourceRedshift_0.1",
+                "SourceGridConstruction_2",
+                "SourceRedshiftGrid_1740_8d1d43b6",
+                "TkOneLoopDensity"
+              ]
+            }
+          ]
+        },
+        "redshift": {
+          "count": 1740,
+          "digest": "f5851073507ae2f2989c79e49890d880f386c52e27908988584f8508e7e8c95a",
+          "tag_sets": [
+            {
+              "count": 1740,
+              "digest": "f5851073507ae2f2989c79e49890d880f386c52e27908988584f8508e7e8c95a",
+              "tags": []
+            }
+          ]
+        },
+        "store_tag": {
+          "count": 10,
+          "digest": "8e36e81ea00925fbccd5611e1009fc01fe56bb4761c9fba39bd3b05ebd395d37",
+          "tag_sets": [
+            {
+              "count": 10,
+              "digest": "8e36e81ea00925fbccd5611e1009fc01fe56bb4761c9fba39bd3b05ebd395d37",
+              "tags": []
+            }
+          ]
+        },
+        "tolerance": {
+          "count": 7,
+          "digest": "f8f28bf518afcf15e4c5b6010586a521bb2def0290d86db11f2bbb29ca8c6255",
+          "tag_sets": [
+            {
+              "count": 7,
+              "digest": "f8f28bf518afcf15e4c5b6010586a521bb2def0290d86db11f2bbb29ca8c6255",
+              "tags": []
+            }
+          ]
+        },
+        "version": {
+          "count": 1,
+          "digest": "482c17e477216a7821fbd15f13e17852f1f9c0a8993a00e12b092fca8d7f2d9a",
+          "tag_sets": [
+            {
+              "count": 1,
+              "digest": "482c17e477216a7821fbd15f13e17852f1f9c0a8993a00e12b092fca8d7f2d9a",
+              "tags": []
+            }
+          ]
+        },
+        "wavenumber": {
+          "count": 8,
+          "digest": "f82c942161647580916d3ccfbcf288f366145a047ccc71892b42fdcbfc084bbe",
+          "tag_sets": [
+            {
+              "count": 8,
+              "digest": "f82c942161647580916d3ccfbcf288f366145a047ccc71892b42fdcbfc084bbe",
+              "tags": []
+            }
+          ]
+        },
+        "wavenumber_exit_time": {
+          "count": 8,
+          "digest": "045639da7d40c62a233ac245525e0efb1e0d5740bed35c58310026ec1e6cb3fa",
+          "tag_sets": [
+            {
+              "count": 8,
+              "digest": "045639da7d40c62a233ac245525e0efb1e0d5740bed35c58310026ec1e6cb3fa",
+              "tags": []
+            }
+          ]
+        }
+      },
+      "digest": "0e32f24a2dc2f4c9ac34f7522f9c228da790096c068b8c3109d58416f8b21d56",
+      "encoding_format": 1,
+      "fingerprint_format": 6,
+      "problems": {},
+      "taken": {
+        "git_dirty": true,
+        "git_head": "1d05f841ed0f24769959da0804681c8ea670db49",
+        "run_id": null,
+        "when": "2026-12-09T02:04:47+00:00"
+      }
+    },
+    "history": [
+      {
+        "from": null,
+        "git_dirty": true,
+        "git_head": "1d05f841ed0f24769959da0804681c8ea670db49",
+        "operation": "create",
+        "to": "var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite",
+        "when": "2026-12-09T02:04:44+00:00"
+      },
+      {
+        "from": "var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite",
+        "git_dirty": true,
+        "git_head": "1d05f841ed0f24769959da0804681c8ea670db49",
+        "operation": "retire",
+        "to": null,
+        "when": "2026-12-09T02:05:32+00:00"
+      }
+    ],
+    "name": "handover-A3-v2-lambdacdm",
+    "purpose": "levin-phase-floor 06 route (B): certified scratch copy of A3 v2 (handover-A3-v2-lambdacdm) with the three nullable columns added, read read-only by 06, 06a-06m, 07-07d and 08's censuses on the Mac Studio; given a sidecar on 2026-12-09 only so that it can be retired after 08",
+    "retired": {
+      "completed": "2026-12-09T02:05:32+00:00",
+      "files": [
+        "var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0000.sqlite",
+        "var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0001.sqlite",
+        "var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0002.sqlite",
+        "var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm-shard0003.sqlite",
+        "var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite"
+      ],
+      "files_present_only": false,
+      "fingerprint": {
+        "condition": "matched",
+        "digest": "0e32f24a2dc2f4c9ac34f7522f9c228da790096c068b8c3109d58416f8b21d56"
+      },
+      "git_dirty": true,
+      "git_head": "1d05f841ed0f24769959da0804681c8ea670db49",
+      "reason": "levin-phase-floor 06 route (B): A3 v2's certified scratch copy (fingerprint 0e32f24a), read read-only by 06 through 08's re-measurements; prompt 08 complete (1d05f841, G3 answered 2026-12-08), no later prompt needs it; retired on the user's word (2026-12-09)",
+      "references": {
+        "not_searched": "sidecars outside var/datastores, and the `.tmp` and `.incomplete-move` files beside sidecars; run manifests outside var/runs; and every reference that is not in a run manifest or a sidecar, such as docs, boards, logs and other committed files",
+        "runs": [],
+        "runs_root": "var/runs",
+        "sidecars": [],
+        "stores_root": "var/datastores"
+      },
+      "state": "retired",
+      "when": "2026-12-09T02:05:32+00:00"
+    },
+    "sidecar_format": 1,
+    "store_id": "9f3ab83cb7b649108097c152ba068ea5"
+  }
+runs naming this store, under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: none
+# the original A3 v2 store and its sidecar, in var/datastores, untouched
+-rw-r--r-- 1 ds283 staff 106340352 Oct 24 21:56 var/datastores/handover-A3-v2-lambdacdm-shard0000.sqlite
+-rw-r--r-- 1 ds283 staff 107569152 Oct 24 21:56 var/datastores/handover-A3-v2-lambdacdm-shard0001.sqlite
+-rw-r--r-- 1 ds283 staff 107429888 Oct 24 21:56 var/datastores/handover-A3-v2-lambdacdm-shard0002.sqlite
+-rw-r--r-- 1 ds283 staff 105791488 Oct 24 21:56 var/datastores/handover-A3-v2-lambdacdm-shard0003.sqlite
+-rw-r--r-- 1 ds283 staff     10519 Oct 25 00:34 var/datastores/handover-A3-v2-lambdacdm.manifest.json
+-rw-r--r-- 1 ds283 staff     36864 Oct 22 21:12 var/datastores/handover-A3-v2-lambdacdm.sqlite

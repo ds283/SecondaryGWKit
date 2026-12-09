@@ -435,6 +435,10 @@ and 28 by the laptop on the user's word (`docs/levin-phase-floor/08/factfinding_
 is in `docs/levin-phase-floor/08/laptop_rechecks/partD/`, and the G3 write-up is the board's §2.4. **G3 was answered on 2026-12-08** on the orchestrator's
 recommendation (Decisions, **G3**). Prompt 08 is complete; remind the user to retire A3 v2's scratch copy (§0 item 7).
 
+*Done 2026-12-09.* §0 item 7: the user asked for the scratch copy to be retired, and it was, on the Mac Studio, as
+R9–R12's stores were (`docs/levin-phase-floor/08/KEPT_ON_MAC_STUDIO.md`, "After 08"; Decisions,
+**A3 v2's scratch copy**).
+
 ## 5. Stop and ask the user
 
 - At Part A's planned stop, always; and at G3.
