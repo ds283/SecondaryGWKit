@@ -1,0 +1,98 @@
+# Orchestrator — prompt 08a, the depth cap's basis and what `total_converged` means
+
+Read [`README.md`](README.md) in this directory first: it holds the rules that bind you.
+**You do not write code**, and the deliberate breakage is the agent's, not yours.
+
+**The prompt:** [`prompts/levin-phase-floor/08a-cap-basis-and-total-converged.md`](../08a-cap-basis-and-total-converged.md)
+(`ba43c47f`) · **Board item:** 08a · **Opens and closes no issue** · **Model:** Opus.
+
+Written 2026-12-09 at dispatch, on the user's word: *"Yes, write the orchestrator note and
+dispatch 08a"*. One part, on the laptop: a fresh-context subagent in the main checkout, one commit,
+reviewed here. No Ray, no store, no lock, no Mac Studio.
+
+## A.0 Facts, checked by the orchestrator at the dispatch SHA
+
+- **The code is 08's** (VKDH5, `51ed6f69`). Since then only records and prompts have landed:
+  `d205fc7b`, `1d05f841`, `ba43c47f`, and this note's commit.
+- **The constant** `DEFAULT_LEVIN_MAX_DEPTH = 20` is at `AdaptiveLevin/levin_quadrature.py:284`.
+  Its comment is the one line `# default maximum bisection depth. 1/2^20 is roughly 1E-6`.
+- **The property** `QuadSourceIntegral.total_converged` is at
+  `ComputeTargets/QuadSourceIntegral.py:1987`, with a one-line docstring.
+- **How the row's flag is formed** (`QuadSourceIntegral.py`):
+  - `WKB_Levin_converged` is ANDed over the Levin sub-intervals (line 867);
+  - `phase_group_Levin_integral` ANDs over its groups (line 1083), each call taking
+    `atol_group = atol_sub / len(groups)` and the full `rtol`;
+  - `atol_sub` is the log-width share (line 821);
+  - value and abserr are scaled by `1 + z_response` after the calls;
+  - `numeric_quad_integral` returns `simple_quadrature`'s dict, with no convergence flag in it.
+- **The driver's `converged`** is `budget_met and num_untrusted == 0 and
+  num_guard_at_depth_max_returned == 0` (`levin_quadrature.py` around line 6133). The loop stops on
+  the budget only once every leaf is checked or floor-limited (around lines 5820–5860), so an
+  unchecked leaf is returned only by a call that did not meet its budget.
+- **The seven roots** at `ba43c47f` (the code is the same at the dispatch SHA) are in §A.1 step 3.
+- **The known flake** is `test_tk_wkb_phase … test_wall_time_per_object`: re-run it alone; it is
+  not a stop.
+
+## A.1 Before you dispatch
+
+1. `git status --short` is empty, apart from this note and its row; `runregistrykit list` shows
+   nothing `running` or stale on the laptop (checked 2026-12-09).
+2. Commit this note and its row in `README.md`. That is the dispatch SHA. **It is not pushed
+   before dispatch without the user's word**: the agent runs on the laptop and needs no remote.
+3. Take the seven roots' counts at `ba43c47f`, in the scratchpad, and `touch` a marker there.
+
+## A.2 Dispatch
+
+One fresh-context subagent, on **Opus**, in the main checkout. It is given the prompt, the dispatch
+SHA, the baselines and §A.0's facts, and it does not read `orchestrator/`. It may write only:
+- `AdaptiveLevin/levin_quadrature.py` and `ComputeTargets/QuadSourceIntegral.py`, in comments and
+  docstrings only;
+- `docs/levin-phase-floor/08a/`;
+- `prompts/levin-phase-floor/logs/08a-cap-basis-and-total-converged.md` and the board's 08a row;
+- `docs/OPEN_ISSUES.md` and the board's §3, only if it opens an issue.
+
+Any other path is a stop. It uses no Ray and no store, writes nothing under `var/`, never runs
+`git stash`, and makes one commit, not pushed. It must not assume `HEAD` is its own (README rule 7).
+
+## A.3 The review — on the laptop
+
+1. **Scope:**
+   - `git show --stat` lists only §A.2's paths;
+   - the checkout is clean;
+   - nothing under `var/` is newer than the marker.
+2. **Nothing but text moved.** Run the agent's `ast_check.py` myself against the dispatch SHA, and
+   confirm it equal on both files. Then run my own comparison, in the scratchpad: `ast.dump` with
+   every docstring removed, on both files, at the dispatch SHA and at the commit.
+3. **The breakage:** re-apply `DEFAULT_LEVIN_MAX_DEPTH = 21` myself in the working tree, and run the
+   agent's script; it must report the file unequal. Then `git checkout --` the file.
+4. **The text, read** against prompt §1.1 points 1–5 and §1.2 points 1–7, statement by statement,
+   each against the code at the lines §A.0 names. **Every number** is traced to
+   `docs/levin-phase-floor/08/factfinding/out/tables/D-cap.md`, `D-conv.md` or the board's §2.4:
+   - 289,482 and 9,280;
+   - 14 leaves at depth 20;
+   - 2.5723 of the request;
+   - depth 22 from cap 24;
+   - $1.7\times10^{-7}$;
+   - 6,183 and 7,704.
+
+   The three issue IDs must be spelled as on the board. No docstring may say the code sets
+   $a_0 = 1$.
+5. **The roots, re-run here:** all seven counts equal the baselines.
+6. **The records:**
+   - the log has README §5.1's headings, and every deviation is classified;
+   - `black --check` passes on the changed files and on `ast_check.py`;
+   - the commit message is in `CLAUDE.md`'s form;
+   - the board's 08a row is filled in, and no §3 or §4 entry moved unless an issue was opened (with
+     `docs/OPEN_ISSUES.md` in the same commit).
+7. **Nothing else landed unaccounted:** `git log --oneline <dispatch SHA>..HEAD`.
+
+## A.4 Landing
+
+If the review passes, report it to the user. On their word, push the code commit, then one residue
+commit: its hash on the board's 08a row and in the log, plus this note's §A.5 recording the review.
+
+## 5. Stop and ask the user
+
+- the agent stops under prompt §4, or asks a question (relayed verbatim);
+- any check of §A.3 fails: report it, and do not repair it;
+- the agent's diff reaches outside §A.2's paths.
