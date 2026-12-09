@@ -10,7 +10,8 @@
   (pre-registry), nothing `running` or stale; the seven roots taken at the dispatch `HEAD` (below). No Ray was started,
   no store was opened, no run was registered, nothing was written under `var/`.
 
-**Commit:** the one commit of this log, on `dac8ac47`.
+**Commit:** `619c6820`, the one commit of this log, on `dac8ac47`. Reviewed by the orchestrator and pushed
+2026-12-09 (`prompts/levin-phase-floor/orchestrator/prompt-08b.md` §A.5).
 
 **Result:** text only. The driver's `"converged"` docstring entry and the comment on the returned key give the
 expression's three terms and the ways it is False, budget misses apart from the untrusted and guard terms, which need

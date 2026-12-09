@@ -119,3 +119,58 @@ commit: its hash on the board's 08b row and in the log, plus this note's §A.5 r
 - the agent stops under prompt §4, or asks a question (relayed verbatim);
 - any check of §A.3 fails: report it, and do not repair it;
 - the agent's diff reaches outside §A.2's paths.
+
+## A.5 The dispatch, and the review (2026-12-09)
+
+The agent, at `dac8ac47`, passed the Gate and did not stop. Its commit is `619c6820`, with four
+deviations, all `IMPLEMENTATION CHOICE`:
+- the health-check comment gains one sentence;
+- the second warning's advice is kept, but conditionally;
+- §1.1 names the returned key `"num_guard_at_depth_max"`, and the window stop;
+- a third breakage was added.
+
+The review of §A.3, on the laptop:
+1. **Scope:**
+   - `git show --stat` lists only §A.2's paths, and on the board only the 08b row moved;
+   - the checkout was clean;
+   - nothing under `var/` is newer than the marker;
+   - `git log dac8ac47..HEAD` holds only `619c6820`.
+2. **Nothing but text moved:**
+   - The agent's `ast_check.py` (SHA-256 `3eba75a5…`), run here, reports all three files EQUAL.
+   - So does the orchestrator's own comparison (docstrings removed, `_logger.warning` strings masked).
+   - It finds 21 warning calls on each side, and exactly three changed strings: base lines 6183, 6202 and 6234. The node-limited and guard warnings are unchanged.
+3. **The breakages**, re-applied here after the roots had run:
+   - `DEFAULT_LEVIN_MAX_DEPTH = 21` and the returned key `"converged_"` were each reported UNEQUAL (exit 1);
+   - the file was restored with `git checkout --` each time.
+4. **The text**, read at the code:
+   - §1.1 and §1.2 give the three terms, with budget misses apart from the untrusted and guard terms;
+   - `"num_guard_at_depth_max"` equals the expression's `_returned` count: guarded leaves are made only by seeding and bisection (5760, 5779, 5959, 5971), and one at `depth_max` is never bisected, so every one is returned;
+   - each changed warning is true of every call that can log it, and none advises a larger `depth_max`;
+   - `numeric_quad_integral` scales by `1 + z_response` (its line 91 from 1696), as the `atol_sub` comment now says;
+   - `phase_group_Levin_integral` hands `group.f_sin` and `group.f_cos` to the driver (1073–1076), as the test docstring now says.
+5. **The roots, re-run here at `619c6820`:**
+
+   | root | tests | result |
+   |---|---|---|
+   | AdaptiveLevin | 163 | OK |
+   | ComputeTargets | 784 | OK |
+   | CosmologyModels | 39 | OK |
+   | LiouvilleGreen | 156 | OK (skipped=1) |
+   | ObjectFactories | 280 | OK |
+   | RunDrivers | 127 | OK |
+   | tools | 64 | OK |
+
+   All seven equal the baselines.
+6. **The records:**
+   - the log has README §5.1's headings, and quotes each text before and after;
+   - each `IMPLEMENTATION CHOICE` was checked at its lines;
+   - `black --check` passes on all four `.py` files;
+   - the commit message is in `CLAUDE.md`'s form.
+
+**Landing.** On the user's word `dac8ac47` and `619c6820` were pushed. This residue commit puts `619c6820` on the board's row and in the log.
+
+**What goes to 08c**, on the user's word:
+- the agent's observations 1, 2, 4, 5 and 6;
+- 08a's `total_converged` sentence "some Levin call did not meet its request", which the orchestrator's 08a review (§A.7 of `prompt-08a.md`) missed.
+
+Observation 3, the rounding edge, stays an observation.
