@@ -10,7 +10,8 @@
   (pre-registry), nothing `running` or stale; the seven roots taken at the dispatch `HEAD` (below). No Ray was started,
   no store was opened, no run was registered, nothing was written under `var/`.
 
-**Commit:** the one commit of this log, on `2768cf14c`.
+**Commit:** `659558a6`, the one commit of this log, on `2768cf14c`. Reviewed by the orchestrator and pushed
+2026-12-09; the user accepted deviation 1 (`prompts/levin-phase-floor/orchestrator/prompt-08c.md` §A.5).
 
 **Result:** text only. `total_converged`'s docstring says that False means some Levin call did not converge, and names
 the window stop beside the chase stop. `_adaptive_levin`'s step 1 no longer calls a call that stops there converged: it
