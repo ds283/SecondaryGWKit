@@ -56,3 +56,16 @@ pickles (`7885bc6a…`, 1,306,260 bytes; `f1117d59…`, 1,314,925 bytes), which 
 **Kept until the user says otherwise:** R29–R34's stores; the census run directories of 07a, 07b, 07c, 07d and 08
 (08's was Part D's "before"); A3 v2's scratch copy `var/levin-phase-floor-06/wider/state/a3v2_copy/`, which Part D's
 depth-cap experiment read; with 08 done, its retirement is the user's to decide.
+
+## After 08
+
+**A3 v2's scratch copy was retired on 2026-12-09**, on the user's word, from the Mac Studio's main checkout at
+`1d05f841`. Its five files equalled `copy_files_certified.txt` by SHA-256; nothing had them open, no symbolic link
+under `var/` pointed into the directory, no run was live and the lock was free. It had no sidecar, so it was given one
+(`store create`), its fingerprint was written (`store fingerprint --write`: `0e32f24a…`, as 06 recorded), and a dry run
+matched that fingerprint and found no run or sidecar naming it; then `store retire` deleted the five files (408 MB).
+The sidecar, `handover-A3-v2-lambdacdm.manifest.json`, stays in `var/levin-phase-floor-06/wider/state/a3v2_copy/` as
+the `retired` record, beside the directory's `copy_files_*.txt` and `store_files_*.txt` certification lists, which
+are kept. Each step's output is in [`a3v2_copy_retired/`](a3v2_copy_retired/). The records say `git_dirty` because
+that directory was being written, untracked, as the commands ran. A3 v2 itself, in `var/datastores/`, is unchanged.
+Still kept: R29–R34's stores and the census run directories of 07a–08.

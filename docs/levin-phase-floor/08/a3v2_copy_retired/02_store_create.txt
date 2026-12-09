@@ -1,0 +1,19 @@
+>> create: var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.manifest.json
+{
+  "created": "2026-12-09T02:04:44+00:00",
+  "datastore": "handover-A3-v2-lambdacdm.sqlite",
+  "history": [
+    {
+      "from": null,
+      "git_dirty": true,
+      "git_head": "1d05f841ed0f24769959da0804681c8ea670db49",
+      "operation": "create",
+      "to": "var/levin-phase-floor-06/wider/state/a3v2_copy/handover-A3-v2-lambdacdm.sqlite",
+      "when": "2026-12-09T02:04:44+00:00"
+    }
+  ],
+  "name": "handover-A3-v2-lambdacdm",
+  "purpose": "levin-phase-floor 06 route (B): certified scratch copy of A3 v2 (handover-A3-v2-lambdacdm) with the three nullable columns added, read read-only by 06, 06a-06m, 07-07d and 08's censuses on the Mac Studio; given a sidecar on 2026-12-09 only so that it can be retired after 08",
+  "sidecar_format": 1,
+  "store_id": "9f3ab83cb7b649108097c152ba068ea5"
+}
