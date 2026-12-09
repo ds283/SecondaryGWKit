@@ -2839,11 +2839,11 @@ class _Basis_SinCos:
         if not np.isfinite(theta_prime_Cheb).all():
             _logger.warning(
                 "!! WARNING (adaptive_levin_subregion, %s): sampled phase derivative theta' "
-                "contains non-numeric values (np.nan, np.inf, or np.-inf)",
+                "contains non-numeric values (np.nan, np.inf, or -np.inf)",
                 _format_label(notify_label, id_label),
             )
             raise ValueError(
-                "sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or np.-inf)"
+                "sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or -np.inf)"
             )
 
         AmatT = None
@@ -2888,11 +2888,11 @@ class _Basis_SinCos:
         if not np.isfinite(phase_span):
             _logger.warning(
                 "!! WARNING (adaptive_levin_subregion, %s): sampled phase theta contains "
-                "non-numeric values (np.nan, np.inf, or np.-inf)",
+                "non-numeric values (np.nan, np.inf, or -np.inf)",
                 _format_label(notify_label, id_label),
             )
             raise ValueError(
-                "sampled phase theta contains non-numeric values (np.nan, np.inf, or np.-inf)"
+                "sampled phase theta contains non-numeric values (np.nan, np.inf, or -np.inf)"
             )
 
         # w0/wk are w = (sin theta, cos theta) at the two region endpoints, preferring a
@@ -3253,11 +3253,11 @@ def _adaptive_levin_subregion_impl(
     if not np.isfinite(f_Cheb).all():
         _logger.warning(
             "!! WARNING (adaptive_levin_subregion, %s): sampled amplitude f contains "
-            "non-numeric values (np.nan, np.inf, or np.-inf)",
+            "non-numeric values (np.nan, np.inf, or -np.inf)",
             _format_label(notify_label, id_label),
         )
         raise ValueError(
-            "sampled amplitude f contains non-numeric values (np.nan, np.inf, or np.-inf)"
+            "sampled amplitude f contains non-numeric values (np.nan, np.inf, or -np.inf)"
         )
 
     if use_complex_solve:
@@ -3287,12 +3287,12 @@ def _adaptive_levin_subregion_impl(
     if not np.isfinite(LevinL).all():
         _logger.warning(
             "!! WARNING (adaptive_levin_subregion, %s): Levin super-operator contains "
-            "non-numeric values (np.nan, np.inf, or np.-inf)",
+            "non-numeric values (np.nan, np.inf, or -np.inf)",
             _format_label(notify_label, id_label),
         )
 
         raise ValueError(
-            "Levin super-operator contains non-numeric values (np.nan, np.inf, or np.-inf)"
+            "Levin super-operator contains non-numeric values (np.nan, np.inf, or -np.inf)"
         )
 
     # now try to invert the Levin superoperator, to find the Levin antiderivatives p(x) (or, on
@@ -3413,11 +3413,11 @@ def _adaptive_levin_subregion_impl(
     if not np.isfinite(sol).all():
         _logger.warning(
             "!! WARNING (adaptive_levin_subregion, %s): solved Levin antiderivative p contains "
-            "non-numeric values (np.nan, np.inf, or np.-inf)",
+            "non-numeric values (np.nan, np.inf, or -np.inf)",
             _format_label(notify_label, id_label),
         )
         raise ValueError(
-            "solved Levin antiderivative p contains non-numeric values (np.nan, np.inf, or np.-inf)"
+            "solved Levin antiderivative p contains non-numeric values (np.nan, np.inf, or -np.inf)"
         )
 
     # P[j, i] is Levin antiderivative component j at collocation point i. On the real path p is
@@ -3725,22 +3725,22 @@ def _adaptive_levin_subregion_cc(
         if not np.isfinite(samples).all():
             _logger.warning(
                 "!! WARNING (adaptive_levin_subregion, %s): sampled amplitude f contains "
-                "non-numeric values (np.nan, np.inf, or np.-inf)",
+                "non-numeric values (np.nan, np.inf, or -np.inf)",
                 _format_label(notify_label, id_label),
             )
             raise ValueError(
-                "sampled amplitude f contains non-numeric values (np.nan, np.inf, or np.-inf)"
+                "sampled amplitude f contains non-numeric values (np.nan, np.inf, or -np.inf)"
             )
 
     def _check_theta_prime(samples: np.ndarray) -> None:
         if not np.isfinite(samples).all():
             _logger.warning(
                 "!! WARNING (adaptive_levin_subregion, %s): sampled phase derivative theta' "
-                "contains non-numeric values (np.nan, np.inf, or np.-inf)",
+                "contains non-numeric values (np.nan, np.inf, or -np.inf)",
                 _format_label(notify_label, id_label),
             )
             raise ValueError(
-                "sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or np.-inf)"
+                "sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or -np.inf)"
             )
 
     # The (2N - 1)-point grid: its samples are the (4N - 3)-point grid's even nodes, and its theta'
@@ -4549,7 +4549,9 @@ def _adaptive_levin(
     ulp(x), not by a leaf's width, sum |E_i| does not fall systematically when a leaf is split,
     06f). With V = sum_i v_i and the request max(atol, rtol*|V|):
 
-      1. If E_call meets the request, stop: converged.
+      1. If E_call meets the request, stop. The call is converged unless it returns an untrusted
+         leaf, or a guarded leaf re-solved, at depth_max (the trust check one level down and the
+         stationary-point guard, below).
       2. If sum_i e'_i meets it and E_call does not, stop unconverged, flagged node_limited:
          |sum E| alone holds the call above its request, and bisection does not lower it
          systematically, so refining further would chase it.
@@ -6249,8 +6251,9 @@ def _adaptive_levin(
             rtol,
         )
         _logger.warning(
-            "   -- consider relaxing atol/rtol, or check that the phase function is accurate "
-            "enough to support the requested tolerance"
+            "   -- if abserr_total exceeds requested (the not-converged warning above), consider "
+            "relaxing atol/rtol, or check that the phase function is accurate enough to support "
+            "the requested tolerance"
         )
 
     # Second health check, on the round-off floor rather than on resolution. This is the case the

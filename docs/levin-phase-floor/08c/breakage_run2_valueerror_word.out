@@ -1,0 +1,109 @@
+# levin-phase-floor 08c section 3: AST comparison with docstrings removed and the string
+# constants of _logger.warning calls and raised ValueError calls replaced by a placeholder
+
+script: docs/levin-phase-floor/08c/scripts/ast_check.py
+script sha256: 6aaeb946efd9dc39291a356fa33d8036a65942b9660f216865d9a2648af7f071
+dispatch SHA (base): 2768cf14c72cb13076da046b718bef169f2857ed
+HEAD at run: 2768cf14c72cb13076da046b718bef169f2857ed
+python: 3.13.16
+placeholder: '<<08c: masked string constant>>'
+changed strings allowed only by:
+  'depth-cap second line': inside the second _logger.warning of `if max_depth >= depth_max:` in the module-level _adaptive_levin
+  'np.-inf typo': a masked constant whose only change is 'np.-inf' -> '-np.inf'
+
+modified tracked .py files: 3
+
+## AdaptiveLevin/levin_quadrature.py
+  blob at base:         2cd3d2d9640a022cbd79233981624ac87658011d
+  blob in working tree: ce6335358855a8c895a98f85cae50de613d69733
+  _logger.warning calls: 21 at base, 21 in working tree
+  raised ValueError calls: 14 at base, 14 in working tree
+  AST (docstrings removed, masked strings replaced) equal: True
+  changed string constants: 15
+  changed string constants not allowed: 1
+  'np.-inf' fixes: 13
+  'np.-inf' left in working-tree source: 0
+  verdict: UNEQUAL
+  docstrings changed: 1
+    - _adaptive_levin (changed)
+  string 1: in _Basis_SinCos.build_Levin_data, line 2841 at base, line 2841 in working tree; masked: True; allowed by: np.-inf typo
+    before: "!! WARNING (adaptive_levin_subregion, %s): sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or np.-inf)"
+    after:  "!! WARNING (adaptive_levin_subregion, %s): sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or -np.inf)"
+  string 2: in _Basis_SinCos.build_Levin_data, line 2846 at base, line 2846 in working tree; masked: True; allowed by: np.-inf typo
+    before: "sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or np.-inf)"
+    after:  "sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or -np.inf)"
+  string 3: in _Basis_SinCos.build_Levin_data, line 2890 at base, line 2890 in working tree; masked: True; allowed by: np.-inf typo
+    before: '!! WARNING (adaptive_levin_subregion, %s): sampled phase theta contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  '!! WARNING (adaptive_levin_subregion, %s): sampled phase theta contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 4: in _Basis_SinCos.build_Levin_data, line 2895 at base, line 2895 in working tree; masked: True; allowed by: np.-inf typo
+    before: 'sampled phase theta contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  'sampled phase theta contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 5: in _adaptive_levin_subregion_impl, line 3255 at base, line 3255 in working tree; masked: True; allowed by: np.-inf typo
+    before: '!! WARNING (adaptive_levin_subregion, %s): sampled amplitude f contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  '!! WARNING (adaptive_levin_subregion, %s): sampled amplitude f contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 6: in _adaptive_levin_subregion_impl, line 3260 at base, line 3260 in working tree; masked: True; allowed by: NOTHING (not allowed)
+    before: 'sampled amplitude f contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  'amplitude f contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 7: in _adaptive_levin_subregion_impl, line 3289 at base, line 3289 in working tree; masked: True; allowed by: np.-inf typo
+    before: '!! WARNING (adaptive_levin_subregion, %s): Levin super-operator contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  '!! WARNING (adaptive_levin_subregion, %s): Levin super-operator contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 8: in _adaptive_levin_subregion_impl, line 3295 at base, line 3295 in working tree; masked: True; allowed by: np.-inf typo
+    before: 'Levin super-operator contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  'Levin super-operator contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 9: in _adaptive_levin_subregion_impl, line 3415 at base, line 3415 in working tree; masked: True; allowed by: np.-inf typo
+    before: '!! WARNING (adaptive_levin_subregion, %s): solved Levin antiderivative p contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  '!! WARNING (adaptive_levin_subregion, %s): solved Levin antiderivative p contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 10: in _adaptive_levin_subregion_impl, line 3420 at base, line 3420 in working tree; masked: True; allowed by: np.-inf typo
+    before: 'solved Levin antiderivative p contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  'solved Levin antiderivative p contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 11: in _adaptive_levin_subregion_cc._check_f, line 3727 at base, line 3727 in working tree; masked: True; allowed by: np.-inf typo
+    before: '!! WARNING (adaptive_levin_subregion, %s): sampled amplitude f contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  '!! WARNING (adaptive_levin_subregion, %s): sampled amplitude f contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 12: in _adaptive_levin_subregion_cc._check_f, line 3732 at base, line 3732 in working tree; masked: True; allowed by: np.-inf typo
+    before: 'sampled amplitude f contains non-numeric values (np.nan, np.inf, or np.-inf)'
+    after:  'sampled amplitude f contains non-numeric values (np.nan, np.inf, or -np.inf)'
+  string 13: in _adaptive_levin_subregion_cc._check_theta_prime, line 3738 at base, line 3738 in working tree; masked: True; allowed by: np.-inf typo
+    before: "!! WARNING (adaptive_levin_subregion, %s): sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or np.-inf)"
+    after:  "!! WARNING (adaptive_levin_subregion, %s): sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or -np.inf)"
+  string 14: in _adaptive_levin_subregion_cc._check_theta_prime, line 3743 at base, line 3743 in working tree; masked: True; allowed by: np.-inf typo
+    before: "sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or np.-inf)"
+    after:  "sampled phase derivative theta' contains non-numeric values (np.nan, np.inf, or -np.inf)"
+  string 15: in _adaptive_levin, line 6252 at base, line 6254 in working tree; masked: True; allowed by: depth-cap second line
+    before: '   -- consider relaxing atol/rtol, or check that the phase function is accurate enough to support the requested tolerance'
+    after:  '   -- if abserr_total exceeds requested (the not-converged warning above), consider relaxing atol/rtol, or check that the phase function is accurate enough to support the requested tolerance'
+
+## ComputeTargets/QuadSourceIntegral.py
+  blob at base:         f7ebea8287d04c6776916177b86f6116ca919a2b
+  blob in working tree: 2dcbd42ea31d40565f84f4867760252c2d213ab4
+  _logger.warning calls: 0 at base, 0 in working tree
+  raised ValueError calls: 2 at base, 2 in working tree
+  AST (docstrings removed, masked strings replaced) equal: True
+  changed string constants: 0
+  changed string constants not allowed: 0
+  'np.-inf' fixes: 0
+  'np.-inf' left in working-tree source: 0
+  verdict: EQUAL
+  docstrings changed: 1
+    - QuadSourceIntegral.total_converged (changed)
+
+## ComputeTargets/phase_groups.py
+  blob at base:         6988375e46a8cf16acd2566baf96c0e3000ed03d
+  blob in working tree: a704b0138bd4210733c79277268b50ab73d36cc4
+  _logger.warning calls: 0 at base, 0 in working tree
+  raised ValueError calls: 3 at base, 3 in working tree
+  AST (docstrings removed, masked strings replaced) equal: True
+  changed string constants: 0
+  changed string constants not allowed: 0
+  'np.-inf' fixes: 0
+  'np.-inf' left in working-tree source: 0
+  verdict: EQUAL
+  docstrings changed: 2
+    - <module> (changed)
+    - PhaseGroup.levin_theta (changed)
+
+'np.-inf' fixes in all files: 13
+other .py changes against base (added, deleted, renamed, ...): 0
+untracked .py files: 1
+  docs/levin-phase-floor/08c/scripts/ast_check.py
+
+OVERALL: SOME FILE UNEQUAL

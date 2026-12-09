@@ -2040,12 +2040,13 @@ class QuadSourceIntegral(DatastoreObject):
         2.4; docs/levin-phase-floor/08/factfinding/out/tables/D-conv.md).
 
         So a consumer reads total_abserr against |total| and its own absolute tolerance, for what
-        the row actually met. False means what it always has: some Levin call did not meet its
-        request. adaptive_levin_sincos's docstring gives the ways ("converged", "node_limited",
+        the row actually met. False means that some Levin call did not converge.
+        adaptive_levin_sincos's docstring gives the ways ("converged", "node_limited",
         "num_untrusted_regions", "num_chase_stops"): every leaf still holding error back is at
-        depth_max or floor-limited (the chase stop's stopped leaves are returned floor-limited),
-        or the call stopped node-limited; or, by separate terms of "converged" and not budget
-        misses, an untrusted leaf at depth_max, or a guarded leaf re-solved there, is returned.
+        depth_max or floor-limited (the window and chase stops return their stopped leaves
+        floor-limited), or the call stopped node-limited; or, by separate terms of "converged"
+        and not budget misses, an untrusted leaf at depth_max, or a guarded leaf re-solved there,
+        is returned.
         Nor does total_converged say anything about the error of the ingredients: see
         total_abserr ([09-abserr-is-a-quadrature-bound]).
 

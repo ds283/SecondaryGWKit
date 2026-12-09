@@ -7,7 +7,8 @@ section 3.1) is
     G_k(z, z') f(z' | q, r) / H(z')^2
 
 up to the (1 + z_response) prefactor, which is NOT applied here (`QuadSourceIntegral` applies it
-to the integral, as the existing code does at `QuadSourceIntegral.py:975/:1045/:1167`). Each of
+to the integral: `phase_group_Levin_integral` and `numeric_quad_integral` multiply value and
+abserr by it after their calls). Each of
 the three factors G, T_q, T_r is either *smooth* (super-horizon, or in its numeric
 representation) or *oscillatory* (in its Liouville-Green representation M sin theta). This module
 turns "which factors are oscillatory here" plus the representations of the three factors into a
@@ -15,7 +16,7 @@ list of **phase groups**, each being exactly the
 
     (f_sin, f_cos, theta, theta_mod_2pi, theta_deriv)
 
-bundle that one `adaptive_levin_sincos` call needs (`AdaptiveLevin/levin_quadrature.py:2707`),
+bundle that one `adaptive_levin_sincos` call needs (in `AdaptiveLevin/levin_quadrature.py`),
 such that, pointwise in z',
 
     G f / H^2 = sum over groups [ f_sin(z') sin Psi(z') + f_cos(z') cos Psi(z') ] ,
@@ -99,8 +100,8 @@ sin theta_G sin Theta = [cos(theta_G - Theta) - cos(theta_G + Theta)]/2 each gro
     Psi = theta_G - Theta:  f_sin = + A_G P / (2 H^2),   f_cos = + A_G Q / (2 H^2)
 
 except the constant-phase group (both T smooth), whose two halves coincide and re-combine into
-the single group Psi = theta_G, f_sin = A_G f / H^2, f_cos = 0 -- the integrand the existing
-`WKB_Levin_integral` uses (`QuadSourceIntegral.py:1099-1105`).
+the single group Psi = theta_G, f_sin = A_G f / H^2, f_cos = 0 -- the integrand
+`phase_group_Levin_integral` hands to the driver on a sub-interval where G alone is oscillatory.
 
 Phase composition
 -----------------
@@ -116,15 +117,15 @@ the three callables the Levin driver uses, each as the signed sum of the constit
                         deliberately NOT "sum raw_theta and reduce", which would throw away the
                         precision the stored (div 2pi, mod 2pi) split exists to protect
                         (`docs/one-loop-planning/resonance-scaffolding-v1/sigw-resonance-reconciliation.md` section
-                        3.1, last paragraph). It is what `_three_bessel_Levin` does
-                        (`QuadSourceIntegral.py:514-528`).
+                        3.1, last paragraph). This module forms it in
+                        `_composed_theta_mod_2pi`.
   * `theta_deriv`    -- signed sum of d theta_i / d log(1 + z'). For a transfer function this is
                         the closed-form omega_i (1 + z') from `TkSourceFunctions.omega`; for the
                         Green's function it is `phase.theta_deriv(x, x_is_log=True,
-                        log_derivative=True)`, as `WKB_Levin_integral.Levin_deriv` defines it
-                        (`QuadSourceIntegral.py:1113-1120`). Provided always; whether it is passed
-                        to the driver is the caller's decision (see the comment at
-                        `QuadSourceIntegral.py:1128-1145`).
+                        log_derivative=True)`, the phase spline's derivative with respect to
+                        log(1 + z'). Provided always; whether it is passed to the driver is the
+                        caller's decision: `phase_group_Levin_integral` passes it iff
+                        `LEVIN_USE_THETA_DERIV` (see the comment on that constant).
 
 Sign conventions are inherited, not imposed: d theta/dz = +omega_eff integrated towards smaller z
 means every stored transfer-function phase is negative and increasing with z, while the
@@ -193,8 +194,8 @@ class PhaseGroup:
 
     def levin_theta(self, include_deriv: bool = True) -> dict:
         """
-        The `theta` dict for `adaptive_levin_sincos`. `include_deriv=False` omits "theta_deriv",
-        reproducing what `WKB_Levin_integral` currently passes (`QuadSourceIntegral.py:1122-1145`).
+        The `theta` dict for `adaptive_levin_sincos`. `include_deriv=False` omits "theta_deriv";
+        `phase_group_Levin_integral` passes `include_deriv=LEVIN_USE_THETA_DERIV`.
         """
         payload = {"theta": self.theta, "theta_mod_2pi": self.theta_mod_2pi}
         if include_deriv:
