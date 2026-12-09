@@ -66,7 +66,8 @@ Any other path is a stop. It uses no Ray and no store, writes nothing under `var
 3. **The breakage:** re-apply `DEFAULT_LEVIN_MAX_DEPTH = 21` myself in the working tree, and run the
    agent's script; it must report the file unequal. Then `git checkout --` the file.
 4. **The text, read** against prompt §1.1 points 1–5 and §1.2 points 1–7, statement by statement,
-   each against the code at the lines §A.0 names. **Every number** is traced to
+   each against the code at the lines §A.0 names, and with prompt §6 points 6–7 read in.
+   **Every number** is traced to
    `docs/levin-phase-floor/08/factfinding/out/tables/D-cap.md`, `D-conv.md` or the board's §2.4:
    - 144,741 calls in 9,280 rows at each rtol, 289,482 over both (prompt §6 point 2);
    - 14 leaves at depth 20;
@@ -80,6 +81,9 @@ Any other path is a stop. It uses no Ray and no store, writes nothing under `var
 5. **The roots, re-run here:** all seven counts equal the baselines.
 6. **The records:**
    - the log has README §5.1's headings, and every deviation is classified;
+   - **every `IMPLEMENTATION CHOICE` deviation taken under prompt §6 point 7** is checked at
+     the code lines it cites: the correction must be what the code does, and must not change
+     what the statement concludes. One that does is a failed check (§5);
    - `black --check` passes on the changed files and on `ast_check.py`;
    - the commit message is in `CLAUDE.md`'s form;
    - the board's 08a row is filled in, and no §3 or §4 entry moved unless an issue was opened (with
@@ -115,3 +119,21 @@ to the amendment (prompt §6) and to the re-dispatch. The board's §2.4 is corre
 note, and §A.3 check 4 now reads its numbers against prompt §6. The re-dispatch uses a fresh agent
 at the amendment's commit. The baselines of §A.1 still apply, because no code has changed since
 `ba43c47f`.
+
+## A.6 The second dispatch's stop, and the second amendment (2026-12-09)
+
+The second agent, at `7673a3d8`, passed the Gate and stopped under prompt §4 with nothing written,
+on prompt §6 point 3's "eight per row". The analytic calls number 0, 8 or 16 per row: eight for
+each Bessel order whose Levin range is non-empty (`QuadSourceIntegral.py:1144`, `:1598`, `:1610`),
+and 107,416 = 8 × 13,427. It also raised three wording points: a leaf spans *at most* $2^{-d}$ of a
+windowed call's span (`levin_quadrature.py:5736–5771`); the re-sum rejection path also returns
+unchecked leaves (`:5839–5868`); and raising the cap changes the capped call's D-conv class, not
+its convergence. The orchestrator confirmed all four at those lines. All four are errors in the
+prompt; the board carries none of them.
+
+The user agreed to the second amendment, *"with the relaxed rule"*: prompt §6 point 6 corrects
+the four, and §6 point 7 narrows §4's second bullet. A detail whose correction does not change a
+statement's conclusion is now written as the code has it and logged as `IMPLEMENTATION CHOICE`;
+the substantive contradictions §6 point 7 lists remain stops. §A.3 check 6 now checks each such
+deviation. The re-dispatch uses a fresh agent at this amendment's commit; §A.1's baselines still
+apply.

@@ -12,6 +12,9 @@ the G3 questions"*. Two of those answers ask for a change to code text, and noth
 
 **Amended** 2026-12-09, after the first dispatch stopped under §4 with nothing written (§6). §6 replaces
 §1.1 point 3, the census count in §1.1 point 4, and §1.2 point 1. Where §6 and §1 differ, §6 holds.
+**Amended again** the same day, after the second dispatch stopped under §4 with nothing written
+(§6 points 6–7). Point 6 corrects four details in §1 and §6; point 7 changes how §4 treats a
+detail of this prompt's that the code contradicts.
 
 **Where it runs:** on the laptop only, by a fresh-context subagent, in the main checkout at
 `HEAD`. No Ray, no store, no Mac Studio. One commit.
@@ -200,7 +203,7 @@ unequal. Then revert, run it again, and record both runs.
   depend on what §1.1 point 3 says; `total_converged` ANDs something other than the Levin calls;
   `numeric_quad` does carry a flag into the row; or the `atol` share is formed otherwise than §1.2
   point 2 says. Report what the code does, with lines. Do not write a docstring that contradicts
-  this prompt, and do not write one that contradicts the code.
+  this prompt, and do not write one that contradicts the code. **§6 point 7 narrows this bullet.**
 - **A number** §1 asks for cannot be found in Part D's records or in the board's §2.4, or it
   differs from them.
 - **§3's check** reports any file unequal, or the breakage is not caught.
@@ -265,3 +268,49 @@ this prompt, not in the code. The user's word: *"Yes, make the amendments and re
    refines until both hold, so False means no subinterval could be refined further". That
    overstates the untrusted-at-cap case. It is not rewritten here: it lies outside §1's sites. The
    log records it under **Observations not acted on**. It may be cross-referred to, not edited.
+
+### 6a. The second amendment, 2026-12-09
+
+The second dispatch, at `7673a3d8`, checked §1 and §6 against the code and stopped under §4 on
+point 3's count. It also raised three smaller points of wording. The orchestrator confirmed all
+four against the code. Each is an error in this prompt, not in the code. The user's word:
+*"Yes, make the amendment with the relaxed rule and re-dispatch"*. **No rule, value or answer to
+G3 changes.**
+
+6. **Four details are corrected.**
+   - **(a) §6 point 3's count is wrong.** It said the analytic calls number "eight per row". They
+     number 0, 8 or 16. `analytic_integral` calls `_three_bessel_integrals` once for each Bessel
+     order, $\nu = 0.5$ and $2.5$ (`ComputeTargets/QuadSourceIntegral.py`, around lines 1598
+     and 1610). Each order takes `_three_bessel_Levin`'s eight `adaptive_levin_sincos` calls only
+     when its Levin range is non-empty (around line 1144); otherwise it takes `_three_bessel_quad`.
+     The census agrees: 107,416 analytic calls at each `rtol` is 8 × 13,427 Levin-path orders over
+     9,280 rows. The docstring either gives no count, or says "eight per Bessel order that takes
+     the Levin path". The rest of point 3 stands: these calls do not enter `total_converged`, and
+     their flag is `metadata["analytic"]["converged"]`.
+   - **(b) §1.1 point 1:** a leaf at depth $d$ spans **at most** $2^{-d}$ of the call's span:
+     exactly $2^{-d}$ of the depth-0 leaf it descends from. A windowed call is seeded with several
+     depth-0 leaves (`AdaptiveLevin/levin_quadrature.py`, around lines 5736–5771). The figure
+     $2^{-20} \approx 10^{-6}$ stays.
+   - **(c) §6 point 1, second bullet:** for "its running budget test unmet", read "its budget test
+     unmet: the running test, or its confirmation on the re-summed returned sums". A call whose
+     running test passes but whose re-sum check fails, with no leaf left to refine, also stops
+     with its unchecked leaves (around lines 5839–5868). The rounding-edge paragraph stands.
+   - **(d) §1.1 point 4, last bullet:** for "raising the cap changes no call's class", read
+     "raising the cap changes no call's convergence". The capped call's class in D-conv does
+     change: at the cap at cap 20, floor-limited at caps 24 and 28. The comment may say so, or
+     leave the class to the records.
+
+7. **§4's second bullet is narrowed.** Twice, a detail of this prompt's was wrong while the
+   statement it served was right, and each time the agent rightly stopped. From this amendment:
+   - **These remain stops**, as §4 has them: what `total_converged` ANDs; how the `atol` share is
+     formed, and where the `1 + z_response` scaling falls; whether `numeric_quad` carries a flag
+     into the row; the terms of the cap rule and of the `converged` expression; any number that
+     cannot be found in, or differs from, Part D's records or the board's §2.4; §3's check; and the
+     seven roots.
+   - **Any other detail** of this prompt's that the code contradicts — a mechanism's wording, a
+     count of calls or leaves the records do not hold, a line number, how a step is phrased — and
+     whose correction does not change what the statement concludes: the agent writes what the code
+     does, citing its lines. It records each such case in the log as a deviation classed
+     `IMPLEMENTATION CHOICE`, quoting this prompt's text and the code's lines. The orchestrator
+     checks each one in review.
+   - **When in doubt** whether a correction changes what a statement concludes, it is a stop.
