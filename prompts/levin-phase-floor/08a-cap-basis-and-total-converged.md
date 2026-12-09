@@ -10,6 +10,9 @@ the G3 questions"*. Two of those answers ask for a change to code text, and noth
   that every Levin call met its own request. It says nothing about `numeric_quad`, about `atol`'s
   share of the bound, or about cancellation.
 
+**Amended** 2026-12-09, after the first dispatch stopped under §4 with nothing written (§6). §6 replaces
+§1.1 point 3, the census count in §1.1 point 4, and §1.2 point 1. Where §6 and §1 differ, §6 holds.
+
 **Where it runs:** on the laptop only, by a fresh-context subagent, in the main checkout at
 `HEAD`. No Ray, no store, no Mac Studio. One commit.
 
@@ -215,3 +218,50 @@ unequal. Then revert, run it again, and record both runs.
 - The board: 08a's row in §1, with the code commit. No §3 or §4 entry moves.
   `docs/OPEN_ISSUES.md` changes only if the agent opens an issue for something it found.
 - **One commit**, in `CLAUDE.md`'s form.
+
+## 6. Amendments, 2026-12-09, before the code commit
+
+The first dispatch, at `b3bccc9f`, checked §1 against the code and the records and stopped under
+§4 on three statements. Each finding was confirmed by the orchestrator, and each is an error in
+this prompt, not in the code. The user's word: *"Yes, make the amendments and re-dispatch 08a"*.
+**No rule, value or answer to G3 changes.**
+
+1. **§1.1 point 3 is replaced.** As the prompt stood, it said a call that stops with an untrusted
+   leaf at the cap "has not met its budget". That holds for an unchecked leaf, not for an untrusted
+   one. A leaf at `depth_max` is not refinable (`_refinable`), so it never enters
+   `untrusted_refinable`. The budget stop can therefore fire with an untrusted leaf at the cap and
+   the budget met. The comment states the rule as the code has it:
+   - a leaf at `depth_max` is not refined;
+   - the call stops on its budget only after every unchecked, non-floor-limited leaf is checked;
+     so an unchecked leaf at the cap is returned only by a call that stopped with no leaf
+     refinable and its running budget test unmet;
+   - an untrusted leaf at the cap does not hold the stop open, but it makes `"converged"` False
+     by its own term (`num_untrusted == 0`), and a returned guarded leaf re-solved at `depth_max`
+     does the same by its own term;
+   - name the sites: `_refinable`, the stop test in step 1, and the `converged` expression.
+
+   **The rounding edge.** The running test and the re-summed returned sums can disagree at the
+   boundary; the code logs `DISAGREE` when they do. A call that ends with an unchecked leaf could
+   then, in principle, report `budget_met` True. This is unmeasured, and no issue opens for it.
+   The comment does not claim that an unchecked leaf implies `"converged"` False in every case;
+   it states the stop's rule and the `converged` expression, and leaves the conclusion to them.
+   The log records the edge under **Observations not acted on**.
+2. **§1.1 point 4's count is corrected.** 08's census holds **289,482 calls over 18,560 units,
+   144,741 in 9,280 rows at each of `rtol = 1e-7` and `1e-8`** (107,416 analytic and 37,325 group
+   at each). The sources are `docs/levin-phase-floor/08/factfinding/out/cmd/02_index.out` and
+   `out/tables/D-atol.md`. The cap binds one call of 144,741 at `1e-8`, and none at `1e-7`. The
+   board's §2.4 carried the same misreading, and is corrected with a dated note in this
+   amendment's commit.
+3. **§1.2 point 1 is replaced.** `total_converged` is True iff every `adaptive_levin_sincos` call
+   made by `phase_group_Levin_integral` for this row reported `"converged"`: one call per phase
+   group of every sub-interval taken by the Levin path. **The row's analytic calls do not enter
+   it.** These are the calls `analytic_integral` makes through `_three_bessel_Levin`, eight per
+   row; their flag is stored in `metadata["analytic"]["converged"]`, and the docstring says so.
+   The rest of point 1 is unchanged: point to the driver's docstring entry for what a call's
+   `"converged"` means, rather than restating it.
+4. **§1.2 point 5's classes.** They are as the driver's docstring lists them. Where that list
+   reads "untrusted at depth_max", it is the separate term of point 1 above, not a budget miss.
+5. **The driver's `"converged"` docstring entry** (in `adaptive_levin_sincos`) says "The driver
+   refines until both hold, so False means no subinterval could be refined further". That
+   overstates the untrusted-at-cap case. It is not rewritten here: it lies outside §1's sites. The
+   log records it under **Observations not acted on**. It may be cross-referred to, not edited.

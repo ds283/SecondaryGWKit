@@ -506,8 +506,14 @@ regions harder.
 orchestrator's recommendation is at the end, apart from the evidence.*
 
 08's code is VKDH5 (`51ed6f69`), with 07's stationary-point guard and every fix since in place. Part D measured on 08's
-census (`levin-phase-floor-08-census-20261202T184219`, 289,482 calls in 9,280 rows at each of `1e-7` and `1e-8`) and
-re-ran what it needed in the census's own harness, every replay at cap 20 equal to the census.
+census (`levin-phase-floor-08-census-20261202T184219`, 289,482 calls over 18,560 units: 144,741 in 9,280 rows at each
+of `1e-7` and `1e-8`, 107,416 analytic and 37,325 group) and re-ran what it needed in the census's own harness, every
+replay at cap 20 equal to the census.
+
+*Corrected 2026-12-09, at 08a's first dispatch, which stopped on it: this paragraph and recommendation 1 first gave
+289,482 calls "at each" rtol and "per rtol". 289,482 is the census's total over both
+(`docs/levin-phase-floor/08/factfinding/out/cmd/02_index.out`: "units 18560; calls 289482"; `out/tables/D-atol.md`).
+No answer to G3 depends on it: the cap binds one call of 144,741 at `1e-8` and none at `1e-7`.*
 
 **The evidence.**
 - **The depth cap (D-cap).** One census call has a leaf at `depth_max`: `h-1e-8-0-12783` group #4, with 14 unchecked
@@ -598,7 +604,7 @@ nothing about `numeric_quad`, `atol`'s share of the bound, or cancellation.
 **The user's answer, 2026-12-08** (Decisions, **G3**): the recommendation below, as given. The user: *"I accept yout recommendations for the G3 questions"*.
 
 **The orchestrator's recommendation** (not a decision):
-1. **L2: (a), close it.** The cap binds one call in 289,482 per rtol, and depth does not help it.
+1. **L2: (a), close it.** The cap binds one call of 144,741 at `1e-8` and none at `1e-7`, and depth does not help it.
 2. **Q4 (iii): (a),** 20 as a cost guard with the present rule, its basis written into the constant's comment (a
    small code change). Fold `[08D-cap-call-is-floor-limited-past-the-cap]` into the closing of L2, not opened.
 3. **Q4 (iv): (a) and (b).** Close the `local_atol` question; open `[08D-atol-share-is-formed-in-unscaled-units]` and

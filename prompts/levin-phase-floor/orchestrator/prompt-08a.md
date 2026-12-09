@@ -68,7 +68,7 @@ Any other path is a stop. It uses no Ray and no store, writes nothing under `var
 4. **The text, read** against prompt §1.1 points 1–5 and §1.2 points 1–7, statement by statement,
    each against the code at the lines §A.0 names. **Every number** is traced to
    `docs/levin-phase-floor/08/factfinding/out/tables/D-cap.md`, `D-conv.md` or the board's §2.4:
-   - 289,482 and 9,280;
+   - 144,741 calls in 9,280 rows at each rtol, 289,482 over both (prompt §6 point 2);
    - 14 leaves at depth 20;
    - 2.5723 of the request;
    - depth 22 from cap 24;
@@ -96,3 +96,22 @@ commit: its hash on the board's 08a row and in the log, plus this note's §A.5 r
 - the agent stops under prompt §4, or asks a question (relayed verbatim);
 - any check of §A.3 fails: report it, and do not repair it;
 - the agent's diff reaches outside §A.2's paths.
+
+## A.5 The first dispatch's stop, and the amendment (2026-12-09)
+
+The first agent, at `b3bccc9f`, passed the Gate. It then stopped under prompt §4 with nothing
+written, on three statements the code or the records contradict:
+- §1.1 point 3: an untrusted leaf at the cap does not hold the budget stop open;
+- §1.1 point 4: 289,482 is the census's total over both rtols, not the count at each;
+- §1.2 point 1: the row's analytic calls do not enter `total_converged`.
+
+The orchestrator confirmed each one at the lines the agent cited:
+- `_refinable` at `levin_quadrature.py:5271`;
+- `out/cmd/02_index.out`, which reads "units 18560; calls 289482";
+- `metadata["analytic"]["converged"]` at `QuadSourceIntegral.py:948`.
+
+All three are errors in the prompt, and the second is also in the board's §2.4. The user agreed
+to the amendment (prompt §6) and to the re-dispatch. The board's §2.4 is corrected with a dated
+note, and §A.3 check 4 now reads its numbers against prompt §6. The re-dispatch uses a fresh agent
+at the amendment's commit. The baselines of §A.1 still apply, because no code has changed since
+`ba43c47f`.
