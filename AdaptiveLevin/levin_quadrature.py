@@ -280,7 +280,27 @@ DEFAULT_LEVIN_DIAGNOSTICS_PATH = Path("levin_diagnostics")
 DEFAULT_LEVIN_CHEBSHEV_ORDER = 16
 _LEVIN_MINIMUM_ALLOWED_ORDER = 8
 
-# default maximum bisection depth. 1/2^20 is roughly 1E-6
+# default maximum bisection depth of a leaf: a cost guard, not an accuracy setting (gate G3, Q4
+# (iii), 2026-12-08; prompts/levin-phase-floor/IMPLEMENTATION_STATE.md, Decisions G3 and section
+# 2.4). A leaf at depth d spans at most 2^-d of the call's span: exactly 2^-d of the depth-0 leaf it
+# descends from, and a call with stationary-point windows is seeded with several. 1/2^20 is roughly
+# 1E-6. The rule at the cap, in _adaptive_levin(): a leaf at depth_max is not refined
+# (_refinable()). Step 1 of the loop stops on the budget only after every unchecked leaf that is
+# not floor-limited has been checked, so an unchecked leaf at the cap is returned only by a call
+# that stopped with no leaf refinable and its budget test unmet: the running test, or its
+# confirmation on the re-summed returned sums. An untrusted leaf at the cap does not hold the stop
+# open, but it makes "converged" False by its own term (num_untrusted == 0), and a returned guarded
+# leaf re-solved at depth_max does the same by its own term (the "converged" expression).
+#
+# The basis is 08's census, levin-phase-floor-08-census-20261202T184219 (code 51ed6f69; 289,482
+# Levin calls, 144,741 in 9,280 rows at each of rtol = 1e-7 and 1e-8), and its Part D
+# (docs/levin-phase-floor/08/factfinding/, out/tables/D-cap.md). At 1e-7 no call has a leaf at the
+# cap. At 1e-8 one does (h-1e-8-0-12783, group #4: 14 unchecked leaves at depth 20). Re-run at caps
+# 22, 24 and 28 it stays unconverged at 2.5723 of its request; from cap 24 it has no leaf at the
+# cap and stops at depth 22, every leaf floor-limited, its value moving by 1.7e-7 of the summed
+# errors. So no census call is held from its request by the cap alone, and raising the cap changes
+# no call's convergence. This basis holds for 08's code on A3 v2's rows; a census at another
+# configuration may reopen it.
 DEFAULT_LEVIN_MAX_DEPTH = 20
 
 # default abs tolerance
