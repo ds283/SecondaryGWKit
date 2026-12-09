@@ -2,19 +2,21 @@
 
 **Campaign:** [`README.md`](README.md) · **Board:** [`IMPLEMENTATION_STATE.md`](IMPLEMENTATION_STATE.md)
 **Written:** 2026-12-09, on the user's word after 08a's review: *"Yes, push, write the residue commit,
-and write 08b"*.
+and write 08b"*. **Added before dispatch,** the same day: a third warning in §1.3, the depth-cap
+warning, which the orchestrator found while writing the note (*"Yes, push it, write the orchestrator
+note and dispatch 08b"*).
 
 **What it is.** 08a (`6cd4257f`) wrote G3's answers into `DEFAULT_LEVIN_MAX_DEPTH`'s comment and
 `QuadSourceIntegral.total_converged`'s docstring. Its prompt confined it to those sites, so its log
 recorded, under **Observations not acted on**, six neighbouring texts that now disagree with what it
 wrote or with the code: `logs/08a-cap-basis-and-total-converged.md`, items 1–3 and 5–7. 08b corrects
-those six texts and nothing else. Item 4, the rounding edge, is not among them: it stays an
+those six texts, and one more of the same kind (§1.3's third message), and nothing else. Item 4, the rounding edge, is not among them: it stays an
 observation.
 
 **Where it runs:** on the laptop only, by a fresh-context subagent, in the main checkout at `HEAD`.
 No Ray, no store, no Mac Studio. One commit.
 
-**Changes no computed value.** Only comments, docstrings and the text of two log messages change.
+**Changes no computed value.** Only comments, docstrings and the text of three log messages change.
 §3's check certifies this, so `CLAUDE.md` rule 7's rehearsal pair does not apply.
 
 **Opens and closes no issue.** The issues 08a's docstrings name stay open, and the texts below may
@@ -63,9 +65,9 @@ It must no longer say that False means no subinterval could be refined further. 
 The same content in brief, or a pointer to §1.1's entry. It must not list fewer ways to be False
 than the code has.
 
-### 1.3 The not-converged warnings in `_adaptive_levin` (08a observation 3)
+### 1.3 The not-converged and depth-cap warnings in `_adaptive_levin` (08a observation 3)
 
-Two log messages are corrected, **in their string constants only**. Their calls, their arguments,
+Three log messages are corrected, **in their string constants only**. Their calls, their arguments,
 and the order of those arguments do not change.
 - **The first warning**, logged for every unconverged call, says that the aggregate error estimate
   exceeds what was requested. That is false for a call that is unconverged only by the untrusted
@@ -80,6 +82,11 @@ and the order of those arguments do not change.
 
   The message must report its counts without either claim. It may keep the other advice, if that
   advice is still sound.
+- **The depth-cap warning**, logged after the health-check comment whenever bisection reached
+  `depth_max`, says that the call's error budget was unmet. A call can reach `depth_max` and still
+  meet its budget, for example with an untrusted leaf, or a guarded leaf re-solved, at the cap. The
+  message must not claim the budget unmet. The health-check comment above it may be corrected in
+  the same way, if it makes the same claim.
 
 If a message cannot be made true without a change to its arguments or to the code around it, that
 is a stop (§4).
@@ -123,7 +130,7 @@ at `HEAD`, without line numbers. The test's code is not touched.
 The known wall-clock flake (`test_tk_wkb_phase` `test_wall_time_per_object`) is re-run once in
 isolation before it is called a flake, and the log says so.
 
-**Before editing §1.3,** search the seven test roots for any test that matches the two messages'
+**Before editing §1.3,** search the seven test roots for any test that matches the three messages'
 text (`assertLogs`, or a substring of either message). If one does, stop (§4).
 
 ## 3. The check: nothing changed but text
