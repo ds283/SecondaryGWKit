@@ -47,3 +47,33 @@ This file points at them and records the orchestrator's part.
 - The copy at `var/levin-phase-floor-09/a3v2_copy/` on the Mac Studio is not retired. Retiring it is the user's call
   (prompt §1).
 - The worktree `SecondaryGWKit-lpf09-9380f80` remains on the Mac Studio until Part C's dispatch.
+
+## G4: the user's answer (appended by the orchestrator, 2026-12-10)
+
+- **The answer.** On the write-up in the board's §2.5, the user: *"Yes, I accept all those recommendations."* So:
+  - Q-A (a): the bound is kept and stated;
+  - Q-B (c): two new columns beside `total_converged`;
+  - the cancelling rows (a): reported, not re-requested;
+  - Q-C (a): the understatement recorded as an issue;
+  - Part C: R35 only.
+
+  `a9665611` was pushed on the same word.
+- **Written into the prompt** as §8 (§8.1 the answer, §8.2 Part B, §8.3 Part C's predictions P1–P5, §8.4 the
+  issues), with a line at the head of §3 pointing to §8.2. Two details of §8.2 are the orchestrator's, written from
+  the code and from Part A's scripts, not from the write-up:
+  - a row with no `numeric_quad` sub-interval has `numeric_quad_converged` True by construction, as F2's `nq_ok` did;
+  - $A_{\rm row}$ is summed from the shares as passed, as `arec_09.py` sums them.
+- **Issues** (board §3/§4 and `docs/OPEN_ISSUES.md`, same commit):
+  - closed: `[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]`;
+  - opened: `[09A-numeric-quad-declared-error-understates-at-the-seam]`, not assigned;
+  - ruled, to close in Part C's records commit: `[08D-atol-share-is-formed-in-unscaled-units]`,
+    `[08D-total-converged-does-not-speak-for-numeric-quad]` and
+    `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`.
+
+  The index stays at 147.
+
+## State handed on (G4)
+
+- Part B (prompt §8.2) is next, on the laptop, once this commit is pushed.
+- Part C (§8.3) follows Part B's push, under the lock on the Mac Studio.
+- The rebuilt copy and the Mac Studio worktree stand as above.

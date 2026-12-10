@@ -10,6 +10,8 @@
   the board's open issues (*"Presumably we should do 08+ before the triage table"*), and asked for it to be
   written (*"Yes, please check the records and then write prompt 09"*).
 
+**Amended:** 2026-12-10, at G4, on the user's answer (§8).
+
 **Why it is on `handover`'s path.** The answer fixes what every `QuadSourceIntegral` row of the next production
 build requests, and what its stored `total_converged` means. `handover` runs that build. None of the board's other
 open issues does either.
@@ -214,6 +216,8 @@ The orchestrator writes G4 on the board, as §2.5 of the board, with the evidenc
 
 ## 3. Part B — the code, after G4
 
+**G4 was answered on 2026-12-10. Part B is §8.2, which this section's rules govern.**
+
 Written at G4 into this section and §8, as an amendment committed and pushed before Part B. Whatever G4 chooses,
 Part B also:
 - corrects `DEFAULT_QUADRATURE_ATOL`'s comment so that it states the bound a row requests, in which units, and
@@ -271,4 +275,152 @@ code has it and logged as `IMPLEMENTATION CHOICE`. A contradiction of substance 
 
 ## 8. Amendments
 
-None yet. G4's choice is written here, with Part B's text and Part C's predictions.
+### 8.1 At G4, 2026-12-10: the user's answer
+
+The orchestrator wrote G4 up as the board's §2.5, with the evidence of Part A and a recommendation apart. The user
+accepted the recommendation as given: *"Yes, I accept all those recommendations."* So:
+
+- **Q-A: (a).** A row's absolute bound stays what it is. Each call's `atol` is a share of `DEFAULT_QUADRATURE_ATOL`
+  formed in the integral's unscaled units, so a row's stored bound is $A_{\rm row} = (1+z_{\rm response})\sum_i
+  {\rm atol}_i$, over the phase-group Levin calls and the `numeric_quad` sub-intervals. **No call's request changes.**
+  What changes is that the code and its comments state the bound, and stop saying that `rtol` binds.
+- **Q-B: (c).** `total_converged` stays F1, as 08a–08c documented it. Two new stored columns carry the rest:
+  `numeric_quad_converged`, from scipy's own report, and `total_within_request`, the row's total against
+  $\max({\rm rtol}\,|{\rm total}|, A_{\rm row})$ (Part A's F2 without F1, and F3 (a)). The analytic route's flag (F5)
+  enters none of them, and its documentation is corrected.
+- **The cancelling rows: (a), report.** `total_within_request` marks them. Nothing is re-requested.
+- **Q-C: (a), record.** `numeric_quad`'s declared error understates its error at the seam, by up to about 18× at
+  `1e-7`, with a real error of at most about $10^{-6}$ of its value, which `quad` does not report. It is recorded as a
+  new issue for a later campaign, off `handover`'s path. 09 does not fix it.
+- **Part C** is R35 against R34 only. Nothing moves a computed value, so **there is no census**.
+
+### 8.2 Part B, as amended
+
+Part B runs on the laptop, by a fresh-context Opus subagent, in the main checkout at `HEAD`, Ray-free. It makes one
+commit. §3's general rules stand, and this section is what §3 left to G4. **No computed value may change.** Every
+row's `total`, `total_abserr`, `total_converged`, `numeric_quad`, `WKB_Levin`, `analytic_rad` and every existing
+metadata entry must come out bit-identical to what 08's code gives. Part C certifies this.
+
+1. **`numeric_quad`'s report** (`Quadrature/simple_quadrature.py`, `_quadrature_quad_impl`).
+   - Call `quad` with `full_output=1` and keep, per integrand, whether it returned a message (`ier` > 0) and the
+     message's text.
+   - Return them in the result dict beside `"value"` and `"abserr"`, under keys of the agent's choosing, and
+     document them.
+   - Value and error must not change. Part A's F2 replay re-ran `quad` with `full_output` on all 6,960 census
+     units that call it, and every value and `abserr` equalled the census.
+   - With `full_output` set, scipy returns its warning instead of emitting it. Emit it as before, as an
+     `IntegrationWarning` with the same text, so that nothing that reads warnings today loses it.
+   - The `solve_ivp` method and `_three_bessel_quad`'s use of this function change in nothing else.
+2. **The two columns** (`ComputeTargets/QuadSourceIntegral.py`, `evaluate_QuadSource_integral`, and
+   `ObjectFactories/QuadSourceIntegral.py`).
+   - **`numeric_quad_converged`** is True iff no `numeric_quad` sub-interval's `quad` returned a message. A row with
+     no `numeric_quad` sub-interval is True by construction, as `total_converged` is for a row with no Levin
+     sub-interval, and its docstring says so. Each sub-interval's record in `metadata["numeric_quad"]["subintervals"]`
+     gains the message, or `None`.
+   - **`total_within_request`** is `total_abserr <= max(rtol * abs(total), A_row)`. Here $A_{\rm row}$ is
+     $(1+z_{\rm response})$ times the sum of the `atol` shares actually passed to the phase-group Levin calls and to
+     `numeric_quad_integral` (the analytic route's are not in it, because the analytic route is not in `total`).
+     - $A_{\rm row}$ is recorded in the row's metadata, under a key of the agent's choosing.
+     - It is summed from the shares as passed, not taken to be $(1+z)\,{\rm atol}$.
+     - It is the definition of Part A's F3 (a) (`docs/levin-phase-floor/09/measurement/scripts/arec_09.py`,
+       `A["a"]` and `F3_a`), which Part A evaluated in exact rational arithmetic. The code evaluates it in
+       floating point.
+   - Both are stored columns (`sqla.Boolean`, nullable as `total_converged` is), written and read wherever the
+     factory writes and reads `total_converged`, with a property on `QuadSourceIntegral` each. A schema change is
+     free; nothing is backfilled; no reader of an old store is taught to do without them.
+3. **The text.** Each states the conclusion that follows, as the code has it.
+   - **`DEFAULT_QUADRATURE_ATOL`'s comment** (`config/defaults.py`).
+     - It states that `1e-32` bounds the integral in its unscaled units, the scale it was chosen on.
+     - It states that each call's request is a share of it, by log-width across sub-intervals and equally across
+       a sub-interval's phase groups, formed before the $1+z_{\rm response}$ scaling.
+     - It states that a row's stored absolute bound is therefore $(1+z_{\rm response})\sum_i{\rm atol}_i$, and that
+       `total_within_request` tests the row against it.
+     - On where `atol` binds, it cites 08's D-atol: the larger term on 28,430 of 37,325 group calls at `1e-7`,
+       deciding convergence on 13,180 at `1e-7` and 25,952 at `1e-8`, and never on an analytic call.
+     - The sentence in the `rtol` comment above it, *"At atol = 1e-32 rtol is the binding half of the pair"*, is
+       corrected to agree. The `rtol` history around it stays.
+   - **`docs/TOLERANCE-PROVENANCE.md`** gains a dated paragraph under `DEFAULT_QUADRATURE_ATOL`, in the form of
+     the paragraphs already there. It says that the comment now states the row bound, and that standing note 26's
+     *"`rtol` is the binding half"* does not hold for group calls at this code (08's D-atol, 09's G4). The earlier
+     paragraphs are left as written.
+   - **`total_converged`'s docstring:**
+     - It keeps what it says F1 is.
+     - It states the row bound, in place of *"What absolute bound a row should request is open"*.
+     - It points to `numeric_quad_converged` and `total_within_request` for what F1 does not speak for, in place of
+       the three issue names. None of those issues is open once 09 lands, and the open
+       `[09-abserr-is-a-quadrature-bound]` stays named where it is named today.
+     - **The analytic paragraph is corrected.** `metadata["analytic"]["converged"]` is the AND of
+       `_three_bessel_quad`'s own test ($|{\rm abserr}| \le \max({\rm atol}, {\rm rtol}|{\rm value}|)$ on the J
+       and Y parts) and the analytic Levin calls' flags, over whichever of the two paths a row takes. On 08's
+       census it differs from `total_converged` on 1,205 rows at `1e-7` and 1,212 at `1e-8`, by the quad test,
+       not the Levin calls (09 Part A, table 3). It is not in `total` and not in any of the three flags.
+   - **The comments that describe the shares and the persisted columns:**
+     - the block at `QuadSourceIntegral.py`'s `atol_sub` and the block at the result dict each gain the two
+       columns;
+     - `total_abserr`'s docstring sentence on `total_converged`, `phase_group_Levin_integral`'s `:return:`, and
+       `numeric_quad_integral`'s docstring are brought into line with them.
+4. **Tests,** in `Quadrature/`'s callers' roots as the code lives (`ComputeTargets/tests`, `ObjectFactories/tests`),
+   with no Ray and no store but `StoreFixtures/`. Each runs on a stand-in.
+   - `_quadrature_quad_impl` returns the same value and `abserr` with and without the report. It reports a message
+     on an integrand that exhausts `limit=100`, and still emits the warning; it reports none on a smooth one.
+   - `numeric_quad_converged` is False when one sub-interval reports, and True with none or with no `numeric_quad`
+     sub-interval.
+   - `total_within_request` is decided by $A_{\rm row}$ on one case and by ${\rm rtol}|{\rm total}|$ on another,
+     with the shares summed as passed and scaled once by $1+z_{\rm response}$.
+   - The factory writes and reads both columns.
+
+   **Breakages, each caught by a test, each reverted:** (i) the shares not scaled by $1+z_{\rm response}$;
+   (ii) $(1+z)\,{\rm atol}$ in place of the shares' sum; (iii) a `quad` message ignored; (iv) `<` for `<=`, on
+   a case at the boundary; (v) a column not read back by the factory. The seven roots rise only by the tests added.
+5. **Certifying "no value moves" on the laptop,** before Part C:
+   - an AST comparison of `ComputeTargets/QuadSourceIntegral.py` and `Quadrature/simple_quadrature.py` at `HEAD`
+     and after, with docstrings removed, listing every node that differs; each must be a part of items 1 and 2;
+   - and a run of `evaluate_QuadSource_integral` on the stand-ins of the existing QSI tests, before and after,
+     showing every existing output equal by `float.hex`.
+
+   Records go under `docs/levin-phase-floor/09/code/`, as 08a's did.
+
+**Stops in Part B** (in addition to §6): a test or a stand-in on which a value or `abserr` changes; a `quad`
+whose value or error differs with `full_output`; a place that writes `total_converged` where the two columns cannot
+be written beside it without changing a value.
+
+### 8.3 Part C, as amended
+
+**R35 against R34 only.** It runs under the lock on the Mac Studio, after Part B's commit is pushed, by an addendum
+to the orchestrator note, as §4 states. **No census.**
+
+**The predictions, fixed here:**
+- **(P1)** S0′ holds.
+- **(P2)** `tools/store_value_diff.py` finds every value in every table outside `QuadSourceIntegral` bit-identical.
+- **(P3)** In `QuadSourceIntegral`, every column that R34 has is bit-identical in R35, metadata included except for
+  the keys item 2 adds.
+- **(P4)** The only differences are the two new columns and the new metadata keys. Each new column equals its
+  definition recomputed in exact rational arithmetic from R35's own stored values. A disagreement is listed with
+  its distance from the boundary in ulps.
+- **(P5)** `total_converged` stays 864 of 864, as at R34.
+
+R35's counts of `numeric_quad_converged` and `total_within_request` False are tabulated by response band beside
+Part A's census figures. They are a record, not a prediction: R35 holds 864 rows, not the census's 9,280.
+
+If `tools/store_value_diff.py` cannot compare a column that one store lacks, Part C reports how it handled the new
+columns. This is a records question, not a stop.
+
+**Stops in Part C** (in addition to §6): P1, P2 or P3 failing; a P4 disagreement more than a few ulps from the
+boundary.
+
+### 8.4 The issues, ruled at G4
+
+**In the G4 records commit:**
+- **Closed:** `[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]`, on Part A's references: the `1e-8`
+  value is nearer on 43 of 46 usable rows, and the understatement is not confined to the rows that move.
+- **Opened:** `[09A-numeric-quad-declared-error-understates-at-the-seam]` (Part A's A-1), not assigned, off
+  `handover`'s path.
+- **Not opened:**
+  - A-2 and A-6 record why the remedy is not taken;
+  - A-3 (three unusable references) and A-5 (tighter requests unconverge calls) stay in §2.5;
+  - A-4 (`quad`'s messages are not recorded) is folded into `numeric_quad_converged`.
+
+**Closed in Part C's records commit, once R35 certifies Part B:**
+- `[08D-atol-share-is-formed-in-unscaled-units]`, the bound stated;
+- `[08D-total-converged-does-not-speak-for-numeric-quad]`, the column landed;
+- `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`, the row test landed.

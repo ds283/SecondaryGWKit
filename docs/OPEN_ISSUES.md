@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-08 · **147 open** across twenty-two campaigns.
+**Last updated:** 2026-12-10 · **147 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -1009,7 +1009,7 @@ is narrowed or closed. `[04-roundoff-floor-can-be-infinite]` stays in §1.3; thi
 | `[08-quadsource-knots-read-through-private-attributes]` | levin-phase-floor | `QuadSourceIntegral` reads the knots through private attributes; an object of another shape would give a short list silently (X10 checked the census) |
 | `[08D-atol-share-is-formed-in-unscaled-units]` | levin-phase-floor | Each Levin call's `atol` share is formed before the $1+z$ scaling, so the row's absolute bound is $(1+z)\sum$atol; it sets the declared error of about half the rows. What a row should request is undecided (G3) |
 | `[08D-total-converged-does-not-speak-for-numeric-quad]` | levin-phase-floor | `total_converged` is the AND over Levin calls only; the 2,489 rows per rtol that are `numeric_quad` alone are converged by default, 711 / 1,278 over `rtol`\|total\| |
-| `[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]` | levin-phase-floor | 49 seam rows move between 1e-7 and 1e-8 by up to 26× 1e-7's declared error, the move `numeric_quad`'s; unreferenced |
+| `[09A-numeric-quad-declared-error-understates-at-the-seam]` | levin-phase-floor | At seam rows `numeric_quad`'s declared error (scipy `quad`) does not bound its error against a reference, by up to about 18× at `1e-7`, and `quad` reports nothing; the error is at most about 1e-6 of its value. Off `handover`'s path |
 | `[06-time-integrals-must-reach-late-resonances]` | levin-phase-floor | The time integrals must run late enough to include the QCD crossover and $e^+e^-$ annihilation for configurations that resonate then. Physics, out of 07 by the user's decision; a separate prompt after 07 |
 | `[06-s2-window-metric-floors-on-phi-t-structure]` | levin-phase-floor | 04's 9-sample φ metric measures $\varphi_T$'s own shape at $z \ge 1.75\times10^7$ ($\sigma_s/\sigma_{t_5}$ 0.95–1.04), so S2's $10^{-3}\sigma_{t_5}$ rule fails there |
 | `[06-ray-task-output-does-not-reach-the-launch-log]` | levin-phase-floor | A Ray task's warning may never reach a build's launch log; 06's warning grep found 0 lines, but no task printed, so it was not tested |

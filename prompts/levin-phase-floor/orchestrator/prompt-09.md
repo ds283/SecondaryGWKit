@@ -213,3 +213,23 @@ names:
 the separate table"*. §A.3's checks were run by a review subagent, read-only first and then with re-runs on the user's
 word, and every one agrees (`docs/levin-phase-floor/09/orchestrator_check/`). The records are copied back as §A.4 says,
 and G4 is written up as the board's §2.5. Next: the user's answer; prompt §3 and §8 from it.
+
+## Addendum: G4 answered, 2026-12-10
+
+The user accepted the recommendation as given (*"Yes, I accept all those recommendations."*). It is written into prompt
+§8. §B above stands with these changes:
+- **Dispatch.** The agent is given prompt §3 and §8.2. Its files are those §8.2 names:
+  - `Quadrature/simple_quadrature.py`, `ComputeTargets/QuadSourceIntegral.py` and `ObjectFactories/QuadSourceIntegral.py`;
+  - `config/defaults.py` and `docs/TOLERANCE-PROVENANCE.md`;
+  - the tests;
+  - the records under `docs/levin-phase-floor/09/code/`;
+  - its own log section, row and `CLAUDE.md` only if it adds record scripts that are to be left unformatted.
+- **Review, added to §B's:**
+  - §8.2 item 5's AST comparison lists only nodes of items 1 and 2;
+  - the stand-ins' outputs are equal by `float.hex`;
+  - breakages (i)–(v) are each caught;
+  - `_three_bessel_quad`'s test is unchanged.
+- **Issues.** Part B's commit moves no issue: §8.4 closes the three ruled issues in Part C's records commit. The
+  review's "the board and `docs/OPEN_ISSUES.md` move in the same commit" reads, for Part B, as its own row and
+  nothing in §3/§4.
+- **Part C** is §8.3: R35 against R34 with P1–P5, no census, by a further addendum written after Part B's push.
