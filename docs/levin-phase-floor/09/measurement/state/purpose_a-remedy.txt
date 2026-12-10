@@ -1,0 +1,1 @@
+levin-phase-floor prompt 09 Part A (section 2.3, the cancelling rows' remedy), on the Mac Studio, Ray-free, no lock: the R3a rows' census units re-run at 08's atol with each row's rtol divided by its divisor (state/remedy_div_09.json). Projected 9686 s, 5 workers. Backstop 29058 s.

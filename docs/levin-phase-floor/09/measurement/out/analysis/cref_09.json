@@ -1,0 +1,6342 @@
+{
+ "header": {
+  "title": "levin-phase-floor 09 Part A: C-ref",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/cref_09.py",
+  "script_sha256": "15ea7b73b6951081b41545687b95209eb5d3d67b4e9cc5c062ec33216c1bd41f",
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/selection_cref_09.json": "5a14bbe8f46ea3875d8e8711f72ca33bfd9e305d0a799fbb3495242237b04978",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/runs/a-nq/units.jsonl": "18bd6e5f82c1431dbf4066d8d4fdc3f2788f9984d52ef61dd3d52da73fd242bd",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/rows.json": "aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417"
+  },
+  "git_head": "9380f808b59c565d8ba6b6e15b48180e30321bd4",
+  "git_status_short": "",
+  "levin_quadrature_sha256": "b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284",
+  "QuadSourceIntegral_sha256": "fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361",
+  "simple_quadrature_sha256": "8ef4b5a9e22007e12195d17fa2d635d15d512ab2a1d53c40e814fc5239ba6fa9",
+  "utc": "2026-12-09T20:13:01+00:00",
+  "host": "mps026298.phys.susx.ac.uk"
+ },
+ "n_rows": 98,
+ "n_unusable_rows": 3,
+ "stop": false,
+ "summary": {
+  "mover_R0": {
+   "rows": 26,
+   "usable": 23,
+   "honest_1e-7": 7,
+   "honest_1e-8": 13,
+   "quad_limit_1e-7": 0,
+   "quad_limit_1e-8": 0,
+   "nearer_1e-7": 3,
+   "nearer_1e-8": 20,
+   "tie": 0
+  },
+  "mover_group": {
+   "rows": 23,
+   "usable": 23,
+   "honest_1e-7": 0,
+   "honest_1e-8": 22,
+   "quad_limit_1e-7": 0,
+   "quad_limit_1e-8": 0,
+   "nearer_1e-7": 0,
+   "nearer_1e-8": 23,
+   "tie": 0
+  },
+  "control_R0": {
+   "rows": 26,
+   "usable": 26,
+   "honest_1e-7": 21,
+   "honest_1e-8": 21,
+   "quad_limit_1e-7": 0,
+   "quad_limit_1e-8": 0,
+   "nearer_1e-7": 0,
+   "nearer_1e-8": 0,
+   "tie": 26
+  },
+  "control_group": {
+   "rows": 23,
+   "usable": 23,
+   "honest_1e-7": 14,
+   "honest_1e-8": 14,
+   "quad_limit_1e-7": 0,
+   "quad_limit_1e-8": 0,
+   "nearer_1e-7": 0,
+   "nearer_1e-8": 0,
+   "tie": 23
+  }
+ },
+ "rows": [
+  {
+   "row": "0-33549",
+   "group": "mover_R0",
+   "s": "0x1.99b783f52805bp+38",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.acf5468fc3831p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.76b1de1b9dec0p-81",
+     "R1_err": "0x1.09efca9b854dep-113",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 32,
+     "R2_j_final": 10,
+     "R2_err": "0x1.0000000000000p-133",
+     "R1_minus_R2": 1.6048252953608964e-36,
+     "E_ref": 1.0003426279707226e-34,
+     "1e-7": {
+      "v": "-0x1.76b1de7bcec01p-81",
+      "e": "0x1.e7ac06e280000p-107",
+      "usable": true,
+      "err_over_e": 0.7889789838363469,
+      "honest": true,
+      "E_ref_over_e": 0.008520605812299294,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 2,
+      "quad_neval": 63
+     },
+     "1e-8": {
+      "v": "-0x1.76b1ddc50e2fap-81",
+      "e": "0x1.0fca15c72367cp-107",
+      "usable": true,
+      "err_over_e": 1.2739491647460224,
+      "honest": false,
+      "E_ref_over_e": 0.015288531440791231,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.2bd7635ed7bc8p-42",
+    "E_sum_scaled": 5.164901037587817e-21,
+    "err_over_E": 0.7889789807869444,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.2bd762cc99683p-42",
+    "E_sum_scaled": 2.8785031427808505e-21,
+    "err_over_E": 1.2739491714575815,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.2bd76311de40ep-42"
+  },
+  {
+   "row": "0-10639",
+   "group": "mover_R0",
+   "s": "0x1.d7771302585e4p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": false,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.a41d22ed9a3f3p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.1139284dc1d31p-81",
+     "R1_err": "0x1.b4fb39886eedap-109",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 48,
+     "R2_j_final": 12,
+     "R2_err": "0x1.0000000000000p-131",
+     "R1_minus_R2": 1.9655986451111152e-32,
+     "E_ref": 1.9655986451111152e-32,
+     "1e-7": {
+      "v": "-0x1.11392f5e08857p-81",
+      "e": "0x1.ca60c9a000000p-105",
+      "usable": true,
+      "err_over_e": 3.944944690381712,
+      "honest": false,
+      "E_ref_over_e": 0.44530801939272135,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 8,
+      "quad_neval": 315
+     },
+     "1e-8": {
+      "v": "-0x1.1139285c9c76cp-81",
+      "e": "0x1.799704641ce9dp-107",
+      "usable": false,
+      "err_over_e": 0.15735653681463857,
+      "honest": true,
+      "E_ref_over_e": 2.1623399099441465,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 15,
+      "quad_neval": 609
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.f72f4c04c5aa1p-44",
+    "E_sum_scaled": 1.1172587974897669e-20,
+    "err_over_E": 3.944944690378665,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.f72f3f1de5acap-44",
+    "E_sum_scaled": 2.300860747985328e-21,
+    "err_over_E": 0.15735653545898215,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.f72f3f028a80cp-44"
+  },
+  {
+   "row": "1-20597",
+   "group": "mover_R0",
+   "s": "0x1.659dce05463c5p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.9fb1111c85a4ap+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.1bb6d6d58fdefp-79",
+     "R1_err": "0x1.f9c5e1a93bddcp-106",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 26,
+     "R2_j_final": 11,
+     "R2_err": "0x1.0000000000000p-131",
+     "R1_minus_R2": 1.2700996055444037e-34,
+     "E_ref": 2.4352082919397193e-32,
+     "1e-7": {
+      "v": "-0x1.1bb6d72ac8f8ap-79",
+      "e": "0x1.55839cba24000p-105",
+      "usable": true,
+      "err_over_e": 0.9981789409082683,
+      "honest": true,
+      "E_ref_over_e": 0.740486204574186,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 4,
+      "quad_neval": 147
+     },
+     "1e-8": {
+      "v": "-0x1.1bb6d6bc7cff2p-79",
+      "e": "0x1.d6f9992aba89cp-107",
+      "usable": true,
+      "err_over_e": 0.8518066720160342,
+      "honest": true,
+      "E_ref_over_e": 2.147769973613777,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.8c54dd83990d7p-42",
+    "E_sum_scaled": 6.3140275626411386e-21,
+    "err_over_E": 0.9981789411554458,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.8c54dce9851d2p-42",
+    "E_sum_scaled": 2.1768859621266404e-21,
+    "err_over_E": 0.8518066786598716,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.8c54dd0c8be40p-42"
+  },
+  {
+   "row": "1-20499",
+   "group": "mover_R0",
+   "s": "0x1.0f427e011f860p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.9b44ff4b71112p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.59ab45f81d758p-79",
+     "R1_err": "0x1.303d2abfc2117p-111",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 37,
+     "R2_j_final": 11,
+     "R2_err": "0x1.0000000000000p-130",
+     "R1_minus_R2": 2.1705576656330465e-34,
+     "E_ref": 4.577678690391382e-34,
+     "1e-7": {
+      "v": "-0x1.59ab46f13c88ap-79",
+      "e": "0x1.89d0e9ad6b780p-105",
+      "usable": true,
+      "err_over_e": 2.5303323791321852,
+      "honest": false,
+      "E_ref_over_e": 0.012070948220564488,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "1e-8": {
+      "v": "-0x1.59ab460627787p-79",
+      "e": "0x1.138b29904f722p-106",
+      "usable": true,
+      "err_over_e": 0.4076046671896986,
+      "honest": true,
+      "E_ref_over_e": 0.034504399925097885,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 11,
+      "quad_neval": 441
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.6e4618657a6cfp-42",
+    "E_sum_scaled": 5.522797591164044e-21,
+    "err_over_E": 2.5303323810870957,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.6e46176c6211ap-42",
+    "E_sum_scaled": 1.9320841371047357e-21,
+    "err_over_E": 0.4076046570735094,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.6e46175d81d31p-42"
+  },
+  {
+   "row": "1-20472",
+   "group": "mover_R0",
+   "s": "0x1.9b833dfa53fd1p+36",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.96d8ed7a5c86fp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.7861d8a74c789p-80",
+     "R1_err": "0x1.4eaddad151c61p-106",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 49,
+     "R2_j_final": 11,
+     "R2_err": "0x1.0000000000000p-131",
+     "R1_minus_R2": 1.3560355894292056e-34,
+     "E_ref": 1.611421348108678e-32,
+     "1e-7": {
+      "v": "-0x1.7861d9ea34d94p-80",
+      "e": "0x1.0ddfe2153ec00p-103",
+      "usable": true,
+      "err_over_e": 0.5982552506494814,
+      "honest": true,
+      "E_ref_over_e": 0.15501606589061126,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "1e-8": {
+      "v": "-0x1.7861dc07b221cp-80",
+      "e": "0x1.ee231ebb6acd0p-107",
+      "usable": true,
+      "err_over_e": 13.994447443175938,
+      "honest": false,
+      "E_ref_over_e": 1.3546000118333192,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "nearer": "1e-7"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.2e83070670d4ap-43",
+    "E_sum_scaled": 1.1483003202509067e-20,
+    "err_over_E": 0.5982552509166158,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.2e8308b9a7b37p-43",
+    "E_sum_scaled": 1.3140779311326902e-21,
+    "err_over_E": 13.994447449145529,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-7",
+   "T_ref_scaled": "-0x1.2e830602e8857p-43"
+  },
+  {
+   "row": "0-10592",
+   "group": "mover_R0",
+   "s": "0x1.d988160c90cb1p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8e00c9d8339b4p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.c233e67f00f52p-77",
+     "R1_err": "0x1.5ac09a7735a36p-106",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 57,
+     "R2_j_final": 13,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 2.108609113344712e-33,
+     "E_ref": 1.6695518688852674e-32,
+     "1e-7": {
+      "v": "-0x1.c233e40b751d7p-77",
+      "e": "0x1.2bade473143b4p-100",
+      "usable": true,
+      "err_over_e": 1.0470298227923809,
+      "honest": false,
+      "E_ref_over_e": 0.018079347395887777,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 14,
+      "quad_neval": 567
+     },
+     "1e-8": {
+      "v": "-0x1.c233e6762a52dp-77",
+      "e": "0x1.14d5ed22fa1f1p-103",
+      "usable": true,
+      "err_over_e": 0.12770630087281984,
+      "honest": true,
+      "E_ref_over_e": 0.15656959163995599,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 28,
+      "quad_neval": 1155
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.a06099587011dp-41",
+    "E_sum_scaled": 5.86916072423701e-20,
+    "err_over_E": 1.047029822133161,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.a0609b94a8ec6p-41",
+    "E_sum_scaled": 6.77721609568931e-21,
+    "err_over_E": 0.12770630106389821,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.a0609b9cd58ebp-41"
+  },
+  {
+   "row": "1-20489",
+   "group": "mover_R0",
+   "s": "0x1.38242505233dcp+36",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.926cdba948090p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.1f11ff344cff5p-78",
+     "R1_err": "0x1.da1fd950711fap-113",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 64,
+     "R2_j_final": 11,
+     "R2_err": "0x1.0000000000000p-130",
+     "R1_minus_R2": 1.2201410956344565e-34,
+     "E_ref": 1.783457808613051e-34,
+     "1e-7": {
+      "v": "-0x1.1f11fde8e29bep-78",
+      "e": "0x1.127c5b53c0000p-104",
+      "usable": true,
+      "err_over_e": 4.829621317806081,
+      "honest": false,
+      "E_ref_over_e": 0.0033736693986684213,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 4,
+      "quad_neval": 147
+     },
+     "1e-8": {
+      "v": "-0x1.1f11ff62f128ep-78",
+      "e": "0x1.749455f3bb348p-107",
+      "usable": true,
+      "err_over_e": 4.005911620114234,
+      "honest": false,
+      "E_ref_over_e": 0.01988352865283241,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.5e06757ee57f3p-42",
+    "E_sum_scaled": 4.429465036646807e-21,
+    "err_over_E": 4.829621313193142,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.5e06774bdc9bcp-42",
+    "E_sum_scaled": 7.515542591821758e-22,
+    "err_over_E": 4.005911649323776,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.5e067712fdf34p-42"
+  },
+  {
+   "row": "1-20500",
+   "group": "mover_R0",
+   "s": "0x1.38242505233dcp+36",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.926cdba948090p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.3e78a62595b83p-79",
+     "R1_err": "0x1.f0af1c5d5de50p-114",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 42,
+     "R2_j_final": 11,
+     "R2_err": "0x1.0000000000000p-131",
+     "R1_minus_R2": 1.3052740699408529e-33,
+     "E_ref": 1.3052740699408529e-33,
+     "1e-7": {
+      "v": "-0x1.3e78a67a46729p-79",
+      "e": "0x1.b1ef31d426e60p-106",
+      "usable": true,
+      "err_over_e": 1.5613484954361951,
+      "honest": false,
+      "E_ref_over_e": 0.06247369344438062,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "1e-8": {
+      "v": "-0x1.3e78a62f688b2p-79",
+      "e": "0x1.7eb1c1d84970cp-108",
+      "usable": true,
+      "err_over_e": 0.8214205024296983,
+      "honest": true,
+      "E_ref_over_e": 0.28335386517780287,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 9,
+      "quad_neval": 357
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.845001ea434fcp-43",
+    "E_sum_scaled": 1.750634522684896e-21,
+    "err_over_E": 1.5613484913417401,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.8450018efa4bbp-43",
+    "E_sum_scaled": 3.859788693361837e-22,
+    "err_over_E": 0.8214205190959188,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.84500182fff78p-43"
+  },
+  {
+   "row": "2-21469",
+   "group": "mover_R0",
+   "s": "0x1.659dce05463c5p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.9fb1111c85a4ap+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.fec8bd28cdeedp-82",
+     "R1_err": "0x1.2509895427dc7p-113",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 38,
+     "R2_j_final": 12,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 8.059795383512246e-35,
+     "E_ref": 1.102283628728165e-34,
+     "1e-7": {
+      "v": "0x1.fec8bd4ccfcb4p-82",
+      "e": "0x1.fff12d1777d88p-107",
+      "usable": true,
+      "err_over_e": 0.14066930717603066,
+      "honest": true,
+      "E_ref_over_e": 0.008943798740439915,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "1e-8": {
+      "v": "0x1.fec8bb760da32p-82",
+      "e": "0x1.e2565d3728cb4p-109",
+      "usable": true,
+      "err_over_e": 7.210739885961459,
+      "honest": false,
+      "E_ref_over_e": 0.03797099241495912,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "nearer": "1e-7"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.64c4661422225p-44",
+    "E_sum_scaled": 2.366239342063126e-21,
+    "err_over_E": 0.14066930783630702,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.64c464cb52a96p-44",
+    "E_sum_scaled": 5.573509434740526e-22,
+    "err_over_E": 7.210739882332075,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-7",
+   "T_ref_scaled": "0x1.64c465fafbbd1p-44"
+  },
+  {
+   "row": "2-33440",
+   "group": "mover_R0",
+   "s": "0x1.659dce05463c5p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.9fb1111c85a4ap+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.f3e364c69e2c4p-82",
+     "R1_err": "0x1.e66c6a8570020p-116",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 45,
+     "R2_j_final": 12,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 8.485080974445095e-35,
+     "E_ref": 8.485080974445095e-35,
+     "1e-7": {
+      "v": "0x1.f3e364e86cda0p-82",
+      "e": "0x1.cd624edcafcd8p-107",
+      "usable": true,
+      "err_over_e": 0.14654750729968927,
+      "honest": true,
+      "E_ref_over_e": 0.007639113237655078,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "1e-8": {
+      "v": "0x1.f3e3631d2a1fcp-82",
+      "e": "0x1.c60bc297c22e0p-109",
+      "usable": true,
+      "err_over_e": 7.496216221792254,
+      "honest": false,
+      "E_ref_over_e": 0.031050292034876952,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "nearer": "1e-7"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.5d28203c25106p-44",
+    "E_sum_scaled": 2.132555658630512e-21,
+    "err_over_E": 0.14654750897743968,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.5d281efb5d7ccp-44",
+    "E_sum_scaled": 5.246596116900304e-22,
+    "err_over_E": 7.496216214498733,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-7",
+   "T_ref_scaled": "0x1.5d2820248808cp-44"
+  },
+  {
+   "row": "1-10800",
+   "group": "mover_R0",
+   "s": "0x1.d988160c90cb1p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8e00c9d8339b4p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.b0247b042b2b4p-77",
+     "R1_err": "0x1.ff62c4a8f5820p-114",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 47,
+     "R2_j_final": 12,
+     "R2_err": "0x1.8000000000000p-128",
+     "R1_minus_R2": 1.8777243904279524e-33,
+     "E_ref": 1.8777243904279524e-33,
+     "1e-7": {
+      "v": "0x1.b02478cf71a55p-77",
+      "e": "0x1.1587e5dd80000p-101",
+      "usable": true,
+      "err_over_e": 2.034817741888889,
+      "honest": false,
+      "E_ref_over_e": 0.00439126966016831,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 4,
+      "quad_neval": 147
+     },
+     "1e-8": {
+      "v": "0x1.b0247b53d911bp-77",
+      "e": "0x1.f2e170063d7b0p-104",
+      "usable": true,
+      "err_over_e": 1.277729299629987,
+      "honest": false,
+      "E_ref_over_e": 0.01954315751828506,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.8fac8de7e7d8dp-41",
+    "E_sum_scaled": 2.7176941324753916e-20,
+    "err_over_E": 2.034817741193514,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.8fac903be4abap-41",
+    "E_sum_scaled": 6.106550478545118e-21,
+    "err_over_E": 1.2777292947322767,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.8fac8ff23356ap-41"
+  },
+  {
+   "row": "1-20513",
+   "group": "mover_R0",
+   "s": "0x1.d988160c90cb1p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8e00c9d8339b4p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.642d12f9df018p-77",
+     "R1_err": "0x1.c3985b6364848p-114",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 60,
+     "R2_j_final": 12,
+     "R2_err": "0x1.0000000000000p-129",
+     "R1_minus_R2": 1.767789220003175e-33,
+     "E_ref": 1.767789220003175e-33,
+     "1e-7": {
+      "v": "0x1.642d1221b5dd4p-77",
+      "e": "0x1.2accad4027de0p-102",
+      "usable": true,
+      "err_over_e": 1.4468611622796068,
+      "honest": false,
+      "E_ref_over_e": 0.007679803549174428,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "1e-8": {
+      "v": "0x1.642d1320bec45p-77",
+      "e": "0x1.248ba6d06f31cp-104",
+      "usable": true,
+      "err_over_e": 1.0630569118272315,
+      "honest": false,
+      "E_ref_over_e": 0.03137592603594844,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.496a4e8fa3070p-41",
+    "E_sum_scaled": 1.462982754737534e-20,
+    "err_over_E": 1.446861164047804,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.496a4f7b8289dp-41",
+    "E_sum_scaled": 3.580904716355305e-21,
+    "err_over_E": 1.0630569058388935,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.496a4f578e7d4p-41"
+  },
+  {
+   "row": "1-10791",
+   "group": "mover_R0",
+   "s": "0x1.d988160c90cb1p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8e00c9d8339b4p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.b0671b8c0b0d9p-82",
+     "R1_err": "0x1.7195dd1ed7e11p-116",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 74,
+     "R2_j_final": 12,
+     "R2_err": "0x1.0000000000000p-128",
+     "R1_minus_R2": 1.543218508871514e-33,
+     "E_ref": 1.543218508871514e-33,
+     "1e-7": {
+      "v": "0x1.b067006520f4ep-82",
+      "e": "0x1.2aeef4404fb00p-105",
+      "usable": true,
+      "err_over_e": 11.626191824932256,
+      "honest": false,
+      "E_ref_over_e": 0.05360958813951463,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "1e-8": {
+      "v": "0x1.b0671b720c8d1p-82",
+      "e": "0x1.ff7b2ce0bc19dp-108",
+      "usable": true,
+      "err_over_e": 0.203285286856776,
+      "honest": true,
+      "E_ref_over_e": 0.25065552653316314,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 11,
+      "quad_neval": 441
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.8fea15d89185dp-46",
+    "E_sum_scaled": 1.829547920010736e-21,
+    "err_over_E": 11.626191824418175,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.8fea2edd31c4bp-46",
+    "E_sum_scaled": 3.9129921382485255e-22,
+    "err_over_E": 0.2032852868947445,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.8fea2ef53c4b2p-46"
+  },
+  {
+   "row": "2-33322",
+   "group": "mover_R0",
+   "s": "0x1.0f427e011f860p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.9b44ff4b71112p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.0f5e01741ce1ep-82",
+     "R1_err": "0x1.866af5167fe95p-112",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 34,
+     "R2_j_final": 12,
+     "R2_err": "0x1.6000000000000p-131",
+     "R1_minus_R2": 5.454172105783005e-34,
+     "E_ref": 5.454172105783005e-34,
+     "1e-7": {
+      "v": "-0x1.0f5e105ec2799p-82",
+      "e": "0x1.abd40dabbf000p-107",
+      "usable": true,
+      "err_over_e": 17.85130411384958,
+      "honest": false,
+      "E_ref_over_e": 0.05295522239472559,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "1e-8": {
+      "v": "-0x1.0f5e01d7793dfp-82",
+      "e": "0x1.130aaf6610d92p-107",
+      "usable": true,
+      "err_over_e": 0.722514191263339,
+      "honest": true,
+      "E_ref_over_e": 0.08237202340835287,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 10,
+      "quad_neval": 399
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.1f8b0f260523fp-45",
+    "E_sum_scaled": 1.4999447054282086e-21,
+    "err_over_E": 17.851304112249448,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.1f8affc108965p-45",
+    "E_sum_scaled": 9.642825581930215e-22,
+    "err_over_E": 0.7225141912731017,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.1f8aff57c0022p-45"
+  },
+  {
+   "row": "0-33599",
+   "group": "mover_R0",
+   "s": "0x1.c5341aab71e93p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": false,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8235efaaa8472p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.20e5925bfa85bp-78",
+     "R1_err": "0x1.d20e2c6fb0056p-105",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 43,
+     "R2_j_final": 13,
+     "R2_err": "0x1.1000000000000p-125",
+     "R1_minus_R2": 5.19517662932778e-32,
+     "E_ref": 5.19517662932778e-32,
+     "1e-7": {
+      "v": "-0x1.20e5bb25c3a81p-78",
+      "e": "0x1.88541adeac8c0p-102",
+      "usable": true,
+      "err_over_e": 26.614902433100774,
+      "honest": false,
+      "E_ref_over_e": 0.17188973580476924,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 9,
+      "quad_neval": 357
+     },
+     "1e-8": {
+      "v": "-0x1.20e592c4a1a26p-78",
+      "e": "0x1.5e6f3c823fbe0p-105",
+      "usable": false,
+      "err_over_e": 2.38909756653521,
+      "honest": false,
+      "E_ref_over_e": 1.5395115481077142,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 30,
+      "quad_neval": 1239
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.ff7150eca5e69p-44",
+    "E_sum_scaled": 9.192286390804878e-21,
+    "err_over_E": 26.614902433665936,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.ff7109708cc2ap-44",
+    "E_sum_scaled": 1.0263383091210662e-21,
+    "err_over_E": 2.3890975607574356,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.ff7108b747c01p-44"
+  },
+  {
+   "row": "1-20618",
+   "group": "mover_R0",
+   "s": "0x1.672f125671710p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8994b8071f42bp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.af6e52030cf52p-78",
+     "R1_err": "0x1.dd837730b6eecp-119",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 126,
+     "R2_j_final": 12,
+     "R2_err": "0x1.0000000000000p-128",
+     "R1_minus_R2": 1.5799158353830029e-34,
+     "E_ref": 1.5799158353830029e-34,
+     "1e-7": {
+      "v": "0x1.af6e5d878ae91p-78",
+      "e": "0x1.97c502ef7fc3cp-102",
+      "usable": true,
+      "err_over_e": 7.230779775318797,
+      "honest": false,
+      "E_ref_over_e": 0.0005029428696236791,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "1e-8": {
+      "v": "0x1.af6e51967ce5fp-78",
+      "e": "0x1.b652bbca38bd2p-105",
+      "usable": true,
+      "err_over_e": 1.9814189566951843,
+      "honest": false,
+      "E_ref_over_e": 0.0037430792810150305,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 14,
+      "quad_neval": 567
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.2ea98ca9d8424p-42",
+    "E_sum_scaled": 1.5144049108191372e-20,
+    "err_over_E": 7.230779776930711,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.2ea9844939e0cp-42",
+    "E_sum_scaled": 2.0348464310727222e-21,
+    "err_over_E": 1.9814189573331162,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.2ea9849562de8p-42"
+  },
+  {
+   "row": "1-10828",
+   "group": "mover_R0",
+   "s": "0x1.672f125671710p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8994b8071f42bp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.2680f6b44e8c8p-77",
+     "R1_err": "0x1.403931b681b5cp-118",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 122,
+     "R2_j_final": 12,
+     "R2_err": "0x1.4000000000000p-127",
+     "R1_minus_R2": 1.5778807607881418e-34,
+     "E_ref": 1.5778807607881418e-34,
+     "1e-7": {
+      "v": "-0x1.2680ee63a9c04p-77",
+      "e": "0x1.36807f84e0000p-102",
+      "usable": true,
+      "err_over_e": 13.710984877843698,
+      "honest": false,
+      "E_ref_over_e": 0.0006596436373884,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "1e-8": {
+      "v": "-0x1.2680f6910ceb0p-77",
+      "e": "0x1.38f552b68a523p-104",
+      "usable": true,
+      "err_over_e": 0.9012413805541003,
+      "honest": true,
+      "E_ref_over_e": 0.002617864901313005,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 11,
+      "quad_neval": 441
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.9d34f51209eccp-42",
+    "E_sum_scaled": 1.1531651676438188e-20,
+    "err_over_E": 13.710984878828684,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.9d35008b30e8ep-42",
+    "E_sum_scaled": 2.905719333769479e-21,
+    "err_over_E": 0.9012413800566254,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.9d3500bca86dfp-42"
+  },
+  {
+   "row": "1-10974",
+   "group": "mover_R0",
+   "s": "0x1.275221b1c5403p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8672d613063f2p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.9dcf73830cea3p-78",
+     "R1_err": "0x1.23874124a96fbp-105",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 30,
+     "R2_j_final": 13,
+     "R2_err": "0x1.0000000000000p-130",
+     "R1_minus_R2": 2.908136142799082e-32,
+     "E_ref": 2.908136142799082e-32,
+     "1e-7": {
+      "v": "-0x1.9dcf78475c1e6p-78",
+      "e": "0x1.eaaef852b7eb4p-102",
+      "usable": true,
+      "err_over_e": 2.4869583921973866,
+      "honest": false,
+      "E_ref_over_e": 0.07693302749241564,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 9,
+      "quad_neval": 357
+     },
+     "1e-8": {
+      "v": "-0x1.9dcf738866efep-78",
+      "e": "0x1.b61b8aef128bep-105",
+      "usable": true,
+      "err_over_e": 0.09772301456977574,
+      "honest": true,
+      "E_ref_over_e": 0.6893241088480098,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 18,
+      "quad_neval": 735
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.dd5ed685dbce4p-43",
+    "E_sum_scaled": 1.4983244585605013e-20,
+    "err_over_E": 2.4869583913989066,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.dd5ed10c497b4p-43",
+    "E_sum_scaled": 1.672226972528681e-21,
+    "err_over_E": 0.09772301466711439,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.dd5ed1061d072p-43"
+  },
+  {
+   "row": "0-33555",
+   "group": "mover_R0",
+   "s": "0x1.9027ae217021ap+33",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.7520e5a02342fp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.027bd179a398cp-75",
+     "R1_err": "0x1.a849d29c31f8ap-102",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 39,
+     "R2_j_final": 13,
+     "R2_err": "0x1.0000000000000p-123",
+     "R1_minus_R2": 1.9488800022191025e-31,
+     "E_ref": 3.2685987066262544e-31,
+     "1e-7": {
+      "v": "-0x1.027bdb32d5fbbp-75",
+      "e": "0x1.84677c5c6a716p-99",
+      "usable": true,
+      "err_over_e": 6.4087786825544955,
+      "honest": false,
+      "E_ref_over_e": 0.1365485764370276,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 11,
+      "quad_neval": 441
+     },
+     "1e-8": {
+      "v": "-0x1.027bd158caa68p-75",
+      "e": "0x1.4f5d974116604p-102",
+      "usable": true,
+      "err_over_e": 0.783561522083508,
+      "honest": true,
+      "E_ref_over_e": 1.2651517733508613,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 26,
+      "quad_neval": 1071
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.9409972fc543dp-42",
+    "E_sum_scaled": 3.214049550745838e-20,
+    "err_over_E": 6.408778682676689,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.940987c98ca38p-42",
+    "E_sum_scaled": 3.46894262014128e-21,
+    "err_over_E": 0.7835615190384232,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.940987fce4b56p-42"
+  },
+  {
+   "row": "1-10797",
+   "group": "mover_R0",
+   "s": "0x1.04c0b9c4d2fb7p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.795dcc088090cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.5b9cea602a53cp-79",
+     "R1_err": "0x1.983c525ccaabap-103",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 64,
+     "R2_j_final": 14,
+     "R2_err": "0x1.8000000000000p-126",
+     "R1_minus_R2": 5.8387208481526116e-34,
+     "E_ref": 1.5724664551121796e-31,
+     "1e-7": {
+      "v": "0x1.5b9ce63e6bd18p-79",
+      "e": "0x1.0475c9b7d03ffp-102",
+      "usable": true,
+      "err_over_e": 2.030530084076562,
+      "honest": false,
+      "E_ref_over_e": 0.7836816796433234,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 50,
+      "quad_neval": 2079
+     },
+     "1e-8": {
+      "v": "0x1.5b9cea4c409dbp-79",
+      "e": "0x1.676ead1ac056ap-105",
+      "usable": true,
+      "err_over_e": 0.22160426543893033,
+      "honest": true,
+      "E_ref_over_e": 4.543115340132203,
+      "quad_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+      "quad_limit_reached": false,
+      "quad_last": 77,
+      "quad_neval": 3213
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.62110bc3b9512p-45",
+    "E_sum_scaled": 3.5111600046150034e-21,
+    "err_over_E": 2.0305300848201493,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.62110fe4d2c14p-45",
+    "E_sum_scaled": 6.056706827595256e-22,
+    "err_over_E": 0.22160426362858532,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.62110ff91b1bep-45"
+  },
+  {
+   "row": "1-10896",
+   "group": "mover_R0",
+   "s": "0x1.04c0b9c4d2fb7p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.795dcc088090cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.4f97f656b11d1p-79",
+     "R1_err": "0x1.7ec1b0865a701p-106",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 98,
+     "R2_j_final": 14,
+     "R2_err": "0x1.5000000000000p-126",
+     "R1_minus_R2": 1.2505860319787691e-33,
+     "E_ref": 1.8429059924405067e-32,
+     "1e-7": {
+      "v": "-0x1.4f980236b9940p-79",
+      "e": "0x1.066c4bc4b7337p-102",
+      "usable": true,
+      "err_over_e": 5.792237540473171,
+      "honest": false,
+      "E_ref_over_e": 0.09115925299850246,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 45,
+      "quad_neval": 1869
+     },
+     "1e-8": {
+      "v": "-0x1.4f97f6843254cp-79",
+      "e": "0x1.a634fe0d43e62p-106",
+      "usable": true,
+      "err_over_e": 0.8622264587685136,
+      "honest": true,
+      "E_ref_over_e": 0.9065614696681444,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 79,
+      "quad_neval": 3297
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.55d307c81c151p-45",
+    "E_sum_scaled": 3.537621380711259e-21,
+    "err_over_E": 5.792237540954171,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.55d2fbddfc566p-45",
+    "E_sum_scaled": 3.5572537908016177e-22,
+    "err_over_E": 0.8622264618895957,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.55d2fbafa2d7ep-45"
+  },
+  {
+   "row": "3-629",
+   "group": "mover_R0",
+   "s": "0x1.99b783f52805bp+38",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.acf5468fc3831p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.86112f42bdc64p-81",
+     "R1_err": "0x1.161d63a36eb38p-111",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 25,
+     "R2_j_final": 10,
+     "R2_err": "0x1.0000000000000p-133",
+     "R1_minus_R2": 9.050066722133481e-35,
+     "E_ref": 4.1846064406312885e-34,
+     "1e-7": {
+      "v": "-0x1.86112fc2d1622p-81",
+      "e": "0x1.c3b80b8330000p-107",
+      "usable": true,
+      "err_over_e": 1.1341264661417045,
+      "honest": false,
+      "E_ref_over_e": 0.03848006827494634,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 2,
+      "quad_neval": 63
+     },
+     "1e-8": {
+      "v": "-0x1.86112efe3c79bp-81",
+      "e": "0x1.6f329e2ba42c5p-107",
+      "usable": true,
+      "err_over_e": 0.7462472630118913,
+      "honest": true,
+      "E_ref_over_e": 0.04733737131366072,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.38248a53ddd42p-42",
+    "E_sum_scaled": 4.784124664321e-21,
+    "err_over_E": 1.134126470484708,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.382489b68e6a9p-42",
+    "E_sum_scaled": 3.888966341183393e-21,
+    "err_over_E": 0.7462472570412726,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.382489ed60421p-42"
+  },
+  {
+   "row": "3-511",
+   "group": "mover_R0",
+   "s": "0x1.36c76e9cfeea3p+38",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.a88934beaedf1p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.be97168664bbcp-80",
+     "R1_err": "0x1.8da68ed78c711p-115",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 40,
+     "R2_j_final": 11,
+     "R2_err": "0x1.0000000000000p-132",
+     "R1_minus_R2": 2.8696522577288852e-33,
+     "E_ref": 2.8696522577288852e-33,
+     "1e-7": {
+      "v": "-0x1.be9716ee25197p-80",
+      "e": "0x1.b555488d20000p-106",
+      "usable": true,
+      "err_over_e": 0.9489464252574416,
+      "honest": true,
+      "E_ref_over_e": 0.13628133885302549,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 2,
+      "quad_neval": 63
+     },
+     "1e-8": {
+      "v": "-0x1.be97166c212d9p-80",
+      "e": "0x1.ab35036a2795ap-107",
+      "usable": true,
+      "err_over_e": 0.4918249604457328,
+      "honest": true,
+      "E_ref_over_e": 0.27902320880869086,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.0f136f1700553p-41",
+    "E_sum_scaled": 7.02658751830618e-21,
+    "err_over_E": 0.9489464234380449,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.0f136ec81550cp-41",
+    "E_sum_scaled": 3.431946606345879e-21,
+    "err_over_E": 0.4918249687452003,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.0f136ed80672dp-41"
+  },
+  {
+   "row": "3-808",
+   "group": "mover_R0",
+   "s": "0x1.d7771302585e4p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.a41d22ed9a3f3p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.18ddb8f5488c2p-81",
+     "R1_err": "0x1.1ed188a638e0bp-104",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 57,
+     "R2_j_final": 12,
+     "R2_err": "0x1.0000000000000p-131",
+     "R1_minus_R2": 4.830528730811106e-35,
+     "E_ref": 5.523923211005724e-32,
+     "1e-7": {
+      "v": "-0x1.18ddbf3f0b77fp-81",
+      "e": "0x1.ba51403000000p-105",
+      "usable": true,
+      "err_over_e": 3.639380822126151,
+      "honest": false,
+      "E_ref_over_e": 1.2968899737738493,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 8,
+      "quad_neval": 315
+     },
+     "1e-8": {
+      "v": "-0x1.18ddb8361f029p-81",
+      "e": "0x1.76bcd424531b6p-107",
+      "usable": true,
+      "err_over_e": 2.040491791068827,
+      "honest": false,
+      "E_ref_over_e": 6.123078808138229,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 15,
+      "quad_neval": 609
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.02a14f65f6246p-43",
+    "E_sum_scaled": 1.0781121866523346e-20,
+    "err_over_E": 3.639380821172108,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.02a148eb9dc8ap-43",
+    "E_sum_scaled": 2.2834801401126262e-21,
+    "err_over_E": 2.0404917872013053,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.02a1499ba4f3ep-43"
+  },
+  {
+   "row": "3-461",
+   "group": "mover_R0",
+   "s": "0x1.672f125671710p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8994b8071f42bp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.4798e1da88722p-73",
+     "R1_err": "0x1.8322c6c407649p-110",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 74,
+     "R2_j_final": 12,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 3.949755058310952e-33,
+     "E_ref": 3.949755058310952e-33,
+     "1e-7": {
+      "v": "-0x1.4798e27d90df3p-73",
+      "e": "0x1.ddd2b45060000p-98",
+      "usable": true,
+      "err_over_e": 0.6823986805504985,
+      "honest": true,
+      "E_ref_over_e": 0.0006706294106229368,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 4,
+      "quad_neval": 147
+     },
+     "1e-8": {
+      "v": "-0x1.4798e17bc0040p-73",
+      "e": "0x1.0716a792c86c4p-100",
+      "usable": true,
+      "err_over_e": 2.88216116987622,
+      "honest": false,
+      "E_ref_over_e": 0.004872006286045641,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.cba3a22709aa9p-38",
+    "E_sum_scaled": 2.8393196037971426e-19,
+    "err_over_E": 0.682398679463073,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.cba3a0bd4e5f6p-38",
+    "E_sum_scaled": 3.9083102949157194e-20,
+    "err_over_E": 2.882161177394531,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.cba3a1424adf7p-38"
+  },
+  {
+   "row": "3-814",
+   "group": "mover_R0",
+   "s": "0x1.04c0b9c4d2fb7p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": false,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.795dcc088090cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.a3f6ba0aee0ddp-72",
+     "R1_err": "0x1.7f84524565becp-98",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 46,
+     "R2_j_final": 14,
+     "R2_err": "0x1.0000000000000p-123",
+     "R1_minus_R2": 5.3582905999464694e-30,
+     "E_ref": 5.3582905999464694e-30,
+     "1e-7": {
+      "v": "-0x1.a3f6bc70c83bfp-72",
+      "e": "0x1.08c538f60ff9ep-95",
+      "usable": true,
+      "err_over_e": 1.1592161838412045,
+      "honest": false,
+      "E_ref_over_e": 0.2052326176864449,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 15,
+      "quad_neval": 609
+     },
+     "1e-8": {
+      "v": "-0x1.a3f6ba2cd4f6bp-72",
+      "e": "0x1.06a0cf7039b7ap-98",
+      "usable": false,
+      "err_over_e": 0.5163496589504716,
+      "honest": true,
+      "E_ref_over_e": 1.6552534586919458,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 34,
+      "quad_neval": 1407
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.abc2c1301125bp-38",
+    "E_sum_scaled": 4.56865963529542e-19,
+    "err_over_E": 1.1592161832904622,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.abc2bee159781p-38",
+    "E_sum_scaled": 5.664618740691475e-20,
+    "err_over_E": 0.5163496559613064,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.abc2bebed16dcp-38"
+  },
+  {
+   "row": "0-10677",
+   "group": "mover_group",
+   "s": "0x1.672f125671710p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.705ecef4077a0p-77",
+     "R1_err": "0x1.ca8a0857d6081p-101",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 41,
+     "R2_j_final": 14,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 1.3709136744907694e-32,
+     "E_ref": 7.064914850575645e-31,
+     "1e-7": {
+      "v": "-0x1.705ec8fec1f30p-77",
+      "e": "0x1.1e35354872116p-100",
+      "usable": true,
+      "err_over_e": 2.664622269530601,
+      "honest": false,
+      "E_ref_over_e": 0.8010597874300167,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 19,
+      "quad_neval": 777
+     },
+     "1e-8": {
+      "v": "-0x1.705ecef3f6642p-77",
+      "e": "0x1.bbbb00afcc17ep-104",
+      "usable": true,
+      "err_over_e": 0.0012032535808999413,
+      "honest": true,
+      "E_ref_over_e": 8.266985681996346,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 46,
+      "quad_neval": 1911
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.026c53d39afbap-41",
+    "E_sum_scaled": 4.2517597227801546e-20,
+    "err_over_E": 2.664622269559711,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.026c58019579ep-41",
+    "E_sum_scaled": 4.11989795404037e-21,
+    "err_over_E": 0.0012032579750428478,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.026c5801a1765p-41"
+  },
+  {
+   "row": "0-33610",
+   "group": "mover_group",
+   "s": "0x1.672f125671710p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.9d7b0833fb59fp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.656ad8b184942p-81",
+     "R1_err": "0x1.d8ba7f4619f18p-107",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 52,
+     "R2_j_final": 13,
+     "R2_err": "0x1.4000000000000p-131",
+     "R1_minus_R2": 1.0452128425527149e-34,
+     "E_ref": 1.1380524780847467e-32,
+     "1e-7": {
+      "v": "-0x1.656ae3cb3e448p-81",
+      "e": "0x1.e7a7ead83111cp-105",
+      "usable": true,
+      "err_over_e": 5.827316329113701,
+      "honest": false,
+      "E_ref_over_e": 0.24234735916467465,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 19,
+      "quad_neval": 777
+     },
+     "1e-8": {
+      "v": "-0x1.656ad87ccafb4p-81",
+      "e": "0x1.4152c1c2d153dp-107",
+      "usable": true,
+      "err_over_e": 0.6563482201820505,
+      "honest": true,
+      "E_ref_over_e": 1.4711928766626756,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 36,
+      "quad_neval": 1491
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.f57a9dac0af14p-46",
+    "E_sum_scaled": 2.263865962296123e-21,
+    "err_over_E": 5.827316328986264,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.f57a8dcef30f1p-46",
+    "E_sum_scaled": 3.7292318782145406e-22,
+    "err_over_E": 0.6563482163712256,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.f57a8e18ed064p-46"
+  },
+  {
+   "row": "0-33681",
+   "group": "mover_group",
+   "s": "0x1.275221b1c5403p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.16abe9a084fbap-78",
+     "R1_err": "0x1.fc952b88ad8afp-103",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 53,
+     "R2_j_final": 14,
+     "R2_err": "0x1.0000000000000p-129",
+     "R1_minus_R2": 1.3884571929928228e-34,
+     "E_ref": 1.9589892850158814e-31,
+     "1e-7": {
+      "v": "-0x1.16abe25212848p-78",
+      "e": "0x1.d07c0e7a38f74p-102",
+      "usable": true,
+      "err_over_e": 4.02693037978253,
+      "honest": false,
+      "E_ref_over_e": 0.5474699268877559,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 24,
+      "quad_neval": 987
+     },
+     "1e-8": {
+      "v": "-0x1.16abe99bf8653p-78",
+      "e": "0x1.754f99e4b2b80p-105",
+      "usable": true,
+      "err_over_e": 0.09748807190054785,
+      "honest": true,
+      "E_ref_over_e": 5.449427148663603,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 50,
+      "quad_neval": 2079
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.41797988bd5cdp-43",
+    "E_sum_scaled": 1.418324976992615e-20,
+    "err_over_E": 4.026930379944542,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.417981f13be3fp-43",
+    "E_sum_scaled": 1.4249025636532244e-21,
+    "err_over_E": 0.09748807697322133,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.417981f67b5afp-43"
+  },
+  {
+   "row": "0-10675",
+   "group": "mover_group",
+   "s": "0x1.275221b1c5403p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.9d7b0833fb59fp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.af7ba136d62a5p-82",
+     "R1_err": "0x1.9b1218d0c0164p-109",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 52,
+     "R2_j_final": 13,
+     "R2_err": "0x1.0000000000000p-132",
+     "R1_minus_R2": 1.2797804443718984e-34,
+     "E_ref": 2.4740417292260716e-33,
+     "1e-7": {
+      "v": "0x1.af7b9eafd6091p-82",
+      "e": "0x1.c3dce6f0f030bp-106",
+      "usable": true,
+      "err_over_e": 1.4318513623375533,
+      "honest": false,
+      "E_ref_over_e": 0.11371554628904686,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 20,
+      "quad_neval": 819
+     },
+     "1e-8": {
+      "v": "0x1.af7ba0d4e4ca5p-82",
+      "e": "0x1.56ac292018fdep-107",
+      "usable": true,
+      "err_over_e": 0.5716412631447005,
+      "honest": true,
+      "E_ref_over_e": 0.29990055236866714,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 26,
+      "quad_neval": 1071
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.f1c1e240045abp-47",
+    "E_sum_scaled": 8.623650295770576e-22,
+    "err_over_E": 1.431851362729473,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.f1c1e4b968826p-47",
+    "E_sum_scaled": 3.2698942921043677e-22,
+    "err_over_E": 0.5716412638245204,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.f1c1e52a65143p-47"
+  },
+  {
+   "row": "0-10723",
+   "group": "mover_group",
+   "s": "0x1.57c3bd57069d4p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.4787ec781c536p-77",
+     "R1_err": "0x1.6e78a3995a862p-107",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 80,
+     "R2_j_final": 14,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 1.9741531307617817e-33,
+     "E_ref": 8.82247433813463e-33,
+     "1e-7": {
+      "v": "0x1.4787e6aa676cep-77",
+      "e": "0x1.ce184fbaa0a84p-101",
+      "usable": true,
+      "err_over_e": 3.215154350597296,
+      "honest": false,
+      "E_ref_over_e": 0.012391637299851198,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 20,
+      "quad_neval": 819
+     },
+     "1e-8": {
+      "v": "0x1.4787ec825f3b4p-77",
+      "e": "0x1.86e609cd0283ep-104",
+      "usable": true,
+      "err_over_e": 0.21000537677435097,
+      "honest": true,
+      "E_ref_over_e": 0.11718872185306874,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 47,
+      "quad_neval": 1953
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.b7d184d1b1514p-43",
+    "E_sum_scaled": 1.6424900973413253e-20,
+    "err_over_E": 3.215154350017048,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.b7d18caa862afp-43",
+    "E_sum_scaled": 1.7367833041450667e-21,
+    "err_over_E": 0.21000537924431917,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.b7d18c9cbeadbp-43"
+  },
+  {
+   "row": "0-33564",
+   "group": "mover_group",
+   "s": "0x1.57c3bd57069d4p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.9d7b0833fb59fp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.d2c03f95b3d97p-82",
+     "R1_err": "0x1.53d5f1ec8c80dp-108",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 52,
+     "R2_j_final": 13,
+     "R2_err": "0x1.0000000000000p-131",
+     "R1_minus_R2": 1.1603846566394132e-34,
+     "E_ref": 4.09062371596408e-33,
+     "1e-7": {
+      "v": "0x1.d2c050d6e95f0p-82",
+      "e": "0x1.7ccd25e23e81ep-105",
+      "usable": true,
+      "err_over_e": 5.799886162763747,
+      "honest": false,
+      "E_ref_over_e": 0.11155281960291236,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 19,
+      "quad_neval": 777
+     },
+     "1e-8": {
+      "v": "0x1.d2c03f4abf56ep-82",
+      "e": "0x1.392b18e237820p-107",
+      "usable": true,
+      "err_over_e": 0.4786889709508937,
+      "honest": true,
+      "E_ref_over_e": 0.5425767393248996,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 34,
+      "quad_neval": 1407
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.3962470216bdbp-47",
+    "E_sum_scaled": 8.459603909539753e-22,
+    "err_over_E": 5.799886162401278,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.39623b39fb360p-47",
+    "E_sum_scaled": 1.739279627075736e-22,
+    "err_over_E": 0.4786889746464659,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.39623b6c4eab5p-47"
+  },
+  {
+   "row": "0-33641",
+   "group": "mover_group",
+   "s": "0x1.04c0b9c4d2fb7p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.9dad0ebaad1ccp-77",
+     "R1_err": "0x1.fb8df5159fc3ep-108",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 77,
+     "R2_j_final": 13,
+     "R2_err": "0x1.8000000000000p-128",
+     "R1_minus_R2": 3.207688984523858e-34,
+     "E_ref": 6.109465314323327e-33,
+     "1e-7": {
+      "v": "-0x1.9dad09b6b581dp-77",
+      "e": "0x1.22afea28c249fp-100",
+      "usable": true,
+      "err_over_e": 2.2085034271128365,
+      "honest": false,
+      "E_ref_over_e": 0.006820510412249185,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 17,
+      "quad_neval": 693
+     },
+     "1e-8": {
+      "v": "-0x1.9dad0ed6b91cdp-77",
+      "e": "0x1.09c469efd718fp-103",
+      "usable": true,
+      "err_over_e": 0.4221269077213128,
+      "honest": true,
+      "E_ref_over_e": 0.0596803379220369,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 39,
+      "quad_neval": 1617
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.a55b2bd4f2cebp-43",
+    "E_sum_scaled": 1.567455618051185e-20,
+    "err_over_E": 2.208503427240968,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.a55b310d5232ep-43",
+    "E_sum_scaled": 1.7913516806192557e-21,
+    "err_over_E": 0.4221269034381796,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.a55b30f0c0e58p-43"
+  },
+  {
+   "row": "0-10724",
+   "group": "mover_group",
+   "s": "0x1.4901dc6fbc12fp+33",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.a0172d4f54b2bp-79",
+     "R1_err": "0x1.42a2ae74af75dp-103",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 55,
+     "R2_j_final": 14,
+     "R2_err": "0x1.8000000000000p-130",
+     "R1_minus_R2": 4.099833728158295e-33,
+     "E_ref": 1.2427466428617492e-31,
+     "1e-7": {
+      "v": "0x1.a0172069b2dadp-79",
+      "e": "0x1.3837e49cc4f2ap-102",
+      "usable": true,
+      "err_over_e": 5.28737723062951,
+      "honest": false,
+      "E_ref_over_e": 0.5166824643450616,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 28,
+      "quad_neval": 1155
+     },
+     "1e-8": {
+      "v": "0x1.a0172d602de68p-79",
+      "e": "0x1.0f90058c0de30p-105",
+      "usable": true,
+      "err_over_e": 0.248170371013815,
+      "honest": true,
+      "E_ref_over_e": 4.752281687255565,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 52,
+      "quad_neval": 2163
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.0b605f84396b4p-45",
+    "E_sum_scaled": 2.6553040768722225e-21,
+    "err_over_E": 5.287377231759547,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.0b6067d8a78c4p-45",
+    "E_sum_scaled": 2.886927047491848e-22,
+    "err_over_E": 0.24817036446525056,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.0b6067cdd3eadp-45"
+  },
+  {
+   "row": "0-33646",
+   "group": "mover_group",
+   "s": "0x1.4901dc6fbc12fp+33",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.78a11e65a7f80p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.a131566ddab20p-75",
+     "R1_err": "0x1.0e7a6e94da7a4p-100",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 59,
+     "R2_j_final": 14,
+     "R2_err": "0x1.0000000000000p-124",
+     "R1_minus_R2": 1.9157513388034657e-32,
+     "E_ref": 8.334754570730816e-31,
+     "1e-7": {
+      "v": "0x1.a13159aa463c5p-75",
+      "e": "0x1.43e472bd281b3p-98",
+      "usable": true,
+      "err_over_e": 1.2788508485959735,
+      "honest": false,
+      "E_ref_over_e": 0.20877170170388396,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 27,
+      "quad_neval": 1113
+     },
+     "1e-8": {
+      "v": "0x1.a131566cefaafp-75",
+      "e": "0x1.166a5f504712ep-101",
+      "usable": true,
+      "err_over_e": 0.01319001937132438,
+      "honest": true,
+      "E_ref_over_e": 1.9429825814310657,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 55,
+      "quad_neval": 2289
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.0c15ba54d6f09p-41",
+    "E_sum_scaled": 4.4073401588586596e-20,
+    "err_over_E": 1.2788508491205723,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.0c15b83fe9cc6p-41",
+    "E_sum_scaled": 4.735646699802561e-21,
+    "err_over_E": 0.013190028273132157,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.0c15b84080d35p-41"
+  },
+  {
+   "row": "0-33625",
+   "group": "mover_group",
+   "s": "0x1.1f2b875036bfdp+32",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.888541e180e8ap-77",
+     "R1_err": "0x1.a553fc419b138p-106",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 64,
+     "R2_j_final": 13,
+     "R2_err": "0x1.8000000000000p-128",
+     "R1_minus_R2": 5.6182150056696435e-33,
+     "E_ref": 2.0286208558294147e-32,
+     "1e-7": {
+      "v": "0x1.88853d4e8fb45p-77",
+      "e": "0x1.ff883d3880e5cp-101",
+      "usable": true,
+      "err_over_e": 2.2890880393224164,
+      "honest": false,
+      "E_ref_over_e": 0.02573934256527183,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 18,
+      "quad_neval": 735
+     },
+     "1e-8": {
+      "v": "0x1.888541f474445p-77",
+      "e": "0x1.ddc111580d501p-104",
+      "usable": true,
+      "err_over_e": 0.3173283490898773,
+      "honest": true,
+      "E_ref_over_e": 0.22047325462567757,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 40,
+      "quad_neval": 1659
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.b8501d95a0371p-45",
+    "E_sum_scaled": 3.797191069850651e-21,
+    "err_over_E": 2.289088039797155,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.b85022cc65c6ep-45",
+    "E_sum_scaled": 4.433063860676274e-22,
+    "err_over_E": 0.31732835520744296,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.b85022b723ba3p-45"
+  },
+  {
+   "row": "0-33511",
+   "group": "mover_group",
+   "s": "0x1.1f2b875036bfdp+32",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.6692804ff16adp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.60736b9688857p-72",
+     "R1_err": "0x1.3e4e770cb2948p-98",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 70,
+     "R2_j_final": 15,
+     "R2_err": "0x1.0000000000000p-124",
+     "R1_minus_R2": 1.5120703569090508e-31,
+     "E_ref": 3.9234305769496045e-30,
+     "1e-7": {
+      "v": "0x1.6073723485986p-72",
+      "e": "0x1.05a5266a49ef8p-95",
+      "usable": true,
+      "err_over_e": 3.2371874295262875,
+      "honest": false,
+      "E_ref_over_e": 0.15206977068419786,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 32,
+      "quad_neval": 1323
+     },
+     "1e-8": {
+      "v": "0x1.60736bab4d757p-72",
+      "e": "0x1.b8c15188bef08p-99",
+      "usable": true,
+      "err_over_e": 0.376976415904176,
+      "honest": true,
+      "E_ref_over_e": 1.4443688464711864,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 64,
+      "quad_neval": 2667
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.8b5d5ab861461p-40",
+    "E_sum_scaled": 1.2430313904602428e-19,
+    "err_over_E": 3.2371874289502394,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.8b5d53636ed61p-40",
+    "E_sum_scaled": 1.3087204072725038e-20,
+    "err_over_E": 0.3769764121813279,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.8b5d534c2284fp-40"
+  },
+  {
+   "row": "3-622",
+   "group": "mover_group",
+   "s": "0x1.672f125671710p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.0f23aaae34ffap-75",
+     "R1_err": "0x1.230599a520ff7p-102",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 47,
+     "R2_j_final": 13,
+     "R2_err": "0x1.0000000000000p-126",
+     "R1_minus_R2": 7.804242176959511e-33,
+     "E_ref": 2.2419509794306866e-31,
+     "1e-7": {
+      "v": "-0x1.0f23a43f2f14ep-75",
+      "e": "0x1.2ce3c87a35180p-99",
+      "usable": true,
+      "err_over_e": 5.473842033907893,
+      "honest": false,
+      "E_ref_over_e": 0.12090053283914293,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "1e-8": {
+      "v": "-0x1.0f23aab9240f8p-75",
+      "e": "0x1.5eba92deec04ep-102",
+      "usable": true,
+      "err_over_e": 0.24939693283177042,
+      "honest": true,
+      "E_ref_over_e": 0.8297632607433439,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 37,
+      "quad_neval": 1533
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.7c6cd64bd24bfp-40",
+    "E_sum_scaled": 8.93973427886198e-20,
+    "err_over_E": 5.473842034433925,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.7c6cdf6209b22p-40",
+    "E_sum_scaled": 1.3025626571927425e-20,
+    "err_over_E": 0.24939692587550047,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.7c6cdf52b2703p-40"
+  },
+  {
+   "row": "3-763",
+   "group": "mover_group",
+   "s": "0x1.275221b1c5403p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.4f1ba256e1f26p-75",
+     "R1_err": "0x1.29903d183a246p-104",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 68,
+     "R2_j_final": 13,
+     "R2_err": "0x1.0000000000000p-125",
+     "R1_minus_R2": 1.2061865083222574e-32,
+     "E_ref": 5.730863244867486e-32,
+     "1e-7": {
+      "v": "-0x1.4f1b9ecf6a2dbp-75",
+      "e": "0x1.c3dd4db10af6ap-99",
+      "usable": true,
+      "err_over_e": 1.9994221973294755,
+      "honest": false,
+      "E_ref_over_e": 0.020578863667904214,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 18,
+      "quad_neval": 735
+     },
+     "1e-8": {
+      "v": "-0x1.4f1ba25f9dcc5p-75",
+      "e": "0x1.b115389d93c0ep-102",
+      "usable": true,
+      "err_over_e": 0.16133251736259013,
+      "honest": true,
+      "E_ref_over_e": 0.1717704829567077,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 39,
+      "quad_neval": 1617
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.829456f525908p-40",
+    "E_sum_scaled": 1.1038310678522398e-19,
+    "err_over_E": 1.999422196584968,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.82945b1175b4ep-40",
+    "E_sum_scaled": 1.3224384461591988e-20,
+    "err_over_E": 0.16133252044056087,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.82945b07626f6p-40"
+  },
+  {
+   "row": "3-777",
+   "group": "mover_group",
+   "s": "0x1.c5341aab71e93p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.99b9d226229c8p-75",
+     "R1_err": "0x1.1ab5ccd1a2bd7p-102",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 59,
+     "R2_j_final": 14,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 9.527223021677279e-33,
+     "E_ref": 2.177919824237523e-31,
+     "1e-7": {
+      "v": "-0x1.99b9cdb126f98p-75",
+      "e": "0x1.4b782f63a8b13p-98",
+      "usable": true,
+      "err_over_e": 1.7210980927605741,
+      "honest": false,
+      "E_ref_over_e": 0.053306220383489124,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 18,
+      "quad_neval": 735
+     },
+     "1e-8": {
+      "v": "-0x1.99b9d233cac2fp-75",
+      "e": "0x1.01cb18564ca51p-101",
+      "usable": true,
+      "err_over_e": 0.21190363574409884,
+      "honest": true,
+      "E_ref_over_e": 0.5483271143143584,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 43,
+      "quad_neval": 1785
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.6aac96b3c3220p-40",
+    "E_sum_scaled": 1.242616656090789e-19,
+    "err_over_E": 1.7210980931769129,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.6aac9ab1ce8c8p-40",
+    "E_sum_scaled": 1.2080233786103577e-20,
+    "err_over_E": 0.2119036304117864,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.6aac9aa5b7e2cp-40"
+  },
+  {
+   "row": "3-875",
+   "group": "mover_group",
+   "s": "0x1.57c3bd57069d4p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.ac6c878c16209p-75",
+     "R1_err": "0x1.909eb2d8f1315p-106",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 88,
+     "R2_j_final": 14,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 5.968331589958246e-33,
+     "E_ref": 1.9289147337401137e-32,
+     "1e-7": {
+      "v": "-0x1.ac6c828788b1ap-75",
+      "e": "0x1.4c0dea5136f50p-98",
+      "usable": true,
+      "err_over_e": 1.9342502941256339,
+      "honest": false,
+      "E_ref_over_e": 0.00471284751270744,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 19,
+      "quad_neval": 777
+     },
+     "1e-8": {
+      "v": "-0x1.ac6c87997fd85p-75",
+      "e": "0x1.197152155fc4cp-101",
+      "usable": true,
+      "err_over_e": 0.19063151424613795,
+      "honest": true,
+      "E_ref_over_e": 0.044482852906218305,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 44,
+      "quad_neval": 1827
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.1fa67b3462d9ap-40",
+    "E_sum_scaled": 9.442145568004902e-20,
+    "err_over_E": 1.934250293949617,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.1fa67e9bdc23bp-40",
+    "E_sum_scaled": 1.0003718140248344e-20,
+    "err_over_E": 0.1906315228563731,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.1fa67e92dab05p-40"
+  },
+  {
+   "row": "3-759",
+   "group": "mover_group",
+   "s": "0x1.04c0b9c4d2fb7p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.3064e5a0d3c18p-75",
+     "R1_err": "0x1.021315e456875p-104",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 77,
+     "R2_j_final": 14,
+     "R2_err": "0x1.0000000000000p-127",
+     "R1_minus_R2": 7.373582189120504e-33,
+     "E_ref": 4.970335091114182e-32,
+     "1e-7": {
+      "v": "-0x1.3064e1d6b9110p-75",
+      "e": "0x1.d8dae2218cb63p-99",
+      "usable": true,
+      "err_over_e": 2.0515892377879954,
+      "honest": false,
+      "E_ref_over_e": 0.01705560806874333,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 20,
+      "quad_neval": 819
+     },
+     "1e-8": {
+      "v": "-0x1.3064e5a7f717bp-75",
+      "e": "0x1.61644d2e22418p-102",
+      "usable": true,
+      "err_over_e": 0.16158912148657006,
+      "honest": true,
+      "E_ref_over_e": 0.18256970792753963,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 46,
+      "quad_neval": 1911
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.360b9dea644eep-41",
+    "E_sum_scaled": 5.099497545425617e-20,
+    "err_over_E": 2.0515892375688525,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.360ba1cdc7015p-41",
+    "E_sum_scaled": 4.763935510967549e-21,
+    "err_over_E": 0.1615891172930237,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.360ba1c681be2p-41"
+  },
+  {
+   "row": "3-860",
+   "group": "mover_group",
+   "s": "0x1.4901dc6fbc12fp+33",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.2e1eb7a9af5c0p-75",
+     "R1_err": "0x1.9ae1d81c3ee32p-101",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 54,
+     "R2_j_final": 13,
+     "R2_err": "0x1.8000000000000p-126",
+     "R1_minus_R2": 9.72721575305443e-35,
+     "E_ref": 6.330642719807098e-31,
+     "1e-7": {
+      "v": "0x1.2e1eb488a9e1bp-75",
+      "e": "0x1.734c82b1ccd9ap-99",
+      "usable": true,
+      "err_over_e": 2.1573494129663926,
+      "honest": false,
+      "E_ref_over_e": 0.2766519358601228,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 18,
+      "quad_neval": 735
+     },
+     "1e-8": {
+      "v": "0x1.2e1eb7b427eacp-75",
+      "e": "0x1.93c4c2307ed30p-102",
+      "usable": true,
+      "err_over_e": 0.20746394842698776,
+      "honest": true,
+      "E_ref_over_e": 2.0352361027881405,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 38,
+      "quad_neval": 1575
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.8447a84897465p-42",
+    "E_sum_scaled": 2.5262101545583045e-20,
+    "err_over_E": 2.1573494135026876,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.8447ac5b82264p-42",
+    "E_sum_scaled": 3.4339059173067625e-21,
+    "err_over_E": 0.20746395358216052,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.8447ac4e0d235p-42"
+  },
+  {
+   "row": "3-901",
+   "group": "mover_group",
+   "s": "0x1.f31e3f5530657p+32",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.7475bcd8fe767p-75",
+     "R1_err": "0x1.63de654e073bdp-104",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 76,
+     "R2_j_final": 14,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 3.556851949020356e-33,
+     "E_ref": 6.853782497115574e-32,
+     "1e-7": {
+      "v": "0x1.7475b8598d900p-75",
+      "e": "0x1.03d31ccf5ad9ep-98",
+      "usable": true,
+      "err_over_e": 2.215803964653299,
+      "honest": false,
+      "E_ref_over_e": 0.02140077463328156,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 20,
+      "quad_neval": 819
+     },
+     "1e-8": {
+      "v": "0x1.7475bce3ae46fp-75",
+      "e": "0x1.dd34a909b2f68p-102",
+      "usable": true,
+      "err_over_e": 0.17915586692986762,
+      "honest": true,
+      "E_ref_over_e": 0.1864336124190496,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 45,
+      "quad_neval": 1869
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.6b16bc2389a61p-42",
+    "E_sum_scaled": 2.6817857991598952e-20,
+    "err_over_E": 2.2158039655009407,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.6b16c0906d301p-42",
+    "E_sum_scaled": 3.0784305875892318e-21,
+    "err_over_E": 0.17915586978435788,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.6b16c0860234cp-42"
+  },
+  {
+   "row": "3-877",
+   "group": "mover_group",
+   "s": "0x1.7a978272de7f7p+32",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.2080f62809595p-75",
+     "R1_err": "0x1.4501bcb8f2132p-102",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 47,
+     "R2_j_final": 13,
+     "R2_err": "0x1.8000000000000p-126",
+     "R1_minus_R2": 9.540094684818783e-33,
+     "E_ref": 2.50376120457544e-31,
+     "1e-7": {
+      "v": "-0x1.2080f3292e512p-75",
+      "e": "0x1.ce8e44edc3537p-99",
+      "usable": true,
+      "err_over_e": 1.6578663468591153,
+      "honest": false,
+      "E_ref_over_e": 0.08782908694400801,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 16,
+      "quad_neval": 651
+     },
+     "1e-8": {
+      "v": "-0x1.2080f633d990dp-75",
+      "e": "0x1.6885fe13ab75ep-102",
+      "usable": true,
+      "err_over_e": 0.2621376941542631,
+      "honest": true,
+      "E_ref_over_e": 0.9014859467499056,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 38,
+      "quad_neval": 1575
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.aaa9261d2b54cp-43",
+    "E_sum_scaled": 1.810696559361263e-20,
+    "err_over_E": 1.6578663466863646,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.aaa92a9cb9089p-43",
+    "E_sum_scaled": 1.764107650426589e-21,
+    "err_over_E": 0.26213769163670253,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.aaa92a8b4098dp-43"
+  },
+  {
+   "row": "3-882",
+   "group": "mover_group",
+   "s": "0x1.b3a63690727c1p+31",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.2411461ab547fp-77",
+     "R1_err": "0x1.b51e8fe8a9ebbp-102",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 51,
+     "R2_j_final": 14,
+     "R2_err": "0x1.0000000000000p-129",
+     "R1_minus_R2": 7.724631822050072e-33,
+     "E_ref": 3.3674452388534923e-31,
+     "1e-7": {
+      "v": "0x1.241141389cf6ap-77",
+      "e": "0x1.ce06776d02bcbp-101",
+      "usable": true,
+      "err_over_e": 2.7056853802520813,
+      "honest": false,
+      "E_ref_over_e": 0.4730470619399679,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 23,
+      "quad_neval": 945
+     },
+     "1e-8": {
+      "v": "0x1.2411460a6a823p-77",
+      "e": "0x1.616b643853f2ep-104",
+      "usable": true,
+      "err_over_e": 0.36878734802952146,
+      "honest": true,
+      "E_ref_over_e": 4.947314858011662,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 48,
+      "quad_neval": 1995
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.f106f343ed80bp-46",
+    "E_sum_scaled": 2.601495527111057e-21,
+    "err_over_E": 2.7056853805860954,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.f106fb778ed72p-46",
+    "E_sum_scaled": 2.4874701753759954e-22,
+    "err_over_E": 0.36878734495153165,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.f106fb9348791p-46"
+  },
+  {
+   "row": "3-829",
+   "group": "mover_group",
+   "s": "0x1.4a7306dbfd9a6p+31",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.2003e8384ea90p-75",
+     "R1_err": "0x1.6a360f88c399dp-101",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 56,
+     "R2_j_final": 13,
+     "R2_err": "0x1.8000000000000p-126",
+     "R1_minus_R2": 6.65767674211096e-33,
+     "E_ref": 5.580746777807599e-31,
+     "1e-7": {
+      "v": "0x1.2003e538a6a67p-75",
+      "e": "0x1.cae5096c63a1fp-99",
+      "usable": true,
+      "err_over_e": 1.6728376484961422,
+      "honest": false,
+      "E_ref_over_e": 0.19732805490843414,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 16,
+      "quad_neval": 651
+     },
+     "1e-8": {
+      "v": "0x1.2003e841848f4p-75",
+      "e": "0x1.66aeedcb4390ep-102",
+      "usable": true,
+      "err_over_e": 0.20543012014541667,
+      "honest": true,
+      "E_ref_over_e": 2.0196711607608426,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 38,
+      "quad_neval": 1575
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.73c66ef2974b6p-44",
+    "E_sum_scaled": 7.839678437321954e-21,
+    "err_over_E": 1.6728376481333909,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.73c672dd626a0p-44",
+    "E_sum_scaled": 7.659605817025968e-22,
+    "err_over_E": 0.2054301274615524,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.73c672d17ecbbp-44"
+  },
+  {
+   "row": "3-852",
+   "group": "mover_group",
+   "s": "0x1.f54e49a2f93b5p+30",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.91159b1b7b4c5p-77",
+     "R1_err": "0x1.9673117dbdb98p-106",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 75,
+     "R2_j_final": 14,
+     "R2_err": "0x1.0000000000000p-128",
+     "R1_minus_R2": 6.26498816053939e-34,
+     "E_ref": 1.9569830882072345e-32,
+     "1e-7": {
+      "v": "-0x1.911594e136b4bp-77",
+      "e": "0x1.f7168ae63bdb8p-101",
+      "usable": true,
+      "err_over_e": 3.168963994740659,
+      "honest": false,
+      "E_ref_over_e": 0.02524716349606907,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 23,
+      "quad_neval": 945
+     },
+     "1e-8": {
+      "v": "-0x1.91159b0e311d7p-77",
+      "e": "0x1.d93be480a6f3fp-104",
+      "usable": true,
+      "err_over_e": 0.2246631308420205,
+      "honest": true,
+      "E_ref_over_e": 0.214719105099704,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 48,
+      "quad_neval": 1995
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.88b4f2274d22dp-46",
+    "E_sum_scaled": 1.6298105461415892e-21,
+    "err_over_E": 3.168963994845328,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.88b4f83341e7dp-46",
+    "E_sum_scaled": 1.9163685181599175e-22,
+    "err_over_E": 0.2246631387028278,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "-0x1.88b4f8404506fp-46"
+  },
+  {
+   "row": "3-983",
+   "group": "mover_group",
+   "s": "0x1.7c404fe79b80fp+30",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.8b0e134cd0b2cp+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.a05c66e20cbbep-76",
+     "R1_err": "0x1.ff9f8b9408aa6p-107",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 74,
+     "R2_j_final": 13,
+     "R2_err": "0x1.0000000000000p-127",
+     "R1_minus_R2": 4.2362377252857286e-33,
+     "E_ref": 1.2316881080869949e-32,
+     "1e-7": {
+      "v": "0x1.a05c5529e90b4p-76",
+      "e": "0x1.0a1192e875224p-100",
+      "usable": true,
+      "err_over_e": 17.048755837366603,
+      "honest": false,
+      "E_ref_over_e": 0.015022650979975587,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 10,
+      "quad_neval": 399
+     },
+     "1e-8": {
+      "v": "0x1.a05c594693ab9p-76",
+      "e": "0x1.db3441d3fd08ap-103",
+      "usable": true,
+      "err_over_e": 58.643815391773394,
+      "honest": false,
+      "E_ref_over_e": 0.06728992761095547,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 25,
+      "quad_neval": 1029
+     },
+     "nearer": "1e-8"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.3538d3ba5774bp-45",
+    "E_sum_scaled": 1.3076294431461091e-21,
+    "err_over_E": 17.04875583640353,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.3538d6c822514p-45",
+    "E_sum_scaled": 2.919316669368148e-22,
+    "err_over_E": 58.64381539816512,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "1e-8",
+   "T_ref_scaled": "0x1.3538e0e33bba2p-45"
+  },
+  {
+   "row": "3-347",
+   "group": "control_R0",
+   "s": "0x1.9460567ab1255p+44",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.ef4a51cff9b58p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.7550340627775p-99",
+     "R1_err": "0x1.1193999c12ca7p-137",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 57,
+     "R2_j_final": 9,
+     "R2_err": "0x1.0000000000000p-149",
+     "R1_minus_R2": 2.9406248273856286e-42,
+     "E_ref": 6.133798673809607e-42,
+     "1e-7": {
+      "v": "-0x1.7550340777997p-99",
+      "e": "0x1.7e08d243a5c14p-115",
+      "usable": true,
+      "err_over_e": 1.3425456843033585e-05,
+      "honest": true,
+      "E_ref_over_e": 1.707325973129496e-07,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.7550340777997p-99",
+      "e": "0x1.7e08d243a5c14p-115",
+      "usable": true,
+      "err_over_e": 1.3425456843033585e-05,
+      "honest": true,
+      "E_ref_over_e": 1.707325973129496e-07,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.26d7872593c89p-54",
+    "E_sum_scaled": 9.983403610823278e-22,
+    "err_over_E": 1.3425453273705766e-05,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.26d7872593c89p-54",
+    "E_sum_scaled": 9.983403610823278e-22,
+    "err_over_E": 1.3425453273705766e-05,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.26d787248a4e7p-54"
+  },
+  {
+   "row": "2-32838",
+   "group": "control_R0",
+   "s": "0x1.2d68af011dcbfp+52",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.21a7d22a4168bp+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.7197f19eb9aedp-122",
+     "R1_err": "0x1.3cb7d8f381f96p-165",
+     "R1_message": null,
+     "R1_last": 57,
+     "R2_j_final": 8,
+     "R2_err": "0x1.0000000000000p-173",
+     "R1_minus_R2": 5.667096424367359e-50,
+     "E_ref": 5.667096424367359e-50,
+     "1e-7": {
+      "v": "-0x1.7197f18afaed2p-122",
+      "e": "0x1.0c3af6ecc5f17p-147",
+      "usable": true,
+      "err_over_e": 0.14722528146963068,
+      "honest": true,
+      "E_ref_over_e": 9.649438570477849e-06,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.7197f18afaed2p-122",
+      "e": "0x1.0c3af6ecc5f17p-147",
+      "usable": true,
+      "err_over_e": 0.14722528146963068,
+      "honest": true,
+      "E_ref_over_e": 9.649438570477849e-06,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.b326c96304395p-70",
+    "E_sum_scaled": 3.114113713341665e-29,
+    "err_over_E": 0.1472252838757334,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.b326c96304395p-70",
+    "E_sum_scaled": 3.114113713341665e-29,
+    "err_over_E": 0.1472252838757334,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.b326c97a43961p-70"
+  },
+  {
+   "row": "3-388",
+   "group": "control_R0",
+   "s": "0x1.96261271ddac3p+42",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.d92df8ba92442p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.57816078b4a99p-94",
+     "R1_err": "0x1.f5416c080e311p-127",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 48,
+     "R2_j_final": 10,
+     "R2_err": "0x1.0000000000000p-146",
+     "R1_minus_R2": 1.2239613410675828e-39,
+     "E_ref": 1.1508263141482033e-38,
+     "1e-7": {
+      "v": "-0x1.5781608f2c344p-94",
+      "e": "0x1.31a517935c000p-118",
+      "usable": true,
+      "err_over_e": 0.07350674137189327,
+      "honest": true,
+      "E_ref_over_e": 0.0032031117944638747,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "1e-8": {
+      "v": "-0x1.5781608f2c344p-94",
+      "e": "0x1.31a517935c000p-118",
+      "usable": true,
+      "err_over_e": 0.07350674137189327,
+      "honest": true,
+      "E_ref_over_e": 0.0032031117944638747,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.107d228ba3d97p-51",
+    "E_sum_scaled": 2.506932423753099e-23,
+    "err_over_E": 0.07350674220139354,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.107d228ba3d97p-51",
+    "E_sum_scaled": 2.506932423753099e-23,
+    "err_over_E": 0.07350674220139354,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.107d2279d162cp-51"
+  },
+  {
+   "row": "3-424",
+   "group": "control_R0",
+   "s": "0x1.5f6a2c09b13dbp+45",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.f822757223168p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.2ce294f65d01cp-101",
+     "R1_err": "0x1.d5c4d2cb4ff8dp-132",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 25,
+     "R2_j_final": 9,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 3.4851781687376546e-41,
+     "E_ref": 3.3704261433919695e-40,
+     "1e-7": {
+      "v": "-0x1.2ce29538f893ep-101",
+      "e": "0x1.6c3161d1b65fdp-121",
+      "usable": true,
+      "err_over_e": 0.011430703799147866,
+      "honest": true,
+      "E_ref_over_e": 0.0006298291862470012,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.2ce29538f893ep-101",
+      "e": "0x1.6c3161d1b65fdp-121",
+      "usable": true,
+      "err_over_e": 0.011430703799147866,
+      "honest": true,
+      "E_ref_over_e": 0.0006298291862470012,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.9d07742d3c57ep-56",
+    "E_sum_scaled": 2.5845910702976477e-23,
+    "err_over_E": 0.011430703790921206,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.9d07742d3c57ep-56",
+    "E_sum_scaled": 2.5845910702976477e-23,
+    "err_over_E": 0.011430703790921206,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.9d0773d1cd6aap-56"
+  },
+  {
+   "row": "1-20042",
+   "group": "control_R0",
+   "s": "0x1.5c5ab5d67fcedp+49",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.122d93ce78fe6p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.3b86ce5eee7b5p-113",
+     "R1_err": "0x1.30833dc7078a4p-151",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 46,
+     "R2_j_final": 9,
+     "R2_err": "0x1.0000000000000p-165",
+     "R1_minus_R2": 6.952181742715012e-46,
+     "E_ref": 6.952181742715012e-46,
+     "1e-7": {
+      "v": "-0x1.3b86ce41aa0a4p-113",
+      "e": "0x1.1156ae4e7dea6p-140",
+      "usable": true,
+      "err_over_e": 0.8565888753600659,
+      "honest": true,
+      "E_ref_over_e": 0.000907526914687793,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.3b86ce41aa0a4p-113",
+      "e": "0x1.1156ae4e7dea6p-140",
+      "usable": true,
+      "err_over_e": 0.8565888753600659,
+      "honest": true,
+      "E_ref_over_e": 0.000907526914687793,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.ad5b0de476475p-64",
+    "E_sum_scaled": 5.8683045864601435e-28,
+    "err_over_E": 0.8565888829016646,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.ad5b0de476475p-64",
+    "E_sum_scaled": 5.8683045864601435e-28,
+    "err_over_E": 0.8565888829016646,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.ad5b0e0c49afep-64"
+  },
+  {
+   "row": "0-33543",
+   "group": "control_R0",
+   "s": "0x1.640e49fbf6166p+39",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.b5cd6a31ecd35p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.1045aea5f3d77p-92",
+     "R1_err": "0x1.4729b9bbbdb05p-123",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 94,
+     "R2_j_final": 13,
+     "R2_err": "0x1.6000000000000p-140",
+     "R1_minus_R2": 4.4040456552308935e-38,
+     "E_ref": 1.2018070216088505e-37,
+     "1e-7": {
+      "v": "0x1.104626c41e942p-92",
+      "e": "0x1.ddac90c72cec0p-108",
+      "usable": true,
+      "err_over_e": 0.25146400779247374,
+      "honest": true,
+      "E_ref_over_e": 2.0901745453939037e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "1e-8": {
+      "v": "0x1.104626c41e942p-92",
+      "e": "0x1.ddac90c72cec0p-108",
+      "usable": true,
+      "err_over_e": 0.25146400779247374,
+      "honest": true,
+      "E_ref_over_e": 2.0901745453939037e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 6,
+      "quad_neval": 231
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.7ab0c06ed4d0dp-53",
+    "E_sum_scaled": 4.396429697282309e-21,
+    "err_over_E": 0.25146400779352773,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.7ab0c06ed4d0dp-53",
+    "E_sum_scaled": 4.396429697282309e-21,
+    "err_over_E": 0.25146400779352773,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.7ab0195e2d054p-53"
+  },
+  {
+   "row": "2-33217",
+   "group": "control_R0",
+   "s": "0x1.32ba6603367fep+44",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.eade3ffee5050p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.42115f4b350fdp-102",
+     "R1_err": "0x1.859bdb4896bb5p-137",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 38,
+     "R2_j_final": 11,
+     "R2_err": "0x1.0000000000000p-153",
+     "R1_minus_R2": 1.0700315073584303e-41,
+     "E_ref": 1.0700315073584303e-41,
+     "1e-7": {
+      "v": "0x1.4211600754f74p-102",
+      "e": "0x1.5ff82804a0000p-123",
+      "usable": true,
+      "err_over_e": 0.06681143525914529,
+      "honest": true,
+      "E_ref_over_e": 8.276012510976108e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "1e-8": {
+      "v": "0x1.4211600754f74p-102",
+      "e": "0x1.5ff82804a0000p-123",
+      "usable": true,
+      "err_over_e": 0.06681143525914529,
+      "honest": true,
+      "E_ref_over_e": 8.276012510976108e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.81e345bf7feaep-58",
+    "E_sum_scaled": 2.725265777616791e-24,
+    "err_over_E": 0.06681143531626066,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.81e345bf7feaep-58",
+    "E_sum_scaled": 2.725265777616791e-24,
+    "err_over_E": 0.06681143531626066,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.81e344de18ce1p-58"
+  },
+  {
+   "row": "2-33047",
+   "group": "control_R0",
+   "s": "0x1.2ebae1df6df0cp+50",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1699a59f8daf0p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.dae1d6f0bfa90p-116",
+     "R1_err": "0x1.36232a33fed32p-151",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 43,
+     "R2_j_final": 8,
+     "R2_err": "0x1.0000000000000p-167",
+     "R1_minus_R2": 1.8540407513320442e-45,
+     "E_ref": 1.8540407513320442e-45,
+     "1e-7": {
+      "v": "-0x1.dae1d6ae3d4fep-116",
+      "e": "0x1.a57adba71b84ap-142",
+      "usable": true,
+      "err_over_e": 0.631196602343833,
+      "honest": true,
+      "E_ref_over_e": 0.00627829534878556,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.dae1d6ae3d4fep-116",
+      "e": "0x1.a57adba71b84ap-142",
+      "usable": true,
+      "err_over_e": 0.631196602343833,
+      "honest": true,
+      "E_ref_over_e": 0.00627829534878556,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.18c88b2b3da35p-65",
+    "E_sum_scaled": 3.9318127355121785e-28,
+    "err_over_E": 0.6311966082002665,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.18c88b2b3da35p-65",
+    "E_sum_scaled": 3.9318127355121785e-28,
+    "err_over_E": 0.6311966082002665,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.18c88b5290ccap-65"
+  },
+  {
+   "row": "1-20453",
+   "group": "control_R0",
+   "s": "0x1.d35bf753faf01p+41",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.d055d51868e4ap+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.03af113efd438p-97",
+     "R1_err": "0x1.32dbe39430ec9p-129",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 48,
+     "R2_j_final": 12,
+     "R2_err": "0x1.0000000000000p-149",
+     "R1_minus_R2": 2.5731777453688394e-39,
+     "E_ref": 2.5731777453688394e-39,
+     "1e-7": {
+      "v": "-0x1.03aef2c8d2106p-97",
+      "e": "0x1.3b15156f8c000p-115",
+      "usable": true,
+      "err_over_e": 0.38671281802449925,
+      "honest": true,
+      "E_ref_over_e": 8.684306961183945e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 4,
+      "quad_neval": 147
+     },
+     "1e-8": {
+      "v": "-0x1.03aef2c8d2106p-97",
+      "e": "0x1.3b15156f8c000p-115",
+      "usable": true,
+      "err_over_e": 0.38671281802449925,
+      "honest": true,
+      "E_ref_over_e": 8.684306961183945e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 4,
+      "quad_neval": 147
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.da156ef7a11b6p-56",
+    "E_sum_scaled": 1.1895297647564387e-22,
+    "err_over_E": 0.38671281802785556,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.da156ef7a11b6p-56",
+    "E_sum_scaled": 1.1895297647564387e-22,
+    "err_over_E": 0.38671281802785556,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.da15a69423590p-56"
+  },
+  {
+   "row": "0-10137",
+   "group": "control_R0",
+   "s": "0x1.cd447148e41ccp+47",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.0955702c4f9d1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.115bf0f813d80p-108",
+     "R1_err": "0x1.af3643314f74bp-144",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 35,
+     "R2_j_final": 9,
+     "R2_err": "0x1.8000000000000p-159",
+     "R1_minus_R2": 3.7304097790521986e-45,
+     "E_ref": 7.553208265491174e-44,
+     "1e-7": {
+      "v": "-0x1.115bf14fcca7ap-108",
+      "e": "0x1.82951c747aa67p-133",
+      "usable": true,
+      "err_over_e": 0.45383288663395843,
+      "honest": true,
+      "E_ref_over_e": 0.0005446514910116407,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.115bf14fcca7ap-108",
+      "e": "0x1.82951c747aa67p-133",
+      "usable": true,
+      "err_over_e": 0.45383288663395843,
+      "honest": true,
+      "E_ref_over_e": 0.0005446514910116407,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.ec8ba6f037b0ep-61",
+    "E_sum_scaled": 3.516699923943884e-26,
+    "err_over_E": 0.4538328857057356,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.ec8ba6f037b0ep-61",
+    "E_sum_scaled": 3.516699923943884e-26,
+    "err_over_E": 0.4538328857057356,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.ec8ba652286f2p-61"
+  },
+  {
+   "row": "2-33356",
+   "group": "control_R0",
+   "s": "0x1.0e13736f6ae58p+39",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.b1615860d82a0p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.bc39a49129ce3p-83",
+     "R1_err": "0x1.7325561369e21p-118",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 36,
+     "R2_j_final": 11,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 2.1719324430105317e-35,
+     "E_ref": 2.1719324430105317e-35,
+     "1e-7": {
+      "v": "-0x1.bc39a460cc640p-83",
+      "e": "0x1.23b2f97950000p-110",
+      "usable": true,
+      "err_over_e": 1.3264325701195894,
+      "honest": false,
+      "E_ref_over_e": 0.024742904747407563,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "1e-8": {
+      "v": "-0x1.bc39a460cc640p-83",
+      "e": "0x1.23b2f97950000p-110",
+      "usable": true,
+      "err_over_e": 1.3264325701195894,
+      "honest": false,
+      "E_ref_over_e": 0.024742904747407563,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.d4a68bf486148p-44",
+    "E_sum_scaled": 5.091097986588614e-22,
+    "err_over_E": 1.3264325715872924,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.d4a68bf486148p-44",
+    "E_sum_scaled": 5.091097986588614e-22,
+    "err_over_E": 1.3264325715872924,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.d4a68c278c474p-44"
+  },
+  {
+   "row": "3-275",
+   "group": "control_R0",
+   "s": "0x1.929c9568a4705p+46",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.02b35572b0942p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.9b5ce225dce49p-105",
+     "R1_err": "0x1.07a50c975f150p-140",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 58,
+     "R2_j_final": 9,
+     "R2_err": "0x1.0000000000000p-157",
+     "R1_minus_R2": 2.1108984904281004e-41,
+     "E_ref": 2.1108984904281004e-41,
+     "1e-7": {
+      "v": "-0x1.9b5ce2502325ep-105",
+      "e": "0x1.9de7cafa936d4p-130",
+      "usable": true,
+      "err_over_e": 0.2042709754745962,
+      "honest": true,
+      "E_ref_over_e": 0.017770744201304155,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.9b5ce2502325ep-105",
+      "e": "0x1.9de7cafa936d4p-130",
+      "usable": true,
+      "err_over_e": 0.2042709754745962,
+      "honest": true,
+      "E_ref_over_e": 0.017770744201304155,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.4379bc087adbcp-58",
+    "E_sum_scaled": 1.3145826971929838e-25,
+    "err_over_E": 0.20427097766988309,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.4379bc087adbcp-58",
+    "E_sum_scaled": 1.3145826971929838e-25,
+    "err_over_E": 0.20427097766988309,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.4379bbe73cc4bp-58"
+  },
+  {
+   "row": "0-10419",
+   "group": "control_R0",
+   "s": "0x1.60f47aefb5106p+43",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.e2061c5cbba45p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.16b6e41a17b8ap-95",
+     "R1_err": "0x1.88d2405ddf371p-135",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 71,
+     "R2_j_final": 11,
+     "R2_err": "0x1.0000000000000p-147",
+     "R1_minus_R2": 2.5185817559002802e-40,
+     "E_ref": 2.5185817559002802e-40,
+     "1e-7": {
+      "v": "-0x1.16b6e463b35f6p-95",
+      "e": "0x1.82115989ccc88p-107",
+      "usable": true,
+      "err_over_e": 4.6548061289934285e-05,
+      "honest": true,
+      "E_ref_over_e": 2.7098297388743294e-08,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.16b6e463b35f6p-95",
+      "e": "0x1.82115989ccc88p-107",
+      "usable": true,
+      "err_over_e": 4.6548061289934285e-05,
+      "honest": true,
+      "E_ref_over_e": 2.7098297388743294e-08,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.8045a632e8620p-52",
+    "E_sum_scaled": 1.127153947432974e-19,
+    "err_over_E": 4.6548061429536204e-05,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.8045a632e8620p-52",
+    "E_sum_scaled": 1.127153947432974e-19,
+    "err_over_E": 4.6548061429536204e-05,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.8045a5cd6c110p-52"
+  },
+  {
+   "row": "1-20243",
+   "group": "control_R0",
+   "s": "0x1.8f1afb1d3fb23p+50",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.18cfae8818076p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.98e8aee8e8766p-117",
+     "R1_err": "0x1.1e0f8cd43794fp-152",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 31,
+     "R2_j_final": 8,
+     "R2_err": "0x1.0000000000000p-167",
+     "R1_minus_R2": 1.0947911529008643e-45,
+     "E_ref": 1.0947911529008643e-45,
+     "1e-7": {
+      "v": "-0x1.98e8ae744a446p-117",
+      "e": "0x1.e3440deeee9d5p-144",
+      "usable": true,
+      "err_over_e": 1.9304977321338852,
+      "honest": false,
+      "E_ref_over_e": 0.012933156249686967,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.98e8ae744a446p-117",
+      "e": "0x1.e3440deeee9d5p-144",
+      "usable": true,
+      "err_over_e": 1.9304977321338852,
+      "honest": false,
+      "E_ref_over_e": 0.012933156249686967,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.3ebee051e95aep-66",
+    "E_sum_scaled": 1.4858472685644498e-28,
+    "err_over_E": 1.930497735898536,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.3ebee051e95aep-66",
+    "E_sum_scaled": 1.4858472685644498e-28,
+    "err_over_E": 1.930497735898536,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.3ebee0acd0c81p-66"
+  },
+  {
+   "row": "3-186",
+   "group": "control_R0",
+   "s": "0x1.cb4121bcfc034p+49",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.14639cb70356bp+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.1205c50bce554p-114",
+     "R1_err": "0x1.0ce0e20c2170fp-147",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 31,
+     "R2_j_final": 8,
+     "R2_err": "0x1.8000000000000p-165",
+     "R1_minus_R2": 3.3652801846888516e-44,
+     "E_ref": 3.3652801846888516e-44,
+     "1e-7": {
+      "v": "-0x1.1205c4e4c3c46p-114",
+      "e": "0x1.3b3a6f399bcf5p-141",
+      "usable": true,
+      "err_over_e": 0.9908064247604687,
+      "honest": true,
+      "E_ref_over_e": 0.07618429236162108,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.1205c4e4c3c46p-114",
+      "e": "0x1.3b3a6f399bcf5p-141",
+      "usable": true,
+      "err_over_e": 0.9908064247604687,
+      "honest": true,
+      "E_ref_over_e": 0.07618429236162108,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.eb960f9a31761p-65",
+    "E_sum_scaled": 4.461069182571464e-28,
+    "err_over_E": 0.9908064202163857,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.eb960f9a31761p-65",
+    "E_sum_scaled": 4.461069182571464e-28,
+    "err_over_E": 0.9908064202163857,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.eb960fe03b56ap-65"
+  },
+  {
+   "row": "3-195",
+   "group": "control_R0",
+   "s": "0x1.cf4a030a5c994p+45",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.fc8e874337c72p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.0df142a7da04ep-102",
+     "R1_err": "0x1.6601d8c9605e0p-132",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 19,
+     "R2_j_final": 9,
+     "R2_err": "0x1.8000000000000p-153",
+     "R1_minus_R2": 1.0744587346941565e-41,
+     "E_ref": 2.568575792166781e-40,
+     "1e-7": {
+      "v": "-0x1.0df142d9a1883p-102",
+      "e": "0x1.bb8f585bf8288p-133",
+      "usable": true,
+      "err_over_e": 14.36504036167293,
+      "honest": false,
+      "E_ref_over_e": 1.6142450219148952,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.0df142d9a1883p-102",
+      "e": "0x1.bb8f585bf8288p-133",
+      "usable": true,
+      "err_over_e": 14.36504036167293,
+      "honest": false,
+      "E_ref_over_e": 1.6142450219148952,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.e88562d9aee77p-57",
+    "E_sum_scaled": 1.0131759208514942e-26,
+    "err_over_E": 14.365040302037869,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.e88562d9aee77p-57",
+    "E_sum_scaled": 1.0131759208514942e-26,
+    "err_over_E": 14.365040302037869,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.e885627f98acbp-57"
+  },
+  {
+   "row": "3-616",
+   "group": "control_R0",
+   "s": "0x1.640e49fbf6166p+39",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.b5cd6a31ecd35p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.301a819876bbap-92",
+     "R1_err": "0x1.383d44dbfd14ep-119",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 37,
+     "R2_j_final": 12,
+     "R2_err": "0x1.a000000000000p-140",
+     "R1_minus_R2": 5.494566836630804e-36,
+     "E_ref": 5.494566836630804e-36,
+     "1e-7": {
+      "v": "0x1.301a8f53289ddp-92",
+      "e": "0x1.4907448500000p-109",
+      "usable": true,
+      "err_over_e": 0.08345344800026794,
+      "honest": true,
+      "E_ref_over_e": 0.002774658776425192,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "1e-8": {
+      "v": "0x1.301a8f53289ddp-92",
+      "e": "0x1.4907448500000p-109",
+      "usable": true,
+      "err_over_e": 0.08345344800026794,
+      "honest": true,
+      "E_ref_over_e": 0.002774658776425192,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.a6f5e8a65c450p-53",
+    "E_sum_scaled": 1.514160208701821e-21,
+    "err_over_E": 0.08345344799513489,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.a6f5e8a65c450p-53",
+    "E_sum_scaled": 1.514160208701821e-21,
+    "err_over_E": 0.08345344799513489,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.a6f5d58df8b90p-53"
+  },
+  {
+   "row": "0-10464",
+   "group": "control_R0",
+   "s": "0x1.341290ce4fd75p+42",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.d4c1e6e97d944p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.1e9dc7297dd67p-95",
+     "R1_err": "0x1.345b25ea62d6ep-126",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 81,
+     "R2_j_final": 13,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 1.0797957550578456e-39,
+     "E_ref": 1.4159015298358578e-38,
+     "1e-7": {
+      "v": "-0x1.1e9dc5f9524ecp-95",
+      "e": "0x1.2713783a4ae40p-112",
+      "usable": true,
+      "err_over_e": 0.008053274417431045,
+      "honest": true,
+      "E_ref_over_e": 6.378206336356812e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "1e-8": {
+      "v": "-0x1.1e9dc5f9524ecp-95",
+      "e": "0x1.2713783a4ae40p-112",
+      "usable": true,
+      "err_over_e": 0.008053274417431045,
+      "honest": true,
+      "E_ref_over_e": 6.378206336356812e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.58ea9b679e43dp-53",
+    "E_sum_scaled": 1.174917311653008e-21,
+    "err_over_E": 0.008053274424810228,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.58ea9b679e43dp-53",
+    "E_sum_scaled": 1.174917311653008e-21,
+    "err_over_E": 0.008053274424810228,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.58ea9cd5a8b23p-53"
+  },
+  {
+   "row": "3-519",
+   "group": "control_R0",
+   "s": "0x1.38242505233dcp+36",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.926cdba948090p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.ae5668d89f552p-74",
+     "R1_err": "0x1.74a9c824d64f2p-112",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 61,
+     "R2_j_final": 10,
+     "R2_err": "0x1.4000000000000p-124",
+     "R1_minus_R2": 5.249875320207418e-34,
+     "E_ref": 5.249875320207418e-34,
+     "1e-7": {
+      "v": "-0x1.ae5668c4c3819p-74",
+      "e": "0x1.02c377e697c00p-100",
+      "usable": true,
+      "err_over_e": 0.3069782752442733,
+      "honest": true,
+      "E_ref_over_e": 0.0006583933313085788,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "1e-8": {
+      "v": "-0x1.ae5668c4c3819p-74",
+      "e": "0x1.02c377e697c00p-100",
+      "usable": true,
+      "err_over_e": 0.3069782752442733,
+      "honest": true,
+      "E_ref_over_e": 0.0006583933313085788,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 3,
+      "quad_neval": 105
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.065b0908d501cp-37",
+    "E_sum_scaled": 6.681200827278262e-20,
+    "err_over_E": 0.30697827485601487,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.065b0908d501cp-37",
+    "E_sum_scaled": 6.681200827278262e-20,
+    "err_over_E": 0.30697827485601487,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.065b0914f05d9p-37"
+  },
+  {
+   "row": "3-442",
+   "group": "control_R0",
+   "s": "0x1.32ba6603367fep+44",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.eade3ffee5050p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.c95657722471cp-98",
+     "R1_err": "0x1.f6ced1f457f5dp-136",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 61,
+     "R2_j_final": 10,
+     "R2_err": "0x1.0000000000000p-150",
+     "R1_minus_R2": 4.5137224834366683e-41,
+     "E_ref": 4.5137224834366683e-41,
+     "1e-7": {
+      "v": "-0x1.c95657a206421p-98",
+      "e": "0x1.17f3390f5329bp-114",
+      "usable": true,
+      "err_over_e": 0.0006681169287099371,
+      "honest": true,
+      "E_ref_over_e": 8.572622788209084e-07,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.c95657a206421p-98",
+      "e": "0x1.17f3390f5329bp-114",
+      "usable": true,
+      "err_over_e": 0.0006681169287099371,
+      "honest": true,
+      "E_ref_over_e": 8.572622788209084e-07,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.11fb19dcbdbeep-53",
+    "E_sum_scaled": 1.1098251823461763e-21,
+    "err_over_E": 0.0006681169280124888,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.11fb19dcbdbeep-53",
+    "E_sum_scaled": 1.1098251823461763e-21,
+    "err_over_E": 0.0006681169280124888,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.11fb19c00e5adp-53"
+  },
+  {
+   "row": "0-10536",
+   "group": "control_R0",
+   "s": "0x1.0ce5bb699efc6p+41",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.c77db1763f869p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.31891335eec11p-88",
+     "R1_err": "0x1.4586248d84790p-120",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 27,
+     "R2_j_final": 10,
+     "R2_err": "0x1.8000000000000p-139",
+     "R1_minus_R2": 2.592221895966461e-37,
+     "E_ref": 9.566290436881128e-37,
+     "1e-7": {
+      "v": "-0x1.3189136d455f8p-88",
+      "e": "0x1.0d037d4956600p-108",
+      "usable": true,
+      "err_over_e": 0.012856773039653534,
+      "honest": true,
+      "E_ref_over_e": 0.0002954260403622815,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 2,
+      "quad_neval": 63
+     },
+     "1e-8": {
+      "v": "-0x1.3189136d455f8p-88",
+      "e": "0x1.0d037d4956600p-108",
+      "usable": true,
+      "err_over_e": 0.012856773039653534,
+      "honest": true,
+      "E_ref_over_e": 0.0002954260403622815,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 2,
+      "quad_neval": 63
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.40edafa1f588ap-47",
+    "E_sum_scaled": 7.479477047592403e-21,
+    "err_over_E": 0.012856773020924308,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.40edafa1f588ap-47",
+    "E_sum_scaled": 7.479477047592403e-21,
+    "err_over_E": 0.012856773020924308,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.40edaf67d531cp-47"
+  },
+  {
+   "row": "1-20398",
+   "group": "control_R0",
+   "s": "0x1.2ebae1df6df0cp+50",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1699a59f8daf0p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.dad957d170e74p-116",
+     "R1_err": "0x1.93ee81eaefccap-159",
+     "R1_message": null,
+     "R1_last": 85,
+     "R2_j_final": 8,
+     "R2_err": "0x1.0000000000000p-167",
+     "R1_minus_R2": 4.067715358230544e-44,
+     "E_ref": 4.067715358230544e-44,
+     "1e-7": {
+      "v": "-0x1.dad957847ea05p-116",
+      "e": "0x1.9f124ff9a816ep-143",
+      "usable": true,
+      "err_over_e": 1.4830483680081323,
+      "honest": false,
+      "E_ref_over_e": 0.27974153371132177,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.dad957847ea05p-116",
+      "e": "0x1.9f124ff9a816ep-143",
+      "usable": true,
+      "err_over_e": 1.4830483680081323,
+      "honest": false,
+      "E_ref_over_e": 0.27974153371132177,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.18c3850fac687p-65",
+    "E_sum_scaled": 1.9360157912371595e-28,
+    "err_over_E": 1.4830483764774052,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.18c3850fac687p-65",
+    "E_sum_scaled": 1.9360157912371595e-28,
+    "err_over_E": 1.4830483764774052,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.18c3853d2b664p-65"
+  },
+  {
+   "row": "3-367",
+   "group": "control_R0",
+   "s": "0x1.cf4a030a5c994p+45",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.fc8e874337c72p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.0e07387312523p-102",
+     "R1_err": "0x1.a9b0f63ff2151p-134",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 23,
+     "R2_j_final": 9,
+     "R2_err": "0x1.8000000000000p-153",
+     "R1_minus_R2": 2.325843661870884e-40,
+     "E_ref": 2.325843661870884e-40,
+     "1e-7": {
+      "v": "-0x1.0e07392926c79p-102",
+      "e": "0x1.f2dcdacd93f0dp-127",
+      "usable": true,
+      "err_over_e": 0.7299800566815952,
+      "honest": true,
+      "E_ref_over_e": 0.02030714588941341,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.0e07392926c79p-102",
+      "e": "0x1.f2dcdacd93f0dp-127",
+      "usable": true,
+      "err_over_e": 0.7299800566815952,
+      "honest": true,
+      "E_ref_over_e": 0.02030714588941341,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.e8ad21acf6a82p-57",
+    "E_sum_scaled": 7.2927875247239585e-25,
+    "err_over_E": 0.7299800576650943,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.e8ad21acf6a82p-57",
+    "E_sum_scaled": 7.2927875247239585e-25,
+    "err_over_E": 0.7299800576650943,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.e8ad20637303cp-57"
+  },
+  {
+   "row": "0-10068",
+   "group": "control_R0",
+   "s": "0x1.300e90385f9c8p+48",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.0b8b7914d9f57p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.dcfdc5930ed0ap-110",
+     "R1_err": "0x1.f5d7f9faed605p-151",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 91,
+     "R2_j_final": 9,
+     "R2_err": "0x1.0000000000000p-162",
+     "R1_minus_R2": 3.898387695552073e-46,
+     "E_ref": 6.867507299703179e-46,
+     "1e-7": {
+      "v": "-0x1.dcfdc5de72e0fp-110",
+      "e": "0x1.a0d0672156a8bp-137",
+      "usable": true,
+      "err_over_e": 1.4469928666310152,
+      "honest": false,
+      "E_ref_over_e": 7.348625688254557e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.dcfdc5de72e0fp-110",
+      "e": "0x1.a0d0672156a8bp-137",
+      "usable": true,
+      "err_over_e": 1.4469928666310152,
+      "honest": false,
+      "E_ref_over_e": 7.348625688254557e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.1b443ec861c5dp-61",
+    "E_sum_scaled": 3.1242636509990248e-27,
+    "err_over_E": 1.4469928780471188,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.1b443ec861c5dp-61",
+    "E_sum_scaled": 3.1242636509990248e-27,
+    "err_over_E": 1.4469928780471188,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.1b443e9b9c372p-61"
+  },
+  {
+   "row": "2-32810",
+   "group": "control_R0",
+   "s": "0x1.9460567ab1255p+44",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.ef4a51cff9b58p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.9606989985c0bp-99",
+     "R1_err": "0x1.8bb0b8d859dbfp-138",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 76,
+     "R2_j_final": 10,
+     "R2_err": "0x1.0000000000000p-151",
+     "R1_minus_R2": 4.774924517186814e-42,
+     "E_ref": 4.774924517186814e-42,
+     "1e-7": {
+      "v": "-0x1.9606988d096a5p-99",
+      "e": "0x1.d8d5daa450946p-122",
+      "usable": true,
+      "err_over_e": 0.013203002394869637,
+      "honest": true,
+      "E_ref_over_e": 1.3745356023646538e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.9606988d096a5p-99",
+      "e": "0x1.d8d5daa450946p-122",
+      "usable": true,
+      "err_over_e": 0.013203002394869637,
+      "honest": true,
+      "E_ref_over_e": 1.3745356023646538e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.40ad9a304b8c9p-54",
+    "E_sum_scaled": 9.653306076410404e-24,
+    "err_over_E": 0.01320300238704895,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.40ad9a304b8c9p-54",
+    "E_sum_scaled": 9.653306076410404e-24,
+    "err_over_E": 0.01320300238704895,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.40ad9a3a28022p-54"
+  },
+  {
+   "row": "2-33053",
+   "group": "control_R0",
+   "s": "0x1.0714c603405e3p+51",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1b05b770a25fbp+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.5ca41df9cf460p-118",
+     "R1_err": "0x1.1e93099c1d437p-161",
+     "R1_message": null,
+     "R1_last": 78,
+     "R2_j_final": 8,
+     "R2_err": "0x1.0000000000000p-170",
+     "R1_minus_R2": 2.898613328094986e-48,
+     "E_ref": 2.898613328094986e-48,
+     "1e-7": {
+      "v": "-0x1.5ca41de995523p-118",
+      "e": "0x1.74ca0a18e5498p-146",
+      "usable": true,
+      "err_over_e": 0.6964311546445657,
+      "honest": true,
+      "E_ref_over_e": 0.00017756046583600264,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.5ca41de995523p-118",
+      "e": "0x1.74ca0a18e5498p-146",
+      "usable": true,
+      "err_over_e": 0.6964311546445657,
+      "honest": true,
+      "E_ref_over_e": 0.00017756046583600264,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.6648e538ab5f7p-67",
+    "E_sum_scaled": 3.7776659211132327e-29,
+    "err_over_E": 0.6964311398855828,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.6648e538ab5f7p-67",
+    "E_sum_scaled": 3.7776659211132327e-29,
+    "err_over_E": 0.6964311398855828,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.6648e549583a0p-67"
+  },
+  {
+   "row": "2-33283",
+   "group": "control_group",
+   "s": "0x1.99b783f52805bp+38",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.227ca138c78e2p-113",
+     "R1_err": "0x1.cbee1c93a9a90p-157",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 2.5658541216885078e-48,
+     "E_ref": 9.834280026608355e-48,
+     "1e-7": {
+      "v": "-0x1.227ca134c73ecp-113",
+      "e": "0x1.037698b50c35fp-146",
+      "usable": true,
+      "err_over_e": 7.895607482022522,
+      "honest": false,
+      "E_ref_over_e": 0.0008655377606708916,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.227ca134c73ecp-113",
+      "e": "0x1.037698b50c35fp-146",
+      "usable": true,
+      "err_over_e": 7.895607482022522,
+      "honest": false,
+      "E_ref_over_e": 0.0008655377606708916,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.d0e95a60843bep-75",
+    "E_sum_scaled": 4.9985064133435655e-33,
+    "err_over_E": 7.89560787936482,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.d0e95a60843bep-75",
+    "E_sum_scaled": 4.9985064133435655e-33,
+    "err_over_E": 7.89560787936482,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.d0e95a66eb990p-75"
+  },
+  {
+   "row": "0-10544",
+   "group": "control_group",
+   "s": "0x1.d5685ef63ef1ep+39",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.c1f69b30e5acep+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.16899e0259916p-89",
+     "R1_err": "0x1.9158ca9cc037ap-115",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 49,
+     "R2_j_final": 12,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 6.827036435088792e-39,
+     "E_ref": 3.774247560343024e-35,
+     "1e-7": {
+      "v": "-0x1.1689a0efbf271p-89",
+      "e": "0x1.f2b303773c7cbp-108",
+      "usable": true,
+      "err_over_e": 0.04695946396998111,
+      "honest": true,
+      "E_ref_over_e": 0.006287400801437771,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 12,
+      "quad_neval": 483
+     },
+     "1e-8": {
+      "v": "-0x1.1689a0efbf271p-89",
+      "e": "0x1.f2b303773c7cbp-108",
+      "usable": true,
+      "err_over_e": 0.04695946396998111,
+      "honest": true,
+      "E_ref_over_e": 0.006287400801437771,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 12,
+      "quad_neval": 483
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.febbb313106d6p-50",
+    "E_sum_scaled": 6.051169398539231e-21,
+    "err_over_E": 0.04695946395569439,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.febbb313106d6p-50",
+    "E_sum_scaled": 6.051169398539231e-21,
+    "err_over_E": 0.04695946395569439,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.febbadb4f3cafp-50"
+  },
+  {
+   "row": "2-21594",
+   "group": "control_group",
+   "s": "0x1.9027ae217021ap+33",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.52868382cbac0p-110",
+     "R1_err": "0x1.0e76aeca1ef58p-153",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 2.326374403664247e-47,
+     "E_ref": 9.252935394262814e-47,
+     "1e-7": {
+      "v": "0x1.52868384e3488p-110",
+      "e": "0x1.a3c34470eefe8p-138",
+      "usable": true,
+      "err_over_e": 0.07974911295671692,
+      "honest": true,
+      "E_ref_over_e": 1.9663235781309642e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "0x1.52868384e3488p-110",
+      "e": "0x1.a3c34470eefe8p-138",
+      "usable": true,
+      "err_over_e": 0.07974911295671692,
+      "honest": true,
+      "E_ref_over_e": 1.9663235781309642e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.08935320a8b14p-76",
+    "E_sum_scaled": 6.318335504395756e-32,
+    "err_over_E": 0.07974911424418607,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.08935320a8b14p-76",
+    "E_sum_scaled": 6.318335504395756e-32,
+    "err_over_E": 0.07974911424418607,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.0893531f06158p-76"
+  },
+  {
+   "row": "3-639",
+   "group": "control_group",
+   "s": "0x1.99b783f52805bp+38",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.af89a649ba396p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.78c265019fa66p-90",
+     "R1_err": "0x1.e67f4cd2f3005p-114",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 43,
+     "R2_j_final": 14,
+     "R2_err": "0x1.0000000000000p-142",
+     "R1_minus_R2": 6.616018195200106e-36,
+     "E_ref": 9.149996605816355e-35,
+     "1e-7": {
+      "v": "-0x1.78c26116234b6p-90",
+      "e": "0x1.169eca6e4a2c9p-107",
+      "usable": true,
+      "err_over_e": 0.028137695613753417,
+      "honest": true,
+      "E_ref_over_e": 0.013641361426960874,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 11,
+      "quad_neval": 441
+     },
+     "1e-8": {
+      "v": "-0x1.78c26116234b6p-90",
+      "e": "0x1.169eca6e4a2c9p-107",
+      "usable": true,
+      "err_over_e": 0.028137695613753417,
+      "honest": true,
+      "E_ref_over_e": 0.013641361426960874,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 11,
+      "quad_neval": 441
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.2d7e512204e95p-51",
+    "E_sum_scaled": 2.950848548345745e-21,
+    "err_over_E": 0.028137695617400066,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.2d7e512204e95p-51",
+    "E_sum_scaled": 2.950848548345745e-21,
+    "err_over_E": 0.028137695617400066,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.2d7e5445096d9p-51"
+  },
+  {
+   "row": "2-21593",
+   "group": "control_group",
+   "s": "0x1.9027ae217021ap+33",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.52871cbcd8932p-110",
+     "R1_err": "0x1.0e57295e5ee7cp-153",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 2.360585791953427e-47,
+     "E_ref": 9.248722960002967e-47,
+     "1e-7": {
+      "v": "0x1.52871cc4a59dbp-110",
+      "e": "0x1.427e87db64bb4p-142",
+      "usable": true,
+      "err_over_e": 6.192486206069031,
+      "honest": false,
+      "E_ref_over_e": 0.00040931638548006444,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "0x1.52871cc4a59dbp-110",
+      "e": "0x1.427e87db64bb4p-142",
+      "usable": true,
+      "err_over_e": 6.192486206069031,
+      "honest": false,
+      "E_ref_over_e": 0.00040931638548006444,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.0893cae658fdcp-76",
+    "E_sum_scaled": 3.0338966366670698e-33,
+    "err_over_E": 6.192485736233427,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.0893cae658fdcp-76",
+    "E_sum_scaled": 3.0338966366670698e-33,
+    "err_over_E": 6.192485736233427,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.0893cae04032cp-76"
+  },
+  {
+   "row": "1-20580",
+   "group": "control_group",
+   "s": "0x1.9b833dfa53fd1p+36",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.a4ad8220f5b4ep-112",
+     "R1_err": "0x1.4e308bd53abc3p-155",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 7.440976952896673e-48,
+     "E_ref": 2.8582728300211228e-47,
+     "1e-7": {
+      "v": "0x1.a4ad82195486dp-112",
+      "e": "0x1.34f5edbbc44b1p-141",
+      "usable": true,
+      "err_over_e": 0.7902219409528523,
+      "honest": true,
+      "E_ref_over_e": 6.60191384551901e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "0x1.a4ad82195486dp-112",
+      "e": "0x1.34f5edbbc44b1p-141",
+      "usable": true,
+      "err_over_e": 0.7902219409528523,
+      "honest": true,
+      "E_ref_over_e": 6.60191384551901e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.521d1d40788ffp-75",
+    "E_sum_scaled": 4.7825212946133945e-32,
+    "err_over_E": 0.7902219476697249,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.521d1d40788ffp-75",
+    "E_sum_scaled": 4.7825212946133945e-32,
+    "err_over_E": 0.7902219476697249,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.521d1d469a671p-75"
+  },
+  {
+   "row": "2-33264",
+   "group": "control_group",
+   "s": "0x1.0ce5bb699efc6p+41",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.17f70362d92fdp-114",
+     "R1_err": "0x1.c410a01897254p-158",
+     "R1_message": null,
+     "R1_last": 62,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 1.3363823550460978e-48,
+     "E_ref": 4.8330529039119994e-48,
+     "1e-7": {
+      "v": "0x1.17f70361719b3p-114",
+      "e": "0x1.16d305ac4dd9ap-148",
+      "usable": true,
+      "err_over_e": 5.158525416228909,
+      "honest": false,
+      "E_ref_over_e": 0.0015833256368239352,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "0x1.17f70361719b3p-114",
+      "e": "0x1.16d305ac4dd9ap-148",
+      "usable": true,
+      "err_over_e": 5.158525416228909,
+      "honest": false,
+      "E_ref_over_e": 0.0015833256368239352,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.2611d474fac02p-73",
+    "E_sum_scaled": 7.050627174862118e-33,
+    "err_over_E": 5.158524426310999,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.2611d474fac02p-73",
+    "E_sum_scaled": 7.050627174862118e-33,
+    "err_over_E": 5.158524426310999,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.2611d47674726p-73"
+  },
+  {
+   "row": "1-20460",
+   "group": "control_group",
+   "s": "0x1.0e13736f6ae58p+39",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.8c777696f729ap-112",
+     "R1_err": "0x1.4178cf0afb9c7p-155",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 7.141627305366347e-48,
+     "E_ref": 2.749500077631283e-47,
+     "1e-7": {
+      "v": "-0x1.8c77768eb0aeep-112",
+      "e": "0x1.62efbf612e185p-141",
+      "usable": true,
+      "err_over_e": 0.7460769069958346,
+      "honest": true,
+      "E_ref_over_e": 5.528055704933328e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.8c77768eb0aeep-112",
+      "e": "0x1.62efbf612e185p-141",
+      "usable": true,
+      "err_over_e": 0.7460769069958346,
+      "honest": true,
+      "E_ref_over_e": 5.528055704933328e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.a2441eae828afp-73",
+    "E_sum_scaled": 2.8846767358606987e-31,
+    "err_over_E": 0.7460769205191778,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.a2441eae828afp-73",
+    "E_sum_scaled": 2.8846767358606987e-31,
+    "err_over_E": 0.7460769205191778,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.a2441eb73d816p-73"
+  },
+  {
+   "row": "2-33400",
+   "group": "control_group",
+   "s": "0x1.d35bf753faf01p+41",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.d463901811304p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.072a97d247ed6p-104",
+     "R1_err": "0x1.5d353ed9a9a88p-131",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 94,
+     "R2_j_final": 13,
+     "R2_err": "0x1.9000000000000p-151",
+     "R1_minus_R2": 1.5235522308866577e-40,
+     "E_ref": 5.010888913852302e-40,
+     "1e-7": {
+      "v": "0x1.07338824b2550p-104",
+      "e": "0x1.b7573e86c0000p-114",
+      "usable": true,
+      "err_over_e": 0.0813833598622411,
+      "honest": true,
+      "E_ref_over_e": 6.064188767362189e-06,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "1e-8": {
+      "v": "0x1.07338824b2550p-104",
+      "e": "0x1.b7573e86c0000p-114",
+      "usable": true,
+      "err_over_e": 0.0813833598622411,
+      "honest": true,
+      "E_ref_over_e": 6.064188767362189e-06,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 5,
+      "quad_neval": 189
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.e0818ef5666c2p-63",
+    "E_sum_scaled": 3.3172847800881475e-22,
+    "err_over_E": 0.081383359862228,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.e0818ef5666c2p-63",
+    "E_sum_scaled": 3.3172847800881475e-22,
+    "err_over_E": 0.081383359862228,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.e0713d58fe371p-63"
+  },
+  {
+   "row": "1-20532",
+   "group": "control_group",
+   "s": "0x1.9b833dfa53fd1p+36",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.a4ad8220f5b4ep-112",
+     "R1_err": "0x1.4e308bd53abc3p-155",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 7.440976952896673e-48,
+     "E_ref": 2.8582728300211228e-47,
+     "1e-7": {
+      "v": "0x1.a4ad82195486dp-112",
+      "e": "0x1.34f5edbbc44b1p-141",
+      "usable": true,
+      "err_over_e": 0.7902219409528523,
+      "honest": true,
+      "E_ref_over_e": 6.60191384551901e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "0x1.a4ad82195486dp-112",
+      "e": "0x1.34f5edbbc44b1p-141",
+      "usable": true,
+      "err_over_e": 0.7902219409528523,
+      "honest": true,
+      "E_ref_over_e": 6.60191384551901e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.521d1d40788ffp-75",
+    "E_sum_scaled": 4.7825212946133945e-32,
+    "err_over_E": 0.7902219476697249,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.521d1d40788ffp-75",
+    "E_sum_scaled": 4.7825212946133945e-32,
+    "err_over_E": 0.7902219476697249,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.521d1d469a671p-75"
+  },
+  {
+   "row": "3-467",
+   "group": "control_group",
+   "s": "0x1.659dce05463c5p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.c1f69b30e5acep+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.12c5f0f37cd62p-92",
+     "R1_err": "0x1.278e36cae4712p-118",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 51,
+     "R2_j_final": 13,
+     "R2_err": "0x1.0000000000000p-143",
+     "R1_minus_R2": 8.58695071824853e-38,
+     "E_ref": 3.474238483084321e-36,
+     "1e-7": {
+      "v": "0x1.12c5fe0723fe9p-92",
+      "e": "0x1.482e9b20b0000p-107",
+      "usable": true,
+      "err_over_e": 0.019923041489187113,
+      "honest": true,
+      "E_ref_over_e": 0.0004397383052688952,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 7,
+      "quad_neval": 273
+     },
+     "1e-8": {
+      "v": "0x1.12c5fe0723fe9p-92",
+      "e": "0x1.482e9b20b0000p-107",
+      "usable": true,
+      "err_over_e": 0.019923041489187113,
+      "honest": true,
+      "E_ref_over_e": 0.0004397383052688952,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 7,
+      "quad_neval": 273
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.7fd77bcdbb3dap-55",
+    "E_sum_scaled": 1.5168850100730854e-21,
+    "err_over_E": 0.019923041487468884,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.7fd77bcdbb3dap-55",
+    "E_sum_scaled": 1.5168850100730854e-21,
+    "err_over_E": 0.019923041487468884,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.7fd76989438ebp-55"
+  },
+  {
+   "row": "2-33447",
+   "group": "control_group",
+   "s": "0x1.1f2b875036bfdp+32",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.8b5e7ce56d584p-107",
+     "R1_err": "0x1.3c4e9bd6dda04p-150",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 2.271636182401559e-46,
+     "E_ref": 8.657043066936612e-46,
+     "1e-7": {
+      "v": "-0x1.8b5e7cd41f2b0p-107",
+      "e": "0x1.75db6a77112f8p-135",
+      "usable": true,
+      "err_over_e": 0.7406200185613396,
+      "honest": true,
+      "E_ref_over_e": 2.581982729221539e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.8b5e7cd41f2b0p-107",
+      "e": "0x1.75db6a77112f8p-135",
+      "usable": true,
+      "err_over_e": 0.7406200185613396,
+      "honest": true,
+      "E_ref_over_e": 2.581982729221539e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.bb8227cb7c7b8p-75",
+    "E_sum_scaled": 1.6153820763537645e-31,
+    "err_over_E": 0.7406200072184408,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.bb8227cb7c7b8p-75",
+    "E_sum_scaled": 1.6153820763537645e-31,
+    "err_over_E": 0.7406200072184408,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.bb8227dee6118p-75"
+  },
+  {
+   "row": "0-33585",
+   "group": "control_group",
+   "s": "0x1.275221b1c5403p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.af89a649ba396p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.3b23b377d14bfp-84",
+     "R1_err": "0x1.124a6e07be84bp-107",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 45,
+     "R2_j_final": 13,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 2.52550048075124e-34,
+     "E_ref": 6.60330940481386e-33,
+     "1e-7": {
+      "v": "0x1.3b23b35fa074dp-84",
+      "e": "0x1.300b4083d5df4p-107",
+      "usable": true,
+      "err_over_e": 0.03978171954209389,
+      "honest": true,
+      "E_ref_over_e": 0.9021417415743463,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 23,
+      "quad_neval": 945
+     },
+     "1e-8": {
+      "v": "0x1.3b23b35fa074dp-84",
+      "e": "0x1.300b4083d5df4p-107",
+      "usable": true,
+      "err_over_e": 0.03978171954209389,
+      "honest": true,
+      "E_ref_over_e": 0.9021417415743463,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 23,
+      "quad_neval": 945
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.6b8b3e9d1727dp-49",
+    "E_sum_scaled": 2.901287905214527e-22,
+    "err_over_E": 0.03978172013280926,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.6b8b3e9d1727dp-49",
+    "E_sum_scaled": 2.901287905214527e-22,
+    "err_over_E": 0.03978172013280926,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.6b8b3eb8ff329p-49"
+  },
+  {
+   "row": "2-33263",
+   "group": "control_group",
+   "s": "0x1.659dce05463c5p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.c1f69b30e5acep+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.76ee5d68ac5a3p-90",
+     "R1_err": "0x1.353bd2dde6a6ep-115",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 44,
+     "R2_j_final": 12,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 4.4095154276046e-37,
+     "E_ref": 2.9080196108440033e-35,
+     "1e-7": {
+      "v": "-0x1.76ee617cd21e6p-90",
+      "e": "0x1.2b7d3fd49879ep-107",
+      "usable": true,
+      "err_over_e": 0.027237713525394516,
+      "honest": true,
+      "E_ref_over_e": 0.004033346993655368,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 11,
+      "quad_neval": 441
+     },
+     "1e-8": {
+      "v": "-0x1.76ee617cd21e6p-90",
+      "e": "0x1.2b7d3fd49879ep-107",
+      "usable": true,
+      "err_over_e": 0.027237713525394516,
+      "honest": true,
+      "E_ref_over_e": 0.004033346993655368,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 11,
+      "quad_neval": 441
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.05e0c5f033449p-52",
+    "E_sum_scaled": 1.3842644825219313e-21,
+    "err_over_E": 0.02723771353795582,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.05e0c5f033449p-52",
+    "E_sum_scaled": 1.3842644825219313e-21,
+    "err_over_E": 0.02723771353795582,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.05e0c316e51d8p-52"
+  },
+  {
+   "row": "2-21519",
+   "group": "control_group",
+   "s": "0x1.c5341aab71e93p+34",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.079b8d71a9f86p-113",
+     "R1_err": "0x1.cb504ede44130p-157",
+     "R1_message": null,
+     "R1_last": 57,
+     "R2_j_final": 7,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 5.1317082433770156e-48,
+     "E_ref": 9.821099659193223e-48,
+     "1e-7": {
+      "v": "-0x1.079b8df9b8b54p-113",
+      "e": "0x1.7f542a1356639p-140",
+      "usable": true,
+      "err_over_e": 2.8394961444898152,
+      "honest": false,
+      "E_ref_over_e": 9.14172313320262e-06,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.079b8df9b8b54p-113",
+      "e": "0x1.7f542a1356639p-140",
+      "usable": true,
+      "err_over_e": 2.8394961444898152,
+      "honest": false,
+      "E_ref_over_e": 9.14172313320262e-06,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.d2abe94a11314p-79",
+    "E_sum_scaled": 3.267421985961145e-32,
+    "err_over_E": 2.8394961491932404,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.d2abe94a11314p-79",
+    "E_sum_scaled": 3.267421985961145e-32,
+    "err_over_E": 2.8394961491932404,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.d2abe859336bdp-79"
+  },
+  {
+   "row": "3-664",
+   "group": "control_group",
+   "s": "0x1.38242505233dcp+36",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.3703c50fa5ff1p-110",
+     "R1_err": "0x1.f1ca6a2306df3p-154",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 2.292163015375067e-47,
+     "E_ref": 8.515055154650793e-47,
+     "1e-7": {
+      "v": "0x1.3703c5114a380p-110",
+      "e": "0x1.1566a082ed42dp-144",
+      "usable": true,
+      "err_over_e": 6.059424208669364,
+      "honest": false,
+      "E_ref_over_e": 0.0017524230678383117,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "0x1.3703c5114a380p-110",
+      "e": "0x1.1566a082ed42dp-144",
+      "usable": true,
+      "err_over_e": 6.059424208669364,
+      "honest": false,
+      "E_ref_over_e": 0.0017524230678383117,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.7b3881ae92419p-74",
+    "E_sum_scaled": 4.0713596127991776e-33,
+    "err_over_E": 6.059423840229156,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.7b3881ae92419p-74",
+    "E_sum_scaled": 4.0713596127991776e-33,
+    "err_over_E": 6.059423840229156,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.7b3881ac91e0ep-74"
+  },
+  {
+   "row": "1-10884",
+   "group": "control_group",
+   "s": "0x1.f31e3f5530657p+32",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.45830b8939179p-105",
+     "R1_err": "0x1.026e4250de44bp-148",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 7.553874534250967e-46,
+     "E_ref": 2.829207360967887e-45,
+     "1e-7": {
+      "v": "0x1.45830b7ac1d90p-105",
+      "e": "0x1.347355d6b3f57p-133",
+      "usable": true,
+      "err_over_e": 0.7503724345687477,
+      "honest": true,
+      "E_ref_over_e": 2.5568700096131224e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "0x1.45830b7ac1d90p-105",
+      "e": "0x1.347355d6b3f57p-133",
+      "usable": true,
+      "err_over_e": 0.7503724345687477,
+      "honest": true,
+      "E_ref_over_e": 2.5568700096131224e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.3d5272a1990e2p-72",
+    "E_sum_scaled": 9.265724697884467e-31,
+    "err_over_E": 0.7503724427495698,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.3d5272a1990e2p-72",
+    "E_sum_scaled": 9.265724697884467e-31,
+    "err_over_E": 0.7503724427495698,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.3d5272afb3206p-72"
+  },
+  {
+   "row": "1-20626",
+   "group": "control_group",
+   "s": "0x1.d988160c90cb1p+35",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.c1f69b30e5acep+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.16d87397ff3a4p-88",
+     "R1_err": "0x1.06e63d7a30846p-113",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 45,
+     "R2_j_final": 12,
+     "R2_err": "0x1.0000000000000p-139",
+     "R1_minus_R2": 1.2213991845346359e-36,
+     "E_ref": 9.889175386121488e-35,
+     "1e-7": {
+      "v": "-0x1.16d872b07288cp-88",
+      "e": "0x1.b3f218a2684d8p-108",
+      "usable": true,
+      "err_over_e": 0.03319644935152002,
+      "honest": true,
+      "E_ref_over_e": 0.01884547939183995,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 14,
+      "quad_neval": 567
+     },
+     "1e-8": {
+      "v": "-0x1.16d872b07288cp-88",
+      "e": "0x1.b3f218a2684d8p-108",
+      "usable": true,
+      "err_over_e": 0.03319644935152002,
+      "honest": true,
+      "E_ref_over_e": 0.01884547939183995,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 14,
+      "quad_neval": 567
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.01e513749d898p-52",
+    "E_sum_scaled": 3.3351220071326353e-22,
+    "err_over_E": 0.03319644933807302,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.01e513749d898p-52",
+    "E_sum_scaled": 3.3351220071326353e-22,
+    "err_over_E": 0.03319644933807302,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.01e5144ac48edp-52"
+  },
+  {
+   "row": "0-10673",
+   "group": "control_group",
+   "s": "0x1.0f427e011f860p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.50f5741ce53dcp-111",
+     "R1_err": "0x1.0c3f1f0264175p-154",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 1.2230571313381887e-47,
+     "E_ref": 4.588543728983863e-47,
+     "1e-7": {
+      "v": "-0x1.50f5741b192b3p-111",
+      "e": "0x1.442acfed5cc67p-146",
+      "usable": true,
+      "err_over_e": 11.35395462054792,
+      "honest": false,
+      "E_ref_over_e": 0.0032323999410656667,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.50f5741b192b3p-111",
+      "e": "0x1.442acfed5cc67p-146",
+      "usable": true,
+      "err_over_e": 11.35395462054792,
+      "honest": false,
+      "E_ref_over_e": 0.0032323999410656667,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.650b5b0ae83a2p-74",
+    "E_sum_scaled": 2.0673070820073355e-33,
+    "err_over_E": 11.35395212563393,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.650b5b0ae83a2p-74",
+    "E_sum_scaled": 2.0673070820073355e-33,
+    "err_over_E": 11.35395212563393,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.650b5b0ccfb94p-74"
+  },
+  {
+   "row": "2-21450",
+   "group": "control_group",
+   "s": "0x1.99b783f52805bp+38",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.227ca138c78e2p-113",
+     "R1_err": "0x1.cbee1c93a9a90p-157",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 2.5658541216885078e-48,
+     "E_ref": 9.834280026608355e-48,
+     "1e-7": {
+      "v": "-0x1.227ca134c73ecp-113",
+      "e": "0x1.037698b50c35fp-146",
+      "usable": true,
+      "err_over_e": 7.895607482022522,
+      "honest": false,
+      "E_ref_over_e": 0.0008655377606708916,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.227ca134c73ecp-113",
+      "e": "0x1.037698b50c35fp-146",
+      "usable": true,
+      "err_over_e": 7.895607482022522,
+      "honest": false,
+      "E_ref_over_e": 0.0008655377606708916,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.d0e95a60843bep-75",
+    "E_sum_scaled": 4.9985064133435655e-33,
+    "err_over_E": 7.89560787936482,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.d0e95a60843bep-75",
+    "E_sum_scaled": 4.9985064133435655e-33,
+    "err_over_E": 7.89560787936482,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.d0e95a66eb990p-75"
+  },
+  {
+   "row": "1-20652",
+   "group": "control_group",
+   "s": "0x1.640e49fbf6166p+39",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "-0x1.d58391163c03cp-112",
+     "R1_err": "0x1.799ecef4a242ep-155",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 8.381790130849126e-48,
+     "E_ref": 3.229729065523803e-47,
+     "1e-7": {
+      "v": "-0x1.d583910cf1626p-112",
+      "e": "0x1.85b0d1e1703c0p-141",
+      "usable": true,
+      "err_over_e": 0.762986631348583,
+      "honest": true,
+      "E_ref_over_e": 5.9144641211311114e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "-0x1.d583910cf1626p-112",
+      "e": "0x1.85b0d1e1703c0p-141",
+      "usable": true,
+      "err_over_e": 0.762986631348583,
+      "honest": true,
+      "E_ref_over_e": 5.9144641211311114e-05,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "-0x1.4682954c4709bp-72",
+    "E_sum_scaled": 4.175405323224091e-31,
+    "err_over_E": 0.7629866319151045,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "-0x1.4682954c4709bp-72",
+    "E_sum_scaled": 4.175405323224091e-31,
+    "err_over_E": 0.7629866319151045,
+    "honest": true,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "-0x1.46829552bd304p-72"
+  },
+  {
+   "row": "2-33279",
+   "group": "control_group",
+   "s": "0x1.d7771302585e4p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.af89a649ba396p+4",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.dbe9dcbc6e9cep-87",
+     "R1_err": "0x1.861001cb4f27ep-112",
+     "R1_message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.",
+     "R1_last": 41,
+     "R2_j_final": 13,
+     "R2_err": "0x1.8000000000000p-137",
+     "R1_minus_R2": 1.1178469570444013e-34,
+     "E_ref": 2.934504303354128e-34,
+     "1e-7": {
+      "v": "0x1.dbe9d0a19c01ap-87",
+      "e": "0x1.e5615ae000000p-110",
+      "usable": true,
+      "err_over_e": 3.1921595569534142,
+      "honest": false,
+      "E_ref_over_e": 0.20090562652045424,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 8,
+      "quad_neval": 315
+     },
+     "1e-8": {
+      "v": "0x1.dbe9d0a19c01ap-87",
+      "e": "0x1.e5615ae000000p-110",
+      "usable": true,
+      "err_over_e": 3.1921595569534142,
+      "honest": false,
+      "E_ref_over_e": 0.20090562652045424,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 8,
+      "quad_neval": 315
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.b63c45f003deep-49",
+    "E_sum_scaled": 3.697107735004926e-22,
+    "err_over_E": 3.192159556704062,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.b63c45f003deep-49",
+    "E_sum_scaled": 3.697107735004926e-22,
+    "err_over_E": 3.192159556704062,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.b63c5115814bbp-49"
+  },
+  {
+   "row": "0-10460",
+   "group": "control_group",
+   "s": "0x1.d7771302585e4p+37",
+   "band": "seam",
+   "n_sub": 1,
+   "usable": true,
+   "subs": [
+    {
+     "i": 0,
+     "a": "0x1.1d6aebc1e2ea1p+5",
+     "b": "0x1.2aaf213520fc0p+5",
+     "ref": "0x1.08feb08d0faabp-110",
+     "R1_err": "0x1.a785ba1190f56p-154",
+     "R1_message": null,
+     "R1_last": 61,
+     "R2_j_final": 8,
+     "R2_err": "0x0.0p+0",
+     "R1_minus_R2": 1.9158377441940858e-47,
+     "E_ref": 7.244644131998061e-47,
+     "1e-7": {
+      "v": "0x1.08feb08ba5c39p-110",
+      "e": "0x1.a8394e1f3d808p-144",
+      "usable": true,
+      "err_over_e": 3.4123761168406577,
+      "honest": false,
+      "E_ref_over_e": 0.000974947699273723,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "1e-8": {
+      "v": "0x1.08feb08ba5c39p-110",
+      "e": "0x1.a8394e1f3d808p-144",
+      "usable": true,
+      "err_over_e": 3.4123761168406577,
+      "honest": false,
+      "E_ref_over_e": 0.000974947699273723,
+      "quad_message": null,
+      "quad_limit_reached": false,
+      "quad_last": 1,
+      "quad_neval": 21
+     },
+     "nearer": "tie"
+    }
+   ],
+   "1e-7": {
+    "V": "0x1.e807d8e25375bp-73",
+    "E_sum_scaled": 1.880854469999647e-32,
+    "err_over_E": 3.4123766396649455,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "1e-8": {
+    "V": "0x1.e807d8e25375bp-73",
+    "E_sum_scaled": 1.880854469999647e-32,
+    "err_over_E": 3.4123766396649455,
+    "honest": false,
+    "any_quad_limit": false
+   },
+   "nearer": "tie",
+   "T_ref_scaled": "0x1.e807d8e4edf64p-73"
+  }
+ ]
+}

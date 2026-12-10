@@ -1,0 +1,9 @@
+checkpoint units 18560 ; analytic flag values Counter({True: 16143, False: 2417})
+('1e-7', '  of which every analytic-route Levin call in calls.jsonl converged') 1205
+('1e-7', '  of which the row has no analytic-route Levin call in calls.jsonl') 12
+('1e-7', 'F5 differs from F1') 1205
+('1e-7', 'F5 false') 1206
+('1e-8', '  of which every analytic-route Levin call in calls.jsonl converged') 1212
+('1e-8', '  of which the row has no analytic-route Levin call in calls.jsonl') 14
+('1e-8', 'F5 differs from F1') 1212
+('1e-8', 'F5 false') 1229

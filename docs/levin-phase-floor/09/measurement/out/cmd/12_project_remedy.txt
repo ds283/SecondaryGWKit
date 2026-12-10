@@ -1,0 +1,8 @@
+# 2026-12-10T04:35:44Z project_remedy_09.py
+a-run-base {"units": 664, "status": {"done": 664}, "sum_wall_s": 27123.872246006038, "sum_rebuild_s": 6.997812126064673, "makespan_s": 6457.296269330895, "largest_group_s": 5405.697036877507}
+a-run-b {"units": 664, "status": {"done": 664}, "sum_wall_s": 22398.224144194974, "sum_rebuild_s": 5.285416626604274, "makespan_s": 5373.468555615749, "largest_group_s": 4322.623416460352}
+a-run-c {"units": 664, "status": {"done": 664}, "sum_wall_s": 29016.36845138762, "sum_rebuild_s": 7.8648332501761615, "makespan_s": 6671.910667173332, "largest_group_s": 5852.095981171355}
+projection {"nominal_s": 9685.944403996342, "pessimistic_s": 19371.888807992684}
+exit 0
+0c37fc44ed5d57c4fca8fe372d76173275b7f5c4f04d264e4177d06e69c4e761  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/project_remedy_09.py
+1140a0e54750ed711a01738011273d55c83a709e7dceafc47f209a16d39d8637  /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/analysis/project_remedy_09.json

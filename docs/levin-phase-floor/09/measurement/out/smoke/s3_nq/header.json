@@ -1,0 +1,15 @@
+{
+ "title": "levin-phase-floor 09 Part A: numeric_quad replayed with full_output (and references)",
+ "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/nq_replay_09.py",
+ "script_sha256": "21364424df0aedbb0e0d28fa1869aa34508fe7ed1c8369a8389a44f5d086a086",
+ "inputs": {
+  "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/smoke/nq_units_s3.json": "4ba21fc9540ea1afcbaefc0c24a577bde8b63014af5928679d043cd3c920e655"
+ },
+ "git_head": "9380f808b59c565d8ba6b6e15b48180e30321bd4",
+ "git_status_short": "",
+ "levin_quadrature_sha256": "b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284",
+ "QuadSourceIntegral_sha256": "fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361",
+ "simple_quadrature_sha256": "8ef4b5a9e22007e12195d17fa2d635d15d512ab2a1d53c40e814fc5239ba6fa9",
+ "utc": "2026-12-09T20:04:12+00:00",
+ "host": "mps026298.phys.susx.ac.uk"
+}

@@ -1,0 +1,27 @@
+directory listing:
+  handover-A3-v2-lambdacdm-shard0000.sqlite  106340352  2026-12-09T19:43:37Z
+  handover-A3-v2-lambdacdm-shard0001.sqlite  107569152  2026-12-09T19:43:37Z
+  handover-A3-v2-lambdacdm-shard0002.sqlite  107429888  2026-12-09T19:43:37Z
+  handover-A3-v2-lambdacdm-shard0003.sqlite  105791488  2026-12-09T19:43:37Z
+  handover-A3-v2-lambdacdm.manifest.json  10772  2026-12-09T19:46:06Z
+  handover-A3-v2-lambdacdm.sqlite  36864  2026-12-09T19:43:36Z
+handover-A3-v2-lambdacdm-shard0000.sqlite: size 106340352
+  sha256 as is      01c94faaa9512a7f7f663f023467ef16873bddbf58756e35ed966456cd08b837  equal to retired False
+  offset 96 (SQLITE_VERSION_NUMBER) 3054001; offset 92 (version-valid-for) 12769; offset 24 (change counter) 12769
+  sha256 with 96-99 = 3053004  bb007a4c11d4c6ce73962611405694d279942902fcab179cf34dc6490e22ef17  equal to retired True
+handover-A3-v2-lambdacdm-shard0001.sqlite: size 107569152
+  sha256 as is      7e3e71849ba5e217f5b2037e42a5fed325898d69c174bbc14c3b75b71d29988d  equal to retired False
+  offset 96 (SQLITE_VERSION_NUMBER) 3054001; offset 92 (version-valid-for) 12567; offset 24 (change counter) 12567
+  sha256 with 96-99 = 3053004  aae63ccde9296c914f0ba5f2adc91544773998355cd53a3290cf2a84c25ffb05  equal to retired True
+handover-A3-v2-lambdacdm-shard0002.sqlite: size 107429888
+  sha256 as is      63663315a6b0490b4c8e1d8c9f24b5dcb4ac0d64413bb8ed187d29bfa7872597  equal to retired False
+  offset 96 (SQLITE_VERSION_NUMBER) 3054001; offset 92 (version-valid-for) 12355; offset 24 (change counter) 12355
+  sha256 with 96-99 = 3053004  5e2bda9baf1c41b394c171f81b7535240085680c4befbd3b6717c0a07e4c2a66  equal to retired True
+handover-A3-v2-lambdacdm-shard0003.sqlite: size 105791488
+  sha256 as is      9dbd2d13549f76fea0aace145898701ea12e6b71b6378ba4ed882c9a3f6c0310  equal to retired False
+  offset 96 (SQLITE_VERSION_NUMBER) 3054001; offset 92 (version-valid-for) 12971; offset 24 (change counter) 12971
+  sha256 with 96-99 = 3053004  ecc3330df911285b48e1fcfbe386c924ccfae69eba0428b0b492751b17dfd3de  equal to retired True
+handover-A3-v2-lambdacdm.sqlite: size 36864
+  sha256 as is      1542e05c02571e10905e5cbead2619694a437d58b6113502b0ae1dc6a1b06522  equal to retired True
+  offset 96 (SQLITE_VERSION_NUMBER) 3053004; offset 92 (version-valid-for) 177; offset 24 (change counter) 177
+  sha256 with 96-99 = 3053004  1542e05c02571e10905e5cbead2619694a437d58b6113502b0ae1dc6a1b06522  equal to retired True

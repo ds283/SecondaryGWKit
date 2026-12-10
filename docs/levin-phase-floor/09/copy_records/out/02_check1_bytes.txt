@@ -1,0 +1,17 @@
+# 2026-12-09T19:43:47Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80; check 1: shasum -a 256 of var/levin-phase-floor-09/a3v2_copy/*.sqlite against docs/levin-phase-floor/08/a3v2_copy_retired/01_sha256_before.txt
+01c94faaa9512a7f7f663f023467ef16873bddbf58756e35ed966456cd08b837  handover-A3-v2-lambdacdm-shard0000.sqlite
+7e3e71849ba5e217f5b2037e42a5fed325898d69c174bbc14c3b75b71d29988d  handover-A3-v2-lambdacdm-shard0001.sqlite
+63663315a6b0490b4c8e1d8c9f24b5dcb4ac0d64413bb8ed187d29bfa7872597  handover-A3-v2-lambdacdm-shard0002.sqlite
+9dbd2d13549f76fea0aace145898701ea12e6b71b6378ba4ed882c9a3f6c0310  handover-A3-v2-lambdacdm-shard0003.sqlite
+1542e05c02571e10905e5cbead2619694a437d58b6113502b0ae1dc6a1b06522  handover-A3-v2-lambdacdm.sqlite
+1,4c1,4
+< 01c94faaa9512a7f7f663f023467ef16873bddbf58756e35ed966456cd08b837  handover-A3-v2-lambdacdm-shard0000.sqlite
+< 7e3e71849ba5e217f5b2037e42a5fed325898d69c174bbc14c3b75b71d29988d  handover-A3-v2-lambdacdm-shard0001.sqlite
+< 63663315a6b0490b4c8e1d8c9f24b5dcb4ac0d64413bb8ed187d29bfa7872597  handover-A3-v2-lambdacdm-shard0002.sqlite
+< 9dbd2d13549f76fea0aace145898701ea12e6b71b6378ba4ed882c9a3f6c0310  handover-A3-v2-lambdacdm-shard0003.sqlite
+---
+> bb007a4c11d4c6ce73962611405694d279942902fcab179cf34dc6490e22ef17  handover-A3-v2-lambdacdm-shard0000.sqlite
+> aae63ccde9296c914f0ba5f2adc91544773998355cd53a3290cf2a84c25ffb05  handover-A3-v2-lambdacdm-shard0001.sqlite
+> 5e2bda9baf1c41b394c171f81b7535240085680c4befbd3b6717c0a07e4c2a66  handover-A3-v2-lambdacdm-shard0002.sqlite
+> ecc3330df911285b48e1fcfbe386c924ccfae69eba0428b0b492751b17dfd3de  handover-A3-v2-lambdacdm-shard0003.sqlite
+diff exit 1 (0 = check 1 holds)

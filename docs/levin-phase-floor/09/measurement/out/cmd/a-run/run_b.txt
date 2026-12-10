@@ -1,0 +1,71 @@
+$ /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/run_units_d.py tree /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/sample_arun_09.json /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/runs/a-run-b --workers 5 --atol-variant-09 b
+# PYTHONPATH /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80
+# host mps026298.phys.susx.ac.uk
+# start 2026-12-09T23:03:42Z
+# ----
+# levin-phase-floor 09 Part A: atol_variant_09 b, rtol_div_09 None; census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d None, instrument_d_atol False
+# written 2026-12-09T23:03:43Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 493a79d9ab83e7bf542252e8b8458067150630bc1e1f03a4b612565869154bc9
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 HEAD 9380f808b59c565d8ba6b6e15b48180e30321bd4 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 48b93a2cb64a37270febe72b3d2da678fd6af951 (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/sample_arun_09.json sha256 8bf78ec0b52e81235afee5bfe6774e78af2ebe1e9f0b1634acb4afd30aadf65c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 at 9380f808b59c565d8ba6b6e15b48180e30321bd4
+# 858 units in 16 workers: tree-1e-7-k0_101 (93), tree-1e-7-k0_202 (9), tree-1e-7-k1_102 (115), tree-1e-7-k1_301 (12), tree-1e-7-k2_2 (147), tree-1e-7-k2_302 (38), tree-1e-7-k3_1 (76), tree-1e-7-k3_201 (10), tree-1e-8-k0_101 (77), tree-1e-8-k0_202 (11), tree-1e-8-k1_102 (102), tree-1e-8-k1_301 (11), tree-1e-8-k2_2 (19), tree-1e-8-k2_302 (30), tree-1e-8-k3_1 (99), tree-1e-8-k3_201 (9)
+tree-1e-7-k0_101: pid 30905 (93 units)
+tree-1e-7-k0_202: pid 30906 (9 units)
+tree-1e-7-k1_102: pid 30907 (115 units)
+tree-1e-7-k1_301: pid 30908 (12 units)
+tree-1e-7-k2_2: pid 30909 (147 units)
+tree-1e-7-k1_301: exit 0 after 218.2 s
+tree-1e-7-k2_302: pid 31362 (38 units)
+tree-1e-7-k0_202: exit 0 after 242.7 s
+tree-1e-7-k3_1: pid 31382 (76 units)
+tree-1e-7-k2_302: exit 0 after 463.7 s
+tree-1e-7-k3_201: pid 32417 (10 units)
+tree-1e-7-k3_201: exit 0 after 228.9 s
+tree-1e-8-k0_101: pid 33210 (77 units)
+tree-1e-7-k3_1: exit 0 after 3171.7 s
+tree-1e-8-k0_202: pid 37407 (11 units)
+tree-1e-8-k0_202: exit 0 after 316.4 s
+tree-1e-8-k1_102: pid 38002 (102 units)
+tree-1e-8-k0_101: exit 0 after 3309.4 s
+tree-1e-8-k1_301: pid 38819 (11 units)
+tree-1e-8-k1_301: exit 0 after 101.7 s
+tree-1e-8-k2_2: pid 38908 (19 units)
+tree-1e-7-k0_101: exit 0 after 4405.1 s
+tree-1e-8-k2_302: pid 38986 (30 units)
+tree-1e-8-k2_2: exit 0 after 405.1 s
+tree-1e-8-k3_1: pid 39720 (99 units)
+tree-1e-8-k2_302: exit 0 after 384.1 s
+tree-1e-8-k3_201: pid 39756 (9 units)
+tree-1e-8-k3_201: exit 0 after 345.8 s
+tree-1e-7-k1_102: exit 0 after 5493.8 s
+tree-1e-7-k2_2: exit 0 after 5993.1 s
+tree-1e-8-k1_102: exit 0 after 4850.9 s
+tree-1e-8-k3_1: exit 0 after 4041.6 s
+exit codes {tree-1e-7-k0_101: 0, tree-1e-7-k0_202: 0, tree-1e-7-k1_102: 0, tree-1e-7-k1_301: 0, tree-1e-7-k2_2: 0, tree-1e-7-k2_302: 0, tree-1e-7-k3_1: 0, tree-1e-7-k3_201: 0, tree-1e-8-k0_101: 0, tree-1e-8-k0_202: 0, tree-1e-8-k1_102: 0, tree-1e-8-k1_301: 0, tree-1e-8-k2_2: 0, tree-1e-8-k2_302: 0, tree-1e-8-k3_1: 0, tree-1e-8-k3_201: 0}
+refused: []
+bye tree-1e-7-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k0_202: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k1_102: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k1_301: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k2_2: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k3_1: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k3_201: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k0_101: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k0_202: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k1_102: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k1_301: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k2_2: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k3_1: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k3_201: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 858 of 858; not done []; wall 8776 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/runs/a-run-b/units.jsonl sha256 b2899be4ec88feeb4c883764e0285d4f49548da0e48a46917434e186b3d1085b
+# ----
+# end 2026-12-10T01:30:00Z
+# exit 0

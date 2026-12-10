@@ -1,0 +1,14 @@
+h-1e-7-0-33549 (mover_R0): census_compare True; re-run equal to the agent's record {'a': True, 'b': True, 'value': True, 'abserr': True, 'fingerprint': True, 'R1': {'value': True, 'err': True, 'neval': True, 'last': True, 'message': True}, 'R2': {'value': True, 'err': True, 'j_final': True, 'history': True}}
+  CC: value -0x1.76b1de1b99a7dp-81 own err 0 j_final 8 evals 99645 0.4 s; sum(w)-2 = 0
+  R1 -0x1.76b1de1b9dec0p-81 R2 -0x1.76b1de1b99a7dp-81; agent's E_ref 1e-34
+  |CC - R1| = 1.605e-36 = 0.01604 E_ref; |CC - R2| = 0 = 0 E_ref; within E_ref: True
+  1e-7: v -0x1.76b1de7bcec01p-81 e 0x1.e7ac06e280000p-107: |v - CC|/e = 0.789116 (agent, against R1: 0.788979); honest True (agent: True)
+  1e-8: v -0x1.76b1ddc50e2fap-81 e 0x1.0fca15c72367cp-107: |v - CC|/e = 1.2737 (agent, against R1: 1.27395); honest False (agent: False)
+  nearer to CC: 1e-8 (agent, to R1: 1e-8)
+h-1e-7-3-186 (control_R0): census_compare True; re-run equal to the agent's record {'a': True, 'b': True, 'value': True, 'abserr': True, 'fingerprint': True, 'R1': {'value': True, 'err': True, 'neval': True, 'last': True, 'message': True}, 'R2': {'value': True, 'err': True, 'j_final': True, 'history': True}}
+  CC: value -0x1.1205c50ecec9fp-114 own err 0 j_final 3 evals 2925 0.0 s; sum(w)-2 = 0
+  R1 -0x1.1205c50bce554p-114 R2 -0x1.1205c50eced3cp-114; agent's E_ref 3.365e-44
+  |CC - R1| = 3.365e-44 = 1 E_ref; |CC - R2| = 1.678e-48 = 4.988e-05 E_ref; within E_ref: True
+  1e-7: v -0x1.1205c4e4c3c46p-114 e 0x1.3b3a6f399bcf5p-141: |v - CC|/e = 1.06699 (agent, against R1: 0.990806); honest False (agent: True)
+  1e-8: v -0x1.1205c4e4c3c46p-114 e 0x1.3b3a6f399bcf5p-141: |v - CC|/e = 1.06699 (agent, against R1: 0.990806); honest False (agent: True)
+  nearer to CC: tie (agent, to R1: tie)

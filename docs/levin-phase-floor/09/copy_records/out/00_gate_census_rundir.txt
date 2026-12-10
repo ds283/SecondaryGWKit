@@ -1,0 +1,5 @@
+# census run dir sha256 against docs/levin-phase-floor/08/census/out/census_run_files.sha256 (columns sha256 size path), 2026-12-09T19:43:15Z
+files not OK: 0
+files in dir: 150
+lines in list: 150
+done 2026-12-09T19:43:56Z

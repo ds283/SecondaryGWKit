@@ -1,0 +1,46 @@
+ 8:11  up 16 days, 21:56, 3 users, load averages: 89.23 94.12 94.97
+# levin-phase-floor 09 Part A: atol_variant_09 b, rtol_div_09 None; census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d None, instrument_d_atol False
+# written 2026-12-10T08:11:12Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 493a79d9ab83e7bf542252e8b8458067150630bc1e1f03a4b612565869154bc9
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 HEAD 9380f808b59c565d8ba6b6e15b48180e30321bd4 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 48b93a2cb64a37270febe72b3d2da678fd6af951 (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/orchestrator_check/units_bc.json sha256 809d873c34300fa64a51d010bbbe789d97775135b666e0dd45268b2000c2a07c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 at 9380f808b59c565d8ba6b6e15b48180e30321bd4
+# 2 units in 2 workers: tree-1e-7-k2_302 (1), tree-1e-8-k2_2 (1)
+tree-1e-7-k2_302: pid 59780 (1 units)
+tree-1e-8-k2_2: pid 59781 (1 units)
+tree-1e-7-k2_302: exit 0 after 60.1 s
+tree-1e-8-k2_2: exit 0 after 63.2 s
+exit codes {tree-1e-7-k2_302: 0, tree-1e-8-k2_2: 0}
+refused: []
+bye tree-1e-7-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k2_2: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 2 of 2; not done []; wall 64 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/orchestrator_check/b/units.jsonl sha256 6b95737b9d1a3eb601c50c4911fbc77b1fe8d4a076187240e6d28373a1b5ccee
+exit 0
+2026-12-10T08:12:16Z
+ 8:12  up 16 days, 21:57, 3 users, load averages: 53.06 84.21 91.29
+# levin-phase-floor 09 Part A: atol_variant_09 c, rtol_div_09 None; census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d None, instrument_d_atol False
+# written 2026-12-10T08:12:17Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 493a79d9ab83e7bf542252e8b8458067150630bc1e1f03a4b612565869154bc9
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 HEAD 9380f808b59c565d8ba6b6e15b48180e30321bd4 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 48b93a2cb64a37270febe72b3d2da678fd6af951 (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/orchestrator_check/units_bc.json sha256 809d873c34300fa64a51d010bbbe789d97775135b666e0dd45268b2000c2a07c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 at 9380f808b59c565d8ba6b6e15b48180e30321bd4
+# 2 units in 2 workers: tree-1e-7-k2_302 (1), tree-1e-8-k2_2 (1)
+tree-1e-7-k2_302: pid 59960 (1 units)
+tree-1e-8-k2_2: pid 59961 (1 units)
+tree-1e-7-k2_302: exit 0 after 56.1 s
+tree-1e-8-k2_2: exit 0 after 58.1 s
+exit codes {tree-1e-7-k2_302: 0, tree-1e-8-k2_2: 0}
+refused: []
+bye tree-1e-7-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k2_2: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 2 of 2; not done []; wall 59 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/orchestrator_check/c/units.jsonl sha256 49e8005dab32d450c0f76e2dbdb4e9459203ca88ea6f871ff7c6beeb4a75d473
+exit 0
+2026-12-10T08:13:16Z

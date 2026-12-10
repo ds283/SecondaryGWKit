@@ -1,0 +1,8 @@
+# 2026-12-09T20:01:18Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80; PYTHONPATH=<worktree> python -B scripts/select_nq_09.py state
+units scanned 18560; with a numeric_quad sub-interval 6960
+C-ref rows 98 (movers 49: 26 R0, 23 with groups; control 26 + 23 from 2391 + 671); F2 units 6960, cref 98
+13ae954bce242ecaa37a2a4e9a65f59e9f020fa1e03d6e4537c7dd2bffaa3dd6  8983786  census_scan_09.jsonl
+5a14bbe8f46ea3875d8e8711f72ca33bfd9e305d0a799fbb3495242237b04978  3663  selection_cref_09.json
+9178313a6a2dfb6645e044dc1bf4251e8658acfbba280f48205febee54257cca  2025960  units_nq_09.json
+exit 0
+# end 2026-12-09T20:02:30Z

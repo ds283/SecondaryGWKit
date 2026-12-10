@@ -1,0 +1,21 @@
+# 2026-12-09T19:45:54Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80; PYTHONPATH=<worktree> /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B -m runregistrykit store create --purpose ... /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm.sqlite
+>> create: /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm.manifest.json
+{
+  "created": "2026-12-09T19:45:55+00:00",
+  "datastore": "handover-A3-v2-lambdacdm.sqlite",
+  "history": [
+    {
+      "from": null,
+      "git_dirty": false,
+      "git_head": "9380f808b59c565d8ba6b6e15b48180e30321bd4",
+      "operation": "create",
+      "to": "var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm.sqlite",
+      "when": "2026-12-09T19:45:55+00:00"
+    }
+  ],
+  "name": "handover-A3-v2-lambdacdm",
+  "purpose": "levin-phase-floor 09 Part 0: certified scratch copy of A3 v2 (handover-A3-v2-lambdacdm) with the three nullable theta_residual columns added, rebuilt by 06's make_copy.py (paths changed only) on the user's word (2026-12-09) for 09's Part A replays and references; certified by 06's certify_copy.py and fingerprint 0e32f24a (its shard bytes differ from 06's retired copy only in SQLite's version stamp, offset 96: 3054001 against 3053004); read-only; not retired by prompt 09",
+  "sidecar_format": 1,
+  "store_id": "deda1498056e4704a86c8f533cbfdc75"
+}
+exit 0

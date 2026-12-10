@@ -1,0 +1,6 @@
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80
+# PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/tables_09.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/tables_09.md
+# start 2026-12-10T07:29:36Z
+36518e7688a9345e2b9a2fc59144c16c89e44df213c6954b0c9f001f19aa497a  55096  tables_09.md
+# exit 0
+# end 2026-12-10T07:29:36Z

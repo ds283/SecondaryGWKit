@@ -1,0 +1,52 @@
+{
+ "units": [
+  {
+   "uid": "h-1e-8-3-914",
+   "row": "3-914",
+   "rtol": "1e-8",
+   "shard": 3,
+   "serial": 914,
+   "k_key": "3:1",
+   "pickle": [
+    "regions_1e-8-k3_1.pkl",
+    13088513,
+    137047,
+    "6b4a3562df84d5444c1a82d07e106d4f4ce5267c441cce23af891ba893984bd9"
+   ],
+   "census_numeric_quad": "0x1.58d932e6efeeep-41",
+   "cref": false
+  },
+  {
+   "uid": "h-1e-8-3-782",
+   "row": "3-782",
+   "rtol": "1e-8",
+   "shard": 3,
+   "serial": 782,
+   "k_key": "3:1",
+   "pickle": [
+    "regions_1e-8-k3_1.pkl",
+    5308640,
+    62892,
+    "68e62a329996bbade49e5eb4c8fac846996b15fc326b773549228fe3f8a349c7"
+   ],
+   "census_numeric_quad": "0x1.d07ddb644b2fbp-41",
+   "cref": false
+  },
+  {
+   "uid": "h-1e-7-3-480",
+   "row": "3-480",
+   "rtol": "1e-7",
+   "shard": 3,
+   "serial": 480,
+   "k_key": "3:1",
+   "pickle": [
+    "regions_1e-7-k3_1.pkl",
+    56579,
+    1666,
+    "d2af1d08c5b93cfe586bcdc5093cc6e8f09b2ffbad3bee78c153c357acb66931"
+   ],
+   "census_numeric_quad": "-0x1.b326c97468b5dp-70",
+   "cref": false
+  }
+ ]
+}

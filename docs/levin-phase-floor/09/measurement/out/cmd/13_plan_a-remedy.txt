@@ -1,0 +1,34 @@
+{
+ "label": "a-remedy",
+ "header": [
+  "{\"title\": \"levin-phase-floor 09 Part A: the plan of a-remedy\", \"script\": \"/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/plan_09.py\", \"script_sha256\": \"d2fb742eb5045293f391aa100b4916ee654c9fc6f8762e3bbe62426bfb0868d3\", \"inputs\": {\"/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/units_remedy_09.json\": \"208d044182670177664c127c88b3a21ccc1c88a510ea2ec1181fa48c0dcd4b0f\", \"/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/remedy_div_09.json\": \"c9d7e5aa2c9b9ed4a62e3a623b2f47e0af4a8f8bd4827742bac4dd7c148cfc60\"}, \"git_head\": \"9380f808b59c565d8ba6b6e15b48180e30321bd4\", \"git_status_short\": \"\", \"levin_quadrature_sha256\": \"b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284\", \"QuadSourceIntegral_sha256\": \"fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361\", \"simple_quadrature_sha256\": \"8ef4b5a9e22007e12195d17fa2d635d15d512ab2a1d53c40e814fc5239ba6fa9\", \"utc\": \"2026-12-10T04:36:13+00:00\", \"host\": \"mps026298.phys.susx.ac.uk\"}"
+ ],
+ "backstop_s": 29058.0,
+ "backstop_divisor": 1,
+ "check_after_s": 1800.0,
+ "stages": [
+  {
+   "name": "remedy",
+   "max_parallel": 1,
+   "jobs": [
+    {
+     "name": "run_remedy",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80",
+     "projected_s": 9686.0,
+     "argv": [
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/run_units_d.py",
+      "tree",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/units_remedy_09.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/runs/a-remedy",
+      "--workers",
+      "5",
+      "--rtol-div-09",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/remedy_div_09.json"
+     ]
+    }
+   ]
+  }
+ ]
+}

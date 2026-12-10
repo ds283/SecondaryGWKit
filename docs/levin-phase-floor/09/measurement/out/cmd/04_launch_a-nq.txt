@@ -1,0 +1,8 @@
+# 2026-12-09T20:05:14Z launch_d.py a-nq
+run id      levin-phase-floor-09-a-nq-20261209T200514
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-a-nq-20261209T200514
+plan        /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/plan_a-nq.json (1 commands)
+sh pid      12691
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/run_d.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-a-nq-20261209T200514 --plan /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/plan_a-nq.json; exit $?
+launcher    pid 12686, exiting without waiting
+exit 0

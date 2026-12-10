@@ -1,0 +1,8 @@
+# 2026-12-10T04:36:16Z launch_d.py a-remedy
+run id      levin-phase-floor-09-a-remedy-20261210T043616
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-a-remedy-20261210T043616
+plan        /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/plan_a-remedy.json (1 commands)
+sh pid      35650
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/run_d.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-a-remedy-20261210T043616 --plan /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/plan_a-remedy.json; exit $?
+launcher    pid 35645, exiting without waiting
+exit 0

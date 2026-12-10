@@ -1,0 +1,5 @@
+# 2026-12-09T21:14:43Z select_remedy_09.py
+units 664 {'1e-7': 400, '1e-8': 264}; C_sum min 2.001 median 3.624 max 503.4
+208d044182670177664c127c88b3a21ccc1c88a510ea2ec1181fa48c0dcd4b0f  units_remedy_09.json
+c9d7e5aa2c9b9ed4a62e3a623b2f47e0af4a8f8bd4827742bac4dd7c148cfc60  remedy_div_09.json
+exit 0

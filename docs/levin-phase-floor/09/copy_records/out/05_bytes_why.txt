@@ -1,0 +1,36 @@
+# 2026-12-09T19:45:18Z cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80; command: /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/copy_records/scripts/bytes_why_09.py docs/levin-phase-floor/08/a3v2_copy_retired/01_sha256_before.txt
+# script bytes_why_09.py sha256 0fc7884309e0b5baeea46f354318616d18e0b0c080c029e8df654be248eaf329
+# input docs/levin-phase-floor/08/a3v2_copy_retired/01_sha256_before.txt sha256 68c03343977e6531abe51408cdadd4c750b7249047e292187a6bd91a4f1d7032
+== handover-A3-v2-lambdacdm-shard0000.sqlite: sizes A3 v2 106340352, copy 106340352; page size 4096
+   differing byte ranges vs A3 v2: 178; pages (1-based) touched: [1, 63, 92, 127]
+   first ranges: [(27, 28), (43, 44), (95, 96), (98, 100), (253953, 253955), (253957, 253959), (253960, 253988), (253990, 253992), (253994, 254290), (254291, 254303), (254304, 254305), (254306, 254310)]
+   A3 v2: change counter(24) 12766, schema cookie(40) 167, version-valid-for(92) 12766, SQLITE_VERSION_NUMBER(96) 3053004
+   copy: change counter(24) 12769, schema cookie(40) 170, version-valid-for(92) 12769, SQLITE_VERSION_NUMBER(96) 3054001
+   copy sha256 01c94faaa9512a7f7f663f023467ef16873bddbf58756e35ed966456cd08b837; retired bb007a4c11d4c6ce73962611405694d279942902fcab179cf34dc6490e22ef17; equal False
+   with offset 96 set to 3053004: sha256 bb007a4c11d4c6ce73962611405694d279942902fcab179cf34dc6490e22ef17; equal to retired True
+   with offset 96 set to 3054001: sha256 01c94faaa9512a7f7f663f023467ef16873bddbf58756e35ed966456cd08b837; equal to retired False
+== handover-A3-v2-lambdacdm-shard0001.sqlite: sizes A3 v2 107569152, copy 107569152; page size 4096
+   differing byte ranges vs A3 v2: 158; pages (1-based) touched: [1, 63, 92, 127]
+   first ranges: [(27, 28), (43, 44), (95, 96), (98, 100), (253953, 253955), (253957, 253959), (253960, 253988), (253990, 253992), (253994, 254387), (254388, 254422), (254424, 254458), (254459, 254467)]
+   A3 v2: change counter(24) 12564, schema cookie(40) 167, version-valid-for(92) 12564, SQLITE_VERSION_NUMBER(96) 3053004
+   copy: change counter(24) 12567, schema cookie(40) 170, version-valid-for(92) 12567, SQLITE_VERSION_NUMBER(96) 3054001
+   copy sha256 7e3e71849ba5e217f5b2037e42a5fed325898d69c174bbc14c3b75b71d29988d; retired aae63ccde9296c914f0ba5f2adc91544773998355cd53a3290cf2a84c25ffb05; equal False
+   with offset 96 set to 3053004: sha256 aae63ccde9296c914f0ba5f2adc91544773998355cd53a3290cf2a84c25ffb05; equal to retired True
+   with offset 96 set to 3054001: sha256 7e3e71849ba5e217f5b2037e42a5fed325898d69c174bbc14c3b75b71d29988d; equal to retired False
+== handover-A3-v2-lambdacdm-shard0002.sqlite: sizes A3 v2 107429888, copy 107429888; page size 4096
+   differing byte ranges vs A3 v2: 162; pages (1-based) touched: [1, 63, 92, 127]
+   first ranges: [(27, 28), (43, 44), (95, 96), (98, 100), (253953, 253955), (253957, 253959), (253960, 253988), (253990, 253992), (253994, 254387), (254388, 254422), (254424, 254458), (254459, 254467)]
+   A3 v2: change counter(24) 12352, schema cookie(40) 167, version-valid-for(92) 12352, SQLITE_VERSION_NUMBER(96) 3053004
+   copy: change counter(24) 12355, schema cookie(40) 170, version-valid-for(92) 12355, SQLITE_VERSION_NUMBER(96) 3054001
+   copy sha256 63663315a6b0490b4c8e1d8c9f24b5dcb4ac0d64413bb8ed187d29bfa7872597; retired 5e2bda9baf1c41b394c171f81b7535240085680c4befbd3b6717c0a07e4c2a66; equal False
+   with offset 96 set to 3053004: sha256 5e2bda9baf1c41b394c171f81b7535240085680c4befbd3b6717c0a07e4c2a66; equal to retired True
+   with offset 96 set to 3054001: sha256 63663315a6b0490b4c8e1d8c9f24b5dcb4ac0d64413bb8ed187d29bfa7872597; equal to retired False
+== handover-A3-v2-lambdacdm-shard0003.sqlite: sizes A3 v2 105791488, copy 105791488; page size 4096
+   differing byte ranges vs A3 v2: 156; pages (1-based) touched: [1, 63, 93, 127]
+   first ranges: [(27, 28), (43, 44), (95, 96), (98, 100), (253953, 253955), (253957, 253959), (253962, 253992), (253994, 254498), (254499, 254529), (254530, 254587), (254588, 254633), (254639, 254657)]
+   A3 v2: change counter(24) 12968, schema cookie(40) 167, version-valid-for(92) 12968, SQLITE_VERSION_NUMBER(96) 3053004
+   copy: change counter(24) 12971, schema cookie(40) 170, version-valid-for(92) 12971, SQLITE_VERSION_NUMBER(96) 3054001
+   copy sha256 9dbd2d13549f76fea0aace145898701ea12e6b71b6378ba4ed882c9a3f6c0310; retired ecc3330df911285b48e1fcfbe386c924ccfae69eba0428b0b492751b17dfd3de; equal False
+   with offset 96 set to 3053004: sha256 ecc3330df911285b48e1fcfbe386c924ccfae69eba0428b0b492751b17dfd3de; equal to retired True
+   with offset 96 set to 3054001: sha256 9dbd2d13549f76fea0aace145898701ea12e6b71b6378ba4ed882c9a3f6c0310; equal to retired False
+exit 0

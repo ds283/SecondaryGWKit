@@ -1,0 +1,22 @@
+--- docs/levin-phase-floor/08/factfinding/scripts/h/prov.py	2026-12-09 19:20:13
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/prov.py	2026-12-09 19:51:02
+@@ -494,7 +494,7 @@
+ 
+ # route (B), as in 06 (the user's decision, 2026-10-26): h opens, read-only, 06's certified scratch
+ # copy of A3 v2. prompt 06a: the copy is 06's, under var/levin-phase-floor-06/wider/state/.
+-COPY_DIR = REC06 / "state" / "a3v2_copy"
++COPY_DIR = MAIN / "var" / "levin-phase-floor-09" / "a3v2_copy"  # prompt 09: 09's rebuilt, certified copy (Part 0); was REC06 / "state" / "a3v2_copy", 06's, retired 2026-12-09
+ STORE_DIR_BY_TREE = {"p": COPY_DIR, "g": COPY_DIR}  # prompt 06c: both trees read the copy
+ STORE_DIR_BY_TREE = {"h": COPY_DIR}  # prompt 07a: the one tree reads the copy
+ STORE_DIR_BY_TREE = {"h": COPY_DIR}  # prompt 07b: the one tree reads the copy (unchanged)
+@@ -540,6 +540,10 @@
+ H_TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45")  # prompt 08 Part D: Part D's worktree
+ H_SHA = "5034f45b95a75ef40f44f542b3b9deac62550dfd"  # prompt 08 Part D: Part D's dispatch SHA; code = 51ed6f69's
+ TREES = {"h": (H_TREE, H_SHA)}  # prompt 08 Part D: one tree
++H08D_TREE, H08D_SHA = H_TREE, H_SHA  # prompt 09: Part D's tree (5034f45b, removed), kept by name
++H_TREE = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80")  # prompt 09: 09's worktree
++H_SHA = "9380f808b59c565d8ba6b6e15b48180e30321bd4"  # prompt 09: 09's dispatch SHA; code = 659558a6's (08c: 08's computation, text only changed)
++TREES = {"h": (H_TREE, H_SHA)}  # prompt 09: one tree
+ # prompt 08: 07d's census (the "before") and K0 run, and 07d's census working records, read only
+ RUN07D = MAIN / "var" / "runs" / "levin-phase-floor-07d-census-20261125T131837"  # prompt 08
+ CHECKPOINT07D_SHA256 = "529ed91551678714ef289545804fcda09209a7b4cd51141acd955dbe577db215"  # prompt 08

@@ -1,0 +1,132 @@
+--- docs/levin-phase-floor/08/factfinding/scripts/h/worker.py	2026-12-09 19:20:13
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/worker.py	2026-12-09 19:53:00
+@@ -1,4 +1,18 @@
+ """
++levin-phase-floor prompt 09 Part A (section 2): Part D's worker (var/levin-phase-floor-08/factfinding/scripts/h/worker.py,
++a record), changed only where marked "prompt 09". Three pass-throughs, installed for each unit's timed section and
++removed after it, each calling the production function with the arguments it was given (bound by inspect.signature)
++but for the one change a spec key asks for, and returning its result unchanged:
++- at ``QSI_MOD.phase_group_Levin_integral`` and ``QSI_MOD.numeric_quad_integral``: the spec's ``atol_variant_09``
++  ("b": the sub-interval's atol share divided by s = 1.0 + QSI_MOD.get_z(z_response), for both kinds; "c": a group
++  call's share replaced by sys.float_info.min, the guard, numeric_quad's unchanged; None: unchanged), and the unit's
++  ``rtol_div_09`` (rtol divided by it, for both kinds; the cancelling rows' remedy; None: unchanged). Each call's
++  atol and rtol in and out are recorded in the unit record's ``v09``;
++- at ``Quadrature.simple_quadrature.quad`` (the name ``_quadrature_quad_impl`` calls): scipy's quad called with the same
++  arguments and ``full_output=1``, its value and error returned as with ``full_output=0`` (the same QUADPACK call);
++  its neval, last and message (ier) recorded in ``v09``, tagged numeric_quad or not.
++With no 09 key set the three pass-throughs change no argument. The analytic calls are not touched.
++
+ levin-phase-floor prompt 08 Part D (section 10): Part C's census worker (refs8's copy, byte-identical to the census's),
+ changed only where marked "prompt 08 Part D": the spec's ``depth_max_d`` (the cap, a harness variant; prompt section
+ 0.4), when set, is passed as ``depth_max`` to every adaptive_levin_sincos call of a unit; the spec's
+@@ -3055,6 +3069,63 @@
+         if acc is not None:
+             acc.append((a_, kw_))
+         return orig_analytic(*a_, **kw_)
++    # prompt 09: the atol / rtol variant and the numeric_quad full_output recorder (docstring, first paragraph)
++    import Quadrature.simple_quadrature as SQ_09  # prompt 09
++    ATOL_V_09 = spec.get("atol_variant_09")  # prompt 09: None, "b" or "c"
++    if ATOL_V_09 not in (None, "b", "c"):  # prompt 09
++        raise SystemExit(f"atol_variant_09 {ATOL_V_09!r}")  # prompt 09
++    orig_pg_09 = QSI_MOD.phase_group_Levin_integral  # prompt 09
++    orig_nq_09 = QSI_MOD.numeric_quad_integral  # prompt 09
++    orig_quad_09 = SQ_09.quad  # prompt 09
++    sig_pg_09 = inspect.signature(orig_pg_09)  # prompt 09
++    sig_nq_09 = inspect.signature(orig_nq_09)  # prompt 09
++
++    def _call_09(kind, sig, orig, a_, kw_):  # prompt 09
++        ba = sig.bind(*a_, **kw_)
++        s_ = 1.0 + QSI_MOD.get_z(ba.arguments["z_response"])
++        at0, rt0 = ba.arguments["atol"], ba.arguments["rtol"]
++        if ATOL_V_09 == "b":
++            ba.arguments["atol"] = at0 / s_
++        elif ATOL_V_09 == "c" and kind == "group":
++            ba.arguments["atol"] = sys.float_info.min
++        if holder.get("rtol_div_09") is not None:
++            ba.arguments["rtol"] = rt0 / holder["rtol_div_09"]
++        rec_ = {"kind": kind, "max_z": fx(ba.arguments["max_z"]), "min_z": fx(ba.arguments["min_z"]), "s": fx(s_),
++                "atol_in": fx(at0), "rtol_in": fx(rt0), "atol": fx(ba.arguments["atol"]), "rtol": fx(ba.arguments["rtol"])}
++        acc_ = holder.get("v09")
++        if acc_ is not None:
++            acc_["calls"].append(rec_)
++        prev_ = holder.get("v09_in_nq")
++        holder["v09_in_nq"] = kind == "numeric_quad"
++        try:
++            out_ = orig(*ba.args, **ba.kwargs)
++        finally:
++            holder["v09_in_nq"] = prev_
++        rec_["value"] = fx(out_["value"])
++        rec_["abserr"] = fx(out_["abserr"])
++        if kind == "group":
++            rec_["converged"] = out_.get("converged")
++        return out_
++
++    def w_pg_09(*a_, **kw_):  # prompt 09
++        return _call_09("group", sig_pg_09, orig_pg_09, a_, kw_)
++
++    def w_nq_09(*a_, **kw_):  # prompt 09
++        return _call_09("numeric_quad", sig_nq_09, orig_nq_09, a_, kw_)
++
++    def w_quad_09(*a_, **kw_):  # prompt 09: scipy's quad with full_output=1, its (value, abserr) returned
++        kw2_ = dict(kw_)
++        kw2_["full_output"] = 1
++        out_ = orig_quad_09(*a_, **kw2_)
++        acc_ = holder.get("v09")
++        if acc_ is not None:
++            info_ = out_[2] if len(out_) > 2 and isinstance(out_[2], dict) else {}
++            msg_ = out_[3] if len(out_) > 3 else None
++            acc_["quad"].append({"numeric_quad": bool(holder.get("v09_in_nq")), "value": fx(out_[0]),
++                                 "abserr": fx(out_[1]), "neval": info_.get("neval"), "last": info_.get("last"),
++                                 "limit": kw_.get("limit"), "epsabs": fx(kw_.get("epsabs")), "epsrel": fx(kw_.get("epsrel")),
++                                 "message": None if msg_ is None else str(msg_)[:200]})
++        return out_[0], out_[1]
+     # prompt 06b: the code's premise check, counted per call by a pass-through (b only)
+     orig_premise = getattr(LQ, "_roundoff_exit_premise_holds", None)
+     # prompt 06g: the signatures the pass-through is written for: 06h's (p) and 06g's (g)
+@@ -3290,6 +3361,10 @@
+                         )
+                         rebuild_s = time.perf_counter() - t_rb
+                         holder.update(calls=calls, analytic_args=analytic_args)  # prompt 06h: analytic_args
++                        holder.update(v09={"calls": [], "quad": []}, rtol_div_09=u.get("rtol_div_09"), v09_in_nq=False)  # prompt 09
++                        QSI_MOD.phase_group_Levin_integral = w_pg_09  # prompt 09
++                        QSI_MOD.numeric_quad_integral = w_nq_09  # prompt 09
++                        SQ_09.quad = w_quad_09  # prompt 09
+                         QSI_MOD.adaptive_levin_sincos = w_levin
+                         QSI_MOD.evaluate_QuadSource_integral = w_eval
+                         install_premise()  # prompt 06b
+@@ -3307,6 +3382,9 @@
+                             holder.update(calls=None, deadline=None, analytic_args=None)  # prompt 06h: analytic_args
+                             QSI_MOD.adaptive_levin_sincos = orig_levin
+                             QSI_MOD.evaluate_QuadSource_integral = orig_eval
++                            QSI_MOD.phase_group_Levin_integral = orig_pg_09  # prompt 09
++                            QSI_MOD.numeric_quad_integral = orig_nq_09  # prompt 09
++                            SQ_09.quad = orig_quad_09  # prompt 09
+                             restore_premise()  # prompt 06b
+                     except Exception:
+                         status = "error"
+@@ -3316,10 +3394,15 @@
+                     finally:
+                         QSI_MOD.adaptive_levin_sincos = orig_levin
+                         QSI_MOD.evaluate_QuadSource_integral = orig_eval
++                        QSI_MOD.phase_group_Levin_integral = orig_pg_09  # prompt 09
++                        QSI_MOD.numeric_quad_integral = orig_nq_09  # prompt 09
++                        SQ_09.quad = orig_quad_09  # prompt 09
+                         restore_premise()  # prompt 06b
+                         sys.stdout = warn._stream
+                     assert QSI_MOD.adaptive_levin_sincos is orig_levin
+                     assert QSI_MOD.evaluate_QuadSource_integral is orig_eval
++                    assert QSI_MOD.phase_group_Levin_integral is orig_pg_09 and QSI_MOD.numeric_quad_integral is orig_nq_09  # prompt 09
++                    assert SQ_09.quad is orig_quad_09  # prompt 09
+                     assert orig_premise is None or LQ._roundoff_exit_premise_holds is orig_premise
+                     assert LQ._adaptive_levin_subregion is orig_subregion  # prompt 06c
+                     assert QSI_MOD.analytic_integral is orig_analytic  # prompt 06h
+@@ -3418,6 +3501,9 @@
+                     data["d_08D"] = {"depth_max_d": DEPTH_MAX_D, "instrument_d_atol": INSTR_D_ATOL,  # prompt 08 Part D
+                                      "d_atol_sites": {str(k_): v for k_, v in D_ATOL_SITES.items()},  # prompt 08 Part D
+                                      "d_atol": {str(c["index"]): c.get("d_atol") for c in calls}}  # prompt 08 Part D
++                    data["v09"] = {"atol_variant_09": ATOL_V_09, "rtol_div_09": u.get("rtol_div_09"),  # prompt 09
++                                   **(holder.get("v09") or {})}  # prompt 09
++                    holder.update(v09=None, rtol_div_09=None)  # prompt 09
+                     if result is not None:
+                         data["result"] = _slim_result(result)
+                     # prompt 06a section 5 item 7: the stationary-point scan, after the timed

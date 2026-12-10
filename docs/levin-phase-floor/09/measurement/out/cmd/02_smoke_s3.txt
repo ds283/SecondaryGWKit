@@ -1,0 +1,9 @@
+# 2026-12-09T20:04:12Z nq_replay_09 drive smoke s3
+# 6 units in 1 workers; at most 1 at once
+1e-7-k0_101: pid 12559 (6 units)
+1e-7-k0_101: exit 0 after 51.5 s
+exit codes {'1e-7-k0_101': 0}
+units recorded 6 of 6; equal to the census 6; wall 52 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/smoke/s3_nq/units.jsonl sha256 4c0a97d5ec88030b78297fc6185bfa5c7ee2767ca0988f4bf13fb99cc510c98e
+exit 0
+# end 2026-12-09T20:05:04Z

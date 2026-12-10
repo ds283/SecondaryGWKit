@@ -1,0 +1,13 @@
+--- docs/levin-phase-floor/08/factfinding/scripts/h/run_d.py	2026-12-09 19:20:13
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/run_d.py	2026-12-09 19:51:02
+@@ -63,8 +63,8 @@
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+-ROOT = HERE.parents[1]  # prompt 08 Part D: var/levin-phase-floor-08/factfinding (refs8: HERE.parent)
+-CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45")  # prompt 08 Part D: this worktree; refs8:   # refs8 (08 Part A: -lpf08-b97e619)  # prompt 08: the worktree
++ROOT = HERE.parents[1]  # prompt 09: var/levin-phase-floor-09/measurement  # prompt 08 Part D: var/levin-phase-floor-08/factfinding (refs8: HERE.parent)
++CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80")  # prompt 09: 09's worktree (Part D: -lpf08-5034f45)  # prompt 08 Part D: this worktree; refs8:   # refs8 (08 Part A: -lpf08-b97e619)  # prompt 08: the worktree
+ 
+ 
+ def utc():

@@ -1,0 +1,27 @@
+{
+ "label": "a-run",
+ "results": [
+  {
+   "name": "run_base",
+   "exit": 0,
+   "wall_s": 10168.315121173859
+  },
+  {
+   "name": "compare_base",
+   "exit": 0,
+   "wall_s": 29.56213665008545
+  },
+  {
+   "name": "run_b",
+   "exit": 0,
+   "wall_s": 8777.498779773712
+  },
+  {
+   "name": "run_c",
+   "exit": 0,
+   "wall_s": 10970.806173086166
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-10T04:32:52Z"
+}

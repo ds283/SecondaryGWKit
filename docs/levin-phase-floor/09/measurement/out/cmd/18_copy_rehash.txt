@@ -1,0 +1,16 @@
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/a3v2_copy
+# shasum -a 256 *.sqlite *.manifest.json; /usr/bin/stat -f '%N %z %Sm' *
+# start 2026-12-10T07:30:52Z
+01c94faaa9512a7f7f663f023467ef16873bddbf58756e35ed966456cd08b837  handover-A3-v2-lambdacdm-shard0000.sqlite
+7e3e71849ba5e217f5b2037e42a5fed325898d69c174bbc14c3b75b71d29988d  handover-A3-v2-lambdacdm-shard0001.sqlite
+63663315a6b0490b4c8e1d8c9f24b5dcb4ac0d64413bb8ed187d29bfa7872597  handover-A3-v2-lambdacdm-shard0002.sqlite
+9dbd2d13549f76fea0aace145898701ea12e6b71b6378ba4ed882c9a3f6c0310  handover-A3-v2-lambdacdm-shard0003.sqlite
+1542e05c02571e10905e5cbead2619694a437d58b6113502b0ae1dc6a1b06522  handover-A3-v2-lambdacdm.sqlite
+d4005f0f0daab8f81a3afde0eca689d38b7ad26fec7db0069bd7ae7a3ad30b32  handover-A3-v2-lambdacdm.manifest.json
+handover-A3-v2-lambdacdm-shard0000.sqlite 106340352 Dec  9 19:43:37 2026
+handover-A3-v2-lambdacdm-shard0001.sqlite 107569152 Dec  9 19:43:37 2026
+handover-A3-v2-lambdacdm-shard0002.sqlite 107429888 Dec  9 19:43:37 2026
+handover-A3-v2-lambdacdm-shard0003.sqlite 105791488 Dec  9 19:43:37 2026
+handover-A3-v2-lambdacdm.manifest.json 10772 Dec  9 19:46:06 2026
+handover-A3-v2-lambdacdm.sqlite 36864 Dec  9 19:43:36 2026
+# end 2026-12-10T07:30:54Z

@@ -1,0 +1,36 @@
+{
+ "header": {
+  "title": "levin-phase-floor 09 Part A: a replay against 08's census",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/compare_09.py",
+  "script_sha256": "dfef65bcc18b72f5618f33ea79aaa42e4c6cb7648fa554c0fdcc2c3826b2db3f",
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/smoke/s1_base/units.jsonl": "582e00f08439578481ba5caff7a7561e3b598def27870570d194766dff541a19",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl": "8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22"
+  },
+  "git_head": "9380f808b59c565d8ba6b6e15b48180e30321bd4",
+  "git_status_short": "",
+  "levin_quadrature_sha256": "b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284",
+  "QuadSourceIntegral_sha256": "fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361",
+  "simple_quadrature_sha256": "8ef4b5a9e22007e12195d17fa2d635d15d512ab2a1d53c40e814fc5239ba6fa9",
+  "utc": "2026-12-09T19:55:19+00:00",
+  "host": "mps026298.phys.susx.ac.uk"
+ },
+ "n_units": 1,
+ "n_equal": 1,
+ "units": {
+  "h-1e-7-1-20501": {
+   "status": [
+    "done",
+    "done"
+   ],
+   "result_diffs": [],
+   "calls_differing": {},
+   "leaves_differing": [],
+   "chase_differing": [],
+   "n_calls": 21,
+   "n_calls_compared": 21,
+   "n_leaf_sets_compared": 21,
+   "equal": true
+  }
+ }
+}

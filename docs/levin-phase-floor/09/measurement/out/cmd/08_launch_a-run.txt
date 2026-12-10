@@ -1,0 +1,8 @@
+# 2026-12-09T20:13:43Z launch_d.py a-run
+run id      levin-phase-floor-09-a-run-20261209T201343
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-a-run-20261209T201343
+plan        /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/plan_a-run.json (4 commands)
+sh pid      13980
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/run_d.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-a-run-20261209T201343 --plan /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/plan_a-run.json; exit $?
+launcher    pid 13974, exiting without waiting
+exit 0

@@ -1,0 +1,452 @@
+# worker tree-1e-7-k2_2 evidence {"tree": "h", "tree_path": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80", "expected_sha": "9380f808b59c565d8ba6b6e15b48180e30321bd4", "head": "9380f808b59c565d8ba6b6e15b48180e30321bd4", "status_short": "", "files": {"ComputeTargets": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/__init__.py", "ComputeTargets.primitive_phase": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/primitive_phase.py", "ComputeTargets.QuadSource": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/QuadSource.py", "ComputeTargets.QuadSourceIntegral": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/QuadSourceIntegral.py", "ComputeTargets.GkSourcePolicyData": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/GkSourcePolicyData.py", "ComputeTargets.TkSourceFunctions": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/TkSourceFunctions.py", "StoreFixtures": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/StoreFixtures/__init__.py", "main.py": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/main.py", "theta_mod_2pi (dispatch.ORIG_THETA_MOD_2PI)": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/primitive_phase.py", "ComputeTargets.GkWKBIntegration": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/GkWKBIntegration.py", "ComputeTargets.TkWKBIntegration": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/TkWKBIntegration.py", "ComputeTargets.GkSource": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/GkSource.py", "Quadrature.integrators.WKB_phase_function": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/integrators/WKB_phase_function.py", "AdaptiveLevin.levin_quadrature": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/AdaptiveLevin/levin_quadrature.py", "WKB_phase_function (the producers' remote's function)": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/integrators/WKB_phase_function.py", "LiouvilleGreen.three_bessel_integrals": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/LiouvilleGreen/three_bessel_integrals.py", "LiouvilleGreen.bessel_phase": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/LiouvilleGreen/bessel_phase.py", "BesselPhaseGroup (QuadSourceIntegral's)": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/LiouvilleGreen/three_bessel_integrals.py"}, "all_in_tree": true, "in_tree": {"ComputeTargets": true, "ComputeTargets.primitive_phase": true, "ComputeTargets.QuadSource": true, "ComputeTargets.QuadSourceIntegral": true, "ComputeTargets.GkSourcePolicyData": true, "ComputeTargets.TkSourceFunctions": true, "StoreFixtures": true, "main.py": true, "theta_mod_2pi (dispatch.ORIG_THETA_MOD_2PI)": true, "ComputeTargets.GkWKBIntegration": true, "ComputeTargets.TkWKBIntegration": true, "ComputeTargets.GkSource": true, "Quadrature.integrators.WKB_phase_function": true, "AdaptiveLevin.levin_quadrature": true, "WKB_phase_function (the producers' remote's function)": true, "LiouvilleGreen.three_bessel_integrals": true, "LiouvilleGreen.bessel_phase": true, "BesselPhaseGroup (QuadSourceIntegral's)": true}, "PrimitivePhase_has_exact_remainder": true, "build_phase_source_mentions_exact_remainder": true, "TkSourceFunctions_exact_remainder_default": true, "producers_store_reduce_exactly": {"GkWKBIntegration": true, "TkWKBIntegration": true}, "GkWKBValue_has_theta_residual": true, "levin_has_roundoff_exit_premise_holds": true, "levin_roundoff_exit_min_floor_ratio": 0.5, "levin_adaptive_levin_has_bypass": true, "levin_has_trust_check": true, "levin_has_cc_roundoff_floor": true, "levin_has_local_atol": false, "levin_default_max_depth": 20, "levin_has_chebyshev_node_displacements": true, "levin_has_cc_node_term_parts": true, "levin_has_cc_node_error_bound_06d": false, "levin_quadrature_sha256": "b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284", "group_has_declared_error_parts": true, "three_bessel_has_two_product_error": true, "three_bessel_EXP_RELERR": 2.23e-16, "three_bessel_integrals_sha256": "b492d99e27532a674a17cfcdcb30f615c43e78575828a7bfc1a950c0dd44a489", "bessel_phase_sha256": "c0108c2ea8b1e5e686075c711fcffebd1b49612802d3771ed3275d7d6c6a38d9", "levin_trust_max_ratio_06g": 0.25, "levin_has_solve_floor_in_budget_06g": true, "levin_used_interval_has_budget_err_06g": true, "levin_used_interval_has_value_kind_06g": true, "levin_roundoff_exit_premise_signature": "(phase_err: float, phase_err_L: float, phase_err_R: float, split_could_meet_budget: bool = False) -> bool", "PYTHONPATH": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80", "PYTHONDONTWRITEBYTECODE": "1", "dont_write_bytecode": true, "OMP_NUM_THREADS": "1", "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts", "pid": 35666, "host": "mps026298.phys.susx.ac.uk", "python": "3.13.16 (main, Oct  3 2026, 08:14:15) [Clang 21.0.0 (clang-2100.3.34.2)]", "variant_06k": null, "levin_quadrature_tree_file_sha256": "b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284", "levin_has_locate_stationary_points_07": true, "levin_has_nodal_guard_07": true, "levin_has_changes_sign_07": true, "levin_window_half_phase_07": 6.283185307179586, "levin_coalescence_lambda_07": 4.0, "levin_scan_points_07": 4097, "levin_quadrature_file_07": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/AdaptiveLevin/levin_quadrature.py", "levin_has_leaf_rate_rule_07b": true, "levin_edge_rate_ratio_max_07b": 2.0, "levin_leaf_rate_range_max_07b": 10.0, "levin_has_chase_at_noise_level_07c": true, "levin_chase_noise_factor_07c": 4.0, "levin_chase_stop_limit_07c": 6, "levin_cc_gate_phase_variation_07d": 31.41592653589793, "levin_cc_gate_former_phase_variation_07d": 18.84955592153876, "levin_cc_own_noise_kappa_07d": 4.0, "levin_cc_own_noise_tail_fallback_07d": 8, "levin_cc_standard_chop_tol_07d": 2.220446049250313e-16, "levin_has_cc_own_noise_07d": true, "levin_has_six_pi_07d": false, "qsi_variant_08": null, "QuadSourceIntegral_sha256_08": "fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361", "QuadSourceIntegral_tree_file_sha256_08": "fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361", "qsi_has_phase_group_knots_08": true, "qsi_has_three_bessel_knots_08": true, "qsi_knot_merge_separation_08": 1e-09, "levin_knot_min_knots_08": 1, "levin_knot_value_min_knots_08": 5, "levin_sincos_takes_knots_08": true, "knots_add_sha256_08": "b4c346d626602471eea99d11b21ecec3f133f1568beeba7fb0a2025ba3606a04", "scripts_sha256": {"worker.py": "d5a9c35ce4b98ad391ed5a2f8a43690a7688036caae0a66d7f8d8646d87e7aa9", "dispatch.py": "14506766b415121f6a052f465efbb991afefc859b916c1b08a7b191547f5990b", "harness.py": "17f66120b9b63f452a427532d74d28e2698769b2a1c60449a86e0c8abae76721", "rebuild.py": "dd6aafca422ccc0106fa436308431a92fe5e5c904700b505b6c0130d3268d212", "prov.py": "a903ead5fb4bc970c4253e223a55302ccc3231064e1b8ee48c4a092d22b15fa1", "run_census.py": "cb3920d7b612a9a5fa4b53f7ac48adc100295ec859769a298f5849405fcdec97", "launch.py": "d3d5c515bcea7e21be5d76f10bd63de0f69cd78d533cd9132504264055814b1e", "rerun.py": "6efcfa1191e5fac0b80e0a563de3bc8a04e4cda91237eda538fc53008993fc8e", "spscan.py": "ce3a96aba8e074262d5d83932d28b67d9df4c5cf010a5e0df288d2e64b247f0b", "variant_loader.py": "c19b66f009e4b3a0f6184433d08d33de04d8152cb48ba1893a69e1cc55a77f4e", "knots_add.py": "b4c346d626602471eea99d11b21ecec3f133f1568beeba7fb0a2025ba3606a04"}}
+# worker tree-1e-7-k2_2 reads /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm.sqlite
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   rebuild: source grid SourceRedshiftGrid_1740_8d1d43b6, response grid ResponseRedshiftGrid_145_c51d43ac
+   rebuild: largest source k = 3e+08/Mpc, latest tau = 13728 (for z=0.1), largest x=4.1184e+12, largest x +7.5% clearance=4.4273e+12
+
+== unit h-1e-7-2-33266 (2-33266: shard 2, serial 33266)
+   rerun_k_G: k serial 2: 1740 GkWKBIntegration (114081 samples, 114081 kept); 55.0 s
+unit h-1e-7-2-33266: done; wall 2.931 s; rebuild 55.606 s; total 7.046593190830688e-16 abserr 2.2334876030876653e-21 converged True WKB_Levin_data {'max_depth': 0, 'num_regions': 2, 'num_simple_regions': 2, 'evaluations': 14}; policy warnings 0; cache built 4; scan 0.04 s
+
+== unit h-1e-7-2-33262 (2-33262: shard 2, serial 33262)
+unit h-1e-7-2-33262: done; wall 4.496 s; rebuild 0.241 s; total 2.5684124102163465e-16 abserr 2.3063684433866323e-21 converged True WKB_Levin_data {'max_depth': 2, 'num_regions': 4, 'num_simple_regions': 1, 'evaluations': 30}; policy warnings 0; cache built 2; scan 0.04 s
+
+== unit h-1e-7-2-33438 (2-33438: shard 2, serial 33438)
+unit h-1e-7-2-33438: done; wall 3.328 s; rebuild 0.084 s; total -3.7458063525383363e-17 abserr 1.0887789633484528e-21 converged True WKB_Levin_data {'max_depth': 3, 'num_regions': 7, 'num_simple_regions': 2, 'evaluations': 54}; policy warnings 0; cache built 1; scan 0.03 s
+
+== unit h-1e-7-2-33484 (2-33484: shard 2, serial 33484)
+unit h-1e-7-2-33484: done; wall 3.352 s; rebuild 0.085 s; total 1.9930325663255626e-17 abserr 4.362069971744563e-22 converged True WKB_Levin_data {'max_depth': 5, 'num_regions': 12, 'num_simple_regions': 6, 'evaluations': 94}; policy warnings 0; cache built 1; scan 0.03 s
+
+== unit h-1e-7-2-33443 (2-33443: shard 2, serial 33443)
+unit h-1e-7-2-33443: done; wall 5.679 s; rebuild 0.092 s; total -7.460403715750824e-19 abserr 3.6786503471124457e-22 converged True WKB_Levin_data {'max_depth': 5, 'num_regions': 18, 'num_simple_regions': 4, 'evaluations': 142}; policy warnings 0; cache built 1; scan 0.03 s
+
+== unit h-1e-7-2-33425 (2-33425: shard 2, serial 33425)
+unit h-1e-7-2-33425: done; wall 8.051 s; rebuild 0.223 s; total 1.932489108772072e-18 abserr 2.254630513906162e-22 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 49, 'num_simple_regions': 9, 'evaluations': 390}; policy warnings 0; cache built 2; scan 0.04 s
+
+== unit h-1e-7-2-33282 (2-33282: shard 2, serial 33282)
+unit h-1e-7-2-33282: done; wall 1.323 s; rebuild 0.404 s; total 4.537781326316483e-15 abserr 4.860954300542522e-22 converged True WKB_Levin_data {'max_depth': 2, 'num_regions': 3, 'num_simple_regions': 3, 'evaluations': 23}; policy warnings 0; cache built 4; scan 0.01 s
+
+== unit h-1e-7-2-21551 (2-21551: shard 2, serial 21551)
+unit h-1e-7-2-21551: done; wall 6.337 s; rebuild 0.324 s; total 9.251079216091209e-17 abserr 3.82347915428585e-22 converged True WKB_Levin_data {'max_depth': 6, 'num_regions': 39, 'num_simple_regions': 39, 'evaluations': 306}; policy warnings 0; cache built 3; scan 0.14 s
+
+== unit h-1e-7-2-21484 (2-21484: shard 2, serial 21484)
+unit h-1e-7-2-21484: done; wall 4.134 s; rebuild 0.324 s; total -7.608944865736163e-16 abserr 2.8248653981575356e-22 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 22, 'num_simple_regions': 22, 'evaluations': 173}; policy warnings 0; cache built 3; scan 0.05 s
+
+== unit h-1e-7-2-33457 (2-33457: shard 2, serial 33457)
+unit h-1e-7-2-33457: done; wall 1.664 s; rebuild 0.129 s; total 1.4930989985576579e-15 abserr 2.198511331091949e-22 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 20, 'num_simple_regions': 20, 'evaluations': 157}; policy warnings 0; cache built 1; scan 0.05 s
+
+== unit h-1e-7-2-21552 (2-21552: shard 2, serial 21552)
+unit h-1e-7-2-21552: done; wall 2.359 s; rebuild 0.149 s; total 9.198478540819524e-16 abserr 1.2294772940198763e-22 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 26, 'num_simple_regions': 25, 'evaluations': 205}; policy warnings 0; cache built 1; scan 0.05 s
+
+== unit h-1e-7-2-21601 (2-21601: shard 2, serial 21601)
+unit h-1e-7-2-21601: done; wall 3.652 s; rebuild 0.202 s; total -1.2675768292419066e-16 abserr 1.2277522893523126e-22 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 30, 'num_simple_regions': 30, 'evaluations': 237}; policy warnings 0; cache built 2; scan 0.06 s
+
+== unit h-1e-7-2-21622 (2-21622: shard 2, serial 21622)
+unit h-1e-7-2-21622: done; wall 4.903 s; rebuild 0.065 s; total 1.1223134347697225e-15 abserr 1.595807388312395e-22 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 41, 'num_simple_regions': 41, 'evaluations': 325}; policy warnings 0; cache built 0; scan 0.05 s
+
+== unit h-1e-7-2-21614 (2-21614: shard 2, serial 21614)
+unit h-1e-7-2-21614: done; wall 2.275 s; rebuild 0.155 s; total 1.8294785368931305e-17 abserr 8.572343585853098e-23 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 30, 'num_simple_regions': 29, 'evaluations': 237}; policy warnings 0; cache built 1; scan 0.06 s
+
+== unit h-1e-7-2-21615 (2-21615: shard 2, serial 21615)
+unit h-1e-7-2-21615: done; wall 3.608 s; rebuild 0.047 s; total 3.6388930609329664e-16 abserr 1.0603087710995826e-22 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 33, 'num_simple_regions': 33, 'evaluations': 261}; policy warnings 0; cache built 0; scan 0.05 s
+
+== unit h-1e-7-2-21606 (2-21606: shard 2, serial 21606)
+unit h-1e-7-2-21606: done; wall 7.161 s; rebuild 0.043 s; total 3.23404325411026e-16 abserr 9.242749276905064e-23 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 48, 'num_simple_regions': 48, 'evaluations': 377}; policy warnings 0; cache built 0; scan 0.17 s
+
+== unit h-1e-7-2-21616 (2-21616: shard 2, serial 21616)
+unit h-1e-7-2-21616: done; wall 4.319 s; rebuild 0.131 s; total -1.0793774729322914e-16 abserr 5.835055958065959e-23 converged True WKB_Levin_data {'max_depth': 8, 'num_regions': 39, 'num_simple_regions': 38, 'evaluations': 309}; policy warnings 0; cache built 1; scan 0.05 s
+
+== unit h-1e-7-2-21494 (2-21494: shard 2, serial 21494)
+unit h-1e-7-2-21494: done; wall 5.084 s; rebuild 0.165 s; total -2.922508776866377e-16 abserr 4.887379676612938e-23 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 60, 'num_simple_regions': 60, 'evaluations': 477}; policy warnings 0; cache built 1; scan 0.06 s
+
+== unit h-1e-7-2-21598 (2-21598: shard 2, serial 21598)
+unit h-1e-7-2-21598: done; wall 4.881 s; rebuild 0.328 s; total 2.5361496312429765e-16 abserr 2.982937808576756e-23 converged True WKB_Levin_data {'max_depth': 8, 'num_regions': 65, 'num_simple_regions': 63, 'evaluations': 517}; policy warnings 0; cache built 1; scan 0.06 s
+
+== unit h-1e-7-2-21496 (2-21496: shard 2, serial 21496)
+unit h-1e-7-2-21496: done; wall 8.195 s; rebuild 0.068 s; total 3.5542420222706773e-16 abserr 2.987342880824637e-23 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 74, 'num_simple_regions': 64, 'evaluations': 585}; policy warnings 0; cache built 0; scan 0.17 s
+
+== unit h-1e-7-2-21623 (2-21623: shard 2, serial 21623)
+unit h-1e-7-2-21623: done; wall 8.453 s; rebuild 0.152 s; total 1.0205253504361603e-16 abserr 1.8830471290921948e-23 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 113, 'num_simple_regions': 108, 'evaluations': 901}; policy warnings 0; cache built 1; scan 0.06 s
+
+== unit h-1e-7-2-21511 (2-21511: shard 2, serial 21511)
+unit h-1e-7-2-21511: done; wall 12.34 s; rebuild 0.151 s; total 1.0096142242412266e-16 abserr 1.7554100396646786e-23 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 106, 'num_simple_regions': 84, 'evaluations': 841}; policy warnings 0; cache built 0; scan 0.17 s
+
+== unit h-1e-7-2-21505 (2-21505: shard 2, serial 21505)
+unit h-1e-7-2-21505: done; wall 16.842 s; rebuild 0.063 s; total 7.638414516980559e-17 abserr 2.1744623698510635e-23 converged True WKB_Levin_data {'max_depth': 8, 'num_regions': 93, 'num_simple_regions': 60, 'evaluations': 737}; policy warnings 0; cache built 0; scan 0.17 s
+
+== unit h-1e-7-2-21818 (2-21818: shard 2, serial 21818)
+unit h-1e-7-2-21818: done; wall 9.862 s; rebuild 0.153 s; total -3.309885456901182e-17 abserr 1.548444237500515e-23 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 139, 'num_simple_regions': 132, 'evaluations': 1105}; policy warnings 0; cache built 1; scan 0.17 s
+
+== unit h-1e-7-2-21768 (2-21768: shard 2, serial 21768)
+unit h-1e-7-2-21768: done; wall 12.851 s; rebuild 0.071 s; total 1.766931759117245e-18 abserr 1.1290625037915509e-23 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 97, 'num_simple_regions': 77, 'evaluations': 769}; policy warnings 0; cache built 0; scan 0.17 s
+
+== unit h-1e-7-2-21686 (2-21686: shard 2, serial 21686)
+unit h-1e-7-2-21686: done; wall 23.457 s; rebuild 0.082 s; total -2.6999592835700203e-18 abserr 1.413512120301303e-23 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 107, 'num_simple_regions': 59, 'evaluations': 849}; policy warnings 0; cache built 0; scan 0.17 s
+
+== unit h-1e-7-2-21776 (2-21776: shard 2, serial 21776)
+unit h-1e-7-2-21776: done; wall 11.25 s; rebuild 0.136 s; total -3.3688760765214023e-17 abserr 1.2184668824640507e-23 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 141, 'num_simple_regions': 121, 'evaluations': 1121}; policy warnings 0; cache built 1; scan 0.17 s
+
+== unit h-1e-7-2-21736 (2-21736: shard 2, serial 21736)
+unit h-1e-7-2-21736: done; wall 15.05 s; rebuild 0.05 s; total -1.9663225124928183e-17 abserr 8.681056454978498e-24 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 115, 'num_simple_regions': 92, 'evaluations': 913}; policy warnings 0; cache built 0; scan 0.16 s
+
+== unit h-1e-7-2-21660 (2-21660: shard 2, serial 21660)
+unit h-1e-7-2-21660: done; wall 18.396 s; rebuild 0.071 s; total -3.2271912536507755e-17 abserr 1.1371768152735556e-23 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 76, 'num_simple_regions': 55, 'evaluations': 601}; policy warnings 0; cache built 0; scan 0.16 s
+
+== unit h-1e-7-2-21836 (2-21836: shard 2, serial 21836)
+unit h-1e-7-2-21836: done; wall 18.826 s; rebuild 0.268 s; total -3.1847047439796716e-17 abserr 8.787706228594507e-24 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 159, 'num_simple_regions': 119, 'evaluations': 1265}; policy warnings 0; cache built 1; scan 0.20 s
+
+== unit h-1e-7-2-21822 (2-21822: shard 2, serial 21822)
+unit h-1e-7-2-21822: done; wall 27.631 s; rebuild 0.083 s; total -3.2769473294295556e-17 abserr 8.45304260468839e-24 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 128, 'num_simple_regions': 91, 'evaluations': 1017}; policy warnings 0; cache built 0; scan 0.33 s
+
+== unit h-1e-7-2-21666 (2-21666: shard 2, serial 21666)
+unit h-1e-7-2-21666: done; wall 29.934 s; rebuild 0.07 s; total -3.738506930076606e-17 abserr 8.643562743852312e-24 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 112, 'num_simple_regions': 58, 'evaluations': 889}; policy warnings 0; cache built 0; scan 0.35 s
+
+== unit h-1e-7-2-21842 (2-21842: shard 2, serial 21842)
+unit h-1e-7-2-21842: done; wall 24.043 s; rebuild 0.235 s; total -1.947966396048e-17 abserr 4.597285286703941e-24 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 148, 'num_simple_regions': 124, 'evaluations': 1177}; policy warnings 0; cache built 1; scan 0.27 s
+
+== unit h-1e-7-2-21834 (2-21834: shard 2, serial 21834)
+unit h-1e-7-2-21834: done; wall 31.28 s; rebuild 0.077 s; total -1.853681805638547e-17 abserr 4.085425982222945e-24 converged True WKB_Levin_data {'max_depth': 8, 'num_regions': 157, 'num_simple_regions': 108, 'evaluations': 1249}; policy warnings 0; cache built 0; scan 0.31 s
+
+== unit h-1e-7-2-21710 (2-21710: shard 2, serial 21710)
+unit h-1e-7-2-21710: done; wall 39.664 s; rebuild 0.161 s; total -1.894973562957797e-17 abserr 5.356309460607406e-24 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 157, 'num_simple_regions': 82, 'evaluations': 1249}; policy warnings 0; cache built 0; scan 0.24 s
+
+== unit h-1e-7-2-21821 (2-21821: shard 2, serial 21821)
+unit h-1e-7-2-21821: done; wall 39.608 s; rebuild 0.206 s; total 1.286396638147567e-18 abserr 3.2400245690423744e-24 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 289, 'num_simple_regions': 231, 'evaluations': 2305}; policy warnings 0; cache built 1; scan 0.18 s
+
+== unit h-1e-7-2-21748 (2-21748: shard 2, serial 21748)
+unit h-1e-7-2-21748: done; wall 31.285 s; rebuild 0.083 s; total 6.217564351183009e-18 abserr 2.9589440513099182e-24 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 156, 'num_simple_regions': 91, 'evaluations': 1241}; policy warnings 0; cache built 0; scan 0.24 s
+
+== unit h-1e-7-2-21844 (2-21844: shard 2, serial 21844)
+unit h-1e-7-2-21844: done; wall 43.839 s; rebuild 0.093 s; total 5.170783821014447e-18 abserr 3.923556350529334e-24 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 142, 'num_simple_regions': 89, 'evaluations': 1129}; policy warnings 0; cache built 0; scan 0.21 s
+
+== unit h-1e-7-2-21814 (2-21814: shard 2, serial 21814)
+unit h-1e-7-2-21814: done; wall 38.984 s; rebuild 0.289 s; total -1.6343026781695583e-17 abserr 1.907425810013147e-24 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 267, 'num_simple_regions': 197, 'evaluations': 2129}; policy warnings 0; cache built 1; scan 0.31 s
+
+== unit h-1e-7-2-21669 (2-21669: shard 2, serial 21669)
+unit h-1e-7-2-21669: done; wall 36.966 s; rebuild 0.126 s; total -1.6050309718850765e-17 abserr 1.7728134246573618e-24 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 174, 'num_simple_regions': 90, 'evaluations': 1385}; policy warnings 0; cache built 0; scan 0.24 s
+
+== unit h-1e-7-2-21851 (2-21851: shard 2, serial 21851)
+unit h-1e-7-2-21851: done; wall 30.532 s; rebuild 0.418 s; total -5.95469044441594e-19 abserr 8.114859996170506e-25 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 227, 'num_simple_regions': 149, 'evaluations': 1809}; policy warnings 0; cache built 1; scan 0.25 s
+
+== unit h-1e-7-2-21808 (2-21808: shard 2, serial 21808)
+unit h-1e-7-2-21808: done; wall 44.968 s; rebuild 0.076 s; total -4.61964686392034e-19 abserr 7.464535790515447e-25 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 285, 'num_simple_regions': 186, 'evaluations': 2273}; policy warnings 0; cache built 0; scan 0.27 s
+
+== unit h-1e-7-2-21826 (2-21826: shard 2, serial 21826)
+unit h-1e-7-2-21826: done; wall 39.266 s; rebuild 0.103 s; total -5.53803968528992e-19 abserr 7.757677705169173e-25 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 199, 'num_simple_regions': 86, 'evaluations': 1585}; policy warnings 0; cache built 0; scan 0.22 s
+
+== unit h-1e-7-2-21714 (2-21714: shard 2, serial 21714)
+unit h-1e-7-2-21714: done; wall 48.861 s; rebuild 0.313 s; total 1.2112073097315677e-18 abserr 6.273965338630295e-25 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 347, 'num_simple_regions': 242, 'evaluations': 2769}; policy warnings 0; cache built 1; scan 0.38 s
+
+== unit h-1e-7-2-21848 (2-21848: shard 2, serial 21848)
+unit h-1e-7-2-21848: done; wall 51.96 s; rebuild 0.043 s; total 1.00538353648036e-18 abserr 5.382110298408458e-25 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 299, 'num_simple_regions': 167, 'evaluations': 2385}; policy warnings 0; cache built 0; scan 0.20 s
+
+== unit h-1e-7-2-21798 (2-21798: shard 2, serial 21798)
+unit h-1e-7-2-21798: done; wall 62.738 s; rebuild 0.079 s; total 1.1883947901473648e-18 abserr 6.091134333689943e-25 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 285, 'num_simple_regions': 163, 'evaluations': 2273}; policy warnings 0; cache built 0; scan 0.32 s
+
+== unit h-1e-7-2-1326 (2-1326: shard 2, serial 1326)
+unit h-1e-7-2-1326: done; wall 57.781 s; rebuild 0.206 s; total -6.453781449010502e-18 abserr 6.187194073369135e-25 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 424, 'num_simple_regions': 302, 'evaluations': 3385}; policy warnings 0; cache built 1; scan 0.37 s
+
+== unit h-1e-7-2-1296 (2-1296: shard 2, serial 1296)
+unit h-1e-7-2-1296: done; wall 42.111 s; rebuild 0.077 s; total -6.446664324284279e-18 abserr 5.455136443573448e-25 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 251, 'num_simple_regions': 137, 'evaluations': 2001}; policy warnings 0; cache built 0; scan 0.25 s
+
+== unit h-1e-7-2-21910 (2-21910: shard 2, serial 21910)
+unit h-1e-7-2-21910: done; wall 42.0 s; rebuild 0.206 s; total 4.914694648958926e-18 abserr 4.482848252000475e-25 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 204, 'num_simple_regions': 79, 'evaluations': 1625}; policy warnings 0; cache built 1; scan 0.22 s
+
+== unit h-1e-7-2-1294 (2-1294: shard 2, serial 1294)
+unit h-1e-7-2-1294: done; wall 40.455 s; rebuild 0.283 s; total 7.014731727850152e-19 abserr 1.5362230187767847e-25 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 333, 'num_simple_regions': 202, 'evaluations': 2657}; policy warnings 0; cache built 1; scan 0.22 s
+
+== unit h-1e-7-2-21970 (2-21970: shard 2, serial 21970)
+unit h-1e-7-2-21970: done; wall 55.377 s; rebuild 0.087 s; total 7.100814377009322e-19 abserr 1.6599833167047208e-25 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 294, 'num_simple_regions': 185, 'evaluations': 2345}; policy warnings 0; cache built 0; scan 0.29 s
+
+== unit h-1e-7-2-21982 (2-21982: shard 2, serial 21982)
+unit h-1e-7-2-21982: done; wall 69.204 s; rebuild 0.056 s; total 7.93485640978072e-19 abserr 1.8933662179237055e-25 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 377, 'num_simple_regions': 219, 'evaluations': 3009}; policy warnings 0; cache built 0; scan 0.26 s
+
+== unit h-1e-7-2-21880 (2-21880: shard 2, serial 21880)
+unit h-1e-7-2-21880: done; wall 43.08 s; rebuild 0.235 s; total 5.075842579434242e-19 abserr 1.294455019470117e-25 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 355, 'num_simple_regions': 203, 'evaluations': 2833}; policy warnings 0; cache built 1; scan 0.27 s
+
+== unit h-1e-7-2-21912 (2-21912: shard 2, serial 21912)
+unit h-1e-7-2-21912: done; wall 48.568 s; rebuild 0.08 s; total 5.081944096835836e-19 abserr 1.272459821065587e-25 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 293, 'num_simple_regions': 177, 'evaluations': 2337}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-1300 (2-1300: shard 2, serial 1300)
+unit h-1e-7-2-1300: done; wall 50.254 s; rebuild 0.071 s; total 5.679069855999163e-19 abserr 1.4777394176357614e-25 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 244, 'num_simple_regions': 110, 'evaluations': 1945}; policy warnings 0; cache built 0; scan 0.26 s
+
+== unit h-1e-7-2-21943 (2-21943: shard 2, serial 21943)
+unit h-1e-7-2-21943: done; wall 55.923 s; rebuild 0.314 s; total -9.29338497904716e-19 abserr 8.697809310988857e-26 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 232, 'num_simple_regions': 67, 'evaluations': 1851}; policy warnings 0; cache built 2; scan 0.20 s
+
+== unit h-1e-7-2-1308 (2-1308: shard 2, serial 1308)
+unit h-1e-7-2-1308: done; wall 47.828 s; rebuild 0.29 s; total -7.280351429661001e-19 abserr 8.013474095765899e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 387, 'num_simple_regions': 250, 'evaluations': 3089}; policy warnings 0; cache built 1; scan 0.26 s
+
+== unit h-1e-7-2-21987 (2-21987: shard 2, serial 21987)
+unit h-1e-7-2-21987: done; wall 52.661 s; rebuild 0.106 s; total -7.342192797906926e-19 abserr 7.510229000397256e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 351, 'num_simple_regions': 180, 'evaluations': 2801}; policy warnings 0; cache built 0; scan 0.27 s
+
+== unit h-1e-7-2-21946 (2-21946: shard 2, serial 21946)
+unit h-1e-7-2-21946: done; wall 33.622 s; rebuild 0.393 s; total 7.361388514285957e-19 abserr 6.466994486275117e-26 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 231, 'num_simple_regions': 148, 'evaluations': 1841}; policy warnings 0; cache built 1; scan 0.23 s
+
+== unit h-1e-7-2-21927 (2-21927: shard 2, serial 21927)
+unit h-1e-7-2-21927: done; wall 81.314 s; rebuild 0.193 s; total -3.1784746350620674e-19 abserr 2.95616003924768e-26 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 451, 'num_simple_regions': 211, 'evaluations': 3603}; policy warnings 0; cache built 1; scan 0.14 s
+
+== unit h-1e-7-2-1422 (2-1422: shard 2, serial 1422)
+unit h-1e-7-2-1422: done; wall 51.825 s; rebuild 0.284 s; total 2.7172017108749706e-20 abserr 1.992819566676194e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 394, 'num_simple_regions': 265, 'evaluations': 3145}; policy warnings 0; cache built 1; scan 0.22 s
+
+== unit h-1e-7-2-1517 (2-1517: shard 2, serial 1517)
+unit h-1e-7-2-1517: done; wall 58.737 s; rebuild 0.103 s; total 2.759912935377505e-20 abserr 2.1602003203668603e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 398, 'num_simple_regions': 245, 'evaluations': 3177}; policy warnings 0; cache built 0; scan 0.25 s
+
+== unit h-1e-7-2-1439 (2-1439: shard 2, serial 1439)
+unit h-1e-7-2-1439: done; wall 64.383 s; rebuild 0.092 s; total 3.083886133811385e-20 abserr 2.286219072991938e-26 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 345, 'num_simple_regions': 185, 'evaluations': 2753}; policy warnings 0; cache built 0; scan 0.31 s
+
+== unit h-1e-7-2-1500 (2-1500: shard 2, serial 1500)
+unit h-1e-7-2-1500: done; wall 43.946 s; rebuild 0.326 s; total 2.04414869295404e-19 abserr 1.9264633430373654e-26 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 348, 'num_simple_regions': 214, 'evaluations': 2777}; policy warnings 0; cache built 1; scan 0.20 s
+
+== unit h-1e-7-2-1425 (2-1425: shard 2, serial 1425)
+unit h-1e-7-2-1425: done; wall 62.354 s; rebuild 0.132 s; total 2.0656400494218292e-19 abserr 1.7045692452837552e-26 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 398, 'num_simple_regions': 222, 'evaluations': 3177}; policy warnings 0; cache built 0; scan 0.20 s
+
+== unit h-1e-7-2-1407 (2-1407: shard 2, serial 1407)
+unit h-1e-7-2-1407: done; wall 62.776 s; rebuild 0.376 s; total -6.95497149475989e-20 abserr 1.146779992526618e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 445, 'num_simple_regions': 318, 'evaluations': 3553}; policy warnings 0; cache built 1; scan 0.28 s
+
+== unit h-1e-7-2-1337 (2-1337: shard 2, serial 1337)
+unit h-1e-7-2-1337: done; wall 58.12 s; rebuild 0.077 s; total -7.02783041511002e-20 abserr 1.2195507669052327e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 379, 'num_simple_regions': 207, 'evaluations': 3025}; policy warnings 0; cache built 0; scan 0.27 s
+
+== unit h-1e-7-2-1426 (2-1426: shard 2, serial 1426)
+unit h-1e-7-2-1426: done; wall 54.425 s; rebuild 0.081 s; total -7.858960769270275e-20 abserr 1.1069516425618812e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 272, 'num_simple_regions': 105, 'evaluations': 2169}; policy warnings 0; cache built 0; scan 0.20 s
+
+== unit h-1e-7-2-1385 (2-1385: shard 2, serial 1385)
+unit h-1e-7-2-1385: done; wall 45.442 s; rebuild 0.234 s; total -6.752005447764563e-20 abserr 1.0082492445341422e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 351, 'num_simple_regions': 223, 'evaluations': 2801}; policy warnings 0; cache built 1; scan 0.22 s
+
+== unit h-1e-7-2-1427 (2-1427: shard 2, serial 1427)
+unit h-1e-7-2-1427: done; wall 70.295 s; rebuild 0.107 s; total -7.626290102477413e-20 abserr 7.377603023860506e-27 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 391, 'num_simple_regions': 199, 'evaluations': 3121}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-1386 (2-1386: shard 2, serial 1386)
+unit h-1e-7-2-1386: done; wall 55.78 s; rebuild 0.502 s; total 2.6681640124486353e-20 abserr 5.5535495725800424e-27 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 392, 'num_simple_regions': 256, 'evaluations': 3129}; policy warnings 0; cache built 1; scan 0.19 s
+
+== unit h-1e-7-2-1387 (2-1387: shard 2, serial 1387)
+unit h-1e-7-2-1387: done; wall 48.469 s; rebuild 0.125 s; total 2.6954867480659314e-20 abserr 6.0304560004110975e-27 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 287, 'num_simple_regions': 147, 'evaluations': 2289}; policy warnings 0; cache built 0; scan 0.27 s
+
+== unit h-1e-7-2-1511 (2-1511: shard 2, serial 1511)
+unit h-1e-7-2-1511: done; wall 59.137 s; rebuild 0.091 s; total 3.014454665256671e-20 abserr 6.08901298652223e-27 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 300, 'num_simple_regions': 126, 'evaluations': 2393}; policy warnings 0; cache built 0; scan 0.22 s
+
+== unit h-1e-7-2-1361 (2-1361: shard 2, serial 1361)
+unit h-1e-7-2-1361: done; wall 50.314 s; rebuild 0.313 s; total -5.998893153292881e-20 abserr 7.641805285832354e-27 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 324, 'num_simple_regions': 185, 'evaluations': 2585}; policy warnings 0; cache built 1; scan 0.32 s
+
+== unit h-1e-7-2-1339 (2-1339: shard 2, serial 1339)
+unit h-1e-7-2-1339: done; wall 57.771 s; rebuild 0.13 s; total -6.777753646332055e-20 abserr 6.160459121648394e-27 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 297, 'num_simple_regions': 150, 'evaluations': 2369}; policy warnings 0; cache built 0; scan 0.31 s
+
+== unit h-1e-7-2-1341 (2-1341: shard 2, serial 1341)
+unit h-1e-7-2-1341: done; wall 44.707 s; rebuild 0.559 s; total -9.537413449119838e-21 abserr 2.905514296735773e-27 converged True WKB_Levin_data {'max_depth': 17, 'num_regions': 333, 'num_simple_regions': 217, 'evaluations': 2657}; policy warnings 0; cache built 1; scan 0.30 s
+
+== unit h-1e-7-2-1363 (2-1363: shard 2, serial 1363)
+unit h-1e-7-2-1363: done; wall 50.479 s; rebuild 0.105 s; total -9.632542806815777e-21 abserr 2.9785299373375063e-27 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 349, 'num_simple_regions': 166, 'evaluations': 2785}; policy warnings 0; cache built 0; scan 0.21 s
+
+== unit h-1e-7-2-1342 (2-1342: shard 2, serial 1342)
+unit h-1e-7-2-1342: done; wall 51.524 s; rebuild 0.083 s; total -1.0767532379141836e-20 abserr 3.2003786338023805e-27 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 248, 'num_simple_regions': 105, 'evaluations': 1977}; policy warnings 0; cache built 0; scan 0.26 s
+
+== unit h-1e-7-2-1488 (2-1488: shard 2, serial 1488)
+unit h-1e-7-2-1488: done; wall 40.759 s; rebuild 0.52 s; total -1.6850011136992473e-20 abserr 1.6122476033621997e-27 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 276, 'num_simple_regions': 196, 'evaluations': 2201}; policy warnings 0; cache built 1; scan 0.24 s
+
+== unit h-1e-7-2-1364 (2-1364: shard 2, serial 1364)
+unit h-1e-7-2-1364: done; wall 63.858 s; rebuild 0.082 s; total -1.7021442786220478e-20 abserr 1.9108704878842953e-27 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 429, 'num_simple_regions': 239, 'evaluations': 3425}; policy warnings 0; cache built 0; scan 0.24 s
+
+== unit h-1e-7-2-1506 (2-1506: shard 2, serial 1506)
+unit h-1e-7-2-1506: done; wall 52.922 s; rebuild 0.079 s; total -1.902897908552516e-20 abserr 2.629450975608803e-27 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 241, 'num_simple_regions': 98, 'evaluations': 1921}; policy warnings 0; cache built 0; scan 0.19 s
+
+== unit h-1e-7-2-1391 (2-1391: shard 2, serial 1391)
+unit h-1e-7-2-1391: done; wall 38.755 s; rebuild 0.281 s; total -1.8482599119033513e-20 abserr 1.4757474290285376e-27 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 303, 'num_simple_regions': 164, 'evaluations': 2417}; policy warnings 0; cache built 1; scan 0.22 s
+
+== unit h-1e-7-2-1448 (2-1448: shard 2, serial 1448)
+unit h-1e-7-2-1448: done; wall 48.08 s; rebuild 0.085 s; total -1.8670625472742044e-20 abserr 1.6734869703319736e-27 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 316, 'num_simple_regions': 129, 'evaluations': 2521}; policy warnings 0; cache built 0; scan 0.22 s
+
+== unit h-1e-7-2-1654 (2-1654: shard 2, serial 1654)
+unit h-1e-7-2-1654: done; wall 61.53 s; rebuild 0.292 s; total 1.78161006403305e-21 abserr 6.235914513597446e-28 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 498, 'num_simple_regions': 322, 'evaluations': 3977}; policy warnings 0; cache built 1; scan 0.34 s
+
+== unit h-1e-7-2-1608 (2-1608: shard 2, serial 1608)
+unit h-1e-7-2-1608: done; wall 65.367 s; rebuild 0.084 s; total 1.7986250763350118e-21 abserr 6.786586593502413e-28 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 419, 'num_simple_regions': 235, 'evaluations': 3345}; policy warnings 0; cache built 0; scan 0.25 s
+
+== unit h-1e-7-2-1621 (2-1621: shard 2, serial 1621)
+unit h-1e-7-2-1621: done; wall 66.463 s; rebuild 0.113 s; total 2.0099933892019392e-21 abserr 8.02053156449584e-28 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 366, 'num_simple_regions': 176, 'evaluations': 2921}; policy warnings 0; cache built 0; scan 0.25 s
+
+== unit h-1e-7-2-1683 (2-1683: shard 2, serial 1683)
+unit h-1e-7-2-1683: done; wall 48.927 s; rebuild 0.291 s; total -6.430349577168056e-21 abserr 6.260648192204847e-28 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 386, 'num_simple_regions': 249, 'evaluations': 3081}; policy warnings 0; cache built 1; scan 0.37 s
+
+== unit h-1e-7-2-1638 (2-1638: shard 2, serial 1638)
+unit h-1e-7-2-1638: done; wall 57.106 s; rebuild 0.115 s; total -6.495918256619707e-21 abserr 6.377530649982732e-28 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 352, 'num_simple_regions': 184, 'evaluations': 2809}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-1544 (2-1544: shard 2, serial 1544)
+unit h-1e-7-2-1544: done; wall 51.399 s; rebuild 0.358 s; total 6.6369333797381394e-21 abserr 5.738412564435724e-28 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 405, 'num_simple_regions': 242, 'evaluations': 3233}; policy warnings 0; cache built 1; scan 0.18 s
+
+== unit h-1e-7-2-1699 (2-1699: shard 2, serial 1699)
+unit h-1e-7-2-1699: done; wall 43.285 s; rebuild 0.281 s; total 5.6029102270335826e-21 abserr 4.120202686057543e-28 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 350, 'num_simple_regions': 214, 'evaluations': 2793}; policy warnings 0; cache built 1; scan 0.38 s
+
+== unit h-1e-7-2-1655 (2-1655: shard 2, serial 1655)
+unit h-1e-7-2-1655: done; wall 71.669 s; rebuild 0.365 s; total -2.6512253980016153e-21 abserr 1.9281824426338299e-28 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 318, 'num_simple_regions': 159, 'evaluations': 2539}; policy warnings 0; cache built 1; scan 0.16 s
+
+== unit h-1e-7-2-1612 (2-1612: shard 2, serial 1612)
+unit h-1e-7-2-1612: done; wall 38.085 s; rebuild 0.321 s; total -1.952486391447447e-21 abserr 1.6710178901344086e-28 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 270, 'num_simple_regions': 171, 'evaluations': 2153}; policy warnings 0; cache built 1; scan 0.23 s
+
+== unit h-1e-7-2-1547 (2-1547: shard 2, serial 1547)
+unit h-1e-7-2-1547: done; wall 52.16 s; rebuild 0.104 s; total -1.9724159658543378e-21 abserr 1.812248270777094e-28 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 307, 'num_simple_regions': 143, 'evaluations': 2449}; policy warnings 0; cache built 0; scan 0.28 s
+
+== unit h-1e-7-2-1642 (2-1642: shard 2, serial 1642)
+unit h-1e-7-2-1642: done; wall 52.941 s; rebuild 0.274 s; total 7.194578949854614e-22 abserr 1.0769946307979336e-28 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 395, 'num_simple_regions': 250, 'evaluations': 3153}; policy warnings 0; cache built 1; scan 0.24 s
+
+== unit h-1e-7-2-1667 (2-1667: shard 2, serial 1667)
+unit h-1e-7-2-1667: done; wall 69.087 s; rebuild 0.091 s; total 7.266965020318283e-22 abserr 1.045495254787154e-28 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 428, 'num_simple_regions': 241, 'evaluations': 3417}; policy warnings 0; cache built 0; scan 0.25 s
+
+== unit h-1e-7-2-1687 (2-1687: shard 2, serial 1687)
+unit h-1e-7-2-1687: done; wall 60.303 s; rebuild 0.084 s; total 8.123538625401209e-22 abserr 1.4044354313309496e-28 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 311, 'num_simple_regions': 136, 'evaluations': 2481}; policy warnings 0; cache built 0; scan 0.35 s
+
+== unit h-1e-7-2-1599 (2-1599: shard 2, serial 1599)
+unit h-1e-7-2-1599: done; wall 49.472 s; rebuild 0.302 s; total -2.169830337643628e-22 abserr 4.8826314890697005e-29 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 357, 'num_simple_regions': 223, 'evaluations': 2849}; policy warnings 0; cache built 1; scan 0.29 s
+
+== unit h-1e-7-2-1710 (2-1710: shard 2, serial 1710)
+unit h-1e-7-2-1710: done; wall 63.758 s; rebuild 0.11 s; total -2.192945891668387e-22 abserr 4.964032674250849e-29 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 377, 'num_simple_regions': 216, 'evaluations': 3009}; policy warnings 0; cache built 0; scan 0.20 s
+
+== unit h-1e-7-2-1531 (2-1531: shard 2, serial 1531)
+unit h-1e-7-2-1531: done; wall 61.37 s; rebuild 0.095 s; total -2.4523257427474025e-22 abserr 4.7854679691476366e-29 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 282, 'num_simple_regions': 116, 'evaluations': 2249}; policy warnings 0; cache built 0; scan 0.27 s
+
+== unit h-1e-7-2-1551 (2-1551: shard 2, serial 1551)
+unit h-1e-7-2-1551: done; wall 41.088 s; rebuild 0.263 s; total -5.532472310816079e-22 abserr 4.9922524043828645e-29 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 296, 'num_simple_regions': 155, 'evaluations': 2361}; policy warnings 0; cache built 1; scan 0.23 s
+
+== unit h-1e-7-2-34459 (2-34459: shard 2, serial 34459)
+unit h-1e-7-2-34459: done; wall 50.47 s; rebuild 0.335 s; total 1.2832715010786412e-22 abserr 1.9304239910170685e-29 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 365, 'num_simple_regions': 222, 'evaluations': 2913}; policy warnings 0; cache built 1; scan 0.25 s
+
+== unit h-1e-7-2-13636 (2-13636: shard 2, serial 13636)
+unit h-1e-7-2-13636: done; wall 60.282 s; rebuild 0.115 s; total 1.2961658939905157e-22 abserr 2.12732529988945e-29 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 369, 'num_simple_regions': 189, 'evaluations': 2945}; policy warnings 0; cache built 0; scan 0.22 s
+
+== unit h-1e-7-2-34473 (2-34473: shard 2, serial 34473)
+unit h-1e-7-2-34473: done; wall 74.083 s; rebuild 0.097 s; total 1.4489345927537765e-22 abserr 2.8893390487559247e-29 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 398, 'num_simple_regions': 193, 'evaluations': 3177}; policy warnings 0; cache built 0; scan 0.34 s
+
+== unit h-1e-7-2-13638 (2-13638: shard 2, serial 13638)
+unit h-1e-7-2-13638: done; wall 67.242 s; rebuild 0.693 s; total -1.4423900330360066e-22 abserr 1.7919562373393232e-29 converged True WKB_Levin_data {'max_depth': 16, 'num_regions': 538, 'num_simple_regions': 302, 'evaluations': 4297}; policy warnings 0; cache built 1; scan 0.20 s
+
+== unit h-1e-7-2-13652 (2-13652: shard 2, serial 13652)
+unit h-1e-7-2-13652: done; wall 58.908 s; rebuild 0.103 s; total -1.629684974973509e-22 abserr 1.8517836538003265e-29 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 240, 'num_simple_regions': 94, 'evaluations': 1913}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-37004 (2-37004: shard 2, serial 37004)
+unit h-1e-7-2-37004: done; wall 52.51 s; rebuild 0.325 s; total 4.5214825773327854e-23 abserr 4.029635023619299e-30 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 393, 'num_simple_regions': 236, 'evaluations': 3137}; policy warnings 0; cache built 1; scan 0.26 s
+
+== unit h-1e-7-2-36982 (2-36982: shard 2, serial 36982)
+unit h-1e-7-2-36982: done; wall 53.05 s; rebuild 0.087 s; total 4.567510089112325e-23 abserr 4.463056170988549e-30 converged True WKB_Levin_data {'max_depth': 17, 'num_regions': 316, 'num_simple_regions': 140, 'evaluations': 2521}; policy warnings 0; cache built 0; scan 0.22 s
+
+== unit h-1e-7-2-13671 (2-13671: shard 2, serial 13671)
+unit h-1e-7-2-13671: done; wall 50.042 s; rebuild 0.514 s; total -4.250138200139902e-23 abserr 4.928137408563143e-30 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 400, 'num_simple_regions': 233, 'evaluations': 3193}; policy warnings 0; cache built 1; scan 0.24 s
+
+== unit h-1e-7-2-13657 (2-13657: shard 2, serial 13657)
+unit h-1e-7-2-13657: done; wall 52.922 s; rebuild 0.081 s; total -4.801448917631966e-23 abserr 4.044475983133177e-30 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 275, 'num_simple_regions': 116, 'evaluations': 2193}; policy warnings 0; cache built 0; scan 0.21 s
+
+== unit h-1e-7-2-34481 (2-34481: shard 2, serial 34481)
+unit h-1e-7-2-34481: done; wall 43.84 s; rebuild 0.575 s; total -2.715104083791387e-23 abserr 3.166128877493859e-30 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 365, 'num_simple_regions': 208, 'evaluations': 2913}; policy warnings 0; cache built 1; scan 0.22 s
+
+== unit h-1e-7-2-13672 (2-13672: shard 2, serial 13672)
+unit h-1e-7-2-13672: done; wall 51.429 s; rebuild 0.088 s; total -3.067429990006057e-23 abserr 2.5096469712395057e-30 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 280, 'num_simple_regions': 101, 'evaluations': 2233}; policy warnings 0; cache built 0; scan 0.21 s
+
+== unit h-1e-7-2-37524 (2-37524: shard 2, serial 37524)
+unit h-1e-7-2-37524: done; wall 54.669 s; rebuild 0.514 s; total 1.6616650349599563e-23 abserr 2.023789500660779e-30 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 461, 'num_simple_regions': 271, 'evaluations': 3681}; policy warnings 0; cache built 1; scan 0.28 s
+
+== unit h-1e-7-2-38200 (2-38200: shard 2, serial 38200)
+unit h-1e-7-2-38200: done; wall 48.787 s; rebuild 0.09 s; total 1.8771363698615144e-23 abserr 1.7106230113841643e-30 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 270, 'num_simple_regions': 78, 'evaluations': 2153}; policy warnings 0; cache built 0; scan 0.19 s
+
+== unit h-1e-7-2-37714 (2-37714: shard 2, serial 37714)
+unit h-1e-7-2-37714: done; wall 62.11 s; rebuild 0.54 s; total 1.4610736506881073e-23 abserr 1.255135239769099e-30 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 403, 'num_simple_regions': 178, 'evaluations': 3217}; policy warnings 0; cache built 1; scan 0.22 s
+
+== unit h-1e-7-2-34666 (2-34666: shard 2, serial 34666)
+unit h-1e-7-2-34666: done; wall 52.745 s; rebuild 0.377 s; total 2.3142647648103274e-25 abserr 9.344762980438019e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 409, 'num_simple_regions': 236, 'evaluations': 3265}; policy warnings 0; cache built 1; scan 0.28 s
+
+== unit h-1e-7-2-37918 (2-37918: shard 2, serial 37918)
+unit h-1e-7-2-37918: done; wall 64.322 s; rebuild 0.115 s; total 2.340570711837409e-25 abserr 1.201131741401546e-31 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 394, 'num_simple_regions': 215, 'evaluations': 3145}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-34667 (2-34667: shard 2, serial 34667)
+unit h-1e-7-2-34667: done; wall 69.13 s; rebuild 0.066 s; total 2.618564039320512e-25 abserr 1.3175348254978213e-31 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 347, 'num_simple_regions': 140, 'evaluations': 2769}; policy warnings 0; cache built 0; scan 0.33 s
+
+== unit h-1e-7-2-37720 (2-37720: shard 2, serial 37720)
+unit h-1e-7-2-37720: done; wall 68.968 s; rebuild 0.465 s; total -3.51548606539165e-26 abserr 7.204858213841008e-32 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 508, 'num_simple_regions': 353, 'evaluations': 4057}; policy warnings 0; cache built 1; scan 0.36 s
+
+== unit h-1e-7-2-37919 (2-37919: shard 2, serial 37919)
+unit h-1e-7-2-37919: done; wall 60.149 s; rebuild 0.091 s; total -3.532670351096668e-26 abserr 8.816127535828357e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 435, 'num_simple_regions': 218, 'evaluations': 3473}; policy warnings 0; cache built 0; scan 0.32 s
+
+== unit h-1e-7-2-34730 (2-34730: shard 2, serial 34730)
+unit h-1e-7-2-34730: done; wall 62.651 s; rebuild 0.081 s; total -3.936384805093168e-26 abserr 9.59440422031007e-32 converged True WKB_Levin_data {'max_depth': 16, 'num_regions': 366, 'num_simple_regions': 166, 'evaluations': 2921}; policy warnings 0; cache built 0; scan 0.24 s
+
+== unit h-1e-7-2-14008 (2-14008: shard 2, serial 14008)
+unit h-1e-7-2-14008: done; wall 46.805 s; rebuild 0.401 s; total -1.14866015981013e-24 abserr 1.0242993836299072e-31 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 375, 'num_simple_regions': 215, 'evaluations': 2993}; policy warnings 0; cache built 1; scan 0.22 s
+
+== unit h-1e-7-2-14009 (2-14009: shard 2, serial 14009)
+unit h-1e-7-2-14009: done; wall 52.253 s; rebuild 0.09 s; total -1.1603740547630147e-24 abserr 1.0895810855802638e-31 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 341, 'num_simple_regions': 156, 'evaluations': 2721}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-37721 (2-37721: shard 2, serial 37721)
+unit h-1e-7-2-37721: done; wall 51.483 s; rebuild 0.311 s; total -8.275093128167295e-25 abserr 9.792548375870113e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 389, 'num_simple_regions': 210, 'evaluations': 3105}; policy warnings 0; cache built 1; scan 0.21 s
+
+== unit h-1e-7-2-14010 (2-14010: shard 2, serial 14010)
+unit h-1e-7-2-14010: done; wall 58.679 s; rebuild 0.09 s; total -9.348931161343827e-25 abserr 7.969705580903877e-32 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 290, 'num_simple_regions': 104, 'evaluations': 2313}; policy warnings 0; cache built 0; scan 0.27 s
+
+== unit h-1e-7-2-38334 (2-38334: shard 2, serial 38334)
+unit h-1e-7-2-38334: done; wall 58.534 s; rebuild 0.368 s; total -2.922075033789056e-26 abserr 2.2469118885998756e-32 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 490, 'num_simple_regions': 295, 'evaluations': 3913}; policy warnings 0; cache built 1; scan 0.21 s
+
+== unit h-1e-7-2-34885 (2-34885: shard 2, serial 34885)
+unit h-1e-7-2-34885: done; wall 46.824 s; rebuild 0.079 s; total -2.946482030142628e-26 abserr 2.5074474467889395e-32 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 330, 'num_simple_regions': 142, 'evaluations': 2633}; policy warnings 0; cache built 0; scan 0.24 s
+
+== unit h-1e-7-2-14363 (2-14363: shard 2, serial 14363)
+unit h-1e-7-2-14363: done; wall 55.67 s; rebuild 0.067 s; total -3.290304525728102e-26 abserr 2.75101513161884e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 310, 'num_simple_regions': 123, 'evaluations': 2473}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-38650 (2-38650: shard 2, serial 38650)
+unit h-1e-7-2-38650: done; wall 48.16 s; rebuild 0.289 s; total -1.3342644947187571e-25 abserr 2.3415058640282517e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 394, 'num_simple_regions': 215, 'evaluations': 3145}; policy warnings 0; cache built 1; scan 0.21 s
+
+== unit h-1e-7-2-34886 (2-34886: shard 2, serial 34886)
+unit h-1e-7-2-34886: done; wall 51.51 s; rebuild 0.107 s; total -1.3484614287049746e-25 abserr 2.794750381906955e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 362, 'num_simple_regions': 158, 'evaluations': 2889}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-35010 (2-35010: shard 2, serial 35010)
+unit h-1e-7-2-35010: done; wall 58.715 s; rebuild 0.081 s; total -1.5079449706823808e-25 abserr 2.613699585923207e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 352, 'num_simple_regions': 155, 'evaluations': 2809}; policy warnings 0; cache built 0; scan 0.26 s
+
+== unit h-1e-7-2-34979 (2-34979: shard 2, serial 34979)
+unit h-1e-7-2-34979: done; wall 44.487 s; rebuild 0.293 s; total 3.8723507269601743e-25 abserr 2.9625180009143304e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 351, 'num_simple_regions': 195, 'evaluations': 2801}; policy warnings 0; cache built 1; scan 0.25 s
+
+== unit h-1e-7-2-34832 (2-34832: shard 2, serial 34832)
+unit h-1e-7-2-34832: done; wall 36.922 s; rebuild 0.34 s; total -1.3949004134453037e-25 abserr 1.4745273647084837e-32 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 287, 'num_simple_regions': 155, 'evaluations': 2289}; policy warnings 0; cache built 1; scan 0.23 s
+
+== unit h-1e-7-2-14342 (2-14342: shard 2, serial 14342)
+unit h-1e-7-2-14342: done; wall 48.681 s; rebuild 0.059 s; total -1.4090206974564413e-25 abserr 1.451248074757056e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 338, 'num_simple_regions': 158, 'evaluations': 2697}; policy warnings 0; cache built 0; scan 0.22 s
+
+== unit h-1e-7-2-38335 (2-38335: shard 2, serial 38335)
+unit h-1e-7-2-38335: done; wall 51.641 s; rebuild 0.074 s; total -1.575163412437633e-25 abserr 2.1105040927450057e-32 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 293, 'num_simple_regions': 95, 'evaluations': 2337}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-14343 (2-14343: shard 2, serial 14343)
+unit h-1e-7-2-14343: done; wall 46.277 s; rebuild 0.363 s; total 1.570344952507162e-25 abserr 1.3442855117967609e-32 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 368, 'num_simple_regions': 206, 'evaluations': 2937}; policy warnings 0; cache built 1; scan 0.19 s
+
+== unit h-1e-7-2-14402 (2-14402: shard 2, serial 14402)
+unit h-1e-7-2-14402: done; wall 49.671 s; rebuild 0.107 s; total 1.58631894755691e-25 abserr 1.714692674615419e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 353, 'num_simple_regions': 125, 'evaluations': 2817}; policy warnings 0; cache built 0; scan 0.21 s
+
+== unit h-1e-7-2-35015 (2-35015: shard 2, serial 35015)
+unit h-1e-7-2-35015: done; wall 75.378 s; rebuild 0.343 s; total -1.2701263768752053e-25 abserr 9.251044235574742e-33 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 486, 'num_simple_regions': 250, 'evaluations': 3870}; policy warnings 0; cache built 1; scan 0.18 s
+
+== unit h-1e-7-2-38636 (2-38636: shard 2, serial 38636)
+unit h-1e-7-2-38636: done; wall 61.909 s; rebuild 0.278 s; total 1.3554986718758035e-25 abserr 8.405123136705497e-33 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 335, 'num_simple_regions': 135, 'evaluations': 2670}; policy warnings 0; cache built 1; scan 0.19 s
+
+== unit h-1e-7-2-38340 (2-38340: shard 2, serial 38340)
+unit h-1e-7-2-38340: done; wall 45.172 s; rebuild 0.309 s; total 5.67457169528607e-26 abserr 7.419464592482067e-33 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 362, 'num_simple_regions': 212, 'evaluations': 2889}; policy warnings 0; cache built 1; scan 0.21 s
+
+== unit h-1e-7-2-34837 (2-34837: shard 2, serial 34837)
+unit h-1e-7-2-34837: done; wall 51.098 s; rebuild 0.088 s; total 5.731364855282696e-26 abserr 8.737342888359844e-33 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 345, 'num_simple_regions': 150, 'evaluations': 2753}; policy warnings 0; cache built 0; scan 0.23 s
+
+== unit h-1e-7-2-34838 (2-34838: shard 2, serial 34838)
+unit h-1e-7-2-34838: done; wall 52.843 s; rebuild 0.091 s; total 6.406717857455778e-26 abserr 1.1232569331169385e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 333, 'num_simple_regions': 124, 'evaluations': 2657}; policy warnings 0; cache built 0; scan 0.20 s
+
+== unit h-1e-7-2-2189 (2-2189: shard 2, serial 2189)
+unit h-1e-7-2-2189: done; wall 65.767 s; rebuild 0.256 s; total -1.3633814938377952e-25 abserr 1.1134639080583379e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 354, 'num_simple_regions': 127, 'evaluations': 2822}; policy warnings 0; cache built 1; scan 0.16 s
+
+== unit h-1e-7-2-35060 (2-35060: shard 2, serial 35060)
+unit h-1e-7-2-35060: done; wall 64.014 s; rebuild 0.309 s; total -7.015621972383148e-26 abserr 6.546561321680817e-33 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 316, 'num_simple_regions': 111, 'evaluations': 2518}; policy warnings 0; cache built 1; scan 0.16 s
+

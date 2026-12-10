@@ -1,0 +1,11 @@
+--- docs/levin-phase-floor/08/factfinding/scripts/h/refs_common.py	2026-12-09 19:20:13
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/refs_common.py	2026-12-09 19:51:02
+@@ -102,7 +102,7 @@
+ V8_SAMPLE_SHA256 = "874e17db6e60afd37aba815043fb5783ffebab52c44273c7b0ba55a3c0dc9605"
+ 
+ # 06's certified scratch copy of A3 v2, read only (hashed before and after)
+-COPY_DIR = MAIN / "var" / "levin-phase-floor-06" / "wider" / "state" / "a3v2_copy"
++COPY_DIR = MAIN / "var" / "levin-phase-floor-09" / "a3v2_copy"  # prompt 09: 09's rebuilt copy; was 06's, var/levin-phase-floor-06/wider/state/a3v2_copy
+ COPY_CERT = (
+     MAIN
+     / "var"

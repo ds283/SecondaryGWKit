@@ -1,0 +1,66 @@
+2026-12-10T08:18:28Z
+ 8:18  up 16 days, 22:04, 3 users, load averages: 5.61 28.36 61.10
+== newer than 08:08:00Z under var/, but var/levin-phase-floor-09/orchestrator_check
+var/levin-phase-floor-09
+== in the worktree
+== worktree status --short --ignored
+(exit 0)
+== the copy's directory
+total 834336
+-rw-r--r--  1 ds283  staff  106340352 Dec  9 19:43:37 2026 handover-A3-v2-lambdacdm-shard0000.sqlite
+-rw-r--r--  1 ds283  staff  107569152 Dec  9 19:43:37 2026 handover-A3-v2-lambdacdm-shard0001.sqlite
+-rw-r--r--  1 ds283  staff  107429888 Dec  9 19:43:37 2026 handover-A3-v2-lambdacdm-shard0002.sqlite
+-rw-r--r--  1 ds283  staff  105791488 Dec  9 19:43:37 2026 handover-A3-v2-lambdacdm-shard0003.sqlite
+-rw-r--r--  1 ds283  staff      10772 Dec  9 19:46:06 2026 handover-A3-v2-lambdacdm.manifest.json
+-rw-r--r--  1 ds283  staff      36864 Dec  9 19:43:36 2026 handover-A3-v2-lambdacdm.sqlite
+== shasum of the copy
+01c94faaa9512a7f7f663f023467ef16873bddbf58756e35ed966456cd08b837  var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm-shard0000.sqlite
+7e3e71849ba5e217f5b2037e42a5fed325898d69c174bbc14c3b75b71d29988d  var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm-shard0001.sqlite
+63663315a6b0490b4c8e1d8c9f24b5dcb4ac0d64413bb8ed187d29bfa7872597  var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm-shard0002.sqlite
+9dbd2d13549f76fea0aace145898701ea12e6b71b6378ba4ed882c9a3f6c0310  var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm-shard0003.sqlite
+1542e05c02571e10905e5cbead2619694a437d58b6113502b0ae1dc6a1b06522  var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm.sqlite
+== the orchestrator's directory
+2c6811d2d55a4904340e9111f0991cf4b4b868c13942c0845ef095c220fefafe  48556  ./b/tree-1e-7-k2_302/emit.jsonl
+e7629d6aeac64d9a8eada5e0c2d890da5fd4e970aba6b3c7cbf3fa417690a0e7  11709  ./b/tree-1e-7-k2_302/regions_tree-1e-7-k2_302.pkl
+f482bbaaff53406ed19247ccaab96cb741f3fbe49195688fc84b5b8dfebbe091  878  ./b/tree-1e-7-k2_302/spec.json
+1a7298ac3461e073c9e18e0896bca6205610a4161e0e5bc9eb8b740b72aa4bb6  9495  ./b/tree-1e-7-k2_302/worker.log
+761188fd4cc0034c0cd865349fc52860c1a18994fa7227a4c198ee655bdb628f  158781  ./b/tree-1e-8-k2_2/emit.jsonl
+04ca2c98778c05f98e20b7b46aac40c36d48858f4c20cd234f89b784615cc789  91683  ./b/tree-1e-8-k2_2/regions_tree-1e-8-k2_2.pkl
+f4f3b71cb5449936db7442e2f7198aab29e179b79319b3fea7a75c5064ae1047  872  ./b/tree-1e-8-k2_2/spec.json
+f26481802c3e1f42337c57bfd2974a7d4d2fe65144ea32a6a3d7ca2ea9240db4  9477  ./b/tree-1e-8-k2_2/worker.log
+6b95737b9d1a3eb601c50c4911fbc77b1fe8d4a076187240e6d28373a1b5ccee  150788  ./b/units.jsonl
+4db9ad2917011df4462f5162c345c889ac7ff09529811776731b8287345b6be9  48406  ./base/tree-1e-7-k2_302/emit.jsonl
+f68dc9f8a343ebb6e18ab13fa8148e6efd42eed393dd6c159fd01918902af6bf  9400  ./base/tree-1e-7-k2_302/regions_tree-1e-7-k2_302.pkl
+30f19365ad9fceb7f53e972174e69fc93e3a37d7e1834656c7f4025d5c7623dc  885  ./base/tree-1e-7-k2_302/spec.json
+543190e818646296184dcf9c2e2204b87865aa2e0e71de92db8d9e7813778d94  9492  ./base/tree-1e-7-k2_302/worker.log
+ef23a372ab4a9b3fa569062fa02cb350d0b60a4d446b0c54db876cf85869a7f6  242507  ./base/tree-1e-7-k3_1/emit.jsonl
+19600ea159c12e92349b8ca041383e6afde8f1d758b6e9cf1811d36473a581ac  129855  ./base/tree-1e-7-k3_1/regions_tree-1e-7-k3_1.pkl
+4e7c27d8e10f80aaace4a19050116aa40005467ea34bda4d867b9aa34b53cb09  871  ./base/tree-1e-7-k3_1/spec.json
+c576db1e19be388b46c20bc0594b9a3061cf89b921eceb635c4ede6998a4b45f  9483  ./base/tree-1e-7-k3_1/worker.log
+85f5c778f893b2acf0737edf3a68eb848dac4867637553d303fef8e796f2cdd4  308977  ./base/tree-1e-8-k2_302/emit.jsonl
+35f071ca2e68e842561e93e54f98444e20cb1bf94ff5af20193f454f2af06cb1  559012  ./base/tree-1e-8-k2_302/regions_tree-1e-8-k2_302.pkl
+eca09bf6b0f9b1b8b62c396a92b255a53fde8c7843e11ddf9f004151a997274b  887  ./base/tree-1e-8-k2_302/spec.json
+cd96dd8a58cf1f7f60175e110b671eabd5a78c79164af75a7e2223aec8633dec  10350  ./base/tree-1e-8-k2_302/worker.log
+330492c71ee489a97ad20ad1ef74606b1a8fa012422ab2ccc61012395b8a382b  517294  ./base/units.jsonl
+12d92a4df18b4c63e04b1ed4f18ac86f98b86a9db6bb886455c6499735f08f1a  48559  ./c/tree-1e-7-k2_302/emit.jsonl
+257283239a5f3193ff2df684a0eac8c62a2ab029c8cadc42818dd631222a73bd  11707  ./c/tree-1e-7-k2_302/regions_tree-1e-7-k2_302.pkl
+972f82aee4f125b2aa142ee37f2cef9bf892ffc6f79a40fc9195b78f7e134b70  878  ./c/tree-1e-7-k2_302/spec.json
+f89986a357e371f648ff2fce3d47ec1917bfb0734483d9f27ce633961636a85f  9492  ./c/tree-1e-7-k2_302/worker.log
+ad5f1c266beed73036d0d4dcd7fef3597e20a5415e896a8c698c1108395cf76e  158786  ./c/tree-1e-8-k2_2/emit.jsonl
+b4f31c3eb20a251a8d0550b0908a595ccceab2369b6f9eabe27119a0cb24a9b0  91683  ./c/tree-1e-8-k2_2/regions_tree-1e-8-k2_2.pkl
+fcd5b6e1ed8832f8dd4c1ac03bb213f12d4cb611ed927c2fa8c645b514ed171d  872  ./c/tree-1e-8-k2_2/spec.json
+fec6f4f97893366b4ef95b7fb98ecbe0415bffafa712f8169288d208df970f7e  9477  ./c/tree-1e-8-k2_2/worker.log
+49e8005dab32d450c0f76e2dbdb4e9459203ca88ea6f871ff7c6beeb4a75d473  150791  ./c/units.jsonl
+dfe7083c2c882608749e34748c35be92e42d4a563aa05f8b9c9027d3d8258db1  710  ./cref/spec.json
+c920a505bfd5bf7065082fe916cb2d128ab2616816822a7370a558062435b254  5175  ./cref/units.jsonl
+df7c913090654bc6b876e7cc6ed14fd9fee5694ac2d64db5ea9693432582165f  428  ./nq/1e-7-k3_1/spec.json
+a1c5b0b1dc8c1c579e6f21e0054407d669bfc06cd230a9af1d24ac322090d968  1273  ./nq/1e-7-k3_1/units.jsonl
+13050fef69ab7f82d07aff76fd87cc346450309e64ff1f4c9ccaff992ad2867a  1383  ./nq/1e-7-k3_1/worker.log
+c9c5ab2a1331bd1295d81c086dd2978d36b96d07dde45edb5edc67f237c4bdb7  716  ./nq/1e-8-k3_1/spec.json
+61e0caa5fab61993d4b6d5e0bfc0739103bdec18f49d4d6d5d1e9bb72a3602fe  2882  ./nq/1e-8-k3_1/units.jsonl
+e525c08a32e8a8a75320ff53db6e7fc5516300ffb1fba1d1f38171feb09c6064  1431  ./nq/1e-8-k3_1/worker.log
+4a164cdca9f75f7c74d2a1349db13f3182bb244d8842213982cf778ab956ee0e  942  ./nq/header.json
+c03c9ac6437d8fa529e8cd3653a51ddacc9f657233dd02d34bdaef028d632771  4155  ./nq/units.jsonl
+269d245a86adfc41a031bb7c8d996700a5c1fc465f9c910b4cab28f6b756668c  123  ./units_base.json
+809d873c34300fa64a51d010bbbe789d97775135b666e0dd45268b2000c2a07c  89  ./units_bc.json
+2276460ffa39c731b7ba005b5776496f108138fad7951b23cf1e9f588c8b8817  1031  ./units_nq.json

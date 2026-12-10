@@ -1,0 +1,8 @@
+levin-phase-floor 09 Part A: the cancelling rows' remedy divisor, decided by the user (relayed by the orchestrator session
+local_d352560e-4a74-4cea-9133-e35247cfd9de, received 2026-12-09 after 20:14Z, before any remedy file was written).
+The user's words, as relayed: "Yes, go with C_sum and the separate table".
+Meaning, as relayed: option (1), each R3a row's calls (group and numeric_quad) re-run at rtol / C_sum, at 08's atol (a).
+The separate table: the rows where F_need = te / (rtol |T|) exceeds C_sum, on their own: for each, F_need and C_sum, whether
+atol or numeric_quad sets its error (the calls' atol-decided share, and numeric_quad's share of total_abserr), and whether it
+meets rtol |total| after the remedy. The prompt's "C_sum bounds it" is recorded as a premise found false on those rows.
+The remedy starts after the A-run, with its cost projected first.

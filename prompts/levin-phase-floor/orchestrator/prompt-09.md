@@ -206,3 +206,10 @@ names:
 - At any stop condition of prompt §6 that an agent reports, with the agent's words.
 - When a premise this note or the prompt states is found false at a dispatch.
 - Before any write outside the paths named here, any deletion, and any push.
+
+## Addendum: at G4, 2026-12-10
+
+*Parts 0 and A done.* No stop condition was met. The divisor question was relayed and answered: *"Yes, go with C_sum and
+the separate table"*. §A.3's checks were run by a review subagent, read-only first and then with re-runs on the user's
+word, and every one agrees (`docs/levin-phase-floor/09/orchestrator_check/`). The records are copied back as §A.4 says,
+and G4 is written up as the board's §2.5. Next: the user's answer; prompt §3 and §8 from it.

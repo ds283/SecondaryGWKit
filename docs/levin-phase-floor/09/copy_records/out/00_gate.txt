@@ -1,0 +1,28 @@
+# prompt 09 Part 0 gate checks, 2026-12-09T19:43:01Z on mps026298.phys.susx.ac.uk, cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80, HEAD 9380f808b59c565d8ba6b6e15b48180e30321bd4
+== worktree status --short --ignored
+(end)
+== code is 08c's: git diff --stat 659558a6 9380f808 -- AdaptiveLevin ComputeTargets LiouvilleGreen Quadrature config tools
+(end)
+== main checkout
+handover-remedial
+48b93a2cb64a37270febe72b3d2da678fd6af951
+(end)
+== A3 v2 sha256 against 08 rehearsal's state/a3v2_sha256_before.txt
+A3 v2 equal (6 files)
+== census run dir against docs/levin-phase-floor/08/census/out/census_run_files.sha256
+8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22  3775913334  levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl
+6d0284690fad2e96951eb281946803b58c4e44c69fd787dd07d8f2b18e840de5  258433  levin-phase-floor-08-census-20261202T184219/events_1e-7-k0_101.jsonl
+1cab1e8969c59c5223aa4ef90ce8d4aa292247bd89840216b86ff1225dc5e1ad  269768  levin-phase-floor-08-census-20261202T184219/events_1e-7-k0_202.jsonl
+== Part D index against factfinding/KEPT_ON_MAC_STUDIO.txt
+calls.jsonl 467cb55ebead2eeaccb4419c646d5f7f1ce3f9c9d89e263789d0ae6cff632321 467cb55ebead2eeaccb4419c646d5f7f1ce3f9c9d89e263789d0ae6cff632321 equal
+rows.jsonl 5e608395e02671be979097c7f7d17c4ee3de67513f8a2a24cf64bcce9b1ac9f4 5e608395e02671be979097c7f7d17c4ee3de67513f8a2a24cf64bcce9b1ac9f4 equal
+leaves.json a5879c5ba11a320f61620c9f73391ecb8ff4f796301a0425c1764d429addd0dd a5879c5ba11a320f61620c9f73391ecb8ff4f796301a0425c1764d429addd0dd equal
+== runregistrykit list (tail)
+141 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 141 finished; 0 with no host recorded.
+== lock
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes: no temp dir given
+== ray processes
+(end)
+== load
+19:43  up 16 days,  9:28, 3 users, load averages: 4.51 5.04 7.47

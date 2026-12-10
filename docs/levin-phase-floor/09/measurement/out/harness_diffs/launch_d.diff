@@ -1,0 +1,23 @@
+--- docs/levin-phase-floor/08/factfinding/scripts/h/launch_d.py	2026-12-09 19:20:13
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/launch_d.py	2026-12-09 19:51:02
+@@ -46,8 +46,8 @@
+ import runregistrykit
+ 
+ HERE = Path(__file__).resolve().parent
+-ROOT = HERE.parents[1]  # prompt 08 Part D: var/levin-phase-floor-08/factfinding (refs8: HERE.parent)
+-CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-5034f45")  # prompt 08 Part D: this worktree; refs8:   # refs8 (08 Part A: -lpf08-b97e619)  # prompt 08: the worktree
++ROOT = HERE.parents[1]  # prompt 09: var/levin-phase-floor-09/measurement  # prompt 08 Part D: var/levin-phase-floor-08/factfinding (refs8: HERE.parent)
++CWD = Path("/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80")  # prompt 09: 09's worktree (Part D: -lpf08-5034f45)  # prompt 08 Part D: this worktree; refs8:   # refs8 (08 Part A: -lpf08-b97e619)  # prompt 08: the worktree
+ PYTHON = "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python"
+ SCRIPT = HERE / "run_d.py"  # prompt 08 Part D; refs8: "run_refs8.py"  # refs8  # prompt 08
+ HEARTBEAT_MEANS = ("Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each "
+@@ -64,7 +64,8 @@
+     scope = scope_p.read_text().strip()
+     argv = [PYTHON, "-B", str(SCRIPT), "--run-dir", "<run dir>", "--plan", str(plan_p)]
+     run = runregistrykit.begin(
+-        campaign="levin-phase-floor", prompt="08", slug=slug, purpose=purpose, argv=argv, cwd=str(CWD),  # prompt 08
++        campaign="levin-phase-floor", prompt="09", slug=slug,  # prompt 09: prompt "09" (Part D: "08")
++        purpose=purpose, argv=argv, cwd=str(CWD),  # prompt 08
+         script=str(SCRIPT), unit="commands", expected_units=n, checkpoint=True, results=None, scope=scope,
+         heartbeat_means=HEARTBEAT_MEANS)  # prompt 07c: prompt "07c"; prompt 07d: prompt "07d"
+     env = dict(os.environ)

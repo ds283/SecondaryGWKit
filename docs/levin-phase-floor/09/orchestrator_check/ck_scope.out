@@ -1,0 +1,45 @@
+== host time
+2026-12-10T07:35:13Z
+== files under var/ newer than 2026-12-09T19:20:15Z, excluding the agent's paths
+== directories under var/ newer than that (excluding agent's)
+var
+var/runs
+== files in the worktree newer than that
+== worktree git status --short --ignored
+(exit 0)
+== worktree HEAD
+9380f808b59c565d8ba6b6e15b48180e30321bd4
+== main checkout HEAD and status
+48b93a2cb64a37270febe72b3d2da678fd6af951
+/Users/ds283/Documents/Code/SecondaryGWKit               48b93a2cb [handover-remedial]
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 9380f808b (detached HEAD)
+== 08 census checkpoint sha256
+8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22  var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl
+== 08 Part D index sha256
+467cb55ebead2eeaccb4419c646d5f7f1ce3f9c9d89e263789d0ae6cff632321  var/levin-phase-floor-08/factfinding/state/index/calls.jsonl
+5e608395e02671be979097c7f7d17c4ee3de67513f8a2a24cf64bcce9b1ac9f4  var/levin-phase-floor-08/factfinding/state/index/rows.jsonl
+a5879c5ba11a320f61620c9f73391ecb8ff4f796301a0425c1764d429addd0dd  var/levin-phase-floor-08/factfinding/state/index/leaves.json
+== A3 v2 files
+-rw-r--r--  1 ds283  staff  106340352 Oct 24 21:56:16 2026 var/datastores/handover-A3-v2-lambdacdm-shard0000.sqlite
+-rw-r--r--  1 ds283  staff  107569152 Oct 24 21:56:16 2026 var/datastores/handover-A3-v2-lambdacdm-shard0001.sqlite
+-rw-r--r--  1 ds283  staff  107429888 Oct 24 21:56:16 2026 var/datastores/handover-A3-v2-lambdacdm-shard0002.sqlite
+-rw-r--r--  1 ds283  staff  105791488 Oct 24 21:56:16 2026 var/datastores/handover-A3-v2-lambdacdm-shard0003.sqlite
+-rw-r--r--  1 ds283  staff      10519 Oct 25 00:34:25 2026 var/datastores/handover-A3-v2-lambdacdm.manifest.json
+-rw-r--r--  1 ds283  staff      36864 Oct 22 21:12:03 2026 var/datastores/handover-A3-v2-lambdacdm.sqlite
+== 06 copy dir
+total 32
+drwxr-xr-x   3 ds283  staff     96 Dec  9 02:05:32 2026 .
+drwxr-xr-x  12 ds283  staff    384 Nov 10 10:00:56 2026 ..
+-rw-r--r--   1 ds283  staff  12435 Dec  9 02:05:32 2026 handover-A3-v2-lambdacdm.manifest.json
+== R34 store
+-rw-r--r--@ 1 ds283  staff  26308608 Dec  2 11:25:44 2026 var/datastores/levin-phase-floor-08-r34-shard0000.sqlite
+-rw-r--r--@ 1 ds283  staff  26472448 Dec  2 11:26:10 2026 var/datastores/levin-phase-floor-08-r34-shard0001.sqlite
+-rw-r--r--@ 1 ds283  staff   1077248 Dec  2 10:31:07 2026 var/datastores/levin-phase-floor-08-r34-shard0002.sqlite
+-rw-r--r--@ 1 ds283  staff  25870336 Dec  2 11:25:44 2026 var/datastores/levin-phase-floor-08-r34-shard0003.sqlite
+-rw-r--r--@ 1 ds283  staff     36864 Dec  2 10:31:07 2026 var/datastores/levin-phase-floor-08-r34.sqlite
+== registry runs of 09
+var/runs/levin-phase-floor-09-a-nq-20261209T200514
+var/runs/levin-phase-floor-09-a-remedy-20261210T043616
+var/runs/levin-phase-floor-09-a-run-20261209T201343
+== load
+ 7:35  up 16 days, 21:21, 3 users, load averages: 40.49 65.30 77.13

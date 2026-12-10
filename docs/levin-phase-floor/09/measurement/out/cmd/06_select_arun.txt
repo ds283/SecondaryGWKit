@@ -1,0 +1,14 @@
+# 2026-12-09T20:13:09Z select_arun_09.py state/sample_arun_09.json
+units 858; strata 32; R2 top band {'1e-7': {'n': 72, 'picked': 40}, '1e-8': {'n': 72, 'picked': 40}}
+  ('1e-7', ('R2_top_band',)): 39
+  ('1e-7', ('R3a',)): 397
+  ('1e-7', ('stratum',)): 60
+  ('1e-7', ('stratum', 'R2_top_band')): 1
+  ('1e-7', ('stratum', 'R3a')): 3
+  ('1e-8', ('R2_top_band',)): 37
+  ('1e-8', ('R3a',)): 257
+  ('1e-8', ('stratum',)): 54
+  ('1e-8', ('stratum', 'R2_top_band')): 3
+  ('1e-8', ('stratum', 'R3a')): 7
+8bf78ec0b52e81235afee5bfe6774e78af2ebe1e9f0b1634acb4afd30aadf65c  sample_arun_09.json
+exit 0

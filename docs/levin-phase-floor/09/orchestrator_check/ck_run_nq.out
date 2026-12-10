@@ -1,0 +1,11 @@
+ 8:13  up 16 days, 21:59, 3 users, load averages: 22.38 69.18 85.12
+# 3 units in 2 workers; at most 2 at once
+1e-8-k3_1: pid 60319 (2 units)
+1e-7-k3_1: pid 60320 (1 units)
+1e-7-k3_1: exit 0 after 54.9 s
+1e-8-k3_1: exit 0 after 56.0 s
+exit codes {'1e-7-k3_1': 0, '1e-8-k3_1': 0}
+units recorded 3 of 3; equal to the census 3; wall 56 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/orchestrator_check/nq/units.jsonl sha256 c03c9ac6437d8fa529e8cd3653a51ddacc9f657233dd02d34bdaef028d632771
+exit 0
+2026-12-10T08:14:20Z

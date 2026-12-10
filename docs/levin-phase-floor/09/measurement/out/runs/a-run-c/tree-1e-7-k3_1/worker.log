@@ -1,0 +1,335 @@
+# worker tree-1e-7-k3_1 evidence {"tree": "h", "tree_path": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80", "expected_sha": "9380f808b59c565d8ba6b6e15b48180e30321bd4", "head": "9380f808b59c565d8ba6b6e15b48180e30321bd4", "status_short": "", "files": {"ComputeTargets": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/__init__.py", "ComputeTargets.primitive_phase": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/primitive_phase.py", "ComputeTargets.QuadSource": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/QuadSource.py", "ComputeTargets.QuadSourceIntegral": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/QuadSourceIntegral.py", "ComputeTargets.GkSourcePolicyData": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/GkSourcePolicyData.py", "ComputeTargets.TkSourceFunctions": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/TkSourceFunctions.py", "StoreFixtures": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/StoreFixtures/__init__.py", "main.py": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/main.py", "theta_mod_2pi (dispatch.ORIG_THETA_MOD_2PI)": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/primitive_phase.py", "ComputeTargets.GkWKBIntegration": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/GkWKBIntegration.py", "ComputeTargets.TkWKBIntegration": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/TkWKBIntegration.py", "ComputeTargets.GkSource": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ComputeTargets/GkSource.py", "Quadrature.integrators.WKB_phase_function": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/integrators/WKB_phase_function.py", "AdaptiveLevin.levin_quadrature": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/AdaptiveLevin/levin_quadrature.py", "WKB_phase_function (the producers' remote's function)": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/integrators/WKB_phase_function.py", "LiouvilleGreen.three_bessel_integrals": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/LiouvilleGreen/three_bessel_integrals.py", "LiouvilleGreen.bessel_phase": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/LiouvilleGreen/bessel_phase.py", "BesselPhaseGroup (QuadSourceIntegral's)": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/LiouvilleGreen/three_bessel_integrals.py"}, "all_in_tree": true, "in_tree": {"ComputeTargets": true, "ComputeTargets.primitive_phase": true, "ComputeTargets.QuadSource": true, "ComputeTargets.QuadSourceIntegral": true, "ComputeTargets.GkSourcePolicyData": true, "ComputeTargets.TkSourceFunctions": true, "StoreFixtures": true, "main.py": true, "theta_mod_2pi (dispatch.ORIG_THETA_MOD_2PI)": true, "ComputeTargets.GkWKBIntegration": true, "ComputeTargets.TkWKBIntegration": true, "ComputeTargets.GkSource": true, "Quadrature.integrators.WKB_phase_function": true, "AdaptiveLevin.levin_quadrature": true, "WKB_phase_function (the producers' remote's function)": true, "LiouvilleGreen.three_bessel_integrals": true, "LiouvilleGreen.bessel_phase": true, "BesselPhaseGroup (QuadSourceIntegral's)": true}, "PrimitivePhase_has_exact_remainder": true, "build_phase_source_mentions_exact_remainder": true, "TkSourceFunctions_exact_remainder_default": true, "producers_store_reduce_exactly": {"GkWKBIntegration": true, "TkWKBIntegration": true}, "GkWKBValue_has_theta_residual": true, "levin_has_roundoff_exit_premise_holds": true, "levin_roundoff_exit_min_floor_ratio": 0.5, "levin_adaptive_levin_has_bypass": true, "levin_has_trust_check": true, "levin_has_cc_roundoff_floor": true, "levin_has_local_atol": false, "levin_default_max_depth": 20, "levin_has_chebyshev_node_displacements": true, "levin_has_cc_node_term_parts": true, "levin_has_cc_node_error_bound_06d": false, "levin_quadrature_sha256": "b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284", "group_has_declared_error_parts": true, "three_bessel_has_two_product_error": true, "three_bessel_EXP_RELERR": 2.23e-16, "three_bessel_integrals_sha256": "b492d99e27532a674a17cfcdcb30f615c43e78575828a7bfc1a950c0dd44a489", "bessel_phase_sha256": "c0108c2ea8b1e5e686075c711fcffebd1b49612802d3771ed3275d7d6c6a38d9", "levin_trust_max_ratio_06g": 0.25, "levin_has_solve_floor_in_budget_06g": true, "levin_used_interval_has_budget_err_06g": true, "levin_used_interval_has_value_kind_06g": true, "levin_roundoff_exit_premise_signature": "(phase_err: float, phase_err_L: float, phase_err_R: float, split_could_meet_budget: bool = False) -> bool", "PYTHONPATH": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80", "PYTHONDONTWRITEBYTECODE": "1", "dont_write_bytecode": true, "OMP_NUM_THREADS": "1", "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts", "pid": 50884, "host": "mps026298.phys.susx.ac.uk", "python": "3.13.16 (main, Oct  3 2026, 08:14:15) [Clang 21.0.0 (clang-2100.3.34.2)]", "variant_06k": null, "levin_quadrature_tree_file_sha256": "b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284", "levin_has_locate_stationary_points_07": true, "levin_has_nodal_guard_07": true, "levin_has_changes_sign_07": true, "levin_window_half_phase_07": 6.283185307179586, "levin_coalescence_lambda_07": 4.0, "levin_scan_points_07": 4097, "levin_quadrature_file_07": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/AdaptiveLevin/levin_quadrature.py", "levin_has_leaf_rate_rule_07b": true, "levin_edge_rate_ratio_max_07b": 2.0, "levin_leaf_rate_range_max_07b": 10.0, "levin_has_chase_at_noise_level_07c": true, "levin_chase_noise_factor_07c": 4.0, "levin_chase_stop_limit_07c": 6, "levin_cc_gate_phase_variation_07d": 31.41592653589793, "levin_cc_gate_former_phase_variation_07d": 18.84955592153876, "levin_cc_own_noise_kappa_07d": 4.0, "levin_cc_own_noise_tail_fallback_07d": 8, "levin_cc_standard_chop_tol_07d": 2.220446049250313e-16, "levin_has_cc_own_noise_07d": true, "levin_has_six_pi_07d": false, "qsi_variant_08": null, "QuadSourceIntegral_sha256_08": "fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361", "QuadSourceIntegral_tree_file_sha256_08": "fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361", "qsi_has_phase_group_knots_08": true, "qsi_has_three_bessel_knots_08": true, "qsi_knot_merge_separation_08": 1e-09, "levin_knot_min_knots_08": 1, "levin_knot_value_min_knots_08": 5, "levin_sincos_takes_knots_08": true, "knots_add_sha256_08": "b4c346d626602471eea99d11b21ecec3f133f1568beeba7fb0a2025ba3606a04", "scripts_sha256": {"worker.py": "d5a9c35ce4b98ad391ed5a2f8a43690a7688036caae0a66d7f8d8646d87e7aa9", "dispatch.py": "14506766b415121f6a052f465efbb991afefc859b916c1b08a7b191547f5990b", "harness.py": "17f66120b9b63f452a427532d74d28e2698769b2a1c60449a86e0c8abae76721", "rebuild.py": "dd6aafca422ccc0106fa436308431a92fe5e5c904700b505b6c0130d3268d212", "prov.py": "a903ead5fb4bc970c4253e223a55302ccc3231064e1b8ee48c4a092d22b15fa1", "run_census.py": "cb3920d7b612a9a5fa4b53f7ac48adc100295ec859769a298f5849405fcdec97", "launch.py": "d3d5c515bcea7e21be5d76f10bd63de0f69cd78d533cd9132504264055814b1e", "rerun.py": "6efcfa1191e5fac0b80e0a563de3bc8a04e4cda91237eda538fc53008993fc8e", "spscan.py": "ce3a96aba8e074262d5d83932d28b67d9df4c5cf010a5e0df288d2e64b247f0b", "variant_loader.py": "c19b66f009e4b3a0f6184433d08d33de04d8152cb48ba1893a69e1cc55a77f4e", "knots_add.py": "b4c346d626602471eea99d11b21ecec3f133f1568beeba7fb0a2025ba3606a04"}}
+# worker tree-1e-7-k3_1 reads /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm.sqlite
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/a3v2_copy/handover-A3-v2-lambdacdm.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   rebuild: source grid SourceRedshiftGrid_1740_8d1d43b6, response grid ResponseRedshiftGrid_145_c51d43ac
+   rebuild: largest source k = 3e+08/Mpc, latest tau = 13728 (for z=0.1), largest x=4.1184e+12, largest x +7.5% clearance=4.4273e+12
+
+== unit h-1e-7-3-638 (3-638: shard 3, serial 638)
+   rerun_k_G: k serial 1: 1740 GkWKBIntegration (105813 samples, 105813 kept); 49.8 s
+unit h-1e-7-3-638: done; wall 3.916 s; rebuild 50.26 s; total -3.947090834227254e-16 abserr 8.021637846323705e-22 converged True WKB_Levin_data {'max_depth': 6, 'num_regions': 25, 'num_simple_regions': 15, 'evaluations': 198}; policy warnings 0; cache built 4; scan 0.03 s
+
+== unit h-1e-7-3-918 (3-918: shard 3, serial 918)
+unit h-1e-7-3-918: done; wall 0.818 s; rebuild 0.282 s; total -9.432890922289168e-11 abserr 1.8520041142426903e-20 converged True WKB_Levin_data None; policy warnings 0; cache built 3; scan 0.00 s
+
+== unit h-1e-7-3-743 (3-743: shard 3, serial 743)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-743: done; wall 3.872 s; rebuild 0.293 s; total -5.707477656168193e-16 abserr 2.2126772768963857e-22 converged True WKB_Levin_data {'max_depth': 5, 'num_regions': 13, 'num_simple_regions': 7, 'evaluations': 102}; policy warnings 0; cache built 3; scan 0.03 s
+
+== unit h-1e-7-3-841 (3-841: shard 3, serial 841)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-841: done; wall 6.273 s; rebuild 0.237 s; total 1.6814489229873335e-17 abserr 8.263213722945763e-23 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 41, 'num_simple_regions': 21, 'evaluations': 326}; policy warnings 0; cache built 2; scan 0.03 s
+
+== unit h-1e-7-3-886 (3-886: shard 3, serial 886)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-886: done; wall 7.393 s; rebuild 0.049 s; total 9.295646259480152e-18 abserr 7.306057189674988e-23 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 69, 'num_simple_regions': 34, 'evaluations': 550}; policy warnings 0; cache built 0; scan 0.03 s
+
+== unit h-1e-7-3-860 (3-860: shard 3, serial 860)
+unit h-1e-7-3-860: done; wall 1.487 s; rebuild 0.283 s; total 2.0923325424105248e-13 abserr 2.5871132291214825e-20 converged True WKB_Levin_data {'max_depth': 3, 'num_regions': 9, 'num_simple_regions': 9, 'evaluations': 70}; policy warnings 0; cache built 3; scan 0.03 s
+
+== unit h-1e-7-3-782 (3-782: shard 3, serial 782)
+unit h-1e-7-3-782: done; wall 1.053 s; rebuild 0.214 s; total 3.7137516279042836e-13 abserr 6.869526091829294e-20 converged True WKB_Levin_data {'max_depth': 1, 'num_regions': 3, 'num_simple_regions': 3, 'evaluations': 22}; policy warnings 0; cache built 2; scan 0.04 s
+
+== unit h-1e-7-3-772 (3-772: shard 3, serial 772)
+unit h-1e-7-3-772: done; wall 2.762 s; rebuild 0.299 s; total 3.94866565151436e-12 abserr 3.470573815628348e-19 converged True WKB_Levin_data None; policy warnings 0; cache built 3; scan 0.00 s
+
+== unit h-1e-7-3-1040 (3-1040: shard 3, serial 1040)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-1040: done; wall 7.763 s; rebuild 0.107 s; total -5.287055602175409e-16 abserr 8.878232935525415e-23 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 32, 'num_simple_regions': 14, 'evaluations': 254}; policy warnings 0; cache built 1; scan 0.03 s
+
+== unit h-1e-7-3-739 (3-739: shard 3, serial 739)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-739: done; wall 12.513 s; rebuild 0.05 s; total -3.662320666128056e-17 abserr 2.655726956864533e-23 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 115, 'num_simple_regions': 85, 'evaluations': 918}; policy warnings 0; cache built 0; scan 0.03 s
+
+== unit h-1e-7-3-842 (3-842: shard 3, serial 842)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-842: done; wall 9.39 s; rebuild 0.104 s; total 3.855713276820126e-18 abserr 1.596714379947689e-23 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 86, 'num_simple_regions': 49, 'evaluations': 686}; policy warnings 0; cache built 1; scan 0.03 s
+
+== unit h-1e-7-3-829 (3-829: shard 3, serial 829)
+unit h-1e-7-3-829: done; wall 5.237 s; rebuild 0.108 s; total 5.432966697146883e-14 abserr 9.084986545804516e-21 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 48, 'num_simple_regions': 47, 'evaluations': 382}; policy warnings 0; cache built 1; scan 0.03 s
+
+== unit h-1e-7-3-914 (3-914: shard 3, serial 914)
+unit h-1e-7-3-914: done; wall 6.495 s; rebuild 0.121 s; total 4.55602296383763e-15 abserr 1.1396141535377565e-19 converged True WKB_Levin_data {'max_depth': 0, 'num_regions': 2, 'num_simple_regions': 2, 'evaluations': 14}; policy warnings 0; cache built 1; scan 0.03 s
+
+== unit h-1e-7-3-983 (3-983: shard 3, serial 983)
+unit h-1e-7-3-983: done; wall 8.132 s; rebuild 0.052 s; total 1.6419397915319088e-14 abserr 3.0423713015641124e-21 converged True WKB_Levin_data {'max_depth': 9, 'num_regions': 86, 'num_simple_regions': 86, 'evaluations': 686}; policy warnings 0; cache built 0; scan 0.04 s
+
+== unit h-1e-7-3-950 (3-950: shard 3, serial 950)
+unit h-1e-7-3-950: done; wall 4.691 s; rebuild 0.15 s; total 2.0242161134473315e-13 abserr 1.330113560386486e-19 converged True WKB_Levin_data {'max_depth': 8, 'num_regions': 19, 'num_simple_regions': 19, 'evaluations': 147}; policy warnings 0; cache built 1; scan 0.12 s
+
+== unit h-1e-7-3-910 (3-910: shard 3, serial 910)
+unit h-1e-7-3-910: done; wall 17.917 s; rebuild 0.053 s; total -4.10129102570434e-15 abserr 1.4999533168056426e-21 converged True WKB_Levin_data {'max_depth': 6, 'num_regions': 51, 'num_simple_regions': 12, 'evaluations': 403}; policy warnings 0; cache built 0; scan 0.12 s
+
+== unit h-1e-7-3-1060 (3-1060: shard 3, serial 1060)
+unit h-1e-7-3-1060: done; wall 17.345 s; rebuild 0.208 s; total -1.6510136393257708e-15 abserr 2.1121294642268844e-22 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 91, 'num_simple_regions': 38, 'evaluations': 723}; policy warnings 0; cache built 2; scan 0.12 s
+
+== unit h-1e-7-3-951 (3-951: shard 3, serial 951)
+unit h-1e-7-3-951: done; wall 17.231 s; rebuild 0.14 s; total 2.0050447182063716e-15 abserr 8.676451021107134e-22 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 82, 'num_simple_regions': 33, 'evaluations': 651}; policy warnings 0; cache built 1; scan 0.12 s
+
+== unit h-1e-7-3-969 (3-969: shard 3, serial 969)
+unit h-1e-7-3-969: done; wall 17.71 s; rebuild 0.052 s; total 9.16482285838462e-16 abserr 1.2485920435881038e-22 converged True WKB_Levin_data {'max_depth': 11, 'num_regions': 96, 'num_simple_regions': 47, 'evaluations': 763}; policy warnings 0; cache built 0; scan 0.12 s
+
+== unit h-1e-7-3-1102 (3-1102: shard 3, serial 1102)
+unit h-1e-7-3-1102: done; wall 7.683 s; rebuild 0.153 s; total -3.0579145716902594e-12 abserr 3.2247281079080766e-19 converged True WKB_Levin_data {'max_depth': 7, 'num_regions': 19, 'num_simple_regions': 15, 'evaluations': 147}; policy warnings 0; cache built 1; scan 0.12 s
+
+== unit h-1e-7-3-1115 (3-1115: shard 3, serial 1115)
+unit h-1e-7-3-1115: done; wall 15.468 s; rebuild 0.16 s; total 7.490698960933965e-14 abserr 2.248143905274846e-20 converged True WKB_Levin_data {'max_depth': 8, 'num_regions': 41, 'num_simple_regions': 21, 'evaluations': 323}; policy warnings 0; cache built 1; scan 0.13 s
+
+== unit h-1e-7-3-957 (3-957: shard 3, serial 957)
+unit h-1e-7-3-957: done; wall 23.482 s; rebuild 0.054 s; total 2.1037688735951536e-15 abserr 2.4317882708172293e-22 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 108, 'num_simple_regions': 39, 'evaluations': 859}; policy warnings 0; cache built 0; scan 0.13 s
+
+== unit h-1e-7-3-1097 (3-1097: shard 3, serial 1097)
+unit h-1e-7-3-1097: done; wall 23.687 s; rebuild 0.153 s; total -1.113483506810468e-13 abserr 1.249778397500088e-20 converged True WKB_Levin_data {'max_depth': 8, 'num_regions': 75, 'num_simple_regions': 27, 'evaluations': 593}; policy warnings 0; cache built 1; scan 0.12 s
+
+== unit h-1e-7-3-34061 (3-34061: shard 3, serial 34061)
+unit h-1e-7-3-34061: done; wall 29.276 s; rebuild 0.153 s; total -2.147936070998943e-17 abserr 2.087194871806184e-23 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 161, 'num_simple_regions': 47, 'evaluations': 1283}; policy warnings 0; cache built 1; scan 0.13 s
+
+== unit h-1e-7-3-1233 (3-1233: shard 3, serial 1233)
+unit h-1e-7-3-1233: done; wall 28.815 s; rebuild 0.317 s; total 1.1531008173440628e-16 abserr 5.431779091655005e-23 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 141, 'num_simple_regions': 41, 'evaluations': 1123}; policy warnings 0; cache built 1; scan 0.13 s
+
+== unit h-1e-7-3-1180 (3-1180: shard 3, serial 1180)
+unit h-1e-7-3-1180: done; wall 28.309 s; rebuild 0.155 s; total -1.5586284259451713e-14 abserr 4.641266732918509e-21 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 142, 'num_simple_regions': 56, 'evaluations': 1129}; policy warnings 0; cache built 1; scan 0.12 s
+
+== unit h-1e-7-3-1255 (3-1255: shard 3, serial 1255)
+unit h-1e-7-3-1255: done; wall 30.997 s; rebuild 0.044 s; total -4.0407388934571577e-16 abserr 1.9946324613686028e-23 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 144, 'num_simple_regions': 42, 'evaluations': 1147}; policy warnings 0; cache built 0; scan 0.12 s
+
+== unit h-1e-7-3-34072 (3-34072: shard 3, serial 34072)
+unit h-1e-7-3-34072: done; wall 28.022 s; rebuild 0.154 s; total -1.2984944212976691e-14 abserr 3.3634658080544544e-21 converged True WKB_Levin_data {'max_depth': 10, 'num_regions': 108, 'num_simple_regions': 49, 'evaluations': 857}; policy warnings 0; cache built 1; scan 0.13 s
+
+== unit h-1e-7-3-34067 (3-34067: shard 3, serial 34067)
+unit h-1e-7-3-34067: done; wall 32.968 s; rebuild 0.156 s; total 1.137814857143239e-15 abserr 3.830730627490861e-22 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 156, 'num_simple_regions': 58, 'evaluations': 1241}; policy warnings 0; cache built 1; scan 0.13 s
+
+== unit h-1e-7-3-34062 (3-34062: shard 3, serial 34062)
+unit h-1e-7-3-34062: done; wall 32.92 s; rebuild 0.178 s; total 5.395020840246183e-15 abserr 1.2516065149455938e-21 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 155, 'num_simple_regions': 50, 'evaluations': 1233}; policy warnings 0; cache built 1; scan 0.12 s
+
+== unit h-1e-7-3-34127 (3-34127: shard 3, serial 34127)
+unit h-1e-7-3-34127: done; wall 48.217 s; rebuild 0.165 s; total -4.474396924580906e-16 abserr 8.696303702634397e-23 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 240, 'num_simple_regions': 86, 'evaluations': 1913}; policy warnings 0; cache built 1; scan 0.23 s
+
+== unit h-1e-7-3-34204 (3-34204: shard 3, serial 34204)
+unit h-1e-7-3-34204: done; wall 35.034 s; rebuild 0.046 s; total 1.2584705750434549e-17 abserr 1.3489460930990844e-24 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 196, 'num_simple_regions': 74, 'evaluations': 1563}; policy warnings 0; cache built 0; scan 0.13 s
+
+== unit h-1e-7-3-34103 (3-34103: shard 3, serial 34103)
+unit h-1e-7-3-34103: done; wall 55.886 s; rebuild 0.234 s; total -9.998740042917536e-17 abserr 2.4815804919235576e-23 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 393, 'num_simple_regions': 231, 'evaluations': 3137}; policy warnings 0; cache built 1; scan 0.14 s
+
+== unit h-1e-7-3-34205 (3-34205: shard 3, serial 34205)
+unit h-1e-7-3-34205: done; wall 40.178 s; rebuild 0.352 s; total 1.6810893094229457e-15 abserr 2.1312725924160693e-22 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 226, 'num_simple_regions': 97, 'evaluations': 1801}; policy warnings 0; cache built 1; scan 0.13 s
+
+== unit h-1e-7-3-34176 (3-34176: shard 3, serial 34176)
+unit h-1e-7-3-34176: done; wall 41.957 s; rebuild 0.189 s; total -3.9118352695749744e-19 abserr 1.4664732551725856e-25 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 250, 'num_simple_regions': 68, 'evaluations': 1995}; policy warnings 0; cache built 1; scan 0.14 s
+
+== unit h-1e-7-3-34259 (3-34259: shard 3, serial 34259)
+unit h-1e-7-3-34259: done; wall 43.031 s; rebuild 0.287 s; total 1.6501558787781435e-16 abserr 3.4621737886868295e-23 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 289, 'num_simple_regions': 104, 'evaluations': 2305}; policy warnings 0; cache built 1; scan 0.14 s
+
+== unit h-1e-7-3-34431 (3-34431: shard 3, serial 34431)
+unit h-1e-7-3-34431: done; wall 66.26 s; rebuild 0.369 s; total 7.748136207403121e-16 abserr 8.832466436299699e-23 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 394, 'num_simple_regions': 181, 'evaluations': 3145}; policy warnings 0; cache built 1; scan 0.17 s
+
+== unit h-1e-7-3-34399 (3-34399: shard 3, serial 34399)
+unit h-1e-7-3-34399: done; wall 63.032 s; rebuild 0.31 s; total 1.482051904579989e-20 abserr 4.825409559644335e-27 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 374, 'num_simple_regions': 189, 'evaluations': 2987}; policy warnings 0; cache built 1; scan 0.15 s
+
+== unit h-1e-7-3-34364 (3-34364: shard 3, serial 34364)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-34364: done; wall 55.374 s; rebuild 0.085 s; total -1.1591058490978287e-21 abserr 5.6266912366787765e-28 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 279, 'num_simple_regions': 73, 'evaluations': 2227}; policy warnings 0; cache built 0; scan 0.16 s
+
+== unit h-1e-7-3-34346 (3-34346: shard 3, serial 34346)
+unit h-1e-7-3-34346: done; wall 50.439 s; rebuild 0.465 s; total -2.537056494071345e-17 abserr 6.822169644100717e-24 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 219, 'num_simple_regions': 61, 'evaluations': 1745}; policy warnings 0; cache built 1; scan 0.16 s
+
+== unit h-1e-7-3-34291 (3-34291: shard 3, serial 34291)
+unit h-1e-7-3-34291: done; wall 57.005 s; rebuild 0.505 s; total -4.3544486969839355e-17 abserr 7.772404438406502e-24 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 303, 'num_simple_regions': 123, 'evaluations': 2417}; policy warnings 0; cache built 1; scan 0.18 s
+
+== unit h-1e-7-3-34414 (3-34414: shard 3, serial 34414)
+unit h-1e-7-3-34414: done; wall 53.938 s; rebuild 0.405 s; total -1.2913908532240791e-17 abserr 3.0029744546684802e-24 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 186, 'num_simple_regions': 46, 'evaluations': 1481}; policy warnings 0; cache built 1; scan 0.15 s
+
+== unit h-1e-7-3-34272 (3-34272: shard 3, serial 34272)
+unit h-1e-7-3-34272: done; wall 58.603 s; rebuild 0.268 s; total 3.525632794787797e-20 abserr 1.0620961976121343e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 265, 'num_simple_regions': 85, 'evaluations': 2115}; policy warnings 0; cache built 1; scan 0.16 s
+
+== unit h-1e-7-3-34298 (3-34298: shard 3, serial 34298)
+unit h-1e-7-3-34298: done; wall 46.086 s; rebuild 0.267 s; total -7.483748572824394e-19 abserr 7.249778467957247e-25 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 239, 'num_simple_regions': 79, 'evaluations': 1902}; policy warnings 0; cache built 1; scan 0.14 s
+
+== unit h-1e-7-3-34273 (3-34273: shard 3, serial 34273)
+unit h-1e-7-3-34273: done; wall 50.162 s; rebuild 0.064 s; total 7.560215344017245e-20 abserr 8.688086909529305e-27 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 328, 'num_simple_regions': 136, 'evaluations': 2619}; policy warnings 0; cache built 0; scan 0.14 s
+
+== unit h-1e-7-3-34403 (3-34403: shard 3, serial 34403)
+unit h-1e-7-3-34403: done; wall 46.494 s; rebuild 0.077 s; total -5.185905000910582e-20 abserr 7.497148916373122e-27 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 346, 'num_simple_regions': 169, 'evaluations': 2763}; policy warnings 0; cache built 0; scan 0.13 s
+
+== unit h-1e-7-3-35989 (3-35989: shard 3, serial 35989)
+unit h-1e-7-3-35989: done; wall 40.58 s; rebuild 0.316 s; total 1.056008793942593e-21 abserr 3.3494021369138285e-28 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 205, 'num_simple_regions': 100, 'evaluations': 1635}; policy warnings 0; cache built 1; scan 0.20 s
+
+== unit h-1e-7-3-37347 (3-37347: shard 3, serial 37347)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-37347: done; wall 63.056 s; rebuild 0.09 s; total 4.705585337131032e-22 abserr 6.946051816763222e-29 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 314, 'num_simple_regions': 113, 'evaluations': 2507}; policy warnings 0; cache built 0; scan 0.18 s
+
+== unit h-1e-7-3-13521 (3-13521: shard 3, serial 13521)
+unit h-1e-7-3-13521: done; wall 67.331 s; rebuild 0.292 s; total -6.09875694763609e-18 abserr 8.956559430612873e-25 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 248, 'num_simple_regions': 83, 'evaluations': 1974}; policy warnings 0; cache built 1; scan 0.18 s
+
+== unit h-1e-7-3-37319 (3-37319: shard 3, serial 37319)
+unit h-1e-7-3-37319: done; wall 65.494 s; rebuild 0.348 s; total -2.3501212783691354e-19 abserr 2.5409095654699007e-26 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 260, 'num_simple_regions': 83, 'evaluations': 2073}; policy warnings 0; cache built 1; scan 0.24 s
+
+== unit h-1e-7-3-13527 (3-13527: shard 3, serial 13527)
+unit h-1e-7-3-13527: done; wall 61.22 s; rebuild 0.278 s; total 1.0532422354010517e-19 abserr 8.673976591183505e-26 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 236, 'num_simple_regions': 92, 'evaluations': 1876}; policy warnings 0; cache built 1; scan 0.20 s
+
+== unit h-1e-7-3-35999 (3-35999: shard 3, serial 35999)
+unit h-1e-7-3-35999: done; wall 62.594 s; rebuild 0.081 s; total -8.163277588283611e-21 abserr 9.348393548323531e-28 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 236, 'num_simple_regions': 72, 'evaluations': 1883}; policy warnings 0; cache built 0; scan 0.31 s
+
+== unit h-1e-7-3-37321 (3-37321: shard 3, serial 37321)
+unit h-1e-7-3-37321: done; wall 57.54 s; rebuild 0.162 s; total 6.607242759355008e-21 abserr 1.0581711653075292e-27 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 166, 'num_simple_regions': 61, 'evaluations': 1323}; policy warnings 0; cache built 0; scan 0.22 s
+
+== unit h-1e-7-3-13513 (3-13513: shard 3, serial 13513)
+unit h-1e-7-3-13513: done; wall 78.027 s; rebuild 0.434 s; total 9.086844359039562e-24 abserr 3.130011535405856e-29 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 346, 'num_simple_regions': 125, 'evaluations': 2763}; policy warnings 0; cache built 1; scan 0.22 s
+
+== unit h-1e-7-3-13488 (3-13488: shard 3, serial 13488)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-13488: done; wall 63.857 s; rebuild 0.236 s; total -3.566814924003785e-23 abserr 7.113620447953499e-30 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 277, 'num_simple_regions': 60, 'evaluations': 2211}; policy warnings 0; cache built 0; scan 0.18 s
+
+== unit h-1e-7-3-13489 (3-13489: shard 3, serial 13489)
+unit h-1e-7-3-13489: done; wall 76.798 s; rebuild 0.413 s; total 6.152363946038196e-19 abserr 1.3532485876337566e-25 converged True WKB_Levin_data {'max_depth': 12, 'num_regions': 319, 'num_simple_regions': 147, 'evaluations': 2540}; policy warnings 0; cache built 1; scan 0.25 s
+
+== unit h-1e-7-3-13610 (3-13610: shard 3, serial 13610)
+unit h-1e-7-3-13610: done; wall 65.158 s; rebuild 0.576 s; total -2.842277469543276e-23 abserr 1.767551725721925e-29 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 342, 'num_simple_regions': 132, 'evaluations': 2731}; policy warnings 0; cache built 1; scan 0.17 s
+
+== unit h-1e-7-3-13491 (3-13491: shard 3, serial 13491)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-13491: done; wall 57.462 s; rebuild 0.079 s; total 1.7579072597282634e-23 abserr 4.445636956349978e-30 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 327, 'num_simple_regions': 140, 'evaluations': 2611}; policy warnings 0; cache built 0; scan 0.16 s
+
+== unit h-1e-7-3-13532 (3-13532: shard 3, serial 13532)
+unit h-1e-7-3-13532: done; wall 50.737 s; rebuild 0.536 s; total -5.002658367714802e-19 abserr 7.615416236843449e-26 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 221, 'num_simple_regions': 67, 'evaluations': 1758}; policy warnings 0; cache built 1; scan 0.17 s
+
+== unit h-1e-7-3-13534 (3-13534: shard 3, serial 13534)
+unit h-1e-7-3-13534: done; wall 52.798 s; rebuild 0.267 s; total -6.442061092689031e-20 abserr 1.4396674761514788e-26 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 276, 'num_simple_regions': 105, 'evaluations': 2198}; policy warnings 0; cache built 1; scan 0.16 s
+
+== unit h-1e-7-3-38021 (3-38021: shard 3, serial 38021)
+unit h-1e-7-3-38021: done; wall 50.971 s; rebuild 0.093 s; total 1.842080480917541e-21 abserr 2.025187753656666e-28 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 282, 'num_simple_regions': 110, 'evaluations': 2251}; policy warnings 0; cache built 0; scan 0.18 s
+
+== unit h-1e-7-3-14099 (3-14099: shard 3, serial 14099)
+unit h-1e-7-3-14099: done; wall 56.639 s; rebuild 0.521 s; total 2.565920160134756e-20 abserr 1.8510248915780836e-27 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 344, 'num_simple_regions': 147, 'evaluations': 2742}; policy warnings 0; cache built 1; scan 0.14 s
+
+== unit h-1e-7-3-1922 (3-1922: shard 3, serial 1922)
+unit h-1e-7-3-1922: done; wall 53.506 s; rebuild 0.29 s; total 1.2758762595243315e-20 abserr 5.823852655368588e-28 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 373, 'num_simple_regions': 168, 'evaluations': 2979}; policy warnings 0; cache built 1; scan 0.15 s
+
+== unit h-1e-7-3-1924 (3-1924: shard 3, serial 1924)
+unit h-1e-7-3-1924: done; wall 45.112 s; rebuild 0.362 s; total -1.877860417255535e-22 abserr 3.212757622820878e-29 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 197, 'num_simple_regions': 31, 'evaluations': 1571}; policy warnings 0; cache built 1; scan 0.15 s
+
+== unit h-1e-7-3-34737 (3-34737: shard 3, serial 34737)
+unit h-1e-7-3-34737: done; wall 61.453 s; rebuild 0.263 s; total -2.3218230981702012e-21 abserr 6.833391570943162e-28 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 356, 'num_simple_regions': 117, 'evaluations': 2838}; policy warnings 0; cache built 1; scan 0.19 s
+
+== unit h-1e-7-3-34802 (3-34802: shard 3, serial 34802)
+unit h-1e-7-3-34802: done; wall 37.606 s; rebuild 0.253 s; total -2.286234802275714e-21 abserr 2.856074400530127e-28 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 232, 'num_simple_regions': 32, 'evaluations': 1844}; policy warnings 0; cache built 1; scan 0.17 s
+
+== unit h-1e-7-3-38541 (3-38541: shard 3, serial 38541)
+unit h-1e-7-3-38541: done; wall 47.616 s; rebuild 0.216 s; total -1.589360447348005e-21 abserr 1.8278011842411988e-28 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 309, 'num_simple_regions': 81, 'evaluations': 2460}; policy warnings 0; cache built 1; scan 0.16 s
+
+== unit h-1e-7-3-38472 (3-38472: shard 3, serial 38472)
+unit h-1e-7-3-38472: done; wall 53.426 s; rebuild 0.26 s; total 7.002671441770887e-24 abserr 1.9299183927101765e-30 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 337, 'num_simple_regions': 175, 'evaluations': 2691}; policy warnings 0; cache built 1; scan 0.33 s
+
+== unit h-1e-7-3-35022 (3-35022: shard 3, serial 35022)
+unit h-1e-7-3-35022: done; wall 61.012 s; rebuild 0.503 s; total 8.854963043305681e-21 abserr 1.4493388459647442e-27 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 326, 'num_simple_regions': 119, 'evaluations': 2597}; policy warnings 0; cache built 1; scan 0.15 s
+
+== unit h-1e-7-3-34977 (3-34977: shard 3, serial 34977)
+unit h-1e-7-3-34977: done; wall 49.137 s; rebuild 0.354 s; total -1.9549597805581772e-26 abserr 9.941021320859213e-32 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 264, 'num_simple_regions': 68, 'evaluations': 2107}; policy warnings 0; cache built 1; scan 0.16 s
+
+== unit h-1e-7-3-38477 (3-38477: shard 3, serial 38477)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-38477: done; wall 48.663 s; rebuild 0.071 s; total -1.2076709219125565e-25 abserr 2.3375147719960877e-32 converged True WKB_Levin_data {'max_depth': 15, 'num_regions': 291, 'num_simple_regions': 94, 'evaluations': 2323}; policy warnings 0; cache built 0; scan 0.14 s
+
+== unit h-1e-7-3-34962 (3-34962: shard 3, serial 34962)
+unit h-1e-7-3-34962: done; wall 55.668 s; rebuild 0.364 s; total 5.337339695017686e-24 abserr 1.7799401634032617e-30 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 241, 'num_simple_regions': 70, 'evaluations': 1918}; policy warnings 0; cache built 1; scan 0.25 s
+
+== unit h-1e-7-3-14501 (3-14501: shard 3, serial 14501)
+unit h-1e-7-3-14501: done; wall 59.372 s; rebuild 0.416 s; total -1.8956509743543487e-24 abserr 6.0777415776314605e-31 converged True WKB_Levin_data {'max_depth': 13, 'num_regions': 289, 'num_simple_regions': 90, 'evaluations': 2302}; policy warnings 0; cache built 1; scan 0.16 s
+
+== unit h-1e-7-3-14502 (3-14502: shard 3, serial 14502)
+unit h-1e-7-3-14502: done; wall 59.169 s; rebuild 0.368 s; total -1.8715959070841313e-21 abserr 1.5163851614729803e-28 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 215, 'num_simple_regions': 42, 'evaluations': 1710}; policy warnings 0; cache built 1; scan 0.21 s
+
+== unit h-1e-7-3-14503 (3-14503: shard 3, serial 14503)
+/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/Quadrature/simple_quadrature.py:92: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+unit h-1e-7-3-14503: done; wall 55.576 s; rebuild 0.063 s; total -1.7490798732128735e-26 abserr 8.345364767588235e-34 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 210, 'num_simple_regions': 51, 'evaluations': 1675}; policy warnings 0; cache built 0; scan 0.18 s
+
+== unit h-1e-7-3-39141 (3-39141: shard 3, serial 39141)
+unit h-1e-7-3-39141: done; wall 67.767 s; rebuild 0.331 s; total -6.751063291120644e-24 abserr 1.1778699701759532e-30 converged True WKB_Levin_data {'max_depth': 14, 'num_regions': 313, 'num_simple_regions': 119, 'evaluations': 2494}; policy warnings 0; cache built 1; scan 0.27 s
+

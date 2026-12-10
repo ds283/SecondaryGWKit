@@ -295,7 +295,7 @@ Q1–Q4, are in README §6.3.
 | 08a | [The depth cap's basis, and what `total_converged` means](08a-cap-basis-and-total-converged.md) | G3's answers Q4 (iii) (a) and Q4 (v) (a) (Decisions, **G3**), as code text only: `DEFAULT_LEVIN_MAX_DEPTH`'s comment states that it is a cost guard, the rule at the cap and its basis on 08's census and Part D's D-cap; `QuadSourceIntegral.total_converged`'s docstring states that it is the AND of the Levin calls' own `converged` flags, each against its own share of `atol`, and that it speaks neither for `numeric_quad` nor for the row's total against `rtol`, naming the three open issues. Certified by an AST comparison with docstrings removed; no computed value changes; opens and closes no issue | laptop, no Ray | Opus | ✍️ 2026-12-09, on the user's answers to G3; amended twice the same day, after its first two dispatches stopped under §4 with nothing written (§6, §6a) | ✅ 2026-12-09, on the laptop at `c1e45039`, text only. `DEFAULT_LEVIN_MAX_DEPTH`'s comment: a cost guard; the rule at the cap as the code has it (`_refinable`, step 1's stop, the `converged` expression); its basis on 08's census and D-cap (one call at the cap, `1e-8`, unconverged at 2.5723 at caps 22–28). `QuadSourceIntegral.total_converged`'s docstring: the AND of the phase-group Levin calls' flags (the analytic calls' not in it), each against its own `atol` share formed before the $1+z$ scaling, the row bound $\sum_i\max((1+z)\,{\rm atol}_i, {\rm rtol}|V_i|)$; silent on `numeric_quad` and on the row's total (6,183 / 7,704 rows over `rtol`·\|total\|); the three open issues named. `total_abserr` gains one sentence, `phase_group_Levin_integral`'s `:return:` one clause, the persisted-columns comment its `total_converged` line. AST check with docstrings removed: both files EQUAL, the breakage (`= 21`) caught (`docs/levin-phase-floor/08a/`). Seven roots equal (ComputeTargets' wall-clock flake once before, passing alone). Five deviations (one structural, four implementation choices under §6a point 7 and §1); no issue moved | `6cd4257f`; reviewed and pushed 2026-12-09 (orchestrator note §A.7) | [log](logs/08a-cap-basis-and-total-converged.md) |
 | 08b | [Stale text about convergence and `atol`, left by 08a](08b-stale-convergence-text.md) | 08a's log, observations 1–3 and 5–7, as code text only: `adaptive_levin_sincos`'s `"converged"` entry and `_adaptive_levin`'s comment on the key list every way the flag is False (budget misses, and the untrusted and guard terms that need not hold the stop open); the two not-converged warnings stop claiming that the error exceeds the request, that no leaf could be refined, or that a larger `depth_max` helps, and the depth-cap warning that the budget was unmet; the `atol_sub` comment and `phase_group_Levin_integral`'s `atol` paragraph say what the shares sum to, in unscaled units; one test docstring's stale reference is replaced. Certified by an AST comparison with docstrings removed and the warnings' strings masked, with two breakages; no computed value changes; opens and closes no issue | laptop, no Ray | Opus | ✍️ 2026-12-09, on the user's word after 08a's review | ✅ 2026-12-09, on the laptop at `dac8ac47`, text only. `adaptive_levin_sincos`'s `"converged"` entry and `_adaptive_levin`'s comment on the key give the expression's three terms; the budget is missed only by a step-3 stop (no leaf refinable) or the node-limited stop, and an untrusted or re-solved guarded leaf at `depth_max` is a term of its own that does not hold the stop open. The not-converged warning states the call's figures without claiming the error exceeds the request; its branch that is not node-limited reports its counts, drops "a larger `depth_max`" and keeps its other advice only where the budget is unmet; the depth-cap warning no longer says the budget was unmet, and the health-check comment gains a sentence saying why. The `atol_sub` comment and `phase_group_Levin_integral`'s `atol` paragraph: shares summing to `atol`, unscaled, the $1+z$ scaling after the calls, each group's request $\max(\text{share}, \text{rtol}\,|V|)$, pointing to `total_converged`. The test docstring names `phase_group_Levin_integral`. AST check with docstrings removed and the warnings' strings masked: all three files EQUAL, three log strings changed, all in `_adaptive_levin`; both breakages (`= 21`, the key `"converged_"`) and a third (a warning outside `_adaptive_levin`) caught (`docs/levin-phase-floor/08b/`). Seven roots equal. Four deviations, all implementation choices; six observations, no issue moved | `619c6820`; reviewed and pushed 2026-12-09 (orchestrator note §A.5) | [log](logs/08b-stale-convergence-text.md) |
 | 08c | [The remaining stale text found by 08b](08c-remaining-stale-text.md) | 08b's log, observations 1, 2, 4, 5 and 6, as code text only: `total_converged`'s docstring stops implying a budget miss ("did not converge"); `_adaptive_levin`'s step 1 stops saying a call stopping there is converged; the depth-cap warning's second line makes its advice conditional; `phase_groups.py`'s docstrings name what does each job at `HEAD`, without line numbers; "np.-inf" becomes "-np.inf" in seven warnings and seven `ValueError` messages. The rounding edge's texts are left. Certified by an AST comparison with docstrings removed and those strings masked, with three breakages; no computed value changes; opens and closes no issue | laptop, no Ray | Opus | ✍️ 2026-12-09, on the user's word after 08b's review | ✅ 2026-12-09, on the laptop at `2768cf14`, text only. `total_converged`'s docstring: False means some Levin call did not converge, the window stop named beside the chase stop. `_adaptive_levin`'s step 1: a call stopping there is converged unless it returns an untrusted leaf, or a guarded leaf re-solved, at `depth_max`; step 4 and the comment above `budget_met` left. The depth-cap warning's second line advises only if `abserr_total` exceeds `requested`. `phase_groups.py`: the prefactor sites, the G-only integrand and the `theta_deriv` choice named (`phase_group_Levin_integral`, `numeric_quad_integral`, `LEVIN_USE_THETA_DERIV`), no line numbers; the `_three_bessel_Levin` parity claim, false at `HEAD` (it uses `BesselPhaseGroup`), replaced by what the module does. "np.-inf" → "-np.inf" in 14 strings. AST check with docstrings removed and the warnings' and raised `ValueError`s' strings masked: all three files EQUAL, 15 strings changed (14 by the typo rule, 1 depth-cap); the three breakages caught (`docs/levin-phase-floor/08c/`). Seven roots equal. Two deviations, both implementation choices (one: two tests assert "amplitude" in a §1.5 message, unchanged by the edit, not taken as §2's stop); five observations, no issue moved | `659558a6`; reviewed and pushed 2026-12-09 (orchestrator note §A.5) | [log](logs/08c-remaining-stale-text.md) |
-| 09 | [What a row requests, and what a row's `total_converged` says](09-row-bound-and-row-converged.md) | G3's deferred answers: Q-A, the absolute bound a row requests and in which units (`[08D-atol-share-is-formed-in-unscaled-units]`); Q-B, a row-level `total_converged` (`[08D-total-converged-does-not-speak-for-numeric-quad]`, `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`); Q-C, references for `numeric_quad`'s 49 seam rows (`[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]`). Part 0 rebuilds A3 v2's scratch copy (on the user's word), certified against its recorded SHA-256; Part A, Ray-free, mostly from 08's census records, with sampled replays and `numeric_quad` references, ends at **G4**; Part B the code; Part C R35 against R34, and a census only if a call's request changes. On `handover`'s path: it fixes what the next build requests and what its flag means | Mac Studio (0, A, C), laptop (B) | Opus | ✍️ 2026-12-09, on the user's word after 08c | ⬜ | — | — |
+| 09 | [What a row requests, and what a row's `total_converged` says](09-row-bound-and-row-converged.md) | G3's deferred answers: Q-A, the absolute bound a row requests and in which units (`[08D-atol-share-is-formed-in-unscaled-units]`); Q-B, a row-level `total_converged` (`[08D-total-converged-does-not-speak-for-numeric-quad]`, `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`); Q-C, references for `numeric_quad`'s 49 seam rows (`[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]`). Part 0 rebuilds A3 v2's scratch copy (on the user's word), certified against its recorded SHA-256; Part A, Ray-free, mostly from 08's census records, with sampled replays and `numeric_quad` references, ends at **G4**; Part B the code; Part C R35 against R34, and a census only if a call's request changes. On `handover`'s path: it fixes what the next build requests and what its flag means | Mac Studio (0, A, C), laptop (B) | Opus | ✍️ 2026-12-09, on the user's word after 08c | Parts 0 and A landed 2026-12-10, every replay equal to 08's census, the review agreeing; **at G4** (§2.5) | — | [log](logs/09-row-bound-and-row-converged.md) |
 
 **Legend.** ✍️ written · ⏸ held, with what it waits on · ⬜ not yet · 🟡 partly landed, with what is pending · ✅ landed · ⛔ stopped and superseded.
 
@@ -619,6 +619,130 @@ nothing about `numeric_quad`, `atol`'s share of the bound, or cancellation.
    prompt that (b) would be.
 5. **Q5: keep `1e-7`** for the Levin calls; open `[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]` with
    references for its 49 rows as the next step.
+
+### 2.5 Gate G4: the row's bound and its flag, and the evidence after 09's Part A
+
+*Written up 2026-12-10 by the laptop orchestrator, after 09's Part 0 and Part A (prompt 09 §1–§2;
+`docs/levin-phase-floor/09/`). The questions are the user's to answer. The orchestrator's recommendation is at the end,
+apart from the evidence.*
+
+**What ran.** Part 0 rebuilt A3 v2's scratch copy at `var/levin-phase-floor-09/a3v2_copy/` on the Mac Studio. Its four
+shards differ from the retired copy's SHA-256 only in SQLite's version number at header offset 96 (3054001 against
+3053004), and setting those bytes back reproduces every retired hash. `certify_copy.py` passed (3,411,578 rows) and the
+fingerprint is `0e32f24a…`. The copy is registered and not retired. Part A worked from 08's census index for every row,
+replayed a stratified sample of 858 units under each candidate, replayed `numeric_quad` with scipy's `full_output` on
+all 6,960 units that have it, took references for 98 seam rows, and re-ran the 664 cancelling rows at `rtol`/$C_{\rm sum}$
+(the user's choice of divisor). Every replay at 08's settings equals the census. The orchestrator's review re-counted
+every table from the index, re-drew every sample, and re-ran units at 08's settings and under each candidate, all equal
+(`docs/levin-phase-floor/09/orchestrator_check/`).
+
+**The evidence.**
+- **Q-A, the row's absolute bound** (tables 1 and 2). Today each call's `atol` is a share of `1e-32`, formed before the
+  $1+z$ scaling, so a row's stored bound is $A_{\rm row} = (1+z)\sum_i {\rm atol}_i$: `1e-32` on the unscaled integral,
+  which is the scale `DEFAULT_QUADRATURE_ATOL` was chosen on.
+  - **(a) As now.** `total_abserr ≤ rtol·|total|` on 3,097 rows at `1e-7` and 1,576 at `1e-8`; between that and
+    $A_{\rm row}$ on 5,245 and 6,753; above both on 938 and 951 (the cancelling rows and those `numeric_quad` sets).
+  - **(b) Shares in stored units** (each share ÷ $1+z$). It changes the request of a call in 8,084 and 8,521 rows. On the
+    sample the rows mostly still miss the new bound (60 R2 rows: 34 and 35 still miss it). Cost 0.76–0.96× in the lower
+    four bands, up to 1.33× at the top.
+  - **(c) `rtol` alone on group calls** (`atol` a float-min guard). It changes 5,674 and 6,083 rows. On the sample's R2
+    rows it does what it asks: 50 of 60 and 48 of 59 now meet the row test. Cost 1.01–1.44× at `1e-7`, up to 2.14× at
+    `1e-8` in the top band.
+  - Under (b) or (c), **9 sample group calls that converged no longer converge** (8 under both), and none go the other
+    way. **Every referenced call stays honest under every candidate**, as the 210 `atol`-decided referenced calls were at
+    08 (G3).
+- **Q-B, a row-level flag** (table 3; rows marked false at `1e-7` / `1e-8`, of 9,280):
+
+  | flag | what it tests | false |
+  |---|---|---|
+  | F1, today | every group Levin call met its request | 1 / 17 |
+  | F2 | F1, and `numeric_quad`'s `quad` returned no message | 1 / 23 |
+  | F3 (a) | `total_abserr ≤ max(rtol·|total|, A_row)` with today's bound | 938 / 951 |
+  | F3 (b), F3 (c) | the same with the bound of (b) or (c), on today's values | 5,423 / 6,831; 5,049 / 5,972 |
+  | F4 | F1 ∧ F2 ∧ F3 | as F3, +3 at `1e-8` |
+  | F5 | F1 and the analytic route's flag | differs from F1 on 1,205 / 1,212 |
+
+  - `quad` returned a message on six `numeric_quad` sub-intervals, all at `1e-8` (one subdivision limit, five
+    round-off). Production calls it without `full_output`, so no row records it.
+  - **F5's difference is not the analytic route's Levin calls,** which converged on every one of those rows. It is
+    `_three_bessel_quad`'s test, which feeds `metadata["analytic"]["converged"]`. The analytic route is not in `total`.
+  - **On the 49 fully referenced rows** (all seam rows with no group call), 21 at `1e-7` and 15 at `1e-8` are not honest,
+    and every flag marks them true (F3 (b) catches two at `1e-8`). Their error is `numeric_quad`'s (Q-C), which no flag
+    sees.
+- **The cancelling rows' remedy** (`rtol`/$C_{\rm sum}$, tables 3.4–3.5). None of the 664 met `rtol·|total|` before.
+  - Afterwards 263 of 400 meet at `1e-7` and 157 of 264 at `1e-8`, for 1.15× and 1.24× their wall time.
+  - **"$C_{\rm sum}$ bounds the factor needed" (prompt §2.3) is false on 26 and 38 rows**, where `atol` decides most of
+    the error. Tightening `rtol` leaves it unchanged, and 0 and 1 of them meet.
+  - **Where $C_{\rm sum}$ does bound it, 111 and 70 rows still fail**, because the calls' declared errors fall by less than
+    their requests.
+  - **20 totals that converged no longer do** (2 and 18); 18 of them meet `rtol·|total|` anyway.
+- **Q-C, `numeric_quad`'s 49 rows** (table 4; three rows' references unusable at `1e-8`):
+  - **the `1e-8` value is nearer the reference** on 43 of 46 usable rows;
+  - **`1e-7`'s declared error does not cover its error** on 16 of 23 movers with no group call and on all 23 with one,
+    up to 17.9×; at `1e-8` up to 58.6× (`3-983`);
+  - **the control rows, which do not move between rtols, are dishonest too:** 14 of 49 at both rtols (up to 14.4×), so
+    the understatement is not confined to the movers;
+  - **in size the error is small:** where the declared error understates, the real error is at most about $10^{-6}$ of
+    `numeric_quad`'s own value (9.6e-7 at `1-10791`, 8.4e-7 at `2-33322`). That is the size of the seam band's worst
+    deviation in the tolerance sweep D1 accepted (8.26e-7). `quad` reported no message on any of them;
+  - **the verdicts are fragile near the threshold.** A third reference rule in the review flips one control (`3-186`,
+    0.991 → 1.067), within the reference's own error, and 22 scored values lie within their reference's error of the
+    threshold.
+
+**Q-A: what absolute bound does a row request?**
+- (a) **Keep it, and state it:** `atol` bounds the unscaled integral, so a row's stored bound is $(1+z)\sum_i{\rm atol}_i$.
+  Correct `DEFAULT_QUADRATURE_ATOL`'s comment, which says `rtol` binds. No value moves.
+- (b) **Shares in stored units.** Most rows still miss their new bound, and some calls become unconverged; a census
+  follows.
+- (c) **`rtol` alone on group calls.** Rows that `atol` sets now meet `rtol` on their Levin part; some calls become
+  unconverged; a census follows.
+
+**Q-B: what does `total_converged` test?**
+- (a) **F1, today's meaning,** documented (08a–08c did this).
+- (b) **F4 with the chosen bound:** every group call met its request, `numeric_quad`'s `quad` reported no message, and
+  `total_abserr ≤ max(rtol·|total|, A_row)`. This needs `numeric_quad`'s flag stored, a new column. Under Q-A (a) it marks
+  938 and 954 rows false: the cancelling rows and those `numeric_quad` sets.
+- (c) **(b), as separate columns** (`numeric_quad_converged`, `total_within_request`), with `total_converged` left as F1.
+- **F5 belongs in none of them:** the analytic route is not in `total`. Its flag's docstring should name
+  `_three_bessel_quad`, not "the analytic calls".
+
+**The cancelling rows: re-request or report?**
+- (a) **Report:** the row test of Q-B (b) or (c) marks them.
+- (b) **Re-request at `rtol`/$C_{\rm sum}$:** this reaches about two thirds of them, never the rows where `atol` decides,
+  and it unconverges 20 totals.
+
+**Q-C: `numeric_quad`'s declared error at the seam.**
+- (a) **Record it:** `numeric_quad`'s declared error understates its error at the seam, by up to about 18× at `1e-7`. The
+  real error is about $10^{-6}$ of its value or less, and `quad` reports nothing. Close
+  `[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]` on the references, and open the understatement as
+  its own issue for a later campaign.
+- (b) **Fix it in 09:** a better error estimate or a different rule for `numeric_quad`, measured first. This is new work
+  that 09 does not have.
+
+**Part A's proposed issues** (`docs/levin-phase-floor/09/measurement/issues.md`):
+- A-1, `numeric_quad`'s error not bounded at the seam (Q-C);
+- A-2, $C_{\rm sum}$ does not bound the factor needed;
+- A-3, three unusable references;
+- A-4, `quad`'s messages are not recorded (Q-B);
+- A-5, tighter requests unconverge calls (Q-A (b), (c));
+- A-6, the remedy falls short where $C_{\rm sum}$ bounds the factor.
+
+**The orchestrator's recommendation** (not a decision):
+1. **Q-A: (a).** `1e-32` was chosen on the unscaled integral, and every referenced call is honest under it. Neither (b)
+   nor (c) makes any referenced call more honest: (b) does not reach its own bound, and (c) buys `rtol` on the Levin part
+   at the price of unconverged calls. What is wrong today is that the bound is stated nowhere and its comment says the
+   opposite. **Close `[08D-atol-share-is-formed-in-unscaled-units]`** when the code and comments state it.
+2. **Q-B: (c).** Store `numeric_quad`'s flag and a row test against the stated bound as two columns of their own, and keep
+   `total_converged` as F1, whose meaning 08a–08c documented. A consumer then reads three plain facts rather than one
+   overloaded flag, and nothing that reads `total_converged` today changes meaning. Correct F5's docstring. **Close
+   `[08D-total-converged-does-not-speak-for-numeric-quad]`** when it lands. The schema change is free.
+3. **The cancelling rows: (a), report.** The row test marks them. **Close
+   `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`** with it, because the row then says what it met.
+   Don't open A-2 or A-6 as issues: they record why the remedy is not taken.
+4. **Q-C: (a).** Close `[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]` and open A-1 as
+   `[09A-numeric-quad-declared-error-understates-at-the-seam]`, not assigned and not on `handover`'s path: the error it
+   hides is within what D1 accepted. Fold A-4 into Q-B's new column, and A-3 and A-5 into this write-up.
+5. **Part C** is then R35 against R34 only. The new columns move no value, so no census is needed.
 
 ## 3. Active and unresolved issues
 

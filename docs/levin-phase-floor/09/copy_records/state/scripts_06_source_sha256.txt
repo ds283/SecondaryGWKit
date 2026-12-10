@@ -1,0 +1,4 @@
+1c50fd4e9db599d48df9a24e57c5ac3415dbaece4f7cdfbc061bb98910edf0f9  docs/levin-phase-floor/06/wider/scripts/make_copy.py
+b4b3b79fd48e3cf20b60240d970c44c38ff76298d6959f119d81226fd7ff21c0  docs/levin-phase-floor/06/wider/scripts/certify_copy.py
+348ccce936486167cb0bb7121c6b58579866b0f25c34d96a6642b03401721c58  docs/levin-phase-floor/06/wider/scripts/fingerprint_copy.py
+9a8beb6dec9cad7ce651d8be2a4c80c3875e68419dc3c16d179d4e86320e2838  docs/levin-phase-floor/06/wider/scripts/prov.py

@@ -1,0 +1,13 @@
+# 4 units in 4 workers; at most 2 at once
+1e-7-k1_102: pid 11604 (1 units)
+1e-7-k1_301: pid 11605 (1 units)
+1e-7-k1_102: exit 0 after 60.1 s
+1e-7-k1_301: exit 0 after 60.1 s
+1e-8-k1_102: pid 11641 (1 units)
+1e-8-k1_301: pid 11642 (1 units)
+1e-8-k1_102: exit 0 after 53.0 s
+1e-8-k1_301: exit 0 after 54.0 s
+exit codes {'1e-7-k1_102': 0, '1e-7-k1_301': 0, '1e-8-k1_102': 0, '1e-8-k1_301': 0}
+units recorded 4 of 4; equal to the census 4; wall 115 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/smoke/s2_nq/units.jsonl sha256 c544d83a65192d5061957d122f89d42b38ce69c36f6d0f799ac4acbc9cc18410
+exit 0

@@ -1,0 +1,62 @@
+--- docs/levin-phase-floor/08/factfinding/scripts/h/run_units_d.py	2026-12-09 19:20:13
++++ /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/h/run_units_d.py	2026-12-09 19:53:16
+@@ -1,4 +1,8 @@
+-"""levin-phase-floor prompt 08 Part D (section 10): Part C's run_k0.py (refs8's copy) copied as run_units_d.py, changed
++"""levin-phase-floor prompt 09 Part A: Part D's run_units_d.py, changed only where marked "prompt 09": ``--atol-variant-09
++b|c`` sets every worker spec's ``atol_variant_09``; ``--rtol-div-09 JSON`` (a map unit -> divisor, units named as in the
++units file) sets each unit's ``rtol_div_09`` (worker.py, prompt 09); the title names 09. Part D's text follows.
++
++levin-phase-floor prompt 08 Part D (section 10): Part C's run_k0.py (refs8's copy) copied as run_units_d.py, changed
+ only where marked "prompt 08 Part D": ``--depth-max-d N`` sets every worker spec's ``depth_max_d`` (the cap, a harness
+ variant), ``--instrument-d-atol`` its ``instrument_d_atol`` (D-atol's instrument; worker.py); the title names Part D.
+ Part C's text follows.
+@@ -121,6 +125,8 @@
+     ap.add_argument("--tree", default="h", choices=sorted(TREES))  # prompt 07; prompt 07a: h
+     ap.add_argument("--depth-max-d", type=int, default=None)  # prompt 08 Part D
+     ap.add_argument("--instrument-d-atol", action="store_true")  # prompt 08 Part D
++    ap.add_argument("--atol-variant-09", default=None, choices=("b", "c"))  # prompt 09
++    ap.add_argument("--rtol-div-09", default=None)  # prompt 09: JSON {unit: divisor}
+     ap.add_argument("--no-instrument", action="store_true")  # prompt 07a: section 6's diagnostics off; prompt 07b: and 07b's
+     args = ap.parse_args()
+     if args.workers > 6:
+@@ -130,7 +136,11 @@
+     vspec = variant_spec(args.variant)
+     inputs = [Path(args.units_json), RC.ROWS] + ([Path(vspec["path"])] if vspec else [])
+     inputs += [Path(vspec["qsi"]["path"])] if vspec and vspec.get("qsi") else []  # prompt 08
+-    for l in header(Path(__file__).resolve(), f"levin-phase-floor 08 Part D: census units at the tree {args.tree} under the variant {args.variant}, instrument_07a, instrument_07b, instrument_07c and instrument_08 {not args.no_instrument}, depth_max_d {args.depth_max_d}, instrument_d_atol {args.instrument_d_atol}", inputs):  # prompt 08: the title  # prompt 07d: the title (07c: 07c); prompt 07: the title (06m: 06m; 06l: 06l)
++    inputs += [Path(args.rtol_div_09)] if args.rtol_div_09 else []  # prompt 09
++    rdiv_09 = {}  # prompt 09
++    if args.rtol_div_09:  # prompt 09: keyed as the units file names them, g-<rtol>-<shard>-<serial>
++        rdiv_09 = {f"{args.tree}-" + k.split("-", 1)[1]: float(v) for k, v in json.loads(Path(args.rtol_div_09).read_text())["rtol_div"].items()}
++    for l in header(Path(__file__).resolve(), f"levin-phase-floor 09 Part A: atol_variant_09 {args.atol_variant_09}, rtol_div_09 {args.rtol_div_09}; census units at the tree {args.tree} under the variant {args.variant}, instrument_07a, instrument_07b, instrument_07c and instrument_08 {not args.no_instrument}, depth_max_d {args.depth_max_d}, instrument_d_atol {args.instrument_d_atol}", inputs):  # prompt 08: the title  # prompt 07d: the title (07c: 07c); prompt 07: the title (06m: 06m; 06l: 06l)
+         print(l)
+     if sha256(RC.ROWS) != RC.ROWS_SHA256:
+         raise SystemExit("rows.json sha256 differs")
+@@ -150,6 +160,8 @@
+                 by_uid[u["uid"]] = (rt, wname, u)
+                 order.append(u["uid"])
+     missing = [u for u in want if u not in by_uid]
++    if rdiv_09 and set(rdiv_09) - set(want):  # prompt 09
++        raise SystemExit("rtol_div_09 names units not in the units file")  # prompt 09
+     if missing:
+         raise SystemExit(f"units not in the census plan: {missing[:5]}")
+     wantset = set(want)
+@@ -157,6 +169,8 @@
+     for uid in order:  # the census's order: per rtol, worker by worker, rows.json's order within
+         if uid in wantset:
+             rt, wname, u = by_uid[uid]
++            if uid in rdiv_09:  # prompt 09
++                u = dict(u, rtol_div_09=rdiv_09[uid])  # prompt 09
+             groups.setdefault(wname, []).append(u)
+     out_dir = Path(args.out_dir)
+     out_dir.mkdir(parents=True, exist_ok=False)
+@@ -173,7 +187,8 @@
+                 "instrument_07c": not args.no_instrument,  # prompt 07c
+                 "instrument_08": not args.no_instrument,  # prompt 08
+                 "depth_max_d": args.depth_max_d,  # prompt 08 Part D
+-                "instrument_d_atol": args.instrument_d_atol}  # prompt 08 Part D
++                "instrument_d_atol": args.instrument_d_atol,  # prompt 08 Part D
++                "atol_variant_09": args.atol_variant_09}  # prompt 09
+         (wdir / "spec.json").write_text(json.dumps(spec, indent=1))
+         pending.append((name, wdir, [u["uid"] for u in units]))
+     print(f"# {len(want)} units in {len(pending)} workers: " + ", ".join(f"{n} ({len(us)})" for n, _, us in pending), flush=True)

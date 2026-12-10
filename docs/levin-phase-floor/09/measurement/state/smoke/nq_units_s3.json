@@ -1,0 +1,103 @@
+{
+ "header": {
+  "note": "smoke s3: six units of one group, warm-cache timing; drawn as the first six non-cref units of 1e-7 k 0:101 in units_nq_09.json order"
+ },
+ "units": [
+  {
+   "uid": "h-1e-7-0-10249",
+   "row": "0-10249",
+   "rtol": "1e-7",
+   "shard": 0,
+   "serial": 10249,
+   "k_key": "0:101",
+   "pickle": [
+    "regions_1e-7-k0_101.pkl",
+    0,
+    1668,
+    "5c8108aae6e6caf914b07c6b20c284316906e53a05ad0d3f728c5a15a17d1140"
+   ],
+   "census_numeric_quad": "-0x1.8ce47fb3ca5c6p-82",
+   "cref": false
+  },
+  {
+   "uid": "h-1e-7-0-10126",
+   "row": "0-10126",
+   "rtol": "1e-7",
+   "shard": 0,
+   "serial": 10126,
+   "k_key": "0:101",
+   "pickle": [
+    "regions_1e-7-k0_101.pkl",
+    1668,
+    1668,
+    "c1ddd880ab2f2468582613f22c2336c7d69356094ffde3861761bd5d37f66065"
+   ],
+   "census_numeric_quad": "-0x1.8ce47fb3ca5c6p-82",
+   "cref": false
+  },
+  {
+   "uid": "h-1e-7-0-10017",
+   "row": "0-10017",
+   "rtol": "1e-7",
+   "shard": 0,
+   "serial": 10017,
+   "k_key": "0:101",
+   "pickle": [
+    "regions_1e-7-k0_101.pkl",
+    3336,
+    1669,
+    "e7e094244d307b621433e52dec7d840fdbde3492eab4e50b2f5117eef0ccd552"
+   ],
+   "census_numeric_quad": "-0x1.8ce47fb3ca5c6p-82",
+   "cref": false
+  },
+  {
+   "uid": "h-1e-7-0-10096",
+   "row": "0-10096",
+   "rtol": "1e-7",
+   "shard": 0,
+   "serial": 10096,
+   "k_key": "0:101",
+   "pickle": [
+    "regions_1e-7-k0_101.pkl",
+    5005,
+    1669,
+    "c3973d7450b1ce573ea2531be1b007e575dfac4721b16c440deb1486466e4374"
+   ],
+   "census_numeric_quad": "-0x1.8ce47fb3ca5c6p-82",
+   "cref": false
+  },
+  {
+   "uid": "h-1e-7-0-10204",
+   "row": "0-10204",
+   "rtol": "1e-7",
+   "shard": 0,
+   "serial": 10204,
+   "k_key": "0:101",
+   "pickle": [
+    "regions_1e-7-k0_101.pkl",
+    6674,
+    1669,
+    "45766588f4ceb2d1962e8c7d0ac2dd189e0387fa86cad426a533e14964dcb183"
+   ],
+   "census_numeric_quad": "-0x1.8ce47fb3ca5c6p-82",
+   "cref": false
+  },
+  {
+   "uid": "h-1e-7-0-10138",
+   "row": "0-10138",
+   "rtol": "1e-7",
+   "shard": 0,
+   "serial": 10138,
+   "k_key": "0:101",
+   "pickle": [
+    "regions_1e-7-k0_101.pkl",
+    8343,
+    1669,
+    "ebb50fe2c512c7274c061ce3b7c3d6ac1a3a79c50f3355d6d07039f30597a320"
+   ],
+   "census_numeric_quad": "-0x1.8ce47fb3ca5c6p-82",
+   "cref": false
+  }
+ ]
+}

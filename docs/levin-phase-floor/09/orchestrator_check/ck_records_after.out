@@ -1,0 +1,35 @@
+== measurement
+  KEPT_ON_MAC_STUDIO.txt: exists True
+  SHA256SUMS_copyback.txt: exists True
+  KEPT_ON_MAC_STUDIO.txt: 131 entries; hash and size equal 131; differ or missing 0 []
+    the sample of 10 (every 13-th line), all within the above: ['out/analysis/arec_units_09.jsonl', 'out/runs/a-remedy/tree-1e-7-k3_1/regions_tree-1e-7-k3_1.pkl', 'out/runs/a-remedy/units.jsonl', 'out/runs/a-run-b/tree-1e-7-k3_201/regions_tree-1e-7-k3_201.pkl', 'out/runs/a-run-b/tree-1e-8-k3_1/regions_tree-1e-8-k3_1.pkl', 'out/runs/a-run-base/tree-1e-7-k3_1/emit.jsonl', 'out/runs/a-run-base/tree-1e-8-k2_302/regions_tree-1e-8-k2_302.pkl', 'out/runs/a-run-c/tree-1e-7-k2_302/emit.jsonl', 'out/runs/a-run-c/tree-1e-8-k2_2/regions_tree-1e-8-k2_2.pkl', 'levin-phase-floor-09-a-nq-20261209T200514/manifest.json']
+  SHA256SUMS_copyback.txt: 650 entries; hash and size equal 650; differ or missing 0 []
+    the sample of 10 (every 65-th line), all within the above: ['issues.md', 'out/runs/a-nq/1e-7-k3_1/units.jsonl', 'out/runs/a-run-b/tree-1e-7-k0_101/worker.log', 'out/runs/a-run-base/tree-1e-8-k2_2/worker.log', 'out/smoke/s2_nq/1e-7-k1_301/units.jsonl', 'scripts/h/checks_after_06h.py', 'scripts/h/hash_runs_07c.py', 'scripts/h/one_reading_07d.py', 'scripts/h/score_v4_07d.py', 'scripts/h/write_predictions_07a.py']
+  files on disk under the root 768; named by neither list 2: ['SHA256SUMS_copyback.txt', 'KEPT_ON_MAC_STUDIO.txt']
+  log.md deviations: 14, numbered [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    1: ['IMPLEMENTATION CHOICE']
+    2: ['IMPLEMENTATION CHOICE']
+    3: ['IMPLEMENTATION CHOICE']
+    4: ['IMPLEMENTATION CHOICE']
+    5: ['IMPLEMENTATION CHOICE']
+    6: ['IMPLEMENTATION CHOICE']
+    7: ['IMPLEMENTATION CHOICE']
+    8: ['IMPLEMENTATION CHOICE']
+    9: ['STRUCTURALLY REQUIRED']
+    10: ['STRUCTURALLY REQUIRED']
+    11: ['IMPLEMENTATION CHOICE']
+    12: ['IMPLEMENTATION CHOICE']
+    13: ['UNINTENDED DRIFT']
+    14: ['IMPLEMENTATION CHOICE']
+== copy_records
+  KEPT_ON_MAC_STUDIO.txt: exists True
+  SHA256SUMS_copyback.txt: exists True
+  KEPT_ON_MAC_STUDIO.txt: 6 entries; hash and size equal 6; differ or missing 0 []
+    the sample of 10 (every 1-th line), all within the above: ['a3v2_copy/handover-A3-v2-lambdacdm-shard0000.sqlite', 'a3v2_copy/handover-A3-v2-lambdacdm-shard0001.sqlite', 'a3v2_copy/handover-A3-v2-lambdacdm-shard0002.sqlite', 'a3v2_copy/handover-A3-v2-lambdacdm-shard0003.sqlite', 'a3v2_copy/handover-A3-v2-lambdacdm.manifest.json', 'a3v2_copy/handover-A3-v2-lambdacdm.sqlite']
+  SHA256SUMS_copyback.txt: 20 entries; hash and size equal 20; differ or missing 0 []
+    the sample of 10 (every 2-th line), all within the above: ['issues.md', 'out/00_gate.txt', 'out/01_make_copy.txt', 'out/03_certify_copy.txt', 'out/05_bytes_why.txt', 'out/07_store_fingerprint.txt', 'scripts/copy/certify_copy.py', 'scripts/copy/make_copy.py', 'state/copy_sha256_built.txt', 'state/started_utc.txt']
+  files on disk under the root 22; named by neither list 2: ['SHA256SUMS_copyback.txt', 'KEPT_ON_MAC_STUDIO.txt']
+  log.md deviations: 3, numbered [1, 2, 3]
+    1: ['STRUCTURALLY REQUIRED']
+    2: ['STRUCTURALLY REQUIRED']
+    3: ['IMPLEMENTATION CHOICE']

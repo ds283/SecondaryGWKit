@@ -1,0 +1,12 @@
+{
+ "label": "a-remedy",
+ "results": [
+  {
+   "name": "run_remedy",
+   "exit": 0,
+   "wall_s": 10253.618704080582
+  }
+ ],
+ "ok": true,
+ "ended": "2026-12-10T07:27:11Z"
+}

@@ -1,0 +1,120 @@
+# inputs
+467cb55ebead2eeaccb4419c646d5f7f1ce3f9c9d89e263789d0ae6cff632321 var/levin-phase-floor-08/factfinding/state/index/calls.jsonl
+5e608395e02671be979097c7f7d17c4ee3de67513f8a2a24cf64bcce9b1ac9f4 var/levin-phase-floor-08/factfinding/state/index/rows.jsonl
+aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417 var/levin-phase-floor-08/factfinding/state/rows.json
+units 18560 units with calls 14130
+pickle records SHA-256 bad 0 ; units with a numeric_quad sub-interval 6960 Counter({1: 6960})
+agent's a-nq units 6960 ; same unit set as mine True
+numeric_quad share rebuilt from the partition vs the agent's replayed atol: equal 6960, differ 0; census scaled value/abserr vs the replay's: equal 6960, differ 0
+
+# A-rec / B-rec counts: key, rtol, mine (census pickles + partition), with the agent's numeric_quad inputs
+F1_false                                      1e-7        1        1
+F1_false                                      1e-8       17       17
+F1_ne_stored_total_converged                  1e-7        0        0
+F1_ne_stored_total_converged                  1e-8        0        0
+F2_false(from agent's replay messages)        1e-7        1        1
+F2_false(from agent's replay messages)        1e-8       23       23
+F3_a_lit_false                                1e-7      938      938
+F3_a_lit_false                                1e-8      951      951
+F3_a_sum_false                                1e-7      938      938
+F3_a_sum_false                                1e-8      951      951
+F3_b_lit_false                                1e-7     5423     5423
+F3_b_lit_false                                1e-8     6831     6831
+F3_b_sum_false                                1e-7     5423     5423
+F3_b_sum_false                                1e-8     6831     6831
+F3_c_false                                    1e-7     5049     5049
+F3_c_false                                    1e-8     5972     5972
+F3_c_zero_false                               1e-7     6183     6183
+F3_c_zero_false                               1e-8     7704     7704
+F5_differs_F1                                 1e-7        0        0
+F5_differs_F1                                 1e-8        0        0
+F5_false                                      1e-7        1        1
+F5_false                                      1e-8       17       17
+analytic_atol_larger                          1e-7        0        0
+analytic_atol_larger                          1e-8        0        0
+calls_group_changes_b                         1e-7    28430    28430
+calls_group_changes_b                         1e-8    31551    31551
+calls_group_changes_c                         1e-7    28430    28430
+calls_group_changes_c                         1e-8    31551    31551
+calls_group_notmeet_b                         1e-7    10296    10296
+calls_group_notmeet_b                         1e-8    19124    19124
+calls_group_notmeet_c                         1e-7    13181    13181
+calls_group_notmeet_c                         1e-8    25971    25971
+calls_group_refine_b                          1e-7    10296    10296
+calls_group_refine_b                          1e-8    19108    19108
+calls_group_refine_c                          1e-7    13181    13181
+calls_group_refine_c                          1e-8    25955    25955
+calls_nq_changes_b                            1e-7     3131     3131
+calls_nq_changes_b                            1e-8     3264     3264
+calls_nq_changes_c                            1e-7        0        0
+calls_nq_changes_c                            1e-8        0        0
+calls_nq_notmeet_b                            1e-7     1005     1005
+calls_nq_notmeet_b                            1e-8     1636     1636
+calls_nq_notmeet_c                            1e-7        0        0
+calls_nq_notmeet_c                            1e-8        6        6
+calls_nq_refine_b                             1e-7     1005     1005
+calls_nq_refine_b                             1e-8     1630     1630
+calls_nq_refine_c                             1e-7        0        0
+calls_nq_refine_c                             1e-8        0        0
+rows_moved_b                                  1e-7     8084     8084
+rows_moved_b                                  1e-8     8521     8521
+rows_moved_c                                  1e-7     5674     5674
+rows_moved_c                                  1e-8     6083     6083
+rows_notmeet_b(literal)                       1e-7     5356     5356
+rows_notmeet_b(literal)                       1e-8     6844     6844
+rows_notmeet_c(literal)                       1e-7     5124     5124
+rows_notmeet_c(literal)                       1e-8     6041     6041
+rows_refine_b                                 1e-7     5356     5356
+rows_refine_b                                 1e-8     6824     6824
+rows_refine_c                                 1e-7     5124     5124
+rows_refine_c                                 1e-8     6021     6021
+
+# per-unit disagreements with the agent's arec_units_09 / brec_units_09: {'F5': 2417}
+   F5 ['h-1e-7-0-33577', 'h-1e-7-0-10664', 'h-1e-7-1-10819', 'h-1e-7-0-10613', 'h-1e-7-0-33621', 'h-1e-7-1-20690', 'h-1e-7-0-33665', 'h-1e-7-0-33651', 'h-1e-7-1-20466', 'h-1e-7-0-33594']
+
+# F2: numeric_quad sub-intervals with a message, from the agent's replay
+   h-1e-8-0-33623 F1 True ['The occurrence of roundoff error is detected, which prevents']
+   h-1e-8-1-10797 F1 True ['The occurrence of roundoff error is detected, which prevents']
+   h-1e-8-1-10861 F1 True ['The occurrence of roundoff error is detected, which prevents']
+   h-1e-8-3-782 F1 True ['The occurrence of roundoff error is detected, which prevents']
+   h-1e-8-3-785 F1 True ['The occurrence of roundoff error is detected, which prevents']
+   h-1e-8-3-914 F1 True ['The maximum number of subdivisions (100) has been achieved.\n']
+
+# A-run sample, re-drawn
+  R2 in B7 1e-7 72 picked 40
+  R2 in B7 1e-8 72 picked 40
+  seed 20261209 ; mine 858 theirs 858 ; equal as ordered lists True ; reasons equal True
+  strata equal (key, n, picks in order): True ; strata 32
+
+# C-ref, re-drawn
+  movers d/e7 > 1: 49
+  MOVERS 0-33599:26.35 2-33322:17.39 1-10828:13.48 1-10791:11.58 1-20618:7.497 0-33555:6.493 0-33610:5.838 1-10896:5.706 3-622:5.51 1-20489:5.509 0-33564:5.313 0-10724:4.206 3-808:4.072 0-33681:4.016 0-10639:3.913 0-33511:3.1 0-10723:2.951 0-10677:2.665 1-10974:2.476 1-20499:2.388 1-10800:2.322 0-33641:2.177 3-901:2.152 3-860:2.134 3-759:2.039 3-763:2.019 0-33625:1.994 1-10797:1.992 2-33440:1.991 3-875:1.946 2-21469:1.839 3-882:1.773 3-629:1.741 3-777:1.74 1-20513:1.707 3-983:1.701 0-33549:1.499 3-877:1.47 3-829:1.461 3-852:1.454 1-20500:1.38 1-20597:1.292 3-511:1.189 0-33646:1.169 0-10675:1.163 3-814:1.095 3-461:1.079 0-10592:1.032 1-20472:1.003
+  same set as the agent's movers: True
+  seed 20261210 ; movers R0/group 26 23 ; candidates 2391 671 ; agent's [2391, 671]
+  control equal to the agent's (ordered): True True
+  mover split equal: True True
+
+# C_sum (R3a), re-derived, against remedy_div_09.json
+  R3a units Counter({'1e-7': 400, '1e-8': 264}) ; divisors 664
+  h-1e-7-0-10675: C_sum with s=1+z 5.625115252287037; with Part D's s 5.625115252287036; agent's divisor 5.625115252287036; WKB_Levin/(s*sum v) - 1 = -1.04e-16
+  h-1e-7-0-33585: C_sum with s=1+z 8.391991389748606; with Part D's s 8.391991389748606; agent's divisor 8.391991389748606; WKB_Levin/(s*sum v) - 1 = 1.46e-16
+  h-1e-8-0-10675: C_sum with s=1+z 5.625116413610397; with Part D's s 5.625116413610396; agent's divisor 5.625116413610396; WKB_Levin/(s*sum v) - 1 = -1.04e-16
+  max |mine/agent - 1| over all R3a: s=1+z 1.98e-14; Part D's s 1.06e-16
+
+# the remedy
+   ('1e-7', 'F_need<=C_sum', 'meets after') 263
+   ('1e-7', 'F_need<=C_sum', 'rows') 374
+   ('1e-7', 'F_need>C_sum', 'meets after') 0
+   ('1e-7', 'F_need>C_sum', 'rows') 26
+   ('1e-7', 'all', 'meets after') 263
+   ('1e-7', 'all', 'meets before') 0
+   ('1e-7', 'all', 'rows') 400
+   ('1e-7', 'all', 'total_converged after') 398
+   ('1e-8', 'F_need<=C_sum', 'meets after') 156
+   ('1e-8', 'F_need<=C_sum', 'rows') 226
+   ('1e-8', 'F_need>C_sum', 'meets after') 1
+   ('1e-8', 'F_need>C_sum', 'rows') 38
+   ('1e-8', 'all', 'meets after') 157
+   ('1e-8', 'all', 'meets before') 0
+   ('1e-8', 'all', 'rows') 264
+   ('1e-8', 'all', 'total_converged after') 246

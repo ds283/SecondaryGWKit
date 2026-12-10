@@ -1,0 +1,26 @@
+ 8:08  up 16 days, 21:54, 3 users, load averages: 110.32 101.65 97.49
+# levin-phase-floor 09 Part A: atol_variant_09 None, rtol_div_09 None; census units at the tree h under the variant tree, instrument_07a, instrument_07b, instrument_07c and instrument_08 True, depth_max_d None, instrument_d_atol False
+# written 2026-12-10T08:08:30Z on mps026298.phys.susx.ac.uk
+# script run_units_d.py sha256 493a79d9ab83e7bf542252e8b8458067150630bc1e1f03a4b612565869154bc9
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 HEAD 9380f808b59c565d8ba6b6e15b48180e30321bd4 (status --short: empty)
+# main checkout: /Users/ds283/Documents/Code/SecondaryGWKit HEAD 48b93a2cb64a37270febe72b3d2da678fd6af951 (status --short: empty)
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/orchestrator_check/units_base.json sha256 269d245a86adfc41a031bb7c8d996700a5c1fc465f9c910b4cab28f6b756668c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/rows.json sha256 aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417
+# variant null
+# tree h: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 at 9380f808b59c565d8ba6b6e15b48180e30321bd4
+# 3 units in 3 workers: tree-1e-7-k2_302 (1), tree-1e-7-k3_1 (1), tree-1e-8-k2_302 (1)
+tree-1e-7-k2_302: pid 59630 (1 units)
+tree-1e-7-k3_1: pid 59631 (1 units)
+tree-1e-7-k2_302: exit 0 after 66.2 s
+tree-1e-8-k2_302: pid 59668 (1 units)
+tree-1e-7-k3_1: exit 0 after 74.9 s
+tree-1e-8-k2_302: exit 0 after 84.6 s
+exit codes {tree-1e-7-k2_302: 0, tree-1e-7-k3_1: 0, tree-1e-8-k2_302: 0}
+refused: []
+bye tree-1e-7-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-7-k3_1: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+bye tree-1e-8-k2_302: ray_initialized False; foreign modules []; by root {'own tree': 103, 'python': 265, 'scripts': 10, 'no file': 41, 'venv': 1438}
+units done 3 of 3; not done []; wall 152 s
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/orchestrator_check/base/units.jsonl sha256 330492c71ee489a97ad20ad1ef74606b1a8fa012422ab2ccc61012395b8a382b
+exit 0
+2026-12-10T08:11:03Z

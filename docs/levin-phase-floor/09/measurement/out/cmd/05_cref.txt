@@ -1,0 +1,8 @@
+# 2026-12-09T20:13:01Z cref_09.py out/analysis
+rows 98; unusable 3; stop False
+  mover_R0: {'rows': 26, 'usable': 23, 'honest_1e-7': 7, 'honest_1e-8': 13, 'quad_limit_1e-7': 0, 'quad_limit_1e-8': 0, 'nearer_1e-7': 3, 'nearer_1e-8': 20, 'tie': 0}
+  mover_group: {'rows': 23, 'usable': 23, 'honest_1e-7': 0, 'honest_1e-8': 22, 'quad_limit_1e-7': 0, 'quad_limit_1e-8': 0, 'nearer_1e-7': 0, 'nearer_1e-8': 23, 'tie': 0}
+  control_R0: {'rows': 26, 'usable': 26, 'honest_1e-7': 21, 'honest_1e-8': 21, 'quad_limit_1e-7': 0, 'quad_limit_1e-8': 0, 'nearer_1e-7': 0, 'nearer_1e-8': 0, 'tie': 26}
+  control_group: {'rows': 23, 'usable': 23, 'honest_1e-7': 14, 'honest_1e-8': 14, 'quad_limit_1e-7': 0, 'quad_limit_1e-8': 0, 'nearer_1e-7': 0, 'nearer_1e-8': 0, 'tie': 23}
+2ee933aa324f4648cba09b7ef188800f6a568e2a34dad6ab97af86a0f359f67c  174624  cref_09.json
+exit 0

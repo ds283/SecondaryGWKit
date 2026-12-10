@@ -1,0 +1,439 @@
+{
+ "groups": {
+  "1e-7|F_need_gt_C_sum": {
+   "by_band": {
+    "B2": [
+     1,
+     0
+    ],
+    "B4": [
+     2,
+     0
+    ],
+    "B5": [
+     3,
+     0
+    ],
+    "B6": [
+     16,
+     0
+    ],
+    "B7": [
+     4,
+     0
+    ]
+   },
+   "dT_over_te_before": {
+    "max": 2.6866454673724265e-05,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 26,
+    "q25": 0.0,
+    "q75": 1.4071996154229542e-07
+   },
+   "dT_over_te_before_gt_1": 0,
+   "fail": 26,
+   "fail_atol_share_gt_half": 22,
+   "fail_not_converged_after": 0,
+   "fail_nq_share_gt_half": 21,
+   "fail_quad_message_after": 0,
+   "fail_te_unchanged": 19,
+   "meets_after": 0,
+   "n": 26,
+   "te_after_over_rtolT_fail": {
+    "max": 24259.86494071299,
+    "median": 60.86961343512465,
+    "min": 1.2179286788143493,
+    "n": 26,
+    "q25": 9.685821490493703,
+    "q75": 1166.6976562360978
+   },
+   "te_ratio_times_C_sum_fail": {
+    "max": 69.81863229902706,
+    "median": 3.321046809811938,
+    "min": 1.2028549836071314,
+    "n": 26,
+    "q25": 2.4545217255095393,
+    "q75": 4.842770322190685
+   },
+   "te_ratio_times_C_sum_ok": null
+  },
+  "1e-7|F_need_le_C_sum": {
+   "by_band": {
+    "B1": [
+     64,
+     47
+    ],
+    "B2": [
+     68,
+     56
+    ],
+    "B3": [
+     55,
+     42
+    ],
+    "B4": [
+     100,
+     71
+    ],
+    "B5": [
+     69,
+     41
+    ],
+    "B6": [
+     18,
+     6
+    ]
+   },
+   "dT_over_te_before": {
+    "max": 1.8871528469137644,
+    "median": 4.560952648322605e-05,
+    "min": 0.0,
+    "n": 374,
+    "q25": 1.7177951089229205e-05,
+    "q75": 8.308982540230139e-05
+   },
+   "dT_over_te_before_gt_1": 4,
+   "fail": 111,
+   "fail_atol_share_gt_half": 4,
+   "fail_not_converged_after": 0,
+   "fail_nq_share_gt_half": 6,
+   "fail_quad_message_after": 1,
+   "fail_te_unchanged": 3,
+   "meets_after": 263,
+   "n": 374,
+   "te_after_over_rtolT_fail": {
+    "max": 63.899610042417706,
+    "median": 2.2502365297242988,
+    "min": 1.0129218448719646,
+    "n": 111,
+    "q25": 1.4724484667230529,
+    "q75": 5.0315165323957745
+   },
+   "te_ratio_times_C_sum_fail": {
+    "max": 103.9375629340118,
+    "median": 2.9991930647732503,
+    "min": 1.2789813407224235,
+    "n": 111,
+    "q25": 1.9234720390769873,
+    "q75": 6.739706909792237
+   },
+   "te_ratio_times_C_sum_ok": {
+    "max": 4.570729617308312,
+    "median": 1.1546525744054361,
+    "min": 0.7075110258697632,
+    "n": 263,
+    "q25": 1.0596139405301395,
+    "q75": 1.3235793653715764
+   }
+  },
+  "1e-8|F_need_gt_C_sum": {
+   "by_band": {
+    "B4": [
+     1,
+     0
+    ],
+    "B5": [
+     8,
+     0
+    ],
+    "B6": [
+     25,
+     1
+    ],
+    "B7": [
+     4,
+     0
+    ]
+   },
+   "dT_over_te_before": {
+    "max": 0.015902086382689275,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 38,
+    "q25": 0.0,
+    "q75": 4.602381255773277e-06
+   },
+   "dT_over_te_before_gt_1": 0,
+   "fail": 37,
+   "fail_atol_share_gt_half": 35,
+   "fail_not_converged_after": 0,
+   "fail_nq_share_gt_half": 30,
+   "fail_quad_message_after": 0,
+   "fail_te_unchanged": 28,
+   "meets_after": 1,
+   "n": 38,
+   "te_after_over_rtolT_fail": {
+    "max": 242598.64940712988,
+    "median": 144.42022271780144,
+    "min": 1.1728026539296326,
+    "n": 37,
+    "q25": 19.06424472172604,
+    "q75": 897.9743417422433
+   },
+   "te_ratio_times_C_sum_fail": {
+    "max": 69.81863229902706,
+    "median": 3.7319114702553198,
+    "min": 1.1590149005248818,
+    "n": 37,
+    "q25": 2.519976101161766,
+    "q75": 6.576040875308193
+   },
+   "te_ratio_times_C_sum_ok": {
+    "max": 0.2787096627271639,
+    "median": 0.2787096627271639,
+    "min": 0.2787096627271639,
+    "n": 1,
+    "q25": 0.2787096627271639,
+    "q75": 0.2787096627271639
+   }
+  },
+  "1e-8|F_need_le_C_sum": {
+   "by_band": {
+    "B1": [
+     44,
+     22
+    ],
+    "B2": [
+     48,
+     32
+    ],
+    "B3": [
+     34,
+     26
+    ],
+    "B4": [
+     55,
+     45
+    ],
+    "B5": [
+     41,
+     30
+    ],
+    "B6": [
+     4,
+     1
+    ]
+   },
+   "dT_over_te_before": {
+    "max": 36.36317792764971,
+    "median": 3.122382963160622e-05,
+    "min": 9.335437868423986e-08,
+    "n": 226,
+    "q25": 1.4063787526914484e-05,
+    "q75": 7.765581542912117e-05
+   },
+   "dT_over_te_before_gt_1": 1,
+   "fail": 70,
+   "fail_atol_share_gt_half": 0,
+   "fail_not_converged_after": 2,
+   "fail_nq_share_gt_half": 2,
+   "fail_quad_message_after": 2,
+   "fail_te_unchanged": 0,
+   "meets_after": 156,
+   "n": 226,
+   "te_after_over_rtolT_fail": {
+    "max": 448.8335033540634,
+    "median": 1.2600084330740204,
+    "min": 1.003185660822242,
+    "n": 70,
+    "q25": 1.078443581705619,
+    "q75": 1.7199650723924056
+   },
+   "te_ratio_times_C_sum_fail": {
+    "max": 552.5691042182652,
+    "median": 1.421076261077057,
+    "min": 1.0643299114785563,
+    "n": 70,
+    "q25": 1.2379930310446778,
+    "q75": 2.135675307400853
+   },
+   "te_ratio_times_C_sum_ok": {
+    "max": 1.7635791980165612,
+    "median": 1.084443362767372,
+    "min": 0.7339543725990845,
+    "n": 156,
+    "q25": 1.0061793223979143,
+    "q75": 1.1355593994803967
+   }
+  }
+ },
+ "header": {
+  "QuadSourceIntegral_sha256": "fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361",
+  "git_head": "9380f808b59c565d8ba6b6e15b48180e30321bd4",
+  "git_status_short": "",
+  "host": "mps026298.phys.susx.ac.uk",
+  "inputs": {
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/analysis/remedy_09.json": "ec063e02d578cc516920b5908c587d6344edd4514d170621ed0a63f6defa9a10",
+   "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/runs/a-run-base/units.jsonl": "59a20094a9dc61ed85696229391143ed41a82cc1011b3e64c06ac019d9ec9c7d"
+  },
+  "levin_quadrature_sha256": "b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/remedy_detail_09.py",
+  "script_sha256": "0f10ed9f0ea7c77962c6185c8260c32203125dc9a264818e98c0022f5d0241a6",
+  "simple_quadrature_sha256": "8ef4b5a9e22007e12195d17fa2d635d15d512ab2a1d53c40e814fc5239ba6fa9",
+  "title": "levin-phase-floor 09 Part A: the remedy's failing and non-converged rows",
+  "utc": "2026-12-10T07:29:03+00:00"
+ },
+ "not_converged_after": [
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B4",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-7-0-33995"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B1",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-7-0-14312"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B5",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-33858"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B5",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-33814"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B5",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-1-10990"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B4",
+   "calls_not_converged_after": 3,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-12600"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B4",
+   "calls_not_converged_after": 3,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-34040"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B4",
+   "calls_not_converged_after": 3,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-33950"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B4",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-12676"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B4",
+   "calls_not_converged_after": 4,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-12723"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B4",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-12780"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B3",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-12933"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B3",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-1881"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B2",
+   "calls_not_converged_after": 4,
+   "meets_after": false,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-1885"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B2",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-2009"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B2",
+   "calls_not_converged_after": 3,
+   "meets_after": false,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-2056"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B1",
+   "calls_not_converged_after": 2,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-38940"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B1",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-38454"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B1",
+   "calls_not_converged_after": 3,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-0-38460"
+  },
+  {
+   "F_need_gt_C_sum": false,
+   "band": "B3",
+   "calls_not_converged_after": 1,
+   "meets_after": true,
+   "total_converged_before": true,
+   "unit": "h-1e-8-3-34298"
+  }
+ ]
+}

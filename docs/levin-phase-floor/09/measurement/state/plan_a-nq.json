@@ -1,0 +1,33 @@
+{
+ "label": "a-nq",
+ "header": [
+  "{\"title\": \"levin-phase-floor 09 Part A: the plan of a-nq\", \"script\": \"/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/plan_09.py\", \"script_sha256\": \"d2fb742eb5045293f391aa100b4916ee654c9fc6f8762e3bbe62426bfb0868d3\", \"inputs\": {\"/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/units_nq_09.json\": \"9178313a6a2dfb6645e044dc1bf4251e8658acfbba280f48205febee54257cca\"}, \"git_head\": \"9380f808b59c565d8ba6b6e15b48180e30321bd4\", \"git_status_short\": \"\", \"levin_quadrature_sha256\": \"b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284\", \"QuadSourceIntegral_sha256\": \"fb6a9a4d866967839fde89aeea2d03a73ee59d50f14f54b488e43e5a36ecb361\", \"simple_quadrature_sha256\": \"8ef4b5a9e22007e12195d17fa2d635d15d512ab2a1d53c40e814fc5239ba6fa9\", \"utc\": \"2026-12-09T20:05:11+00:00\", \"host\": \"mps026298.phys.susx.ac.uk\"}"
+ ],
+ "backstop_s": 7200.0,
+ "backstop_divisor": 1,
+ "check_after_s": 1800.0,
+ "stages": [
+  {
+   "name": "nq",
+   "max_parallel": 1,
+   "stop_on_fail": true,
+   "jobs": [
+    {
+     "name": "nq_replay_09",
+     "pythonpath": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80",
+     "projected_s": 1200.0,
+     "argv": [
+      "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+      "-B",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/nq_replay_09.py",
+      "drive",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/state/units_nq_09.json",
+      "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/runs/a-nq",
+      "--workers",
+      "5"
+     ]
+    }
+   ]
+  }
+ ]
+}

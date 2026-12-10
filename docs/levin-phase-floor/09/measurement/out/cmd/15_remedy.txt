@@ -1,0 +1,12 @@
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80
+# PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/scripts/remedy_09.py /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/measurement/out/analysis
+# start 2026-12-10T07:28:05Z
+1e-7|F_need_gt_C_sum {'done_after': 26, 'meets_after': 0, 'meets_before': 0, 'n': 26, 'total_converged_after': 26, 'wall_after': 286.8501207069494, 'wall_before': 278.5878891234752}
+1e-7|F_need_le_C_sum {'done_after': 374, 'meets_after': 263, 'meets_before': 0, 'n': 374, 'total_converged_after': 372, 'wall_after': 18587.246727573453, 'wall_before': 16116.374884249177}
+1e-7|all {'done_after': 400, 'meets_after': 263, 'meets_before': 0, 'n': 400, 'total_converged_after': 398, 'wall_after': 18874.096848280402, 'wall_before': 16394.962773372652}
+1e-8|F_need_gt_C_sum {'done_after': 38, 'meets_after': 1, 'meets_before': 0, 'n': 38, 'total_converged_after': 38, 'wall_after': 365.575395955937, 'wall_before': 319.17783891782165}
+1e-8|F_need_le_C_sum {'done_after': 226, 'meets_after': 156, 'meets_before': 0, 'n': 226, 'total_converged_after': 208, 'wall_after': 12912.085692455294, 'wall_before': 10409.731633715564}
+1e-8|all {'done_after': 264, 'meets_after': 157, 'meets_before': 0, 'n': 264, 'total_converged_after': 246, 'wall_after': 13277.66108841123, 'wall_before': 10728.909472633386}
+ec063e02d578cc516920b5908c587d6344edd4514d170621ed0a63f6defa9a10  599121  remedy_09.json
+# exit 0
+# end 2026-12-10T07:28:16Z
