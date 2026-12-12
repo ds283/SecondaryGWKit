@@ -233,3 +233,60 @@ The user accepted the recommendation as given (*"Yes, I accept all those recomme
   review's "the board and `docs/OPEN_ISSUES.md` move in the same commit" reads, for Part B, as its own row and
   nothing in §3/§4.
 - **Part C** is §8.3: R35 against R34 with P1–P5, no census, by a further addendum written after Part B's push.
+
+## Addendum: Part C's dispatch, 2026-12-12
+
+*Written at Part B's landing, on the user's word: "Yes, push it and dispatch Part C".*
+
+**Part B** is the code commit **`5573c5e8`**, whose parent is `0f4f04df`. The orchestrator reviewed it under §B and
+the G4 addendum's checks, and all passed:
+- the diff stays in §8.2's files;
+- the code does what §8.2 says;
+- the 76 new and touched tests pass at the commit;
+- breakage (i) was re-applied: 7 failures, then the file was restored;
+- the stand-in comparison is EQUAL on 30,716 paths, and its two runs' file blobs equal `0f4f04df`'s and
+  `5573c5e8`'s.
+
+Pushed on the user's word: *"Yes, push it and dispatch Part C."* The user asked whether other sessions were still
+running on the Mac Studio. On 2026-12-12 at 20:21 local time, the checks there found:
+- load 2.5;
+- no process above 20 % CPU, and no other project's Python or Ray;
+- the Claude session processes all idle;
+- the lock free and no Ray process of `/tmp/ray-sgk`;
+- the registry showing nothing running.
+
+**The tree.** Part C runs at **this addendum's commit**, in the worktree `SecondaryGWKit-lpf09-<its short SHA>` on the
+Mac Studio. Its code is `5573c5e8`'s. The Part A worktree `SecondaryGWKit-lpf09-9380f80` stays until the user says to
+remove it.
+
+**What the Mac Studio session does,** as prompt §4, §8.3 and §8.5, with 08's rehearsal as its model
+(`docs/levin-phase-floor/08/rehearsal/`: `log.md`, `scripts/launch_r34.py`, `s0prime.py`,
+`classify_non_qsi.py`, `tabulate_qsi_r33_r34.py`, `run_readers_worktree.sh`):
+1. **The gate, read-only:**
+   - S0′ in §8.5's AST form;
+   - R34's store `var/datastores/levin-phase-floor-08-r34*` against its fingerprint `1b332ffa…`;
+   - no `var/levin-phase-floor-09/rehearsal/` and no `var/datastores/levin-phase-floor-09-*` yet;
+   - the registry, the lock and the load.
+2. **The lock:** `acquire`, purpose "levin-phase-floor 09 Part C: R35 against R34". Each lock command is a shell
+   command of its own, with output by `>>`.
+3. **R35:** R34's command line with only the names changed (slug `r35-09`, `--prompt 09`, `--job-name
+   levin-phase-floor-09`, the store's name), registered and detached. Then `set-pid` with the driver's pid, and one
+   check that it started. It waits by one background `kill -0` loop, without polling, about an hour (R34 took 55
+   min).
+4. **The comparison:** `tools/store_value_diff.py` and 08's classification, adapted where marked "prompt 09". P1–P5
+   with §8.5's P3 and P4. R35's `numeric_quad_converged` and `total_within_request` False counts are tabulated by
+   response band.
+5. **The readers** on R35, as 08 ran them. Then `release`, once no Ray process of `/tmp/ray-sgk` is left.
+6. **Records** under `var/levin-phase-floor-09/rehearsal/`:
+   - `log.md` in README §5.1's form, every deviation classified;
+   - `verification.md`, `issues.md`, `out/`, `scripts/` (each script derived from 08's with its diff in `out/`);
+   - `KEPT_ON_MAC_STUDIO.txt`.
+
+   It commits nothing, writes nothing in the worktree, and touches no store but R35's. It reports to the laptop
+   session: pass or stop on the first line, then P1–P5 with numbers.
+
+**Stops:** §6's Part C conditions and §8.3's, with §8.5's forms; a lock held; R35 failing to finish.
+
+**After it reports:** a review subagent on the laptop re-checks P2–P5 over `ssh` from the stores, read-only. The
+copy-back is checked by SHA-256 against a list made on the Mac Studio. One records commit then closes the three
+ruled issues (§8.4), with `docs/OPEN_ISSUES.md`, and is pushed on the user's word.

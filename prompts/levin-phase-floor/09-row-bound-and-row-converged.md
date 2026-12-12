@@ -424,3 +424,36 @@ boundary.
 - `[08D-atol-share-is-formed-in-unscaled-units]`, the bound stated;
 - `[08D-total-converged-does-not-speak-for-numeric-quad]`, the column landed;
 - `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`, the row test landed.
+
+### 8.5 At Part C's dispatch, 2026-12-12: S0′ and P3–P4 made exact
+
+Written by the orchestrator when Part C was dispatched, on the user's word: *"Yes, push it and dispatch Part C."* It
+changes no prediction's conclusion. It says how three of them are checked, where §8.3's wording could not be
+checked as it stands.
+
+- **S0′.** R34 was built at `2fe8c438`, whose code is `51ed6f69`'s. Part B's parent is `0f4f04df`.
+  - `git diff --stat 2fe8c438 0f4f04df -- . ':!docs' ':!prompts'` lists `AdaptiveLevin/levin_quadrature.py`,
+    `ComputeTargets/QuadSourceIntegral.py`, `ComputeTargets/phase_groups.py`,
+    `ComputeTargets/tests/test_phase_groups.py` and `CLAUDE.md`. These are 08a–08c's text changes.
+  - **So S0′ is the AST form of that diff.** With docstrings removed:
+    - three of the four Python files are equal;
+    - `levin_quadrature.py` is equal once string constants are masked, and the strings that differ are arguments
+      of `ValueError` and `_logger.warning` calls only.
+
+    The orchestrator checked this on the laptop. Part C re-checks it and records it.
+- **P3, the volatile kinds.** "Bit-identical" excludes the four volatile kinds that 08's rehearsal classified: timing,
+  the job-name label, `rho_reuse` and `parents_digest`. Inside `QuadSourceIntegral` that includes the timing
+  entries in a row's metadata. Every other column and metadata entry R34 has is bit-identical in R35.
+- **P4, `A_row`.** The stored values cannot rebuild a row's shares, because the sub-intervals' log-widths are not
+  stored. Part B's observation 1 found this. So P4 is checked in three parts:
+  - **(a)** `total_within_request` equals `total_abserr <= max(rtol * |total|, metadata["A_row"])`. This is
+    evaluated in exact rational arithmetic from R35's stored `total`, `total_abserr`, the row's `rtol` and the stored
+    `A_row`. It must agree on every row.
+  - **(b)** `numeric_quad_converged` equals the AND of `quad_message is None` over the row's
+    `metadata["numeric_quad"]["subintervals"]`, and is True with none. It must agree on every row.
+  - **(c)** `metadata["A_row"]` lies within a few ulps of $(1+z_{\rm response})\times$`DEFAULT_QUADRATURE_ATOL`,
+    because the shares sum to `atol` up to rounding. Each row's distance in ulps is tabulated. A row more than 16
+    ulps away is listed, and explained or reported.
+- **S1–S4 are not re-scored.** P3's bit-identity with R34 carries R34's verdicts.
+- **The readers** run on R35 as they ran on R34. They exit 0 and leave the store unchanged, because R35's schema
+  has two new columns.
