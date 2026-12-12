@@ -1,0 +1,210 @@
+{
+ "header": [
+  "# script /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/scripts/qsi_p3_p4_r34_r35.py sha256 76ed94f0a84a04b776c7f3319c9b6e441d1fe5a934b1951dda5d338887f03b3e",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0000.sqlite sha256 7ae326bd055963766a95ab78d8fa52ddae6dd731c9705e03a05b5a7873f5c6d6",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0001.sqlite sha256 287bbadd0f654c47657d46d88d199b05058039146e8c5957d3c9a97452b6ae8b",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0002.sqlite sha256 fd715515d986adde6a45d1d13671426f031b5ba73d1e8a5c66064725c0a61513",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0003.sqlite sha256 816532d2338c03a549c0f853c2ad4f6f554ec9c697503a47fb722d7e6d92aeea",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite sha256 2ea1c439a0c6e436596fcf25c47926a243c6afa261c02dbff389a7ad7d04e475",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35-shard0000.sqlite sha256 2031c11f4c071ec7f1e42ebe58bc9a08cfc12f3d017d2b376e962089c5b1ef4b",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35-shard0001.sqlite sha256 0162e1c90c9a033995fbc73012dace4f9554a6a0a87113c5871282d1eb6ed7f0",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35-shard0002.sqlite sha256 ab36d7e2820f3bee784b09f3b1935e204b03aa0caf8ca5efb60728726357711c",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35-shard0003.sqlite sha256 fbe64a06c0d216c6db3d6c4417449255539cc2773b5bc8b427c2a46213b403dd",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35.sqlite sha256 8e811dad2b43a9fdc7391dbacad7f1f293d98d3e0dc0bcda5a61c1c485edc229",
+  "# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/out/store_value_diff_r34_r35.json sha256 86c65052bcce889d25e662c7cdf7e081ead1b7facf4c3e685328b06fd9705c4b",
+  "# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a",
+  "# tree /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a HEAD 9ac989aeda4b5c8a828d21896ce409a8fc6a4c99 status --short --ignored ''",
+  "# run levin-phase-floor-08-r34-08-20261202T103054: state done exit 0 fingerprint 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7 taken at 2fe8c438e754b73642c482762c6b0c369f0c2a59",
+  "# run levin-phase-floor-09-r35-09-20261212T204046: state done exit 0 fingerprint 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7 taken at 9ac989aeda4b5c8a828d21896ce409a8fc6a4c99",
+  "# this script imports no tree code; it reads the stores with sqlite3 mode=ro and the tool's JSON"
+ ],
+ "rows_a": 864,
+ "rows_b": 864,
+ "columns_only_in_b": [
+  "numeric_quad_converged",
+  "total_within_request"
+ ],
+ "columns_only_in_a": [],
+ "columns_new_as_predicted": true,
+ "common_columns_in_same_order": true,
+ "key_sets_equal": true,
+ "tool": {
+  "identical": 0,
+  "differ": 864,
+  "only_in_a": 0,
+  "only_in_b": 0,
+  "unmatched": 0,
+  "columns_only_in_a": [],
+  "columns_only_in_b": [
+   "numeric_quad_converged",
+   "total_within_request"
+  ],
+  "columns_differing": {
+   "WKB_Levin_elapsed": 573,
+   "analytic_compute_time": 864,
+   "compute_time": 864,
+   "label": 864,
+   "metadata": 864,
+   "numeric_quad_compute_time": 394,
+   "numeric_quad_max_RHS_time": 393,
+   "numeric_quad_mean_RHS_time": 396,
+   "numeric_quad_min_RHS_time": 375
+  },
+  "unresolvable_columns": [],
+  "value_tables": {},
+  "metadata_json_keys": {
+   "A_row": 864,
+   "WKB_Levin.subintervals[0].groups[0].elapsed": 573,
+   "WKB_Levin.subintervals[0].groups[1].elapsed": 26,
+   "WKB_Levin.subintervals[1].groups[0].elapsed": 546,
+   "WKB_Levin.subintervals[1].groups[1].elapsed": 546,
+   "WKB_Levin.subintervals[1].groups[2].elapsed": 355,
+   "WKB_Levin.subintervals[1].groups[3].elapsed": 355,
+   "WKB_Levin.subintervals[2].groups[0].elapsed": 176,
+   "WKB_Levin.subintervals[2].groups[1].elapsed": 176,
+   "WKB_Levin.subintervals[2].groups[2].elapsed": 176,
+   "WKB_Levin.subintervals[2].groups[3].elapsed": 176,
+   "analytic.0pt5.Levin.J1_data.elapsed": 659,
+   "analytic.0pt5.Levin.J2_data.elapsed": 659,
+   "analytic.0pt5.Levin.J3_data.elapsed": 659,
+   "analytic.0pt5.Levin.J4_data.elapsed": 659,
+   "analytic.0pt5.Levin.Y1_data.elapsed": 659,
+   "analytic.0pt5.Levin.Y2_data.elapsed": 659,
+   "analytic.0pt5.Levin.Y3_data.elapsed": 659,
+   "analytic.0pt5.Levin.Y4_data.elapsed": 659,
+   "analytic.0pt5.compute_time": 864,
+   "analytic.2pt5.Levin.J1_data.elapsed": 600,
+   "analytic.2pt5.Levin.J2_data.elapsed": 600,
+   "analytic.2pt5.Levin.J3_data.elapsed": 600,
+   "analytic.2pt5.Levin.J4_data.elapsed": 600,
+   "analytic.2pt5.Levin.Y1_data.elapsed": 600,
+   "analytic.2pt5.Levin.Y2_data.elapsed": 600,
+   "analytic.2pt5.Levin.Y3_data.elapsed": 600,
+   "analytic.2pt5.Levin.Y4_data.elapsed": 600,
+   "analytic.2pt5.compute_time": 864,
+   "numeric_quad.subintervals[0].quad_message": 396
+  },
+  "columns_differing_not_timing_or_label": [],
+  "json_keys_differing_not_timing_or_new": [],
+  "columns_only_in_b_are_the_two_new": true
+ },
+ "P3": {
+  "tolerance_mismatches": 0,
+  "rows_with_a_timing_difference": 864,
+  "rows_with_a_label_difference": 864,
+  "rows_differing_in_volatile_kinds_only": 864,
+  "rows_with_no_difference_at_all": 0,
+  "identity_column_differences": {
+   "col:atol_serial": 864,
+   "col:data_serial": 828,
+   "col:rtol_serial": 864,
+   "col:serial": 862,
+   "col:timestamp": 864
+  },
+  "unexpected_differences": 0,
+  "unexpected_first": [],
+  "new_field_problems": 0,
+  "new_field_problems_first": [],
+  "holds": true
+ },
+ "P4": {
+  "a": {
+   "rows": 864,
+   "disagreements": 0,
+   "list": [],
+   "decided_by": {
+    "rtol*|total|": 722,
+    "A_row": 142
+   },
+   "signed_ulp_margin_of_te_to_float_bound_quantiles": {
+    "n": 864,
+    "min": -31491756307562212,
+    "median": 1115124478890901,
+    "p90": 52642360914357147,
+    "p99": 91072403384220223,
+    "max": 106609256206964845
+   },
+   "rows_within_16_ulps_of_boundary": 0,
+   "stored_total_equals_numeric_quad_plus_WKB_Levin": 864,
+   "total_sum_mismatches": []
+  },
+  "b": {
+   "rows": 864,
+   "disagreements": 0,
+   "list": []
+  },
+  "c": {
+   "rows": 864,
+   "ulps_from_float_product_distribution": {
+    "0": 647,
+    "1": 202,
+    "2": 15
+   },
+   "ulps_from_exact_product_quantiles": {
+    "n": 864,
+    "min": 0.0038187302089324193,
+    "median": 0.33248019270847684,
+    "p90": 1.1207587266486394,
+    "p99": 1.51416992809025,
+    "max": 1.5967384913188885
+   },
+   "rows_more_than_16_ulps": 0,
+   "far": [],
+   "A_row_zero": []
+  },
+  "holds_a": true,
+  "holds_b": true,
+  "c_all_within_16_ulps": true
+ },
+ "P5": {
+  "total_converged_true_r34": 864,
+  "total_converged_true_r35": 864,
+  "rows": 864,
+  "holds": true
+ },
+ "bands": {
+  "B1": {},
+  "B2": {
+   "rows": 54,
+   "numeric_quad_converged_false": 0,
+   "total_within_request_false": 30,
+   "total_converged_false": 0,
+   "has_numeric_quad": 0
+  },
+  "B3": {
+   "rows": 144,
+   "numeric_quad_converged_false": 0,
+   "total_within_request_false": 75,
+   "total_converged_false": 0,
+   "has_numeric_quad": 0
+  },
+  "B4": {
+   "rows": 225,
+   "numeric_quad_converged_false": 0,
+   "total_within_request_false": 125,
+   "total_converged_false": 0,
+   "has_numeric_quad": 0
+  },
+  "B5": {
+   "rows": 153,
+   "numeric_quad_converged_false": 0,
+   "total_within_request_false": 75,
+   "total_converged_false": 0,
+   "has_numeric_quad": 108
+  },
+  "B6": {
+   "rows": 162,
+   "numeric_quad_converged_false": 0,
+   "total_within_request_false": 5,
+   "total_converged_false": 0,
+   "has_numeric_quad": 162
+  },
+  "B7": {
+   "rows": 126,
+   "numeric_quad_converged_false": 0,
+   "total_within_request_false": 0,
+   "total_converged_false": 0,
+   "has_numeric_quad": 126
+  }
+ }
+}

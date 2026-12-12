@@ -1,0 +1,10 @@
+8e811dad2b43a9fdc7391dbacad7f1f293d98d3e0dc0bcda5a61c1c485edc229  var/datastores/levin-phase-floor-09-r35.sqlite
+2031c11f4c071ec7f1e42ebe58bc9a08cfc12f3d017d2b376e962089c5b1ef4b  var/datastores/levin-phase-floor-09-r35-shard0000.sqlite
+0162e1c90c9a033995fbc73012dace4f9554a6a0a87113c5871282d1eb6ed7f0  var/datastores/levin-phase-floor-09-r35-shard0001.sqlite
+ab36d7e2820f3bee784b09f3b1935e204b03aa0caf8ca5efb60728726357711c  var/datastores/levin-phase-floor-09-r35-shard0002.sqlite
+fbe64a06c0d216c6db3d6c4417449255539cc2773b5bc8b427c2a46213b403dd  var/datastores/levin-phase-floor-09-r35-shard0003.sqlite
+-rw-r--r--  1 ds283 staff  26198016 Dec 12 21:34 levin-phase-floor-09-r35-shard0000.sqlite
+-rw-r--r--  1 ds283 staff  26533888 Dec 12 21:34 levin-phase-floor-09-r35-shard0001.sqlite
+-rw-r--r--  1 ds283 staff   1077248 Dec 12 20:40 levin-phase-floor-09-r35-shard0002.sqlite
+-rw-r--r--  1 ds283 staff  25792512 Dec 12 21:34 levin-phase-floor-09-r35-shard0003.sqlite
+-rw-r--r--  1 ds283 staff     36864 Dec 12 20:40 levin-phase-floor-09-r35.sqlite

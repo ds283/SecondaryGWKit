@@ -1,0 +1,11 @@
+# cwd /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a; PYTHONPATH=/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80 (Part A's worktree, HEAD 9380f808b59c565d8ba6b6e15b48180e30321bd4, whose code outside docs/prompts equals 0f4f04df's but for CLAUDE.md); python -B -P (no cwd on sys.path); no --write
+# config.fingerprint from /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/config/fingerprint.py
+# factory from /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9380f80/ObjectFactories/QuadSourceIntegral.py
+real 1.61
+user 1.08
+sys 0.38
+!! Cannot read sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite": shard #0 "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0000.sqlite" differs from the tables this code declares (its table "QuadSourceIntegral" lacks the column(s) "numeric_quad_converged", "total_within_request"), so nothing was read
+real 1.96
+user 1.18
+sys 1.01
+exit 1

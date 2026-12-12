@@ -290,3 +290,10 @@ remove it.
 **After it reports:** a review subagent on the laptop re-checks P2–P5 over `ssh` from the stores, read-only. The
 copy-back is checked by SHA-256 against a list made on the Mac Studio. One records commit then closes the three
 ruled issues (§8.4), with `docs/OPEN_ISSUES.md`, and is pushed on the user's word.
+
+## Addendum: after Part C, 2026-12-12
+
+The Part C session reported PASS on S0′ and P1–P5. A laptop review subagent re-checked P2–P5 from the stores with its
+own readers and agreed on every figure (`docs/levin-phase-floor/09/rehearsal_review/`). The copy-back was checked by
+SHA-256 against the Mac Studio's list. The records commit closes the three ruled issues (§8.4). 09 is complete. Next
+for the campaign: the triage of the board's open issues.

@@ -1,0 +1,301 @@
+{
+ "header": {
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/scripts/s0prime.py",
+  "script_sha256": "9180f92707479c47a02a49176e0fd68bbab3cd2953bedfd4ab9f5ce334718ae5",
+  "host": "mps026298.phys.susx.ac.uk",
+  "tree": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a",
+  "tree_head": "9ac989aeda4b5c8a828d21896ce409a8fc6a4c99",
+  "utc": "2026-12-12T20:39:58Z"
+ },
+ "code_commit": "5573c5e87bbd6ad9be048d552e2897358e86d305",
+ "code_commit_parent": "0f4f04df32ed0c62cd3513bd6ad86eb75fe354ee",
+ "parent_is_expected": true,
+ "s0prime_command": "git diff --stat 2fe8c438 0f4f04df -- . ':!docs' ':!prompts'",
+ "s0prime_stat": " AdaptiveLevin/levin_quadrature.py         | 108 ++++++++++++++++++++----------\n CLAUDE.md                                 |  12 +++-\n ComputeTargets/QuadSourceIntegral.py      |  88 +++++++++++++++++++++---\n ComputeTargets/phase_groups.py            |  25 +++----\n ComputeTargets/tests/test_phase_groups.py |   3 +-\n 5 files changed, 173 insertions(+), 63 deletions(-)\n",
+ "s0prime": {
+  "files": [
+   "AdaptiveLevin/levin_quadrature.py",
+   "CLAUDE.md",
+   "ComputeTargets/QuadSourceIntegral.py",
+   "ComputeTargets/phase_groups.py",
+   "ComputeTargets/tests/test_phase_groups.py"
+  ],
+  "files_as_section_8_5_lists": true,
+  "files_the_build_imports": [
+   "AdaptiveLevin/levin_quadrature.py",
+   "ComputeTargets/QuadSourceIntegral.py",
+   "ComputeTargets/phase_groups.py",
+   "ComputeTargets/tests/test_phase_groups.py"
+  ],
+  "ast": {
+   "ComputeTargets/QuadSourceIntegral.py": {
+    "equal_without_docstrings": true
+   },
+   "ComputeTargets/phase_groups.py": {
+    "equal_without_docstrings": true
+   },
+   "ComputeTargets/tests/test_phase_groups.py": {
+    "equal_without_docstrings": true
+   },
+   "AdaptiveLevin/levin_quadrature.py": {
+    "equal_without_docstrings": false,
+    "equal_with_strings_masked": true,
+    "differing_strings": 18,
+    "differing_strings_by_innermost_call": {
+     "ValueError": 7,
+     "_logger.warning": 11
+    },
+    "every_differing_string_in_ValueError_or__logger_warning": true,
+    "strings": [
+     {
+      "line_a": 2821,
+      "line_b": 2841,
+      "a": "!! WARNING (adaptive_levin_subregion, %s): sampled phase der",
+      "b": "!! WARNING (adaptive_levin_subregion, %s): sampled phase der",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 2826,
+      "line_b": 2846,
+      "a": "sampled phase derivative theta' contains non-numeric values ",
+      "b": "sampled phase derivative theta' contains non-numeric values ",
+      "calls": [
+       "ValueError"
+      ],
+      "innermost_call": "ValueError",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 2870,
+      "line_b": 2890,
+      "a": "!! WARNING (adaptive_levin_subregion, %s): sampled phase the",
+      "b": "!! WARNING (adaptive_levin_subregion, %s): sampled phase the",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 2875,
+      "line_b": 2895,
+      "a": "sampled phase theta contains non-numeric values (np.nan, np.",
+      "b": "sampled phase theta contains non-numeric values (np.nan, np.",
+      "calls": [
+       "ValueError"
+      ],
+      "innermost_call": "ValueError",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3235,
+      "line_b": 3255,
+      "a": "!! WARNING (adaptive_levin_subregion, %s): sampled amplitude",
+      "b": "!! WARNING (adaptive_levin_subregion, %s): sampled amplitude",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3240,
+      "line_b": 3260,
+      "a": "sampled amplitude f contains non-numeric values (np.nan, np.",
+      "b": "sampled amplitude f contains non-numeric values (np.nan, np.",
+      "calls": [
+       "ValueError"
+      ],
+      "innermost_call": "ValueError",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3269,
+      "line_b": 3289,
+      "a": "!! WARNING (adaptive_levin_subregion, %s): Levin super-opera",
+      "b": "!! WARNING (adaptive_levin_subregion, %s): Levin super-opera",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3275,
+      "line_b": 3295,
+      "a": "Levin super-operator contains non-numeric values (np.nan, np",
+      "b": "Levin super-operator contains non-numeric values (np.nan, np",
+      "calls": [
+       "ValueError"
+      ],
+      "innermost_call": "ValueError",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3395,
+      "line_b": 3415,
+      "a": "!! WARNING (adaptive_levin_subregion, %s): solved Levin anti",
+      "b": "!! WARNING (adaptive_levin_subregion, %s): solved Levin anti",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3400,
+      "line_b": 3420,
+      "a": "solved Levin antiderivative p contains non-numeric values (n",
+      "b": "solved Levin antiderivative p contains non-numeric values (n",
+      "calls": [
+       "ValueError"
+      ],
+      "innermost_call": "ValueError",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3707,
+      "line_b": 3727,
+      "a": "!! WARNING (adaptive_levin_subregion, %s): sampled amplitude",
+      "b": "!! WARNING (adaptive_levin_subregion, %s): sampled amplitude",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3712,
+      "line_b": 3732,
+      "a": "sampled amplitude f contains non-numeric values (np.nan, np.",
+      "b": "sampled amplitude f contains non-numeric values (np.nan, np.",
+      "calls": [
+       "ValueError"
+      ],
+      "innermost_call": "ValueError",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3718,
+      "line_b": 3738,
+      "a": "!! WARNING (adaptive_levin_subregion, %s): sampled phase der",
+      "b": "!! WARNING (adaptive_levin_subregion, %s): sampled phase der",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 3723,
+      "line_b": 3743,
+      "a": "sampled phase derivative theta' contains non-numeric values ",
+      "b": "sampled phase derivative theta' contains non-numeric values ",
+      "calls": [
+       "ValueError"
+      ],
+      "innermost_call": "ValueError",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 6164,
+      "line_b": 6186,
+      "a": "!! WARNING (adaptive_levin, %s): the aggregate error estimat",
+      "b": "!! WARNING (adaptive_levin, %s): the call is not converged |",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 6183,
+      "line_b": 6206,
+      "a": "   -- no leaf of the partition could be refined further: of ",
+      "b": "   -- of %d leaves returned, %d are at depth_max (%d of them",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 6215,
+      "line_b": 6242,
+      "a": "!! WARNING (adaptive_levin, %s): bisection reached the maxim",
+      "b": "!! WARNING (adaptive_levin, %s): bisection reached the maxim",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     },
+     {
+      "line_a": 6227,
+      "line_b": 6254,
+      "a": "   -- consider relaxing atol/rtol, or check that the phase f",
+      "b": "   -- if abserr_total exceeds requested (the not-converged w",
+      "calls": [
+       "_logger.warning"
+      ],
+      "innermost_call": "_logger.warning",
+      "in_allowed_call": true
+     }
+    ]
+   },
+   "holds": true
+  },
+  "holds": true
+ },
+ "code_commit_stat": " ComputeTargets/QuadSourceIntegral.py               | 180 ++++++--\n ComputeTargets/tests/test_quadsource_integral.py   |   2 +\n .../tests/test_quadsource_integral_parent_main.py  |   2 +\n ComputeTargets/tests/test_quadsource_row_flags.py  | 478 +++++++++++++++++++++\n ObjectFactories/QuadSourceIntegral.py              |  17 +\n .../tests/test_quadsource_integral_parent_key.py   |   2 +\n .../tests/test_quadsource_policy_key.py            |   2 +\n .../tests/test_quadsource_row_flag_columns.py      | 129 ++++++\n Quadrature/simple_quadrature.py                    |  36 +-\n config/defaults.py                                 |  40 +-\n 10 files changed, 846 insertions(+), 42 deletions(-)\n",
+ "code_commit_files": [
+  "ComputeTargets/QuadSourceIntegral.py",
+  "ComputeTargets/tests/test_quadsource_integral.py",
+  "ComputeTargets/tests/test_quadsource_integral_parent_main.py",
+  "ComputeTargets/tests/test_quadsource_row_flags.py",
+  "ObjectFactories/QuadSourceIntegral.py",
+  "ObjectFactories/tests/test_quadsource_integral_parent_key.py",
+  "ObjectFactories/tests/test_quadsource_policy_key.py",
+  "ObjectFactories/tests/test_quadsource_row_flag_columns.py",
+  "Quadrature/simple_quadrature.py",
+  "config/defaults.py"
+ ],
+ "after_code_commit_files": [],
+ "r34_tree_to_dispatch_build_paths_files": [
+  "AdaptiveLevin/levin_quadrature.py",
+  "ComputeTargets/QuadSourceIntegral.py",
+  "ComputeTargets/phase_groups.py",
+  "ComputeTargets/tests/test_phase_groups.py",
+  "ComputeTargets/tests/test_quadsource_integral.py",
+  "ComputeTargets/tests/test_quadsource_integral_parent_main.py",
+  "ComputeTargets/tests/test_quadsource_row_flags.py",
+  "ObjectFactories/QuadSourceIntegral.py",
+  "ObjectFactories/tests/test_quadsource_integral_parent_key.py",
+  "ObjectFactories/tests/test_quadsource_policy_key.py",
+  "ObjectFactories/tests/test_quadsource_row_flag_columns.py",
+  "Quadrature/simple_quadrature.py",
+  "config/defaults.py"
+ ],
+ "tree": {
+  "head_is_dispatch": true,
+  "clean_with_ignored": true,
+  "code_commit_touches_only_section_8_2_files_and_tests": true,
+  "after_code_commit_empty": true,
+  "r34_tree_to_dispatch_build_paths_only_s0_and_code_commit_files": true,
+  "holds": true,
+  "code_file_sha256": {
+   "Quadrature/simple_quadrature.py": "50c7824d4a2ed9e3ccadb40308a63755ba0b7001e1ede7797def7aa14d92a4cc",
+   "ComputeTargets/QuadSourceIntegral.py": "38f667337777d043ff838b8f581ef4cacc8c558a4c9aae4322124ae10bfcbbb2",
+   "ObjectFactories/QuadSourceIntegral.py": "86d183bdc78072647978c3c22ff28a1c564009cbc37b44b3db8d6667933436b7",
+   "config/defaults.py": "0a1c4feb80617991e1be9ec4e086fd05a944ee87c92a42befc48abed09da3848",
+   "AdaptiveLevin/levin_quadrature.py": "b17dfecb1a4c8b78f2582d92a9d7c3b688577fe40edb1b0ef8abd823f9f1d284"
+  }
+ },
+ "holds": true
+}
+wrote /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/out/s0prime.json 8dd4e82624accee6f682e7ebcf7bdc67e71807e66aee8eec7aea965ee8d1f31f
+exit 0

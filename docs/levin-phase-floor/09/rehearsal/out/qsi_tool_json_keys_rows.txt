@@ -1,0 +1,24 @@
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/out/store_value_diff_r34_r35.json
+# the tool's QuadSourceIntegral metadata json_keys, rows per path (as the tool counts them), grouped by [i]
+   864  A_row
+  3105  WKB_Levin.subintervals[i].groups[i].elapsed
+   659  analytic.0pt5.Levin.J1_data.elapsed
+   659  analytic.0pt5.Levin.J2_data.elapsed
+   659  analytic.0pt5.Levin.J3_data.elapsed
+   659  analytic.0pt5.Levin.J4_data.elapsed
+   659  analytic.0pt5.Levin.Y1_data.elapsed
+   659  analytic.0pt5.Levin.Y2_data.elapsed
+   659  analytic.0pt5.Levin.Y3_data.elapsed
+   659  analytic.0pt5.Levin.Y4_data.elapsed
+   864  analytic.0pt5.compute_time
+   600  analytic.2pt5.Levin.J1_data.elapsed
+   600  analytic.2pt5.Levin.J2_data.elapsed
+   600  analytic.2pt5.Levin.J3_data.elapsed
+   600  analytic.2pt5.Levin.J4_data.elapsed
+   600  analytic.2pt5.Levin.Y1_data.elapsed
+   600  analytic.2pt5.Levin.Y2_data.elapsed
+   600  analytic.2pt5.Levin.Y3_data.elapsed
+   600  analytic.2pt5.Levin.Y4_data.elapsed
+   864  analytic.2pt5.compute_time
+   396  numeric_quad.subintervals[i].quad_message
+rows whose metadata differs in A_row: 864 ; in some quad_message: 396 ; of 864

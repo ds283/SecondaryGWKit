@@ -1,0 +1,12 @@
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-09/rehearsal
+echo "== R34's files, SHA-256 and size, against 08's KEPT_ON_MAC_STUDIO.txt"
+cd $M && shasum -a 256 var/datastores/levin-phase-floor-08-r34*.sqlite | tee $Z/state/r34_store_sha256_before.txt
+ls -la var/datastores/levin-phase-floor-08-r34* 
+grep 'var/datastores/levin-phase-floor-08-r34' /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a/docs/levin-phase-floor/08/rehearsal/KEPT_ON_MAC_STUDIO.txt | awk '{print $1"  "$3}' > $Z/state/r34_store_sha256_kept08.txt
+cmp $Z/state/r34_store_sha256_kept08.txt $Z/state/r34_store_sha256_before.txt && echo "R34 equal to 08's KEPT: True"
+echo "== R34's run status"
+/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -I -c "import json,sys; s=json.load(open(sys.argv[1])); print(s['state'], s['exit_code'], s['fingerprint']['digest'], s['fingerprint']['taken']['git_head'])" $M/var/runs/levin-phase-floor-08-r34-08-20261202T103054/status.json
+echo "== var/datastores listing (name, size, mtime), for the after-check"
+/usr/bin/stat -f '%N %z %Sm' -t '%Y-%m-%dT%H:%M:%S' $M/var/datastores/* | sed "s#$M/##" > $Z/state/datastores_listing_before.txt
+wc -l < $Z/state/datastores_listing_before.txt
+ls -d $M/var/datastores/levin-phase-floor-09-* 2>&1 | head -2

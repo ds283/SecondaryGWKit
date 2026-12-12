@@ -1,0 +1,5 @@
+!! Cannot read sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite": shard #0 "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0000.sqlite" differs from the tables this code declares (its table "QuadSourceIntegral" lacks the column(s) "numeric_quad_converged", "total_within_request"), so nothing was read
+real 3.58
+user 1.41
+sys 1.31
+exit 1

@@ -1,0 +1,43 @@
+# host: mps026298.phys.susx.ac.uk
+# start: 2026-12-12T21:37:49Z
+# cwd: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a
+# command:
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-09/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a
+cd $M
+echo "== R35 store before and after the readers"; { shasum -a 256 var/datastores/levin-phase-floor-09-r35.sqlite var/datastores/levin-phase-floor-09-r35-shard000?.sqlite; ls -la var/datastores | grep 09-r35; } > $Z/state/r35_store_sha256_after_reads.txt; cmp $Z/state/r35_store_sha256_before_reads.txt $Z/state/r35_store_sha256_after_reads.txt && echo "R35 identical before and after the readers (hashes, sizes, mtimes; no journal)"
+echo "== R35 against its after-build hashes"; shasum -a 256 var/datastores/levin-phase-floor-09-r35.sqlite var/datastores/levin-phase-floor-09-r35-shard000?.sqlite | cmp - $Z/state/r35_store_sha256_after_build.txt && echo "R35 unchanged since its build"
+echo "== exits"; grep -c "^exit 0;" $Z/out/readers.txt; grep -c "identical before and after" $Z/out/readers.txt
+echo "== Traceback in reader logs"; grep -c Traceback $Z/extract/*.log
+echo "== warnings in reader logs"; grep -ihE "warn" $Z/extract/*.log | sed 's/\x1b\[[0-9;]*m//g' | cut -c1-160 | sort | uniq -c | head
+echo "== extract"; du -sh $Z/extract; find $Z/extract -type f | wc -l; find $Z/extract -type f -size +2M | head; echo "(end big)"
+echo "== worktree"; git -C $W --no-optional-locks status --short --ignored; echo "(end)"; command find $W -newer $Z/state/readers_marker -not -path "*/.git/*" | head; echo "(end newer)"
+echo "== Ray processes (any)"; ps -Ao pid,command | grep -iE "ray::|raylet|gcs_server" | grep -v grep | cut -c1-160; echo "(end)"
+# output:
+== R35 store before and after the readers
+R35 identical before and after the readers (hashes, sizes, mtimes; no journal)
+== R35 against its after-build hashes
+R35 unchanged since its build
+== exits
+3
+3
+== Traceback in reader logs
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/extract/extract_GkSource_data.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/extract/extract_GkWKB_data.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/extract/extract_Gk_data.log:0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/extract/extract_TkWKB_data.log:0
+== warnings in reader logs
+      3 !! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+      1 (plot_Gk pid=65375) /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a/extract_GkSource_data.py:671: MatplotlibDeprecationWarning: The x parameter as floa
+      1 (plot_Gk pid=65400) /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a/extract_GkSource_data.py:671: MatplotlibDeprecationWarning: The x parameter as floa
+== extract
+171M	/Users/ds283/Documents/Code/SecondaryGWKit/var/levin-phase-floor-09/rehearsal/extract
+3018
+(end big)
+== worktree
+(end)
+(end newer)
+== Ray processes (any)
+65530 /Users/ds283/Documents/Code/SecondaryGWKit/venv/lib/python3.13/site-packages/ray/core/src/ray/gcs/gcs_server --log_dir=/tmp/ray-sgk/session_2026-12-12_21-
+(end)
+# exit: 0
+# end: 2026-12-12T21:37:51Z

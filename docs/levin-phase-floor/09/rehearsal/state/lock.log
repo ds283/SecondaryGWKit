@@ -1,0 +1,21 @@
+## lock 1 (status, look) 2026-12-12T20:37:44Z
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes of /tmp/ray-sgk: none
+exit 0
+## lock 2 (ray-processes, look) 2026-12-12T20:37:45Z
+exit 0
+## lock 3 (acquire) 2026-12-12T20:40:37Z
+acquired the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock) for SecondaryGWKit: levin-phase-floor 09 Part C: R35 against R34
+exit 0
+## lock 4 (set-pid 60040, the driver; sh 60037) 2026-12-12T20:40:52Z
+recorded pid 60040 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+exit 0
+## lock 5 (ray-processes, look) 2026-12-12T21:38:43Z
+exit 0
+## lock 6 (release) 2026-12-12T21:38:49Z
+released the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock)
+exit 0
+## lock 7 (status, look) 2026-12-12T21:38:53Z
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes of /tmp/ray-sgk: none
+exit 0

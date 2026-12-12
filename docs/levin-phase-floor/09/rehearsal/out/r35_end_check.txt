@@ -1,0 +1,122 @@
+# host: mps026298.phys.susx.ac.uk
+# start: 2026-12-12T21:35:16Z
+# cwd: /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a
+# command:
+M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-09/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a
+D=$M/var/runs/levin-phase-floor-09-r35-09-20261212T204046
+cp $D/status.json $Z/out/r35_status.json
+$M/venv/bin/python -I -B -c "
+import json,sys
+s=json.load(open(sys.argv[1]+\"/status.json\"))
+print({k:v for k,v in s.items() if k!=\"fingerprint\"})
+f=s[\"fingerprint\"]
+print(\"digest:\", f[\"digest\"], \"equal to R34's 1b332ffa...:\", f[\"digest\"]==\"1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7\")
+print({k:f[k] for k in f if k not in (\"classes\",)})
+o=json.load(open(sys.argv[2]))[\"fingerprint\"]
+print(\"classes equal R34\", o[\"classes\"]==f[\"classes\"], \"digest equal\", o[\"digest\"]==f[\"digest\"])
+print(\"n classes\", len(f[\"classes\"]), \"QSI\", f[\"classes\"][\"QuadSourceIntegral\"][\"count\"], f[\"classes\"][\"QuadSourceIntegral\"][\"digest\"])
+m=json.load(open(sys.argv[1]+\"/manifest.json\")); print(\"created\", m[\"created\"], \"git_head\", m[\"git_head\"], \"git_dirty\", m[\"git_dirty\"], \"script_sha256\", m[\"script_sha256\"])
+" $D $M/var/runs/levin-phase-floor-08-r34-08-20261202T103054/status.json
+kill -0 60040 2>&1 || echo "60040 gone"; kill -0 60037 2>&1 || echo "60037 gone"
+echo "== launch log tail"; tail -3 $M/var/runs/levin-phase-floor-09-r35.launch.log
+echo "== Traceback / WARNING / ERROR counts"; for f in $M/var/runs/levin-phase-floor-09-r35.launch.log $D/stdout.log $D/stderr.log; do echo "$f: Traceback $(grep -c Traceback $f) WARNING $(grep -c WARNING $f) ERROR $(grep -c ERROR $f)"; done
+echo "== stage timings"; grep -nE "^\*\* |ALL WORK ITEMS COMPLETE" $D/stdout.log | tail -24
+echo "== run dir"; ls -la $D
+echo "== registry"; PYTHONPATH=$W $M/venv/bin/python -B -m runregistrykit list > $Z/out/r35_end_registry_list.txt 2>&1; echo "exit $?"; grep "09-r35" $Z/out/r35_end_registry_list.txt | cut -c1-140; grep "run(s) under" $Z/out/r35_end_registry_list.txt
+echo "== worktree"; git -C $W --no-optional-locks rev-parse HEAD; git -C $W --no-optional-locks status --short --ignored; echo "(end)"; command find $W -newer $Z/state/r35_launch_marker -not -path "*/.git/*" | head; echo "(end newer)"
+echo "== main checkout"; git -C $M --no-optional-locks rev-parse HEAD; git -C $M --no-optional-locks status --short; echo "(end)"
+echo "== R35 store files"; ls -la $M/var/datastores/ | grep "09-r35"
+cd $M
+echo "== R35 store sha256"; shasum -a 256 var/datastores/levin-phase-floor-09-r35.sqlite var/datastores/levin-phase-floor-09-r35-shard000?.sqlite | tee $Z/state/r35_store_sha256_after_build.txt
+echo "== R34 store sha256 (re-hash)"; shasum -a 256 var/datastores/levin-phase-floor-08-r34*.sqlite > $Z/state/r34_store_sha256_after_build.txt; cmp $Z/state/r34_store_sha256_before.txt $Z/state/r34_store_sha256_after_build.txt && echo "R34 unchanged"
+echo "== var/datastores listing against before (name, size, mtime)"; /usr/bin/stat -f '%N %z %Sm' -t '%Y-%m-%dT%H:%M:%S' $M/var/datastores/* | sed "s#$M/##" > $Z/state/datastores_listing_after_build.txt; diff $Z/state/datastores_listing_before.txt $Z/state/datastores_listing_after_build.txt; echo "(end listing diff)"
+echo "== Ray processes (any)"; ps -Ao pid,command | grep -iE "ray::|raylet|gcs_server" | grep -v grep | cut -c1-160; echo "(end)"
+# output:
+{'exit_code': 0, 'fingerprint_sidecar': 'not written: /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35.manifest.json is not a problem-free registry sidecar (there is none)', 'heartbeat': '2026-12-12T21:34:11+00:00', 'host': {'boot': '812EC569-3B11-426F-AA39-80812F4866D0', 'id': 'd120d1cf03551e6f'}, 'pid': 60040, 'stage': 'CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete', 'state': 'done', 'units_done': 0, 'units_total': None}
+digest: 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7 equal to R34's 1b332ffa...: True
+{'digest': '1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7', 'encoding_format': 1, 'fingerprint_format': 6, 'problems': {}, 'taken': {'git_dirty': False, 'git_head': '9ac989aeda4b5c8a828d21896ce409a8fc6a4c99', 'run_id': 'levin-phase-floor-09-r35-09-20261212T204046', 'when': '2026-12-12T21:34:10+00:00'}}
+classes equal R34 True digest equal True
+n classes 21 QSI 864 8913eda5ce7b2aafe9a9ef670844e65b2dada691c10087a08cd1d6e4fe8b1e86
+created 2026-12-12T20:40:46+00:00 git_head 9ac989aeda4b5c8a828d21896ce409a8fc6a4c99 git_dirty False script_sha256 b0135218ede395a56ad526a64427537cdebe5a1f34169885072378fd91d94f19
+sh: line 15: kill: (60040) - No such process
+60040 gone
+sh: line 15: kill: (60037) - No such process
+60037 gone
+== launch log tail
+[36m(Datastore pid=60080)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=60080)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20[32m [repeated 3x across cluster][0m
+** driver exit status 0
+== Traceback / WARNING / ERROR counts
+/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-r35.launch.log: Traceback 0 WARNING 0 ERROR 0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-r35-09-20261212T204046/stdout.log: Traceback 0 WARNING 0 ERROR 0
+/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-r35-09-20261212T204046/stderr.log: Traceback 0 WARNING 0 ERROR 0
+== stage timings
+27:** CALCULATE HORIZON EXIT TIMES FOR LambdaCDM SOURCE K-SAMPLE
+28:   -- ALL WORK ITEMS COMPLETE in time 0.487s
+31:** CALCULATE HORIZON EXIT TIMES FOR LambdaCDM RESPONSE K-SAMPLE
+32:   -- ALL WORK ITEMS COMPLETE in time 0.0142s
+36:** BUILDING ARRAY OF Z-VALUES AT WHICH TO SAMPLE
+41:** CALCULATING BACKGROUND LambdaCDM MODEL
+44:** BUILDING BESSEL FUNCTION SPLINES FOR LambdaCDM
+48:** CALCULATE NUMERICAL PART OF MATTER TRANSFER FUNCTIONS
+49:   -- ALL WORK ITEMS COMPLETE in time 0.975s
+54:** CALCULATE WKB PART OF MATTER TRANSFER FUNCTIONS
+55:   -- ALL WORK ITEMS COMPLETE in time 0.287s
+58:** CALCULATE QUADRATIC SOURCE TERMS
+59:   -- ALL WORK ITEMS COMPLETE in time 1s
+62:** CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS
+63:   -- ALL WORK ITEMS COMPLETE in time 21.5s
+71:** CALCULATE WKB PART OF TENSOR GREEN FUNCTIONS
+72:   -- ALL WORK ITEMS COMPLETE in time 1m 2.43s
+75:** CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT
+76:   -- ALL WORK ITEMS COMPLETE in time 22.2s
+79:** APPLY GKSOURCE POLICIES
+80:   -- ALL WORK ITEMS COMPLETE in time 8.32s
+83:** GkSourcePolicyData SUMMARY STATISTICS
+99:** CALCULATE QUADRATIC SOURCE INTEGRALS
+116:   -- ALL WORK ITEMS COMPLETE in time 51m 15.2s
+== run dir
+total 32
+drwxr-xr-x   6 ds283 staff   192 Dec 12 21:34 .
+drwxr-xr-x 185 ds283 staff  5920 Dec 12 20:40 ..
+-rw-r--r--   1 ds283 staff  6116 Dec 12 20:40 manifest.json
+-rw-r--r--   1 ds283 staff 10318 Dec 12 21:34 status.json
+-rw-r--r--   1 ds283 staff     0 Dec 12 20:40 stderr.log
+-rw-r--r--   1 ds283 staff 10556 Dec 12 21:34 stdout.log
+== registry
+exit 0
+   levin-phase-floor-09-r35-09-20261212T204046                done              -      55m  levin-phase-floor prompt 09 Part C (sections 4, 
+145 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 145 finished; 0 with no host recorded.
+== worktree
+9ac989aeda4b5c8a828d21896ce409a8fc6a4c99
+(end)
+(end newer)
+== main checkout
+48b93a2cb64a37270febe72b3d2da678fd6af951
+(end)
+== R35 store files
+-rw-r--r--  1 ds283 staff  26198016 Dec 12 21:34 levin-phase-floor-09-r35-shard0000.sqlite
+-rw-r--r--  1 ds283 staff  26533888 Dec 12 21:34 levin-phase-floor-09-r35-shard0001.sqlite
+-rw-r--r--  1 ds283 staff   1077248 Dec 12 20:40 levin-phase-floor-09-r35-shard0002.sqlite
+-rw-r--r--  1 ds283 staff  25792512 Dec 12 21:34 levin-phase-floor-09-r35-shard0003.sqlite
+-rw-r--r--  1 ds283 staff     36864 Dec 12 20:40 levin-phase-floor-09-r35.sqlite
+== R35 store sha256
+8e811dad2b43a9fdc7391dbacad7f1f293d98d3e0dc0bcda5a61c1c485edc229  var/datastores/levin-phase-floor-09-r35.sqlite
+2031c11f4c071ec7f1e42ebe58bc9a08cfc12f3d017d2b376e962089c5b1ef4b  var/datastores/levin-phase-floor-09-r35-shard0000.sqlite
+0162e1c90c9a033995fbc73012dace4f9554a6a0a87113c5871282d1eb6ed7f0  var/datastores/levin-phase-floor-09-r35-shard0001.sqlite
+ab36d7e2820f3bee784b09f3b1935e204b03aa0caf8ca5efb60728726357711c  var/datastores/levin-phase-floor-09-r35-shard0002.sqlite
+fbe64a06c0d216c6db3d6c4417449255539cc2773b5bc8b427c2a46213b403dd  var/datastores/levin-phase-floor-09-r35-shard0003.sqlite
+== R34 store sha256 (re-hash)
+R34 unchanged
+== var/datastores listing against before (name, size, mtime)
+59a60,64
+> var/datastores/levin-phase-floor-09-r35-shard0000.sqlite 26198016 2026-12-12T21:34:09
+> var/datastores/levin-phase-floor-09-r35-shard0001.sqlite 26533888 2026-12-12T21:34:09
+> var/datastores/levin-phase-floor-09-r35-shard0002.sqlite 1077248 2026-12-12T20:40:57
+> var/datastores/levin-phase-floor-09-r35-shard0003.sqlite 25792512 2026-12-12T21:34:09
+> var/datastores/levin-phase-floor-09-r35.sqlite 36864 2026-12-12T20:40:57
+(end listing diff)
+== Ray processes (any)
+(end)
+# exit: 0
+# end: 2026-12-12T21:35:19Z

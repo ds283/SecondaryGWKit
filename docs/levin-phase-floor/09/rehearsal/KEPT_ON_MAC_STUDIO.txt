@@ -1,0 +1,26 @@
+# levin-phase-floor 09 Part C, rehearsal R35 (prompt 09 sections 4, 8.3, 8.5): what stays on the Mac Studio (mps026298), by SHA-256 and size in bytes.
+# Written 2026-12-12T21:39:42Z. Paths relative to the main checkout /Users/ds283/Documents/Code/SecondaryGWKit. Not for copying back: every file over 2 MB,
+# extract/ (181M, 3151 files, 0 over 2 MB; the readers' outputs), the run directory, the launch log and the store.
+# Every file under var/levin-phase-floor-09/rehearsal/, these included, is listed in its SHA256SUMS.
+
+## Files over 2 MB (outside extract/)
+86c65052bcce889d25e662c7cdf7e081ead1b7facf4c3e685328b06fd9705c4b  40257448  var/levin-phase-floor-09/rehearsal/out/store_value_diff_r34_r35.json
+aae41220a993b2c37d470952c2a45f1a53b9f6780100e6d0784c5d71b86237cf  26965851  var/levin-phase-floor-09/rehearsal/out/store_value_diff_r34_r35.labels_normalised.json
+
+## Run directory and launch log
+var/runs/levin-phase-floor-09-r35-09-20261212T204046/  (manifest.json status.json stderr.log stdout.log )
+974dbddc0652b39ec7a05816bc7a7da62950ff592f6869556d0789b0acfaf1a1  6116  var/runs/levin-phase-floor-09-r35-09-20261212T204046/manifest.json
+3204e070f8ffb6747cf42313977e10928df7943e6c85d703f654cfce6758c1c3  10318  var/runs/levin-phase-floor-09-r35-09-20261212T204046/status.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  var/runs/levin-phase-floor-09-r35-09-20261212T204046/stderr.log
+f014418dbbffe8d81473924f315f68b3f8fda5409347c8eaeebbbcb7ba82e48e  10556  var/runs/levin-phase-floor-09-r35-09-20261212T204046/stdout.log
+3c562f590c0a8fca616bf66a17bea816291a88f5f8d3b133870172f5d65af6e8  10657  var/runs/levin-phase-floor-09-r35.launch.log
+
+## The store R35 (kept; built by levin-phase-floor-09-r35-09-20261212T204046, fingerprint 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7):
+2031c11f4c071ec7f1e42ebe58bc9a08cfc12f3d017d2b376e962089c5b1ef4b  26198016  var/datastores/levin-phase-floor-09-r35-shard0000.sqlite
+0162e1c90c9a033995fbc73012dace4f9554a6a0a87113c5871282d1eb6ed7f0  26533888  var/datastores/levin-phase-floor-09-r35-shard0001.sqlite
+ab36d7e2820f3bee784b09f3b1935e204b03aa0caf8ca5efb60728726357711c  1077248  var/datastores/levin-phase-floor-09-r35-shard0002.sqlite
+fbe64a06c0d216c6db3d6c4417449255539cc2773b5bc8b427c2a46213b403dd  25792512  var/datastores/levin-phase-floor-09-r35-shard0003.sqlite
+8e811dad2b43a9fdc7391dbacad7f1f293d98d3e0dc0bcda5a61c1c485edc229  36864  var/datastores/levin-phase-floor-09-r35.sqlite
+
+## Read only, unchanged: R34 (var/datastores/levin-phase-floor-08-r34*, equal to 08's rehearsal/KEPT_ON_MAC_STUDIO.txt before and after: state/r34_store_sha256_before.txt,
+## state/r34_store_sha256_final.txt), its run directory and launch log (state/r34_rundir_sha256_final.txt). No other store touched (state/datastores_listing_{before,final}.txt).

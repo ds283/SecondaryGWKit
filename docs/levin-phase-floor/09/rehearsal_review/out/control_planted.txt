@@ -1,0 +1,184 @@
+# PLANTED: GkSourceValue[100].G +1ulp; GkWKBIntegration[5].metadata.rho_end +1ulp; TkNumericValue[7] dropped from B; QuadSourceIntegral[3].total +1ulp; QuadSourceIntegral[4].metadata.WKB_Levin.abserr +1ulp
+# A = levin-phase-floor-08-r34, B = levin-phase-floor-09-r35
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34.sqlite sha256 2ea1c439a0c6e436596fcf25c47926a243c6afa261c02dbff389a7ad7d04e475
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0000.sqlite sha256 7ae326bd055963766a95ab78d8fa52ddae6dd731c9705e03a05b5a7873f5c6d6
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0001.sqlite sha256 287bbadd0f654c47657d46d88d199b05058039146e8c5957d3c9a97452b6ae8b
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0002.sqlite sha256 fd715515d986adde6a45d1d13671426f031b5ba73d1e8a5c66064725c0a61513
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-08-r34-shard0003.sqlite sha256 816532d2338c03a549c0f853c2ad4f6f554ec9c697503a47fb722d7e6d92aeea
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35.sqlite sha256 8e811dad2b43a9fdc7391dbacad7f1f293d98d3e0dc0bcda5a61c1c485edc229
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35-shard0000.sqlite sha256 2031c11f4c071ec7f1e42ebe58bc9a08cfc12f3d017d2b376e962089c5b1ef4b
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35-shard0001.sqlite sha256 0162e1c90c9a033995fbc73012dace4f9554a6a0a87113c5871282d1eb6ed7f0
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35-shard0002.sqlite sha256 ab36d7e2820f3bee784b09f3b1935e204b03aa0caf8ca5efb60728726357711c
+# input /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35-shard0003.sqlite sha256 fbe64a06c0d216c6db3d6c4417449255539cc2773b5bc8b427c2a46213b403dd
+# store-structure problems A: []  B: []
+# shards A [(0, 'levin-phase-floor-08-r34-shard0000.sqlite'), (1, 'levin-phase-floor-08-r34-shard0001.sqlite'), (2, 'levin-phase-floor-08-r34-shard0002.sqlite'), (3, 'levin-phase-floor-08-r34-shard0003.sqlite')]  B [(0, 'levin-phase-floor-09-r35-shard0000.sqlite'), (1, 'levin-phase-floor-09-r35-shard0001.sqlite'), (2, 'levin-phase-floor-09-r35-shard0002.sqlite'), (3, 'levin-phase-floor-09-r35-shard0003.sqlite')]
+# placement equal: True
+# reference-looking columns not resolved, A: []
+# reference-looking columns not resolved, B: []
+# tables only in A [], only in B []
+# tables without a KEY: []
+BackgroundModel: A 1 B 1 matched 1 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 1, unexpected 0; serial differs 0, shard differs 0
+    compute_time: timing 1
+    max_RHS_time: timing 1
+    mean_RHS_time: timing 1
+    min_RHS_time: timing 1
+    timestamp: timing 1
+BackgroundModelValue: A 1159 B 1159 matched 1159 only-A 0 only-B 0 dupA 0 dupB 0; identical 1159, volatile-only 0, unexpected 0; serial differs 0, shard differs 0
+BackgroundModel_tags: A 4 B 4 matched 4 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 4, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 4
+GkNumericIntegration: A 1368 B 1368 matched 1368 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 1368, unexpected 0; serial differs 1343, shard differs 0
+    compute_time: timing 1368
+    label: label 1368
+    max_RHS_time: timing 1368
+    mean_RHS_time: timing 1368
+    min_RHS_time: timing 1287
+    timestamp: timing 1368
+GkNumericValue: A 35874 B 35874 matched 35874 only-A 0 only-B 0 dupA 0 dupB 0; identical 35874, volatile-only 0, unexpected 0; serial differs 35862, shard differs 0
+GkNumeric_tags: A 10944 B 10944 matched 10944 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 10944, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 10944
+GkSource: A 291 B 291 matched 291 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 291, unexpected 0; serial differs 289, shard differs 0
+    label: label 291
+    parents_digest: parents_digest 291
+    timestamp: timing 291
+GkSourcePolicy: A 2 B 2 matched 2 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 2, unexpected 0; serial differs 1, shard differs 0
+    timestamp: timing 2
+GkSourcePolicyData: A 291 B 291 matched 291 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 291, unexpected 0; serial differs 278, shard differs 0
+    timestamp: timing 291
+GkSourceValue: A 169653 B 169653 matched 169653 only-A 0 only-B 0 dupA 0 dupB 0; identical 169652, volatile-only 0, unexpected 1; serial differs 169653, shard differs 0
+    G: UNEXPECTED 1
+    UNEXPECTED e.g. ('G', '-29608467398387.902', '-29608467398387.9')
+GkSource_parents: A 169653 B 169653 matched 169653 only-A 0 only-B 0 dupA 0 dupB 0; identical 169653, volatile-only 0, unexpected 0; serial differs 169653, shard differs 0
+GkSource_tags: A 2328 B 2328 matched 2328 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 2328, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 2328
+GkWKBIntegration: A 3477 B 3477 matched 3477 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 3476, unexpected 1; serial differs 3460, shard differs 0
+    label: label 3477
+    metadata:rho_end: UNEXPECTED 1
+    metadata:rho_evals: rho_reuse 27
+    metadata:rho_reused: rho_reuse 27
+    stage_1_RHS_evaluations: rho_reuse 27
+    stage_1_compute_time: timing 3474
+    timestamp: timing 3477
+    UNEXPECTED e.g. ('metadata:rho_end', '-8.54364124556006e-08', '-8.543641245560058e-08')
+GkWKBValue: A 147642 B 147642 matched 147642 only-A 0 only-B 0 dupA 0 dupB 0; identical 147642, volatile-only 0, unexpected 0; serial differs 147233, shard differs 0
+GkWKB_tags: A 27816 B 27816 matched 27816 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 27816, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 27816
+IntegrationSolver: A 7 B 7 matched 7 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 7, unexpected 0; serial differs 4, shard differs 0
+    timestamp: timing 7
+LambdaCDM: A 1 B 1 matched 1 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 1, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 1
+OneLoopIntegral: A 0 B 0 matched 0 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 0, unexpected 0; serial differs 0, shard differs 0
+OneLoopIntegral_tags: A 0 B 0 matched 0 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 0, unexpected 0; serial differs 0, shard differs 0
+QCD_Cosmology: A 1 B 1 matched 1 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 1, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 1
+QuadSource: A 6 B 6 matched 6 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 6, unexpected 0; serial differs 0, shard differs 0
+    compute_time: timing 6
+    label: label 6
+    timestamp: timing 6
+QuadSourceIntegral_tags: A 7776 B 7776 matched 7776 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 7776, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 7776
+QuadSourcePolicy: A 2 B 2 matched 2 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 2, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 2
+QuadSourceValue: A 2447 B 2447 matched 2447 only-A 0 only-B 0 dupA 0 dupB 0; identical 2447, volatile-only 0, unexpected 0; serial differs 0, shard differs 0
+QuadSource_tags: A 42 B 42 matched 42 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 42, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 42
+TkNumericIntegration: A 3 B 3 matched 3 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 3, unexpected 0; serial differs 0, shard differs 0
+    compute_time: timing 3
+    label: label 3
+    max_RHS_time: timing 3
+    mean_RHS_time: timing 3
+    min_RHS_time: timing 3
+    timestamp: timing 3
+TkNumericValue: A 1478 B 1477 matched 1477 only-A 1 only-B 0 dupA 0 dupB 0; identical 1477, volatile-only 0, unexpected 0; serial differs 0, shard differs 0
+TkNumeric_tags: A 21 B 21 matched 21 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 21, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 21
+TkWKBIntegration: A 3 B 3 matched 3 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 3, unexpected 0; serial differs 0, shard differs 0
+    label: label 3
+    stage_1_compute_time: timing 3
+    timestamp: timing 3
+TkWKBValue: A 2209 B 2209 matched 2209 only-A 0 only-B 0 dupA 0 dupB 0; identical 2209, volatile-only 0, unexpected 0; serial differs 0, shard differs 0
+TkWKB_tags: A 21 B 21 matched 21 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 21, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 21
+redshift: A 1159 B 1159 matched 1159 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 1159, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 1159
+store_tag: A 10 B 10 matched 10 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 10, unexpected 0; serial differs 9, shard differs 0
+    timestamp: timing 10
+tolerance: A 7 B 7 matched 7 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 7, unexpected 0; serial differs 4, shard differs 0
+    timestamp: timing 7
+version: A 1 B 1 matched 1 only-A 0 only-B 0 dupA 0 dupB 0; identical 1, volatile-only 0, unexpected 0; serial differs 0, shard differs 0
+wavenumber: A 3 B 3 matched 3 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 3, unexpected 0; serial differs 0, shard differs 0
+    timestamp: timing 3
+wavenumber_exit_time: A 3 B 3 matched 3 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 3, unexpected 0; serial differs 0, shard differs 0
+    compute_time: timing 3
+    timestamp: timing 3
+QuadSourceIntegral: A 864 B 864 matched 864 only-A 0 only-B 0 dupA 0 dupB 0; identical 0, volatile-only 862, unexpected 2; serial differs 862, shard differs 0; cols only A [] only B ['numeric_quad_converged', 'total_within_request']
+    WKB_Levin_elapsed: timing 573
+    analytic_compute_time: timing 864
+    compute_time: timing 864
+    label: label 864
+    metadata:A_row: new 864
+    metadata:WKB_Levin.abserr: UNEXPECTED 1
+    metadata:WKB_Levin.subintervals[i].groups[i].elapsed: timing 3105
+    metadata:analytic.0pt5.Levin.J1_data.elapsed: timing 659
+    metadata:analytic.0pt5.Levin.J2_data.elapsed: timing 659
+    metadata:analytic.0pt5.Levin.J3_data.elapsed: timing 659
+    metadata:analytic.0pt5.Levin.J4_data.elapsed: timing 659
+    metadata:analytic.0pt5.Levin.Y1_data.elapsed: timing 659
+    metadata:analytic.0pt5.Levin.Y2_data.elapsed: timing 659
+    metadata:analytic.0pt5.Levin.Y3_data.elapsed: timing 659
+    metadata:analytic.0pt5.Levin.Y4_data.elapsed: timing 659
+    metadata:analytic.0pt5.compute_time: timing 864
+    metadata:analytic.2pt5.Levin.J1_data.elapsed: timing 600
+    metadata:analytic.2pt5.Levin.J2_data.elapsed: timing 600
+    metadata:analytic.2pt5.Levin.J3_data.elapsed: timing 600
+    metadata:analytic.2pt5.Levin.J4_data.elapsed: timing 600
+    metadata:analytic.2pt5.Levin.Y1_data.elapsed: timing 600
+    metadata:analytic.2pt5.Levin.Y2_data.elapsed: timing 600
+    metadata:analytic.2pt5.Levin.Y3_data.elapsed: timing 600
+    metadata:analytic.2pt5.Levin.Y4_data.elapsed: timing 600
+    metadata:analytic.2pt5.compute_time: timing 864
+    metadata:numeric_quad.subintervals[i].quad_message: new 396
+    numeric_quad_compute_time: timing 394
+    numeric_quad_max_RHS_time: timing 393
+    numeric_quad_mean_RHS_time: timing 396
+    numeric_quad_min_RHS_time: timing 375
+    timestamp: timing 864
+    total: UNEXPECTED 1
+    UNEXPECTED e.g. ('metadata:WKB_Levin.abserr', '0.0', '5e-324')
+    UNEXPECTED e.g. ('total', '-1.9132511253759826e-13', '-1.9132511253759823e-13')
+
+identities unresolved (missing referenced rows): 0 []
+non-QSI tables compared: 37
+value-table rows identical (BackgroundModelValue, TkNumericValue, TkWKBValue, GkNumericValue, GkWKBValue, GkSourceValue, QuadSourceValue): 360460
+value-table rows total A/B: 360462/360461
+UNEXPECTED differences or structural problems outside QuadSourceIntegral: 3
+
+columns excluded as timing by name, per table:
+    BackgroundModel: ['timestamp', 'compute_time', 'mean_RHS_time', 'max_RHS_time', 'min_RHS_time']
+    BackgroundModel_tags: ['timestamp']
+    GkNumericIntegration: ['timestamp', 'compute_time', 'mean_RHS_time', 'max_RHS_time', 'min_RHS_time']
+    GkNumeric_tags: ['timestamp']
+    GkSource: ['timestamp']
+    GkSourcePolicy: ['timestamp']
+    GkSourcePolicyData: ['timestamp']
+    GkSource_tags: ['timestamp']
+    GkWKBIntegration: ['timestamp', 'stage_1_compute_time', 'stage_1_mean_RHS_time', 'stage_1_max_RHS_time', 'stage_1_min_RHS_time', 'stage_2_compute_time', 'stage_2_mean_RHS_time', 'stage_2_max_RHS_time', 'stage_2_min_RHS_time']
+    GkWKB_tags: ['timestamp']
+    IntegrationSolver: ['timestamp']
+    LambdaCDM: ['timestamp']
+    OneLoopIntegral: ['timestamp', 'compute_time']
+    OneLoopIntegral_tags: ['timestamp']
+    QCD_Cosmology: ['timestamp']
+    QuadSource: ['timestamp', 'compute_time']
+    QuadSourceIntegral_tags: ['timestamp']
+    QuadSourcePolicy: ['timestamp']
+    QuadSource_tags: ['timestamp']
+    TkNumericIntegration: ['timestamp', 'compute_time', 'mean_RHS_time', 'max_RHS_time', 'min_RHS_time']
+    TkNumeric_tags: ['timestamp']
+    TkWKBIntegration: ['timestamp', 'stage_1_compute_time', 'stage_1_mean_RHS_time', 'stage_1_max_RHS_time', 'stage_1_min_RHS_time', 'stage_2_compute_time', 'stage_2_mean_RHS_time', 'stage_2_max_RHS_time', 'stage_2_min_RHS_time', 'friction_compute_time', 'friction_mean_RHS_time', 'friction_max_RHS_time', 'friction_min_RHS_time']
+    TkWKB_tags: ['timestamp']
+    redshift: ['timestamp']
+    store_tag: ['timestamp']
+    tolerance: ['timestamp']
+    wavenumber: ['timestamp']
+    wavenumber_exit_time: ['timestamp', 'compute_time']
+    QuadSourceIntegral: ['timestamp', 'numeric_quad_compute_time', 'numeric_quad_mean_RHS_time', 'numeric_quad_max_RHS_time', 'numeric_quad_min_RHS_time', 'WKB_Levin_elapsed', 'compute_time', 'analytic_compute_time']

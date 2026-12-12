@@ -1,0 +1,101 @@
+{
+  "argv": [
+    "RunDrivers/quadsource_atol_sweep.py",
+    "--build",
+    "--rehearsal",
+    "--database",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35.sqlite",
+    "--job-name",
+    "levin-phase-floor-09",
+    "--atol",
+    "1e-32",
+    "--rtol",
+    "1e-7",
+    "--cpus",
+    "6",
+    "--register",
+    "r35-09",
+    "--purpose",
+    "levin-phase-floor prompt 09 Part C (sections 4, 8.3, 8.5), R35 on the Mac Studio (mps026298; tree 9ac989ae in the worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a, Part C's dispatch SHA, whose code is Part B's code commit 5573c5e8 (gate G4: numeric_quad_converged from scipy quad's own message, total_within_request = total_abserr <= max(rtol*|total|, A_row) with A_row = (1+z_response)*sum of the atol shares as passed, recorded in metadata; no call's request changes), parent 0f4f04df, QuadSourceIntegral.py 38f66733, simple_quadrature.py 50c7824d, levin_quadrature.py b17dfecb; Python 3.13.16): rehearsal build at the code commit with R34's command line but for the names (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; compared with R34 (levin-phase-floor-08-r34-08-20261202T103054, built at 2fe8c438, code 51ed6f69, fingerprint 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7, whose build differs from the code commit's parent's only in text: S0') by physical identity with tools/store_value_diff.py: every value outside QuadSourceIntegral bit-identical, every column R34 has inside it bit-identical, and the only differences the two new columns and the new metadata keys, each equal to its definition (CLAUDE.md rule 7)",
+    "--campaign",
+    "levin-phase-floor",
+    "--prompt",
+    "09"
+  ],
+  "campaign": "levin-phase-floor",
+  "checkpoint": null,
+  "created": "2026-12-12T20:40:46+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a",
+  "expected_units": null,
+  "git_dirty": false,
+  "git_head": "9ac989aeda4b5c8a828d21896ce409a8fc6a4c99",
+  "heartbeat_means": "Refreshed when the pipeline writes a line to stdout, at most once per 30 s, and the line it came from is the `stage` in status.json. RayWorkPool prints only after ray.wait has returned completed work, so a fresh heartbeat means work completed recently -- stronger than 'the parent process is alive', and a parent blocked for ever inside ray.get prints nothing and goes stale. It does NOT mean any Ray actor is progressing, and the converse does not hold: a stage that prints nothing for longer than the staleness window (one long work item, a background-model build) is reported stale while it is legitimately working. Stale means go and look.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "09",
+  "purpose": "levin-phase-floor prompt 09 Part C (sections 4, 8.3, 8.5), R35 on the Mac Studio (mps026298; tree 9ac989ae in the worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a, Part C's dispatch SHA, whose code is Part B's code commit 5573c5e8 (gate G4: numeric_quad_converged from scipy quad's own message, total_within_request = total_abserr <= max(rtol*|total|, A_row) with A_row = (1+z_response)*sum of the atol shares as passed, recorded in metadata; no call's request changes), parent 0f4f04df, QuadSourceIntegral.py 38f66733, simple_quadrature.py 50c7824d, levin_quadrature.py b17dfecb; Python 3.13.16): rehearsal build at the code commit with R34's command line but for the names (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; compared with R34 (levin-phase-floor-08-r34-08-20261202T103054, built at 2fe8c438, code 51ed6f69, fingerprint 1b332ffa948a3dbdfd51cf81af2d281ac9c3ba5440f994209f1dbc775dce8df7, whose build differs from the code commit's parent's only in text: S0') by physical identity with tools/store_value_diff.py: every value outside QuadSourceIntegral bit-identical, every column R34 has inside it bit-identical, and the only differences the two new columns and the new metadata keys, each equal to its definition (CLAUDE.md rule 7)",
+  "results": "var/datastores/levin-phase-floor-09-r35.sqlite",
+  "results_store_id": null,
+  "run_id": "levin-phase-floor-09-r35-09-20261212T204046",
+  "scope": "REHEARSAL build, not A3 v2: main.py's own unfiltered QuadSourceIntegral work list at atol=1e-32 rtol=1e-07, 6 cpus, LambdaCDM, 3 log-spaced k over 100000-1e+06 /Mpc, zend 250, into levin-phase-floor-09-r35.sqlite",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a/RunDrivers/quadsource_atol_sweep.py",
+  "script_sha256": "b0135218ede395a56ad526a64427537cdebe5a1f34169885072378fd91d94f19",
+  "unit": null
+}

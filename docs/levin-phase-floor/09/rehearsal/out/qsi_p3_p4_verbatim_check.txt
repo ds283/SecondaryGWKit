@@ -1,0 +1,2 @@
+verbatim block (read, flatten, bits, col_kind, leaf_kind, fields) equal to 08's: True
+TIMING_COLS, COUNTER_COLS, TIMING_LEAVES, COUNTER_LEAVES equal to 08's: True

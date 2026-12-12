@@ -1,0 +1,8 @@
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+(plot_Gk pid=65375) /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a/extract_GkSource_data.py:671: MatplotlibDeprecationWarning: The x parameter as float was deprecated in Matplotlib 3.10 and will be removed in 3
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+(plot_Gk pid=65400) /Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a/extract_GkSource_data.py:671: MatplotlibDeprecationWarning: The x parameter as float was deprecated in Matplotlib 3.10 and will be removed in 3
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+!! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)

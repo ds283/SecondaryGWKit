@@ -1,0 +1,18 @@
+# pairs out/compare_stores_qsi_pairs.json: 864
+P3 named columns bit-identical (rows of 864): {'total': 864, 'total_abserr': 864, 'total_converged': 864, 'numeric_quad': 864, 'WKB_Levin': 864, 'analytic_rad': 864, 'b': 864, 'total_phase_limited': 864}
+P5 total_converged True: R34 864, R35 864, of 864
+P4 rtol values (float) used: {1e-07: 864}; atol values: {1e-32: 864}
+P4 new columns' stored (column, type, value) counts: {('total_within_request', 'int', 0): 310, ('numeric_quad_converged', 'int', 1): 864, ('total_within_request', 'int', 1): 554}
+P4 (a) disagreements (exact rationals vs stored): 0 []
+P4 (a) disagreements (float form vs stored): 0
+P4 (a) bound decided by: {'rtol*|total|': 722, 'A_row': 142}
+P4 (a) rows within 16 ulps of the boundary: 0; min |margin| ulps 7.26e+11
+P4 (a) stored total != numeric_quad + WKB_Levin (bitwise): 0
+P4 (b) disagreements: 0 []
+P4 (b) rows with a numeric_quad sub-interval 396, sub-intervals 396, sub-intervals lacking the quad_message key 0, messages {'None': 396}
+P4 (c) z_response from the redshift row (via z_response_serial); differs from metadata.partition.z_response on 0 rows
+P4 (c) ulps of A_row from the exact (1+z)*atol: {'n': 864, 'min': 0.0038187302089324193, 'median': 0.33248019270847684, 'p90': 1.1207587266486394, 'p99': 1.51416992809025, 'max': 1.5967384913188885}
+P4 (c) ulps of A_row from the exact fl(1+z)*atol: {'n': 864, 'min': 0.0038187302089324193, 'median': 0.33248019270847684, 'p90': 1.1207587266486394, 'p99': 1.51416992809025, 'max': 1.5967384913188885}
+P4 (c) integer ulps of A_row from the float product fl(fl(1+z)*atol): {0: 647, 1: 202, 2: 15}
+P4 (c) rows beyond 16 ulps: 0 []; A_row == 0: 0
+False counts in R35: total_within_request 310 of 864, numeric_quad_converged 0

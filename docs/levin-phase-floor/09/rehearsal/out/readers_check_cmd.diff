@@ -1,0 +1,10 @@
+1c1
+< M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-08/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf08-2fe8c43
+---
+> M=/Users/ds283/Documents/Code/SecondaryGWKit; Z=$M/var/levin-phase-floor-09/rehearsal; W=/Users/ds283/Documents/Code/SecondaryGWKit-lpf09-9ac989a
+3,4c3,4
+< echo "== R34 store before and after the readers"; { shasum -a 256 var/datastores/levin-phase-floor-08-r34.sqlite var/datastores/levin-phase-floor-08-r34-shard000?.sqlite; ls -la var/datastores | grep 08-r34; } > $Z/state/r34_store_sha256_after_reads.txt; cmp $Z/state/r34_store_sha256_before_reads.txt $Z/state/r34_store_sha256_after_reads.txt && echo "R34 identical before and after the readers (hashes, sizes, mtimes; no journal)"
+< echo "== R34 against its after-build hashes"; shasum -a 256 var/datastores/levin-phase-floor-08-r34.sqlite var/datastores/levin-phase-floor-08-r34-shard000?.sqlite | cmp - $Z/state/r34_store_sha256_after_build.txt && echo "R34 unchanged since its build"
+---
+> echo "== R35 store before and after the readers"; { shasum -a 256 var/datastores/levin-phase-floor-09-r35.sqlite var/datastores/levin-phase-floor-09-r35-shard000?.sqlite; ls -la var/datastores | grep 09-r35; } > $Z/state/r35_store_sha256_after_reads.txt; cmp $Z/state/r35_store_sha256_before_reads.txt $Z/state/r35_store_sha256_after_reads.txt && echo "R35 identical before and after the readers (hashes, sizes, mtimes; no journal)"
+> echo "== R35 against its after-build hashes"; shasum -a 256 var/datastores/levin-phase-floor-09-r35.sqlite var/datastores/levin-phase-floor-09-r35-shard000?.sqlite | cmp - $Z/state/r35_store_sha256_after_build.txt && echo "R35 unchanged since its build"

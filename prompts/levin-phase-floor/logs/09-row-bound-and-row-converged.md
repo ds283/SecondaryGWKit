@@ -309,3 +309,68 @@ fails the same way at the dispatch SHA.
 - The issues ruled at G4 stay where §8.4 put them; Part C's records commit closes three. `docs/OPEN_ISSUES.md` is
   unchanged.
 - The run `levin-phase-floor-09-b-standin-after-20261212T183137` is `done`; its directory stays in `var/runs/`.
+
+## Part C: the Mac Studio record (appended by the orchestrator, 2026-12-12)
+
+**Dispatch.** Part B's `5573c5e8` passed the orchestrator's review (orchestrator note, G4 addendum) and was pushed on
+the user's word: *"Yes, push it and dispatch Part C."* The user asked whether other sessions were still running on the
+Mac Studio. None was running a job: the load was 2.5, no other project's Python or Ray was running, the Claude session
+processes were idle, the lock was free and the registry showed nothing running.
+
+Three of §8.3's checks could not be made as written, so the orchestrator restated them at dispatch as prompt §8.5
+(`9ac989ae`, pushed), changing no conclusion:
+- **S0′.** R34's tree `2fe8c438` and Part B's parent `0f4f04df` differ in three code files by 08a–08c's text. The
+  orchestrator compared them by AST on the laptop: equal with docstrings removed, except for the text of `ValueError`
+  and `_logger.warning` messages in `levin_quadrature.py`.
+- **P3** excludes 08's four volatile kinds.
+- **P4** is checked against the stored `A_row`, because the shares cannot be rebuilt from stored values (Part B's
+  observation 1).
+
+**The run.** One Mac Studio Claude session ran in
+the worktree `SecondaryGWKit-lpf09-9ac989a`, under the lock from acquire to release at 21:38:49Z. Its records are
+`docs/levin-phase-floor/09/rehearsal/` (`log.md`, `verification.md`, `issues.md`, `out/`, `scripts/`, `state/`,
+`KEPT_ON_MAC_STUDIO.txt`), with R35's run files under `runs/`.
+- **R35** is `levin-phase-floor-09-r35-09-20261212T204046`: `done`, exit 0, 53.4 min (R34 55.3), fingerprint
+  `1b332ffa…` (its classes equal R34's), store primary `8e811dad…`.
+- **S0′ holds** in §8.5's form: the 18 differing strings are 7 in `ValueError` and 11 in `_logger.warning`.
+- **P2 holds.** Outside `QuadSourceIntegral`, 360,462 value-table rows are identical. The other differences are timing,
+  label, `rho_reuse` (27 rows) and `parents_digest` (291), and no row is in one store only.
+- **P3 holds.** On 864 of 864 rows every column and metadata leaf of R34 is bit-identical, timing and label apart.
+- **P4 holds.** The only other differences are the two columns, `A_row` (864 rows) and `quad_message` (396):
+  - (a) 0 of 864 disagree in exact arithmetic; the bound is `rtol`·|total| on 722 and `A_row` on 142;
+  - (b) 0 of 864;
+  - (c) at most 1.60 ulps from the exact $(1+z)\,{\rm atol}$, with none beyond 16.
+- **P5 holds:** `total_converged` True on 864 in both.
+- **Counts:** `total_within_request` False on 310, `numeric_quad_converged` False on 0.
+- **The readers:** all six exit 0, and R35 is byte-identical before and after them.
+- **Its seven deviations** (two structurally required, three implementation choices, two drifts corrected at once)
+  change no verdict. Deviation 1: R34's fingerprint was re-derived at Part A's tree, because Part B's code cannot read
+  a store without the new columns.
+
+**The review.** A laptop subagent re-checked P2–P5 over `ssh` with readers of its own, read-only, matching rows by
+identity rather than by serial (serials are store-local). It agreed with every figure. Its comparator flagged all five
+changes planted in memory as a control. The ten store files hashed the same after its reads. Its records are
+`docs/levin-phase-floor/09/rehearsal_review/` (17 files checked, the two large pair files gzipped).
+
+**The copy-back.** 74 records were checked against a list made on the Mac Studio from its `SHA256SUMS` (`ec9282c6…`,
+copied as `laptop_rechecks/partC/SHA256SUMS_mac_studio`), and 5 run files against `run_files.sha256`, all OK. Kept
+on the Mac Studio, as `KEPT_ON_MAC_STUDIO.txt` lists: R35's store, `extract/` (181 MB), the two store-diff JSONs
+over 2 MB, and the run directory.
+
+**Issues.** `[08D-atol-share-is-formed-in-unscaled-units]`, `[08D-total-converged-does-not-speak-for-numeric-quad]`
+and `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]` close, as ruled at G4 (§8.4); the index goes
+from 147 to 144. Part C's `issues.md` holds three observations, none proposed and none opened:
+- a store written before `5573c5e8` can be fingerprinted or opened only from an older tree, which §8.2 intends;
+- R35's False share (36 %) is not comparable with the census's (10 %), because R35's scope differs;
+- `rho_reuse` touched 27 rows.
+
+**`CLAUDE.md`.** Part C's `rehearsal/scripts/` (four of them not `black`-clean) join the exempt list as records of the
+run. Part B's `code/scripts/` and the review's scripts are `black`-clean.
+
+## State handed on (09 complete)
+
+- 09 is complete. Its code is `5573c5e8`.
+- **Kept on the Mac Studio until the user says otherwise:** R35 and R34, A3 v2's rebuilt copy at
+  `var/levin-phase-floor-09/a3v2_copy/` (live and registered), and the worktrees `SecondaryGWKit-lpf09-9380f80` and
+  `SecondaryGWKit-lpf09-9ac989a`.
+- **Next for the campaign:** the triage table of the board's open issues, then the closing records commit.
