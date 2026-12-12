@@ -104,6 +104,15 @@ cross: $\varepsilon k\eta = 10^{-7}$ at $k\eta \approx 4.5\times10^8$.
 5. **So `depth_max` ends it.** Each extra level doubles the region count, which is how a row
    reaches 966,508 regions.
 
+> **Correction (2026-12-12, at `levin-phase-floor`'s close).** Item 2's "cancel identically" overstates. $G$'s leading
+> phase runs on conformal time, at rate $k/H$, and $T_r$'s on the sound horizon, at $c_s r/H$. So on `r == k` the slow
+> group `G+r` has a leading rate of $k(1-c_s)/H$, not zero: about 3.7 times slower than `G-r`, and not stationary.
+> `levin-phase-floor` 03 (its M5) measured $|\theta'_{G+r}|/|\theta'_{G-r}|$ = 0.26795–0.26885 on its rows R1–R5,
+> against $(1-c_s)/(1+c_s) = 0.267949$. The mechanism did not rest on exact cancellation: that campaign's 01 found the
+> floor in cancelling and non-cancelling groups alike (H-anchor), and its 05 and 06 removed it by re-anchoring the
+> phases. The rest of this section is left as written. `[01-slow-group-leading-terms-do-not-cancel]`, closed on that
+> campaign's board.
+
 ### 2.3 What it accounts for
 
 - **The scaling of §2.1.** The declared error tracks $\varepsilon k\eta$ across $k$ and both bands.

@@ -1,6 +1,18 @@
 # levin-phase-floor campaign — implementation state
 
-**Last updated:** 2026-11-07 · **Status: LAYER 1(a) AND THE STORED PHASE LANDED FOR $G$ AND $T$ — 01, 03, 04, 05, 05a and 06
+**Last updated:** 2026-12-12 · **Status: CLOSED on 2026-12-12, on the user's word** (Decisions, **Campaign close**).
+Every prompt on the plan has landed or was superseded: 01, 03–06, 06a–06m, 07, 07a–07d, 08, 08a–08c and 09 landed, and 02
+stopped and was superseded by 03. Gates G1–G4 are answered (§2).
+- **The depth-20 cost cliff that opened the campaign is gone.** At 08's code no call at `1e-7` reaches the depth cap,
+  and one call of 144,741 at `1e-8` does, held by its own round-off floor (§2.4). The cap is a cost guard at 20.
+- **What a row stores about its error and convergence is stated.** `total_converged` is documented (08a–08c). Since 09
+  each row also stores `numeric_quad_converged` and `total_within_request`, with its bound `A_row` in its metadata
+  (§2.5).
+- **Its open issues were triaged once** ([`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)). Four
+  closed (§4). The other 38 stay in §3 as the record, each with a line saying where it is assigned in
+  `docs/OPEN_ISSUES.md`. The four issues assigned here from other boards were ruled on those boards (§3, at its end).
+
+*The status as it stood on 2026-11-07, kept as written:* **LAYER 1(a) AND THE STORED PHASE LANDED FOR $G$ AND $T$ — 01, 03, 04, 05, 05a and 06
 landed, 02 stopped and superseded; gate G1 answered 2026-10-26; G2 written up and answered in
 part on 2026-10-27 (§2.3); 06a's depth census landed the same day (C1 and C2 hold), and G2 is
 answered: layer 2 is not needed at this code. Next are 07 (the stationary-point guard,
@@ -122,7 +134,7 @@ two named hypotheses, H-cancel and H-anchor (README §0.2). Then it lands the re
 admits.
 
 **Campaign:** [`README.md`](README.md) ·
-**Code:** none in 01–04; layer 1(a) in 05 (`120fdfe`, $G$) and 05a (`1fc349c`, $T$); the producers' stored phase in 06 (`dc9d28c`) ·
+**Code:** none in 01–04; layer 1(a) in 05 (`120fdfe`, $G$) and 05a (`1fc349c`, $T$); the producers' stored phase in 06 (`dc9d28c`); every later prompt's in §1's Commit column, the last 09's `5573c5e8` ·
 **Verification:** `docs/levin-phase-floor/VERIFICATION.md` (created by 01), with each prompt's
 records in `docs/levin-phase-floor/NN/` ·
 **Index:** [`docs/OPEN_ISSUES.md`](../../docs/OPEN_ISSUES.md) §1.24
@@ -224,6 +236,7 @@ records in `docs/levin-phase-floor/NN/` ·
 | **G3** | **Answered: L2 closed; the depth cap kept at 20 as a cost guard; the `local_atol` question closed and the row's absolute bound opened; `total_converged` documented now, a row-level definition after the `atol` question; `rtol = 1e-7` kept** (2026-12-08). On the G3 write-up (§2.4), the user: *"I accept yout recommendations for the G3 questions"*. So: **L2** closes, layer 2 not needed (one census call reaches the cap, held there by its round-off floor; `[08D-cap-call-is-floor-limited-past-the-cap]` folded in, not opened); **Q4 (iii)** `DEFAULT_LEVIN_MAX_DEPTH = 20` stays a cost guard, a returned untrusted or unchecked leaf at the cap leaving the call unconverged, its basis to be written into the constant's comment; **Q4 (iv)** the length-share `local_atol` branch is gone (since 06c) and the question closes, and `[08D-atol-share-is-formed-in-unscaled-units]` opens, to decide what absolute bound a row requests; **Q4 (v)** `total_converged` is documented as meaning that every Levin call met its own request, and a row-level definition waits on the `atol` question: `[08D-total-converged-does-not-speak-for-numeric-quad]` opens, `[06m-calls-flagged-unconverged-within-their-request]` closes (its class is empty at 08's code), `[07c-stopped-leaf-declaration-overstates]` narrows to its one census call and `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]` to its 400 / 264 cancelling rows; **Q5** `rtol = 1e-7` is kept for the Levin calls, and `[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]` opens, references for its 49 rows next. The constant's comment and `total_converged`'s documentation are code and docstring changes, for a short prompt of their own, not yet written. 08 is complete |
 | **G4** | **Answered: the row's bound kept and stated; `total_converged` kept as F1, with `numeric_quad_converged` and `total_within_request` beside it; the cancelling rows reported; `numeric_quad`'s understatement recorded; Part C R35 only** (2026-12-10). On the G4 write-up (§2.5), after 09's Parts 0 and A, the user: *"Yes, I accept all those recommendations."* So: **Q-A (a)** no call's request changes, and the code and comments state the row bound $(1+z_{\rm response})\sum_i{\rm atol}_i$; **Q-B (c)** two stored columns, `numeric_quad_converged` (scipy's own report, kept with `full_output`) and `total_within_request` (`total_abserr` ≤ max(`rtol`·\|total\|, $A_{\rm row}$)), `total_converged` unchanged, the analytic flag's documentation corrected; **the cancelling rows (a)** reported by the row test, not re-requested; **Q-C (a)** `[08D-numeric-quad-moves-beyond-its-declared-error-between-rtols]` closes and `[09A-numeric-quad-declared-error-understates-at-the-seam]` opens, not assigned and off `handover`'s path; A-2 to A-6 not opened. `[08D-atol-share-is-formed-in-unscaled-units]`, `[08D-total-converged-does-not-speak-for-numeric-quad]` and `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]` close in Part C's records commit, once R35 certifies Part B. Written into prompt 09 §8 |
 | **09 Part C** | **09's records land: R35 equals R34 but for the two new columns, each its definition; three issues close** (2026-12-12). On the user's word, The user: *"Yes, push it and dispatch Part C."* The Mac Studio was idle when the user asked (load 2.5, no job, the lock free). Part B's `5573c5e8` passed the orchestrator's review and was pushed. Part C was dispatched with prompt §8.5, which restates S0′ as an AST comparison (R34's tree and Part B's parent differ by 08a–08c's text only), excludes 08's volatile kinds from P3, and checks P4 against the stored `A_row`, which cannot be rebuilt from stored values. P1–P5 hold, and a laptop review with its own readers agreed on every figure. `[08D-atol-share-is-formed-in-unscaled-units]`, `[08D-total-converged-does-not-speak-for-numeric-quad]` and `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]` close, as ruled at G4 (prompt §8.4). Part C's three observations (an older store is read only from an older tree; R35's False share is not comparable with the census's; `rho_reuse` on 27 rows) open nothing |
+| **Campaign close** | **The campaign closes; its open issues are triaged once** (2026-12-12). After 09 the orchestrator put one triage table of the board's 42 open §3 issues to the user ([`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)), with four decisions in it: `[05-b1-moves-stored-a3v2-totals-beyond-their-error]` closed as superseded (no physics is read from A3 v2); a dated correction note in `docs/handover/A3-V2-FINDINGS.md` §2.2 closing `[01-slow-group-leading-terms-do-not-cancel]`; `[06-time-integrals-must-reach-late-resonances]` to the one-loop build; and rulings on the four issues assigned here from other boards. The user: *"Yes, I accept the table and all four decisions"*. Four issues close (§4) and 38 stay in §3, each assigned; three close on `handover`'s board and one narrows on `levin-refactor`'s (§3, at its end). |
 | **06b close** | **06b's records land; its header issue stays open** (2026-10-28). The Mac Studio review stopped on check 10 alone (the census log has no What shipped section, and its deviation 19, no over-budget pass, is unclassified): *"If the only issue is that the agent didn't say whether anything went over budget, then I don't care. Just accept it."* `[07-roundoff-exit-assumes-bisection-cannot-help]`: *"seems that we should keep it open until we've fixed W2 at least."* W2's failure is opened as `[06b-moved-calls-declare-less-than-their-error]`. W4's three depth-20 calls narrow `[06b-premise-check-can-chase-a-flat-residual-to-depth-max]`: *"If we already have this on the board, there's no need to duplicate."* Not opened: C3 (06a's stationary-point calls moving, *"07 will presumably validate with its reference values"*), C4 (the analytic blocks as where the exit fired, *"more a downstream consequence of another issue"*), N1 (the exit now dead on the rehearsal scope, *"not actually a problem"*) and N2 (the analytic blocks' flags not stored, *"not a problem unless we need them later"*). The analytic-block reading of W1 and W4 had been accepted before the launch: *"For 06b, that reading is reasonable."* |
 | **06c stall rule** | **Three failed splits in a row, and an infinite parent never counts as failed** (2026-10-28), after 06c's Part A stopped before committing: two in a row at $\rho = \tfrac12$ stalled `test_levin_quadrature`'s SincIntegral at depth 2, unconverged and dishonest (true error $6.55\times10^{-6}$, declared $4.85\times10^{-6}$), and stalled the stationary-phase oracle, whose $x = 0.5$ is a node with an infinite floor. Of the measured forms the user chose (b): *"Can we try (b)"*; then, on (b2): *"Then it sounds that b2 would likely work effectively in prouction when the stationary phase point is cut out. Would you agree?"* and *"Yes, please do that"*: adopt (b2), add census prediction X6 (no call 06b reported converged has a stalled leaf), and allow 06b test 3's `num_phase_limited_regions == 0` to change. A tuned $\rho$ (0.75) was not taken. The margin is thin: three-in-a-row stalls SincIntegral at $\rho \le 0.30$. 06c §8 |
 | **06c stall withdrawn** | **The stall rule leaves 06c; re-measure after 07** (2026-10-28). Part A stopped a second time: (b2) stalls on lines through a stationary point, where Levin leaves' error estimates rise under bisection until the fallback takes over (about depth 5–6), giving true errors $6.5\times10^3$–$9\times10^{11}$ × the request where the parent's were 0.02–315 ×, and one dishonest result ($c = 10^5$, $x_s = 0.382$: true $4.3\times10^{-3}$, declared $4.1\times10^{-3}$), reproduced by the orchestrator. The global budget without a stall rule reproduces the parent on the converged cases. The user: *"(A). Let's remeasure the stall question after 07"*. A residual flat in $h$, or a request that cannot be met, is chased to `depth_max`: a cost in work, not in honesty. 06c §8; `[06b-premise-check-can-chase-a-flat-residual-to-depth-max]` |
@@ -751,31 +764,12 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
 ## 3. Active and unresolved issues
 
-- **[01-slow-group-leading-terms-do-not-cancel]** *(opened 2026-10-25 by prompt 01, its I1)* —
-  $G$'s and $T$'s leading phases do not run at the same rate.
-  - $G$'s leading phase runs on conformal time `tau`, at rate $1/H$
-    (`GkSourcePolicyData.py:142`, `primitive_phase.py:291-310`).
-  - $T$'s runs on the sound horizon `cs_tau`, at rate $c_s/H$ (`TkSourceFunctions.py:184`,
-    `:205-236`).
-  - So on `r == k` the "slow" group `G+r` has leading $d\Psi/dz = -k(1-c_s)/H$, not zero, and
-    `G-r` has $-k(1+c_s)/H$. In radiation that is about $0.42$ against $1.58\,k/H$: slower by about
-    3.7, not stationary. The exactly cancelling geometry would be $r = k/c_s$.
+**At the campaign's close (2026-12-12)** every entry left in this section is assigned, and a line headed
+**Assigned (2026-12-12)** in each says where: three to `handover`, three to error-bound completeness, five to
+the Clenshaw–Curtis fallback campaign, nineteen to a Levin-accuracy campaign not yet planned, three to the one-loop
+build (two of them since 2026-11-08) and five as inert. The section stays as their record; the index
+(`docs/OPEN_ISSUES.md`) says where each one lives. Four closed at the close and are in §4.
 
-  **Impact:**
-  - findings §2.2's *"cancel identically"* and README §0.2's *"cancel"* overstate this;
-  - H-cancel's mechanism becomes a partial cancellation;
-  - §2.7 layer 1(b), composing $(s_Gk + s_rr)\tau_s$, cannot give a zero coefficient while the
-    factors use different primitives. That bears on G1 Q2.
-
-  **Next step:** check `theta_deriv` of `G+r` and `G-r` numerically on one candidate row in 03.
-  Then a correction note on the findings document, which is left as written.
-
-  **Narrowed (2026-10-25, prompt 03, M5):** the numerical check is done, and the issue stands as
-  written. At five abscissae of the `Gr` sub-interval on R1–R5, $|\theta'_{G+r}|/|\theta'_{G-r}|$
-  is 0.26795–0.26885, against $(1-c_s)/(1+c_s) = 0.267949$ at $c_s^2 = 0.333333$: worst deviation
-  +0.34 %. So `G+r` oscillates at about 0.27 of `G-r`'s rate, and the cancellation is not exact. R6
-  and R7 (`q == r == k`) have no `Gr` sub-interval. What remains is the correction note on the
-  findings document. VERIFICATION §3.2.
 - **[03-storefixtures-standin-pickle-and-exit-rows]** *(opened 2026-10-25 by prompt 03, its I3)* —
   `StoreFixtures` cannot carry A3 v2's objects as they stand.
   - `standin_pool`'s `StandinRef` and `_copy` serialise with standard `pickle`, which cannot carry
@@ -792,6 +786,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** 04 reuses 03's harness. A change to `StoreFixtures/`, which is test-support code,
   is outside 01–04's remit.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): recorded as inert (index §3): test support; a trap only for the next stand-in pool on a real store, which no planned prompt builds. The user: *"Yes, I accept the table and all four decisions"*
 - **[01-depth20-floor-eta-is-wrong-above-1e12]** *(opened 2026-10-25 by prompt 01, its I4)* —
   `docs/handover/a3-v2/findings/depth20_floor.py`'s $\eta(z)$ integrates from $z$ to $10^{15}$.
   - So it departs from the stored `eta_response` from $z \approx 1.2\times10^{13}$, and is
@@ -800,6 +796,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
     $F$ to anyone reusing it on seam rows.
   - **Next step:** a docstring note, or read the row's `eta_response` instead. It is a findings
     script, not this campaign's code.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): recorded as inert (index §3): a dated findings script, kept as written; a trap only if reused at seam rows. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[05a-t-phase-abscissa-rounding-remains]** *(opened 2026-10-26 by prompt 05a, its §6 agent's
   X2)* — $T$'s phase is evaluated at $z = {\rm expm1}(u)$ rounded to a double, which puts about
@@ -836,6 +834,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
     $10^{-4}$ of the excess. **Next step** unchanged, with one option added: a declaration of the
     term for cosmological groups, as 06h declares the abscissa term for the Bessel groups.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: phase precision: the `expm1` abscissa, producer side. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[05-store-value-diff-compares-volatile-columns]** *(opened 2026-10-26 by prompt 05, its §5
   rehearsal agent's P1 and P2)* — `tools/store_value_diff.py` compares every row column except a
   row's serial, its timestamp and the columns that name another row. So two builds of the **same**
@@ -863,105 +863,7 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   [`VERIFICATION.md`](../../docs/levin-phase-floor/VERIFICATION.md) §5.1;
   `docs/levin-phase-floor/05/rehearsal/issues.md`.
 
-- **[05-b1-moves-stored-a3v2-totals-beyond-their-error]** *(opened 2026-10-26 by prompt 05, its §6
-  agent's W1)* — `handover` B1's code ($p$: B1, without 05's change) moves A3 v2's stored
-  `QuadSourceIntegral` totals well beyond their stored `total_abserr`. Under $p$ the row's
-  `QuadSource` is recomputed in-process, and is bit-identical to the stored row at every stored node
-  plus B1's 3 (L0, in all 109 units).
-  - **36 of the 39 sampled rows** lie outside the stored error, by 5.2× (`ctrl-mid-2`) to 1.5e5×
-    (`mid-G-r-3`).
-  - **The relative change** runs from 5.7e-6 to 0.75 (R4). On `low-G-r-2` the total **changes
-    sign**: stored −3.05e-24, $p$ +3.73e-23.
-  - **03's rows** move by 84× (R6) to 1.21e4× (R1) their stored error.
-  - **The three rows within error** are `low-Gqr-3`, whose stored error is infinite, and the two
-    `NULL` controls, which are bit-identical.
-
-  **Impact:** A3 v2's stored totals are pre-B1 values, and no row with a Levin sub-interval agrees
-  with this tree within its declared error. It extends R8's change of up to 0.80 relative on one
-  triple (`docs/handover/b1/r8/`) to A3 v2. It bears on `handover`, which owns A3 v2: whether A3
-  v2 is rebuilt at B1 or later before any physics is read from it.
-
-  **Next step:** that decision, for the user. The census-based findings (01, `A3-V2-FINDINGS.md`)
-  read cost, not values, and are affected through the next issue instead.
-  [`VERIFICATION.md`](../../docs/levin-phase-floor/VERIFICATION.md) §5.2;
-  `docs/levin-phase-floor/05/wider/issues.md` W1.
-
-  **Widened to the whole store (2026-10-27, prompt 06a's census, issues X3).** At the current code
-  and `1e-7`, the total moves beyond the stored `total_abserr` on 6,187 of the 8,722 rows with a
-  finite, non-zero stored error. It moves beyond 10× on 5,677 rows and beyond 100× on 4,818. The
-  median is 286× and the largest $8.6\times10^5$× (`2-1524`). The relative change has median
-  $1.2\times10^{-3}$ and maximum 42.6. 2,377 rows are bit-identical, mostly rows with no Levin call.
-  05's $p$ units give the same size on their 38 rows, so the effect is B1's, not the census's. The
-  next step is unchanged. `VERIFICATION.md` §6a;
-  `docs/levin-phase-floor/06a/issues.md` X3.
-
-- **[06b-premise-check-can-chase-a-flat-residual-to-depth-max]** *(opened 2026-10-28 by prompt
-  06b, its §2 test 5)* — under 06b one LiouvilleGreen call of the 1,026 that moved runs to
-  `depth_max`, chasing a step-(4) residual that does not fall with $h$.
-  - **Where seen.** `test_3bessel_analytic.py`'s `test_JJJ` at seed 15, its second draw (J110,
-    $(k, q, s) = (0.8743, 4.9331, 0.1827)$), phase group 3, `rtol` $10^{-10}$, order 12
-    (`docs/levin-phase-floor/06b/calibration/out/lg_seed15_trail.txt`). The parent accepts
-    $\log x \in [8.44, 14.84]$ at depth 2 through the exit (residual $3.5\times10^{-15}$, floor
-    $2.2\times10^{-13}$) against its premise (halves/own 0.042). Under 06b the call goes from 6
-    regions, depth 5 and 23 solves to 602 regions, depth 20 and 2,295 solves, with 56
-    Clenshaw–Curtis regions at depth 20 in $[10.6797, 10.6904]$. `abserr` moves
-    $2.636\times10^{-10} \to 2.634\times10^{-10}$, the value by $5\times10^{-11}$ relative,
-    `converged` False under both; the test passes under both.
-  - **The mechanism, as far as measured.** Along the ancestry of $\log x = 10.6797$ the residual
-    stays at $1.2$–$2.2\times10^{-15}$ from depth 2 to 17 while the eq. (151) floor falls from
-    $2.2\times10^{-13}$ to $7.8\times10^{-20}$. The premise passes $\tfrac12$ only at depth 4,
-    where the floor is already below the residual, so the exit cannot fire again. Elsewhere the
-    same flat residual collapses to $\sim10^{-21}$ once a region stops containing some point
-    (depth 13 and 16 on two other ancestries). So something localised, which eq. (151) does not
-    model, sets the residual. What it is is not diagnosed. The parent's exit had been accepting
-    that real floor because eq. (151) at depth 2 happened to exceed it.
-
-  **Impact:** cost (×100 solves on that call) and the cap, with no change to the value or the
-  declared error. It bears on 06b §5's W4 and G2's L2. One call in 4,320 on the laptop's draws;
-  A3 v2's rate is §5's to measure.
-
-  **Next step:** score W4 in 06b §5. If calls reach the cap there, diagnose what sets the flat
-  residual on one of them before any remedy.
-
-  **Narrowed 2026-10-28** by 06b's census (W4 fails): on A3 v2, three analytic-block calls at
-  `1e-8` failed the premise on 4–7 regions and then bisected to depth 20: `2-1704` Y1 (1,136
-  regions, 640 at depth 20), `2-13964` J1 (31,885 regions, 21,840 at depth 20, 127,539 solves, 159 s)
-  and `3-34987` J2 (14,293 regions, 6,960 at depth 20). None at `1e-7` (deepest 18); no unit over
-  budget. **All three calls end `converged`**, their summed error 0.03, 0.53 and 0.28 of the request
-  $\max(\texttt{atol}, \texttt{rtol}|v|)$: the depth was spent meeting per-region tests, each region
-  at `rtol` against its own value, not the call's. Whether the residual is flat in $h$ on these
-  calls has not been measured. Prompt 06c's single budget for the call bears on it directly
-  (`[07-per-region-acceptance-misses-a-cancelling-total]`).
-
-  **Assigned (2026-10-28): re-measured after 07.** 06c tried a rule that stops refining a leaf once
-  splitting stops halving its error, and withdrew it after two stops: it misfires where the
-  estimate is not yet trustworthy (before resolution; Levin leaves across a stationary point).
-  The user: *"(A). Let's remeasure the stall question after 07"* (Decisions, **06c stall
-  withdrawn**). 06c's census records each flat-residual call's ratio sequence for that
-  re-measurement.
-
-  **Narrowed 2026-10-30:** the flat residual is, on the evidence, mostly the end-node offset
-  `[06c-chebyshev-end-nodes-miss-the-span]`: on 06c's census, 1,179 of the 1,222 deep Levin levels
-  with residual above 10× floor do not tile, and pinning the end nodes stops the chase on 29 of
-  30 sampled depth-20 calls; the one left holds a stationary point. Fixed at its source by 06e.
-  **Assigned (2026-10-30): what remains goes to 07.** After 06e the cases left are 07's window
-  leaves, whose error is flat (06d's node term, or a caller's `theta_abserr`, LiouvilleGreen seed
-  0 call 15: 4.55e-12 against a request of 2.59e-12) and which 07 §0.2 (ii) keeps from being
-  floor-limited. QUADPACK's rule, round-off detected when bisection leaves the error flat a set
-  number of times, is 07's answer for them, measured on its stuck cases (07 §9 point 8; Decisions,
-  **07 fourth stop**: *"Let's go for (b)"*).
-
-  **Narrowed 2026-10-31** by 06e's census (Z2 and Z5 fail, its D1): outside the 720 rows one call
-  reaches depth 20, `g-1e-8-0-33995` call 5 (`G−q+r`, $k = r = 3.14\times10^5$, $q = 10^5$),
-  unconverged with 8,706 regions (8,600 Clenshaw–Curtis, 3,064 at depth 20), 105 s against 06c's
-  9.2 s. Its floor, $1.333\times10^{-33}$ against atol $6.69\times10^{-34}$, is 06e's node term
-  ($1.318\times10^{-33}$, of it $|E|$ $1.312\times10^{-33}$), with no declared-phase term. The
-  node displacement $\Delta_k$ is set by the spacing of doubles at $x \approx 20$, not the leaf's
-  width, so the floor summed over leaves stays where it is under splitting and the loop chases it.
-  06c's code stopped this call at depth 13 on a floor of $4.99\times10^{-32}$. At `1e-7` it
-  converges at depth 11. How the leaves' node terms combine is
-  `[06e-node-errors-add-in-absolute-value]`
-  (`docs/levin-phase-floor/06e/census/out/cmd/58_z2_call_detail.txt`).
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to `handover` (index §1.1), on its path: every value-changing `handover` prompt needs a `CLAUDE.md` rule 7 pair, and the tool's exit code cannot certify one; each pair since 05 has classified the four volatile kinds by hand (09's P3 did). Either a small tooling prompt names them in `config/`, or each pair keeps classifying. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[06c-budget-can-stop-on-a-pre-asymptotic-residual]** *(opened 2026-10-28 by prompt 06c,
   §1–§3, from its first code commit `79ae8c7`, never pushed)* — under one budget for the call,
@@ -1085,22 +987,7 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   question recorded on 2026-10-29. 06m's noise clause has entered the trust check since; whether it
   answers that question is not re-scored here. The user: *"Yes, close the four issues."*
 
-- **[06c-census-budget-is-not-enforced-inside-a-levin-call]** *(opened 2026-10-30 from 06c's
-  census, its C5)* — the census harness's per-unit budget (300 s) is checked only at the next
-  `PrimitivePhase.theta_mod_2pi` entry past the deadline (04's I9), which a long Levin call never
-  makes until it finishes.
-  - **Where seen.** 06c's census: nine units ran 314–1,185 s and finished `done`, none marked over
-    budget (census log, deviation 22). No verdict depended on it.
-
-  **Impact:** a unit can overrun its budget about 4× unmarked, so an over-budget count understates;
-  06e's and 07's censuses inherit the harness.
-
-  **Next step:** record it against the harness in 06e's census; a deadline check inside the Levin
-  loop, if wanted, is harness work, not the integrator's.
-
-  **Not met 2026-10-31** by 06e's census: no unit's `wall_s` exceeds 300 s (the largest 105 s), so
-  the harness's gap did not bite (`docs/levin-phase-floor/06e/census/log.md`). Still open for 07's
-  census, which inherits the harness.
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to error-bound completeness (index §2): what remains is the near-singular `test_YJJ_log_singularity` class, input conditioning that no estimate inside the quadrature reaches, and the noise question. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[06e-cc-declared-phase-term-is-a-crude-proxy]** *(opened 2026-10-31 by the orchestrator, from
   06e's census, its D4, on the user's word)* — on the Clenshaw–Curtis fallback the
@@ -1154,6 +1041,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   It reached a call's convergence once, through the round-off exit's premise
   (`[07-roundoff-exit-assumes-bisection-cannot-help]`), on a Levin root, not on this branch.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to the `AdaptiveLevin` Clenshaw–Curtis fallback campaign (index §1.3). The user: *"Yes, I accept the table and all four decisions"*
+
 - **[06h-platform-sin-cos-are-not-correctly-rounded]** *(opened 2026-10-31 by prompt 06h's code
   agent, its Observation 2)* — `LiouvilleGreen/bessel_phase.py` says, in `MAX_SUPPORTED_X`'s comment
   and `BesselPhaseFunction.sin_cos_theta`'s docstring, that the platform's `sin` and `cos` "were
@@ -1171,6 +1060,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** re-derive or re-measure `EVALUATION_FLOOR` against a faithful (not correctly
   rounded) library, and correct the three docstrings, when `bessel_phase.py` is next opened.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: phase precision: a wrong docstring basis, and `EVALUATION_FLOOR` re-derived when `bessel_phase.py` is next opened. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[06h-builtin-sum-is-compensated-on-scalars]** *(opened 2026-10-31 by prompt 06h's code agent,
   its Observation 3)* — since Python 3.12 the builtin `sum()` adds a sequence of exact Python floats
@@ -1190,6 +1081,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** replace `sum()` by a left-to-right sum in `residual` and `theta_deriv` when this
   module is next opened, with a bit-identity test on a three-residual cell; grep the other callables.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: phase precision: a last-bit scalar/array difference, not observed. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[06g-node-limited-stop-can-end-a-call-refinement-would-converge]** *(opened 2026-11-01 by
   prompt 06g's code agent, its Observation 1)* — 06g carries the fallback leaves' node errors as
@@ -1234,6 +1127,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   on trees the $10\pi$ gate reshaped
   (28–72 route changes a call). None is referenced.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to the `AdaptiveLevin` Clenshaw–Curtis fallback campaign (index §1.3). The user: *"Yes, I accept the table and all four decisions"*
+
 - **[06m-levin-floor-misses-node-rounding-far-from-the-origin]** *(opened 2026-11-06 by the
   orchestrator on the user's word, from prompt 06m's code agent, its Observation 1)* — the Levin
   branch's round-off floor, eq. (151) plus the declared endpoint term, has no term for the rounding
@@ -1266,6 +1161,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   censuses can count Levin leaves with $\Delta_1/\phi_P > 10$, and returned Levin leaves at
   $|x|\,\theta'\,\varepsilon$ above their floor. If production reaches it, a node term for the Levin
   branch beside 06e's.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: the Levin solve's error model. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[07-cc-interior-nodes-shift-with-a-rounded-midpoint]** *(opened 2026-11-07 by the orchestrator
   on the user's word, from 07's §2 stop)* — `chebyshev_matrices` maps the nodes as
@@ -1314,6 +1211,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   rehearsal pair. Or a leaf returns its value less $E$, not only bounded by it. Related:
   `[06e-node-errors-add-in-absolute-value]`.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to the `AdaptiveLevin` Clenshaw–Curtis fallback campaign (index §1.3). The user: *"Yes, I accept the table and all four decisions"*
+
 - **[07-cc-fallback-ignores-a-reversed-span]** *(opened 2026-11-07 by 07's Part A, its
   observation O1; first seen by the set-aside work)* — `_adaptive_levin_subregion_cc()` weights its
   Clenshaw–Curtis sum by $|b - a|$, so on a reversed `x_span = (b, a)` a fallback region returns the
@@ -1330,6 +1229,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   **Next step:** sign the weight by the span's orientation, or refuse a reversed span at the
   facade; a small prompt, with a test on a reversed span through both branches.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to the `AdaptiveLevin` Clenshaw–Curtis fallback campaign (index §1.3). The user: *"Yes, I accept the table and all four decisions"*
+
 - **[07-cc-node-term-takes-one-phase-per-node]** *(opened 2026-11-07 by 07's Part A, its
   observation O7)* — the fallback's node term (`_cc_node_term_parts()`, 06e) takes one $\theta'$ per
   fine node, through the basis's `theta_prime_on_fine_grid()`. 07's generic interface lets a basis
@@ -1343,6 +1244,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** when a multi-phase basis is added, a node term summed over phases, each with its
   own $\theta_i'$ and amplitude.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): recorded as inert (index §3): a trap only if a basis of more than one phase is added; `_Basis_SinCos` has one. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[07-location-cuts-a-flat-stretch-at-every-zero-sample]** *(opened 2026-11-08 by the
   orchestrator on the user's word, from 07's Part B stop 1)* — a phase that varies, then is
@@ -1361,6 +1264,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** act if a caller produces one: a test with a partly flat phase, exact and noisy,
   then a rule for both.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): recorded as inert (index §3): no production phase is flat over part of a span, and the user dropped the rule at 07. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[07-equal-momenta-difference-group-beats-at-zero-frequency]** *(opened 2026-11-08 by the
   orchestrator on the user's word, from 07's Part B stop 1)* — where $G$ is smooth and $T_q$, $T_r$
@@ -1430,6 +1335,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   leaves), then reference production calls at the largest raw phases. Not assigned. The user: *"Yes,
   items 6–8 as revised"*.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to error-bound completeness (index §2): a possible understatement of up to 3× at large raw phases, not seen on any referenced production call. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[07c-stopped-leaf-declaration-overstates]** *(opened 2026-11-20 by the orchestrator on the user's
   word, from 07c's census agent's `issues.md` item 2, the Mac Studio review's observation 2 and 07c's
   Part B log, Observations 5)* — a leaf 07c's stop returns untrusted declares
@@ -1464,6 +1371,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   stopped leaves, one carrying 0.897 of its declared error; without the stopped leaves' declarations it would meet its
   request. Three node-limited calls hold stopped leaves too, carrying at most 0.1 % of their error. No reference. Left
   for the row-level prompt that Q4 (v) (b) would be. The user: *"I accept yout recommendations for the G3 questions"*.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: declarations: tightness. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[07c-integrand-noise-above-the-cc-floor]** *(opened 2026-11-20 by the orchestrator on the user's
   word, from 07c's Part A `issues.md` items 1 and 3 and its Part B log, Observations 2)* — the
@@ -1529,6 +1438,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   `d_n.md`), to replace or bound the sampled term; then the overstatement and the six calls re-scored.
   Not assigned. The user: *"Yes, those rulings can stand"*.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: phase precision: a declared phase error for group calls. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[07d-levin-own-declaration-understates-below-20pi]** *(opened 2026-11-24 by the orchestrator on
   the user's word, from 07d's Part A `issues.md` item 1)* — the Levin route's own declaration, before
   its trust check, understates on about a fifth of the band leaves in every band up to $20\pi$, all of
@@ -1548,6 +1459,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** whichever campaign takes the Levin solve's error model. Not assigned. The user: *"I am
   happy with your proposed rulings, so open them in this commit"*.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: the Levin solve's error model. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[07d-cc-fallback-does-not-split-at-table-knots]** *(opened 2026-11-24 by the orchestrator on the
   user's word, from 07d's Part A `issues.md` item 5)* — on heavily knotted group leaves the integrand
@@ -1569,6 +1482,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   estimates, against V93T10, once `[07d-knot-readers-miss-the-three-bessel-sine-component]` is fixed.
   Not assigned.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to the `AdaptiveLevin` Clenshaw–Curtis fallback campaign (index §1.3). The user: *"Yes, I accept the table and all four decisions"*
+
 - **[07d-analytic-phase-steps-at-its-2pi-wraps]** *(opened 2026-11-24 by the orchestrator on the user's
   word, from 07d's Part A `issues.md` item 6)* — on analytic leaves `theta_mod_2pi` shows step
   structure at its $2\pi$ wraps.
@@ -1583,6 +1498,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   **Next step:** check `BesselPhaseGroup`'s reduction at the wrap, and measure the step against an
   analytic call's abserr. Not assigned.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: phase precision: `BesselPhaseGroup`'s reduction. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[07d-route-a-qawo-cost-scales-with-k-and-span]** *(opened 2026-11-24 by the orchestrator on the
   user's word, from 07d's Part A `issues.md` item 7)* — Route A's QAWO cannot read analytic blocks at
   large $|K|$.
@@ -1595,6 +1512,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** for `tools/filon_reference.py`'s owner, a Route A rule whose cost does not scale with
   $|K|$ times the span. Not assigned.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: reference tools, `tools/filon_reference.py`. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[07d-f0-steps-where-the-nearest-table-node-switches]** *(opened 2026-11-24 by the orchestrator on
   the user's word, from 07d's Part A′ `issues.md` item 1)* — $f_0$ steps in value at each midpoint
@@ -1616,6 +1535,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** whichever campaign owns the tables' interpolation (the nearest-node evaluation). Not
   assigned.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: phase precision: the tables' nearest-node evaluation. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[07d-knot-readers-miss-the-three-bessel-sine-component]** *(opened 2026-11-24 by the orchestrator
   on the user's word, from 07d's Part A′ `issues.md` item 2)* — the knot readers do not see knots in
@@ -1644,6 +1565,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   are unchanged, so a tool that walks `f[0]` alone still misses them. The user: *"Yes, go ahead with the issue rulings as
   recommended"*.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: reference tools, `tools/filon_reference.py` (production fixed at 08). The user: *"Yes, I accept the table and all four decisions"*
+
 - **[07d-leaf-reference-understates-its-own-error]** *(opened 2026-11-24 by the orchestrator on the
   user's word, from 07d's Part A′ `issues.md` item 3, the addendum's `issues_add.md` item 5 and the
   orchestrator's check of v4)* — the leaf references 07d measured against can understate their own
@@ -1671,6 +1594,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   **Next step:** this campaign, for the reference rule any re-run uses: settle on a stricter rule where
   $\hat\sigma$ is large, and cross-check with a second rule. Not assigned.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: reference tools. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[07d-v4-cannot-reference-high-v-levin-leaves]** *(opened 2026-11-30 by the orchestrator on the
   user's word, from 07d's diag5 `log.md`, proposed issue 3)* — Part A′'s leaf reference v4, and its
   48-point Gauss–Legendre rule, cannot reference a Levin leaf whose phase variation is large: their
@@ -1694,6 +1619,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   $\delta_1 = 0$, so the trust declaration $D$ is 0; VKDV declares only $|K - Q|$ there, and the knot intervals' own
   errors sum to 50–70× that. No reference reaches them. Folded in on the user's word (*"Issues: fine"*).
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: reference tools. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[07d-levin-declaration-at-making-understates-on-knotted-leaves]** *(opened 2026-11-24 by the
   orchestrator on the user's word, from 07d's Part A′ `issues.md` item 6)* — on the visited band, the
   tree's own Levin declaration at making understates widely on knotted group leaves.
@@ -1707,6 +1634,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   check.
 
   **Next step:** with the Levin solve's error model. Not assigned.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: the Levin solve's error model. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[07d-high-v-levin-leaves-understate-far-below-budget]** *(opened 2026-11-24 by the orchestrator on
   the user's word, from 07d's Part A′ addendum `issues_add.md` item 4 and the orchestrator's
@@ -1722,6 +1651,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** measure the class across the census's high-$V$ leaves, with the Levin solve's error
   model. Not assigned.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: the Levin solve's error model. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[08-blind-spot-unmeasured-where-leaf-references-reach-their-noise]** *(opened 2026-12-01 by the orchestrator
   on the user's word, from 08's Part A `issues.md` items 3 and 4, with the strata the user ruled on at Part A's
@@ -1742,6 +1673,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   `[07d-leaf-reference-understates-its-own-error]` and `[07d-v4-cannot-reference-high-v-levin-leaves]`), then
   the strata filled. Not assigned. The user: *"for now, just record these and move on"*; *"Issues: fine"*.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: reference tools. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[08-k-loses-to-q-on-three-bessel-cos-component-leaves]** *(opened 2026-12-08 by the orchestrator on the user's
   word, from 08's Part C f[1] measurement)* — on the trusted Levin leaves of the three-Bessel Y calls (amplitudes on
   `f[1]`, which multiplies $\cos\theta$; the prompt's "sine component") at 5–19 knots, the knot re-solve $K$ is less
@@ -1759,6 +1692,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   **Next step:** a later prompt measures and chooses the value threshold by call kind (or component), with the 12
   leaves' declaration attributed. Not assigned. The user: *"Yes, go ahead with the issue rulings as recommended"*.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: declarations: the knot re-solve's threshold by call kind. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[08-analytic-knot-redeclaration-leaves-abserr-unchanged]** *(opened 2026-12-08 by the orchestrator on the user's
   word, from 08's rehearsal agent's `issues.md` item 1 and its census agent's item 3)* — most analytic calls whose leaves
   are re-solved on their knots keep a stored abserr bit-identical to 07d's.
@@ -1775,6 +1710,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   **Next step:** from the census records, $|K-Q|$ against the call's abserr and its other terms on the analytic leaves
   with a knot check. Not assigned. The user: *"Yes, go ahead with the issue rulings as recommended"*.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: declarations: unexplained, honesty not affected. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[08-knot-redeclared-leaves-outside-x9]** *(opened 2026-12-08 by the orchestrator on the user's word, from 08's
   census agent's `issues.md` item 4 and the Mac Studio review's observation 4)* — re-solved leaves returned
   floor-limited are outside X9's population.
@@ -1786,6 +1723,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 
   **Next step:** X9's check extended to floor-limited re-solved leaves, and the nine NaN records explained. Not
   assigned. The user: *"Yes, go ahead with the issue rulings as recommended"*.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: declarations: a check not extended, and nine NaN records. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[08-quadsource-knots-read-through-private-attributes]** *(opened 2026-12-08 by the orchestrator on the user's word,
   from 08 Part B's log, observation 2)* — `QuadSourceIntegral` reads the integrand's knots through attributes the objects
@@ -1801,6 +1740,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   **Next step:** a public knot accessor on each class (beside `z_samples`), and `QuadSourceIntegral` reading it. Not
   assigned. The user: *"Yes, go ahead with the issue rulings as recommended"*.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to `handover` (index §1.1), on its path: D1 and D2 change `PrimitivePhase`, `TkSourceFunctions` and the $G_k$ spline; if a private attribute's shape changes, the knot list shortens silently and 08's knot fix stops acting. A public knot accessor belongs with D2, or D2 checks X10 again. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[09A-numeric-quad-declared-error-understates-at-the-seam]** *(opened 2026-12-10 by the orchestrator on the user's word at G4, from 09's Part A `issues.md` A-1)* — at seam rows `numeric_quad`'s declared error, scipy `quad`'s estimate with `limit=100`, does not bound its error against a reference, and `quad` reports nothing.
   - **Measured** (`docs/levin-phase-floor/09/measurement/out/tables_09.md` table 4; references `quad` at `epsrel` 1e-13 with `limit` 10000, and composite Gauss–Legendre). Honest means $|V - s\sum{\rm ref}| \le E$, with $E$ the row's scaled `numeric_quad` abserr:
     - movers with no group call: 7 of 23 honest at `1e-7`, 13 at `1e-8`;
@@ -1814,6 +1755,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   **Impact:** a seam row's `total_abserr` can understate its quadrature error by up to about 18× at `1e-7`, though the error is within what D1 accepted for that band.
 
   **Next step:** a better error estimate or rule for `numeric_quad` at the seam, measured first. Not assigned; not on `handover`'s path. The user: *"Yes, I accept all those recommendations."*
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to error-bound completeness (index §2): `numeric_quad`'s declared error at seam rows does not bound its error; ruled off `handover`'s path at G4. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[06-time-integrals-must-reach-late-resonances]** *(opened 2026-10-27 by the orchestrator,
   from the user's decision on 06's P1, Decisions **06 P1** and **07 scope**)* — the time integrals
@@ -1832,6 +1775,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   **Next step:** a separate physics prompt, after 07 (the user, 2026-10-27). Its scope is set
   when it is written: which integrals, in which model, and how late is late enough.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to the one-loop build (index §1.25), which is not yet a campaign: which configurations need the QCD crossover and $e^+e^-$ annihilation in range is the one-loop sampling's scope. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[06-s2-window-metric-floors-on-phi-t-structure]** *(opened 2026-10-27 by prompt 06, its §6
   agent's W4)* — 04's φ metric, the RMS residual of a degree-4 fit over 9 consecutive samples,
   measures $\varphi$'s own shape wherever that exceeds the storage noise. So a rule bounding the
@@ -1849,6 +1794,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   residual of an exact $\varphi$ on the same samples, rather than by $\sigma_{t_5}$.
   `docs/levin-phase-floor/06/wider/issues.md` W4.
 
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): recorded as inert (index §3): a floor on what a metric may assert. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[06-ray-task-output-does-not-reach-the-launch-log]** *(opened 2026-10-27 by prompt 06, its
   rehearsal agent's P2)* — `_build_phase`'s disagreement warning and `_check_phase_sign` run inside
   Ray tasks, and in both rehearsal builds the launch log and `stdout.log` hold only the `Datastore`
@@ -1863,6 +1810,8 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
   **Next step:** show once, on a rehearsal build, whether a task's `print` reaches the driver's
   log; if not, record warnings in a durable place (a stored metadata field or a run-directory
   file). `docs/levin-phase-floor/06/rehearsal/issues.md` P2.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to `handover` (index §1.1), on its path: its next production build meets it: a check that greps the build's log for a task's warning may pass because the warning never arrives. One rehearsal shows it either way. The user: *"Yes, I accept the table and all four decisions"*
 
 **04's other findings, not opened as issues** (`docs/levin-phase-floor/04/issues.md`):
 - **I1**, the incomplete gate bounds, was resolved by prompt §8 on the user's decision.
@@ -1944,7 +1893,169 @@ every table from the index, re-drew every sample, and re-ran units at 08's setti
 **Measured here, not assigned:** `[04-roundoff-floor-can-be-infinite]` (`levin-refactor` board).
 01 confirms whether it reaches A3 v2, and narrows it there.
 
+**Ruled 2026-12-12, at the campaign's close** (Decisions, **Campaign close**;
+[`orchestrator/closing-triage.md`](orchestrator/closing-triage.md) §8). The user: *"Yes, I accept the table and all four
+decisions"*.
+- The three on `handover`'s board **close there** (its §4):
+  `[a3-baseline-quadrature-tolerance-is-unreachable-on-squeezed-triangles]`, the cliff gone at 08's code (§2.4, D-cap and
+  D-atol); `[a3-baseline-unconverged-rows-are-stored-and-cannot-be-removed]`, the flag documented at 08a–08c and two row
+  columns added at 09 (§2.5); and `[02-levin-cost-growth-may-be-a-stale-Gk-phase-artefact]`, its question answered (the
+  growth is not the fixture's).
+- `[04-roundoff-floor-can-be-infinite]` **narrows** on `levin-refactor`'s board: at 08's code no row and no call stores an
+  infinite error at either `rtol` (08's Part D, `D-conv.md`). It stays in index §1.3.
+
 ## 4. Resolved issues
+
+- **[01-slow-group-leading-terms-do-not-cancel]** *(opened 2026-10-25 by prompt 01, its I1)* —
+  $G$'s and $T$'s leading phases do not run at the same rate.
+  - $G$'s leading phase runs on conformal time `tau`, at rate $1/H$
+    (`GkSourcePolicyData.py:142`, `primitive_phase.py:291-310`).
+  - $T$'s runs on the sound horizon `cs_tau`, at rate $c_s/H$ (`TkSourceFunctions.py:184`,
+    `:205-236`).
+  - So on `r == k` the "slow" group `G+r` has leading $d\Psi/dz = -k(1-c_s)/H$, not zero, and
+    `G-r` has $-k(1+c_s)/H$. In radiation that is about $0.42$ against $1.58\,k/H$: slower by about
+    3.7, not stationary. The exactly cancelling geometry would be $r = k/c_s$.
+
+  **Impact:**
+  - findings §2.2's *"cancel identically"* and README §0.2's *"cancel"* overstate this;
+  - H-cancel's mechanism becomes a partial cancellation;
+  - §2.7 layer 1(b), composing $(s_Gk + s_rr)\tau_s$, cannot give a zero coefficient while the
+    factors use different primitives. That bears on G1 Q2.
+
+  **Next step:** check `theta_deriv` of `G+r` and `G-r` numerically on one candidate row in 03.
+  Then a correction note on the findings document, which is left as written.
+
+  **Narrowed (2026-10-25, prompt 03, M5):** the numerical check is done, and the issue stands as
+  written. At five abscissae of the `Gr` sub-interval on R1–R5, $|\theta'_{G+r}|/|\theta'_{G-r}|$
+  is 0.26795–0.26885, against $(1-c_s)/(1+c_s) = 0.267949$ at $c_s^2 = 0.333333$: worst deviation
+  +0.34 %. So `G+r` oscillates at about 0.27 of `G-r`'s rate, and the cancellation is not exact. R6
+  and R7 (`q == r == k`) have no `Gr` sub-interval. What remains is the correction note on the
+  findings document. VERIFICATION §3.2.
+
+  **Closed 2026-12-12 at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md) §1). The correction it asked for is made: [`docs/handover/A3-V2-FINDINGS.md`](../../docs/handover/A3-V2-FINDINGS.md) §2.2 carries a dated correction note giving 03's measured rate ratio, 0.26795–0.26885 against $(1-c_s)/(1+c_s) = 0.267949$. Nothing else rests on the overstatement: G1 took H-anchor, and 05–06 removed the floor by re-anchoring, not by cancellation. The user: *"Yes, I accept the table and all four decisions"*
+
+- **[05-b1-moves-stored-a3v2-totals-beyond-their-error]** *(opened 2026-10-26 by prompt 05, its §6
+  agent's W1)* — `handover` B1's code ($p$: B1, without 05's change) moves A3 v2's stored
+  `QuadSourceIntegral` totals well beyond their stored `total_abserr`. Under $p$ the row's
+  `QuadSource` is recomputed in-process, and is bit-identical to the stored row at every stored node
+  plus B1's 3 (L0, in all 109 units).
+  - **36 of the 39 sampled rows** lie outside the stored error, by 5.2× (`ctrl-mid-2`) to 1.5e5×
+    (`mid-G-r-3`).
+  - **The relative change** runs from 5.7e-6 to 0.75 (R4). On `low-G-r-2` the total **changes
+    sign**: stored −3.05e-24, $p$ +3.73e-23.
+  - **03's rows** move by 84× (R6) to 1.21e4× (R1) their stored error.
+  - **The three rows within error** are `low-Gqr-3`, whose stored error is infinite, and the two
+    `NULL` controls, which are bit-identical.
+
+  **Impact:** A3 v2's stored totals are pre-B1 values, and no row with a Levin sub-interval agrees
+  with this tree within its declared error. It extends R8's change of up to 0.80 relative on one
+  triple (`docs/handover/b1/r8/`) to A3 v2. It bears on `handover`, which owns A3 v2: whether A3
+  v2 is rebuilt at B1 or later before any physics is read from it.
+
+  **Next step:** that decision, for the user. The census-based findings (01, `A3-V2-FINDINGS.md`)
+  read cost, not values, and are affected through the next issue instead.
+  [`VERIFICATION.md`](../../docs/levin-phase-floor/VERIFICATION.md) §5.2;
+  `docs/levin-phase-floor/05/wider/issues.md` W1.
+
+  **Widened to the whole store (2026-10-27, prompt 06a's census, issues X3).** At the current code
+  and `1e-7`, the total moves beyond the stored `total_abserr` on 6,187 of the 8,722 rows with a
+  finite, non-zero stored error. It moves beyond 10× on 5,677 rows and beyond 100× on 4,818. The
+  median is 286× and the largest $8.6\times10^5$× (`2-1524`). The relative change has median
+  $1.2\times10^{-3}$ and maximum 42.6. 2,377 rows are bit-identical, mostly rows with no Levin call.
+  05's $p$ units give the same size on their 38 rows, so the effect is B1's, not the census's. The
+  next step is unchanged. `VERIFICATION.md` §6a;
+  `docs/levin-phase-floor/06a/issues.md` X3.
+
+  **Closed 2026-12-12 at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md) §1). The decision it waited on is taken: **superseded, and no physics is read from A3 v2.** Its stored totals predate B1 and every change of this campaign; the current tree cannot open it (its schema changed at 06 and at 09); and `handover`'s next production build replaces it. The user: *"Yes, I accept the table and all four decisions"*
+
+- **[06b-premise-check-can-chase-a-flat-residual-to-depth-max]** *(opened 2026-10-28 by prompt
+  06b, its §2 test 5)* — under 06b one LiouvilleGreen call of the 1,026 that moved runs to
+  `depth_max`, chasing a step-(4) residual that does not fall with $h$.
+  - **Where seen.** `test_3bessel_analytic.py`'s `test_JJJ` at seed 15, its second draw (J110,
+    $(k, q, s) = (0.8743, 4.9331, 0.1827)$), phase group 3, `rtol` $10^{-10}$, order 12
+    (`docs/levin-phase-floor/06b/calibration/out/lg_seed15_trail.txt`). The parent accepts
+    $\log x \in [8.44, 14.84]$ at depth 2 through the exit (residual $3.5\times10^{-15}$, floor
+    $2.2\times10^{-13}$) against its premise (halves/own 0.042). Under 06b the call goes from 6
+    regions, depth 5 and 23 solves to 602 regions, depth 20 and 2,295 solves, with 56
+    Clenshaw–Curtis regions at depth 20 in $[10.6797, 10.6904]$. `abserr` moves
+    $2.636\times10^{-10} \to 2.634\times10^{-10}$, the value by $5\times10^{-11}$ relative,
+    `converged` False under both; the test passes under both.
+  - **The mechanism, as far as measured.** Along the ancestry of $\log x = 10.6797$ the residual
+    stays at $1.2$–$2.2\times10^{-15}$ from depth 2 to 17 while the eq. (151) floor falls from
+    $2.2\times10^{-13}$ to $7.8\times10^{-20}$. The premise passes $\tfrac12$ only at depth 4,
+    where the floor is already below the residual, so the exit cannot fire again. Elsewhere the
+    same flat residual collapses to $\sim10^{-21}$ once a region stops containing some point
+    (depth 13 and 16 on two other ancestries). So something localised, which eq. (151) does not
+    model, sets the residual. What it is is not diagnosed. The parent's exit had been accepting
+    that real floor because eq. (151) at depth 2 happened to exceed it.
+
+  **Impact:** cost (×100 solves on that call) and the cap, with no change to the value or the
+  declared error. It bears on 06b §5's W4 and G2's L2. One call in 4,320 on the laptop's draws;
+  A3 v2's rate is §5's to measure.
+
+  **Next step:** score W4 in 06b §5. If calls reach the cap there, diagnose what sets the flat
+  residual on one of them before any remedy.
+
+  **Narrowed 2026-10-28** by 06b's census (W4 fails): on A3 v2, three analytic-block calls at
+  `1e-8` failed the premise on 4–7 regions and then bisected to depth 20: `2-1704` Y1 (1,136
+  regions, 640 at depth 20), `2-13964` J1 (31,885 regions, 21,840 at depth 20, 127,539 solves, 159 s)
+  and `3-34987` J2 (14,293 regions, 6,960 at depth 20). None at `1e-7` (deepest 18); no unit over
+  budget. **All three calls end `converged`**, their summed error 0.03, 0.53 and 0.28 of the request
+  $\max(\texttt{atol}, \texttt{rtol}|v|)$: the depth was spent meeting per-region tests, each region
+  at `rtol` against its own value, not the call's. Whether the residual is flat in $h$ on these
+  calls has not been measured. Prompt 06c's single budget for the call bears on it directly
+  (`[07-per-region-acceptance-misses-a-cancelling-total]`).
+
+  **Assigned (2026-10-28): re-measured after 07.** 06c tried a rule that stops refining a leaf once
+  splitting stops halving its error, and withdrew it after two stops: it misfires where the
+  estimate is not yet trustworthy (before resolution; Levin leaves across a stationary point).
+  The user: *"(A). Let's remeasure the stall question after 07"* (Decisions, **06c stall
+  withdrawn**). 06c's census records each flat-residual call's ratio sequence for that
+  re-measurement.
+
+  **Narrowed 2026-10-30:** the flat residual is, on the evidence, mostly the end-node offset
+  `[06c-chebyshev-end-nodes-miss-the-span]`: on 06c's census, 1,179 of the 1,222 deep Levin levels
+  with residual above 10× floor do not tile, and pinning the end nodes stops the chase on 29 of
+  30 sampled depth-20 calls; the one left holds a stationary point. Fixed at its source by 06e.
+  **Assigned (2026-10-30): what remains goes to 07.** After 06e the cases left are 07's window
+  leaves, whose error is flat (06d's node term, or a caller's `theta_abserr`, LiouvilleGreen seed
+  0 call 15: 4.55e-12 against a request of 2.59e-12) and which 07 §0.2 (ii) keeps from being
+  floor-limited. QUADPACK's rule, round-off detected when bisection leaves the error flat a set
+  number of times, is 07's answer for them, measured on its stuck cases (07 §9 point 8; Decisions,
+  **07 fourth stop**: *"Let's go for (b)"*).
+
+  **Narrowed 2026-10-31** by 06e's census (Z2 and Z5 fail, its D1): outside the 720 rows one call
+  reaches depth 20, `g-1e-8-0-33995` call 5 (`G−q+r`, $k = r = 3.14\times10^5$, $q = 10^5$),
+  unconverged with 8,706 regions (8,600 Clenshaw–Curtis, 3,064 at depth 20), 105 s against 06c's
+  9.2 s. Its floor, $1.333\times10^{-33}$ against atol $6.69\times10^{-34}$, is 06e's node term
+  ($1.318\times10^{-33}$, of it $|E|$ $1.312\times10^{-33}$), with no declared-phase term. The
+  node displacement $\Delta_k$ is set by the spacing of doubles at $x \approx 20$, not the leaf's
+  width, so the floor summed over leaves stays where it is under splitting and the loop chases it.
+  06c's code stopped this call at depth 13 on a floor of $4.99\times10^{-32}$. At `1e-7` it
+  converges at depth 11. How the leaves' node terms combine is
+  `[06e-node-errors-add-in-absolute-value]`
+  (`docs/levin-phase-floor/06e/census/out/cmd/58_z2_call_detail.txt`).
+
+  **Closed 2026-12-12 at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md) §1). Answered by G3's evidence (§2.4, D-cap): at 08's code no call at `1e-7` reaches depth 20, and one call of 144,741 at `1e-8` does (`h-1e-8-0-12783` #4), held by its round-off floor; re-run at caps 22–28 its value moves by $1.7\times10^{-7}$ of its summed abserrs. L2 closed at G3 on this evidence. The user: *"Yes, I accept the table and all four decisions"*
+
+- **[06c-census-budget-is-not-enforced-inside-a-levin-call]** *(opened 2026-10-30 from 06c's
+  census, its C5)* — the census harness's per-unit budget (300 s) is checked only at the next
+  `PrimitivePhase.theta_mod_2pi` entry past the deadline (04's I9), which a long Levin call never
+  makes until it finishes.
+  - **Where seen.** 06c's census: nine units ran 314–1,185 s and finished `done`, none marked over
+    budget (census log, deviation 22). No verdict depended on it.
+
+  **Impact:** a unit can overrun its budget about 4× unmarked, so an over-budget count understates;
+  06e's and 07's censuses inherit the harness.
+
+  **Next step:** record it against the harness in 06e's census; a deadline check inside the Levin
+  loop, if wanted, is harness work, not the integrator's.
+
+  **Not met 2026-10-31** by 06e's census: no unit's `wall_s` exceeds 300 s (the largest 105 s), so
+  the harness's gap did not bite (`docs/levin-phase-floor/06e/census/log.md`). Still open for 07's
+  census, which inherits the harness.
+
+  **Closed 2026-12-12 at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md) §1). The harness is this campaign's and retires with it. No census verdict depended on the gap (06e's largest unit ran 105 s). A later harness that enforces a budget at `theta_mod_2pi` entry would need a check inside the Levin loop. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[08D-atol-share-is-formed-in-unscaled-units]** *(opened 2026-12-08 by the orchestrator on the user's word at G3,
   from 08's Part D `issues.md`)* — each Levin call's `atol` is a share of the row's, formed before the value and abserr

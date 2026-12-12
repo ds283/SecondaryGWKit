@@ -1,6 +1,6 @@
 # Hand-over campaign — implementation state
 
-**Last updated:** 2026-10-29 · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
+**Last updated:** 2026-12-12 · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
 which is outside them.** Prompt
 00 landed the reconnaissance as
 [`docs/handover/DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md); **prompt
@@ -113,6 +113,14 @@ and is kept as a record; the agent stopped three times, each answered by the use
 
 **B2a was written 2026-10-29 as prompt 14**, ahead of E1, from the narrowing of `[13-the-tlg-term-depends-on-the-levin-subdivision]`: B2's realistic $T$ paired the exact Bessel phase and amplitude with Liouville–Green `omega` and `dlnM_dz`. Prompt 14 gives that $T$ production's construction and re-takes B2's attribution on it. No issue moves.
 
+**`levin-phase-floor` closed 2026-12-12**, on the user's word. The three entries assigned to it on 2026-10-25 close here
+(§4): `[a3-baseline-quadrature-tolerance-is-unreachable-on-squeezed-triangles]`,
+`[a3-baseline-unconverged-rows-are-stored-and-cannot-be-removed]` and
+`[02-levin-cost-growth-may-be-a-stale-Gk-phase-artefact]`, so §3 holds **fourteen**. Three of that campaign's issues are
+assigned to this one, as on its path, and stay on its board: `[08-quadsource-knots-read-through-private-attributes]`
+(D1 and D2), `[06-ray-task-output-does-not-reach-the-launch-log]` (the next production build) and
+`[05-store-value-diff-compares-volatile-columns]` (every `CLAUDE.md` rule 7 pair). The index lists them in §1.1.
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -197,6 +205,321 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 3. Active and unresolved issues
+
+- **[01-recon-off-cut-closed-form-is-ill-conditioned]** *(opened 2026-09-20 by prompt 01)* —
+  [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §9's implementation
+  brief prescribes §5.2's second boxed form for the **off-cut** coefficient $C(\tilde y)$, a
+  difference of two ${}_2F_1$ at argument $\tfrac{1-\tilde y}{2}$. The form is correct — it
+  reproduces `mpmath`'s `legenq(..., type=3)` to $10^{-48}$ term by term at 50 digits — but it is
+  **catastrophically ill-conditioned away from $\tilde y = 1$**. At $b = 0.2$, $\tilde y = 150$ its
+  two terms are each $2.2426\times10^{5}$ and their difference is $1.02\times10^{-8}$: a 13-order
+  cancellation, which amplifies the $1.1\times10^{-17}$ by which a double's `b` differs from the
+  number meant into a per-cent-level error in the result. Measured against the raw Olver call, and
+  **identical at `mp.dps` 30, 60 and 120** — raising the working precision does not help, because
+  the loss is in the inputs: **6.2e-15 at $\tilde y = 1.5$, 9.5e-10 at $\tilde y = 40$, 8.6e-08 at
+  $\tilde y = 150$.** The `q-smooth` fixture at $b = 0.2$ sits at $\tilde y = 149.5$, so this is a
+  fixture shape and not a corner. Recon §10 item 5 left exactly this untested and this is its
+  answer. **Impact:** documentary and prospective. Nothing in the tree is wrong — prompt 01 used the
+  2020 paper's own $1/\tilde y^2$ form instead (`1912.tex:743-747`, DLMF 14.3.7), which has no
+  cancellation anywhere, is regular at $b = 0$, and agrees with the raw call to rounding at every
+  $\tilde y$ tried — but a later agent re-implementing from §9 would inherit the defect, and §5.2's
+  box is still the right form **on-cut**, where `domenech._R_nu` uses it. **Next step:** an
+  additive subsection or an inline caveat in recon §5.2 and §9 saying which form to use where, by
+  whoever next owns `docs/handover/DOMENECH-KERNEL-RECON.md` (CLAUDE.md invariant 6 — the document
+  was correct for what it measured, so this is an addition, not a rewrite). Measurement:
+  [`logs/01-domenech-general-b-oracle.md`](logs/01-domenech-general-b-oracle.md), "Deviations from
+  the prompt" §1. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[01-recon-section-7-N-symbol-drops-a-pi]** *(opened 2026-09-20 by prompt 01)* —
+  [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §2.2 defines
+  $\mathcal N \equiv \pi4^b\Gamma^2[b+\tfrac32]\frac{2b+3}{b+2}$, which at $b = 0$ is
+  $\pi\cdot\tfrac\pi4\cdot\tfrac32 = \tfrac{3\pi^2}{8}$. §7's $b\to0$ reduction prints
+  "$\mathcal N = \tfrac{3\pi}{8}$" — the same constant **without** the $\pi$, i.e. the object
+  `domenech.kernel_constant(b)` and not $\mathcal N$. **Impact:** documentary only. §7's displayed
+  reduction of $I_{\rm target}(b=0)$ to $\tfrac98\times$ Kohri & Terada's eq. (25) is correct as
+  written and was reproduced here to rounding (prompt 01's test 5 holds at $\le4.7\times10^{-15}$
+  away from $u = 0.01$), so no arithmetic depends on the symbol. But a reader hand-checking §7
+  against §2.2 loses a factor of $\pi$ and will conclude one of the two is wrong. **Next step:**
+  one symbol, by whoever next owns that document — naturally together with the issue above, which
+  touches the same file. Measurement:
+  [`logs/01-domenech-general-b-oracle.md`](logs/01-domenech-general-b-oracle.md), "Observations not
+  acted on" item 2. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[09-two-readers-plot-the-radiation-form-under-the-w-label]** *(opened 2026-10-25 by prompt 09,
+  on reading the readers; not acted on, by `CLAUDE.md` rule 4)* — `extract_GkSource_data.py` (its
+  log–log $G_k$ plot, `plot_Gk`) and `extract_QuadSourceIntegral_data.py` (`plot_Gk`, its `GkSource.pdf`)
+  each draw a curve labelled "Analytic $G_k$ [$w=w(z)$]" from `abs_analytic_G_rad_x`/`_y`, the
+  **radiation** form, plotted twice under two labels. Their `abs_analytic_G_w_points` are built (and,
+  since prompt 09, filtered through `sensible_log_points`) but used only in the plot's `if`. In
+  any case the `GkSource` value table stores no `analytic_G_w` column (`ObjectFactories/GkSource.py`
+  holds the two `_rad` columns only), so a `GkSource` read back from a store carries
+  `analytic_G_w = None`. **Impact:** a reader of either plot sees the radiation form twice and takes
+  one of them for the $w(z)$ form; no computation reads it. The same kind of mislabel as
+  `[08-extract-gk-data-writes-the-radiation-form-into-its-w-columns]` (closed, §4). **Next step:**
+  decide whether these plots should show the $w(z)$ form at all. If they should, `GkSource` must
+  store it (a schema change) and each plot must draw `abs_analytic_G_w_x`/`_y`, through the helper.
+  If not, the second curve and its label go. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[09-extract-gk-data-writes-redshift-objects-into-its-z-response-column]** *(opened 2026-10-25 by
+  prompt 09, seen while checking the `analytic_G_w` CSV columns on the rehearsal store; not acted
+  on, by `CLAUDE.md` rule 4)* — `extract_Gk_data.py:294` builds `z_response_column` as
+  `[value.z for value in values]`, and `GkNumericValue.z` is a `CosmologyConcepts.redshift` object,
+  so every `z_response` cell of every `extract_Gk_data` CSV reads
+  `<CosmologyConcepts.redshift.redshift object at 0x…>`. Seen in all 52 CSVs that reader wrote on
+  `handover-09-reference` (`var/handover-09/gk-csv-check.txt`). The `sort_values(by="z_response")`
+  then orders by the objects' own comparison. **Impact:** the CSVs cannot be read back against
+  response redshift; their other columns are right, and the plots are unaffected. The other readers
+  write `value.z.z`. **Next step:** `value.z.z`, as the other readers do, with a test like
+  `test_analytic_g_w_readers`'s CSV test. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[10-the-readers-draw-their-work-lists-unseeded]** *(opened 2026-10-25 by prompt 10's review,
+  from the agent's `issues.md` item 1; not acted on, by `CLAUDE.md` rule 4)* — every reader draws
+  its `k` and `z_source` subsamples with an unseeded `random.sample`: `extract_GkWKB_data.py:472`
+  takes 174 of A3 v2's ~1740 source redshifts, and `extract_Gk_data.py:416` and `:432`,
+  `extract_GkSource_data`, `extract_TkWKB_data`, `extract_tensor_source_data` and
+  `extract_QuadSourceIntegral_data` draw the same way. **Impact:** a reader's output is a different
+  sample on every run, so a re-run cannot be compared count for count with an earlier one
+  (`extract_Gk_data` wrote 1251 files with `--models` and 1980 without, from the same 522 lookups,
+  against 08's 1593 and 1593); a check that names a pair passes only when the draw includes it
+  (prompt 10's acceptance 2 held at odds of about 1 in 10); and a "complete" read-back is complete
+  for the sample, not the store. **Next step:** a `--seed`, or a mode that plots a named pair or the
+  full grid. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[11-seam-band-rows-deviate-from-the-oracle-by-up-to-two-orders]** *(opened 2026-10-25 by prompt
+  11's review)* — In A3 v2's seam band ($z_{\rm response} > 10^5$, 6080 rows),
+  $|{\rm total}/{\tt analytic\_rad} - 1|$ has a median of 5.3e-04 but a maximum of **96.9**. The
+  tail:
+  - 20.5 at the $10^8$ decade;
+  - 17.8 and 96.9 at $10^{10}$;
+  - every stratum that has a clamp has maxima above 1.
+
+  A2 bounded the clamp term at 0.91 of `total`. So rows two orders out are not obviously the clamp
+  alone. They may be rows where `analytic_rad` is near a zero, or rows where something else fails.
+  Prompt 11 tabulated them and did not look further (its `issues.md` item 5). **Impact:** unknown
+  until the rows are identified. If they are near-zero oracles, it is none; otherwise they are the
+  worst stored `total`s on the grid. **Next step:** list the top rows from
+  `var/handover-11/out/subintervals_11.csv` on the Mac Studio (not committed; `*.csv` is excluded) with $|{\tt analytic\_rad}|$ against its
+  neighbours in $(k, q, r)$, read-only. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[04-production-phase-gk-tau-table-has-a-zero-width-bottom-interval]** *(opened 2026-10-26 by
+  prompt 04, A4, its `issues.md` item 2)* — `levin-phase-floor` 05's `_ProductionPhaseGk`
+  (`test_g_phase_reanchor.py:652`) builds its `tau` table on its grid plus $z_{\rm resp}$. Given
+  the realistic `Case`'s $G$ grid, whose last node is $z_{\rm resp}$ less one ulp at 13 of 15
+  rungs, the table has two nodes identical in $\log(1+z)$: a zero-width bottom interval. Any
+  point one ulp below is then refused. It failed A4's run 1 in six cells. `CumulativeTable`
+  requires its nodes strictly descending in $z$, not distinct in $\log(1+z)$
+  (`cumulative_table.py:111`); whether production's background grid can hold such a pair is
+  not checked. **Impact:** test-fixture only, as found. **Next step:** dedupe the fixture's nodes
+  in $\log(1+z)$, and decide whether `CumulativeTable` should refuse such a pair.
+  `docs/handover/a4/issues.md` item 2.
+
+  **Narrowed 2026-10-27 by prompt 13 (B2), Part A (`28ade78`): the fixture half is fixed.**
+  `test_phase_groups.response_anchored_grid` sets any grid node within 8 ulp of
+  $\log(1+z_{\rm resp})$ exactly to $z_{\rm resp}$, and raises if the table's nodes are not
+  distinct in $\log(1+z)$. `BesselPhaseGk`, which `_ProductionPhaseGk` now is, builds on it. Test
+  (c) builds $G$ on a grid whose last node is $z_{\rm resp}$ less one ulp and evaluates one ulp
+  below the anchor; restoring the duplicate node makes it raise "lies more than one grid interval
+  below the table". **What stays open:** whether `CumulativeTable` should refuse nodes that are not
+  distinct in $\log(1+z)$, and whether production's background grid can hold such a pair. Neither
+  is B2's.
+
+- **[03-gksource-policy-accepts-a-value-that-raises]** *(opened 2026-10-25 by prompt 03 (A3), from
+  README §2 (o) item 1; indexed since 2026-09-19 as "none yet")* — `GkSourcePolicy` accepts
+  `numeric_policy = "maximize-numeric"` (`MetadataConcepts/GkSourcePolicy.py:6`, checked at
+  `:25-30`). The value persists and joins `GkSourcePolicyData`'s key, and `_classify_crossover`
+  raises on it (`ComputeTargets/GkSourcePolicyData.py:472-475`): it branches only on
+  `"maximize-WKB"` (`:457`) and `"minimize-WKB"` (`:465`), and the latter fails the constructor's
+  check. So the branch at `:465-470` cannot be reached by any constructible value. The raise fires
+  only on a `mixed` row with a non-empty band, inside a Ray remote. **Impact:** latent; every caller
+  passes `"maximize-WKB"` (`main.py:4321-4344`, `extract_QuadSourceIntegral_data.py:1189-1197`,
+  `config/defaults.py:190-202`), and only the fixture store writes `"maximize-numeric"`
+  (`StoreFixtures/real_store_fixtures.py:464`, `:480`). **Owner: C2.** Measurement:
+  [`a3-v2/policy-geometry/issues.md`](../../docs/handover/a3-v2/policy-geometry/issues.md) item 1.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[03-quadsource-policy-vocabulary-differs]** *(opened 2026-10-25 by prompt 03 (A3), from README
+  §2 (o) item 2)* — `QuadSourcePolicy` spells the value `"maximize_numeric"`
+  (`MetadataConcepts/QuadSourcePolicy.py:6`), a third spelling beside `"maximize-numeric"` and
+  `"minimize-WKB"`. Nothing reads the field, though it keys `QuadSourceIntegral`. Both constructors
+  reassign the offending value to the default before formatting their warning
+  (`GkSourcePolicy.py:25-30`, `QuadSourcePolicy.py:60-65`), so the warning prints the default.
+  **Impact:** none on a run today. **Owner: C2.** Measurement: the same `issues.md`, item 2.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[03-gk-classification-is-diagnosed-and-ignored]** *(opened 2026-10-25 by prompt 03 (A3), from
+  README §2 (p); narrowed in the index the same day by prompt 11)* — `_classify_crossover`
+  (`GkSourcePolicyData.py:287-504`) can return `quality = "incomplete"` (`:358`, `:374`, `:390`) or
+  `type = "fail"` (`:342-344`), and nothing acts on either. The readers of `quality` are a plot
+  label, the summary block, an `incomplete` list used only for a dump, and `_classify_Levin`'s
+  early return. `main.py:385` takes the policy for a work item with no test of either field, and an
+  `incomplete` route then raises in `build_partition` (`QuadSourceIntegral.py:325-345`). The dump at
+  `main.py:3224-3225` is not gated on `--dump-incomplete`, so with the flag unset it raises a
+  `TypeError` in a Ray task whose reference is discarded (`:2801-2804`, `:2812-2814`).
+  `_classify_crossover` has no test. **On A3 v2, none of these routes was taken:** no `fail` and no
+  `incomplete` row among 1160 (11, reproduced by A3). **Impact:** a fail-late contract,
+  unenforced and unexercised on the grid that ships. **Owner: B3** (the contract), with B4 (the
+  invariant). Measurement: the same `issues.md`, item 3. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[03-the-g-crossover-is-one-super-horizon-node-on-every-complete-row]** *(opened 2026-10-25 by
+  prompt 03 (A3), from its census; not acted on)* — On all 71 `mixed`/`complete` rows of A3 v2,
+  `crossover_z` is the same grid node, $3.121867\times10^{15}$, at every $k$ and every
+  $z_{\rm response}$, 82 intervals below the grid top.
+  - `primary_WKB_largest_z` is the grid top ($2.0636\times10^{16}$) on those rows. So
+    `maximize-WKB` takes the first node whose WKB clearance exceeds `CLEARANCE_GOOD` = 0.05, and the
+    82 is that clearance in intervals at the top of this grid (ratio 1.0055 on every row).
+  - That node is super-horizon at every $k$: 3.11 e-folds outside at $k = 3\times10^8$/Mpc, 4.26 at
+    $9.56\times10^7$, more than 5 at every smaller $k$. Numeric $G$ is consumed above it and WKB $G$
+    below it.
+  - The overlap runs from $z_{e4}$ to the grid top, 8.8–17.0 e-folds, not the half e-fold README
+    §2 (q) describes. The half-e-fold band itself carries both representations on all 72 rows, so
+    the lever map is not falsified (prompt 03 §7).
+
+  **Impact:** unmeasured, and possibly large for the plan. The seam on the grid that ships is not
+  where README §2 (q), B4 and D1 assume it sits. `[03-numeric-g-consumer-spline-is-the-dominant-error-near-the-hand-over]`
+  (tolerance-convergence) measures the numeric $G$ spline three to four e-folds inside the horizon,
+  where these rows do not consume it. Whether the WKB $G$ is accurate where it is consumed, from a
+  super-horizon node down, is not measured here. **Next step:** the user rules whether README
+  §2 (q), B4's lever map and D1's scope are re-read on this, before B4 or D1 is written.
+  Measurement: [`POLICY-GEOMETRY.md`](../../docs/handover/POLICY-GEOMETRY.md) §3, §5, §6;
+  `issues.md` items 4 and 5. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[03-gksource-wkb-holes-above-the-primary-run]** *(opened 2026-10-25 by prompt 03 (A3), from its
+  census; not acted on)* — 12 of 1160 `GkSource` rows have a hole in their WKB values with
+  $z_{\rm response} \ge z_{e4}$: 11 `numeric` and the `minimal` row. No row has one with
+  $z_{\rm response} < z_{e4}$, which is the case `GkSource.py:283-305` warns about. On the `minimal`
+  row the hole is what cuts the overlap to 7 intervals: the WKB run ends at $N = 3.507$, the hole is
+  at 3.484, and values resume at 3.438. 17 rows have WKB nodes above their primary run.
+  **Impact:** small. It explains A3 v2's one `minimal` row, and it says nothing about the
+  `complete` rows. Whether a hole is the producer's or the grid's is not measured. **Next step:**
+  none until B4. Measurement: `POLICY-GEOMETRY.md` §8; `issues.md` item 6. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+**Assigned here, held on another board:**
+
+- **[03-a-sigkilled-drivers-gcs-server-deadlocks-in-shutdown]** — *opened 2026-10-19 by
+  `rrk-v020-adoption` prompt 03, narrowed by its prompt 04, **held by that board**
+  ([`../rrk-v020-adoption/IMPLEMENTATION_STATE.md`](../rrk-v020-adoption/IMPLEMENTATION_STATE.md)
+  §3), and assigned to this campaign by the user on 2026-10-19, since it owns the A3 v2 launch.* After
+  a `SIGKILL` of a build's driver, Ray's GCS server can be left reparented to pid 1, stuck in its own
+  shutdown, where a `SIGTERM` cannot end it; until it is gone the rehearsal lock cannot be released.
+  Seen at R3's `hardkill-a` (Ray 2.43.0), and again on 2026-10-25 at `py313-venv` 01's (Ray 2.59.0,
+  the same stack, alive about 1 h 56 m until a person's `SIGKILL`); the other board holds both
+  measurements. `CLAUDE.md` rule 5 has the manual step (after `end`, a person
+  checks `ray-processes` and ends a GCS server still listed with `kill -KILL <pid>`); A3 v2's
+  inheritance is `docs/rrk-v020-adoption-verification.md` §3.5. **What is left here** is the cause
+  and any fix: for example a parent-death watch on the GCS server in
+  `docs/handover/quadsource_atol_sweep.py`, or a report to Ray. Not yet scheduled; the user may not
+  take it up at once. The entry and its measurements stay on the other board, which is right where
+  the two differ; indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+
+- **[13-the-tlg-term-depends-on-the-levin-subdivision]** *(opened 2026-10-27 by prompt 13, B2)* —
+  on the realistic fixture the contribution of the Liouville–Green closed forms (`T.omega`,
+  `T.dlnM_dz`, term `TLG`) to the seam's residue depends on what else in the cell is realistic,
+  and the dependence follows the Levin driver's subdivision.
+  - **The interactions.** On every `q-smooth` rung the add-one interaction $\sum A_i - D$ is
+    0.50–0.62 of the largest single term, while the remove-one sum matches $D$ to
+    $\le1.3\times10^{-7}$. On `together` at $10^5$, $10^7$ and $10^8$, $G$'s remove-one term is
+    $-1.1\times10^{-5}$, $+4.05\times10^{-5}$ and $+8.8\times10^{-6}$, where its add-one term is
+    $\le1.6\times10^{-9}$.
+  - **The pairs.** A post-run probe of pairwise hybrids (`docs/handover/b2/out/probe_pairs.txt`)
+    puts both interactions in pairs with `TLG`. At `q-smooth` 980 the interaction of `TLG` with
+    `G` is $-3.674\times10^{-5}$ and with `Tnum` $-3.679\times10^{-5}$. At `q-smooth` $10^7$ both
+    are $+5.381\times10^{-5}$. At `together` $10^7$, `TLG`×`G` is $+4.050\times10^{-5}$. `TLG`×`f`
+    and `TLG`×`Trep` are 0, and every pair of `G` with a term other than `TLG` is
+    $\le3\times10^{-11}$.
+  - **The common thing.** `G` and `Tnum` share only one effect on the cell: each raises its Levin
+    region count from 9–20 to several hundred (`q-smooth` 980: E′+TLG 10 regions, R−TLG 674).
+  - **A plausible mechanism, not demonstrated.** The driver's phase derivative for $T$ is
+    `omega`, the Liouville–Green closed form. The phase it oscillates with is the stored one,
+    which on this fixture is the exact Bessel phase. If the two differ by the Liouville–Green
+    truncation, the Levin result depends on how finely the range is cut.
+
+  **Impact:** on this fixture, `TLG`'s per-term value is not well defined on `q-smooth`, and $B_G$
+  on `together`'s upper rungs is an interaction. [`SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md)
+  §4.6 reports them jointly. Whether production has the effect, and how large it is, is not
+  measured: production's stored $T$ phase comes from its own WKB integration, not from a closed
+  form, so its consistency with `omega` may be better or worse than the fixture's. E1, E2 and
+  anything else that scores a per-term budget at the seam meets it. **Next step:** test the
+  mechanism directly. Re-run E′+TLG at `q-smooth` 980 with the Levin phase derivative taken from
+  `phase.theta_deriv` instead of `omega` (a hybrid that changes only the derivative), and with a
+  forced fine subdivision. If either brings `TLG`'s add-one term to its remove-one value, the
+  mechanism is confirmed. Then measure the stored phase's consistency with `omega` on real
+  `TkWKBValue` rows. [`SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.6. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+  **Narrowed 2026-10-27, from the laptop (the mechanism confirmed; on the fixture an artefact).**
+  An in-process probe on B2's recorded cells (`docs/handover/b2/scripts/probe13.py`, outputs in
+  `docs/handover/b2/probe13/`) formed $A_{\rm TLG}$ and $B_{\rm TLG}$ three ways at four places:
+  - **as B2 ran it** (Levin's $T$ derivative $\omega(1+z)$): $A-B$ = $+3.68\times10^{-5}$
+    (`q-smooth` 980), $-5.38\times10^{-5}$ (`q-smooth` $10^7$), $-4.05\times10^{-5}$ (`together`
+    $10^7$), $+9.8\times10^{-10}$ (`together` 980), reproducing the run;
+  - **with Levin's $T$ derivative taken from the phase it oscillates with**
+    (`phase.theta_deriv`, $\omega$ still in the integrand's $b=(1+z)M\omega$): $A-B$ is
+    $4\times10^{-16}$, $3\times10^{-14}$, $-3.6\times10^{-10}$ and $9.8\times10^{-10}$, against summed
+    declared errors of $2\times10^{-10}$–$6\times10^{-8}$. The interactions vanish;
+  - **with no derivative supplied** (`LEVIN_USE_THETA_DERIV = False`, the driver differentiates
+    $\theta$ itself): at the two `q-smooth` places $A_{\rm TLG} = B_{\rm TLG}$ to $5\times10^{-14}$, at
+    the same values as the phase arm ($+1.7843\times10^{-5}$, $-3.6498\times10^{-5}$). The two
+    `together` places did not finish inside the probe's 40-minute limit.
+
+  So the mechanism is the one proposed. The Levin driver is handed $T$'s phase derivative from
+  `omega`, the Liouville–Green closed form, while it oscillates with the stored phase. Where the
+  two disagree, its result depends on the subdivision, and its error estimate cannot see it.
+  **On B2's fixture they disagree by construction:** the realistic $T$'s stored phase is the exact
+  Bessel phase (`closed_form_residual`), while `omega` and `dlnM_dz` are Liouville–Green.
+  **Production is consistent by construction:** `TkWKBIntegration` stores
+  $\theta_T = -[k\,\tau_s + \rho_T]$, with $\rho_T$ tabulated from the same $\omega_{\rm eff}$ that
+  `TkSourceFunctions.omega` returns, and `PrimitivePhase.theta_deriv` is $k\,c_s/H$ in closed form
+  plus the $\varphi$ spline's derivative. Production's mismatch is that spline's derivative error
+  alone, not measured here.
+
+  **What it changes in B2's numbers.** With the derivative consistent, `together` 980 has
+  $A_{\rm TLG} = B_{\rm TLG} = -4.07\times10^{-5}$ (B2: $+1.106\times10^{-4}$) and
+  $N_R + 9/8 = +3.471\times10^{-3}$ (B2: $+3.623\times10^{-3}$). About $1.5\times10^{-4}$ of B2's
+  residue there is the fixture's mismatch. The `f` term, 93 % of that residue as run and 97 % with the derivative consistent, is untouched:
+  `f` is read only on the all-smooth sub-interval, where no Levin call is made.
+  [`SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.7 records this.
+
+  **Impact now:** B2's `TLG` column, and the `Tnum`/`G` interactions on `q-smooth` and `together`'s
+  upper rungs, carry a fixture artefact. E1 and E2 trade the `f` spline against the
+  Liouville–Green truncation, so they would score one side of that trade on it.
+  **Next step:**
+  1. make the realistic fixture's $T$ self-consistent, as production's is: its stored phase and
+     amplitude Liouville–Green-integrated from the same $\omega_{\rm eff}$, not the exact Bessel
+     ones. That also makes `[00-tk-lg-truncation-floor]`'s amplitude and phase truncation
+     measurable, which B2 could not do;
+  2. measure $|\theta'_{\rm phase} - \omega(1+z)|$ on real `TkWKBValue` rows, which bounds
+     production's version.
+
+  Both come before E1.
+
+  **Narrowed 2026-11-20, from the laptop (at `HEAD` the effect on $N$ is small; the declared errors
+  still miss it).** The orchestrator re-ran B2's `R` and `E` ladders at `c1a91d73` with B2's
+  unchanged `b2_cells.py`, and took a Filon reference on two calls ([`B2-AT-HEAD.md`](../../docs/handover/B2-AT-HEAD.md)):
+  - at `HEAD` the `R` cells reach probe13's consistent values without the fixture changing:
+    `together` 980 gives $N_R+9/8 = +3.4714\times10^{-3}$ (B2 $+3.623\times10^{-3}$, probe13
+    $+3.471\times10^{-3}$), and probe13's other three places agree to $\le5\times10^{-9}$;
+  - with the derivative taken from the phase, `together` 980's $N$ moves by $4.5\times10^{-8}$
+    and `together` $10^8$'s by nothing visible. So `HEAD`'s driver subdivides the mismatch almost
+    away;
+  - its declared errors do not see what is left. On `together` 980, $z\in(6.07, 294.1)$, `G+q+r`
+    and `G-q+r` lie $5.3\times10^3$ and $1.2\times10^3$ times their declared errors from the
+    reference, and `G+q+r` says it converged. With the derivative from the phase they agree with the
+    reference to the last digit and to $0.012\times$. Between the two arms the four `G±q±r` calls
+    move by 618–44,000 times their summed declared errors. B2's driver was $1.9\times10^8$ and
+    $2.9\times10^6$ times its declared errors from the reference on the same two calls.
+
+  **Impact now:** a declared error on an `R`-like cell with both $T$s oscillatory is not an error
+  bar until the fixture is self-consistent; the values themselves are off by $\le5\times10^{-8}$
+  in $N$ at `HEAD`. B2a's Part A removes the cause. **Next step:** unchanged (item 1 above, B2a);
+  item 2 is unchanged too.
+
+---
+
+## 4. Resolved issues
+
+Closed at `levin-phase-floor`'s close, 2026-12-12, on the user's word (that board's Decisions, **Campaign close**). Each was assigned to that campaign on 2026-10-25 and stayed here:
 
 - **[a3-baseline-quadrature-tolerance-is-unreachable-on-squeezed-triangles]** *(opened 2026-09-23
   by the A3 baseline run, not by a prompt)* — on production's **squeezed** triples the source
@@ -472,6 +795,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 
   [`docs/levin-phase-floor/VERIFICATION.md`](../../docs/levin-phase-floor/VERIFICATION.md) §5.2.
 
+  **Closed 2026-12-12 at `levin-phase-floor`'s close, on the user's word** (that board's Decisions, **Campaign close**; [`closing-triage.md`](../levin-phase-floor/orchestrator/closing-triage.md) §8). The depth-20 cliff this entry records is gone. At `levin-phase-floor` 08's code, on its census of A3 v2's 9,280 rows at `1e-7` and `1e-8`, the length-share `local_atol` this entry blames is removed (since that campaign's 06c), no call at `1e-7` reaches the depth cap, and one call of 144,741 at `1e-8` does, held by its own round-off floor (that board's §2.4, D-cap and D-atol). The pair `(1e-32, 1e-7)` is reachable, and that campaign's G3 kept `DEFAULT_LEVIN_MAX_DEPTH = 20` as a cost guard. The user: *"Yes, I accept the table and all four decisions"*
+
 - **[a3-baseline-unconverged-rows-are-stored-and-cannot-be-removed]** *(opened 2026-09-23 by the A3
   baseline run, not by a prompt)* — `QuadSourceIntegral` records `total_converged` and
   `total_phase_limited`, and **nothing reads either**. A row whose bisection ran to the depth cap
@@ -584,44 +909,7 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   [`prompts/levin-phase-floor/measure/convergence_kinds.py`](../levin-phase-floor/measure/convergence_kinds.py);
   output [`measure/out/convergence_kinds.txt`](../levin-phase-floor/measure/out/convergence_kinds.txt).
 
-- **[01-recon-off-cut-closed-form-is-ill-conditioned]** *(opened 2026-09-20 by prompt 01)* —
-  [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §9's implementation
-  brief prescribes §5.2's second boxed form for the **off-cut** coefficient $C(\tilde y)$, a
-  difference of two ${}_2F_1$ at argument $\tfrac{1-\tilde y}{2}$. The form is correct — it
-  reproduces `mpmath`'s `legenq(..., type=3)` to $10^{-48}$ term by term at 50 digits — but it is
-  **catastrophically ill-conditioned away from $\tilde y = 1$**. At $b = 0.2$, $\tilde y = 150$ its
-  two terms are each $2.2426\times10^{5}$ and their difference is $1.02\times10^{-8}$: a 13-order
-  cancellation, which amplifies the $1.1\times10^{-17}$ by which a double's `b` differs from the
-  number meant into a per-cent-level error in the result. Measured against the raw Olver call, and
-  **identical at `mp.dps` 30, 60 and 120** — raising the working precision does not help, because
-  the loss is in the inputs: **6.2e-15 at $\tilde y = 1.5$, 9.5e-10 at $\tilde y = 40$, 8.6e-08 at
-  $\tilde y = 150$.** The `q-smooth` fixture at $b = 0.2$ sits at $\tilde y = 149.5$, so this is a
-  fixture shape and not a corner. Recon §10 item 5 left exactly this untested and this is its
-  answer. **Impact:** documentary and prospective. Nothing in the tree is wrong — prompt 01 used the
-  2020 paper's own $1/\tilde y^2$ form instead (`1912.tex:743-747`, DLMF 14.3.7), which has no
-  cancellation anywhere, is regular at $b = 0$, and agrees with the raw call to rounding at every
-  $\tilde y$ tried — but a later agent re-implementing from §9 would inherit the defect, and §5.2's
-  box is still the right form **on-cut**, where `domenech._R_nu` uses it. **Next step:** an
-  additive subsection or an inline caveat in recon §5.2 and §9 saying which form to use where, by
-  whoever next owns `docs/handover/DOMENECH-KERNEL-RECON.md` (CLAUDE.md invariant 6 — the document
-  was correct for what it measured, so this is an addition, not a rewrite). Measurement:
-  [`logs/01-domenech-general-b-oracle.md`](logs/01-domenech-general-b-oracle.md), "Deviations from
-  the prompt" §1. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[01-recon-section-7-N-symbol-drops-a-pi]** *(opened 2026-09-20 by prompt 01)* —
-  [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §2.2 defines
-  $\mathcal N \equiv \pi4^b\Gamma^2[b+\tfrac32]\frac{2b+3}{b+2}$, which at $b = 0$ is
-  $\pi\cdot\tfrac\pi4\cdot\tfrac32 = \tfrac{3\pi^2}{8}$. §7's $b\to0$ reduction prints
-  "$\mathcal N = \tfrac{3\pi}{8}$" — the same constant **without** the $\pi$, i.e. the object
-  `domenech.kernel_constant(b)` and not $\mathcal N$. **Impact:** documentary only. §7's displayed
-  reduction of $I_{\rm target}(b=0)$ to $\tfrac98\times$ Kohri & Terada's eq. (25) is correct as
-  written and was reproduced here to rounding (prompt 01's test 5 holds at $\le4.7\times10^{-15}$
-  away from $u = 0.01$), so no arithmetic depends on the symbol. But a reader hand-checking §7
-  against §2.2 loses a factor of $\pi$ and will conclude one of the two is wrong. **Next step:**
-  one symbol, by whoever next owns that document — naturally together with the issue above, which
-  touches the same file. Measurement:
-  [`logs/01-domenech-general-b-oracle.md`](logs/01-domenech-general-b-oracle.md), "Observations not
-  acted on" item 2. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-12 at `levin-phase-floor`'s close, on the user's word** (that board's Decisions, **Campaign close**; [`closing-triage.md`](../levin-phase-floor/orchestrator/closing-triage.md) §8). Its live question, what the flag means and what a consumer gates on, is answered at that campaign's G3 and G4. `total_converged` is documented as the AND of the Levin calls' own convergence (its 08a–08c), and at its 08's code it is false on 1 of 9,280 rows at `1e-7` and 17 at `1e-8`. Since its 09 (`5573c5e8`) each row also stores `numeric_quad_converged` and `total_within_request` (`total_abserr <= max(rtol·|total|, A_row)`, with `A_row` in the row's metadata), so a consumer can decline a row on what the row met, without deleting it. The filter itself belongs to whoever writes the consumer. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[02-levin-cost-growth-may-be-a-stale-Gk-phase-artefact]** *(opened 2026-09-20 by prompt 02)* —
   the Levin driver's region count is **flat in $x$ on the exact flavour and grows steeply on the
@@ -777,279 +1065,7 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   a measured case for it. Nothing here blocks B2a: its `together` $10^8$ cells are honest at
   `HEAD`, at about 480 s each on the laptop.
 
-- **[09-two-readers-plot-the-radiation-form-under-the-w-label]** *(opened 2026-10-25 by prompt 09,
-  on reading the readers; not acted on, by `CLAUDE.md` rule 4)* — `extract_GkSource_data.py` (its
-  log–log $G_k$ plot, `plot_Gk`) and `extract_QuadSourceIntegral_data.py` (`plot_Gk`, its `GkSource.pdf`)
-  each draw a curve labelled "Analytic $G_k$ [$w=w(z)$]" from `abs_analytic_G_rad_x`/`_y`, the
-  **radiation** form, plotted twice under two labels. Their `abs_analytic_G_w_points` are built (and,
-  since prompt 09, filtered through `sensible_log_points`) but used only in the plot's `if`. In
-  any case the `GkSource` value table stores no `analytic_G_w` column (`ObjectFactories/GkSource.py`
-  holds the two `_rad` columns only), so a `GkSource` read back from a store carries
-  `analytic_G_w = None`. **Impact:** a reader of either plot sees the radiation form twice and takes
-  one of them for the $w(z)$ form; no computation reads it. The same kind of mislabel as
-  `[08-extract-gk-data-writes-the-radiation-form-into-its-w-columns]` (closed, §4). **Next step:**
-  decide whether these plots should show the $w(z)$ form at all. If they should, `GkSource` must
-  store it (a schema change) and each plot must draw `abs_analytic_G_w_x`/`_y`, through the helper.
-  If not, the second curve and its label go. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[09-extract-gk-data-writes-redshift-objects-into-its-z-response-column]** *(opened 2026-10-25 by
-  prompt 09, seen while checking the `analytic_G_w` CSV columns on the rehearsal store; not acted
-  on, by `CLAUDE.md` rule 4)* — `extract_Gk_data.py:294` builds `z_response_column` as
-  `[value.z for value in values]`, and `GkNumericValue.z` is a `CosmologyConcepts.redshift` object,
-  so every `z_response` cell of every `extract_Gk_data` CSV reads
-  `<CosmologyConcepts.redshift.redshift object at 0x…>`. Seen in all 52 CSVs that reader wrote on
-  `handover-09-reference` (`var/handover-09/gk-csv-check.txt`). The `sort_values(by="z_response")`
-  then orders by the objects' own comparison. **Impact:** the CSVs cannot be read back against
-  response redshift; their other columns are right, and the plots are unaffected. The other readers
-  write `value.z.z`. **Next step:** `value.z.z`, as the other readers do, with a test like
-  `test_analytic_g_w_readers`'s CSV test. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[10-the-readers-draw-their-work-lists-unseeded]** *(opened 2026-10-25 by prompt 10's review,
-  from the agent's `issues.md` item 1; not acted on, by `CLAUDE.md` rule 4)* — every reader draws
-  its `k` and `z_source` subsamples with an unseeded `random.sample`: `extract_GkWKB_data.py:472`
-  takes 174 of A3 v2's ~1740 source redshifts, and `extract_Gk_data.py:416` and `:432`,
-  `extract_GkSource_data`, `extract_TkWKB_data`, `extract_tensor_source_data` and
-  `extract_QuadSourceIntegral_data` draw the same way. **Impact:** a reader's output is a different
-  sample on every run, so a re-run cannot be compared count for count with an earlier one
-  (`extract_Gk_data` wrote 1251 files with `--models` and 1980 without, from the same 522 lookups,
-  against 08's 1593 and 1593); a check that names a pair passes only when the draw includes it
-  (prompt 10's acceptance 2 held at odds of about 1 in 10); and a "complete" read-back is complete
-  for the sample, not the store. **Next step:** a `--seed`, or a mode that plots a named pair or the
-  full grid. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[11-seam-band-rows-deviate-from-the-oracle-by-up-to-two-orders]** *(opened 2026-10-25 by prompt
-  11's review)* — In A3 v2's seam band ($z_{\rm response} > 10^5$, 6080 rows),
-  $|{\rm total}/{\tt analytic\_rad} - 1|$ has a median of 5.3e-04 but a maximum of **96.9**. The
-  tail:
-  - 20.5 at the $10^8$ decade;
-  - 17.8 and 96.9 at $10^{10}$;
-  - every stratum that has a clamp has maxima above 1.
-
-  A2 bounded the clamp term at 0.91 of `total`. So rows two orders out are not obviously the clamp
-  alone. They may be rows where `analytic_rad` is near a zero, or rows where something else fails.
-  Prompt 11 tabulated them and did not look further (its `issues.md` item 5). **Impact:** unknown
-  until the rows are identified. If they are near-zero oracles, it is none; otherwise they are the
-  worst stored `total`s on the grid. **Next step:** list the top rows from
-  `var/handover-11/out/subintervals_11.csv` on the Mac Studio (not committed; `*.csv` is excluded) with $|{\tt analytic\_rad}|$ against its
-  neighbours in $(k, q, r)$, read-only. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[04-production-phase-gk-tau-table-has-a-zero-width-bottom-interval]** *(opened 2026-10-26 by
-  prompt 04, A4, its `issues.md` item 2)* — `levin-phase-floor` 05's `_ProductionPhaseGk`
-  (`test_g_phase_reanchor.py:652`) builds its `tau` table on its grid plus $z_{\rm resp}$. Given
-  the realistic `Case`'s $G$ grid, whose last node is $z_{\rm resp}$ less one ulp at 13 of 15
-  rungs, the table has two nodes identical in $\log(1+z)$: a zero-width bottom interval. Any
-  point one ulp below is then refused. It failed A4's run 1 in six cells. `CumulativeTable`
-  requires its nodes strictly descending in $z$, not distinct in $\log(1+z)$
-  (`cumulative_table.py:111`); whether production's background grid can hold such a pair is
-  not checked. **Impact:** test-fixture only, as found. **Next step:** dedupe the fixture's nodes
-  in $\log(1+z)$, and decide whether `CumulativeTable` should refuse such a pair.
-  `docs/handover/a4/issues.md` item 2.
-
-  **Narrowed 2026-10-27 by prompt 13 (B2), Part A (`28ade78`): the fixture half is fixed.**
-  `test_phase_groups.response_anchored_grid` sets any grid node within 8 ulp of
-  $\log(1+z_{\rm resp})$ exactly to $z_{\rm resp}$, and raises if the table's nodes are not
-  distinct in $\log(1+z)$. `BesselPhaseGk`, which `_ProductionPhaseGk` now is, builds on it. Test
-  (c) builds $G$ on a grid whose last node is $z_{\rm resp}$ less one ulp and evaluates one ulp
-  below the anchor; restoring the duplicate node makes it raise "lies more than one grid interval
-  below the table". **What stays open:** whether `CumulativeTable` should refuse nodes that are not
-  distinct in $\log(1+z)$, and whether production's background grid can hold such a pair. Neither
-  is B2's.
-
-- **[03-gksource-policy-accepts-a-value-that-raises]** *(opened 2026-10-25 by prompt 03 (A3), from
-  README §2 (o) item 1; indexed since 2026-09-19 as "none yet")* — `GkSourcePolicy` accepts
-  `numeric_policy = "maximize-numeric"` (`MetadataConcepts/GkSourcePolicy.py:6`, checked at
-  `:25-30`). The value persists and joins `GkSourcePolicyData`'s key, and `_classify_crossover`
-  raises on it (`ComputeTargets/GkSourcePolicyData.py:472-475`): it branches only on
-  `"maximize-WKB"` (`:457`) and `"minimize-WKB"` (`:465`), and the latter fails the constructor's
-  check. So the branch at `:465-470` cannot be reached by any constructible value. The raise fires
-  only on a `mixed` row with a non-empty band, inside a Ray remote. **Impact:** latent; every caller
-  passes `"maximize-WKB"` (`main.py:4321-4344`, `extract_QuadSourceIntegral_data.py:1189-1197`,
-  `config/defaults.py:190-202`), and only the fixture store writes `"maximize-numeric"`
-  (`StoreFixtures/real_store_fixtures.py:464`, `:480`). **Owner: C2.** Measurement:
-  [`a3-v2/policy-geometry/issues.md`](../../docs/handover/a3-v2/policy-geometry/issues.md) item 1.
-  Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[03-quadsource-policy-vocabulary-differs]** *(opened 2026-10-25 by prompt 03 (A3), from README
-  §2 (o) item 2)* — `QuadSourcePolicy` spells the value `"maximize_numeric"`
-  (`MetadataConcepts/QuadSourcePolicy.py:6`), a third spelling beside `"maximize-numeric"` and
-  `"minimize-WKB"`. Nothing reads the field, though it keys `QuadSourceIntegral`. Both constructors
-  reassign the offending value to the default before formatting their warning
-  (`GkSourcePolicy.py:25-30`, `QuadSourcePolicy.py:60-65`), so the warning prints the default.
-  **Impact:** none on a run today. **Owner: C2.** Measurement: the same `issues.md`, item 2.
-  Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[03-gk-classification-is-diagnosed-and-ignored]** *(opened 2026-10-25 by prompt 03 (A3), from
-  README §2 (p); narrowed in the index the same day by prompt 11)* — `_classify_crossover`
-  (`GkSourcePolicyData.py:287-504`) can return `quality = "incomplete"` (`:358`, `:374`, `:390`) or
-  `type = "fail"` (`:342-344`), and nothing acts on either. The readers of `quality` are a plot
-  label, the summary block, an `incomplete` list used only for a dump, and `_classify_Levin`'s
-  early return. `main.py:385` takes the policy for a work item with no test of either field, and an
-  `incomplete` route then raises in `build_partition` (`QuadSourceIntegral.py:325-345`). The dump at
-  `main.py:3224-3225` is not gated on `--dump-incomplete`, so with the flag unset it raises a
-  `TypeError` in a Ray task whose reference is discarded (`:2801-2804`, `:2812-2814`).
-  `_classify_crossover` has no test. **On A3 v2, none of these routes was taken:** no `fail` and no
-  `incomplete` row among 1160 (11, reproduced by A3). **Impact:** a fail-late contract,
-  unenforced and unexercised on the grid that ships. **Owner: B3** (the contract), with B4 (the
-  invariant). Measurement: the same `issues.md`, item 3. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[03-the-g-crossover-is-one-super-horizon-node-on-every-complete-row]** *(opened 2026-10-25 by
-  prompt 03 (A3), from its census; not acted on)* — On all 71 `mixed`/`complete` rows of A3 v2,
-  `crossover_z` is the same grid node, $3.121867\times10^{15}$, at every $k$ and every
-  $z_{\rm response}$, 82 intervals below the grid top.
-  - `primary_WKB_largest_z` is the grid top ($2.0636\times10^{16}$) on those rows. So
-    `maximize-WKB` takes the first node whose WKB clearance exceeds `CLEARANCE_GOOD` = 0.05, and the
-    82 is that clearance in intervals at the top of this grid (ratio 1.0055 on every row).
-  - That node is super-horizon at every $k$: 3.11 e-folds outside at $k = 3\times10^8$/Mpc, 4.26 at
-    $9.56\times10^7$, more than 5 at every smaller $k$. Numeric $G$ is consumed above it and WKB $G$
-    below it.
-  - The overlap runs from $z_{e4}$ to the grid top, 8.8–17.0 e-folds, not the half e-fold README
-    §2 (q) describes. The half-e-fold band itself carries both representations on all 72 rows, so
-    the lever map is not falsified (prompt 03 §7).
-
-  **Impact:** unmeasured, and possibly large for the plan. The seam on the grid that ships is not
-  where README §2 (q), B4 and D1 assume it sits. `[03-numeric-g-consumer-spline-is-the-dominant-error-near-the-hand-over]`
-  (tolerance-convergence) measures the numeric $G$ spline three to four e-folds inside the horizon,
-  where these rows do not consume it. Whether the WKB $G$ is accurate where it is consumed, from a
-  super-horizon node down, is not measured here. **Next step:** the user rules whether README
-  §2 (q), B4's lever map and D1's scope are re-read on this, before B4 or D1 is written.
-  Measurement: [`POLICY-GEOMETRY.md`](../../docs/handover/POLICY-GEOMETRY.md) §3, §5, §6;
-  `issues.md` items 4 and 5. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[03-gksource-wkb-holes-above-the-primary-run]** *(opened 2026-10-25 by prompt 03 (A3), from its
-  census; not acted on)* — 12 of 1160 `GkSource` rows have a hole in their WKB values with
-  $z_{\rm response} \ge z_{e4}$: 11 `numeric` and the `minimal` row. No row has one with
-  $z_{\rm response} < z_{e4}$, which is the case `GkSource.py:283-305` warns about. On the `minimal`
-  row the hole is what cuts the overlap to 7 intervals: the WKB run ends at $N = 3.507$, the hole is
-  at 3.484, and values resume at 3.438. 17 rows have WKB nodes above their primary run.
-  **Impact:** small. It explains A3 v2's one `minimal` row, and it says nothing about the
-  `complete` rows. Whether a hole is the producer's or the grid's is not measured. **Next step:**
-  none until B4. Measurement: `POLICY-GEOMETRY.md` §8; `issues.md` item 6. Indexed at
-  `docs/OPEN_ISSUES.md` §1.1.
-
-**Assigned here, held on another board:**
-
-- **[03-a-sigkilled-drivers-gcs-server-deadlocks-in-shutdown]** — *opened 2026-10-19 by
-  `rrk-v020-adoption` prompt 03, narrowed by its prompt 04, **held by that board**
-  ([`../rrk-v020-adoption/IMPLEMENTATION_STATE.md`](../rrk-v020-adoption/IMPLEMENTATION_STATE.md)
-  §3), and assigned to this campaign by the user on 2026-10-19, since it owns the A3 v2 launch.* After
-  a `SIGKILL` of a build's driver, Ray's GCS server can be left reparented to pid 1, stuck in its own
-  shutdown, where a `SIGTERM` cannot end it; until it is gone the rehearsal lock cannot be released.
-  Seen at R3's `hardkill-a` (Ray 2.43.0), and again on 2026-10-25 at `py313-venv` 01's (Ray 2.59.0,
-  the same stack, alive about 1 h 56 m until a person's `SIGKILL`); the other board holds both
-  measurements. `CLAUDE.md` rule 5 has the manual step (after `end`, a person
-  checks `ray-processes` and ends a GCS server still listed with `kill -KILL <pid>`); A3 v2's
-  inheritance is `docs/rrk-v020-adoption-verification.md` §3.5. **What is left here** is the cause
-  and any fix: for example a parent-death watch on the GCS server in
-  `docs/handover/quadsource_atol_sweep.py`, or a report to Ray. Not yet scheduled; the user may not
-  take it up at once. The entry and its measurements stay on the other board, which is right where
-  the two differ; indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-
-- **[13-the-tlg-term-depends-on-the-levin-subdivision]** *(opened 2026-10-27 by prompt 13, B2)* —
-  on the realistic fixture the contribution of the Liouville–Green closed forms (`T.omega`,
-  `T.dlnM_dz`, term `TLG`) to the seam's residue depends on what else in the cell is realistic,
-  and the dependence follows the Levin driver's subdivision.
-  - **The interactions.** On every `q-smooth` rung the add-one interaction $\sum A_i - D$ is
-    0.50–0.62 of the largest single term, while the remove-one sum matches $D$ to
-    $\le1.3\times10^{-7}$. On `together` at $10^5$, $10^7$ and $10^8$, $G$'s remove-one term is
-    $-1.1\times10^{-5}$, $+4.05\times10^{-5}$ and $+8.8\times10^{-6}$, where its add-one term is
-    $\le1.6\times10^{-9}$.
-  - **The pairs.** A post-run probe of pairwise hybrids (`docs/handover/b2/out/probe_pairs.txt`)
-    puts both interactions in pairs with `TLG`. At `q-smooth` 980 the interaction of `TLG` with
-    `G` is $-3.674\times10^{-5}$ and with `Tnum` $-3.679\times10^{-5}$. At `q-smooth` $10^7$ both
-    are $+5.381\times10^{-5}$. At `together` $10^7$, `TLG`×`G` is $+4.050\times10^{-5}$. `TLG`×`f`
-    and `TLG`×`Trep` are 0, and every pair of `G` with a term other than `TLG` is
-    $\le3\times10^{-11}$.
-  - **The common thing.** `G` and `Tnum` share only one effect on the cell: each raises its Levin
-    region count from 9–20 to several hundred (`q-smooth` 980: E′+TLG 10 regions, R−TLG 674).
-  - **A plausible mechanism, not demonstrated.** The driver's phase derivative for $T$ is
-    `omega`, the Liouville–Green closed form. The phase it oscillates with is the stored one,
-    which on this fixture is the exact Bessel phase. If the two differ by the Liouville–Green
-    truncation, the Levin result depends on how finely the range is cut.
-
-  **Impact:** on this fixture, `TLG`'s per-term value is not well defined on `q-smooth`, and $B_G$
-  on `together`'s upper rungs is an interaction. [`SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md)
-  §4.6 reports them jointly. Whether production has the effect, and how large it is, is not
-  measured: production's stored $T$ phase comes from its own WKB integration, not from a closed
-  form, so its consistency with `omega` may be better or worse than the fixture's. E1, E2 and
-  anything else that scores a per-term budget at the seam meets it. **Next step:** test the
-  mechanism directly. Re-run E′+TLG at `q-smooth` 980 with the Levin phase derivative taken from
-  `phase.theta_deriv` instead of `omega` (a hybrid that changes only the derivative), and with a
-  forced fine subdivision. If either brings `TLG`'s add-one term to its remove-one value, the
-  mechanism is confirmed. Then measure the stored phase's consistency with `omega` on real
-  `TkWKBValue` rows. [`SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.6. Indexed at
-  `docs/OPEN_ISSUES.md` §1.1.
-
-  **Narrowed 2026-10-27, from the laptop (the mechanism confirmed; on the fixture an artefact).**
-  An in-process probe on B2's recorded cells (`docs/handover/b2/scripts/probe13.py`, outputs in
-  `docs/handover/b2/probe13/`) formed $A_{\rm TLG}$ and $B_{\rm TLG}$ three ways at four places:
-  - **as B2 ran it** (Levin's $T$ derivative $\omega(1+z)$): $A-B$ = $+3.68\times10^{-5}$
-    (`q-smooth` 980), $-5.38\times10^{-5}$ (`q-smooth` $10^7$), $-4.05\times10^{-5}$ (`together`
-    $10^7$), $+9.8\times10^{-10}$ (`together` 980), reproducing the run;
-  - **with Levin's $T$ derivative taken from the phase it oscillates with**
-    (`phase.theta_deriv`, $\omega$ still in the integrand's $b=(1+z)M\omega$): $A-B$ is
-    $4\times10^{-16}$, $3\times10^{-14}$, $-3.6\times10^{-10}$ and $9.8\times10^{-10}$, against summed
-    declared errors of $2\times10^{-10}$–$6\times10^{-8}$. The interactions vanish;
-  - **with no derivative supplied** (`LEVIN_USE_THETA_DERIV = False`, the driver differentiates
-    $\theta$ itself): at the two `q-smooth` places $A_{\rm TLG} = B_{\rm TLG}$ to $5\times10^{-14}$, at
-    the same values as the phase arm ($+1.7843\times10^{-5}$, $-3.6498\times10^{-5}$). The two
-    `together` places did not finish inside the probe's 40-minute limit.
-
-  So the mechanism is the one proposed. The Levin driver is handed $T$'s phase derivative from
-  `omega`, the Liouville–Green closed form, while it oscillates with the stored phase. Where the
-  two disagree, its result depends on the subdivision, and its error estimate cannot see it.
-  **On B2's fixture they disagree by construction:** the realistic $T$'s stored phase is the exact
-  Bessel phase (`closed_form_residual`), while `omega` and `dlnM_dz` are Liouville–Green.
-  **Production is consistent by construction:** `TkWKBIntegration` stores
-  $\theta_T = -[k\,\tau_s + \rho_T]$, with $\rho_T$ tabulated from the same $\omega_{\rm eff}$ that
-  `TkSourceFunctions.omega` returns, and `PrimitivePhase.theta_deriv` is $k\,c_s/H$ in closed form
-  plus the $\varphi$ spline's derivative. Production's mismatch is that spline's derivative error
-  alone, not measured here.
-
-  **What it changes in B2's numbers.** With the derivative consistent, `together` 980 has
-  $A_{\rm TLG} = B_{\rm TLG} = -4.07\times10^{-5}$ (B2: $+1.106\times10^{-4}$) and
-  $N_R + 9/8 = +3.471\times10^{-3}$ (B2: $+3.623\times10^{-3}$). About $1.5\times10^{-4}$ of B2's
-  residue there is the fixture's mismatch. The `f` term, 93 % of that residue as run and 97 % with the derivative consistent, is untouched:
-  `f` is read only on the all-smooth sub-interval, where no Levin call is made.
-  [`SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.7 records this.
-
-  **Impact now:** B2's `TLG` column, and the `Tnum`/`G` interactions on `q-smooth` and `together`'s
-  upper rungs, carry a fixture artefact. E1 and E2 trade the `f` spline against the
-  Liouville–Green truncation, so they would score one side of that trade on it.
-  **Next step:**
-  1. make the realistic fixture's $T$ self-consistent, as production's is: its stored phase and
-     amplitude Liouville–Green-integrated from the same $\omega_{\rm eff}$, not the exact Bessel
-     ones. That also makes `[00-tk-lg-truncation-floor]`'s amplitude and phase truncation
-     measurable, which B2 could not do;
-  2. measure $|\theta'_{\rm phase} - \omega(1+z)|$ on real `TkWKBValue` rows, which bounds
-     production's version.
-
-  Both come before E1.
-
-  **Narrowed 2026-11-20, from the laptop (at `HEAD` the effect on $N$ is small; the declared errors
-  still miss it).** The orchestrator re-ran B2's `R` and `E` ladders at `c1a91d73` with B2's
-  unchanged `b2_cells.py`, and took a Filon reference on two calls ([`B2-AT-HEAD.md`](../../docs/handover/B2-AT-HEAD.md)):
-  - at `HEAD` the `R` cells reach probe13's consistent values without the fixture changing:
-    `together` 980 gives $N_R+9/8 = +3.4714\times10^{-3}$ (B2 $+3.623\times10^{-3}$, probe13
-    $+3.471\times10^{-3}$), and probe13's other three places agree to $\le5\times10^{-9}$;
-  - with the derivative taken from the phase, `together` 980's $N$ moves by $4.5\times10^{-8}$
-    and `together` $10^8$'s by nothing visible. So `HEAD`'s driver subdivides the mismatch almost
-    away;
-  - its declared errors do not see what is left. On `together` 980, $z\in(6.07, 294.1)$, `G+q+r`
-    and `G-q+r` lie $5.3\times10^3$ and $1.2\times10^3$ times their declared errors from the
-    reference, and `G+q+r` says it converged. With the derivative from the phase they agree with the
-    reference to the last digit and to $0.012\times$. Between the two arms the four `G±q±r` calls
-    move by 618–44,000 times their summed declared errors. B2's driver was $1.9\times10^8$ and
-    $2.9\times10^6$ times its declared errors from the reference on the same two calls.
-
-  **Impact now:** a declared error on an `R`-like cell with both $T$s oscillatory is not an error
-  bar until the fixture is self-consistent; the values themselves are off by $\le5\times10^{-8}$
-  in $N$ at `HEAD`. B2a's Part A removes the cause. **Next step:** unchanged (item 1 above, B2a);
-  item 2 is unchanged too.
-
----
-
-## 4. Resolved issues
+  **Closed 2026-12-12 at `levin-phase-floor`'s close, on the user's word** (that board's Decisions, **Campaign close**; [`closing-triage.md`](../levin-phase-floor/orchestrator/closing-triage.md) §8). Its question, whether the realistic fixture's growth in $x$ is the fixture's, is answered: it is not. The 2026-11-21 narrowing above puts the growth at the $10^8$ rung in `levin-phase-floor` 06e's commit, honest, chased at the harness's `rtol = 1e-12`. That campaign's G3 made the depth cap a cost guard, and a call held by its own floor past the cap changes nothing by going deeper. What a B2a cell costs at `1e-12` is the harness's own choice. The user: *"Yes, I accept the table and all four decisions"*
 
 Closed by prompt 13 (B2), 2026-10-27 (Part A `28ade78`; records in [`SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) and [`docs/handover/b2/`](../../docs/handover/b2/)):
 

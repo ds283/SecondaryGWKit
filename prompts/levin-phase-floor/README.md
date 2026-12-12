@@ -12,6 +12,10 @@ tracks $\varepsilon k\eta(z_{\rm response})$, the double-precision floor of a ph
 $k\eta$. It proposed a mechanism, a three-part test (§2.6) and a three-layer remedy (§2.7). This
 campaign runs the test, and then the remedy that the test supports.
 
+**Closed 2026-12-12**, on the user's word, after 09. Every prompt on the plan has landed, but 02, superseded by 03. The
+board's header ([`IMPLEMENTATION_STATE.md`](IMPLEMENTATION_STATE.md)) says what the campaign settled, and
+[`orchestrator/closing-triage.md`](orchestrator/closing-triage.md) where each of its open issues went.
+
 ## 0. What this campaign is
 
 **Correctness, not cost.** The cliff is a cost, but the cost signals something wrong. The driver
@@ -137,6 +141,10 @@ That note also warns to check `theta_deriv` rather than assume this. 01 checks i
 - `[a3-baseline-unconverged-rows-are-stored-and-cannot-be-removed]` (`handover`);
 - `[02-levin-cost-growth-may-be-a-stale-Gk-phase-artefact]` (`handover`);
 - `[00-consumer-anchoring-floor]` (`GkTk-remedial`).
+
+**Outcome (2026-12-12, at the campaign's close).** `[00-consumer-anchoring-floor]` closed for $G$ on 2026-10-26 (05).
+The three on `handover`'s board closed there on 2026-12-12, on the user's word, and
+`[04-roundoff-floor-can-be-infinite]` narrowed on `levin-refactor`'s (the board's Decisions, **Campaign close**).
 
 **Out of scope:** §0.1, and:
 - `[04-roundoff-floor-can-be-infinite]`. It stays in OPEN_ISSUES §1.3. 01 confirms whether it

@@ -157,6 +157,14 @@ falls to the fallback branch (4% at worst, and prompt 03 removes it anyway).
   - **The cause is not established.** One candidate is `_roundoff_floor` with $\theta' = 0$.
     Reading one record of each kind in process would settle it.
   - [`docs/levin-phase-floor/VERIFICATION.md`](../../docs/levin-phase-floor/VERIFICATION.md) §1.7.
+
+  **Narrowed 2026-12-12, at `levin-phase-floor`'s close, on the user's word** (that board's Decisions, **Campaign
+  close**; [`closing-triage.md`](../levin-phase-floor/orchestrator/closing-triage.md) §8): **it no longer reaches stored
+  data on the census.** At that campaign's 08 code, on its census of A3 v2's 9,280 rows at `1e-7` and `1e-8`, no row
+  stores an infinite `total_abserr` and no call an infinite declared error, at either `rtol`
+  (`docs/levin-phase-floor/08/factfinding/out/tables/D-conv.md`). `_roundoff_floor` still returns `+inf` by design, so
+  the warning to code that sums or divides by these floors stands. It stays in `docs/OPEN_ISSUES.md` §1.3. The user:
+  *"Yes, I accept the table and all four decisions"*.
 - **[04-theta-abserr-cc-branch-proxy]** *(opened by prompt 04, 2026-09-04)* — the declared-
   `theta_abserr` endpoint term (recommendation 5.2) is exact per-endpoint on a Levin region (true
   `p_endpoint_l1` split by side) but an even 50/50 split of a lumped `f_scale * width` proxy on a
