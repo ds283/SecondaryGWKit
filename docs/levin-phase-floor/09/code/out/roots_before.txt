@@ -1,0 +1,14 @@
+# the seven test roots, before Part B's change (CLAUDE.md's commands, from the repository root)
+AdaptiveLevin: Ran 163 tests in 30.329s OK
+ComputeTargets: Ran 784 tests in 1717.085s FAILED (failures=1)
+    FAIL: test_wall_time_per_object (ComputeTargets.tests.test_tk_wkb_phase.TestCost.test_wall_time_per_object)
+    AssertionError: 0.06358704110607505 not less than or equal to 0.06
+CosmologyModels: Ran 39 tests in 0.806s OK
+LiouvilleGreen: Ran 156 tests in 115.036s OK (skipped=1)
+ObjectFactories: Ran 280 tests in 16.946s OK
+RunDrivers: Ran 127 tests in 17.784s OK
+tools: Ran 64 tests in 65.910s OK
+
+The one failure is the known wall-clock flake. Re-run alone four times at the dispatch SHA (the laptop's load
+average 7.8 / 12.3 / 23.7 at the first): failed each time, 0.0617, 0.0621, 0.0620 and 0.0619 s against the 0.06 s
+limit (COST_COLD_WALL_TIME_LIMIT). The test times TkWKB phase construction, which Part B does not touch.

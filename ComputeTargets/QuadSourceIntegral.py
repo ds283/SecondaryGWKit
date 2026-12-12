@@ -1,5 +1,5 @@
 import time
-from math import log, exp, pow, sqrt, pi, gamma, inf
+from math import log, exp, fsum, pow, sqrt, pi, gamma, inf
 from typing import Optional, List, Union, Callable, Sequence, Tuple
 
 import numpy as np
@@ -798,8 +798,13 @@ def evaluate_QuadSource_integral(
 
         numeric_quad: float = 0.0
         numeric_quad_abserr: float = 0.0
+        numeric_quad_converged: bool = True
         numeric_quad_items: List[IntegrationData] = []
         numeric_quad_records = []
+
+        # every atol share passed, to numeric_quad_integral and to each phase-group Levin call,
+        # in the integral's unscaled units; A_row below is summed from them
+        atol_shares: List[float] = []
 
         WKB_Levin: float = 0.0
         WKB_Levin_abserr: float = 0.0
@@ -815,13 +820,20 @@ def evaluate_QuadSource_integral(
             # (prompts/levin-refactor prompt 05, audit C3). The shares sum to atol over every
             # sub-interval, numeric_quad's included, and are in the integral's unscaled units:
             # numeric_quad_integral and phase_group_Levin_integral multiply value and abserr by
-            # (1 + z_response) after their calls. For the bound the row then meets, see
-            # QuadSourceIntegral.total_converged's docstring. This once matched
+            # (1 + z_response) after their calls. So the row's absolute bound, in the stored
+            # units, is A_row = (1 + z_response) times the sum of the shares as passed
+            # (atol_shares: atol_sub to numeric_quad_integral, atol_sub / n_groups to each
+            # phase-group Levin call), at most (1 + z_response) * atol; DEFAULT_QUADRATURE_ATOL's
+            # comment in config/defaults.py states it. This once matched
             # how adaptive_levin_sincos distributed atol over its own sub-regions; since
             # prompts/levin-phase-floor 06c it does not -- the driver holds one budget,
             # max(atol, rtol*|value|), for each call, met by the summed error of its regions.
             # The share here is this caller's own, across its calls, and rtol is still applied
-            # per call ([07-quadsource-applies-rtol-per-call-against-a-cancelling-total]).
+            # per call, against each call's own value. What the row met is stored beside
+            # total_converged (prompts/levin-phase-floor prompt 09): numeric_quad_converged,
+            # True iff no numeric_quad sub-interval's quad returned a message, and
+            # total_within_request, total_abserr <= max(rtol * |total|, A_row). See
+            # QuadSourceIntegral.total_converged's docstring.
             atol_sub = atol * item["log_width"] / total_log_width
 
             if item["method"] == "quad":
@@ -839,8 +851,12 @@ def evaluate_QuadSource_integral(
                     rtol=rtol,
                     source_f=source_f,
                 )
+                atol_shares.append(atol_sub)
                 numeric_quad += payload["value"]
                 numeric_quad_abserr += payload["abserr"]
+                numeric_quad_converged = (
+                    numeric_quad_converged and not payload["quad_message_returned"]
+                )
                 numeric_quad_items.append(payload["data"])
                 numeric_quad_records.append(
                     {
@@ -848,6 +864,8 @@ def evaluate_QuadSource_integral(
                         "z_min": z_lo,
                         "value": payload["value"],
                         "abserr": payload["abserr"],
+                        # the message scipy's quad returned, or None
+                        "quad_message": payload["quad_message"],
                     }
                 )
             else:
@@ -866,6 +884,7 @@ def evaluate_QuadSource_integral(
                     atol=atol_sub,
                     rtol=rtol,
                 )
+                atol_shares.extend(payload["atol_shares"])
                 WKB_Levin += payload["value"]
                 WKB_Levin_abserr += payload["abserr"]
                 WKB_Levin_converged = WKB_Levin_converged and payload["converged"]
@@ -914,6 +933,15 @@ def evaluate_QuadSource_integral(
     # relative error scaled by |total| would understate the error of a cancelling case.
     total_abserr = numeric_quad_abserr + WKB_Levin_abserr
 
+    # The row's absolute bound in the stored units (prompts/levin-phase-floor prompt 09, gate G4
+    # Q-A (a)): the shares as passed, summed (correctly rounded, by fsum), and scaled once by
+    # (1 + z_response), as numeric_quad_integral and phase_group_Levin_integral scale their
+    # values. The analytic route's tolerances are not in it: analytic_rad is not in total.
+    A_row = (1.0 + z_resp) * fsum(atol_shares)
+    total_within_request = total_abserr <= max(
+        rtol * abs(numeric_quad + WKB_Levin), A_row
+    )
+
     # The persisted columns keep their names, with these meanings since prompt 08:
     #   numeric_quad  -- sum over the all-smooth sub-intervals (scipy.quad of the QuadSource spline)
     #   WKB_Levin     -- sum over every sub-interval with at least one oscillatory factor
@@ -921,6 +949,11 @@ def evaluate_QuadSource_integral(
     #   total_abserr  -- the bound above
     #   total_converged -- the AND of the Levin calls' own "converged" flags, the phase-group
     #                    calls' (not the analytic calls'); see QuadSourceIntegral.total_converged
+    #   numeric_quad_converged -- True iff no numeric_quad sub-interval's scipy quad returned a
+    #                    message; True by construction with no numeric_quad sub-interval
+    #                    (prompts/levin-phase-floor prompt 09)
+    #   total_within_request -- total_abserr <= max(rtol * |total|, A_row), with A_row above,
+    #                    recorded in metadata["A_row"] (prompt 09)
     #   total_phase_limited -- the Levin driver's flag, aggregated over every group of every
     #                    sub-interval
     #   b             -- the b these were computed at (audit B7): it fixes c_s, the Bessel orders
@@ -929,6 +962,8 @@ def evaluate_QuadSource_integral(
         "total": numeric_quad + WKB_Levin,
         "total_abserr": total_abserr,
         "total_converged": WKB_Levin_converged,
+        "numeric_quad_converged": numeric_quad_converged,
+        "total_within_request": total_within_request,
         "total_phase_limited": WKB_Levin_phase_limited,
         "b": b,
         "numeric_quad": numeric_quad,
@@ -966,6 +1001,9 @@ def evaluate_QuadSource_integral(
                 "subintervals": WKB_Levin_records,
             },
             "partition": partition["metadata"],
+            # the row's absolute bound in the stored units, against which total_within_request
+            # tests total_abserr
+            "A_row": A_row,
         },
     }
 
@@ -1042,15 +1080,18 @@ def phase_group_Levin_integral(
     group unchanged (a relative tolerance has no additive share). A group's request is the larger
     of its share and rtol times its own unscaled value, so the groups' errors are not bounded by
     atol alone; and the returned "abserr", like "value", is scaled by (1 + z_response). See
-    QuadSourceIntegral.total_converged for the bound a row meets.
+    QuadSourceIntegral.total_converged and QuadSourceIntegral.total_within_request for what a
+    row meets.
 
     :param Tq_f, Tr_f: TkSourceFunctions-protocol objects whose numeric accessors are read if
         the factor is smooth in `regime`, WKB accessors if not. build_partition has checked that
         the representation each regime selects covers the sub-interval; nothing is clamped
     :return: dict with "value", "abserr", "converged" (the AND over its groups' calls, each
-        against atol / n_groups and the full rtol), "phase_limited", "groups" (per-group
-        metadata, values scaled by (1 + z_response) like "value") and "Levin_results" (the raw
-        driver result dicts, for aggregation into LevinData)
+        against atol / n_groups and the full rtol; it enters the row's total_converged),
+        "phase_limited", "groups" (per-group metadata, values scaled by (1 + z_response) like
+        "value"), "Levin_results" (the raw driver result dicts, for aggregation into LevinData)
+        and "atol_shares" (the atol passed to each group's call, in the integral's unscaled
+        units, which evaluate_QuadSource_integral sums into the row's A_row)
     """
     model_f: ModelFunctions = model.functions
     z_resp = get_z(z_response)
@@ -1069,7 +1110,9 @@ def phase_group_Levin_integral(
     regime_label = "".join(name for name, flag in zip(("G", "q", "r"), regime) if flag)
 
     results = []
+    atol_shares = []
     for group in groups:
+        atol_shares.append(atol_group)
         data = adaptive_levin_sincos(
             x_span,
             [group.f_sin, group.f_cos],
@@ -1115,6 +1158,7 @@ def phase_group_Levin_integral(
             for group, data in results
         ],
         "Levin_results": [data for _, data in results],
+        "atol_shares": atol_shares,
     }
 
 
@@ -1713,8 +1757,16 @@ def numeric_quad_integral(
     dense-output spline (or `source_f`, a callable f(log(1+z'), z_is_log=True) standing in for it). The measure is spec 03 R28 /
     spec 04 R1 (audit QI-2): d log(1+z') supplies the 1/(1+z'), the post-multiplication the (1+z).
 
-    :return: dict with "value", "abserr" (scipy's estimate, scaled like "value") and "data"
-        (an IntegrationData record)
+    atol is this sub-interval's share of the row's atol, in the integral's unscaled units, and
+    rtol the row's; both are passed to quad unchanged, and the scaling by (1 + z_response) comes
+    after the call. quad returns no convergence flag: what it reports is its message, kept since
+    prompts/levin-phase-floor prompt 09 (Quadrature.simple_quadrature._quadrature_quad_impl).
+
+    :return: dict with "value", "abserr" (scipy's estimate, scaled like "value"), "data" (an
+        IntegrationData record), "quad_message" (the text of the message quad returned, or
+        None) and "quad_message_returned" (True iff it returned one). The row's
+        numeric_quad_converged is the AND of "not quad_message_returned" over its numeric_quad
+        sub-intervals
     """
     Gk_f: GkSourceFunctions = GkPolicy.functions
     model_f: ModelFunctions = model.functions
@@ -1855,6 +1907,8 @@ class QuadSourceIntegral(DatastoreObject):
             self._total = None
             self._total_abserr = None
             self._total_converged = None
+            self._numeric_quad_converged = None
+            self._total_within_request = None
             self._total_phase_limited = None
             self._b = None
             self._numeric_quad = None
@@ -1904,6 +1958,8 @@ class QuadSourceIntegral(DatastoreObject):
             self._total = payload["total"]
             self._total_abserr = payload["total_abserr"]
             self._total_converged = payload["total_converged"]
+            self._numeric_quad_converged = payload["numeric_quad_converged"]
+            self._total_within_request = payload["total_within_request"]
             self._total_phase_limited = payload["total_phase_limited"]
             self._b = payload["b"]
             self._numeric_quad = payload["numeric_quad"]
@@ -1987,8 +2043,9 @@ class QuadSourceIntegral(DatastoreObject):
         at the hand-over (metadata["partition"]["handover"]) -- which is
         four to five orders larger at production settings and is recorded on the campaign's
         status board (prompts/source-remediation/IMPLEMENTATION_STATE.md section 3, issue
-        [09-abserr-is-a-quadrature-bound]). What total_converged does and does not say about
-        this bound is in its own docstring.
+        [09-abserr-is-a-quadrature-bound]). total_within_request tests this bound against
+        max(rtol * |total|, A_row); what total_converged and numeric_quad_converged do and do
+        not say about it is in their own docstrings.
         """
         if self._total is None:
             raise RuntimeError("value has not yet been populated")
@@ -2006,9 +2063,16 @@ class QuadSourceIntegral(DatastoreObject):
         within max(atol, rtol*|value|) for its own atol and its own value, and it returned no
         untrusted leaf and no guarded leaf re-solved at depth_max.
 
-        The row's analytic calls do not enter it. analytic_integral makes them through
-        _three_bessel_Levin, eight for each Bessel order that takes the Levin path, and their
-        flag is stored in metadata["analytic"]["converged"].
+        The analytic route does not enter it, nor either of the row's other flags, and it is not
+        in total: analytic_rad is the analytic oracle. Its flag, metadata["analytic"]["converged"],
+        is the AND, over both Bessel orders, of whichever of analytic_integral's two paths each
+        order takes (_three_bessel_integrals: scipy's quad below eta_cut, the Levin path above
+        it, or both): _three_bessel_quad's own test, |abserr| <= max(atol, rtol * |value|) on
+        the J and the Y parts, and the flags of _three_bessel_Levin's calls, eight for each
+        order that takes the Levin path. On 08's census it differs from total_converged on
+        1,205 rows at rtol = 1e-7 and 1,212 at 1e-8, of 9,280, by _three_bessel_quad's test,
+        not by the analytic Levin calls (prompts/levin-phase-floor 09 Part A, table 3;
+        IMPLEMENTATION_STATE.md section 2.5).
 
         Each call's request is its own. Its atol is a share of the row's atol: by width in
         log(1+z') across the sub-intervals, atol_sub = atol * log_width / total_log_width (the
@@ -2022,25 +2086,33 @@ class QuadSourceIntegral(DatastoreObject):
 
         over the calls i, with atol_i the call's share and V_i its value after scaling: an
         absolute part (1 + z_response) * sum_i atol_i, at most (1 + z_response) * atol, and rtol
-        against each call's own value. What absolute bound a row should request is open
-        ([08D-atol-share-is-formed-in-unscaled-units]).
+        against each call's own value.
+
+        That is the row's absolute bound (gate G4, Q-A (a), 2026-12-10): DEFAULT_QUADRATURE_ATOL
+        bounds the integral in its unscaled units, the scale it was chosen on, so in the stored
+        units a row requests A_row = (1 + z_response) * sum_i atol_i, summed over the shares as
+        passed to the phase-group Levin calls and to numeric_quad_integral's sub-intervals, and
+        recorded in metadata["A_row"]. No call is asked for A_row in the stored units: each is
+        asked for its share in the unscaled units, and rtol against its own value.
 
         It does not speak for numeric_quad. The sub-intervals integrated by scipy's quad
         (numeric_quad_integral) return a value and an abserr and no convergence flag, and nothing
         of theirs enters total_converged, although total and total_abserr include them. A row
-        with no Levin sub-interval is True by construction
-        ([08D-total-converged-does-not-speak-for-numeric-quad]).
+        with no Levin sub-interval is True by construction. What quad reported is
+        numeric_quad_converged.
 
         It is not a test of the row's total. Each call meets its own request. Where atol sets the
         calls' requests, or where calls and sub-intervals cancel, a row with total_converged True
-        may have total_abserr well above rtol * |total|
-        ([07-quadsource-applies-rtol-per-call-against-a-cancelling-total]). On 08's census
-        total_abserr > rtol * |total| on 6,183 rows at rtol = 1e-7 and 7,704 at 1e-8, of 9,280,
-        almost all of them converged (prompts/levin-phase-floor/IMPLEMENTATION_STATE.md section
-        2.4; docs/levin-phase-floor/08/factfinding/out/tables/D-conv.md).
+        may have total_abserr well above rtol * |total|. On 08's census total_abserr > rtol *
+        |total| on 6,183 rows at rtol = 1e-7 and 7,704 at 1e-8, of 9,280, almost all of them
+        converged (prompts/levin-phase-floor/IMPLEMENTATION_STATE.md section 2.4;
+        docs/levin-phase-floor/08/factfinding/out/tables/D-conv.md). The row's total against
+        max(rtol * |total|, A_row) is total_within_request.
 
-        So a consumer reads total_abserr against |total| and its own absolute tolerance, for what
-        the row actually met. False means that some Levin call did not converge.
+        So a consumer reads three flags, each a plain fact: total_converged, that every
+        phase-group Levin call met its own request; numeric_quad_converged, that no numeric_quad
+        sub-interval's quad returned a message; and total_within_request, that total_abserr is
+        within max(rtol * |total|, A_row). False here means that some Levin call did not converge.
         adaptive_levin_sincos's docstring gives the ways ("converged", "node_limited",
         "num_untrusted_regions", "num_chase_stops"): every leaf still holding error back is at
         depth_max or floor-limited (the window and chase stops return their stopped leaves
@@ -2050,14 +2122,60 @@ class QuadSourceIntegral(DatastoreObject):
         Nor does total_converged say anything about the error of the ingredients: see
         total_abserr ([09-abserr-is-a-quadrature-bound]).
 
-        Its basis: gate G3, Q4 (v) (a), 2026-12-08 (prompts/levin-phase-floor/
-        IMPLEMENTATION_STATE.md, Decisions G3). A row-level definition waits on the atol question
-        above.
+        Its basis: gate G3, Q4 (v) (a), 2026-12-08, and gate G4, Q-B (c), 2026-12-10, which kept
+        it as it is and put the rest in the two columns beside it (prompts/levin-phase-floor/
+        IMPLEMENTATION_STATE.md, Decisions G3 and G4).
         """
         if self._total is None:
             raise RuntimeError("value has not yet been populated")
 
         return self._total_converged
+
+    @property
+    def numeric_quad_converged(self) -> Optional[bool]:
+        """
+        True iff no numeric_quad sub-interval's scipy quad returned a message: for each, quad's
+        ier was 0, so QUADPACK reported reaching its request max(atol_sub, rtol * |value|), with
+        atol_sub the sub-interval's share in the integral's unscaled units and value unscaled
+        (Quadrature.simple_quadrature._quadrature_quad_impl, which calls it with
+        full_output=1). A row with no numeric_quad sub-interval is True by construction, as
+        total_converged is for a row with no Levin sub-interval. Each sub-interval's message, or
+        None, is metadata["numeric_quad"]["subintervals"][i]["quad_message"].
+
+        It is quad's own report, and no more: at the seam quad's declared error can understate its
+        error with no message returned (prompts/levin-phase-floor 09 Part A, table 4; board issue
+        [09A-numeric-quad-declared-error-understates-at-the-seam]). Its basis: gate G4, Q-B (c),
+        2026-12-10 (prompts/levin-phase-floor/IMPLEMENTATION_STATE.md, Decisions G4).
+        """
+        if self._total is None:
+            raise RuntimeError("value has not yet been populated")
+
+        return self._numeric_quad_converged
+
+    @property
+    def total_within_request(self) -> Optional[bool]:
+        """
+        True iff total_abserr <= max(rtol * |total|, A_row): the row's total against what the row
+        requests. A_row = (1 + z_response) * sum_i atol_i is the row's absolute bound in the
+        stored units, summed over the atol shares as passed to the phase-group Levin calls and
+        to numeric_quad_integral (the analytic route is not in total, so its tolerances are not in
+        it), and recorded in metadata["A_row"]; see total_converged for how the shares are formed.
+        It is evaluated in floating point, the shares' sum correctly rounded.
+
+        It is the one flag that tests the row's total: total_converged and
+        numeric_quad_converged test calls. A row whose calls each met their own request can still
+        miss it, where the row's parts cancel, or where numeric_quad's error is the larger. On
+        08's census it is False on 938 rows at rtol = 1e-7 and 951 at 1e-8, of 9,280
+        (prompts/levin-phase-floor 09 Part A, table 3, F3 (a)). Like total_abserr, which it tests,
+        it speaks for the quadrature only, not for the error of the ingredients
+        ([09-abserr-is-a-quadrature-bound]).
+        Its basis: gate G4, Q-A (a) and Q-B (c), 2026-12-10 (prompts/levin-phase-floor/
+        IMPLEMENTATION_STATE.md, Decisions G4).
+        """
+        if self._total is None:
+            raise RuntimeError("value has not yet been populated")
+
+        return self._total_within_request
 
     @property
     def total_phase_limited(self) -> Optional[bool]:
@@ -2387,6 +2505,8 @@ class QuadSourceIntegral(DatastoreObject):
         self._total = payload["total"]
         self._total_abserr = payload["total_abserr"]
         self._total_converged = payload["total_converged"]
+        self._numeric_quad_converged = payload["numeric_quad_converged"]
+        self._total_within_request = payload["total_within_request"]
         self._total_phase_limited = payload["total_phase_limited"]
         self._b = payload["b"]
         self._numeric_quad = payload["numeric_quad"]

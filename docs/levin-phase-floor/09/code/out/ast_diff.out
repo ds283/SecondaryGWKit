@@ -1,0 +1,102 @@
+# levin-phase-floor 09 Part B section 8.2 item 5: AST comparison with docstrings removed
+
+script: docs/levin-phase-floor/09/code/scripts/ast_diff.py
+script sha256: 7b327f1b22c1c5c5e1dfbf479e75d32b69c05f3b527fa495c322fbbe1e749ef3
+base (dispatch SHA): 0f4f04df32ed0c62cd3513bd6ad86eb75fe354ee
+HEAD at run: 0f4f04df32ed0c62cd3513bd6ad86eb75fe354ee
+python: 3.13.16
+
+## ComputeTargets/QuadSourceIntegral.py
+  blob at base:         2dcbd42ea31d40565f84f4867760252c2d213ab4
+  blob in working tree: 8db02d97c09b6d86ae65fdc967ab82a0210beb5a
+  verdict: UNEQUAL (AST with docstrings removed)
+  docstrings changed: 6
+    - QuadSourceIntegral.numeric_quad_converged (added)
+    - QuadSourceIntegral.total_abserr (changed)
+    - QuadSourceIntegral.total_converged (changed)
+    - QuadSourceIntegral.total_within_request (added)
+    - numeric_quad_integral (changed)
+    - phase_group_Levin_integral (changed)
+  differing nodes, by scope:
+  scope added: QuadSourceIntegral.numeric_quad_converged
+  scope added: QuadSourceIntegral.total_within_request
+  scope <module>:
+    in <module>:
+      - from math import log, exp, pow, sqrt, pi, gamma, inf
+      + from math import log, exp, fsum, pow, sqrt, pi, gamma, inf
+  scope evaluate_QuadSource_integral:
+    in evaluate_QuadSource_integral > with WallclockTimer() as timer: [body]:
+      + numeric_quad_converged: bool = True
+    in evaluate_QuadSource_integral > with WallclockTimer() as timer: [body]:
+      + atol_shares: List[float] = []
+    in evaluate_QuadSource_integral > with WallclockTimer() as timer: [body] > for item in subintervals: [body] > if item['method'] == 'quad': [body]:
+      + atol_shares.append(atol_sub)
+    in evaluate_QuadSource_integral > with WallclockTimer() as timer: [body] > for item in subintervals: [body] > if item['method'] == 'quad': [body]:
+      + numeric_quad_converged = numeric_quad_converged and (not payload['quad_message_returned'])
+    in evaluate_QuadSource_integral > with WallclockTimer() as timer: [body] > for item in subintervals: [body] > if item['method'] == 'quad': [body]: numeric_quad_records.append({...})
+      : entry added    + 'quad_message': payload['quad_message']
+    in evaluate_QuadSource_integral > with WallclockTimer() as timer: [body] > for item in subintervals: [body] > if item['method'] == 'quad': [orelse]:
+      + atol_shares.extend(payload['atol_shares'])
+    in evaluate_QuadSource_integral:
+      + A_row = (1.0 + z_resp) * fsum(atol_shares)
+      + total_within_request = total_abserr <= max(rtol * abs(numeric_quad + WKB_Levin), A_row)
+    in evaluate_QuadSource_integral: return {...}
+      : entry added    + 'numeric_quad_converged': numeric_quad_converged
+      : entry added    + 'total_within_request': total_within_request
+      ['metadata']: entry added    + 'A_row': A_row
+  scope phase_group_Levin_integral:
+    in phase_group_Levin_integral:
+      + atol_shares = []
+    in phase_group_Levin_integral > for group in groups: [body]:
+      + atol_shares.append(atol_group)
+    in phase_group_Levin_integral: return {...}
+      : entry added    + 'atol_shares': atol_shares
+  scope QuadSourceIntegral:
+    in QuadSourceIntegral:
+      + def numeric_quad_converged (a definition; compared as its own scope)
+      + def total_within_request (a definition; compared as its own scope)
+  scope QuadSourceIntegral.__init__:
+    in QuadSourceIntegral.__init__ > if payload is None: [body]:
+      + self._numeric_quad_converged = None
+      + self._total_within_request = None
+    in QuadSourceIntegral.__init__ > if payload is None: [orelse]:
+      + self._numeric_quad_converged = payload['numeric_quad_converged']
+      + self._total_within_request = payload['total_within_request']
+  scope QuadSourceIntegral.store:
+    in QuadSourceIntegral.store:
+      + self._numeric_quad_converged = payload['numeric_quad_converged']
+      + self._total_within_request = payload['total_within_request']
+
+## Quadrature/simple_quadrature.py
+  blob at base:         3f6f79f7289c2840765ad870446e4e8fb52874b5
+  blob in working tree: 0c2096c2e0f0916b14292c3662d56a04225cbe6b
+  verdict: UNEQUAL (AST with docstrings removed)
+  docstrings changed: 1
+    - _quadrature_quad_impl (added)
+  differing nodes, by scope:
+  scope <module>:
+    in <module>:
+      + import warnings
+    in <module>:
+      - from scipy.integrate import quad, solve_ivp
+      + from scipy.integrate import IntegrationWarning, quad, solve_ivp
+  scope _quadrature_quad_impl:
+    in _quadrature_quad_impl > with QuadSupervisor(label, a, b) as supervisor: [body]:
+      + messages = []
+    in _quadrature_quad_impl > with QuadSupervisor(label, a, b) as supervisor: [body] > for f in integrand: [body]:
+      - value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+      + result = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100, full_output=1)
+      + value, err = (result[0], result[1])
+      + message = result[3] if len(result) > 3 else None
+      + if message is not None:
+      +     warnings.warn(message, IntegrationWarning, stacklevel=1)
+    in _quadrature_quad_impl > with QuadSupervisor(label, a, b) as supervisor: [body] > for f in integrand: [body]:
+      + messages.append(message)
+    in _quadrature_quad_impl:
+      + message_returned = [message is not None for message in messages]
+    in _quadrature_quad_impl > if len(integrand) == 1: [body]:
+      + messages = messages[0]
+      + message_returned = message_returned[0]
+    in _quadrature_quad_impl: return {...}
+      : entry added    + 'quad_message': messages
+      : entry added    + 'quad_message_returned': message_returned

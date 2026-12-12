@@ -1,0 +1,20 @@
+# levin-phase-floor 09 Part B: stand-in outputs before and after, by float.hex
+
+script sha256: 006aa973759aacfb3f2debf0dc107f00919a7ee63add1d416a86320958277d32
+before: docs/levin-phase-floor/09/code/out/standin_before.json (sha256 a0a4d65bd94d1847c99bef11cd71b5b10c521b75abcd85978194a39ea1b8c47f)
+  header: {"HEAD": "0f4f04df32ed0c62cd3513bd6ad86eb75fe354ee", "cases": 99, "python": "3.13.16", "script": "docs/levin-phase-floor/09/code/scripts/standin_hex.py", "script sha256": "006aa973759aacfb3f2debf0dc107f00919a7ee63add1d416a86320958277d32", "tracked files modified at run": [], "wall time s": 10722.3, "working-tree blobs": {"ComputeTargets/QuadSourceIntegral.py": "2dcbd42ea31d40565f84f4867760252c2d213ab4", "Quadrature/simple_quadrature.py": "3f6f79f7289c2840765ad870446e4e8fb52874b5"}}
+after:  docs/levin-phase-floor/09/code/out/standin_after.json (sha256 1b56efd2386fd6111e982041d3e986af0f9d808c36c70ec7ec2b5c2c72e71d27)
+  header: {"HEAD": "0f4f04df32ed0c62cd3513bd6ad86eb75fe354ee", "cases": 99, "python": "3.13.16", "script": "docs/levin-phase-floor/09/code/scripts/standin_hex.py", "script sha256": "006aa973759aacfb3f2debf0dc107f00919a7ee63add1d416a86320958277d32", "tracked files modified at run": [" M ComputeTargets/QuadSourceIntegral.py", " M ComputeTargets/tests/test_quadsource_integral.py", " M ComputeTargets/tests/test_quadsource_integral_parent_main.py", " M ObjectFactories/QuadSourceIntegral.py", " M ObjectFactories/tests/test_quadsource_integral_parent_key.py", " M ObjectFactories/tests/test_quadsource_policy_key.py", " M Quadrature/simple_quadrature.py", " M config/defaults.py", " M docs/TOLERANCE-PROVENANCE.md"], "wall time s": 1194.1, "working-tree blobs": {"ComputeTargets/QuadSourceIntegral.py": "8db02d97c09b6d86ae65fdc967ab82a0210beb5a", "Quadrature/simple_quadrature.py": "0c2096c2e0f0916b14292c3662d56a04225cbe6b"}}
+
+cases: 99
+paths of BEFORE compared: 30716
+paths of BEFORE that differ or are missing in AFTER: 0
+
+paths present only in AFTER: 4 distinct, 393 in all
+  /metadata/A_row/float.hex: in 99 cases, values ['"0x1.000ba0e53676ep-99"', '"0x1.000ba0e53676fp-99"', '"0x1.08d4401e182bap-103"', '"0x1.08d4401e182bbp-103"', '...']
+  /metadata/numeric_quad/subintervals[0]/quad_message: in 96 cases, values ['null']
+  /numeric_quad_converged: in 99 cases, values ['true']
+  /total_within_request: in 99 cases, values ['false', 'true']
+
+OVERALL: EQUAL
+

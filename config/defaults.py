@@ -166,22 +166,42 @@ DEFAULT_TK_NUMERIC_ABS_TOLERANCE = 1e-13
 # and 2.1), which is what rules 1e-6 out. Low z_response is representation-limited, not
 # quadrature-limited, so a tighter rung there buys cost and no accuracy (section 0, answer 4). It
 # was 1e-8 until that prompt. The convergence check for a science output is one rung tighter than
-# the pair a store is built at, so 1e-8 for a store at 1e-7 (D1). At atol = 1e-32 rtol is the
-# binding half of the pair: it, not atol, decides when the quadrature stops. The comment below
-# says why, and docs/TOLERANCE-PROVENANCE.md (standing note 26) records the change of regime that
-# made it so.
+# the pair a store is built at, so 1e-8 for a store at 1e-7 (D1). At atol = 1e-32 neither half
+# binds everywhere: rtol decides on the analytic calls, and atol's share is the larger term on
+# most phase-group Levin calls. The comment below gives the counts and states the bound a row
+# requests; docs/TOLERANCE-PROVENANCE.md (standing note 26, and its 2026-12-12 paragraph under
+# DEFAULT_QUADRATURE_ATOL) records the history.
 DEFAULT_QUADRATURE_RTOL = 1e-7
 # was 1e-25; tightened per prompts/source-remediation/IMPLEMENTATION_STATE.md
 # [12-atol-too-loose-for-the-source-integral] -- at 1e-25, ~58% of production QuadSourceIntegral
 # work items had |total|/(1+z_response) below this floor, so their quadrature "converged" before
 # doing any work. 1e-32 is the exact value the source-remediation campaign measured (log 12) as
 # halving the residual against the analytic oracle at an unconverged test point.
-# At 1e-32 the roles are reversed. atol's acceptance branch no longer binds, and rtol decides when
-# the quadrature stops: 1e-8 -> 1e-11 moves total by x274 on the offline fixture
-# (docs/tolerance-convergence/QUADSOURCE-READONLY.md section 5). Log 12's "rtol does not bind"
-# (1e-8 -> 1e-11 bit-identical on 159 items) was measured at 1e-25, where atol hid rtol, and does
-# not transfer. atol is not inert, though: relaxed to 1e-28 or looser it returns wrong answers on
-# production geometry (docs/handover/QUADSOURCE-TOLERANCE-SWEEP.md section 0, answer 1).
+#
+# What it bounds (prompts/levin-phase-floor prompt 09, gate G4 Q-A (a), 2026-12-10): 1e-32 bounds
+# the integral in its unscaled units, |total|/(1+z_response), the scale it was chosen on (above).
+# Each call's request is a share of it: by log-width in log(1+z') across the row's sub-intervals,
+# numeric_quad's included, then equally across a sub-interval's phase groups. The shares are
+# formed before value and error are scaled by (1 + z_response). So a row's stored absolute bound
+# is A_row = (1 + z_response) * sum_i atol_i,
+# over the phase-group Levin calls and the numeric_quad sub-intervals, at most
+# (1 + z_response) * 1e-32, and the stored column total_within_request tests the row against it:
+# total_abserr <= max(rtol * |total|, A_row) (ComputeTargets/QuadSourceIntegral.py,
+# QuadSourceIntegral.total_converged and total_within_request). The analytic calls each receive
+# the whole of it; analytic_rad is not in total, so they are not in A_row.
+#
+# Where it binds, on 08's census (docs/levin-phase-floor/08/factfinding/out/tables/D-atol.md):
+# atol's share is the larger term of a call's request max(atol_i, rtol * |value|) on 28,430 of
+# 37,325 phase-group Levin calls at rtol = 1e-7, and decides convergence on 13,180 of them at 1e-7
+# and on 25,952 at 1e-8; it never decides on an analytic call. Every referenced call where it
+# decides is honest. So the reading recorded here until prompt 09 -- that at 1e-32 atol's
+# acceptance branch no longer binds and rtol alone decides when the quadrature stops -- holds for
+# the analytic calls and not for the group calls. rtol is not inert: 1e-8 -> 1e-11 moves total by
+# x274 on the offline fixture (docs/tolerance-convergence/QUADSOURCE-READONLY.md section 5). Log
+# 12's "rtol does not bind" (1e-8 -> 1e-11 bit-identical on 159 items) was measured at 1e-25,
+# where atol hid rtol, and does not transfer. atol is not inert either: relaxed to 1e-28 or looser
+# it returns wrong answers on production geometry (docs/handover/QUADSOURCE-TOLERANCE-SWEEP.md
+# section 0, answer 1).
 DEFAULT_QUADRATURE_ATOL = 1e-32
 
 # value of dtheta/dz where we will switch to a Levin integration strategy

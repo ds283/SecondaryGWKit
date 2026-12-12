@@ -236,6 +236,31 @@ the entry says so rather than forcing an answer.
   `prompts/qsi-phase-groups` (README §0.4); this campaign measured read-only and handed the finding
   over (`docs/OPEN_ISSUES.md` §1.3).
 
+#### Update 2026-12-12 — the comment states the bound a row requests; `rtol` does not bind on group calls
+
+**Added by `prompts/levin-phase-floor` prompt 09, Part B.** The entry above is the record of the tree as
+`tolerance-convergence` left it on 2026-09-18, and stands as written; so do the 2026-10-02 paragraphs under
+`DEFAULT_QUADRATURE_RTOL` below. `DEFAULT_QUADRATURE_ATOL` is **unchanged** at `1e-32`, and no request moves.
+
+- **The change.** Comments only. The comment above the constant in `config/defaults.py` now states
+  the bound a row requests. `1e-32` bounds the integral in its unscaled units, $|{\rm total}|/(1+z_{\rm response})$,
+  the scale `source-remediation` log 12 chose it on. Each call's `atol` is a share of it: by log-width across the
+  sub-intervals, `numeric_quad`'s included, then equally across a sub-interval's phase groups. The shares are formed
+  before the $1+z_{\rm response}$ scaling. So a row's stored absolute bound is
+  $A_{\rm row} = (1+z_{\rm response})\sum_i{\rm atol}_i$, and the new stored column `total_within_request` tests
+  `total_abserr` $\le \max({\rm rtol}\,|{\rm total}|, A_{\rm row})$ against it. The sentence in the `rtol` comment
+  above it, that at `atol = 1e-32` `rtol` is the binding half, is corrected to agree.
+- **What it corrects.** Standing note 26's "`rtol` is the binding half", repeated in the 2026-10-02 paragraph
+  below, does not hold for the phase-group Levin calls at this code. On `levin-phase-floor` 08's census
+  (`docs/levin-phase-floor/08/factfinding/out/tables/D-atol.md`), the call's `atol` share is the larger term of its
+  request on 28,430 of 37,325 group calls at `rtol = 1e-7`, and decides convergence on 13,180 at `1e-7` and 25,952
+  at `1e-8`. It never decides on an analytic call, where the 2026-09-18 reading still holds. Every referenced call
+  where `atol` decides is honest.
+- **Decision.** Gate G4 of `levin-phase-floor`, Q-A (a), 2026-12-10: the bound is kept and stated, not changed
+  (`prompts/levin-phase-floor/IMPLEMENTATION_STATE.md`, §2.5 and Decisions **G4**).
+- **Campaign, prompt, log, date:** `prompts/levin-phase-floor` prompt 09 Part B
+  (`logs/09-row-bound-and-row-converged.md`), 2026-12-12.
+
 ### `DEFAULT_QUADRATURE_RTOL = 1e-08` (`config/defaults.py:159`) — **unchanged, but the regime has inverted**
 
 - **Value, and what it keys:** `1e-8`. Keys `QuadSourceIntegral`'s relative half, alongside `atol`

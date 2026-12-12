@@ -2648,6 +2648,8 @@ class TestPersistedSchema(unittest.TestCase):
             "total": 1.5e-10,
             "total_abserr": 2.5e-18,
             "total_converged": True,
+            "numeric_quad_converged": True,
+            "total_within_request": True,
             "total_phase_limited": False,
             "numeric_quad": 1.0e-10,
             "WKB_quad": 0.0,

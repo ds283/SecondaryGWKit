@@ -193,6 +193,8 @@ class TestTheConstructor(unittest.TestCase):
             "total": 1.0,
             "total_abserr": None,
             "total_converged": None,
+            "numeric_quad_converged": None,
+            "total_within_request": None,
             "total_phase_limited": None,
             "b": 0.0,
             "numeric_quad": 0.25,

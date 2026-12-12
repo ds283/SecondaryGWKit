@@ -1,7 +1,8 @@
 import time
+import warnings
 from typing import Optional, Iterable, List
 
-from scipy.integrate import quad, solve_ivp
+from scipy.integrate import IntegrationWarning, quad, solve_ivp
 
 from Quadrature.integration_metadata import IntegrationData
 from Quadrature.supervisors.base import (
@@ -75,9 +76,25 @@ class QuadSupervisor(IntegrationSupervisor):
 def _quadrature_quad_impl(
     integrand, a: float, b: float, atol: float, rtol: float, label: Optional[str] = None
 ):
+    """
+    scipy's quad, once per integrand, with limit=100.
+
+    :return: dict with "data" (an IntegrationData record, over every integrand), and per
+        integrand -- a list in the order of `integrand`, or the bare entry when there is one
+        integrand -- "value" and "abserr" (quad's value and error estimate), "quad_message"
+        (the text of the message quad returned, or None) and "quad_message_returned" (True iff
+        quad returned a message, that is, QUADPACK's ier > 0: the subdivision limit reached,
+        round-off detected, bad integrand behaviour, no convergence of the extrapolation, or a
+        probably divergent integral). quad is called with full_output=1 so that the message is
+        kept (prompts/levin-phase-floor prompt 09 section 8.2 item 1). full_output changes what
+        quad returns, not what it computes: value and abserr are those of the call without it.
+        With full_output set, quad returns its message instead of emitting it, so it is emitted
+        here as the IntegrationWarning quad would have emitted, with the same text.
+    """
     with QuadSupervisor(label, a, b) as supervisor:
         values = []
         errs = []
+        messages = []
 
         for f in integrand:
 
@@ -89,13 +106,26 @@ def _quadrature_quad_impl(
 
                     return f(x)
 
-            value, err = quad(RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100)
+            # (value, abserr, infodict) when quad's ier is 0, and (value, abserr, infodict,
+            # message) when it is not
+            result = quad(
+                RHS, a=a, b=b, epsabs=atol, epsrel=rtol, limit=100, full_output=1
+            )
+            value, err = result[0], result[1]
+            message = result[3] if len(result) > 3 else None
+            if message is not None:
+                warnings.warn(message, IntegrationWarning, stacklevel=1)
             values.append(value)
             errs.append(err)
+            messages.append(message)
+
+    message_returned = [message is not None for message in messages]
 
     if len(integrand) == 1:
         values = values[0]
         errs = errs[0]
+        messages = messages[0]
+        message_returned = message_returned[0]
 
     return {
         "data": IntegrationData(
@@ -108,6 +138,8 @@ def _quadrature_quad_impl(
         ),
         "value": values,
         "abserr": errs,
+        "quad_message": messages,
+        "quad_message_returned": message_returned,
     }
 
 

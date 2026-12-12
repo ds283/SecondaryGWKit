@@ -1,0 +1,164 @@
+breakage (i): the shares not scaled by 1 + z_response
+ComputeTargets/QuadSourceIntegral.py: 38f667337777d043ff838b8f581ef4cacc8c558a4c9aae4322124ae10bfcbbb2 -> 0dd5a2674f670f3be4f41f3798c42971b18206985313c97fc9f0304c301acbea -> restored 38f667337777d043ff838b8f581ef4cacc8c558a4c9aae4322124ae10bfcbbb2
+-     A_row = (1.0 + z_resp) * fsum(atol_shares)
++     A_row = fsum(atol_shares)
+
+exit 1
+
+test_false_when_one_subinterval_reports (ComputeTargets.tests.test_quadsource_row_flags.TestNumericQuadConverged.test_false_when_one_subinterval_reports) ... ok
+test_true_by_construction_with_no_numeric_quad_subinterval (ComputeTargets.tests.test_quadsource_row_flags.TestNumericQuadConverged.test_true_by_construction_with_no_numeric_quad_subinterval) ... ok
+test_true_when_no_subinterval_reports (ComputeTargets.tests.test_quadsource_row_flags.TestNumericQuadConverged.test_true_when_no_subinterval_reports) ... ok
+test_a_smooth_integrand_is_not_reported (ComputeTargets.tests.test_quadsource_row_flags.TestQuadReport.test_a_smooth_integrand_is_not_reported) ... ok
+test_an_integrand_that_exhausts_the_limit_is_reported_and_warned (ComputeTargets.tests.test_quadsource_row_flags.TestQuadReport.test_an_integrand_that_exhausts_the_limit_is_reported_and_warned) ... ok
+test_several_integrands_are_reported_each (ComputeTargets.tests.test_quadsource_row_flags.TestQuadReport.test_several_integrands_are_reported_each)
+As _three_bessel_quad calls it: a list per integrand, in order. ... ok
+test_value_and_abserr_are_unchanged_by_the_report (ComputeTargets.tests.test_quadsource_row_flags.TestQuadReport.test_value_and_abserr_are_unchanged_by_the_report) ... ok
+test_A_row_is_summed_from_every_share_as_passed (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_A_row_is_summed_from_every_share_as_passed) ... FAIL
+test_at_the_boundary (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_at_the_boundary)
+total_abserr equal to A_row to the last bit, with rtol |total| = 0, is within the request. The partition ... FAIL
+test_decided_by_A_row (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_A_row)
+rtol |total| < total_abserr <= A_row, and total_abserr far above the unscaled sum of the shares. ... 
+  test_decided_by_A_row (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_A_row) (factor=0.5)
+rtol |total| < total_abserr <= A_row, and total_abserr far above the unscaled sum of the shares. ... FAIL
+  test_decided_by_A_row (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_A_row) (factor=2.0)
+rtol |total| < total_abserr <= A_row, and total_abserr far above the unscaled sum of the shares. ... FAIL
+test_decided_by_rtol_total (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_rtol_total)
+A_row < total_abserr <= rtol |total|, |total| taken whatever the sign of total. ... 
+  test_decided_by_rtol_total (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_rtol_total) (value=1e-20, abserr=1e-29)
+A_row < total_abserr <= rtol |total|, |total| taken whatever the sign of total. ... FAIL
+  test_decided_by_rtol_total (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_rtol_total) (value=-1e-20, abserr=1e-29)
+A_row < total_abserr <= rtol |total|, |total| taken whatever the sign of total. ... FAIL
+  test_decided_by_rtol_total (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_rtol_total) (value=1e-20, abserr=2e-27)
+A_row < total_abserr <= rtol |total|, |total| taken whatever the sign of total. ... FAIL
+test_a_row_without_them_reads_back_None (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_a_row_without_them_reads_back_None) ... ok
+test_build_reads_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_build_reads_them) ... ok
+test_read_batch_reads_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_read_batch_reads_them) ... ok
+test_store_writes_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_store_writes_them) ... ok
+test_the_declarations (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_the_declarations) ... ok
+test_column_references_resolve_against_schema (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_column_references_resolve_against_schema)
+The guard proper. A `<table>.c.<name>` or an insert key naming a column the schema does ... ok
+test_dynamic_column_sites_are_the_declared_ones (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_dynamic_column_sites_are_the_declared_ones)
+A resolvable table with a runtime-built column name is neither cleared nor convicted. The ... ok
+test_known_unfixed_columns_are_still_present (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_known_unfixed_columns_are_still_present)
+A fixed defect must be struck from KNOWN_UNFIXED_COLUMNS, not left to rot there. ... ok
+test_unchecked_insert_sites_are_the_declared_ones (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_unchecked_insert_sites_are_the_declared_ones)
+G6 (prompt 04b, review finding 3). An `inserter`/`value_inserter` call whose payload is ... ok
+test_unresolved_table_sites_are_the_declared_ones (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_unresolved_table_sites_are_the_declared_ones)
+G6 (prompt 04b, review finding 3). A `<base>.c.<name>` whose `base` cannot be resolved to ... ok
+test_analyser_coverage_is_undiminished (ObjectFactories.tests.test_factory_select_columns.TestFactorySelectColumns.test_analyser_coverage_is_undiminished)
+Guard the guard. A static approximation that stops seeing a factory goes on passing, so ... ok
+test_blind_spots_are_the_declared_ones (ObjectFactories.tests.test_factory_select_columns.TestFactorySelectColumns.test_blind_spots_are_the_declared_ones)
+A row variable whose query cannot be resolved is neither cleared nor convicted. The ones ... ok
+test_build_reads_only_columns_its_select_requests (ObjectFactories.tests.test_factory_select_columns.TestFactorySelectColumns.test_build_reads_only_columns_its_select_requests)
+The guard proper. This is the check that would have caught the QuadSourceIntegral defect ... ok
+test_known_unfixed_entries_are_still_present (ObjectFactories.tests.test_factory_select_columns.TestFactorySelectColumns.test_known_unfixed_entries_are_still_present)
+A fixed defect must be struck from KNOWN_UNFIXED, not left to rot there. ... ok
+
+======================================================================
+FAIL: test_A_row_is_summed_from_every_share_as_passed (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_A_row_is_summed_from_every_share_as_passed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 410, in test_A_row_is_summed_from_every_share_as_passed
+    A_row = self._check_A_row(row, out)
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 395, in _check_A_row
+    self.assertEqual(out["metadata"]["A_row"].hex(), expected.hex())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0x1.4484bfeebc2a0p-100' != '0x1.357c299a88ea8p-80'
+- 0x1.4484bfeebc2a0p-100
++ 0x1.357c299a88ea8p-80
+
+
+======================================================================
+FAIL: test_at_the_boundary (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_at_the_boundary)
+total_abserr equal to A_row to the last bit, with rtol |total| = 0, is within the request. The partition
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 465, in test_at_the_boundary
+    A_row = self._check_A_row(row, out)
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 395, in _check_A_row
+    self.assertEqual(out["metadata"]["A_row"].hex(), expected.hex())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0x1.4484bfeebc2a1p-100' != '0x1.357c299a88ea9p-80'
+- 0x1.4484bfeebc2a1p-100
++ 0x1.357c299a88ea9p-80
+
+
+======================================================================
+FAIL: test_decided_by_A_row (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_A_row) (factor=0.5)
+rtol |total| < total_abserr <= A_row, and total_abserr far above the unscaled sum of the shares.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 425, in test_decided_by_A_row
+    A_row = self._check_A_row(row, out)
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 395, in _check_A_row
+    self.assertEqual(out["metadata"]["A_row"].hex(), expected.hex())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0x1.4484bfeebc2a0p-100' != '0x1.357c299a88ea8p-80'
+- 0x1.4484bfeebc2a0p-100
++ 0x1.357c299a88ea8p-80
+
+
+======================================================================
+FAIL: test_decided_by_A_row (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_A_row) (factor=2.0)
+rtol |total| < total_abserr <= A_row, and total_abserr far above the unscaled sum of the shares.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 425, in test_decided_by_A_row
+    A_row = self._check_A_row(row, out)
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 395, in _check_A_row
+    self.assertEqual(out["metadata"]["A_row"].hex(), expected.hex())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0x1.4484bfeebc2a0p-100' != '0x1.357c299a88ea8p-80'
+- 0x1.4484bfeebc2a0p-100
++ 0x1.357c299a88ea8p-80
+
+
+======================================================================
+FAIL: test_decided_by_rtol_total (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_rtol_total) (value=1e-20, abserr=1e-29)
+A_row < total_abserr <= rtol |total|, |total| taken whatever the sign of total.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 443, in test_decided_by_rtol_total
+    A_row = self._check_A_row(row, out)
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 395, in _check_A_row
+    self.assertEqual(out["metadata"]["A_row"].hex(), expected.hex())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0x1.4484bfeebc2a0p-100' != '0x1.357c299a88ea8p-80'
+- 0x1.4484bfeebc2a0p-100
++ 0x1.357c299a88ea8p-80
+
+
+======================================================================
+FAIL: test_decided_by_rtol_total (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_rtol_total) (value=-1e-20, abserr=1e-29)
+A_row < total_abserr <= rtol |total|, |total| taken whatever the sign of total.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 443, in test_decided_by_rtol_total
+    A_row = self._check_A_row(row, out)
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 395, in _check_A_row
+    self.assertEqual(out["metadata"]["A_row"].hex(), expected.hex())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0x1.4484bfeebc2a0p-100' != '0x1.357c299a88ea8p-80'
+- 0x1.4484bfeebc2a0p-100
++ 0x1.357c299a88ea8p-80
+
+
+======================================================================
+FAIL: test_decided_by_rtol_total (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_rtol_total) (value=1e-20, abserr=2e-27)
+A_row < total_abserr <= rtol |total|, |total| taken whatever the sign of total.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 443, in test_decided_by_rtol_total
+    A_row = self._check_A_row(row, out)
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/tests/test_quadsource_row_flags.py", line 395, in _check_A_row
+    self.assertEqual(out["metadata"]["A_row"].hex(), expected.hex())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0x1.4484bfeebc2a0p-100' != '0x1.357c299a88ea8p-80'
+- 0x1.4484bfeebc2a0p-100
++ 0x1.357c299a88ea8p-80
+
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.178s
+
+FAILED (failures=7)

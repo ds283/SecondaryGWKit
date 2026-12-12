@@ -1,0 +1,70 @@
+breakage (v): a column not read back by the factory
+ObjectFactories/QuadSourceIntegral.py: 86d183bdc78072647978c3c22ff28a1c564009cbc37b44b3db8d6667933436b7 -> 42aee8dc7f54d41643381e28dd0f27da95b006be892a90f4e6dba576aa59f7e8 -> restored 86d183bdc78072647978c3c22ff28a1c564009cbc37b44b3db8d6667933436b7
+-                 "total_within_request": row_data.total_within_request,
++                 "total_within_request": None,
+
+exit 1
+
+test_false_when_one_subinterval_reports (ComputeTargets.tests.test_quadsource_row_flags.TestNumericQuadConverged.test_false_when_one_subinterval_reports) ... ok
+test_true_by_construction_with_no_numeric_quad_subinterval (ComputeTargets.tests.test_quadsource_row_flags.TestNumericQuadConverged.test_true_by_construction_with_no_numeric_quad_subinterval) ... ok
+test_true_when_no_subinterval_reports (ComputeTargets.tests.test_quadsource_row_flags.TestNumericQuadConverged.test_true_when_no_subinterval_reports) ... ok
+test_a_smooth_integrand_is_not_reported (ComputeTargets.tests.test_quadsource_row_flags.TestQuadReport.test_a_smooth_integrand_is_not_reported) ... ok
+test_an_integrand_that_exhausts_the_limit_is_reported_and_warned (ComputeTargets.tests.test_quadsource_row_flags.TestQuadReport.test_an_integrand_that_exhausts_the_limit_is_reported_and_warned) ... ok
+test_several_integrands_are_reported_each (ComputeTargets.tests.test_quadsource_row_flags.TestQuadReport.test_several_integrands_are_reported_each)
+As _three_bessel_quad calls it: a list per integrand, in order. ... ok
+test_value_and_abserr_are_unchanged_by_the_report (ComputeTargets.tests.test_quadsource_row_flags.TestQuadReport.test_value_and_abserr_are_unchanged_by_the_report) ... ok
+test_A_row_is_summed_from_every_share_as_passed (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_A_row_is_summed_from_every_share_as_passed) ... ok
+test_at_the_boundary (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_at_the_boundary)
+total_abserr equal to A_row to the last bit, with rtol |total| = 0, is within the request. The partition ... ok
+test_decided_by_A_row (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_A_row)
+rtol |total| < total_abserr <= A_row, and total_abserr far above the unscaled sum of the shares. ... ok
+test_decided_by_rtol_total (ComputeTargets.tests.test_quadsource_row_flags.TestTotalWithinRequest.test_decided_by_rtol_total)
+A_row < total_abserr <= rtol |total|, |total| taken whatever the sign of total. ... ok
+test_a_row_without_them_reads_back_None (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_a_row_without_them_reads_back_None) ... ok
+test_build_reads_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_build_reads_them) ... 
+  test_build_reads_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_build_reads_them) (parents=101) ... FAIL
+  test_build_reads_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_build_reads_them) (parents=1101) ... FAIL
+test_read_batch_reads_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_read_batch_reads_them) ... ok
+test_store_writes_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_store_writes_them) ... ok
+test_the_declarations (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_the_declarations) ... ok
+test_column_references_resolve_against_schema (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_column_references_resolve_against_schema)
+The guard proper. A `<table>.c.<name>` or an insert key naming a column the schema does ... ok
+test_dynamic_column_sites_are_the_declared_ones (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_dynamic_column_sites_are_the_declared_ones)
+A resolvable table with a runtime-built column name is neither cleared nor convicted. The ... ok
+test_known_unfixed_columns_are_still_present (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_known_unfixed_columns_are_still_present)
+A fixed defect must be struck from KNOWN_UNFIXED_COLUMNS, not left to rot there. ... ok
+test_unchecked_insert_sites_are_the_declared_ones (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_unchecked_insert_sites_are_the_declared_ones)
+G6 (prompt 04b, review finding 3). An `inserter`/`value_inserter` call whose payload is ... ok
+test_unresolved_table_sites_are_the_declared_ones (ObjectFactories.tests.test_factory_select_columns.TestColumnExistence.test_unresolved_table_sites_are_the_declared_ones)
+G6 (prompt 04b, review finding 3). A `<base>.c.<name>` whose `base` cannot be resolved to ... ok
+test_analyser_coverage_is_undiminished (ObjectFactories.tests.test_factory_select_columns.TestFactorySelectColumns.test_analyser_coverage_is_undiminished)
+Guard the guard. A static approximation that stops seeing a factory goes on passing, so ... ok
+test_blind_spots_are_the_declared_ones (ObjectFactories.tests.test_factory_select_columns.TestFactorySelectColumns.test_blind_spots_are_the_declared_ones)
+A row variable whose query cannot be resolved is neither cleared nor convicted. The ones ... ok
+test_build_reads_only_columns_its_select_requests (ObjectFactories.tests.test_factory_select_columns.TestFactorySelectColumns.test_build_reads_only_columns_its_select_requests)
+The guard proper. This is the check that would have caught the QuadSourceIntegral defect ... ok
+test_known_unfixed_entries_are_still_present (ObjectFactories.tests.test_factory_select_columns.TestFactorySelectColumns.test_known_unfixed_entries_are_still_present)
+A fixed defect must be struck from KNOWN_UNFIXED, not left to rot there. ... ok
+
+======================================================================
+FAIL: test_build_reads_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_build_reads_them) (parents=101)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ObjectFactories/tests/test_quadsource_row_flag_columns.py", line 104, in test_build_reads_them
+    self.assertIs(obj.total_within_request, within)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not True
+
+======================================================================
+FAIL: test_build_reads_them (ObjectFactories.tests.test_quadsource_row_flag_columns.TestTheTwoColumns.test_build_reads_them) (parents=1101)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ObjectFactories/tests/test_quadsource_row_flag_columns.py", line 104, in test_build_reads_them
+    self.assertIs(obj.total_within_request, within)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not False
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.122s
+
+FAILED (failures=2)

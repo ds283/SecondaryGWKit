@@ -253,6 +253,13 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                 # future code path that cannot estimate them is still storable.
                 sqla.Column("total_abserr", sqla.Float(64), nullable=True),
                 sqla.Column("total_converged", sqla.Boolean, nullable=True),
+                # beside total_converged since prompts/levin-phase-floor prompt 09 (gate G4,
+                # Q-B (c)): whether every numeric_quad sub-interval's scipy quad returned no
+                # message, and whether total_abserr <= max(rtol * |total|, A_row), the row's
+                # absolute bound in the stored units (metadata["A_row"]). Nullable as
+                # total_converged is; nothing is backfilled
+                sqla.Column("numeric_quad_converged", sqla.Boolean, nullable=True),
+                sqla.Column("total_within_request", sqla.Boolean, nullable=True),
                 sqla.Column("total_phase_limited", sqla.Boolean, nullable=True),
                 sqla.Column("numeric_quad", sqla.Float(64), nullable=False),
                 sqla.Column("WKB_Levin", sqla.Float(64), nullable=False),
@@ -325,6 +332,8 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
             table.c.total,
             table.c.total_abserr,
             table.c.total_converged,
+            table.c.numeric_quad_converged,
+            table.c.total_within_request,
             table.c.total_phase_limited,
             table.c.numeric_quad,
             table.c.WKB_Levin,
@@ -415,6 +424,8 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                 "total": row_data.total,
                 "total_abserr": row_data.total_abserr,
                 "total_converged": row_data.total_converged,
+                "numeric_quad_converged": row_data.numeric_quad_converged,
+                "total_within_request": row_data.total_within_request,
                 "total_phase_limited": row_data.total_phase_limited,
                 "numeric_quad": row_data.numeric_quad,
                 "WKB_Levin": row_data.WKB_Levin,
@@ -519,6 +530,8 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                     "total": obj._total,
                     "total_abserr": obj._total_abserr,
                     "total_converged": obj._total_converged,
+                    "numeric_quad_converged": obj._numeric_quad_converged,
+                    "total_within_request": obj._total_within_request,
                     "total_phase_limited": obj._total_phase_limited,
                     "numeric_quad": obj._numeric_quad,
                     "WKB_Levin": obj._WKB_Levin,
@@ -667,6 +680,8 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                 table.c.total,
                 table.c.total_abserr,
                 table.c.total_converged,
+                table.c.numeric_quad_converged,
+                table.c.total_within_request,
                 table.c.total_phase_limited,
                 table.c.numeric_quad,
                 table.c.WKB_Levin,
@@ -895,6 +910,8 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                     "total": row.total,
                     "total_abserr": row.total_abserr,
                     "total_converged": row.total_converged,
+                    "numeric_quad_converged": row.numeric_quad_converged,
+                    "total_within_request": row.total_within_request,
                     "total_phase_limited": row.total_phase_limited,
                     "numeric_quad": row.numeric_quad,
                     "WKB_Levin": row.WKB_Levin,

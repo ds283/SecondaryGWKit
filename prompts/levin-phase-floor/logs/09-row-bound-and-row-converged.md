@@ -77,3 +77,235 @@ This file points at them and records the orchestrator's part.
 - Part B (prompt §8.2) is next, on the laptop, once this commit is pushed.
 - Part C (§8.3) follows Part B's push, under the lock on the Mac Studio.
 - The rebuilt copy and the Mac Studio worktree stand as above.
+
+## Part B: the code (prompt §3 and §8.2), on the laptop, 2026-12-12
+
+**Subject:** prompt 09 §8.2 items 1–5 under §3's rules, on the laptop, in the main checkout
+`/Users/ds283/Documents/Code/SecondaryGWKit`, branch `handover-remedial`, by a fresh-context subagent, Ray-free.
+- **Dispatch SHA:** `0f4f04df32ed0c62cd3513bd6ad86eb75fe354ee` (`0f4f04df`), the tree clean. Dispatch blobs:
+  `ComputeTargets/QuadSourceIntegral.py` `2dcbd42e…`, `Quadrature/simple_quadrature.py` `3f6f79f7…`.
+- **Gate:** `git status --short` empty; `runregistrykit list` at the start, 130 runs, 128 finished, 2 `unknown`
+  (pre-registry), nothing `running` or stale. No Ray was started and no store was opened. One run was registered,
+  `levin-phase-floor-09-b-standin-after-20261212T183137` (`done`, exit 0), the "after" run of item 5's stand-ins.
+
+**Commit:** the one commit of this section, on `0f4f04df`. Not pushed.
+
+**Result:** items 1–5 done. `numeric_quad`'s `quad` is called with `full_output=1` and its message kept;
+`numeric_quad_converged` and `total_within_request` are computed, stored, read back and exposed as properties, with
+`metadata["A_row"]`; the text in `config/defaults.py`, `docs/TOLERANCE-PROVENANCE.md` and
+`ComputeTargets/QuadSourceIntegral.py` states the row bound. **No computed value moved:** the 99 stand-ins' outputs
+are equal by `float.hex` on all 30,716 paths they held before, and the AST comparison lists only the nodes of items 1
+and 2. The five breakages, and a sixth, are each caught and reverted. The roots rise by the 16 tests added. No issue
+moved; `docs/OPEN_ISSUES.md` untouched (§8.4: Part C's records commit closes the ruled issues).
+
+### What shipped
+
+Line numbers are at the commit.
+
+- **`Quadrature/simple_quadrature.py`** (item 1). `_quadrature_quad_impl` (line 76) calls
+  `quad(..., limit=100, full_output=1)` (line 112) and keeps, per integrand, `"quad_message"` (the text, or `None`)
+  and `"quad_message_returned"` (`True` iff a message, i.e. `ier` > 0), returned beside `"value"` and `"abserr"`, a
+  list per integrand or the bare entry for one integrand, as `"value"` is. A message is emitted as an
+  `IntegrationWarning` with the same text (`warnings.warn(message, IntegrationWarning, stacklevel=1)`; scipy's own
+  `stacklevel=2` pointed at the same function). The function gains a docstring saying all this. `solve_ivp` and
+  `_three_bessel_quad` are unchanged: the latter receives the two keys and reads neither.
+- **`ComputeTargets/QuadSourceIntegral.py`** (items 2 and 3):
+  - `evaluate_QuadSource_integral`: `numeric_quad_converged` starts `True` and is ANDed with
+    `not payload["quad_message_returned"]` per `numeric_quad` sub-interval; each sub-interval record in
+    `metadata["numeric_quad"]["subintervals"]` gains `"quad_message"`. `atol_shares` collects every share as passed:
+    `atol_sub` to `numeric_quad_integral`, and the list `phase_group_Levin_integral` now returns. After the loop
+    (line 940): `A_row = (1.0 + z_resp) * fsum(atol_shares)` and
+    `total_within_request = total_abserr <= max(rtol * abs(numeric_quad + WKB_Levin), A_row)`. The result gains
+    `"numeric_quad_converged"` and `"total_within_request"`, and `metadata["A_row"]`.
+  - `phase_group_Levin_integral`: `atol_shares`, the `atol_group` passed to each call, appended beside the call and
+    returned.
+  - `QuadSourceIntegral`: `_numeric_quad_converged` and `_total_within_request`, `None` for an object to be computed
+    and read from the payload (`payload[...]`, strictly) by the constructor and by `store()`; the properties
+    `numeric_quad_converged` (line 2135) and `total_within_request` (line 2156), each with a docstring.
+  - **Text:** the `atol_sub` comment block states $A_{\rm row}$ and the two columns, and drops the issue name; the
+    persisted-columns block gains the two columns; `total_converged`'s docstring keeps F1, states the row bound in
+    place of "What absolute bound a row should request is open", points to the two columns in place of
+    `[08D-atol-share-is-formed-in-unscaled-units]`, `[08D-total-converged-does-not-speak-for-numeric-quad]` and
+    `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]` (`[09-abserr-is-a-quadrature-bound]` stays),
+    and its analytic paragraph is corrected (below); `total_abserr`'s docstring sentence, `phase_group_Levin_integral`'s
+    `:return:` and `numeric_quad_integral`'s docstring are brought into line.
+- **`ObjectFactories/QuadSourceIntegral.py`** (item 2): the columns `numeric_quad_converged` and
+  `total_within_request`, `sqla.Boolean`, nullable, beside `total_converged` with a comment; selected and read by
+  `build()` and `read_batch()`, written by `store()`.
+- **`config/defaults.py`** (item 3): `DEFAULT_QUADRATURE_ATOL`'s comment keeps the 1e-25 → 1e-32 history and gains
+  what it bounds (the unscaled integral, the shares by log-width then by group before the $1+z_{\rm response}$ scaling,
+  $A_{\rm row} = (1+z_{\rm response})\sum_i{\rm atol}_i$, `total_within_request`) and where it binds (D-atol: 28,430
+  of 37,325 group calls at `1e-7`, deciding on 13,180 at `1e-7` and 25,952 at `1e-8`, never on an analytic call). Its
+  "the roles are reversed … rtol decides when the quadrature stops" is replaced by a sentence saying that reading holds
+  for the analytic calls and not the group calls; the ×274 and log 12's non-transfer and "not inert" stay. The `rtol`
+  comment's "At atol = 1e-32 rtol is the binding half of the pair" is replaced to agree; the `rtol` history stays.
+- **`docs/TOLERANCE-PROVENANCE.md`** (item 3): a dated subsection, "Update 2026-12-12", at the end of the
+  `DEFAULT_QUADRATURE_ATOL` entry, in the form of the 2026-10-02 update under `DEFAULT_QUADRATURE_RTOL`. The earlier
+  paragraphs are as written.
+- **Tests** (item 4):
+  - `ComputeTargets/tests/test_quadsource_row_flags.py` (new, 11 tests). `TestQuadReport` (4): value and `abserr`
+    equal by `float.hex` to `quad` without `full_output`, on an oscillatory, a smooth and a reversed range; an
+    integrand that exhausts `limit=100` reported with scipy's own text and warned once; a smooth one not reported
+    and not warned; two integrands reported each. `TestNumericQuadConverged` (3) and `TestTotalWithinRequest` (4)
+    run `evaluate_QuadSource_integral` on a stand-in row whose partition is given: `build_partition`,
+    `_check_bessel_order`, `analytic_integral`, `build_phase_groups`, `_phase_group_knots` and
+    `adaptive_levin_sincos` (a recorder of each call's `atol`) are replaced in the module's namespace;
+    `phase_group_Levin_integral` and `numeric_quad_integral` are production's, the latter integrating a stand-in
+    Green's function with scipy's `quad`. False with one reporting sub-interval (and the warning emitted, and
+    `total_converged` still True); True with none and with no `numeric_quad` sub-interval. $A_{\rm row}$ equal by
+    `float.hex` to $(1+z)$ × `fsum` of the shares recorded as passed, on a partition of two quad and two Levin
+    sub-intervals; a case decided by $A_{\rm row}$ (with `total_abserr` far above the unscaled sum), cases decided by
+    ${\rm rtol}|{\rm total}|$ (either sign of `total`), and a case at the boundary to the last bit, on a partition
+    (log widths 0.54 and 1.47, 4 and 7 groups) where the shares' sum is one ulp above `atol`, so that
+    $(1+z)\,{\rm atol} \ne A_{\rm row}$ (asserted, as the test's own precondition); one ulp above, False.
+  - `ObjectFactories/tests/test_quadsource_row_flag_columns.py` (new, 5 tests), on `test_quadsource_integral_parent_key`'s
+    in-memory store: the declarations; `store()` writes both; `build()` and `read_batch()` read both, on two rows
+    whose flags differ column by column; a row holding neither reads back `None`.
+  - The four existing tests that construct a `QuadSourceIntegral` payload by hand gain the two keys (deviation 2).
+- **Records,** `docs/levin-phase-floor/09/code/` (SHA-256):
+  - `scripts/ast_diff.py` `7b327f1b…`, `scripts/standin_hex.py` `006aa973…`, `scripts/launch_standin.py` `bb3d62fe…`,
+    `scripts/breakages.py` `f547c50e…`; all four `black`-formatted, so none is added to `CLAUDE.md`'s list;
+  - `out/ast_diff.out` `e6a7a95d…`; `out/standin_before.json` `a0a4d65b…` and `.log` `d99e7dd2…`;
+    `out/standin_after.json` `1b56efd2…`, `.log` `d31c45bc…`, `.stderr` `5b092c44…` and `_manifest.json` `63c524e2…`
+    (copied from the run directory); `out/standin_compare.out` `7568f44b…`;
+  - `out/breakages/` (`summary.out` `a9faec73…` and one `breakage_<label>.out` per breakage); `out/roots_before.txt`
+    `5dd28eac…` and `out/roots_after.txt` `a5f3ba65…`.
+
+### Predictions and verdicts
+
+Part B has none of its own: it moves no computed value. Its acceptance is item 5's certification, the breakages and
+the roots, under Verification. Part C's P1–P5 (§8.3) are Part C's.
+
+### Deviations from the prompt
+
+1. **`fsum` for the shares' sum.** §8.2 item 2 says only that the code evaluates $A_{\rm row}$ in floating point. The
+   shares are summed with `math.fsum`, correctly rounded, so that $A_{\rm row}$ is within an ulp or so of the exact
+   rational definition Part A evaluated and Part C's P4 recomputes, whatever the number and order of the shares.
+   A running `+=` (or Python 3.13's compensated `sum`) would differ only in the last bits. `IMPLEMENTATION CHOICE`.
+2. **Four existing tests gain the two keys.** The constructor and `store()` read the two keys as they read
+   `total_converged`, `payload[...]`, so a payload without them raises (§8.2 item 2: "no reader of an old store is
+   taught to do without them"). Four tests build a payload by hand and so needed them:
+   `ComputeTargets/tests/test_quadsource_integral.py` (`TestPersistedSchema.test_object_round_trips_the_new_fields`,
+   `True`), `ComputeTargets/tests/test_quadsource_integral_parent_main.py` (`test_store_does_not_replace_them`,
+   `None`), and the `store_row` helpers of `ObjectFactories/tests/test_quadsource_integral_parent_key.py` and
+   `test_quadsource_policy_key.py` (`None`, as their `total_converged`). No assertion changed. `STRUCTURALLY
+   REQUIRED`.
+3. **`phase_group_Levin_integral` returns `"atol_shares"`.** "Summed from the shares as passed" (item 2) needs the
+   per-call `atol` the Levin calls received; only `phase_group_Levin_integral` knows the number of groups. It
+   returns the list of `atol_group` values it passed. Not stored in the metadata: §8.2 asks only for $A_{\rm row}$
+   there. `IMPLEMENTATION CHOICE`.
+4. **The keys' names.** `"quad_message"` and `"quad_message_returned"` in the result dicts of
+   `_quadrature_quad_impl` and `numeric_quad_integral`; `"quad_message"` in each `numeric_quad` sub-interval record;
+   `metadata["A_row"]`. §8.2 leaves them to the agent. `IMPLEMENTATION CHOICE`.
+5. **The warning's stack level.** scipy emits with `stacklevel=2`, attributing the warning to the line in
+   `_quadrature_quad_impl` that called `quad`; the code emits with `stacklevel=1`, attributing it to the `warn` line
+   in the same function and module. Category and text are the same, and a filter by module or category sees it as
+   before; a filter by line number would see another line. `IMPLEMENTATION CHOICE`.
+6. **The `atol_sub` comment loses its issue name.** §8.2 item 3 asks that the block gain the two columns. Its last
+   clause named `[07-quadsource-applies-rtol-per-call-against-a-cancelling-total]`, which closes once 09 lands
+   (§8.4), as `total_converged`'s docstring's three names are replaced; the clause now says what the two columns
+   record. `IMPLEMENTATION CHOICE`.
+7. **The analytic paragraph says "for each Bessel order, whichever of the two paths it takes".**
+   §8.2 says "over whichever of the two paths a row takes". The code chooses per Bessel order, and an order can take
+   both, `quad` below `eta_cut` and Levin above (`_three_bessel_integrals`, lines 1165–1293); the docstring says so.
+   Same conclusion. `IMPLEMENTATION CHOICE`.
+8. **The `rtol` comment's sentence is replaced, not amended**, by "At atol = 1e-32 neither half binds everywhere:
+   rtol decides on the analytic calls, and atol's share is the larger term on most phase-group Levin calls", pointing
+   to the `atol` comment for the counts and to `TOLERANCE-PROVENANCE.md` for the history. `IMPLEMENTATION CHOICE`.
+9. **A sixth breakage**, (iii′): the message dropped inside `_quadrature_quad_impl` (`message = None`), beside (iii),
+   the message ignored by the row. Caught by three tests. `IMPLEMENTATION CHOICE`.
+10. **The "before" stand-in run was not registered.** Item 5's run on the dispatch SHA was started in the foreground
+    shell's background, expected to take minutes, and took 10,722 s: the laptop's load average was 23–62 from other
+    processes at the time. README §5 rule 7 asks that a run that may exceed about ten minutes be registered and
+    detached. The "after" run was registered (`levin-phase-floor-09-b-standin-after-20261212T183137`, launched by
+    `scripts/launch_standin.py`; 1,194 s). The "before" output is deterministic and its header records the SHA, the
+    two blobs and the script's SHA-256, so nothing it certifies depends on the registry. `UNINTENDED DRIFT`.
+
+### Verification performed
+
+**The AST comparison** (`scripts/ast_diff.py --base 0f4f04df`, `out/ast_diff.out`), docstrings removed. Both files
+UNEQUAL, as they must be; every differing node:
+- `QuadSourceIntegral.py`: `fsum` imported; in `evaluate_QuadSource_integral`, `numeric_quad_converged: bool = True`,
+  `atol_shares: List[float] = []`, `atol_shares.append(atol_sub)`, the AND with `quad_message_returned`, the record's
+  `'quad_message'` entry, `atol_shares.extend(payload['atol_shares'])`, the two lines `A_row = …` and
+  `total_within_request = …`, and the result's entries `'numeric_quad_converged'`, `'total_within_request'` and
+  `['metadata']['A_row']`; in `phase_group_Levin_integral`, `atol_shares = []`, `atol_shares.append(atol_group)` and
+  the entry `'atol_shares'`; in `QuadSourceIntegral`, the two properties (scopes added) and the two attributes in
+  `__init__` (both branches) and `store()`. Docstrings changed: `numeric_quad_converged` and `total_within_request`
+  (added), `total_abserr`, `total_converged`, `numeric_quad_integral`, `phase_group_Levin_integral`.
+- `simple_quadrature.py`: `import warnings`; `IntegrationWarning` imported; in `_quadrature_quad_impl`,
+  `messages = []`, the `quad` call with `full_output=1` and the unpacking of its result, the `warn`,
+  `messages.append`, `message_returned`, the two lines in the one-integrand branch, and the result's two entries.
+  Docstring added: `_quadrature_quad_impl`.
+
+Each is part of item 1 or item 2. No line that forms `total`, `total_abserr`, `total_converged`, a value, an `abserr`,
+a request or a tolerance differs, beyond the `quad` call, whose value and `abserr` the next check certifies.
+
+**"No value moves"** (`scripts/standin_hex.py`): `evaluate_QuadSource_integral` on 99 stand-ins of
+`ComputeTargets/tests/test_quadsource_integral.py`, built by its `Case` exactly as the tests build them: the 36 cases
+of `TestErrorBound` (exact and realistic, both `b`, every shape, every `x_resp`) at the tests' `(1e-25, 1e-8)` and at
+production's `(1e-32, 1e-7)`, the 18 exact cases at `rtol = 1e-11`, the 6 short-range cases of `TestDirectQuadOracle`,
+the `G_type` numeric and WKB cases and the `q = r` case. Every output written recursively, floats by `float.hex`,
+wall-clock entries as `"<time>"`. Before at `0f4f04df`, tree clean; after on the changed tree.
+`out/standin_compare.out`: **30,716 paths of the "before" outputs compared, 0 differ or are missing; OVERALL
+EQUAL.** The paths present only after are the four item 2 adds: `metadata/A_row` (99 cases),
+`metadata/numeric_quad/subintervals[0]/quad_message` (96 cases, all `null`), `numeric_quad_converged` (99, all
+`true`) and `total_within_request` (99; `false` on 28). Each run emitted the same one `IntegrationWarning` ("The
+maximum number of subdivisions (100) has been achieved", from an analytic `_three_bessel_quad` call, since every
+`numeric_quad_converged` is True), so the warning survives `full_output`.
+
+**Breakages** (`scripts/breakages.py`, `out/breakages/`), applied only after the roots' after-run, each file restored
+byte for byte (SHA-256 checked) and the three test modules then run clean (25 tests, OK):
+
+| breakage | caught by |
+|---|---|
+| (i) `A_row = fsum(atol_shares)`, unscaled | 7 failures: every `TestTotalWithinRequest` case (the $A_{\rm row}$ check), and `test_decided_by_A_row`'s verdicts |
+| (ii) `A_row = (1.0 + z_resp) * atol` | `test_at_the_boundary`: `0x1.357c299a88ea8p-80` against `0x1.357c299a88ea9p-80` |
+| (iii) the row ignores `quad_message_returned` | `test_false_when_one_subinterval_reports` |
+| (iii′) `_quadrature_quad_impl` drops the message | that, and `TestQuadReport`'s two reporting tests |
+| (iv) `<` for `<=` | `test_at_the_boundary`: False at `total_abserr == A_row` |
+| (v) `build()` hands `None` for `total_within_request` | `test_build_reads_them`, both rows |
+
+**The seven roots**, before (at `0f4f04df`, tree clean) and after (the tree committed):
+
+| root | before | after |
+|---|---|---|
+| AdaptiveLevin | 163, OK | 163, OK |
+| ComputeTargets | 784, 1 failure: `test_tk_wkb_phase … test_wall_time_per_object` (0.0636 s > 0.06 s) | 795, the same 1 failure (0.0618 s) |
+| CosmologyModels | 39, OK | 39, OK |
+| LiouvilleGreen | 156, OK (skipped=1) | 156, OK (skipped=1) |
+| ObjectFactories | 280, OK | 285, OK |
+| RunDrivers | 127, OK | 127, OK |
+| tools | 64, OK | 64, OK |
+
+The counts rise by the 16 tests added (11 + 5). The one failure is the known wall-clock flake. **Re-run alone, it
+failed too**, both before (four times: 0.0617, 0.0621, 0.0620, 0.0619 s) and after (once: 0.0628 s), with the
+laptop's load average between 6 and 23. It times `TkWKB` phase construction, which Part B does not touch, and it
+fails the same way at the dispatch SHA.
+
+**`black --check`** on every `.py` file changed or added: unchanged. `git diff --stat` names only the files above.
+
+### Observations not acted on
+
+1. **Part C cannot recompute $A_{\rm row}$ from R35's stored values to the bit.** §8.3 P4 recomputes each new column
+   from R35's own stored values. `total_within_request` can be: `total`, `total_abserr`, the row's `rtol` and
+   `metadata["A_row"]` are stored. $A_{\rm row}$ itself cannot. The shares are formed from `build_partition`'s
+   `log_width`, which is not stored (`metadata["partition"]["subintervals"]` holds `z_max` and `z_min`, and
+   $\log(1+z)$ recovered from $z$ is lossy at large $z$), and the groups' count is stored only as the length of each
+   Levin sub-interval's `"groups"`. Part C can check $A_{\rm row}$ against $(1+z_{\rm response})\,{\rm atol}$ within
+   a few ulps, and `total_within_request` against the stored $A_{\rm row}$ exactly. Storing the shares was not asked.
+   Not opened as an issue; for the orchestrator writing Part C's addendum.
+2. **The wall-clock flake now fails alone on this laptop**, at 0.0617–0.0636 s against 0.06 s, before and after the
+   change. 08a's re-run alone passed. The machine was loaded by other processes throughout. Not opened.
+3. **`docs/TOLERANCE-PROVENANCE.md`'s headings cite stale line numbers** (`config/defaults.py:166` and `:159` for the
+   two constants, now at lines 205 and 174). They were stale before this change; the new subsection cites none.
+4. **The 28 stand-ins with `total_within_request` False** are the tests' own fixtures, not production rows. They show
+   that the column is False wherever `total_abserr` exceeds both terms. Recorded in `out/standin_after.json`.
+
+### State handed on
+
+- Part B's code is committed on `handover-remedial`, not pushed. Part C (§8.3) follows the push: R35 against R34 under
+  the lock on the Mac Studio, with P1–P5, reading Observation 1 for P4.
+- The issues ruled at G4 stay where §8.4 put them; Part C's records commit closes three. `docs/OPEN_ISSUES.md` is
+  unchanged.
+- The run `levin-phase-floor-09-b-standin-after-20261212T183137` is `done`; its directory stays in `var/runs/`.

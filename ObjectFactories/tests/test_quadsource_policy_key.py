@@ -149,6 +149,8 @@ class _Case(unittest.TestCase):
                 "total": total,
                 "total_abserr": None,
                 "total_converged": None,
+                "numeric_quad_converged": None,
+                "total_within_request": None,
                 "total_phase_limited": None,
                 "numeric_quad": 0.25,
                 "WKB_Levin": 0.75,
