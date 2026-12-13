@@ -1,0 +1,29 @@
+### 2026-12-13T09:14:35Z on mps026298
+$ for f in worker.py harness.py rebuild.py rerun.py dispatch.py prov.py run_census.py launch.py spscan.py variant_loader.py knots_add.py; do for d in var/levin-phase-floor-08/census/scripts docs/levin-phase-floor/08/census/scripts docs/levin-phase-floor/07d/census/scripts; do [ -f $d/$f ] && shasum -a 256 $d/$f; done; done
+a2e598e70faa7c6de03d812d86732928204d660743fa212338419aa52b01d730  var/levin-phase-floor-08/census/scripts/worker.py
+a2e598e70faa7c6de03d812d86732928204d660743fa212338419aa52b01d730  docs/levin-phase-floor/08/census/scripts/worker.py
+a312ab63ca0d5d6c37e7f83032ce6f4431d188dfd32b791a9600e70f9fe54524  docs/levin-phase-floor/07d/census/scripts/worker.py
+17f66120b9b63f452a427532d74d28e2698769b2a1c60449a86e0c8abae76721  var/levin-phase-floor-08/census/scripts/harness.py
+17f66120b9b63f452a427532d74d28e2698769b2a1c60449a86e0c8abae76721  docs/levin-phase-floor/07d/census/scripts/harness.py
+dd6aafca422ccc0106fa436308431a92fe5e5c904700b505b6c0130d3268d212  var/levin-phase-floor-08/census/scripts/rebuild.py
+dd6aafca422ccc0106fa436308431a92fe5e5c904700b505b6c0130d3268d212  docs/levin-phase-floor/07d/census/scripts/rebuild.py
+6efcfa1191e5fac0b80e0a563de3bc8a04e4cda91237eda538fc53008993fc8e  var/levin-phase-floor-08/census/scripts/rerun.py
+6efcfa1191e5fac0b80e0a563de3bc8a04e4cda91237eda538fc53008993fc8e  docs/levin-phase-floor/07d/census/scripts/rerun.py
+14506766b415121f6a052f465efbb991afefc859b916c1b08a7b191547f5990b  var/levin-phase-floor-08/census/scripts/dispatch.py
+14506766b415121f6a052f465efbb991afefc859b916c1b08a7b191547f5990b  docs/levin-phase-floor/07d/census/scripts/dispatch.py
+845a64282dfd5e378472f8f43531ca141070c27b11170b2a889f856cc7369c09  var/levin-phase-floor-08/census/scripts/prov.py
+845a64282dfd5e378472f8f43531ca141070c27b11170b2a889f856cc7369c09  docs/levin-phase-floor/08/census/scripts/prov.py
+c284354e5d5b01e1946a205657c2c13115e655d03d2259397618e37c7b50d644  docs/levin-phase-floor/07d/census/scripts/prov.py
+cb3920d7b612a9a5fa4b53f7ac48adc100295ec859769a298f5849405fcdec97  var/levin-phase-floor-08/census/scripts/run_census.py
+cb3920d7b612a9a5fa4b53f7ac48adc100295ec859769a298f5849405fcdec97  docs/levin-phase-floor/08/census/scripts/run_census.py
+ecc4ac66806cd0277f8d70913dd84492e24855586b756f9ef01125adf0abbb67  docs/levin-phase-floor/07d/census/scripts/run_census.py
+d3d5c515bcea7e21be5d76f10bd63de0f69cd78d533cd9132504264055814b1e  var/levin-phase-floor-08/census/scripts/launch.py
+d3d5c515bcea7e21be5d76f10bd63de0f69cd78d533cd9132504264055814b1e  docs/levin-phase-floor/07d/census/scripts/launch.py
+ce3a96aba8e074262d5d83932d28b67d9df4c5cf010a5e0df288d2e64b247f0b  var/levin-phase-floor-08/census/scripts/spscan.py
+ce3a96aba8e074262d5d83932d28b67d9df4c5cf010a5e0df288d2e64b247f0b  docs/levin-phase-floor/07d/census/scripts/spscan.py
+c19b66f009e4b3a0f6184433d08d33de04d8152cb48ba1893a69e1cc55a77f4e  var/levin-phase-floor-08/census/scripts/variant_loader.py
+c19b66f009e4b3a0f6184433d08d33de04d8152cb48ba1893a69e1cc55a77f4e  docs/levin-phase-floor/08/census/scripts/variant_loader.py
+1cb49a13b22a25395d524b870344c39b7719f183ea35bf695637113bd42e607f  docs/levin-phase-floor/07d/census/scripts/variant_loader.py
+b4c346d626602471eea99d11b21ecec3f133f1568beeba7fb0a2025ba3606a04  var/levin-phase-floor-08/census/scripts/knots_add.py
+[exit 1]
+

@@ -1,0 +1,26 @@
+### 2026-12-13T09:22:11Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/records_15.py
+RECORDS FOR THE D AND U ROWS AT H7 (handover prompt 15, section 3 item 5)
+script          /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/scripts/records_15.py  sha256 e2d5f95daece4fff237b430f5cf48d758e66e0c711c43b7a3699f57b3becd432
+rules.md        sha256 5f1549498fd0fe1216c36c232e60d771871022ad2693ac7b5a3141fb8cc1a41f
+listed_15.json  sha256 52d2fbebdaebe1b740dbcf270553ddebe756f26ec5a8bae5b0746dee5a1e219f
+rows: 77 (42 D at H7, of which 1 not in the listing; 35 listed U at H7)
+checkpoint: 18560 lines streamed; 154 of 154 wanted units found
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/state/records_15.json: sha256 e62c63ae79cbbf314ab0c329e4d9cd07f35396a9083e85d7ed56bd8c543fba85
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/out/records_15.txt: sha256 4bc7d9befc97d140da94e17cbb71ad20a489de3b246d7605c711c8c6eb353425
+elapsed 27.7 s
+[exit 0]
+
+### 2026-12-13T09:24:16Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/records_15.py
+RECORDS FOR THE D AND U ROWS AT H7 (handover prompt 15, section 3 item 5)
+script          /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/scripts/records_15.py  sha256 d9782bf973ab1d0c6e3b672ea9093d1408167c5ef7dd64ac798213960f6720cb
+rules.md        sha256 5f1549498fd0fe1216c36c232e60d771871022ad2693ac7b5a3141fb8cc1a41f
+listed_15.json  sha256 52d2fbebdaebe1b740dbcf270553ddebe756f26ec5a8bae5b0746dee5a1e219f
+rows: 77 (42 D at H7, of which 1 not in the listing; 35 listed U at H7)
+checkpoint: 18560 lines streamed; 154 of 154 wanted units found
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/state/records_15.json: sha256 70c7c081059c7859faa8a168122d6fd3f9059f9b02a88f984cea3486d8992e43
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/out/records_15.txt: sha256 2e52621a8bde10179ced813fc2efaf940fe40df161d9628f173061ed9a0e6e2a
+elapsed 26.6 s
+[exit 0]
+

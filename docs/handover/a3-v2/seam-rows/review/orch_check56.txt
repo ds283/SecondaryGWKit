@@ -1,0 +1,23 @@
+rows 9280 methods seen Counter({'Levin': 15809, 'quad': 3480})
+seam rows 6080
+
+CHECK 5
+tau_seam = 3.623e-3/(9/8) = 0.003220444444444444
+decade 1e10: n=576 n0=85 p99 rho_A(no Levin) = 0.0003228607236430432
+decade 1e5: n=576 n0=0 p99 sigma_A(all) = 0.9251336901754252
+my tau per decade: {5: '9.25134', 6: '8.30258', 7: '8.12376', 8: '9.59132', 9: '7.89016', 10: '0.0322044', 11: '0.0322044', 12: '0.0322044', 13: '0.0322044', 14: '0.0322044', 15: '0.0322044', 16: '0.0322044'}
+
+CHECK 6
+five rows: ['0-33627', '1-10932', '2-21499', '2-33459', '2-21744']
+0-33627 A: z=1.1040e+10 rho=96.94 E=2.054359e-18 sigma=4.223917e-02 small=True sign=True sign_adj=True nw=4 class=D | agent E=2.054359e-18 sigma=4.223917e-02 class=D | agree=True
+0-33627 H7: z=1.1040e+10 rho=0.0724 E=2.054359e-18 sigma=3.154735e-05 small=True sign=True sign_adj=True nw=4 class=N | agent E=2.054359e-18 sigma=3.154735e-05 class=N | agree=True
+1-10932 A: z=2.3041e+08 rho=20.52 E=2.208634e-21 sigma=6.403192e-02 small=True sign=True sign_adj=True nw=4 class=N | agent E=2.208634e-21 sigma=6.403192e-02 class=N | agree=True
+1-10932 H7: z=2.3041e+08 rho=0.00893 E=2.208634e-21 sigma=2.786013e-05 small=True sign=True sign_adj=True nw=4 class=N | agent E=2.208634e-21 sigma=2.786013e-05 class=N | agree=True
+2-21499 A: z=3.9637e+10 rho=17.77 E=1.363446e-19 sigma=2.494235e-02 small=True sign=True sign_adj=True nw=4 class=N | agent E=1.363446e-19 sigma=2.494235e-02 class=N | agree=True
+2-21499 H7: z=3.9637e+10 rho=20.17 E=1.363446e-19 sigma=2.830695e-02 small=True sign=True sign_adj=True nw=4 class=N | agent E=1.363446e-19 sigma=2.830695e-02 class=N | agree=True
+2-33459 A: z=1.7499e+10 rho=1.041 E=3.586528e-19 sigma=3.233293e-01 small=False sign=True sign_adj=True nw=4 class=D | agent E=3.586528e-19 sigma=3.233293e-01 class=D | agree=True
+2-33459 H7: z=1.7499e+10 rho=1.039 E=3.586528e-19 sigma=3.228386e-01 small=False sign=True sign_adj=True nw=4 class=D | agent E=3.586528e-19 sigma=3.228386e-01 class=D | agree=True
+2-21744 A: z=1.7477e+08 rho=1.029 E=6.109603e-22 sigma=8.397758e-01 small=False sign=False sign_adj=False nw=4 class=U | agent E=6.109603e-22 sigma=8.397758e-01 class=U | agree=True
+2-21744 H7: z=1.7477e+08 rho=1.021 E=6.109603e-22 sigma=8.335130e-01 small=False sign=False sign_adj=False nw=4 class=U | agent E=6.109603e-22 sigma=8.335130e-01 class=U | agree=True
+class disagreements over all 824 listed rows x {A,H7}: 0
+my class counts over the whole seam band at H7: {'U': 2389, 'N': 3649, 'D': 42}

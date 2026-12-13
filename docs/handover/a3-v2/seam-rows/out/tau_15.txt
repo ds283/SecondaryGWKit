@@ -1,0 +1,17 @@
+### 2026-12-13T09:19:01Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/tau_15.py
+tau_seam = 3.623e-3 / (9/8) = 0.003220444444444444
+decade 1e5* n0=   0 tau_oracle=0.9251336901754252 (p99 sigma_A, all rows) max from oracle; tau=9.251336901754252
+decade 1e6* n0=   0 tau_oracle=0.8302577872581804 (p99 sigma_A, all rows) max from oracle; tau=8.302577872581804
+decade 1e7* n0=   0 tau_oracle=0.8123762197338497 (p99 sigma_A, all rows) max from oracle; tau=8.123762197338497
+decade 1e8* n0=   0 tau_oracle=0.9591324697820238 (p99 sigma_A, all rows) max from oracle; tau=9.591324697820237
+decade 1e9* n0=  12 tau_oracle=0.7890157221998325 (p99 sigma_A, all rows) max from oracle; tau=7.890157221998325
+decade 1e10  n0=  85 tau_oracle=0.0003228607236430432 (p99 rho_A, no-Levin rows) max from seam; tau=0.03220444444444444
+decade 1e11  n0= 204 tau_oracle=0.00015413618509840132 (p99 rho_A, no-Levin rows) max from seam; tau=0.03220444444444444
+decade 1e12  n0= 460 tau_oracle=0.0008213779897017538 (p99 rho_A, no-Levin rows) max from seam; tau=0.03220444444444444
+decade 1e13  n0= 512 tau_oracle=7.793625620062791e-06 (p99 rho_A, no-Levin rows) max from seam; tau=0.03220444444444444
+decade 1e14  n0= 512 tau_oracle=5.293401889066018e-06 (p99 rho_A, no-Levin rows) max from seam; tau=0.03220444444444444
+decade 1e15  n0= 576 tau_oracle=5.2754622100747994e-06 (p99 rho_A, no-Levin rows) max from seam; tau=0.03220444444444444
+decade 1e16  n0= 128 tau_oracle=1.2041575038674867e-05 (p99 rho_A, no-Levin rows) max from seam; tau=0.03220444444444444
+[exit 0]
+

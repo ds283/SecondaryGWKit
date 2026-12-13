@@ -1,0 +1,20 @@
+A3 v2 rows: 9280
+units at 1e-7: 9280; keys equal A3 v2's: True
+units at 1e-8: 9280; keys equal A3 v2's: True
+units not done: 0
+seam-band rows 6080; rho max 96.93742445621533 at (0, 33627); 1e8-decade max 20.523703811772336 at (1, 10932)
+checkpoint tree-h records: 18560 {'1e-7': 9280, '1e-8': 9280}
+checkpoint keys equal A3 v2's: {'1e-7': True, '1e-8': True}
+stored.total mismatches (hex string or bits): 0
+
+ten seeded rows: shard-serial  z  A3v2.total.hex | ckpt stored(1e-7) | ckpt stored(1e-8) | index total 1e-7 | 1e-8 | equal?
+0-33627  z=1.1040e+10  rhoA=96.94  A=0x1.958dad057243cp-64  ck7=0x1.958dad057243cp-64  ck8=0x1.958dad057243cp-64  stored_bitequal=True  H7=-0x1.f5ea644a12e80p-71  H8=-0x1.f5ea644a12e80p-71
+1-10932  z=2.3041e+08  rhoA=20.52  A=-0x1.45477d9cb3440p-73  ck7=-0x1.45477d9cb3440p-73  ck8=-0x1.45477d9cb3440p-73  stored_bitequal=True  H7=0x1.0cf3c1cc0f8b8p-77  H8=0x1.0cf3c1cc0f8b8p-77
+2-33399  z=1.9199e+11  rhoA=0.05868  A=0x1.2964712aff0adp-65  ck7=0x1.2964712aff0adp-65  ck8=0x1.2964712aff0adp-65  stored_bitequal=True  H7=0x1.3bf2ce7d68aa8p-65  H8=0x1.3bf2ce7d68aa8p-65
+3-34085  z=1.7445e+05  rhoA=0.004845  A=0x1.11d727c32d788p-74  ck7=0x1.11d727c32d788p-74  ck8=0x1.11d727c32d788p-74  stored_bitequal=True  H7=0x1.11d8b5dc8f62bp-74  H8=0x1.11d8b5dc8f62ap-74
+1-20364  z=5.2926e+12  rhoA=5.099e-06  A=-0x1.778430078d0b7p-51  ck7=-0x1.778430078d0b7p-51  ck8=-0x1.778430078d0b7p-51  stored_bitequal=True  H7=-0x1.778430078d0b7p-51  H8=-0x1.778430078d0b7p-51
+0-12691  z=1.5919e+06  rhoA=0.0005143  A=-0x1.584ded7da6c8cp-54  ck7=-0x1.584ded7da6c8cp-54  ck8=-0x1.584ded7da6c8cp-54  stored_bitequal=True  H7=-0x1.57f1b84ce4a02p-54  H8=-0x1.57f1b84ce7be1p-54
+1-10846  z=3.6545e+09  rhoA=0.05897  A=0x1.a3283694f93fep-67  ck7=0x1.a3283694f93fep-67  ck8=0x1.a3283694f93fep-67  stored_bitequal=True  H7=0x1.bd73708f50dbap-67  H8=0x1.bd73708f50dbap-67
+1-20655  z=1.1040e+10  rhoA=0.002741  A=-0x1.8665b298c111dp-56  ck7=-0x1.8665b298c111dp-56  ck8=-0x1.8665b298c111dp-56  stored_bitequal=True  H7=-0x1.85405cb8a8465p-56  H8=-0x1.85405cb8a8465p-56
+0-33958  z=6.3400e+06  rhoA=0.08584  A=-0x1.0160463a02871p-70  ck7=-0x1.0160463a02871p-70  ck8=-0x1.0160463a02871p-70  stored_bitequal=True  H7=-0x1.19809b78ebe1cp-70  H8=-0x1.19809b78ebe1cp-70
+3-7  z=1.0099e+15  rhoA=6.47e-07  A=-0x1.ebe5ccf83041fp-65  ck7=-0x1.ebe5ccf83041fp-65  ck8=-0x1.ebe5ccf83041fp-65  stored_bitequal=True  H7=-0x1.ebe5ccf83041fp-65  H8=-0x1.ebe5ccf83041fp-65

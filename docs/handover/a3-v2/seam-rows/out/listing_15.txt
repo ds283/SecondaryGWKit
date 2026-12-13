@@ -1,0 +1,21 @@
+### 2026-12-13T09:20:37Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/listing_15.py
+LISTING AND CLASSES (handover prompt 15, steps 5 and 6)
+script          /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/scripts/listing_15.py  sha256 4e1b99054b0dbefb5a828f3ce7af4ed89c70176a4fc96b1a6e4d39d6215e3ea3
+metrics module  /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/scripts/metrics_15.py  sha256 6f178dc808340e7162df4eec5ce65281de684d383eacde9e9406e8f5b4eb8f24
+rules.md        /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/state/rules.md  sha256 5f1549498fd0fe1216c36c232e60d771871022ad2693ac7b5a3141fb8cc1a41f  mtime 2026-12-13T09:19:33Z
+input           /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/tmp/joined_15.jsonl  sha256 e05a9320d4716e6a58f5ff5e8b6df7b5b7769032b3c7009cd6557529be0fc1d4
+bounds read: tau_seam 0.003220444444444444; tau {5: 9.251336901754252, 6: 8.302577872581804, 7: 8.123762197338497, 8: 9.591324697820237, 9: 7.890157221998325, 10: 0.03220444444444444, 11: 0.03220444444444444, 12: 0.03220444444444444, 13: 0.03220444444444444, 14: 0.03220444444444444, 15: 0.03220444444444444, 16: 0.03220444444444444}; oracle-limited [5, 6, 7, 8, 9]
+listed rows: 824  (rho>0.1 at A: 823; at H7: 308; top-20 sigma at A and at H7 add 0 more)
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/out/rows_15.csv: 824 rows, 659032 bytes, sha256 31c1c4a2d968383e79409e085f6587486a1e94b3e0cd7b42e8623435726ea38d
+seam band at A: n 6080, rho median 5.3141e-04, max 9.6937e+01; no-Levin (A's partition) n 2489, median 4.9835e-06, max 6.4309e-03
+seam band at H7: n 6080, rho median 1.0172e-05, max 2.0168e+01; no-Levin (A's partition) n 2489, median 4.9835e-06, max 7.5267e-03
+seam band at H8: n 6080, rho median 1.0194e-05, max 2.0168e+01; no-Levin (A's partition) n 2489, median 4.9838e-06, max 7.5267e-03
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/state/listed_15.json: sha256 52d2fbebdaebe1b740dbcf270553ddebe756f26ec5a8bae5b0746dee5a1e219f
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/out/class_all_15.txt
+listed rows' classes at A: {'D': 116, 'N': 677, 'U': 31}
+listed rows' classes at H7: {'D': 41, 'N': 748, 'U': 35}
+listed rows' classes at H8: {'D': 41, 'N': 748, 'U': 35}
+elapsed 0.5 s
+[exit 0]
+

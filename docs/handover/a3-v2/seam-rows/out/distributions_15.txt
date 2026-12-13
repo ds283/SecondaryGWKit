@@ -1,0 +1,42 @@
+### 2026-12-13T09:18:33Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/distributions_15.py var/handover-15/tmp/joined_15.jsonl
+DECADE DISTRIBUTIONS FOR THE BOUNDS (handover prompt 15, step 4; before rules.md)
+script          /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/scripts/distributions_15.py  sha256 77b8f6c701e5516e82cfce8b08f24abff69c799069a3086d0b98be6a30fe045d
+metrics module  /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/scripts/metrics_15.py  sha256 6f178dc808340e7162df4eec5ce65281de684d383eacde9e9406e8f5b4eb8f24
+input           /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/tmp/joined_15.jsonl  sha256 e05a9320d4716e6a58f5ff5e8b6df7b5b7769032b3c7009cd6557529be0fc1d4
+rows 9280; (k, q, r) triples 64; list lengths {145: 64}
+seam-band rows 6080; distinct z_response 95
+rho at A over the seam band: median 5.3141e-04, max 9.6937e+01  (verification 5.6: 6080, 5.314e-04, 96.94)
+non-finite rho 0; analytic_rad == 0 at A: 0
+window sizes over the seam band: {4: 5952, 2: 64, 3: 64}
+
+ decade     n    n0 |  p99 rho_A (n0)     median        max |  p99 sigma_A (all n) |  p99 rho_A (all n)
+    1e5   576     0 |               -          -          - |           9.2513e-01 |         1.2242e+00
+    1e6   512     0 |               -          -          - |           8.3026e-01 |         1.1412e+00
+    1e7   512     0 |               -          -          - |           8.1238e-01 |         1.2489e+00
+    1e8   576     0 |               -          -          - |           9.5913e-01 |         1.7449e+00
+    1e9   512    12 |      1.0665e-03  1.279e-05  1.150e-03 |           7.8902e-01 |         1.2339e+00
+   1e10   576    85 |      3.2286e-04  5.120e-06  4.327e-04 |           9.9658e-01 |         3.0496e+00
+   1e11   512   204 |      1.5414e-04  5.118e-06  5.666e-04 |           9.2753e-02 |         4.0931e-01
+   1e12   576   460 |      8.2138e-04  5.119e-06  6.431e-03 |           3.9733e-02 |         3.2879e-01
+   1e13   512   512 |      7.7936e-06  5.042e-06  1.104e-05 |           5.2347e-06 |         7.7936e-06
+   1e14   512   512 |      5.2934e-06  3.138e-06  5.295e-06 |           1.9671e-06 |         5.2934e-06
+   1e15   576   576 |      5.2755e-06  7.744e-07  5.278e-06 |           1.7310e-06 |         5.2755e-06
+   1e16   128   128 |      1.2042e-05  6.021e-06  1.204e-05 |           4.7679e-07 |         1.2042e-05
+
+(the p99 values are printed with 5 significant figures; rules.md takes them from here)
+exact p99 values (repr), for rules.md:
+  decade 5: n=576 n0=0 p99_rho_A_n0=None p99_sigma_A_all=0.9251336901754252
+  decade 6: n=512 n0=0 p99_rho_A_n0=None p99_sigma_A_all=0.8302577872581804
+  decade 7: n=512 n0=0 p99_rho_A_n0=None p99_sigma_A_all=0.8123762197338497
+  decade 8: n=576 n0=0 p99_rho_A_n0=None p99_sigma_A_all=0.9591324697820238
+  decade 9: n=512 n0=12 p99_rho_A_n0=0.0010665220166558513 p99_sigma_A_all=0.7890157221998325
+  decade 10: n=576 n0=85 p99_rho_A_n0=0.0003228607236430432 p99_sigma_A_all=0.9965781157484881
+  decade 11: n=512 n0=204 p99_rho_A_n0=0.00015413618509840132 p99_sigma_A_all=0.09275325112995751
+  decade 12: n=576 n0=460 p99_rho_A_n0=0.0008213779897017538 p99_sigma_A_all=0.03973342068542694
+  decade 13: n=512 n0=512 p99_rho_A_n0=7.793625620062791e-06 p99_sigma_A_all=5.234739372921948e-06
+  decade 14: n=512 n0=512 p99_rho_A_n0=5.293401889066018e-06 p99_sigma_A_all=1.967066625100517e-06
+  decade 15: n=576 n0=576 p99_rho_A_n0=5.2754622100747994e-06 p99_sigma_A_all=1.7310406022414928e-06
+  decade 16: n=128 n0=128 p99_rho_A_n0=1.2041575038674867e-05 p99_sigma_A_all=4.7679060708326265e-07
+[exit 0]
+

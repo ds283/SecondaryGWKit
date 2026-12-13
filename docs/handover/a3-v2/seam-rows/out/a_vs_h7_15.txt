@@ -1,0 +1,28 @@
+### 2026-12-13T09:25:37Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/a_vs_h7_15.py
+script /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/scripts/a_vs_h7_15.py sha256 5c9159415d0bf9f3d2bc398526583d92571cd057e6393bfa0ba6436eae7d0a12
+move = |total_H7 - total_A|; 'beyond' = move > total_abserr_A + total_abserr_H7; move/E with E at H7.
+
+every seam-band row, by decade:
+  1e5*                       n   576 | bit-identical     0 | beyond the abserrs   570 | move/E median 1.56e-03 p99 1.27e-01 max 2.72e-01 | move/abserrs median 1.80e+03 max 3.04e+05
+  1e6*                       n   512 | bit-identical     0 | beyond the abserrs   510 | move/E median 1.30e-03 p99 1.23e-01 max 2.74e-01 | move/abserrs median 1.92e+03 max 4.68e+05
+  1e7*                       n   512 | bit-identical     0 | beyond the abserrs   509 | move/E median 1.36e-03 p99 1.26e-01 max 2.46e-01 | move/abserrs median 1.32e+03 max 4.47e+05
+  1e8*                       n   576 | bit-identical     0 | beyond the abserrs   570 | move/E median 1.64e-03 p99 1.49e-01 max 2.54e-01 | move/abserrs median 1.53e+03 max 3.62e+05
+  1e9*                       n   512 | bit-identical     7 | beyond the abserrs   428 | move/E median 1.27e-03 p99 1.50e-01 max 2.10e-01 | move/abserrs median 1.77e+02 max 3.27e+05
+  1e10                       n   576 | bit-identical    67 | beyond the abserrs   340 | move/E median 8.34e-04 p99 1.22e-01 max 1.83e-01 | move/abserrs median 7.78e+00 max 1.77e+05
+  1e11                       n   512 | bit-identical   171 | beyond the abserrs   179 | move/E median 2.60e-04 p99 8.16e-02 max 1.12e-01 | move/abserrs median 0.00e+00 max 8.39e+04
+  1e12                       n   576 | bit-identical   404 | beyond the abserrs    59 | move/E median 0.00e+00 p99 3.97e-02 max 7.05e-02 | move/abserrs median 0.00e+00 max 1.38e+02
+  1e13                       n   512 | bit-identical   512 | beyond the abserrs     0 | move/E median 0.00e+00 p99 0.00e+00 max 0.00e+00 | move/abserrs median 0.00e+00 max 0.00e+00
+  1e14                       n   512 | bit-identical   512 | beyond the abserrs     0 | move/E median 0.00e+00 p99 0.00e+00 max 0.00e+00 | move/abserrs median 0.00e+00 max 0.00e+00
+  1e15                       n   576 | bit-identical   576 | beyond the abserrs     0 | move/E median 0.00e+00 p99 0.00e+00 max 0.00e+00 | move/abserrs median 0.00e+00 max 0.00e+00
+  1e16                       n   128 | bit-identical   128 | beyond the abserrs     0 | move/E median 0.00e+00 p99 0.00e+00 max 0.00e+00 | move/abserrs median 0.00e+00 max 0.00e+00
+  all seam-band rows         n  6080 | bit-identical  2377 | beyond the abserrs  3165 | move/E median 2.05e-04 p99 1.21e-01 max 2.74e-01 | move/abserrs median 3.62e+00 max 4.68e+05
+
+the listed rows, by (class at A -> class at H7):
+  D -> D                     n    41 | bit-identical     0 | beyond the abserrs    38 | move/E median 1.34e-03 p99 3.66e-02 max 4.52e-02 | move/abserrs median 9.24e+00 max 2.70e+02
+  D -> N                     n    71 | bit-identical     0 | beyond the abserrs    71 | move/E median 6.57e-02 p99 1.64e-01 max 1.83e-01 | move/abserrs median 7.80e+01 max 7.69e+04
+  D -> U                     n     4 | bit-identical     0 | beyond the abserrs     4 | move/E median 5.46e-02 p99 8.20e-02 max 8.24e-02 | move/abserrs median 7.50e+00 max 3.68e+01
+  N -> N                     n   677 | bit-identical     0 | beyond the abserrs   666 | move/E median 2.58e-02 p99 2.12e-01 max 2.74e-01 | move/abserrs median 3.84e+02 max 4.68e+05
+  U -> U                     n    31 | bit-identical     0 | beyond the abserrs    30 | move/E median 5.49e-03 p99 1.50e-01 max 1.55e-01 | move/abserrs median 3.06e+01 max 2.32e+05
+[exit 0]
+

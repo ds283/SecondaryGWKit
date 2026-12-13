@@ -1,0 +1,37 @@
+### 2026-12-13T09:16:50Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/where_partition_key.py var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl
+unit h-1e-7-2-32870:
+   data.other_calls[0].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[1].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[2].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[3].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[4].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[5].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+unit h-1e-7-2-32908:
+   data.other_calls[0].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[1].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[2].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[3].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[4].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[5].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+unit h-1e-7-2-32938:
+   data.other_calls[0].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[1].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[2].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[3].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[4].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+   data.other_calls[5].route_07a.partition = {"nonforced": {"own": 0, "quarter": 0, "comparison_half": 0, "fallback_half": 0, "other": 0}, "forced": 0}
+distinct paths (count of occurrences):
+     214832  data.other_calls[].route_07a.partition
+      74650  data.calls[].route_07a.partition
+      26792  data.route_07a_post_unit.changed[].partition
+      26786  data.other_calls[].route_07a.changed[].partition
+      20021  data.calls[].route_07a.changed[].partition
+      11860  data.other_calls[].route_07a_post.declared_terms_06h.changed[].partition
+       7635  data.other_calls[].route_07a_post.w3.changed[].partition
+       5604  data.other_calls[].route_07a_post.cc_floor_terms.changed[].partition
+       3481  data.calls[].route_07a_post.cc_floor_terms.changed[].partition
+        823  data.calls[].route_07a_post.deep_line.changed[].partition
+        177  data.calls[].route_07a_post.w3.changed[].partition
+[exit 0]
+

@@ -1,0 +1,20 @@
+Classes over EVERY seam-band row (listed or not), by decade, at A, H7 and H8 (rules.md; context for the
+listing's counts). rules.md sha256 5f1549498fd0fe1216c36c232e60d771871022ad2693ac7b5a3141fb8cc1a41f. Script /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/scripts/listing_15.py sha256 4e1b99054b0dbefb5a828f3ce7af4ed89c70176a4fc96b1a6e4d39d6215e3ea3.
+
+ decade     n |   A: N     D     U |  H7: N     D     U |  H8: N     D     U
+   1e5*   576 |    548     0    28 |    548     0    28 |    548     0    28 |
+   1e6*   512 |    477     0    35 |    477     0    35 |    477     0    35 |
+   1e7*   512 |    435     0    77 |    435     0    77 |    435     0    77 |
+   1e8*   576 |    546     0    30 |    546     0    30 |    546     0    30 |
+   1e9*   512 |    505     0     7 |    505     0     7 |    505     0     7 |
+   1e10   576 |    387   114    75 |    459    39    78 |    459    39    78 |
+   1e11   512 |    271    41   200 |    300     3   209 |    300     3   209 |
+   1e12   576 |    189    17   370 |    203     0   373 |    203     0   373 |
+   1e13   512 |     48     0   464 |     48     0   464 |     48     0   464 |
+   1e14   512 |      0     0   512 |      0     0   512 |      0     0   512 |
+   1e15   576 |      0     0   576 |      0     0   576 |      0     0   576 |
+   1e16   128 |    128     0     0 |    128     0     0 |    128     0     0 |
+    all  6080 |   3534   172  2374 |   3649    42  2389 |   3649    42  2389 |
+
+N here is sigma <= tau with |analytic_rad| <= E/10 or a sign change; a row far from a zero with sigma <= tau is U.
+Most unlisted rows sit far below tau and away from a zero of the oracle, so they class U: U is 'neither', not 'bad'.

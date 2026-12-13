@@ -1,0 +1,23 @@
+### 2026-12-13T09:29:05Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/checks_doc_15.py
+D rows at H7: leaves at depth_max in any H7 group call: 0 ; depth_max values: [20] ; any H7 group call unconverged: 0
+all 77 rows: leaves at depth_max in any H7 group call: 0 ; any H7 group call unconverged: 0
+H7, the 77 rows read from the pickles: 'handover' record present in 77; sub-intervals 190, with a non-empty clamp_gaps_log1pz 0
+H8, the 77 rows read from the pickles: 'handover' record present in 77; sub-intervals 190, with a non-empty clamp_gaps_log1pz 0
+listed rows at decades >= 1e10: 157; with the oracle converged at H7: 108; their classes at H7: ['N', 'U']; max sigma_H7 3.237e-04; max rho_H7 7.240e-02
+N rows at decades >= 1e10: 112; largest sigma_H7 2.831e-02 at row 2-21499 (oracle converged at H7: False)
+[exit 0]
+
+### 2026-12-13T09:29:15Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/checks_doc_15.py
+D rows at H7: leaves at depth_max in any H7 group call: 0 ; depth_max values: [20] ; any H7 group call unconverged: 0
+all 77 rows: leaves at depth_max in any H7 group call: 0 ; any H7 group call unconverged: 0
+H7, the 77 rows read from the pickles: 'handover' record present in 77; sub-intervals 190, with a non-empty clamp_gaps_log1pz 0
+H8, the 77 rows read from the pickles: 'handover' record present in 77; sub-intervals 190, with a non-empty clamp_gaps_log1pz 0
+listed rows at decades >= 1e10: 157; with the oracle converged at H7: 108; their classes at H7: ['N', 'U']; max sigma_H7 3.237e-04; max rho_H7 7.240e-02
+N rows at decades >= 1e10: 112; largest sigma_H7 2.831e-02 at row 2-21499 (oracle converged at H7: False)
+every seam row at >= 1e10 with the oracle converged at H7 = True: n 3291; max sigma_H7 5.726e-04 (row 2-33485); max rho_H7 7.240e-02
+every seam row at >= 1e10 with the oracle converged at H7 = False: n 101; max sigma_H7 1.050e+00 (row 2-33377); max rho_H7 2.017e+01
+every seam row, the oracle's flag at H7: {True: 5475, False: 605} ; at A: {True: 5142, False: 938}
+[exit 0]
+

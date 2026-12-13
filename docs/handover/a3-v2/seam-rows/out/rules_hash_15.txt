@@ -1,0 +1,20 @@
+### 2026-12-13T09:19:36Z on mps026298
+$ shasum -a 256 var/handover-15/state/rules.md; /usr/bin/stat -f "%z bytes  mtime %Sm" -t "%Y-%m-%dT%H:%M:%S%z" var/handover-15/state/rules.md; date -u +%Y-%m-%dT%H:%M:%SZ; ls -la var/handover-15/out/
+5f1549498fd0fe1216c36c232e60d771871022ad2693ac7b5a3141fb8cc1a41f  var/handover-15/state/rules.md
+8600 bytes  mtime 2026-12-13T09:19:33+0000
+2026-12-13T09:19:36Z
+total 188
+drwxr-xr-x 12 ds283 staff    384 Dec 13 09:19 .
+drwxr-xr-x  6 ds283 staff    192 Dec 13 09:10 ..
+-rw-r--r--  1 ds283 staff   3623 Dec 13 09:18 distributions_15.txt
+-rw-r--r--  1 ds283 staff 146065 Dec 13 09:12 gate_15.txt
+-rw-r--r--  1 ds283 staff    113 Dec 13 09:10 gate_absent_before_mkdir.txt
+-rw-r--r--  1 ds283 staff   3683 Dec 13 09:16 join_15.txt
+-rw-r--r--  1 ds283 staff    400 Dec 13 09:19 rules_hash_15.txt
+-rw-r--r--  1 ds283 staff  10199 Dec 13 09:12 step2_checkpoint_shape.txt
+-rw-r--r--  1 ds283 staff   3336 Dec 13 09:14 step2_script_hashes.txt
+-rw-r--r--  1 ds283 staff   3993 Dec 13 09:13 step3_metadata_shape.txt
+-rw-r--r--  1 ds283 staff   3749 Dec 13 09:17 step3_partition_key.txt
+-rw-r--r--  1 ds283 staff   1564 Dec 13 09:19 tau_15.txt
+[exit 0]
+

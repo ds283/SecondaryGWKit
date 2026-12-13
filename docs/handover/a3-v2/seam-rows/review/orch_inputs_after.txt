@@ -1,0 +1,9 @@
+b311698f9ce296ab6ec35e208659eedbdb59d8cdf61d748360093e9e3d9ee6f5  var/datastores/handover-A3-v2-lambdacdm-shard0000.sqlite
+c5e341ce1937ea94accb1877d42abd27ba2dd1f524381c128ec5d205ecb41d0e  var/datastores/handover-A3-v2-lambdacdm-shard0001.sqlite
+175a67318801af909d0bf60f9d4506a6c0b9e76f8f01e8063b6cc56f3063a3c6  var/datastores/handover-A3-v2-lambdacdm-shard0002.sqlite
+76b83fb360e2449928654737e9d15a7ac187bc843ea30aacef2c7a7cd20c0cb1  var/datastores/handover-A3-v2-lambdacdm-shard0003.sqlite
+3201f6a588f8972319657dda3cf1188ac7225f508c8fc5b43605d7048f0bdef6  var/datastores/handover-A3-v2-lambdacdm.manifest.json
+1542e05c02571e10905e5cbead2619694a437d58b6113502b0ae1dc6a1b06522  var/datastores/handover-A3-v2-lambdacdm.sqlite
+5e608395e02671be979097c7f7d17c4ee3de67513f8a2a24cf64bcce9b1ac9f4  var/levin-phase-floor-08/factfinding/state/index/rows.jsonl
+ebe39a5e3ef59fe306a4c63d6ee675c525c672726f3562373ed79a61dc567d8a  var/levin-phase-floor-08/factfinding/state/index/header.json
+8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22  var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl

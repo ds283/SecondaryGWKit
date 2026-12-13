@@ -1,0 +1,21 @@
+### 2026-12-13T09:13:20Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/peek_metadata.py var/datastores/handover-A3-v2-lambdacdm-shard0000.sqlite
+columns: ['serial', 'version', 'timestamp', 'label', 'model_serial', 'k_wavenumber_exit_serial', 'q_wavenumber_exit_serial', 'r_wavenumber_exit_serial', 'atol_serial', 'rtol_serial', 'policy_serial', 'quad_policy_serial', 'source_serial', 'data_serial', 'Tq_numeric_serial', 'Tq_WKB_serial', 'Tr_numeric_serial', 'Tr_WKB_serial', 'z_response_serial', 'z_source_max_serial', 'b', 'total', 'total_abserr', 'total_converged', 'total_phase_limited', 'numeric_quad', 'WKB_Levin', 'analytic_rad', 'eta_source_max', 'eta_response', 'numeric_quad_compute_time', 'numeric_quad_compute_steps', 'numeric_quad_RHS_evaluations', 'numeric_quad_mean_RHS_time', 'numeric_quad_max_RHS_time', 'numeric_quad_min_RHS_time', 'WKB_Levin_num_regions', 'WKB_Levin_evaluations', 'WKB_Levin_simple_regions', 'WKB_Levin_SVD_errors', 'WKB_Levin_order_changes', 'WKB_Levin_chebyshev_min_order', 'WKB_Levin_max_depth', 'WKB_Levin_elapsed', 'WKB_phase_spline_chunks', 'compute_time', 'analytic_compute_time', 'metadata']
+serial 10553: 4 sub-intervals; metadata keys ['WKB_Levin', 'analytic', 'numeric_quad', 'partition']
+-- analytic: {"0pt5": {"quad": {}, "Levin": {"J1_data": {"elapsed": 0.004320124862715602, "regions": 1, "abserr": 1.9686181661971394e-24, "converged": true, "phase_limited": false}, "J2_data": {"elapsed": 0.007367084035649896, "regions": 1, "abserr": 1.2021987760078549e-23, "converged": true, "phase_limited": false}, "J3_data": {"elapsed": 0.003997750114649534, "regions": 1, "abserr": 4.127825127095675e-25, "converged": true, "phase_limited": false}, "J4_data": {"elapsed": 0.007483583176508546, "regions": 1, "abserr": 8.879266887873906e-24, "converged": true, "phase_limited": false}, "Y1_data": {"elapsed": 0.004096750169992447, "regions": 1, "abserr": 7.892143149065508e-25, "converged": true, "phase_limited": false}, "Y2_data": {"elapsed": 0.007375374902039766, "regions": 1, "abserr": 1.541997139943822
+-- numeric_quad: {"abserr": 1.248539432682807e-32, "subintervals": [{"z_max": 1.6391061605324044e+16, "z_min": 3121866590396156.0, "value": 8.762178059457694e-23, "abserr": 1.248539432682807e-32}]}
+-- WKB_Levin: {"abserr": 1.1207418980081887e-23, "converged": true, "phase_limited": false, "theta_deriv_supplied": true, "subintervals": [{"z_max": 3121866590396156.0, "z_min": 525287977695.91876, "regime": [true, false, false], "value": -1.0433084762721664e-17, "abserr": 3.4035721586654574e-24, "converged": true, "phase_limited": false, "groups": [{"label": "G", "value": -1.0433084762721664e-17, "abserr": 3.4035721586654574e-24, "converged": true, "phase_limited": false, "regions": 15, "simple_regions": 15, "evaluations": 29, "elapsed": 0.04067749995738268}]}, {"z_max": 525287977695.91876, "z_min": 167365465713.4842, "regime": [true, false, true], "value": -5.9953312600740424e-18, "abserr": 7.760798382864683e-24, "converged": true, "phase_limited": false, "groups": [{"label": "G+r", "value": -6.814772
+-- partition keys ['G_type', 'Levin_z_unused', 'breakpoints', 'crossover_z_q', 'crossover_z_r', 'max_clamp_gap_log1pz', 'min_subinterval_log_width', 'skipped', 'subintervals', 'z_response', 'z_source_max']
+   z_source_max: 1.6391061605324032e+16
+   z_response: 83789762641.20258
+   G_type: "mixed"
+   breakpoints: [{"factor": "G", "z": 3121866590396148.5, "inside_range": true}, {"factor": "Tq", "z": 167365465713.48438, "inside_range": true}, {"factor": "Tr", "z": 525287977695.91797, "inside_range": true}]
+   crossover_z_q: 167365465713.48438
+   crossover_z_r: 525287977695.91797
+   Levin_z_unused: 9198924704785.217
+   max_clamp_gap_log1pz: 0.034548022356260234
+   min_subinterval_log_width: 1e-07
+   skipped: []
+   subintervals[-1]: {"z_max": 167365465713.4842, "z_min": 83789762641.20245, "regime": [true, true, true], "method": "Levin", "clamp_gaps_log1pz": {"Tq": 0.0009085558005601513, "Tr": 0.0}}
+[exit 0]
+

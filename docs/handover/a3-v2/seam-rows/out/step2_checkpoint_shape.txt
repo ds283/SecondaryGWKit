@@ -1,0 +1,192 @@
+### 2026-12-13T09:12:27Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/peek_checkpoint.py var/runs/levin-phase-floor-08-census-20261202T184219/checkpoint.jsonl 4
+line 0: 7370 bytes; top keys ['data', 'git_dirty', 'git_head', 'recorded', 'script_sha256', 'unit']
+   unit: 'h-1e-7-2-32862'
+   recorded: '2026-12-02T18:43:19+00:00'
+   script_sha256: 'cb3920d7b612a9a5fa4b53f7ac48adc100295ec859769a298f5849405fcdec97'
+   git_head: '28ebaf0743e0555fb2c4512ce714884005a60eff'
+   git_dirty: False
+   data keys (58): ['GkPolicy', 'analytic_06h', 'budget_s', 'cache_built', 'calls', 'cc_floor_s', 'checked_06g_s', 'declared_06h_s', 'deep_lines', 'deep_lines_06e', 'dispatcher_counts', 'dispatcher_flags', 'error', 'instrument_07a', 'instrument_07b', 'instrument_07c', 'instrument_08', 'k_key', 'knots_08_s', 'modules', 'n_calls_total', 'names05', 'other_calls', 'pickle', 'pickle_length', 'pickle_offset', 'pickle_record_sha256', 'policy_warnings', 'qs_check', 'rebuild_checks_all_hold', 'rebuild_s', 'result', 'route_07a_post_unit', 'row', 'rows_sha256', 'rtol', 'scan', 'scan_07', 'scan_07_error', 'scan_07_s', 'scan_error', 'scan_s', 'scripts_sha256', 'serial', 'shard', 'status', 'stored', 'tree', 'tree_head', 'tree_status_short', 'unit', 'w2_capture_sha256', 'w3', 'wall_s', 'worker', 'worker_pid', 'worker_tree', 'x1_inputs']
+
+=== FIRST UNIT RECORD: line 0, unit h-1e-7-2-32862
+-- GkPolicy: {
+ "store_id": 163,
+ "type": "numeric",
+ "quality": "complete",
+ "crossover_z": null,
+ "Levin_z": null
+}
+-- analytic_06h: {'h': "dict(3 keys: ['abserr', 'converged', 'value'])", 'n_captured': '1', 'parent_counterfactual': "dict(3 keys: ['abserr', 'converged', 'value'])", 'seconds': '0.04636783292517066'}
+-- budget_s: 300.0
+-- cache_built: [
+ {
+  "kind": "producers_G",
+  "k_serial": 2
+ },
+ {
+  "kind": "Gk",
+  "k_serial": 2,
+  "z_response_serial": 12
+ },
+ {
+  "kind": "producers_T",
+  "mode_serial": 1
+ },
+ {
+  "kind": "producers_T",
+  "mode_serial": 2
+ },
+ {
+  "kind": "QuadSource",
+  "q_serial": 1,
+  "r_serial": 2
+ }
+]
+-- calls: list(len 0)
+-- cc_floor_s: 4.169996827840805e-07
+-- checked_06g_s: 2.50060111284256e-07
+-- declared_06h_s: 1.7499551177024841e-06
+-- deep_lines: {'n_calls': '0', 'n_errors': '0', 'n_not_reproducing': '0', 'seconds': '1.7080456018447876e-06', 'lines': 'list(len 0)'}
+-- deep_lines_06e: {'depth_threshold': '12', 'n_calls': '0', 'n_errors': '0', 'n_not_reproducing': '0', 'lines': 'list(len 0)'}
+-- dispatcher_counts: {'G': '0', 'T': '6', 'other': '0'}
+-- dispatcher_flags: {'T exact_remainder=True': '6'}
+-- error: None
+-- instrument_07a: True
+-- instrument_07b: True
+-- instrument_07c: True
+-- instrument_08: True
+-- k_key: '2:2'
+-- knots_08_s: 8.393544703722e-08
+-- modules: {'counts_by_root': "dict(5 keys: ['no file', 'own tree', 'python', 'scripts', 'venv'])", 'foreign': 'list(len 0)', 'n_own_tree': '102', 'files': 'dict(18 keys: [\'AdaptiveLevin.levin_quadrature\', "BesselPhaseGroup (QuadSourceIntegral\'s)", \'ComputeTargets\', \'ComputeTargets.GkSource\', \'ComputeTargets.GkSourcePolicyData\', \'ComputeTargets.GkWKBIntegration\', \'ComputeTargets.QuadSource\', \'ComputeTargets.QuadSourceIntegral\', \'ComputeTargets.TkSourceFunctions\', \'ComputeTargets.TkWKBIntegration\', \'ComputeTargets.primitive_phase\', \'LiouvilleGreen.bessel_phase\']...)', 'all_in_tree': 'True'}
+-- n_calls_total: 0
+-- names05: None
+-- other_calls: list(len 0)
+-- pickle: 'regions_1e-7-k2_2.pkl'
+-- pickle_length: 1666
+-- pickle_offset: 0
+-- pickle_record_sha256: '1c69f022038c72ff22b33cc0306c3cc1ff9d17580f7d7b3bad35b9ccf3174539'
+-- policy_warnings: {
+ "count": 0,
+ "first": []
+}
+-- qs_check: {
+ "stored_serial": 5,
+ "keyed_as_stored": true,
+ "n_stored": 559,
+ "n_recomputed": 562,
+ "n_common_differing_columns": 0,
+ "added_is_B1s": true,
+ "L0a_holds": true
+}
+-- rebuild_checks_all_hold: True
+-- rebuild_s: 54.2063971250318
+-- result: {
+ "total": {
+  "repr": "-3.206072677084478e-25",
+  "hex": "-0x1.8ce47fb3c8b65p-82"
+ },
+ "total_abserr": {
+  "repr": "3.559455704720802e-39",
+  "hex": "0x1.361283c474ce7p-128"
+ },
+ "total_converged": true,
+ "total_phase_limited": false,
+ "numeric_quad": {
+  "repr": "-3.206072677084478e-25",
+  "hex": "-0x1.8ce47fb3c8b65p-82"
+ },
+ "WKB_Levin": {
+  "repr": "0.0",
+  "hex": "0x0.0p+0"
+ },
+ "analytic_rad": {
+  "repr": "-3.206051005389453e-25",
+  "hex": "-0x1.8ce3cfe16f370p-82"
+ },
+ "compute_time": 0.023824875010177493,
+ "WKB_Levin_data": null
+}
+-- route_07a_post_unit: {'n_solves': '0', 'n_route_differs': '0', 'n_lu_differs': '0', 'n_partition': '0', 'changed': 'list(len 0)'}
+-- row: '2-32862'
+-- rows_sha256: 'aa523d283f1dae26a5127434557ea04ca8217f8c4de058a7d415d736f17f6417'
+-- rtol: '1e-7'
+-- scan: list(len 0)
+-- scan_07: list(len 0)
+-- scan_07_error: None
+-- scan_07_s: 4.917033948004246e-06
+-- scan_error: None
+-- scan_s: 3.7497375160455704e-07
+-- scripts_sha256: {
+ "worker.py": "a2e598e70faa7c6de03d812d86732928204d660743fa212338419aa52b01d730",
+ "dispatch.py": "14506766b415121f6a052f465efbb991afefc859b916c1b08a7b191547f5990b",
+ "harness.py": "17f66120b9b63f452a427532d74d28e2698769b2a1c60449a86e0c8abae76721",
+ "rebuild.py": "dd6aafca422ccc0106fa436308431a92fe5e5c904700b505b6c0130d3268d212",
+ "prov.py": "845a64282dfd5e378472f8f43531ca141070c27b11170b2a889f856cc7369c09",
+ "run_census.py": "cb3920d7b612a9a5fa4b53f7ac48adc100295ec859769a298f5849405fcdec97",
+ "launch.py": "d3d5c515bcea7e21be5d76f10bd63de0f69cd78d533cd9132504264055814b1e",
+ "rerun.py": "6efcfa1191e5fac0b80e0a563de3bc8a04e4cda91237eda538fc53008993fc8e",
+ "spscan.py": "ce3a96aba8e074262d5d83932d28b67d9df4c5cf010a5e0df288d2e64b247f0b",
+ "variant_loader.py": "c19b66f009e4b3a0f6184433d08d33de04d8152cb48ba1893a69e1cc55a77f4e",
+ "knots_add.py": "b4c346d626602471eea99d11b21ecec3f133f1568beeba7fb0a2025ba3606a04"
+}
+-- serial: 32862
+-- shard: 2
+-- status: 'done'
+-- stored: {
+ "total": {
+  "repr": "-3.206072677084478e-25",
+  "hex": "-0x1.8ce47fb3c8b65p-82"
+ },
+ "total_abserr": {
+  "repr": "3.559455704720802e-39",
+  "hex": "0x1.361283c474ce7p-128"
+ },
+ "total_converged": true,
+ "WKB_Levin": {
+  "repr": "0.0",
+  "hex": "0x0.0p+0"
+ },
+ "numeric_quad": {
+  "repr": "-3.206072677084478e-25",
+  "hex": "-0x1.8ce47fb3c8b65p-82"
+ },
+ "compute_time": 0.022973792161792517,
+ "WKB_Levin_data": {
+  "max_depth": null,
+  "num_regions": null
+ }
+}
+-- tree: 'h'
+-- tree_head: '2fe8c438e754b73642c482762c6b0c369f0c2a59'
+-- tree_status_short: ''
+-- unit: 'h-1e-7-2-32862'
+-- w2_capture_sha256: None
+-- w3: {'n_regions': '0', 'n_premise_fails': '0', 'n_own_floor_differs_from_stored': '0', 'n_errors': '0', 'min_ratio': 'None', 'seconds': '2.919696271419525e-07'}
+-- wall_s: 0.08322058303747326
+-- worker: '1e-7-k2_2'
+-- worker_pid: 30696
+-- worker_tree: 'h'
+-- x1_inputs: None
+line 1: 7202 bytes; top keys ['data', 'git_dirty', 'git_head', 'recorded', 'script_sha256', 'unit']
+   unit: 'h-1e-7-2-32860'
+   recorded: '2026-12-02T18:43:20+00:00'
+   script_sha256: 'cb3920d7b612a9a5fa4b53f7ac48adc100295ec859769a298f5849405fcdec97'
+   git_head: '28ebaf0743e0555fb2c4512ce714884005a60eff'
+   git_dirty: False
+   data keys (58): ['GkPolicy', 'analytic_06h', 'budget_s', 'cache_built', 'calls', 'cc_floor_s', 'checked_06g_s', 'declared_06h_s', 'deep_lines', 'deep_lines_06e', 'dispatcher_counts', 'dispatcher_flags', 'error', 'instrument_07a', 'instrument_07b', 'instrument_07c', 'instrument_08', 'k_key', 'knots_08_s', 'modules', 'n_calls_total', 'names05', 'other_calls', 'pickle', 'pickle_length', 'pickle_offset', 'pickle_record_sha256', 'policy_warnings', 'qs_check', 'rebuild_checks_all_hold', 'rebuild_s', 'result', 'route_07a_post_unit', 'row', 'rows_sha256', 'rtol', 'scan', 'scan_07', 'scan_07_error', 'scan_07_s', 'scan_error', 'scan_s', 'scripts_sha256', 'serial', 'shard', 'status', 'stored', 'tree', 'tree_head', 'tree_status_short', 'unit', 'w2_capture_sha256', 'w3', 'wall_s', 'worker', 'worker_pid', 'worker_tree', 'x1_inputs']
+line 2: 7393 bytes; top keys ['data', 'git_dirty', 'git_head', 'recorded', 'script_sha256', 'unit']
+   unit: 'h-1e-7-1-20254'
+   recorded: '2026-12-02T18:43:20+00:00'
+   script_sha256: 'cb3920d7b612a9a5fa4b53f7ac48adc100295ec859769a298f5849405fcdec97'
+   git_head: '28ebaf0743e0555fb2c4512ce714884005a60eff'
+   git_dirty: False
+   data keys (58): ['GkPolicy', 'analytic_06h', 'budget_s', 'cache_built', 'calls', 'cc_floor_s', 'checked_06g_s', 'declared_06h_s', 'deep_lines', 'deep_lines_06e', 'dispatcher_counts', 'dispatcher_flags', 'error', 'instrument_07a', 'instrument_07b', 'instrument_07c', 'instrument_08', 'k_key', 'knots_08_s', 'modules', 'n_calls_total', 'names05', 'other_calls', 'pickle', 'pickle_length', 'pickle_offset', 'pickle_record_sha256', 'policy_warnings', 'qs_check', 'rebuild_checks_all_hold', 'rebuild_s', 'result', 'route_07a_post_unit', 'row', 'rows_sha256', 'rtol', 'scan', 'scan_07', 'scan_07_error', 'scan_07_s', 'scan_error', 'scan_s', 'scripts_sha256', 'serial', 'shard', 'status', 'stored', 'tree', 'tree_head', 'tree_status_short', 'unit', 'w2_capture_sha256', 'w3', 'wall_s', 'worker', 'worker_pid', 'worker_tree', 'x1_inputs']
+line 3: 7389 bytes; top keys ['data', 'git_dirty', 'git_head', 'recorded', 'script_sha256', 'unit']
+   unit: 'h-1e-7-2-32814'
+   recorded: '2026-12-02T18:43:21+00:00'
+   script_sha256: 'cb3920d7b612a9a5fa4b53f7ac48adc100295ec859769a298f5849405fcdec97'
+   git_head: '28ebaf0743e0555fb2c4512ce714884005a60eff'
+   git_dirty: False
+   data keys (58): ['GkPolicy', 'analytic_06h', 'budget_s', 'cache_built', 'calls', 'cc_floor_s', 'checked_06g_s', 'declared_06h_s', 'deep_lines', 'deep_lines_06e', 'dispatcher_counts', 'dispatcher_flags', 'error', 'instrument_07a', 'instrument_07b', 'instrument_07c', 'instrument_08', 'k_key', 'knots_08_s', 'modules', 'n_calls_total', 'names05', 'other_calls', 'pickle', 'pickle_length', 'pickle_offset', 'pickle_record_sha256', 'policy_warnings', 'qs_check', 'rebuild_checks_all_hold', 'rebuild_s', 'result', 'route_07a_post_unit', 'row', 'rows_sha256', 'rtol', 'scan', 'scan_07', 'scan_07_error', 'scan_07_s', 'scan_error', 'scan_s', 'scripts_sha256', 'serial', 'shard', 'status', 'stored', 'tree', 'tree_head', 'tree_status_short', 'unit', 'w2_capture_sha256', 'w3', 'wall_s', 'worker', 'worker_pid', 'worker_tree', 'x1_inputs']
+[exit 0]
+

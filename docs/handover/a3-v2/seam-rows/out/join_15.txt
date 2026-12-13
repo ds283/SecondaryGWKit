@@ -1,0 +1,57 @@
+### 2026-12-13T09:15:53Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/join_15.py
+JOIN (handover prompt 15, step 3)
+script        /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/scripts/join_15.py
+script sha256 c60c63dec14a0a2f1f53fe7968d93cd4e9c7b427847b3a0c7463293f861a7258
+
+(a) A3 v2
+  shards: ['handover-A3-v2-lambdacdm-shard0000.sqlite', 'handover-A3-v2-lambdacdm-shard0001.sqlite', 'handover-A3-v2-lambdacdm-shard0002.sqlite', 'handover-A3-v2-lambdacdm-shard0003.sqlite']
+  [ok] A3 v2 rows at (1e-32, 1e-7): 9280
+  [ok] A3 v2 rows at another pair: 0
+  [ok] every partition and analytic block parses: []
+  rows whose partition holds a 'handover' key: 0
+
+(b) Part D's index rows.jsonl
+  [ok] rows.jsonl SHA-256: 5e608395e02671be979097c7f7d17c4ee3de67513f8a2a24cf64bcce9b1ac9f4
+  [ok] index lines: 18560
+  [ok] index lines at an rtol other than 1e-7, 1e-8: []
+  [ok] index units at rtol 1e-7: 9280
+  [ok] rtol 1e-7: every A3 v2 row has a unit, and every unit an A3 v2 row (one to one): missing [] extra []
+  [ok] rtol 1e-7: every unit is named h-1e-7-<row>
+  [ok] index units at rtol 1e-8: 9280
+  [ok] rtol 1e-8: every A3 v2 row has a unit, and every unit an A3 v2 row (one to one): missing [] extra []
+  [ok] rtol 1e-8: every unit is named h-1e-8-<row>
+  [ok] index: duplicate (rtol, row): []
+  [ok] index: every unit status 'done': []
+
+(c) the census checkpoint, streamed one line at a time
+  [ok] checkpoint SHA-256 (of the bytes streamed): 8817b441023af67303b99e2bddd43ddd44a857dea3372df6f3bccfc5324d5d22
+  lines 18560, bytes 3775913334; unit records 18560; other records {}
+  [ok] checkpoint: one record per unit: 0 duplicates, first []
+  [ok] checkpoint: 18,560 unit records: 18560
+  [ok] checkpoint: record key 'unit' equals data.unit
+  [ok] checkpoint: every unit's status 'done': Counter({'done': 18560})
+  [ok] checkpoint: every unit's tree_head is h's 2fe8c438, status clean: Counter({('2fe8c438e754b73642c482762c6b0c369f0c2a59', ''): 18560})
+  [ok] checkpoint: every unit's rebuild checks hold: Counter({True: 18560})
+  records holding a key named 'partition' or 'handover', anywhere: {(): 4430, ('partition',): 14130}
+
+(d) the join, and the stored rows bit for bit
+  [ok] rtol 1e-7: every A3 v2 row has its own checkpoint record (row and rtol agree): []
+  [ok] rtol 1e-7: stored total == A3 v2 total, bit for bit, all 9280: 0 differ, first []
+  [ok] rtol 1e-7: stored total_abserr == A3 v2's, bit for bit: 0 differ
+  [ok] rtol 1e-7: stored total_converged == A3 v2's: 0 differ
+  [ok] rtol 1e-7: index result == checkpoint result, bit for bit (7 fields): 0 differ, first []
+  rtol 1e-7: the census's analytic_rad differs from A3 v2's (bit pattern) on 6749 of 9280 rows; |census/A3 - 1|: min 1.110e-16, median 6.687e-09, max 1.996e-03; > 1e-12 on 5858, > 1e-9 on 4501, > 1e-6 on 672
+  [ok] rtol 1e-8: every A3 v2 row has its own checkpoint record (row and rtol agree): []
+  [ok] rtol 1e-8: stored total == A3 v2 total, bit for bit, all 9280: 0 differ, first []
+  [ok] rtol 1e-8: stored total_abserr == A3 v2's, bit for bit: 0 differ
+  [ok] rtol 1e-8: stored total_converged == A3 v2's: 0 differ
+  [ok] rtol 1e-8: index result == checkpoint result, bit for bit (7 fields): 0 differ, first []
+  rtol 1e-8: the census's analytic_rad differs from A3 v2's (bit pattern) on 7297 of 9280 rows; |census/A3 - 1|: min 1.110e-16, median 8.241e-09, max 6.808e-01; > 1e-12 on 5994, > 1e-9 on 4840, > 1e-6 on 977
+
+written /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-15/tmp/joined_15.jsonl: 9280 lines, 19524779 bytes, sha256 e05a9320d4716e6a58f5ff5e8b6df7b5b7769032b3c7009cd6557529be0fc1d4
+elapsed 47.8 s
+
+JOIN HOLDS; failed checks: []
+[exit 0]
+

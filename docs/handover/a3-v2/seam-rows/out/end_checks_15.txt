@@ -1,0 +1,41 @@
+### 2026-12-13T09:26:40Z on mps026298
+$ diff var/handover-15/state/protected_before.txt var/handover-15/state/protected_after.txt && echo "IDENTICAL: $(grep -c "^[0-9a-f]\{64\}" var/handover-15/state/protected_after.txt) files (sha256, size, mtime)"
+IDENTICAL: 160 files (sha256, size, mtime)
+[exit 0]
+
+### 2026-12-13T09:26:40Z on mps026298
+$ git rev-parse HEAD; git status --short; echo "(status lines: $(git status --short | wc -l | tr -d " "))"; git status --short --ignored var/handover-15 | head -3
+c9a59b066dfcdace110d51ffd343a1250e47617f
+(status lines: 0)
+!! var/
+[exit 0]
+
+### 2026-12-13T09:26:41Z on mps026298
+$ ./venv/bin/python -m runregistrykit list | tail -2
+
+145 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 145 finished; 0 with no host recorded.
+[exit 0]
+
+### 2026-12-13T09:26:41Z on mps026298
+$ ls var/datastores/ | grep -i a3-v2; ls var/levin-phase-floor-08/factfinding/state/index/; ls var/runs/levin-phase-floor-08-census-20261202T184219 | wc -l
+handover-A3-v2-lambdacdm-shard0000.sqlite
+handover-A3-v2-lambdacdm-shard0001.sqlite
+handover-A3-v2-lambdacdm-shard0002.sqlite
+handover-A3-v2-lambdacdm-shard0003.sqlite
+handover-A3-v2-lambdacdm.manifest.json
+handover-A3-v2-lambdacdm.sqlite
+calls.jsonl
+header.json
+leaves.json
+rows.jsonl
+150
+[exit 0]
+
+### 2026-12-13T09:31:21Z on mps026298
+$ diff var/handover-15/state/protected_before.txt var/handover-15/state/protected_final.txt && echo "IDENTICAL at the end: $(grep -c "^[0-9a-f]\{64\}" var/handover-15/state/protected_final.txt) files"; git rev-parse HEAD; echo "(status lines: $(git status --short | wc -l | tr -d " "))"; find var/handover-15 -name __pycache__; date -u +%Y-%m-%dT%H:%M:%SZ
+IDENTICAL at the end: 160 files
+c9a59b066dfcdace110d51ffd343a1250e47617f
+(status lines: 0)
+2026-12-13T09:31:22Z
+[exit 0]
+

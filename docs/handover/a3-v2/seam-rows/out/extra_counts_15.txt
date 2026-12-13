@@ -1,0 +1,14 @@
+### 2026-12-13T09:27:12Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/extra_counts_15.py
+rho>1 at A: 249 by decade [(5, 46), (6, 35), (7, 41), (8, 52), (9, 39), (10, 34), (11, 2)]
+rho>1 at A, the oracle's converged flag at A: {False: 224, True: 25}
+rho>1 at A: rho_H7 <= 0.1: 28 ; rho_H7 > 1: 217
+rho>1 at H7 (listed): 217 ; by the oracle's flag at H7: {False: 217} ; by class at H7: {'N': 178, 'U': 13, 'D': 26}
+rho>0.1 at H7: 308 ; by the oracle's flag at H7: {False: 307, True: 1} ; by decade: [(5, 56), (6, 50), (7, 51), (8, 55), (9, 51), (10, 42), (11, 3)]
+   rho_H7 > 0.1 with the oracle converged at H7: row 3-914 z 1.5949e+09 k 1.000e+05 q 1.000e+05 r 1.000e+05 rho_A 3.335e+00 rho_H7 3.581e-01 sigma_H7 1.528e-04 class A/H7 N/N |arad|/E 4.266e-04
+rho>0.1 at A: 823 ; by the oracle's flag at A: {False: 393, True: 430}
+N at H7 in the '*' decades: 636 ; with sigma_H7 > 0.0322 (the non-* tau): 229 ; > 0.1: 219 ; max sigma_H7: 1.1345047962598933
+N at H7 outside the '*' decades: max sigma_H7 0.028306948386641002
+listed rows N at H7 by which near-zero test holds:  {(False, True): 617, (True, True): 126, (True, False): 5} (keys: (|arad|<=E/10, sign change in window))
+[exit 0]
+

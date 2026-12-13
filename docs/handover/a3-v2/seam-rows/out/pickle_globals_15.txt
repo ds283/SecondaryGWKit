@@ -1,0 +1,9 @@
+### 2026-12-13T09:21:10Z on mps026298
+$ ./venv/bin/python -I var/handover-15/scripts/pickle_globals_15.py var/runs/levin-phase-floor-08-census-20261202T184219 regions_1e-7-k1_301.pkl 29631477 212250 4862efcf0ed9ef1de1769b889d21ea938e9552cdd7da60b22de9a59db7c00b56
+regions_1e-7-k1_301.pkl @ 29631477 +212250: sha256 4862efcf0ed9ef1de1769b889d21ea938e9552cdd7da60b22de9a59db7c00b56 == recorded
+globals named (module name: count):
+         1  numpy dtype
+         1  numpy._core.multiarray scalar
+         1  numpy._core.numeric _frombuffer
+[exit 0]
+
