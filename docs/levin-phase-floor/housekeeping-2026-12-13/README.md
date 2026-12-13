@@ -40,8 +40,21 @@ fingerprinting.
 - Every run directory and launch log.
 - The rest of `var/levin-phase-floor-09/`: `copy_records/`, `measurement/`, `orchestrator_check/`,
   `rehearsal/` and `review_c/`.
-- The rehearsal stores R29 to R33 (`levin-phase-floor-07-r29` to `-07d-r33`, 376 MB together),
-  which still have no sidecars.
+- The rehearsal stores R30 to R32 (`levin-phase-floor-07a-r30`, `-07b-r31`, `-07c-r32`), which
+  still have no sidecars. R29 and R33 were kept at first and retired later the same day; see
+  below.
 
 The `KEPT_ON_MAC_STUDIO.txt` lists of 08 and 09 are left as written. This note records where the
 stores they name went.
+
+## R29 and R33, retired later the same day
+
+On the user's further word, R29 and R33 were retired in the same way: a sidecar from
+`store create`, then `store fingerprint --write`, then `store retire`. The main checkout reads
+both stores. The two tombstone sidecars are under `sidecars/`. Each copy matches the SHA-256
+taken on the Mac Studio.
+
+| Store | Path on the Mac Studio | Fingerprint at retirement | Run naming it |
+|---|---|---|---|
+| R29 | `var/datastores/levin-phase-floor-07-r29*` | `1b332ffa…` (matched) | `levin-phase-floor-07-r29-guard-rule-a-20261108T123429` |
+| R33 | `var/datastores/levin-phase-floor-07d-r33*` | `1b332ffa…` (matched) | `levin-phase-floor-07d-r33-07d-20261125T024452` |
