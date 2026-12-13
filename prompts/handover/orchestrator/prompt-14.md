@@ -10,20 +10,24 @@ Read [`README.md`](README.md) in this directory first: it holds the rules that b
 **Model:** Opus, for both parts.
 
 It runs as [`prompt-13.md`](prompt-13.md) ran B2: on the laptop, in a worktree of its own, with one
-subagent continued across three stops. **§A**, Part A: the fixture, one commit; the agent stops and
+subagent continued across four stops. **§A**, Part A: the fixture, one commit; the agent stops and
 you review. **§B**, Part B's launch: checks, `terms.md`, a registered run, one check, stop. You end
-your turn. **§C**, Part B's records, after the run; you review and land.
+your turn; then the references' run (prompt §2.6) the same way. **§C**, Part B's records, after the run; you review and land.
 
 ## 0. The order, and why
 
-- **The main checkout carries another session's work.** At writing, `levin-phase-floor` 07's
-  changes to `AdaptiveLevin/levin_quadrature.py`, its test and `ComputeTargets/QuadSourceIntegral.py`
-  were **staged** there, with untracked records. The worktree is cut from the committed dispatch
-  SHA, so they are not in it. **Commit your own records by explicit path** (`git commit -- <paths>`),
-  never with a bare `git commit` there, which would take the staged files with it.
-- **The Levin driver has changed since B2** (`levin-phase-floor` 06b–06d). The prompt re-takes
-  everything at the dispatch SHA and treats B2's numbers as context. If 07 has landed by dispatch,
-  so much the better: record which driver ran.
+*Refreshed 2026-12-13 with the prompt (its §0.2). As first written, this section warned that
+`levin-phase-floor` 07's changes were staged in the main checkout. That campaign has closed and the
+checkout was clean at the refresh.*
+
+- **Commit your own records by explicit path** (`git commit -- <paths>`), never with a bare
+  `git commit`. Another session may be working in the main checkout: `handover` 15 runs at the
+  same time on the Mac Studio, and its bookkeeping commit lands on the laptop.
+- **The Levin driver has changed since B2** (`levin-phase-floor` 06b–09). The code at dispatch is
+  09's, whose values are 08's computation. The prompt re-takes everything at the dispatch SHA and
+  treats B2's and B2-AT-HEAD's numbers as context.
+- **15 shares two files with this prompt:** the board and `docs/OPEN_ISSUES.md`. Whichever lands
+  second resolves them by reading both sides, and re-counts the index.
 - **The Mac Studio is not used.**
 
 ---
@@ -34,9 +38,15 @@ your turn. **§C**, Part B's records, after the run; you review and land.
 
 Pass them on.
 - `docs/handover/b2/scripts/b2_cells.py` hashes `0a8ae0ebdf6ff072…`.
+- **B2's harness runs at the refresh's `HEAD`** (`0995cdc0`, code `5573c5e8`): checked by the
+  orchestrator on 2026-12-13 on one off-ladder cell, `together` at $x_{\rm resp} = 300$, in a
+  session scratchpad. E took 7.7 s of wall time and R 27.5 s. R's cell ended `converged: False`
+  at `phase_limited: True`. No ladder cell was run.
+- **B2-AT-HEAD's records** are under `docs/handover/b2-at-head/`: `cells/` (B2's `R` and `E` at
+  07c's code), `reference/` (`R|together|980`) and `reference-1e8/` (`R|together|1e8`).
 - B2's checkpoint is `var/runs/handover-13-residue-20261027T110832/checkpoint.jsonl` in the main
   checkout, read only.
-- The line references hold at the planning commit:
+- The line references hold at the planning commit and again at the refresh:
   - `test_tk_source_functions.py`: `closed_form_residual` `:179`, `Fixture` `:233`,
     `exact_functions` `:434`, `LG_functions` `:483`, `test_omega_matches_phase_derivative`
     `:951`, `test_LG_truncation_error_of_the_exact_envelope` `:976`;
@@ -89,19 +99,24 @@ the baselines, and §0 and §A.0 of this note. It does not read `orchestrator/`.
 ## B. Part B's launch
 
 Continue the same agent: Part A passed; now prompt §2.1–§2.5. Remind it that **no ladder cell
-runs before `state/terms.md` exists**. When it reports the launch, confirm from the registry
-alone that the run `handover-14-residue-lg-*` is `running` with its pid alive and its heartbeat
-fresh, and that `terms.md` is older than the manifest. **End your turn.** Tell the user the run
-id and the estimate, and resume when they say so.
+runs before `state/terms.md` exists**, and that B2's `R` at `together` 980 and $10^8$ (prompt
+§2.4) are controls, run with B2's unchanged harness, not ladder cells. When it reports the launch,
+confirm from the registry alone that the run `handover-14-residue-lg-*` is `running` with its pid
+alive and its heartbeat fresh, and that `terms.md` is older than the manifest. **End your turn.**
+Tell the user the run id and the estimate, and resume when they say so.
+
+When the run is `done`, continue the agent for prompt §2.6, the references: a registered run of its
+own (`handover-14-refs-lg-*`), projected first, launched detached. Confirm it from the registry in
+one check, end your turn, and resume when the user says so.
 
 ---
 
 ## C. Part B's records
 
-When the user resumes you and the run is `done`, continue the agent for prompt §2.6 and §5's
+When the user resumes you and both runs are `done`, continue the agent for prompt §2.7 and §5's
 records commit. Then review.
 
-### C.1 The review — eight checks
+### C.1 The review — nine checks
 
 1. **Scope:** `docs/handover/b2a/`, `docs/handover/SEAM-RESIDUE.md` (§8 added; §0–§7 unchanged,
    by `git diff`), the log, the three boards, `docs/OPEN_ISSUES.md`. No `.py` outside
@@ -115,11 +130,14 @@ records commit. Then review.
 6. **The arithmetic:** $D$, $A_i$, $B_i$ and both interactions recomputed from the checkpoint at
    `together` 980 and one top rung; compared with §8's tables. Every exception to $A_i = B_i$ is
    reported in §8.
-7. **The issue movement matches the evidence.** `[13-…]` is closed only if acceptance item 6
-   holds. The real-row question is settled by test (a)'s bound, as prompt §3 says.
+7. **The issue movement matches the evidence.** `[13-…]` is closed only if acceptance items
+   6 and 7 hold. The real-row question is settled by test (a)'s bound, as prompt §3 says.
 8. **The records:** the log is complete; the narrowings are on their own boards, dated; the
    index count is right by counting. If the copied scripts are not `black`-clean, ask the user
    before listing `docs/handover/b2a/scripts/` in `CLAUDE.md`.
+9. **The references** (prompt §2.6): the four readings of each call are present; re-score one
+   call yourself from the readings by B2-AT-HEAD §7.2's rule, and check its verdict in §8. A
+   dishonest call means `[13-…]` is narrowed, not closed.
 
 ### C.2 Landing
 
