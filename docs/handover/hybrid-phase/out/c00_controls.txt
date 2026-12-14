@@ -1,0 +1,29 @@
+# c00_controls.txt
+# script c00_controls.py sha256 914b01497efd0523b81179a189a83ca7595dbdafd070a3e141b8f221f55c76c9
+# imports hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# imports from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# imports from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# imports from_17/a1_start_depth.py sha256 a7fcd7cfe5a118a3640536e9a15dc0997bb2fe2bcd3b2ec564af72ec5e76ce2d
+# imports from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# imports from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# imports from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# imports from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+C1 (K, copy of s03_K.py --sector T --w 2/9 --xs 1e3): 8 lines printed, 8 committed lines in exact-phase/out/s03_K.txt; identical: True (0 differing) [wall 26.4 s]
+    T w=2/9 start=Lz x_s=1000 tol=1e-10: status=ok delta_s=5.500e-08 admixture=5.500e-08 (n=587) steps=11417 cycles=158.8 steps/cycle=7.1881e+01 exact@handover=False worst/band=7.32e+03 <1e-7=False floor=never within tolerance
+        x=400: w +5.476e-08 M -9.321e-07 E -2.536e-09 | x=100: w -5.431e-08 M +3.916e-07 E +4.336e-09 | x=19: w +3.398e-09 M +4.715e-07 E +2.747e-08 | x=10: w +4.731e-08 M +1.250e-07 E +1.405e-08 | x=5: w -3.623e-08 M -8.717e-08 E -2.066e-08 | x=2: w -5.447e-08 M +4.473e-09 E +3.791e-09
+    T w=2/9 start=Lz x_s=1000 tol=1e-11: status=ok delta_s=5.500e-08 admixture=5.500e-08 (n=594) steps=18797 cycles=158.8 steps/cycle=1.1834e+02 exact@handover=False worst/band=7.32e+04 <1e-7=False floor=never within tolerance
+        x=400: w +5.476e-08 M -9.321e-07 E -2.536e-09 | x=100: w -5.432e-08 M +3.917e-07 E +4.337e-09 | x=19: w +3.397e-09 M +4.716e-07 E +2.747e-08 | x=10: w +4.731e-08 M +1.250e-07 E +1.405e-08 | x=5: w -3.624e-08 M -8.718e-08 E -2.066e-08 | x=2: w -5.448e-08 M +4.473e-09 E +3.791e-09
+    T w=2/9 start=Lx x_s=1000 tol=1e-10: status=ok delta_s=1.980e-12 admixture=2.414e-13 (n=295) steps=482 cycles=158.8 steps/cycle=3.0346e+00 exact@handover=True worst/band=0.068 <1e-7=True floor=none above x = 1
+        x=400: w -1.122e-14 M -4.590e-12 E -1.497e-14 | x=100: w +8.617e-14 M -1.295e-11 E -1.465e-13 | x=19: w -9.709e-13 M +6.917e-12 E +3.979e-13 | x=10: w -6.941e-13 M +1.016e-11 E +1.133e-12 | x=5: w +1.381e-12 M -2.094e-12 E -5.024e-13 | x=2: w -5.381e-13 M -1.050e-12 E -8.623e-13
+    T w=2/9 start=Lx x_s=1000 tol=1e-11: status=ok delta_s=1.980e-12 admixture=1.349e-12 (n=539) steps=1959 cycles=158.8 steps/cycle=1.2334e+01 exact@handover=False worst/band=1.28 <1e-7=True floor=707.946
+        x=400: w -9.523e-13 M +7.779e-11 E +2.119e-13 | x=100: w -6.876e-15 M +1.518e-12 E +1.466e-14 | x=19: w -2.681e-14 M +5.019e-13 E +2.684e-14 | x=10: w -6.642e-14 M -3.371e-13 E -4.027e-14 | x=5: w +4.009e-14 M +3.453e-13 E +7.938e-14 | x=2: w +1.183e-13 M +2.955e-14 E +2.309e-14
+C2 (K_c from e5, copy of a1_start_depth.run_cell/cell_line, QCD k=1.1255e+08 T): 6 lines, 6 committed lines in collocation-domain/out/a1_start_depth.txt; identical: True (0 differing) [wall 3.0 s]
+    QCD k=1.1255e+08 T start=e5: z_top=4.030512e+11 x_top=86.1229 segments 3 top-segment span 5386.06 (x_bp 2779.1511)
+        24:1e-10: intervals 11 (12 attempts) failed 0; max cond accepted 5.8e+00 (top segment 5.8e+00); R(start->bp) -1.191872214568104e-02 R(start->0.1) -1.228295683816529e-02
+        24:1e-11: intervals 11 (12 attempts) failed 0; max cond accepted 5.8e+00 (top segment 5.8e+00); R(start->bp) -1.191872214568104e-02 R(start->0.1) -1.228295683816530e-02
+        32:1e-10: intervals 10 (10 attempts) failed 0; max cond accepted 2.0e+01 (top segment 2.0e+01); R(start->bp) -1.191872215057404e-02 R(start->0.1) -1.228295684321693e-02
+        32:1e-11: intervals 11 (12 attempts) failed 0; max cond accepted 2.0e+01 (top segment 2.0e+01); R(start->bp) -1.191872215057404e-02 R(start->0.1) -1.228295684321694e-02
+        selfconv over 4 solved settings: |dR| at z=0.1 5.05e-12 (24:1e-10 vs 32:1e-11), at the first break point 4.89e-12
+both controls hold: True

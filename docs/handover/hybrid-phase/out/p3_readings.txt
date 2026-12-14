@@ -1,0 +1,101 @@
+# p3_readings.txt
+# script p3_readings.py sha256 935579be35fca8bc906477b1ebf8350b26cd05b98c57a154710e27009959fc03
+# imports hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+Part 1 record: p1_standins.json script sha256 614f871aac27c6e060df563e178c1114763fe74bd48a24145981405ed8e45673
+Reading 1 (Part 1, x_j = x(e5), degree 24, every w and sector): holds; worst ratio to B 1.950e-02
+Reading 2 (Part 1 part, x_j = x(e5), degree 24): holds in 32 cells; worst admixture/max(delta_j,B) 4.633e-04
+Reading 7 (Part 1 part): 160 pairs, 0 over 100x, 0 capped; steps ratio 1e-11/1e-10 from 1 to 4.5
+Part 2 record: p2_hybrid_shard0of8.json (script sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee; file sha256 d30eb8309c1a18cef113a306ab2ec44ebeed632a498cad4e9fb05aa7b709e4cc)
+Part 2 record: p2_hybrid_shard1of8.json (script sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee; file sha256 7d10ccc828b9c1291e0f1d33c2beb0a7bd1bf71235d8487593d699810b7c2d3f)
+Part 2 record: p2_hybrid_shard2of8.json (script sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee; file sha256 050e94ee300cd9bb4bf92c8aae695eabb628f6f62625f19dd554d4093baebd68)
+Part 2 record: p2_hybrid_shard3of8.json (script sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee; file sha256 e97916dfcbae856674fc719b80ff7d9eb7e8fbc1a08bf6d0da967d99b5988813)
+Part 2 record: p2_hybrid_shard4of8.json (script sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee; file sha256 db94cfb5a07ab2343f05ec64b7c0e187eae9b5fd97b884b2d02a1decb9eb154c)
+Part 2 record: p2_hybrid_shard5of8.json (script sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee; file sha256 be5f17d88e0c5ce61903e4741b43b66684097c4d3d18bd035695e803142785ac)
+Part 2 record: p2_hybrid_shard6of8.json (script sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee; file sha256 ba6014074311664512f6af9d668e4a2923318f08878a306d560eeeacbead9b11)
+Part 2 record: p2_hybrid_shard7of8.json (script sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee; file sha256 1ae8f5c948735593f64cbe164cdaaec13ef115f7a7b5819d6698a69ed4febc88)
+Part 2 cells: 600
+junctions n=4 LambdaCDM T: 50 k; moved at 150 rad: 0; at 100 rad: 0; K crosses a break point: 0
+junctions n=4 LambdaCDM G: 50 k; moved at 150 rad: 0; at 100 rad: 0; K crosses a break point: 0
+junctions n=4 QCD T: 50 k; moved at 150 rad: 15; at 100 rad: 12; K crosses a break point: 39
+junctions n=4 QCD G: 50 k; moved at 150 rad: 10; at 100 rad: 7; K crosses a break point: 34
+junctions n=5 LambdaCDM T: 50 k; moved at 150 rad: 0; at 100 rad: 0; K crosses a break point: 0
+junctions n=5 LambdaCDM G: 50 k; moved at 150 rad: 0; at 100 rad: 0; K crosses a break point: 0
+junctions n=5 QCD T: 50 k; moved at 150 rad: 6; at 100 rad: 5; K crosses a break point: 42
+junctions n=5 QCD G: 50 k; moved at 150 rad: 5; at 100 rad: 4; K crosses a break point: 41
+junctions n=6 LambdaCDM T: 50 k; moved at 150 rad: 0; at 100 rad: 0; K crosses a break point: 0
+junctions n=6 LambdaCDM G: 50 k; moved at 150 rad: 0; at 100 rad: 0; K crosses a break point: 0
+junctions n=6 QCD T: 50 k; moved at 150 rad: 2; at 100 rad: 2; K crosses a break point: 46
+junctions n=6 QCD G: 50 k; moved at 150 rad: 1; at 100 rad: 1; K crosses a break point: 45
+Reading 3 n=4 LambdaCDM T: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 8.79e+01
+Reading 3 n=4 LambdaCDM G: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 2.44e+01
+Reading 3 n=4 QCD T: solved at all 8 settings 50/50; stricter test holds at all 8 49/50; largest accepted cond 1.19e+04
+Reading 3 n=4 QCD G: solved at all 8 settings 50/50; stricter test holds at all 8 49/50; largest accepted cond 5.31e+05
+Reading 3 n=5 LambdaCDM T: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 7.56e+00
+Reading 3 n=5 LambdaCDM G: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 2.94e+00
+Reading 3 n=5 QCD T: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 2.36e+02
+Reading 3 n=5 QCD G: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 1.07e+02
+Reading 3 n=6 LambdaCDM T: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 1.46e+00
+Reading 3 n=6 LambdaCDM G: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 1.18e+00
+Reading 3 n=6 QCD T: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 1.00e+02
+Reading 3 n=6 QCD G: solved at all 8 settings 50/50; stricter test holds at all 8 50/50; largest accepted cond 1.17e+02
+Reading 4 n=5 LambdaCDM T: R(stop)-R(0.1) within 1e-9 rad over the 8 settings at 50 of 50 k solved at all 8 (0 not solved at all 8); worst 1.29e-12 at k=2.2298e+06
+Reading 4 n=5 LambdaCDM G: R(stop)-R(0.1) within 1e-9 rad over the 8 settings at 50 of 50 k solved at all 8 (0 not solved at all 8); worst 5.50e-14 at k=1.0000e+05
+Reading 4 n=5 QCD T: R(stop)-R(0.1) within 1e-9 rad over the 8 settings at 50 of 50 k solved at all 8 (0 not solved at all 8); worst 8.48e-11 at k=2.5478e+08
+Reading 4 n=5 QCD G: R(stop)-R(0.1) within 1e-9 rad over the 8 settings at 50 of 50 k solved at all 8 (0 not solved at all 8); worst 4.42e-11 at k=3.0000e+08
+across n LambdaCDM T: 50 k solved at n=4,5,6; worst alpha 7.19e-14, worst R(stop)-R(0.1) 3.67e-14 rad (k=1.000000e+05)
+across n LambdaCDM G: 50 k solved at n=4,5,6; worst alpha 1.48e-15, worst R(stop)-R(0.1) 3.74e-14 rad (k=2.263645e+05)
+across n QCD T: 50 k solved at n=4,5,6; worst alpha 2.47e-05, worst R(stop)-R(0.1) 2.08e-04 rad (k=3.000000e+08)
+across n QCD G: 50 k solved at n=4,5,6; worst alpha 2.90e-05, worst R(stop)-R(0.1) 1.40e-05 rad (k=2.547766e+08)
+Reading 5 n=5 LambdaCDM T: 50 cells eligible of 50; R within 1e-9 at 50, alpha within 1e-10 at 50; worst R 6.13e-14 (k=1.8937e+06), worst alpha 8.77e-14
+Reading 5 n=5 LambdaCDM G: 50 cells eligible of 50; R within 1e-9 at 50, alpha within 1e-10 at 50; worst R 3.09e-14 (k=1.6326e+05), worst alpha 8.88e-16
+Reading 5 n=5 QCD T: 25 cells eligible of 50; R within 1e-9 at 19, alpha within 1e-10 at 15; worst R 3.15e-07 (k=2.2298e+06), worst alpha 2.36e-07
+Reading 5 n=5 QCD G: 34 cells eligible of 50; R within 1e-9 at 31, alpha within 1e-10 at 31; worst R 2.05e-05 (k=1.8375e+08), worst alpha 4.02e-05
+L_x check LambdaCDM T: 150 cells; worst alpha vs L_x at x >= 1e3 1.50e-12; worst R vs L_x from x=1e4 5.00e-13 rad
+L_x check LambdaCDM G: 150 cells; worst alpha vs L_x at x >= 1e3 2.22e-16; worst R vs L_x from x=1e4 4.59e-17 rad
+Reading 6 n=4 LambdaCDM T: within 10x the numerical solution's own error at 50/50 (with variant c where run: 50/50); worst hybrid/own 1.03 at k=4.2867e+06; production's present representation worst 1.41e-04
+Reading 6 n=4 LambdaCDM G: within 10x the numerical solution's own error at 50/50 (with variant c where run: 50/50); worst hybrid/own 1.02 at k=3.6957e+05; production's present representation worst 2.59e-07
+Reading 6 n=4 QCD T: within 10x the numerical solution's own error at 37/50 (with variant c where run: 37/50); worst hybrid/own 1.37e+04 at k=1.3253e+08; production's present representation worst 4.96e-03
+Reading 6 n=4 QCD G: within 10x the numerical solution's own error at 36/50 (with variant c where run: 36/50); worst hybrid/own 828 at k=4.2226e+07; production's present representation worst 1.69e-03
+Reading 6 n=5 LambdaCDM T: within 10x the numerical solution's own error at 50/50 (with variant c where run: 50/50); worst hybrid/own 1.03 at k=4.2867e+06; production's present representation worst 1.41e-04
+Reading 6 n=5 LambdaCDM G: within 10x the numerical solution's own error at 50/50 (with variant c where run: 50/50); worst hybrid/own 1.02 at k=3.6957e+05; production's present representation worst 2.59e-07
+Reading 6 n=5 QCD T: within 10x the numerical solution's own error at 37/50 (with variant c where run: 37/50); worst hybrid/own 1.37e+04 at k=1.3253e+08; production's present representation worst 4.96e-03
+Reading 6 n=5 QCD G: within 10x the numerical solution's own error at 36/50 (with variant c where run: 36/50); worst hybrid/own 828 at k=4.2226e+07; production's present representation worst 1.69e-03
+Reading 6 n=6 LambdaCDM T: within 10x the numerical solution's own error at 50/50 (with variant c where run: 50/50); worst hybrid/own 1.03 at k=4.2867e+06; production's present representation worst 1.41e-04
+Reading 6 n=6 LambdaCDM G: within 10x the numerical solution's own error at 50/50 (with variant c where run: 50/50); worst hybrid/own 1.02 at k=3.6957e+05; production's present representation worst 2.59e-07
+Reading 6 n=6 QCD T: within 10x the numerical solution's own error at 37/50 (with variant c where run: 37/50); worst hybrid/own 1.37e+04 at k=1.3253e+08; production's present representation worst 4.96e-03
+Reading 6 n=6 QCD G: within 10x the numerical solution's own error at 36/50 (with variant c where run: 36/50); worst hybrid/own 828 at k=4.2226e+07; production's present representation worst 1.69e-03
+Reading 2 n=5 LambdaCDM T: admixture <= max(delta_j, B) in 400 of 400 (cell, setting) pairs; self-fit rms above its amplitude in 272; worst ratio 0.000824 at k=1.3658e+06 24:1e-10:1e-10
+    beside it (log addendum 1): windows of >= 2 cycles, self-fit within in 400 of 400; fit against the clean K_c within in 400 of 400, worst ratio 0.000644 at k=3.0917e+06 32:1e-10:1e-10
+Reading 2 n=5 LambdaCDM G: admixture <= max(delta_j, B) in 400 of 400 (cell, setting) pairs; self-fit rms above its amplitude in 370; worst ratio 4.12e-06 at k=1.0000e+05 24:1e-11:1e-11
+    beside it (log addendum 1): windows of >= 2 cycles, self-fit within in 400 of 400; fit against the clean K_c within in 400 of 400, worst ratio 3.73e-06 at k=1.0000e+05 24:1e-11:1e-11
+Reading 2 n=5 QCD T: admixture <= max(delta_j, B) in 304 of 400 (cell, setting) pairs; self-fit rms above its amplitude in 222; worst ratio 8.68e+07 at k=2.1637e+08 32:1e-11:1e-11
+    beside it (log addendum 1): windows of >= 2 cycles, self-fit within in 304 of 384; fit against the clean K_c within in 320 of 376, worst ratio 1.43e+06 at k=2.5478e+08 24:1e-11:1e-11
+Reading 2 n=5 QCD G: admixture <= max(delta_j, B) in 364 of 400 (cell, setting) pairs; self-fit rms above its amplitude in 76; worst ratio 2.91e+05 at k=2.5478e+08 24:1e-11:1e-11
+    beside it (log addendum 1): windows of >= 2 cycles, self-fit within in 364 of 392; fit against the clean K_c within in 380 of 400, worst ratio 2.91e+05 at k=2.5478e+08 24:1e-11:1e-11
+Reading 7 LambdaCDM T: 650 pairs, 0 over 100x, 0 runs capped; steps ratio 1e-11/1e-10 1.39..1.73; steps per cycle 6.33..48.5 (median 19.2)
+Reading 7 LambdaCDM G: 650 pairs, 0 over 100x, 0 runs capped; steps ratio 1e-11/1e-10 0.2..25; steps per cycle 0.0476..7.66 (median 0.799)
+Reading 7 QCD T: 777 pairs, 0 over 100x, 0 runs capped; steps ratio 1e-11/1e-10 1.56..1.95; steps per cycle 8.66..662 (median 49.3)
+Reading 7 QCD G: 770 pairs, 0 over 100x, 0 runs capped; steps ratio 1e-11/1e-10 1.65..3.44; steps per cycle 3.13..537 (median 19)
+prompt 17's repair sizes from collocation-domain/out/p2_backgrounds.json sha256 dce2a55c58d5398cd12b6b66d82e294923c4e6f7ae692cd0e8a7a55565d6821e
+Reading 8 n=5 LambdaCDM T tol 1e-10: material 50, below TLG 0, negligible 0 (sizes 1.34e-04..1.34e-04); prompt 17 50/0/0 of 50 with a size, largest 1.34e-04
+Reading 8 n=5 LambdaCDM T tol 1e-11: material 50, below TLG 0, negligible 0 (sizes 1.34e-04..1.34e-04); prompt 17 50/0/0 of 50 with a size, largest 1.34e-04
+Reading 8 n=5 LambdaCDM G tol 1e-10: material 0, below TLG 2, negligible 48 (sizes 4.37e-12..1.31e-08); prompt 17 0/2/48 of 50 with a size, largest 1.31e-08
+Reading 8 n=5 LambdaCDM G tol 1e-11: material 0, below TLG 2, negligible 48 (sizes 4.37e-12..1.31e-08); prompt 17 0/2/48 of 50 with a size, largest 1.31e-08
+Reading 8 n=5 QCD T tol 1e-10: material 50, below TLG 0, negligible 0 (sizes 2.70e-05..1.01e-02); prompt 17 43/0/0 of 43 with a size, largest 3.05e-03
+Reading 8 n=5 QCD T tol 1e-11: material 50, below TLG 0, negligible 0 (sizes 2.70e-05..1.01e-02); prompt 17 40/0/0 of 40 with a size, largest 1.92e-03
+Reading 8 n=5 QCD G tol 1e-10: material 50, below TLG 0, negligible 0 (sizes 2.03e-06..4.19e-03); prompt 17 48/0/0 of 48 with a size, largest 1.35e-03
+Reading 8 n=5 QCD G tol 1e-11: material 50, below TLG 0, negligible 0 (sizes 2.03e-06..4.19e-03); prompt 17 47/0/0 of 47 with a size, largest 1.10e-03
+cost LambdaCDM T n=4: hybrid/clean K_c wall median 14.2 (max 16.3), hybrid/residual wall median 0.982 (max 1.35); Q ratios 8.39, 0.448
+cost LambdaCDM T n=5: hybrid/clean K_c wall median 22.5 (max 135), hybrid/residual wall median 1.67 (max 8.67); Q ratios 12, 0.642
+cost LambdaCDM T n=6: hybrid/clean K_c wall median 28.3 (max 56.5), hybrid/residual wall median 1.95 (max 3.97); Q ratios 15.2, 0.822
+cost LambdaCDM G n=4: hybrid/clean K_c wall median 2.33 (max 4.68), hybrid/residual wall median 0.106 (max 0.202); Q ratios 1.64, 0.0767
+cost LambdaCDM G n=5: hybrid/clean K_c wall median 2.94 (max 7.54), hybrid/residual wall median 0.134 (max 0.3); Q ratios 1.88, 0.086
+cost LambdaCDM G n=6: hybrid/clean K_c wall median 3.26 (max 15.1), hybrid/residual wall median 0.147 (max 0.53); Q ratios 2.1, 0.0986
+cost QCD T n=4: hybrid/clean K_c wall median 22.3 (max 172), hybrid/residual wall median 1.4 (max 12.4); Q ratios 10.3, 0.787
+cost QCD T n=5: hybrid/clean K_c wall median 38 (max 163), hybrid/residual wall median 2.05 (max 10.3); Q ratios 17.3, 1.22
+cost QCD T n=6: hybrid/clean K_c wall median 66.6 (max 276), hybrid/residual wall median 3.54 (max 13.1); Q ratios 30.7, 1.96
+cost QCD G n=4: hybrid/clean K_c wall median 11.2 (max 157), hybrid/residual wall median 0.51 (max 8.92); Q ratios 6.85, 0.376
+cost QCD G n=5: hybrid/clean K_c wall median 25 (max 234), hybrid/residual wall median 1.25 (max 11.7); Q ratios 13.9, 0.793
+cost QCD G n=6: hybrid/clean K_c wall median 44 (max 241), hybrid/residual wall median 2.12 (max 12.2); Q ratios 24.4, 1.4
