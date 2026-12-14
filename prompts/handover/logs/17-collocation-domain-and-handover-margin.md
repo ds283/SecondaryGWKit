@@ -244,3 +244,28 @@ The orchestrator opens and narrows them on the board.
   - `[14-…]` and `[16-…]` narrowed, and the new issue opened;
   - `docs/OPEN_ISSUES.md`.
 - **Prompt 14's worktree** was not read, modified or touched.
+
+## Addendum 1 (2026-12-14, the orchestrator, after the review): the start depth
+
+- **Why.** After the records commit the user asked what happens on QCD in plain terms. The orchestrator traced the
+  failures with two scratch probes (degree 24, starts $e^3$–$e^6$, not kept as records). Every failure and every
+  disagreement between settings arose in the top segment, and fewer arose at deeper starts. The user asked for the
+  start-depth test to be recorded, and extended to $e^7$.
+- **What was added.**
+  - `docs/handover/collocation-domain/scripts/a1_start_depth.py`, SHA-256 `a7fcd7cfe5a118a3640536e9a15dc0997bb2fe2bcd3b2ec564af72ec5e76ce2d`, black-clean. It reuses
+    `p2_backgrounds.segments_for` and `kc_solver.solve_segments` unchanged, at starts $e^3$–$e^7$, both models, all
+    50 $k$, both sectors, degrees and tolerances.
+  - `out/a1_start_depth.txt`, `out/a1_start_depth.json` and `out/a1_tables.md`, each naming that SHA-256. 68 s of wall
+    time.
+  - [`COLLOCATION-DOMAIN.md`](../../../docs/handover/COLLOCATION-DOMAIN.md) §10.
+- **Deviations.**
+  1. **IMPLEMENTATION CHOICE — run by the orchestrator after the review, not by the prompt's subagent.** No existing
+     record changed; §10 is additive.
+  2. **IMPLEMENTATION CHOICE — not fixed in advance.** `terms.md` does not cover it, and the scratch probes came
+     first. Its readings are counts and maxima, stated as such.
+  3. **IMPLEMENTATION CHOICE — $R$ is anchored at the start,** not at $T$'s stop as Part 2 did. Every setting of a
+     cell shares the start, so the comparison between settings does not need the stop.
+- **What it found.** Failures fall from 18/50 ($T$) and 10/50 ($G$) at $e^3$ to 1/50 and 1/50 at $e^7$, and never
+  vanish. Accepted solves can disagree by up to $3.5\times10^{-4}$ rad where the condition number reaches
+  $10^{8}$–$10^{10}$. With a 100-rad top-segment threshold at $e^5$, 5 ($T$) and 4 ($G$) $k$ are set aside, and every
+  other cell solves at all four settings to $1.7\times10^{-11}$ rad.

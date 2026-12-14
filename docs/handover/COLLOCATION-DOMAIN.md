@@ -625,3 +625,151 @@ PYTHONPATH=. ./venv/bin/python docs/handover/collocation-domain/scripts/p2_backg
   equals a line of `out/p2_backgrounds.txt`.
   - It also prints LambdaCDM's own banner, 7 lines beginning `@@` or `|`. Production's constructor prints these, and
     they are not part of the record.
+
+## 10. Addendum 1 (2026-12-14, after the review): the start depth
+
+**Why.** On QCD every failure, and every disagreement between settings, arose near the start of the solve: in the
+**top segment**, the piece from the start down to the first break point below it. The orchestrator's scratch probes
+(degree 24, $e^3$–$e^6$) suggested that starting deeper helps. On the user's request this addendum records that
+measurement, from $e^3$ to $e^7$. **It was not fixed in advance:** the probes came first, and are why it was asked.
+
+**What ran.** [`a1_start_depth.py`](collocation-domain/scripts/a1_start_depth.py) starts the solve at
+$z_{en}$, where $k/(aH) = e^n$, for $n = 3, \dots, 7$. Everything else is Part 2's, through
+`p2_backgrounds.segments_for` and `kc_solver.solve_segments`:
+- both models, production's 50 $k$, both sectors;
+- degrees 24 and 32, tolerances 1e-10 and 1e-11;
+- the same partition (split at the break points, one interval per decade of $x$, halved to at most 6 levels) and the
+  same acceptance test.
+
+$R$ is anchored at the start, which every setting of a cell shares. Outputs:
+[`out/a1_start_depth.txt`](collocation-domain/out/a1_start_depth.txt) (per cell),
+[`out/a1_start_depth.json`](collocation-domain/out/a1_start_depth.json) and
+[`out/a1_tables.md`](collocation-domain/out/a1_tables.md), whose tables are copied below. It takes 68 s.
+
+### 10.1 Failures and self-convergence, by start
+
+A cell is (model, $k$, sector, start), solved at four settings. It *fails* at a setting if any interval is not
+accepted. Self-convergence is the largest $|\Delta R|$ at $z = 0.1$ between settings that solved.
+
+| model | sector | start | $k$ failing at 24:1e-10 | at 24:1e-11 | at any setting | failures outside the top segment | cells with an accepted interval of cond $> 10^6$ | worst accepted cond | worst self-convergence at $z = 0.1$ (rad) | its $k$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LambdaCDM | T | e3 | 0 | 0 | 0 | 0 | 0 | 1e+03 | 1.2e-15 | 2.164e+08 |
+| LambdaCDM | T | e4 | 0 | 0 | 0 | 0 | 0 | 9e+01 | 7.1e-16 | 2.164e+08 |
+| LambdaCDM | T | e5 | 0 | 0 | 0 | 0 | 0 | 8e+00 | 4.6e-16 | 1.561e+08 |
+| LambdaCDM | T | e6 | 0 | 0 | 0 | 0 | 0 | 1e+00 | 4.1e-16 | 1.366e+06 |
+| LambdaCDM | T | e7 | 0 | 0 | 0 | 0 | 0 | 1e+00 | 1.4e-16 | 1.160e+06 |
+| LambdaCDM | G | e3 | 0 | 0 | 0 | 0 | 0 | 4e+02 | 1.5e-15 | 1.561e+08 |
+| LambdaCDM | G | e4 | 0 | 0 | 0 | 0 | 0 | 2e+01 | 9.7e-16 | 5.943e+06 |
+| LambdaCDM | G | e5 | 0 | 0 | 0 | 0 | 0 | 3e+00 | 5.9e-16 | 8.366e+05 |
+| LambdaCDM | G | e6 | 0 | 0 | 0 | 0 | 0 | 1e+00 | 2.6e-16 | 6.998e+06 |
+| LambdaCDM | G | e7 | 0 | 0 | 0 | 0 | 0 | 1e+00 | 1.0e-16 | 9.558e+07 |
+| QCD | T | e3 | 12 | 15 | 18 | 2 | 12 | 7e+10 | 4.9e-06 | 2.164e+08 |
+| QCD | T | e4 | 2 | 8 | 9 | 0 | 8 | 8e+10 | 3.5e-04 | 1.126e+08 |
+| QCD | T | e5 | 1 | 1 | 2 | 0 | 2 | 2e+10 | 2.8e-11 | 4.287e+06 |
+| QCD | T | e6 | 1 | 1 | 1 | 0 | 0 | 6e+02 | 5.0e-12 | 1.160e+06 |
+| QCD | T | e7 | 1 | 1 | 1 | 0 | 0 | 6e+01 | 1.3e-12 | 8.241e+06 |
+| QCD | G | e3 | 6 | 9 | 10 | 0 | 9 | 2e+11 | 1.9e-05 | 9.558e+07 |
+| QCD | G | e4 | 1 | 3 | 3 | 0 | 4 | 3e+10 | 5.5e-07 | 1.608e+06 |
+| QCD | G | e5 | 0 | 0 | 1 | 0 | 2 | 3e+12 | 5.6e-08 | 2.548e+08 |
+| QCD | G | e6 | 0 | 0 | 0 | 0 | 1 | 3e+12 | 1.2e-07 | 9.703e+06 |
+| QCD | G | e7 | 0 | 0 | 1 | 0 | 1 | 4e+11 | 1.5e-12 | 1.000e+05 |
+
+- **LambdaCDM** solves every cell at every start, to $1.5\times10^{-15}$ rad.
+- **On QCD, failures fall steeply with depth.** In $T$, 18 of 50 $k$ fail at some setting at $e^3$, 9 at $e^4$, 2 at
+  $e^5$ and 1 at $e^6$ and $e^7$. In $G$, 10, 3, 1, 0 and 1.
+- **They never vanish.** At every start some $k$ has a break point just below it. The one $T$ failure at $e^7$
+  ($k = 2.59\times10^7$) has a top segment of 9.8 rad.
+- **Failures outside the top segment.** Two cells at $e^3$ ($T$, $k = 3.59\times10^7$ and $4.22\times10^7$, at 1e-11)
+  also failed in the segment just below a short top segment, out to $x = 22$–26. Over all 133 failing (cell, setting)
+  pairs, every failed interval lies within $2(x - x_{\rm top}) \le 126$ rad of the start.
+- **Silent disagreements are as large as $3.5\times10^{-4}$ rad.** $T$ at $e^4$, $k = 1.13\times10^8$: degree 24 and 32
+  at 1e-10 both accepted every interval, with condition numbers $1.2\times10^8$ and $2.1\times10^{10}$, and differ by
+  $3.5\times10^{-4}$ rad at $z = 0.1$. That is the size of the repair itself (§5). The acceptance test does not read the
+  condition number.
+
+### 10.2 The top segment's span against failure (all starts pooled, QCD)
+
+The span is $2(x_{\rm bp} - x_{\rm top})$, with $x_{\rm bp}$ the first break point below the start; it is close to the
+phase span $2\omega L$.
+
+| model | sector | span (rad) | 24:1e-10 | 24:1e-11 | 32:1e-10 | 32:1e-11 | worst self-convergence at $z = 0.1$ among cells solved at two or more settings |
+|---|---|---|---|---|---|---|---|
+| QCD | T | no break point below | 0/1 | 0/1 | 0/1 | 0/1 | 1.3e-13 |
+| QCD | T | [0, 10) | 8/8 | 8/8 | 8/8 | 8/8 | — |
+| QCD | T | [10, 20) | 3/6 | 4/6 | 6/6 | 6/6 | 5.5e-11 |
+| QCD | T | [20, 30) | 2/4 | 3/4 | 2/4 | 4/4 | 3.5e-04 |
+| QCD | T | [30, 50) | 2/8 | 3/8 | 2/8 | 3/8 | 2.2e-06 |
+| QCD | T | [50, 75) | 1/7 | 3/7 | 1/7 | 3/7 | 1.0e-04 |
+| QCD | T | [75, 100) | 1/7 | 2/7 | 0/7 | 3/7 | 6.7e-06 |
+| QCD | T | [100, 150) | 0/8 | 2/8 | 0/8 | 2/8 | 4.9e-06 |
+| QCD | T | [150, 300) | 0/15 | 0/15 | 0/15 | 0/15 | 5.4e-10 |
+| QCD | T | [300, inf) | 0/186 | 1/186 | 0/186 | 0/186 | 1.4e-10 |
+| QCD | G | no break point below | 0/1 | 0/1 | 0/1 | 0/1 | 1.5e-12 |
+| QCD | G | [0, 10) | 3/3 | 3/3 | 3/3 | 3/3 | — |
+| QCD | G | [10, 20) | 2/5 | 3/5 | 5/5 | 5/5 | 1.5e-12 |
+| QCD | G | [20, 30) | 1/5 | 1/5 | 0/5 | 1/5 | 1.9e-05 |
+| QCD | G | [30, 50) | 1/4 | 2/4 | 1/4 | 2/4 | 3.4e-08 |
+| QCD | G | [50, 75) | 0/6 | 2/6 | 0/6 | 2/6 | 1.6e-05 |
+| QCD | G | [75, 100) | 0/5 | 0/5 | 0/5 | 1/5 | 1.9e-05 |
+| QCD | G | [100, 150) | 0/7 | 1/7 | 0/7 | 0/7 | 4.6e-09 |
+| QCD | G | [150, 300) | 0/14 | 0/14 | 0/14 | 0/14 | 4.4e-10 |
+| QCD | G | [300, inf) | 0/200 | 0/200 | 0/200 | 0/200 | 1.1e-10 |
+
+- **Below 10 rad** every cell fails at every setting.
+- **From 150 rad** no cell fails at degree 24 or 32, at either tolerance, except one at $e^3$ (a 1480-rad segment, at
+  1e-11, where QCD's faster variation forced halving at the top).
+- **Between,** the outcome depends on the setting, and the worst disagreements ($10^{-4}$ rad) are there.
+
+### 10.3 A per-$k$ domain rule, applied to these cells
+
+The rule: a $k$ whose top segment spans less than a threshold is set aside. In production its start would move below
+that break point, with the numerical solution carried past it. **The $k$ set aside are not solved from below their
+break point here;** the table reads only the cells already measured.
+
+| model | sector | start | threshold (rad) | $k$ set aside | of the rest: failing at any setting | worst self-convergence at $z = 0.1$ (rad) | worst accepted cond |
+|---|---|---|---|---|---|---|---|
+| QCD | T | e3 | 100 | 20 | 3 | 4.9e-06 | 1e+10 |
+| QCD | T | e3 | 150 | 24 | 1 | 5.4e-10 | 1e+07 |
+| QCD | T | e4 | 100 | 12 | 1 | 4.2e-10 | 1e+09 |
+| QCD | T | e4 | 150 | 15 | 0 | 1.9e-10 | 1e+04 |
+| QCD | T | e5 | 100 | 5 | 0 | 1.7e-11 | 5e+02 |
+| QCD | T | e5 | 150 | 6 | 0 | 1.7e-11 | 2e+02 |
+| QCD | T | e6 | 100 | 2 | 0 | 5.0e-12 | 1e+02 |
+| QCD | T | e6 | 150 | 2 | 0 | 5.0e-12 | 1e+02 |
+| QCD | T | e7 | 100 | 1 | 0 | 1.3e-12 | 6e+01 |
+| QCD | T | e7 | 150 | 1 | 0 | 1.3e-12 | 6e+01 |
+| QCD | G | e3 | 100 | 15 | 1 | 4.6e-09 | 2e+09 |
+| QCD | G | e3 | 150 | 18 | 0 | 4.4e-10 | 5e+05 |
+| QCD | G | e4 | 100 | 7 | 0 | 3.4e-10 | 1e+06 |
+| QCD | G | e4 | 150 | 10 | 0 | 1.7e-10 | 5e+05 |
+| QCD | G | e5 | 100 | 4 | 0 | 8.6e-12 | 3e+02 |
+| QCD | G | e5 | 150 | 5 | 0 | 8.6e-12 | 1e+02 |
+| QCD | G | e6 | 100 | 1 | 0 | 3.4e-12 | 1e+02 |
+| QCD | G | e6 | 150 | 1 | 0 | 3.4e-12 | 1e+02 |
+| QCD | G | e7 | 100 | 1 | 0 | 1.5e-12 | 1e+01 |
+| QCD | G | e7 | 150 | 1 | 0 | 1.5e-12 | 1e+01 |
+
+- **At $e^5$ with a 100-rad threshold,** 5 $k$ in $T$ and 4 in $G$ are set aside. Every other cell solves at all four
+  settings, self-converged to $1.7\times10^{-11}$ rad at $z = 0.1$, with no accepted interval above condition number
+  $5\times10^2$.
+- **At $e^6$,** 2 and 1 are set aside, and the rest are within $5\times10^{-12}$ rad.
+- **At $e^7$,** 1 and 1.
+
+### 10.4 What this does not show
+
+- **The set-aside $k$** are not solved from below their break point. Every segment below the first break point was
+  solved, except the two at $e^3$ in §10.1, where the top segment above it was only 3–8 rad; that is evidence, not the
+  same test.
+- **The numerical side.** Production's numeric $T$ and $G$ run to $z_{e6}$ today (the `"stop"` event; the search
+  window is $[z_{e3}, z_{e6}]$). A start at $e^5$, and the rule's moves at $e^5$, stay inside that range; a start at
+  $e^6$ with the rule, or at $e^7$, does not. `wavenumber`'s exit times stop at $e^6$
+  (`WAVENUMBER_EXIT_TIMES_SUBHORIZON_EFOLDS`). Nothing here measures the numerical solution's accuracy at depth, or
+  the source-grid splines that consume it (`[06-source-spline-residual-vs-handover]`, item D1).
+- **$G$'s sources.** $G$ is integrated numerically only for sources above $\sqrt{z_{e3} z_{e4}}$, and from the
+  source by Liouville–Green below. A deeper start for $G$'s phase moves that limit too. Not measured.
+
+**Re-running:**
+
+```bash
+PYTHONPATH=. ./venv/bin/python docs/handover/collocation-domain/scripts/a1_start_depth.py   # 68 s
+```
