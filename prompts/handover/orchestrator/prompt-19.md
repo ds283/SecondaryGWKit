@@ -29,16 +29,19 @@ no store and no lock. **One stop**, after the review, with the result put to the
 
 - **Dispatch one fresh-context Opus subagent.** Give it the prompt, the dispatch SHA, the
   worktree's path and this note's §0.
-- **Tell it to stop before any Part 1, 2 or 3 run** if any copy is not byte-identical or C1, C2 or
+- **Tell it to stop before any Part 1, 2, 3 or 4 run** if any copy is not byte-identical or C1, C2 or
   C3 (§2.1) does not hold.
 - **Tell it that the user's standing requirement is §2.2:** break points come only from the
   cosmology's declaration, passed to the solver functions as a list; no break point is ever a
   literal. A treatment that cannot be written that way is a stop.
+- **Tell it that the document's §1 must answer Q1–Q8 of the prompt's §0.1 directly**, each with
+  a number, and hold the side-by-side table; that is what the user decides from. Readings organised
+  only by Part are not enough: that was prompt 18's shortfall.
 - **Relay every question it asks to the user word for word.** Do not answer for the user. Likely
   questions: a subset under §5's time budget, and production's Levin call needing Ray.
 - **The subagent commits nothing.** The commit is yours, after the review.
 
-## 3. The review: eight checks
+## 3. The review: nine checks
 
 1. **Scope.**
    - `git status --short` in the worktree lists only `docs/handover/hybrid-breakpoints/`,
@@ -55,9 +58,9 @@ no store and no lock. **One stop**, after the review, with the result put to the
      and the temperatures from `QCD_EOS`). There must be none outside comments.
    - Check that every solver function takes the points as an argument, and that only the harness
      calls `_cosmology_break_points`.
-4. **`terms.md` came first.** Its mtime precedes every Part 1, 2 and 3 output, and its SHA-256
+4. **`terms.md` came first.** Its mtime precedes every Part 1, 2, 3 and 4 output, and its SHA-256
    matches the one the log recorded before the first run. The §2.5 addendum postdates every Part 1
-   output and predates every Part 3 output, and is the only change.
+   output and predates every Part 3 and 4 output, and is the only change.
 5. **One re-match by hand.** For one QCD $T$ cell affected at $n = 5$, take the representation's
    $T$ and $T'$ at $u_b +$ standoff from the record, apply production's matching formula yourself
    (`TkWKBIntegration.store`'s lines, written out) on the far side, and check $B$ and
@@ -67,11 +70,17 @@ no store and no lock. **One stop**, after the review, with the result put to the
    - Part 1: QCD, $T$, $k = 2.1637\times10^8$, $n = 5$, every treatment;
    - Part 3: QCD, $G$, one affected $k$, $n = 5$; and LambdaCDM $T$, $k = 10^5$, $n = 5$, which must
      also equal prompt 18's line.
-7. **Issue movement.**
+7. **The answers.**
+   - The document's §1 answers Q1–Q8 in order, each opening with a direct statement and a number.
+   - Trace every number in §1 and in the side-by-side table to an output line or a cited committed
+     record. Recompute one Part 4 off-node error yourself, for one $T$ interval, from the spline and
+     the reference.
+   - No cell of the table is empty, and none says "inconclusive" where a number exists.
+8. **Issue movement.**
    - `issues.md` proposes a narrowing or closure of each `[18-…]` issue and of `[17-kc-…]`, and of
      `[14-…]` and `[16-…]` if Part 3 bears on them, and anything it opens.
    - Nothing in the records recommends a design, a treatment or a hand-over window.
-8. **The records.**
+9. **The records.**
    - The new scripts are `black`-clean, and the copies are untouched.
    - Every output names its script's SHA-256.
    - Every relative link resolves.
@@ -91,14 +100,9 @@ record scripts in the same commit.
 
 Afterwards, remove the worktree with `git worktree remove`, once the commit has been checked.
 
-**Then put the result to the user, in plain terms, against the question of option (d) versus the
-hand-over at $e^5$ with (b)+(c):**
-- which treatment reproduces the numerical solution across $8.64\times10^{11}$, and with what left;
-- whether R2 was available, and where not;
-- what the ripple did to Levin;
-- R3's cost on the numerical side, beside the $e^5$ hand-over's;
-- option (d) whole on both backgrounds, and whether the across-depth difference went;
-- `terms.md`'s readings, as they came out.
+**Then put the result to the user, in plain terms:** the answers to Q1–Q8 from the document's §1,
+in order, each with its number, and the side-by-side table of option (d) against the hand-over at
+$e^5$ with (b)+(c); then `terms.md`'s readings as they came out.
 
 **The user decides.**
 

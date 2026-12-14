@@ -86,7 +86,7 @@ redshifts by `LambdaCDM_GenericEOS.integration_break_points`, and reach every co
 `ComputeTargets.BackgroundModel._cosmology_break_points(cosmology, z_lo, z_hi, kind=…)`. A cosmology
 that declares none (LambdaCDM, the stand-ins) is smooth. Production's numerical integrators and the
 background tables already take them only from there, and prompts 17's and 18's scripts did too. This
-prompt keeps that property and checks it (§2.6).
+prompt keeps that property and checks it (§2.2).
 
 **What this prompt measures.**
 1. R1, R2 and R3 at every declared break point in $K$'s band, on every QCD $(k, {\rm sector}, n)$
@@ -96,9 +96,38 @@ prompt keeps that property and checks it (§2.6).
    on all 50 $k$ of both backgrounds: the numerical check, the across-depth difference, and the
    repair's size.
 4. That a declared point where nothing jumps changes nothing, and that no break point is a literal.
+5. **The other side of the comparison:** the error production's consumer splines would hand on if
+   the hand-over moved to $e^5$, measured the same way as the hybrid's (Part 4).
 
 **Recommend nothing.** Whether option (d), the hand-over at $e^5$ with (b)+(c), or neither becomes
-the production design, and which break-point treatment it uses, is the user's decision.
+the production design, and which break-point treatment it uses, is the user's decision. **But
+answer every question below directly.** A factual answer is not a recommendation: "R$i$ reproduces
+the numerical $T$ at $a$ of $b$ affected cells, worst $r$ times its own error" is the form wanted,
+not "the readings are reported in §5". Never write "inconclusive" where a number exists; where a question
+cannot be answered, say which measurement is missing and why.
+
+### 0.1 The questions this prompt must answer, and what answers each
+
+The user will decide from these answers. Each names the reading that answers it and the form the
+answer takes. The document's §1 (§3 below) answers them in this order, before any detail.
+
+| # | Question | Answered by | Form of the answer |
+|---|---|---|---|
+| Q1 | Across a declared break point in $K$'s band, which of R1, R2 and R3 reproduces production's numerical $T$ and $G$? | Part 1, reading 1 | Per treatment and sector: cells within the bar / cells affected, the worst ratio to the numerical error, and at which $k$ it fails |
+| Q2 | Is what prompt 18 left with $\alpha$ continuous ($6.9\times10^{-5}$) the amplitude's jump, and does the re-match remove it? | Part 1, readings 1 and 2 | Yes or no, with the re-matched $B$ ratio against $\tfrac12\Delta H/H$, and the error before and after |
+| Q3 | Is R2 available, that is, can $K_c$ solve the segment above the break point? | Part 1, R2 | Cells available / affected, and for each unavailable one the segment's span in rad |
+| Q4 | Does R1's $2\theta$ ripple cost Levin accuracy or work? | Part 2 | Levin's error and work with R1, with R2, and with no break point, as numbers and ratios to the baseline |
+| Q5 | With re-matching at every declared point, does option (d) reproduce the numerical $T$ and $G$ at every $k$ on both backgrounds, and does the across-depth difference go? | Part 3, readings 1 and 2 | Cells within the bar / 50 per model and sector; the across-depth difference before (prompt 18) and after |
+| Q6 | In the band the two designs cover differently, $z_{e5}$ up to today's stop, what error does each hand to production's consumers? | Part 4 | Per model, sector and $k$: the worst error per envelope off the source-grid nodes, for option (d)'s representation and for the consumer splines of a hand-over at $e^5$, side by side, with the phase per grid interval |
+| Q7 | What does each design cost? | Part 1, reading 5; Part 3, reading 6; Part 4 | (d): $K$'s time against today's residual table. Hand-over at $e^5$: the extra numerical samples per $k$, and for $G$ the extra source-grid solves per $k$. R3: the same for its $k$ only |
+| Q8 | What is still unresolved under each design? | All parts, and `issues.md` | A list per design, each item naming its issue |
+
+**Then a side-by-side table**, in the document's §1 after the answers, with one column for option
+(d) (with the treatment Part 3 used) and one for the hand-over at $e^5$ with (b)+(c), and one row
+each for: the error handed to consumers in the band (Q6); agreement with the numerical solution
+(Q1, Q5); behaviour at a declared break point; every $k$ solved; the numerical-side cost and the
+phase-side cost (Q7); and what is unresolved (Q8). Every cell holds a number or a named issue,
+taken from an output this prompt wrote or from a cited committed record.
 
 ---
 
@@ -290,14 +319,58 @@ fourth control.
    declaration, not by redshift, and read them at the tight level as well.
 6. **The cost**, as prompt 18 §2.4 reading 7.
 
-### 2.6 The readings fixed before the runs
+### 2.6 Part 4: the other side — what a hand-over at $e^5$ would hand the consumers
+
+Without this, Q6 and Q7 compare a measured option (d) with an estimate of the alternative. Measure
+both the way production consumes them.
+
+**The band** is the one the two designs cover differently: from $z_{e5}$ up to today's numerical
+stop, for $T$ at $x_T$'s stop and for $G$ at its estimated one.
+
+**The hand-over at $e^5$ (the (b)+(c) design).**
+- **$T$.** Run production's numerical $T$ (as prompt 18 ran it, without Ray) with its stop window
+  moved so that the stop falls near $z_{e5}$: the window rule in `terms.md`, with prompt 17's per-$k$
+  rule (b) where a declared point lies within 150 rad below. Sample it on the source grid, as
+  `main.py` does. Build the consumer's splines exactly as `TkSourceFunctions._build_numeric` builds
+  them: `make_interp_spline` in $\log(1+z)$ through $T$, and separately through the stored $dT/dz$.
+- **$G$.** Build `GkSourcePolicyData`'s numeric-$G$ spline as it does: `make_interp_spline` in
+  $\log(1+z_{\rm source})$ through $G$ at a fixed response, one numerical solve per source node
+  in the band. This is the expensive part. Use a subset of $k$ stated in `terms.md`: at least five,
+  spanning production's range, including at least one QCD $k$ that Part 1 affects. Use one response
+  redshift per $k$, also stated.
+- **The reference.** The same numerical solutions at the tight level, evaluated **off the nodes**:
+  at the midpoint in $\log(1+z)$ of every source-grid interval in the band, and at its quarter
+  points. Use a re-run that samples there, not an interpolant.
+- **Reading:** per interval, $|{\rm spline} - {\rm reference}|/{\rm envelope}$ for $T$, $dT/dz$ and
+  $G$, against the interval's phase ($\Delta x_T$ for $T$, $\Delta x_G$ for $G$, as D1 counts it),
+  and its worst over the band, per $k$.
+
+**Option (d) in the same band, consumed the same way.**
+- Production does not spline the oscillating solution below the hand-over: it splines the smooth
+  parts, the amplitude and the phase, through the representation's samples on the same grid.
+  Build those splines from Part 3's option (d), as production's WKB consumers build them
+  (`TkSourceFunctions._build_WKB`, `GkSourcePolicyData`'s amplitude and phase splines), and
+  evaluate $T$, $dT/dz$ and $G$ from them at the same off-node points.
+- **Reading:** the same error against the same reference, per interval and worst per $k$.
+
+**Beside both:**
+- **the cost** on the numerical side: the extra source-grid samples of $T$ per $k$, and the extra
+  numerical $G$ solves per $k$, between today's stop and the one at $e^5$;
+- **today's hand-over**, read the same way over its own last few intervals, as the baseline: that
+  is what D1 and `[06-source-spline-residual-vs-handover]` describe.
+
+The product $f$ that `QuadSource` integrates is built downstream from these; this prompt reads $T$,
+$dT/dz$ and $G$ and says so. It does not run a `QuadSource` integral over the band.
+
+### 2.7 The readings fixed before the runs
 
 Write `docs/handover/hybrid-breakpoints/terms.md` **after the controls C1–C3 hold and before any
-Part 1, 2 or 3 run.** It must say, in advance:
+Part 1, 2, 3 or 4 run.** It must say, in advance:
 - **The tolerances, band and phase target:** prompt 18's (`terms.md` §2), unless there is a stated
   reason not to. **The numerical bar:** 10× the numerical solution's own measured error, as prompt 18.
 - **The re-match's convention:** which side is matched from which, and where it is anchored.
-- **R3's window rule**, and $W$ for Part 2.
+- **R3's window rule**, $W$ for Part 2, and for Part 4 the $e^5$ stop window, the $G$ subset of $k$
+  and its response redshifts.
 - **What reading would count as each of the following:**
   - **"R$i$ reproduces the numerical solution across a declared point"**: Part 1 reading 1 within the
     bar at every affected cell, both sectors, every $n$;
@@ -311,7 +384,10 @@ Part 1, 2 or 3 run.** It must say, in advance:
   - **"R3's numerical-side cost"**: Part 1's phase per interval at the moved stop, against today's
     and against $e^5$'s (prompt 17's agent: about 2 rad for $T$, 3.4 for $G$);
   - **"A null break point costs nothing"**: C3;
-  - **"No break point is hard-coded"**: §2.2 and the review's grep.
+  - **"No break point is hard-coded"**: §2.2 and the review's grep;
+  - **"Option (d) hands the consumers a smaller error than a hand-over at $e^5$"**: Part 4's worst
+    off-node error for (d) below the splines' at every $k$ read, for $T$, $dT/dz$ and $G$.
+- **Which reading answers which of Q1–Q8 (§0.1)**, restated against the definitions above.
 
 These are readings, not pass marks. No threshold is set on cost; cost is reported as ratios.
 Nothing in `terms.md` is changed after a run, apart from the one addendum of §2.5. A later thought
@@ -321,19 +397,30 @@ goes in the log as a dated addendum.
 
 ## 3. What to report
 
-In `docs/handover/HYBRID-BREAKPOINTS.md`, written for a reader who has not seen this prompt:
+In `docs/handover/HYBRID-BREAKPOINTS.md`, written for a reader who has not seen this prompt.
 
-1. **The question,** in plain terms: what option (d) is, what prompt 18 left open, and what R1, R2
+**§1 is the answers**, before anything else, and is written last:
+- **Q1–Q8 of §0.1, in order.** Each answer opens with a direct statement — yes, no, or which, and how
+  many of how many — then gives the number that supports it and the section that holds the detail.
+  Two to five sentences each.
+- **The side-by-side table** of §0.1: option (d) against the hand-over at $e^5$ with (b)+(c).
+- **One sentence** saying that the choice between them is the user's, and that nothing here
+  recommends one.
+
+Then the detail:
+2. **The question,** in plain terms: what option (d) is, what prompt 18 left open, and what R1, R2
    and R3 each do at a break point.
-2. **How break points reach the solvers:** declared by the cosmology, passed as a list, never a
+3. **How break points reach the solvers:** declared by the cosmology, passed as a list, never a
    literal; and C3.
-3. **The copies and the controls.**
-4. **Part 1:** per treatment, the numerical check at every affected cell, the re-matched constants,
+4. **The copies and the controls.**
+5. **Part 1:** per treatment, the numerical check at every affected cell, the re-matched constants,
    the ripple and the cost. Where R2 was unavailable, and why. R3's cost on the numerical side.
-5. **Part 2:** Levin's error and work with the ripple, without it, and with no break point.
-6. **Part 3:** option (d) whole on both backgrounds: the numerical check, the across-depth
+6. **Part 2:** Levin's error and work with the ripple, without it, and with no break point.
+7. **Part 3:** option (d) whole on both backgrounds: the numerical check, the across-depth
    difference, the repair's size and the cost.
-7. **Each of `terms.md`'s readings, stated as it came out,** with no recommendation.
+8. **Part 4:** the off-node error handed to consumers in the band, for both designs and today's
+   hand-over, against phase per interval; and the numerical-side cost of a hand-over at $e^5$.
+9. **Each of `terms.md`'s readings, stated as it came out,** with no recommendation.
 
 ---
 
@@ -341,12 +428,15 @@ In `docs/handover/HYBRID-BREAKPOINTS.md`, written for a reader who has not seen 
 
 1. The Gate holds.
 2. **The copies are byte-identical** to prompt 18's scripts, and C1, C2 and C3 hold.
-3. **`terms.md` predates every Part 1, 2 and 3 output.** Its mtime and SHA-256 are in the log; so
-   are the addendum's, which predates every Part 3 output and postdates every Part 1 output.
+3. **`terms.md` predates every Part 1, 2, 3 and 4 output.** Its mtime and SHA-256 are in the log; so
+   are the addendum's, which predates every Part 3 and Part 4 output and postdates every Part 1
+   output.
 4. **No break point is a literal** in any new script, and every solver function takes the points as
    an argument.
 5. **Every reading is at every setting it names,** reported side by side.
-6. **Nothing outside the records changed.** `git diff --stat <dispatch SHA>` lists only
+6. **§1 of the document answers Q1–Q8,** each with a number traceable to an output of this prompt
+   or a cited committed record, and the side-by-side table has no empty cell.
+7. **Nothing outside the records changed.** `git diff --stat <dispatch SHA>` lists only
    `docs/handover/hybrid-breakpoints/`, `docs/handover/HYBRID-BREAKPOINTS.md` and the log. The new
    scripts are `black`-clean; the copies are left as they were.
 
@@ -361,7 +451,8 @@ In `docs/handover/HYBRID-BREAKPOINTS.md`, written for a reader who has not seen 
 - anything needs Ray, a store, the lock, or a change to a production or test file;
 - a treatment cannot be written without naming a break point by its value;
 - the runs together look like taking more than about three hours of wall time. Then propose a subset
-  first. Part 3 is the likeliest cost; prompt 18 ran its equivalent in 24 minutes over eight shards.
+  first. Part 3 and Part 4's numerical $G$ solves are the likeliest cost; prompt 18 ran Part 3's
+  equivalent in 24 minutes over eight shards.
 
 **The log:** `prompts/handover/logs/19-the-hybrid-at-the-break-points.md`, in the form of this
 campaign's earlier logs. Every deviation is classified `STRUCTURALLY REQUIRED`,
