@@ -313,3 +313,86 @@ The orchestrator opens and narrows on the board.
 **The commit** is the orchestrator's, after review: the records, the log, the board's row and item
 for 16, `[14-…]` narrowed, anything `issues.md` opens, and `docs/OPEN_ISSUES.md` to match,
 counted.
+
+---
+
+## 6. Amendment, 2026-12-14: a fourth arm, $K_c$, the exact phase by collocation
+
+Added on the user's decision the same day, after dispatch. It adds an arm and changes nothing above.
+
+### 6.1 Why
+
+The Levin equation $p' + ig'p = f$ has a smooth solution plus an unwanted oscillatory one,
+$Ce^{-ig}$. Collocation on a smooth basis, with no boundary condition, cannot represent the
+unwanted one, and so returns the smooth one.
+
+Kummer's equation, written for $\alpha = \theta'$ in any variable $s$, has the same structure:
+
+$$\alpha^2 = Q - \tfrac12 S[\alpha], \qquad S[\alpha] = \frac{\alpha''}{\alpha} - \frac32\Big(\frac{\alpha'}{\alpha}\Big)^2.$$
+
+- Its non-smooth solutions differ from the smooth one by oscillations at $2\theta$.
+- Linearised about the smooth solution, it is a second-order operator whose homogeneous solutions
+  are $\cos 2\theta$ and $\sin 2\theta$.
+
+So a Newton iteration on Chebyshev collocation nodes, with no boundary condition, should select
+the smooth solution as a Levin solve does. If it does, it needs:
+- no starting data, and so no admixture and no deep start;
+- only $Q$ at the nodes, the derivatives of $\alpha$ coming spectrally from $\alpha$;
+- no particular variable, since nothing is truncated.
+
+Its expected limit is Levin's: at low frequency, when $2\omega$ times an interval's length is
+small, the $2\theta$ oscillations become representable and the collocation matrix nearly singular.
+
+### 6.2 The arm
+
+**The solve.**
+- Solve Kummer's equation for $\alpha$ in $\ln(1+z)$, as production integrates, or in $z$ if you
+  say why.
+- Use Chebyshev collocation on adaptive intervals, with no boundary condition, by Newton
+  iteration from $\alpha_0 = \sqrt{Q}$.
+- As a variant, also run the fixed-point iteration $\alpha_{n+1} = \sqrt{Q - \tfrac12 S[\alpha_n]}$
+  with spectral derivatives. Report how many iterations it takes, and whether it converges or
+  stalls.
+
+**The intervals.**
+- State the degree, for example 16–32, and the splitting rule.
+- An interval is accepted when:
+  - the Newton update and the residual are below the tolerance;
+  - $\alpha$'s trailing Chebyshev coefficients have decayed below it.
+- Report the intervals per decade of $x$.
+
+**The phase.** Integrate $\alpha$ on each interval and join continuously; only a global constant
+is free. Report $\alpha$'s mismatch at every interval join.
+
+**Where it runs:** from $x_{\rm prod}$ down to $x = 1$, or as far down as it solves. It is run
+for both sectors and all four $w$, at two tolerances a decade apart. §2.6 applies to it as to the
+other arms.
+
+### 6.3 Its readings
+
+These are added to §2.4 for $K_c$:
+- items 1–3: the errors in $\omega$, phase and `dlnM_dz`;
+- item 4: the $2\theta$ component of its $\omega$ error, which should sit at tolerance;
+- item 5: Newton steps per interval, the number of intervals, and the wall time;
+- item 6: its floor;
+- item 7: the comparison with the present quadrature;
+- **its conditioning:** the collocation Jacobian's condition number on each interval, set beside
+  $2\omega L$, where $L$ is the interval's length in the solve variable. Name the $x$ at which the
+  solve fails or the condition number passes $10^{12}$.
+
+**`terms.md`.** Its readings for $K_c$ are:
+- "**$K_c$ is exact to tolerance at the hand-over**";
+- "**$K_c$'s conditioning floor lies below the hand-over window**".
+
+Both are fixed before any $K_c$ run. If `terms.md` is already written, they go in a dated addendum
+to it, written before the first $K_c$ run, and the log records its mtime and SHA-256. Nothing
+already in `terms.md` changes.
+
+### 6.4 What else this changes
+
+- **§3** reports $K_c$ beside $K$ in every table.
+- **§4 item 5** covers $K_c$.
+- **§5's time budget** becomes about three hours of wall time in all.
+- **The orchestrator's check 5** re-runs one $K_c$ cell as well:
+  $T$, $w = 2/9$, both tolerances.
+- **Recommend nothing.** The comparison between $K$ and $K_c$ is reported, not judged.

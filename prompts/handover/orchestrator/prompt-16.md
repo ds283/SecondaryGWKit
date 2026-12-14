@@ -54,6 +54,8 @@ checks that.
    one the log recorded before the first $K$ run.
 5. **Re-run one $K$ cell** yourself, from the committed script: $T$, $w = 2/9$, $x_s = 10^6$,
    both tolerances. It must reproduce the recorded readings to the last printed digit.
+   **Since prompt §6 (2026-12-14):** also re-run one $K_c$ cell, $T$, $w = 2/9$, both tolerances,
+   and check that `terms.md`'s $K_c$ readings (or its dated addendum) predate every $K_c$ output.
 6. **The two tolerances.** Every $K$ reading in `EXACT-PHASE-PROTOTYPE.md` has both, and the
    document says where they differ by more than the tighter one's declared error.
 7. **Issue movement.** `issues.md` proposes:
