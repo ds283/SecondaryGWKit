@@ -365,6 +365,8 @@ that file says why (until then it read "A4 next, before A3").
 
 **Prompt 16 was added on 2026-12-14** ([`16-exact-phase-prototype.md`](16-exact-phase-prototype.md)), outside the workstreams, after B2a stopped at its Part A on `[14-the-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]`: production's Liouville–Green phase is first-order Liouville–Green taken in $z$, which is $O(x^{-2})$ wherever $w \ne 1/3$. It measures the two repairs, Liouville–Green in $x = k\tau_s$ and the exact non-oscillatory phase of Kummer's equation, before the user chooses one. B2a is paused until the chosen repair lands; E1 follows it.
 
+**Prompt 17 was added on 2026-12-14** ([`17-collocation-domain-and-handover-margin.md`](17-collocation-domain-and-handover-margin.md)), after the user chose $K_c$, the exact non-oscillatory phase by collocation, from prompt 16's readings. It measures where the solve can start, near production's $T$ hand-over at $x_T \approx 11.6$–18. It also checks whether the phase holds to $z = 0.1$ at production's $k$ on LambdaCDM and QCD. The user then decides whether the hand-over window moves. Three repair prompts follow: the collocation machinery moved out of `AdaptiveLevin` into an extractable package, a generic Kummer solver, and the wiring into $T$ and $G$.
+
 **A4 was added after A2 landed** and is not in the original plan. A2's realistic fixture builds the
 Green's-function phase as a raw `phase_spline`, the construction `GkSourcePolicyData._build_phase`
 abandoned at `GkTk-remedial` prompt 09, so its representation term and its Levin cost curve are
