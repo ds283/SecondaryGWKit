@@ -363,6 +363,8 @@ that file says why (until then it read "A4 next, before A3").
 
 **Prompt 15 was added on 2026-12-13** ([`15-seam-band-rows-at-current-code.md`](15-seam-band-rows-at-current-code.md)), outside the workstreams, to run on the Mac Studio beside B2a. It classifies the seam-band rows of `[11-seam-band-rows-deviate-from-the-oracle-by-up-to-two-orders]` at A3 v2's code and at today's, from `levin-phase-floor` 08's census. If they carry errors beyond the seam's and the oracle's, the masking argument of §2 (b) puts a production build at today's code before E1; the user decides on its answer.
 
+**Prompt 16 was added on 2026-12-14** ([`16-exact-phase-prototype.md`](16-exact-phase-prototype.md)), outside the workstreams, after B2a stopped at its Part A on `[14-the-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]`: production's Liouville–Green phase is first-order Liouville–Green taken in $z$, which is $O(x^{-2})$ wherever $w \ne 1/3$. It measures the two repairs, Liouville–Green in $x = k\tau_s$ and the exact non-oscillatory phase of Kummer's equation, before the user chooses one. B2a is paused until the chosen repair lands; E1 follows it.
+
 **A4 was added after A2 landed** and is not in the original plan. A2's realistic fixture builds the
 Green's-function phase as a raw `phase_spline`, the construction `GkSourcePolicyData._build_phase`
 abandoned at `GkTk-remedial` prompt 09, so its representation term and its Levin cost curve are
