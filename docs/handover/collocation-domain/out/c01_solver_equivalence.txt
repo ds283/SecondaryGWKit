@@ -1,0 +1,12 @@
+# c01_solver_equivalence.txt
+# script c01_solver_equivalence.py sha256 124edf4f87cd629eb2791b9cda6cf3ead98920ba025d85f2a118c51bf5300822
+# imports cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# imports kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# imports ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# imports s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+control cell T w=2/9, both tolerances: 268 intervals compared (every attempt of the copy's solve_domain), fields t, a, qr, c_over_a, rest, y, r1, alpha, D1, D2, g, newton_steps, converged, cond, res, trailing, accepted, two_omega_L, q_evals
+kc_solver.Interval(degree=24) equals from_16 s04_Kc.Interval bit for bit: True
+Clenshaw-Curtis weights, degree 24: max |error| integrating t^j, j = 0..24: 1.11e-16
+Clenshaw-Curtis weights, degree 32: max |error| integrating t^j, j = 0..32: 1.11e-16

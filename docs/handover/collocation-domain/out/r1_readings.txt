@@ -1,0 +1,350 @@
+# r1_readings.txt
+# script r1_readings.py sha256 904b6ebcb1c9d812ba8af3d15710174a37ade986bec6c6d35b38cf64b92f5c31
+# imports cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+input p1_domain.json sha256 e094bb5e293d889a8534d20545a62d469bfd16758ce549ee734065cc8d17c8d1
+
+FLOORS (terms.md §3.1): per sector, w, nominal 2wL, degree, tol; 'floor' = smallest x_top such that it and every larger listed x_top is within tolerance at x_top; 'min pass' = smallest listed x_top within tolerance at all
+  T w=1/3 2wL=10 deg=24 tol=1e-10: floor none in the list
+  T w=1/3 2wL=10 deg=24 tol=1e-11: floor none in the list
+  T w=1/3 2wL=10 deg=32 tol=1e-10: floor none in the list
+  T w=1/3 2wL=10 deg=32 tol=1e-11: floor none in the list
+  T w=1/3 2wL=30 deg=24 tol=1e-10: floor 2
+  T w=1/3 2wL=30 deg=24 tol=1e-11: floor 2
+  T w=1/3 2wL=30 deg=32 tol=1e-10: floor none in the list  (min pass 2)
+  T w=1/3 2wL=30 deg=32 tol=1e-11: floor none in the list  (min pass 2)
+  T w=1/3 2wL=100 deg=24 tol=1e-10: floor 2
+  T w=1/3 2wL=100 deg=24 tol=1e-11: floor 2
+  T w=1/3 2wL=100 deg=32 tol=1e-10: floor 2
+  T w=1/3 2wL=100 deg=32 tol=1e-11: floor 2
+  T w=1/3 2wL=300 deg=24 tol=1e-10: floor 2
+  T w=1/3 2wL=300 deg=24 tol=1e-11: floor 2
+  T w=1/3 2wL=300 deg=32 tol=1e-10: floor 2
+  T w=1/3 2wL=300 deg=32 tol=1e-11: floor 2
+  T w=1/3 2wL=1000 deg=24 tol=1e-10: floor 2
+  T w=1/3 2wL=1000 deg=24 tol=1e-11: floor 2
+  T w=1/3 2wL=1000 deg=32 tol=1e-10: floor 2
+  T w=1/3 2wL=1000 deg=32 tol=1e-11: floor 2
+  T w=2/9 2wL=10 deg=24 tol=1e-10: floor none in the list
+  T w=2/9 2wL=10 deg=24 tol=1e-11: floor none in the list
+  T w=2/9 2wL=10 deg=32 tol=1e-10: floor none in the list
+  T w=2/9 2wL=10 deg=32 tol=1e-11: floor none in the list
+  T w=2/9 2wL=30 deg=24 tol=1e-10: floor 2
+  T w=2/9 2wL=30 deg=24 tol=1e-11: floor 2
+  T w=2/9 2wL=30 deg=32 tol=1e-10: floor none in the list  (min pass 2)
+  T w=2/9 2wL=30 deg=32 tol=1e-11: floor none in the list  (min pass 2)
+  T w=2/9 2wL=100 deg=24 tol=1e-10: floor 2
+  T w=2/9 2wL=100 deg=24 tol=1e-11: floor 2
+  T w=2/9 2wL=100 deg=32 tol=1e-10: floor 2
+  T w=2/9 2wL=100 deg=32 tol=1e-11: floor 2
+  T w=2/9 2wL=300 deg=24 tol=1e-10: floor 2
+  T w=2/9 2wL=300 deg=24 tol=1e-11: floor 2
+  T w=2/9 2wL=300 deg=32 tol=1e-10: floor 2
+  T w=2/9 2wL=300 deg=32 tol=1e-11: floor 2
+  T w=2/9 2wL=1000 deg=24 tol=1e-10: floor 2
+  T w=2/9 2wL=1000 deg=24 tol=1e-11: floor 4
+  T w=2/9 2wL=1000 deg=32 tol=1e-10: floor 2
+  T w=2/9 2wL=1000 deg=32 tol=1e-11: floor 2
+  T w=1/5 2wL=10 deg=24 tol=1e-10: floor none in the list
+  T w=1/5 2wL=10 deg=24 tol=1e-11: floor none in the list
+  T w=1/5 2wL=10 deg=32 tol=1e-10: floor none in the list
+  T w=1/5 2wL=10 deg=32 tol=1e-11: floor none in the list
+  T w=1/5 2wL=30 deg=24 tol=1e-10: floor 2
+  T w=1/5 2wL=30 deg=24 tol=1e-11: floor 2
+  T w=1/5 2wL=30 deg=32 tol=1e-10: floor 25.11  (min pass 2)
+  T w=1/5 2wL=30 deg=32 tol=1e-11: floor none in the list  (min pass 2)
+  T w=1/5 2wL=100 deg=24 tol=1e-10: floor 2
+  T w=1/5 2wL=100 deg=24 tol=1e-11: floor 2
+  T w=1/5 2wL=100 deg=32 tol=1e-10: floor 2
+  T w=1/5 2wL=100 deg=32 tol=1e-11: floor 2
+  T w=1/5 2wL=300 deg=24 tol=1e-10: floor 2
+  T w=1/5 2wL=300 deg=24 tol=1e-11: floor 4
+  T w=1/5 2wL=300 deg=32 tol=1e-10: floor 2
+  T w=1/5 2wL=300 deg=32 tol=1e-11: floor 2
+  T w=1/5 2wL=1000 deg=24 tol=1e-10: floor 2
+  T w=1/5 2wL=1000 deg=24 tol=1e-11: floor 4
+  T w=1/5 2wL=1000 deg=32 tol=1e-10: floor 2
+  T w=1/5 2wL=1000 deg=32 tol=1e-11: floor 2
+  T w=1/9 2wL=10 deg=24 tol=1e-10: floor none in the list
+  T w=1/9 2wL=10 deg=24 tol=1e-11: floor none in the list
+  T w=1/9 2wL=10 deg=32 tol=1e-10: floor none in the list
+  T w=1/9 2wL=10 deg=32 tol=1e-11: floor none in the list
+  T w=1/9 2wL=30 deg=24 tol=1e-10: floor 2
+  T w=1/9 2wL=30 deg=24 tol=1e-11: floor 2
+  T w=1/9 2wL=30 deg=32 tol=1e-10: floor none in the list  (min pass 4)
+  T w=1/9 2wL=30 deg=32 tol=1e-11: floor none in the list  (min pass 4)
+  T w=1/9 2wL=100 deg=24 tol=1e-10: floor 2
+  T w=1/9 2wL=100 deg=24 tol=1e-11: floor 2
+  T w=1/9 2wL=100 deg=32 tol=1e-10: floor 2
+  T w=1/9 2wL=100 deg=32 tol=1e-11: floor 2
+  T w=1/9 2wL=300 deg=24 tol=1e-10: floor 2
+  T w=1/9 2wL=300 deg=24 tol=1e-11: floor 4
+  T w=1/9 2wL=300 deg=32 tol=1e-10: floor 2
+  T w=1/9 2wL=300 deg=32 tol=1e-11: floor 2
+  T w=1/9 2wL=1000 deg=24 tol=1e-10: floor 2
+  T w=1/9 2wL=1000 deg=24 tol=1e-11: floor 4
+  T w=1/9 2wL=1000 deg=32 tol=1e-10: floor 2
+  T w=1/9 2wL=1000 deg=32 tol=1e-11: floor 2
+  G w=1/3 2wL=10 deg=24 tol=1e-10: floor none in the list
+  G w=1/3 2wL=10 deg=24 tol=1e-11: floor none in the list
+  G w=1/3 2wL=10 deg=32 tol=1e-10: floor none in the list
+  G w=1/3 2wL=10 deg=32 tol=1e-11: floor none in the list
+  G w=1/3 2wL=30 deg=24 tol=1e-10: floor 2
+  G w=1/3 2wL=30 deg=24 tol=1e-11: floor 2
+  G w=1/3 2wL=30 deg=32 tol=1e-10: floor none in the list  (min pass 2)
+  G w=1/3 2wL=30 deg=32 tol=1e-11: floor none in the list  (min pass 2)
+  G w=1/3 2wL=100 deg=24 tol=1e-10: floor 2
+  G w=1/3 2wL=100 deg=24 tol=1e-11: floor 2
+  G w=1/3 2wL=100 deg=32 tol=1e-10: floor 2
+  G w=1/3 2wL=100 deg=32 tol=1e-11: floor 2
+  G w=1/3 2wL=300 deg=24 tol=1e-10: floor 2
+  G w=1/3 2wL=300 deg=24 tol=1e-11: floor 2
+  G w=1/3 2wL=300 deg=32 tol=1e-10: floor 2
+  G w=1/3 2wL=300 deg=32 tol=1e-11: floor 2
+  G w=1/3 2wL=1000 deg=24 tol=1e-10: floor 2
+  G w=1/3 2wL=1000 deg=24 tol=1e-11: floor 2
+  G w=1/3 2wL=1000 deg=32 tol=1e-10: floor 2
+  G w=1/3 2wL=1000 deg=32 tol=1e-11: floor 2
+  G w=2/9 2wL=10 deg=24 tol=1e-10: floor none in the list
+  G w=2/9 2wL=10 deg=24 tol=1e-11: floor none in the list
+  G w=2/9 2wL=10 deg=32 tol=1e-10: floor none in the list
+  G w=2/9 2wL=10 deg=32 tol=1e-11: floor none in the list
+  G w=2/9 2wL=30 deg=24 tol=1e-10: floor 2
+  G w=2/9 2wL=30 deg=24 tol=1e-11: floor 2
+  G w=2/9 2wL=30 deg=32 tol=1e-10: floor none in the list  (min pass 2)
+  G w=2/9 2wL=30 deg=32 tol=1e-11: floor none in the list  (min pass 2)
+  G w=2/9 2wL=100 deg=24 tol=1e-10: floor 2
+  G w=2/9 2wL=100 deg=24 tol=1e-11: floor 2
+  G w=2/9 2wL=100 deg=32 tol=1e-10: floor 2
+  G w=2/9 2wL=100 deg=32 tol=1e-11: floor 2
+  G w=2/9 2wL=300 deg=24 tol=1e-10: floor 2
+  G w=2/9 2wL=300 deg=24 tol=1e-11: floor 2
+  G w=2/9 2wL=300 deg=32 tol=1e-10: floor 2
+  G w=2/9 2wL=300 deg=32 tol=1e-11: floor 2
+  G w=2/9 2wL=1000 deg=24 tol=1e-10: floor 2
+  G w=2/9 2wL=1000 deg=24 tol=1e-11: floor 2
+  G w=2/9 2wL=1000 deg=32 tol=1e-10: floor 2
+  G w=2/9 2wL=1000 deg=32 tol=1e-11: floor 2
+  G w=1/5 2wL=10 deg=24 tol=1e-10: floor none in the list
+  G w=1/5 2wL=10 deg=24 tol=1e-11: floor none in the list
+  G w=1/5 2wL=10 deg=32 tol=1e-10: floor none in the list
+  G w=1/5 2wL=10 deg=32 tol=1e-11: floor none in the list
+  G w=1/5 2wL=30 deg=24 tol=1e-10: floor 2
+  G w=1/5 2wL=30 deg=24 tol=1e-11: floor 2
+  G w=1/5 2wL=30 deg=32 tol=1e-10: floor none in the list  (min pass 2)
+  G w=1/5 2wL=30 deg=32 tol=1e-11: floor none in the list  (min pass 2)
+  G w=1/5 2wL=100 deg=24 tol=1e-10: floor 2
+  G w=1/5 2wL=100 deg=24 tol=1e-11: floor 2
+  G w=1/5 2wL=100 deg=32 tol=1e-10: floor 2
+  G w=1/5 2wL=100 deg=32 tol=1e-11: floor 2
+  G w=1/5 2wL=300 deg=24 tol=1e-10: floor 2
+  G w=1/5 2wL=300 deg=24 tol=1e-11: floor 2
+  G w=1/5 2wL=300 deg=32 tol=1e-10: floor 2
+  G w=1/5 2wL=300 deg=32 tol=1e-11: floor 2
+  G w=1/5 2wL=1000 deg=24 tol=1e-10: floor 2
+  G w=1/5 2wL=1000 deg=24 tol=1e-11: floor 2
+  G w=1/5 2wL=1000 deg=32 tol=1e-10: floor 2
+  G w=1/5 2wL=1000 deg=32 tol=1e-11: floor 2
+  G w=1/9 2wL=10 deg=24 tol=1e-10: floor none in the list
+  G w=1/9 2wL=10 deg=24 tol=1e-11: floor none in the list
+  G w=1/9 2wL=10 deg=32 tol=1e-10: floor none in the list
+  G w=1/9 2wL=10 deg=32 tol=1e-11: floor none in the list
+  G w=1/9 2wL=30 deg=24 tol=1e-10: floor 2
+  G w=1/9 2wL=30 deg=24 tol=1e-11: floor 2
+  G w=1/9 2wL=30 deg=32 tol=1e-10: floor none in the list  (min pass 2)
+  G w=1/9 2wL=30 deg=32 tol=1e-11: floor none in the list  (min pass 2)
+  G w=1/9 2wL=100 deg=24 tol=1e-10: floor 2
+  G w=1/9 2wL=100 deg=24 tol=1e-11: floor 2
+  G w=1/9 2wL=100 deg=32 tol=1e-10: floor 2
+  G w=1/9 2wL=100 deg=32 tol=1e-11: floor 2
+  G w=1/9 2wL=300 deg=24 tol=1e-10: floor 2
+  G w=1/9 2wL=300 deg=24 tol=1e-11: floor 2
+  G w=1/9 2wL=300 deg=32 tol=1e-10: floor 2
+  G w=1/9 2wL=300 deg=32 tol=1e-11: floor 2
+  G w=1/9 2wL=1000 deg=24 tol=1e-10: floor 2
+  G w=1/9 2wL=1000 deg=24 tol=1e-11: floor 2
+  G w=1/9 2wL=1000 deg=32 tol=1e-10: floor 2
+  G w=1/9 2wL=1000 deg=32 tol=1e-11: floor 2
+
+TURNING POINTS: top intervals containing one: 0 of 2240; min Q_z over all top-interval nodes +1.267e-32, min Q_x-form +1.156e-32
+
+ERROR AT PRODUCTION'S HAND-OVER: T at x_top = x_T(e3), G at x_top = x_G(e3); e_alpha and dlnM at x_top, E at x_prod
+  T w=1/3 x_top=11.5964 2wL=10 tol=1e-10: e_alpha -8.062e-06 dlnM +1.098e-04 E(x_prod) -1.989e-05 top accepted False cond 2.755e+14
+  T w=1/3 x_top=11.5964 2wL=10 tol=1e-11: e_alpha -8.062e-06 dlnM +1.098e-04 E(x_prod) -1.989e-05 top accepted False cond 2.755e+14
+  T w=1/3 x_top=11.5964 2wL=30 tol=1e-10: e_alpha -2.538e-14 dlnM +2.739e-13 E(x_prod) -3.475e-14 top accepted True cond 2.783e+05
+  T w=1/3 x_top=11.5964 2wL=30 tol=1e-11: e_alpha -2.538e-14 dlnM +2.739e-13 E(x_prod) -3.475e-14 top accepted True cond 2.783e+05
+  T w=1/3 x_top=11.5964 2wL=100 tol=1e-10: e_alpha -5.903e-16 dlnM -2.021e-15 E(x_prod) +2.359e-16 top accepted True cond 8.942e+02
+  T w=1/3 x_top=11.5964 2wL=100 tol=1e-11: e_alpha -5.903e-16 dlnM -2.021e-15 E(x_prod) +2.359e-16 top accepted True cond 8.942e+02
+  T w=1/3 x_top=11.5964 2wL=300 tol=1e-10: e_alpha +4.011e-16 dlnM -1.595e-15 E(x_prod) +1.388e-16 top accepted True cond 2.550e+02
+  T w=1/3 x_top=11.5964 2wL=300 tol=1e-11: e_alpha +4.011e-16 dlnM -1.595e-15 E(x_prod) +1.388e-16 top accepted True cond 2.550e+02
+  T w=1/3 x_top=11.5964 2wL=1000 tol=1e-10: e_alpha +4.550e-18 dlnM +3.806e-15 E(x_prod) -3.747e-16 top accepted True cond 9.840e+01
+  T w=1/3 x_top=11.5964 2wL=1000 tol=1e-11: e_alpha +4.550e-18 dlnM +3.806e-15 E(x_prod) -3.747e-16 top accepted True cond 9.840e+01
+  T w=2/9 x_top=11.3621 2wL=10 tol=1e-10: e_alpha +5.085e-06 dlnM +1.899e-05 E(x_prod) -2.270e-06 top accepted False cond 8.343e+14
+  T w=2/9 x_top=11.3621 2wL=10 tol=1e-11: e_alpha +5.085e-06 dlnM +1.899e-05 E(x_prod) -2.270e-06 top accepted False cond 8.343e+14
+  T w=2/9 x_top=11.3621 2wL=30 tol=1e-10: e_alpha +7.900e-15 dlnM -1.861e-13 E(x_prod) +2.161e-14 top accepted True cond 2.780e+05
+  T w=2/9 x_top=11.3621 2wL=30 tol=1e-11: e_alpha +7.900e-15 dlnM -1.861e-13 E(x_prod) +2.161e-14 top accepted True cond 2.780e+05
+  T w=2/9 x_top=11.3621 2wL=100 tol=1e-10: e_alpha -5.402e-16 dlnM +4.124e-15 E(x_prod) -3.331e-16 top accepted True cond 9.185e+02
+  T w=2/9 x_top=11.3621 2wL=100 tol=1e-11: e_alpha -5.402e-16 dlnM +4.124e-15 E(x_prod) -3.331e-16 top accepted True cond 9.185e+02
+  T w=2/9 x_top=11.3621 2wL=300 tol=1e-10: e_alpha -3.895e-16 dlnM -5.080e-15 E(x_prod) +7.910e-16 top accepted True cond 2.651e+02
+  T w=2/9 x_top=11.3621 2wL=300 tol=1e-11: e_alpha -3.895e-16 dlnM -5.080e-15 E(x_prod) +7.910e-16 top accepted True cond 2.651e+02
+  T w=2/9 x_top=11.3621 2wL=1000 tol=1e-10: e_alpha +5.149e-16 dlnM -8.615e-16 E(x_prod) +4.302e-16 top accepted True cond 1.021e+02
+  T w=2/9 x_top=11.3621 2wL=1000 tol=1e-11: e_alpha +5.149e-16 dlnM -8.615e-16 E(x_prod) +4.857e-16 top accepted True cond 1.021e+02
+  T w=1/5 x_top=11.2282 2wL=10 tol=1e-10: e_alpha +6.897e-06 dlnM -4.596e-05 E(x_prod) +1.044e-05 top accepted False cond 4.875e+14
+  T w=1/5 x_top=11.2282 2wL=10 tol=1e-11: e_alpha +6.897e-06 dlnM -4.596e-05 E(x_prod) +1.044e-05 top accepted False cond 4.875e+14
+  T w=1/5 x_top=11.2282 2wL=30 tol=1e-10: e_alpha +5.358e-15 dlnM +1.018e-13 E(x_prod) -7.661e-15 top accepted True cond 2.769e+05
+  T w=1/5 x_top=11.2282 2wL=30 tol=1e-11: e_alpha +5.358e-15 dlnM +1.018e-13 E(x_prod) -7.661e-15 top accepted True cond 2.769e+05
+  T w=1/5 x_top=11.2282 2wL=100 tol=1e-10: e_alpha -1.490e-15 dlnM +6.432e-16 E(x_prod) -8.327e-17 top accepted True cond 9.323e+02
+  T w=1/5 x_top=11.2282 2wL=100 tol=1e-11: e_alpha -1.490e-15 dlnM +6.432e-16 E(x_prod) -8.327e-17 top accepted True cond 9.323e+02
+  T w=1/5 x_top=11.2282 2wL=300 tol=1e-10: e_alpha +9.270e-16 dlnM -9.857e-17 E(x_prod) +5.551e-17 top accepted True cond 2.707e+02
+  T w=1/5 x_top=11.2282 2wL=300 tol=1e-11: e_alpha +9.270e-16 dlnM -9.857e-17 E(x_prod) +5.551e-17 top accepted True cond 2.707e+02
+  T w=1/5 x_top=11.2282 2wL=1000 tol=1e-10: e_alpha -2.815e-16 dlnM +8.905e-16 E(x_prod) +5.551e-17 top accepted True cond 1.042e+02
+  T w=1/5 x_top=11.2282 2wL=1000 tol=1e-11: e_alpha -2.815e-16 dlnM +8.905e-16 E(x_prod) +5.551e-17 top accepted True cond 1.042e+02
+  T w=1/9 x_top=10.0428 2wL=10 tol=1e-10: e_alpha +4.613e-05 dlnM +1.541e-04 E(x_prod) -2.735e-05 top accepted False cond 8.087e+13
+  T w=1/9 x_top=10.0428 2wL=10 tol=1e-11: e_alpha +4.613e-05 dlnM +1.541e-04 E(x_prod) -2.735e-05 top accepted False cond 8.087e+13
+  T w=1/9 x_top=10.0428 2wL=30 tol=1e-10: e_alpha -2.317e-15 dlnM -6.064e-14 E(x_prod) +6.495e-15 top accepted True cond 2.597e+05
+  T w=1/9 x_top=10.0428 2wL=30 tol=1e-11: e_alpha -2.317e-15 dlnM -6.064e-14 E(x_prod) +6.495e-15 top accepted True cond 2.597e+05
+  T w=1/9 x_top=10.0428 2wL=100 tol=1e-10: e_alpha +6.147e-16 dlnM +3.100e-16 E(x_prod) +9.159e-16 top accepted True cond 1.078e+03
+  T w=1/9 x_top=10.0428 2wL=100 tol=1e-11: e_alpha +6.147e-16 dlnM +3.100e-16 E(x_prod) +9.159e-16 top accepted True cond 1.078e+03
+  T w=1/9 x_top=10.0428 2wL=300 tol=1e-10: e_alpha -8.510e-16 dlnM -2.080e-15 E(x_prod) -5.551e-16 top accepted True cond 3.246e+02
+  T w=1/9 x_top=10.0428 2wL=300 tol=1e-11: e_alpha -8.510e-16 dlnM -2.080e-15 E(x_prod) -5.274e-16 top accepted True cond 3.246e+02
+  T w=1/9 x_top=10.0428 2wL=1000 tol=1e-10: e_alpha -7.288e-16 dlnM -1.363e-15 E(x_prod) +1.110e-16 top accepted True cond 1.247e+02
+  T w=1/9 x_top=10.0428 2wL=1000 tol=1e-11: e_alpha -7.288e-16 dlnM -1.363e-15 E(x_prod) +1.110e-16 top accepted True cond 1.247e+02
+  G w=1/3 x_top=20.0855 2wL=10 tol=1e-10: e_alpha +1.060e-06 dlnM +2.226e-04 E(x_prod) -9.901e-06 top accepted False cond 6.330e+14
+  G w=1/3 x_top=20.0855 2wL=10 tol=1e-11: e_alpha +1.060e-06 dlnM +2.226e-04 E(x_prod) -9.901e-06 top accepted False cond 6.330e+14
+  G w=1/3 x_top=20.0855 2wL=30 tol=1e-10: e_alpha -1.401e-13 dlnM -3.129e-13 E(x_prod) -6.221e-14 top accepted True cond 4.604e+05
+  G w=1/3 x_top=20.0855 2wL=30 tol=1e-11: e_alpha -1.401e-13 dlnM -3.129e-13 E(x_prod) -6.221e-14 top accepted True cond 4.604e+05
+  G w=1/3 x_top=20.0855 2wL=100 tol=1e-10: e_alpha +5.632e-16 dlnM +7.979e-15 E(x_prod) -2.055e-16 top accepted True cond 4.759e+02
+  G w=1/3 x_top=20.0855 2wL=100 tol=1e-11: e_alpha +5.632e-16 dlnM +7.979e-15 E(x_prod) -2.055e-16 top accepted True cond 4.759e+02
+  G w=1/3 x_top=20.0855 2wL=300 tol=1e-10: e_alpha +9.733e-16 dlnM -3.861e-16 E(x_prod) -3.769e-18 top accepted True cond 1.095e+02
+  G w=1/3 x_top=20.0855 2wL=300 tol=1e-11: e_alpha +9.733e-16 dlnM -3.861e-16 E(x_prod) -3.769e-18 top accepted True cond 1.095e+02
+  G w=1/3 x_top=20.0855 2wL=1000 tol=1e-10: e_alpha +5.632e-16 dlnM -1.055e-14 E(x_prod) +2.657e-16 top accepted True cond 3.217e+01
+  G w=1/3 x_top=20.0855 2wL=1000 tol=1e-11: e_alpha +5.632e-16 dlnM -1.055e-14 E(x_prod) +2.657e-16 top accepted True cond 3.217e+01
+  G w=2/9 x_top=24.1026 2wL=10 tol=1e-10: e_alpha -6.261e-04 dlnM +4.826e-03 E(x_prod) -3.727e-04 top accepted False cond 1.102e+13
+  G w=2/9 x_top=24.1026 2wL=10 tol=1e-11: e_alpha -6.261e-04 dlnM +4.826e-03 E(x_prod) -3.727e-04 top accepted False cond 1.102e+13
+  G w=2/9 x_top=24.1026 2wL=30 tol=1e-10: e_alpha -4.890e-14 dlnM -2.297e-12 E(x_prod) +2.029e-14 top accepted True cond 5.285e+05
+  G w=2/9 x_top=24.1026 2wL=30 tol=1e-11: e_alpha -4.890e-14 dlnM -2.297e-12 E(x_prod) +2.034e-14 top accepted True cond 5.285e+05
+  G w=2/9 x_top=24.1026 2wL=100 tol=1e-10: e_alpha +7.065e-16 dlnM +5.312e-15 E(x_prod) -4.753e-16 top accepted True cond 3.931e+02
+  G w=2/9 x_top=24.1026 2wL=100 tol=1e-11: e_alpha +7.065e-16 dlnM +5.312e-15 E(x_prod) -4.588e-16 top accepted True cond 3.931e+02
+  G w=2/9 x_top=24.1026 2wL=300 tol=1e-10: e_alpha +9.305e-16 dlnM +1.939e-15 E(x_prod) -1.821e-17 top accepted True cond 8.673e+01
+  G w=2/9 x_top=24.1026 2wL=300 tol=1e-11: e_alpha +9.305e-16 dlnM +1.939e-15 E(x_prod) -1.821e-17 top accepted True cond 8.673e+01
+  G w=2/9 x_top=24.1026 2wL=1000 tol=1e-10: e_alpha -7.730e-17 dlnM +9.605e-15 E(x_prod) -1.206e-16 top accepted True cond 2.388e+01
+  G w=2/9 x_top=24.1026 2wL=1000 tol=1e-11: e_alpha -7.730e-17 dlnM +9.605e-15 E(x_prod) -9.801e-17 top accepted True cond 2.388e+01
+  G w=1/5 x_top=25.1069 2wL=10 tol=1e-10: e_alpha -6.132e-04 dlnM +4.738e-03 E(x_prod) -3.619e-04 top accepted False cond 1.186e+13
+  G w=1/5 x_top=25.1069 2wL=10 tol=1e-11: e_alpha -6.132e-04 dlnM +4.738e-03 E(x_prod) -3.619e-04 top accepted False cond 1.186e+13
+  G w=1/5 x_top=25.1069 2wL=30 tol=1e-10: e_alpha +4.105e-14 dlnM -4.769e-13 E(x_prod) +2.901e-14 top accepted True cond 5.401e+05
+  G w=1/5 x_top=25.1069 2wL=30 tol=1e-11: e_alpha +4.105e-14 dlnM -4.769e-13 E(x_prod) +2.909e-14 top accepted True cond 5.401e+05
+  G w=1/5 x_top=25.1069 2wL=100 tol=1e-10: e_alpha -8.736e-18 dlnM -3.323e-15 E(x_prod) -1.917e-16 top accepted True cond 3.796e+02
+  G w=1/5 x_top=25.1069 2wL=100 tol=1e-11: e_alpha -8.736e-18 dlnM -3.323e-15 E(x_prod) -1.657e-16 top accepted True cond 3.796e+02
+  G w=1/5 x_top=25.1069 2wL=300 tol=1e-10: e_alpha +3.133e-16 dlnM -7.813e-15 E(x_prod) +1.847e-16 top accepted True cond 8.187e+01
+  G w=1/5 x_top=25.1069 2wL=300 tol=1e-11: e_alpha +3.133e-16 dlnM -7.813e-15 E(x_prod) +1.847e-16 top accepted True cond 8.187e+01
+  G w=1/5 x_top=25.1069 2wL=1000 tol=1e-10: e_alpha -8.736e-18 dlnM +1.841e-15 E(x_prod) -2.030e-16 top accepted True cond 2.261e+01
+  G w=1/5 x_top=25.1069 2wL=1000 tol=1e-11: e_alpha -8.736e-18 dlnM +1.841e-15 E(x_prod) -1.674e-16 top accepted True cond 2.261e+01
+  G w=1/9 x_top=30.1283 2wL=10 tol=1e-10: e_alpha +2.056e-05 dlnM +4.948e-04 E(x_prod) -1.334e-05 top accepted False cond 3.578e+14
+  G w=1/9 x_top=30.1283 2wL=10 tol=1e-11: e_alpha +2.056e-05 dlnM +4.948e-04 E(x_prod) -1.334e-05 top accepted False cond 3.578e+14
+  G w=1/9 x_top=30.1283 2wL=30 tol=1e-10: e_alpha -9.930e-16 dlnM +1.950e-12 E(x_prod) -3.568e-14 top accepted True cond 5.779e+05
+  G w=1/9 x_top=30.1283 2wL=30 tol=1e-11: e_alpha -9.930e-16 dlnM +1.950e-12 E(x_prod) -3.568e-14 top accepted True cond 5.779e+05
+  G w=1/9 x_top=30.1283 2wL=100 tol=1e-10: e_alpha -3.133e-17 dlnM -1.261e-14 E(x_prod) +1.405e-16 top accepted True cond 3.305e+02
+  G w=1/9 x_top=30.1283 2wL=100 tol=1e-11: e_alpha -3.133e-17 dlnM -1.261e-14 E(x_prod) +2.567e-16 top accepted True cond 3.305e+02
+  G w=1/9 x_top=30.1283 2wL=300 tol=1e-10: e_alpha +2.091e-16 dlnM -1.569e-14 E(x_prod) +4.424e-16 top accepted True cond 6.194e+01
+  G w=1/9 x_top=30.1283 2wL=300 tol=1e-11: e_alpha +2.091e-16 dlnM -1.569e-14 E(x_prod) +4.424e-16 top accepted True cond 6.194e+01
+  G w=1/9 x_top=30.1283 2wL=1000 tol=1e-10: e_alpha -1.515e-16 dlnM -5.734e-15 E(x_prod) +1.197e-16 top accepted True cond 1.798e+01
+  G w=1/9 x_top=30.1283 2wL=1000 tol=1e-11: e_alpha -1.515e-16 dlnM -5.734e-15 E(x_prod) +1.197e-16 top accepted True cond 1.798e+01
+
+READING 1: K_c within tolerance at production's T hand-over (x_T(e3) <= x_top <= x_T(e3) + 2 pi), degree 24, both tol
+  [reading] T deg=24 2wL=10: holds=False in 0/32 cells; worst ratio 1.85e+06; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [reading] T deg=24 2wL=30: holds=True in 32/32 cells; worst ratio 0.00502; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [reading] T deg=24 2wL=100: holds=True in 32/32 cells; worst ratio 0.000123; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [reading] T deg=24 2wL=300: holds=True in 32/32 cells; worst ratio 5.96e-05; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [reading] T deg=24 2wL=1000: holds=True in 32/32 cells; worst ratio 5.25e-05; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [statement] T deg=32 2wL=10: holds=False in 0/32 cells; worst ratio 7.11e+08; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [statement] T deg=32 2wL=30: holds=False in 14/32 cells; worst ratio 14.4; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [statement] T deg=32 2wL=100: holds=True in 32/32 cells; worst ratio 6.67e-05; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [statement] T deg=32 2wL=300: holds=True in 32/32 cells; worst ratio 9.26e-05; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [statement] T deg=32 2wL=1000: holds=True in 32/32 cells; worst ratio 6.54e-05; x_top used [10.0428, 11.2282, 11.3621, 11.5964, 11.6, 13.0, 15.0]
+  [statement] G deg=24 2wL=10: holds=False in 0/12 cells; worst ratio 5.31e+07; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+  [statement] G deg=24 2wL=30: holds=True in 12/12 cells; worst ratio 0.0477; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+  [statement] G deg=24 2wL=100: holds=True in 12/12 cells; worst ratio 0.000156; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+  [statement] G deg=24 2wL=300: holds=True in 12/12 cells; worst ratio 0.00019; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+  [statement] G deg=24 2wL=1000: holds=True in 12/12 cells; worst ratio 0.000106; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+  [statement] G deg=32 2wL=10: holds=False in 0/12 cells; worst ratio 3.27e+08; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+  [statement] G deg=32 2wL=30: holds=False in 0/12 cells; worst ratio 300; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+  [statement] G deg=32 2wL=100: holds=True in 12/12 cells; worst ratio 0.000529; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+  [statement] G deg=32 2wL=300: holds=True in 12/12 cells; worst ratio 0.000147; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+  [statement] G deg=32 2wL=1000: holds=True in 12/12 cells; worst ratio 0.000208; x_top used [20.0855, 24.1026, 25.0, 25.1069, 30.1283]
+
+READING 2: T's floor is set by the domain, not by the method: exists Lambda* with floor <= 8 for every w, both tol, degree 24, at every listed 2wL >= Lambda*
+  2wL=10: floor <= 8 at every w and both tol: False  (floors w=1/3: none in the list/none in the list, w=2/9: none in the list/none in the list, w=1/5: none in the list/none in the list, w=1/9: none in the list/none in the list)
+  2wL=30: floor <= 8 at every w and both tol: True  (floors w=1/3: 2/2, w=2/9: 2/2, w=1/5: 2/2, w=1/9: 2/2)
+  2wL=100: floor <= 8 at every w and both tol: True  (floors w=1/3: 2/2, w=2/9: 2/2, w=1/5: 2/2, w=1/9: 2/2)
+  2wL=300: floor <= 8 at every w and both tol: True  (floors w=1/3: 2/2, w=2/9: 2/2, w=1/5: 2/4, w=1/9: 2/4)
+  2wL=1000: floor <= 8 at every w and both tol: True  (floors w=1/3: 2/2, w=2/9: 2/4, w=1/5: 2/4, w=1/9: 2/4)
+  READING 2 holds: True; smallest Lambda* = 30.0
+  [statement] degree 32, 2wL=10: floor <= 8 everywhere: False
+  [statement] degree 32, 2wL=30: floor <= 8 everywhere: False
+  [statement] degree 32, 2wL=100: floor <= 8 everywhere: True
+  [statement] degree 32, 2wL=300: floor <= 8 everywhere: True
+  [statement] degree 32, 2wL=1000: floor <= 8 everywhere: True
+
+TOLERANCES SIDE BY SIDE: readings differing between 1e-10 and 1e-11 by more than 1e-10 (alpha, dlnM) or 1e-9 rad (E)
+  T w=1/3 x_top=25 2wL=30 deg=32 at 1.0: e_dlnM -7.585e-09 vs -7.136e-09
+  T w=1/3 x_top=25 2wL=30 deg=32 at 1.5: e_dlnM -1.107e-08 vs -1.040e-08
+  T w=1/3 x_top=20.0855 2wL=30 deg=32 at 1.0: e_dlnM -1.694e-10 vs +9.658e-12
+  T w=1/3 x_top=20 2wL=30 deg=32 at 1.0: e_dlnM -3.561e-10 vs -2.234e-10
+  T w=1/3 x_top=15 2wL=30 deg=32 at 1.0: e_dlnM +4.197e-11 vs -1.125e-10
+  T w=1/3 x_top=13 2wL=30 deg=32 at 1.0: e_dlnM +7.459e-11 vs -4.259e-10
+  T w=1/3 x_top=13 2wL=30 deg=32 at 1.5: e_dlnM +2.504e-10 vs -4.977e-10
+  T w=1/3 x_top=13 2wL=30 deg=32 at 2.0: e_dlnM +4.771e-10 vs -3.541e-10
+  T w=1/3 x_top=11.5964 2wL=30 deg=32 at 1.0: e_dlnM -4.375e-10 vs -2.068e-10
+  T w=1/3 x_top=11.5964 2wL=30 deg=32 at 1.5: e_dlnM -7.556e-10 vs -4.428e-10
+  G w=1/3 x_top=2 2wL=10 deg=24 at 2.0: e_dlnM -2.596e-08 vs -2.609e-08
+  T w=2/9 x_top=25 2wL=30 deg=32 at 1.0: e_dlnM +2.241e-09 vs -3.591e-10
+  T w=2/9 x_top=25 2wL=30 deg=32 at 1.5: e_alpha -2.537e-10 vs -1.461e-10
+  T w=2/9 x_top=25 2wL=30 deg=32 at 1.5: e_dlnM +2.684e-09 vs -9.689e-10
+  T w=2/9 x_top=24.1026 2wL=30 deg=32 at 1.0: e_dlnM -6.130e-09 vs -4.647e-09
+  T w=2/9 x_top=24.1026 2wL=30 deg=32 at 1.5: e_alpha +4.413e-10 vs +3.127e-10
+  T w=2/9 x_top=24.1026 2wL=30 deg=32 at 1.5: e_dlnM -5.945e-09 vs -5.156e-09
+  T w=2/9 x_top=20 2wL=30 deg=32 at 1.0: e_dlnM +1.210e-09 vs +1.443e-10
+  T w=2/9 x_top=20 2wL=30 deg=32 at 1.5: e_alpha +3.557e-11 vs -1.088e-10
+  T w=2/9 x_top=20 2wL=30 deg=32 at 1.5: e_dlnM +3.097e-09 vs +3.441e-09
+  T w=2/9 x_top=18 2wL=30 deg=32 at 1.5: e_dlnM -5.248e-10 vs +3.522e-10
+  T w=2/9 x_top=15 2wL=30 deg=32 at 1.0: e_dlnM -3.068e-10 vs -4.229e-10
+  T w=2/9 x_top=13 2wL=30 deg=32 at 1.0: e_dlnM +6.780e-11 vs -3.128e-10
+  T w=2/9 x_top=13 2wL=30 deg=32 at 1.5: e_dlnM +2.443e-10 vs -3.407e-10
+  T w=2/9 x_top=13 2wL=30 deg=32 at 2.0: e_dlnM +4.834e-10 vs -1.955e-10
+  T w=2/9 x_top=11.6 2wL=30 deg=32 at 1.0: e_dlnM -1.092e-10 vs -3.524e-10
+  T w=2/9 x_top=11.6 2wL=30 deg=32 at 1.5: e_dlnM -1.492e-10 vs -4.842e-10
+  T w=2/9 x_top=8 2wL=30 deg=32 at 1.0: e_dlnM -6.523e-11 vs +5.887e-11
+  T w=2/9 x_top=8 2wL=30 deg=32 at 1.5: e_dlnM +2.236e-11 vs +2.039e-10
+  T w=2/9 x_top=8 2wL=30 deg=32 at 2.0: e_dlnM +1.291e-10 vs -1.550e-10
+  T w=2/9 x_top=6 2wL=30 deg=32 at 1.5: e_dlnM -7.682e-11 vs +7.107e-11
+  T w=2/9 x_top=6 2wL=30 deg=32 at 2.0: e_dlnM -1.056e-10 vs +1.006e-10
+  T w=2/9 x_top=2 2wL=10 deg=32 at 1.0: E +nan vs +nan
+  T w=2/9 x_top=2 2wL=10 deg=32 at 1.5: E +nan vs +nan
+  T w=2/9 x_top=2 2wL=10 deg=32 at 2.0: E +nan vs +nan
+  T w=2/9 x_top=2 2wL=10 deg=32 at 10.0: E +nan vs +nan
+  T w=2/9 x_top=2 2wL=10 deg=32 at x_prod: E +nan vs +nan
+  G w=2/9 x_top=20 2wL=30 deg=32 at 1.0: e_dlnM -3.108e-09 vs -3.239e-09
+  T w=1/5 x_top=25 2wL=30 deg=32 at 1.0: e_dlnM +2.107e-09 vs +2.703e-09
+  T w=1/5 x_top=25 2wL=30 deg=32 at 1.5: e_dlnM +3.417e-09 vs +4.313e-09
+  T w=1/5 x_top=20 2wL=30 deg=32 at 1.0: e_alpha -5.613e-11 vs +9.467e-11
+  T w=1/5 x_top=20 2wL=30 deg=32 at 1.0: e_dlnM -5.668e-10 vs +9.023e-10
+  T w=1/5 x_top=20 2wL=30 deg=32 at 1.5: e_alpha -8.250e-11 vs +1.337e-10
+  T w=1/5 x_top=20 2wL=30 deg=32 at 1.5: e_dlnM +2.827e-10 vs -5.132e-10
+  T w=1/5 x_top=18 2wL=30 deg=32 at 1.0: e_alpha +1.978e-11 vs +2.206e-10
+  T w=1/5 x_top=18 2wL=30 deg=32 at 1.0: e_dlnM +4.830e-10 vs +9.488e-10
+  T w=1/5 x_top=18 2wL=30 deg=32 at 1.5: e_dlnM +6.367e-10 vs +2.957e-09
+  T w=1/5 x_top=13 2wL=30 deg=32 at 1.0: e_dlnM -2.619e-10 vs +9.023e-11
+  T w=1/5 x_top=13 2wL=30 deg=32 at 1.5: e_dlnM -5.747e-10 vs -4.328e-11
+  T w=1/5 x_top=13 2wL=30 deg=32 at 2.0: e_dlnM -9.158e-10 vs -3.117e-10
+  T w=1/5 x_top=11.2282 2wL=30 deg=32 at 1.0: e_dlnM -3.947e-10 vs -5.131e-10
+  T w=1/5 x_top=11.2282 2wL=30 deg=32 at 1.5: e_dlnM -1.298e-09 vs -1.437e-09
+  T w=1/5 x_top=11.2282 2wL=30 deg=32 at 2.0: e_dlnM +2.074e-10 vs +3.824e-10
+  T w=1/5 x_top=10 2wL=30 deg=32 at 2.0: e_dlnM +2.766e-10 vs +1.576e-10
+  G w=1/5 x_top=20 2wL=30 deg=32 at 1.0: e_dlnM +3.070e-09 vs +2.783e-09
+  G w=1/5 x_top=20 2wL=30 deg=32 at 1.5: e_dlnM +7.416e-09 vs +7.549e-09
+  T w=1/9 x_top=30.1283 2wL=30 deg=32 at 1.0: e_alpha -6.718e-10 vs -4.665e-10
+  T w=1/9 x_top=30.1283 2wL=30 deg=32 at 1.0: e_dlnM +9.482e-09 vs +8.771e-09
+  T w=1/9 x_top=20 2wL=30 deg=32 at 1.0: e_dlnM -4.522e-10 vs -8.994e-10
+  T w=1/9 x_top=20 2wL=30 deg=32 at 1.5: e_dlnM -4.064e-09 vs -3.453e-09
+  total 72

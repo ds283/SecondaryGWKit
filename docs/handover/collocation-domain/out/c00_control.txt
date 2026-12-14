@@ -1,0 +1,162 @@
+# c00_control.txt
+# script c00_control.py sha256 e7b51abe8d5179b8e59761337f2c9b4f7e5ac69da8980e3d202c9d45c3223bb8
+# imports cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# imports ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# imports s01_references.py sha256 bb325e9bf78bf19669c231b72a13763728143cae3b90be27ce6045bead454ee8
+# imports s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+copy ep_common.py: exact-phase ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599  from_16 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599  identical=True
+copy s01_references.py: exact-phase bb325e9bf78bf19669c231b72a13763728143cae3b90be27ce6045bead454ee8  from_16 bb325e9bf78bf19669c231b72a13763728143cae3b90be27ce6045bead454ee8  identical=True
+copy s04_Kc.py: exact-phase 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05  from_16 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05  identical=True
+s04_Kc imported from /Users/ds283/Documents/Code/SecondaryGWKit-handover-17/docs/handover/collocation-domain/scripts/from_16/s04_Kc.py
+control T w=2/9, both tolerances: printed 146 lines, committed 146 lines, identical 146, differing 0; reproduces exactly = True
+wall time 1.5 s
+
+the printed lines:
+T w=2/9 tol=1e-10: intervals=71 (9.11/decade, 134 attempts) accepted=7 down to x=9.415 newton=1803 maxjoin(accepted)=5.55e-16 x_cond=9.415 condfloor<window=True admixture=1.483e-17 exact@handover=True worst/band=2.85e-05 <1e-7=True floor=6.01259 fixed-point converged 6/71
+    x=400: w -8.966e-17 M -1.391e-18 E -3.469e-18 | x=100: w -1.339e-17 M +8.125e-16 E -8.674e-18 | x=19: w +5.692e-17 M -4.888e-16 E -5.412e-16 | x=10: w -3.555e-16 M -1.822e-15 E -8.327e-16 | x=5: w +1.742e-01 M -8.770e+00 E +nan | x=2: w +2.788e+00 M -2.059e+01 E +nan
+      x 6.175e+07..6.558e+06 depth 0 newton 1 acc True res 1.0e-29 trail 1.7e-17 cond 1.000e+00 2wL 2.941e+07 fp converged it 1
+      x 6.558e+06..6.966e+05 depth 0 newton 1 acc True res 2.6e-26 trail 2.6e-17 cond 1.000e+00 2wL 3.124e+06 fp converged it 1
+      x 6.966e+05..7.398e+04 depth 0 newton 1 acc True res 2.0e-22 trail 6.8e-17 cond 1.000e+00 2wL 3.318e+05 fp converged it 1
+      x 7.398e+04..7858 depth 0 newton 2 acc True res 9.1e-24 trail 1.2e-16 cond 1.000e+00 2wL 3.524e+04 fp converged it 2
+      x 7858..834.6 depth 0 newton 2 acc True res 2.6e-22 trail 1.3e-16 cond 1.015e+00 2wL 3743 fp converged it 2
+      x 834.6..88.64 depth 0 newton 2 acc True res 4.7e-20 trail 1.5e-16 cond 3.005e+00 2wL 397.5 fp converged it 3
+      x 88.64..9.415 depth 0 newton 3 acc True res 1.5e-15 trail 1.3e-16 cond 6.705e+02 2wL 41.6 fp stalled (update grew 10 times running) it 17
+      x 9.415..9.091 depth 6 newton 30 acc False res 2.4e+01 trail 1.8e-12 cond 5.823e+14 2wL 0.4879 fp domain it 4
+      x 9.091..8.778 depth 6 newton 30 acc False res 1.8e-01 trail 5.7e-14 cond 1.270e+16 2wL 0.6208 fp domain it 4
+      x 8.778..8.476 depth 6 newton 30 acc False res 5.2e-01 trail 3.4e-13 cond 4.896e+15 2wL 0.6768 fp domain it 4
+      x 8.476..8.184 depth 6 newton 30 acc False res 8.0e+05 trail 6.5e-07 cond 4.092e+04 2wL 0.212 fp domain it 4
+      x 8.184..7.902 depth 6 newton 30 acc False res 1.1e+12 trail 6.4e-06 cond 2.604e+09 2wL 2.554 fp domain it 3
+      x 7.902..7.63 depth 6 newton 30 acc False res 5.5e+245 trail 4.1e-06 cond 9.932e+242 2wL 0.003078 fp domain it 3
+      x 7.63..7.367 depth 6 newton 30 acc False res 4.6e+00 trail 3.0e-12 cond 1.266e+15 2wL 0.1605 fp domain it 4
+      x 7.367..7.114 depth 6 newton 9 acc False res inf trail nan cond inf 2wL inf fp domain it 4
+      x 7.114..6.869 depth 6 newton 30 acc False res 5.7e-02 trail 2.0e-13 cond 5.341e+15 2wL 1.18 fp domain it 4
+      x 6.869..6.632 depth 6 newton 30 acc False res 2.3e+03 trail 1.4e-13 cond 2.347e+08 2wL 1.712 fp domain it 4
+      x 6.632..6.404 depth 6 newton 30 acc False res 5.0e+08 trail 2.5e-06 cond 5.661e+06 2wL 0.3536 fp domain it 4
+      x 6.404..6.183 depth 6 newton 30 acc False res 1.4e+02 trail 5.3e-10 cond 3.175e+11 2wL 0.215 fp domain it 4
+      x 6.183..5.971 depth 6 newton 30 acc False res 3.1e+14 trail 3.5e-14 cond 1.778e+00 2wL 5.495e+06 fp domain it 3
+      x 5.971..5.765 depth 6 newton 30 acc False res 3.1e+08 trail 4.1e-08 cond 3.333e+06 2wL 0.5052 fp domain it 3
+      x 5.765..5.567 depth 6 newton 30 acc False res 2.1e+19 trail 1.6e-07 cond 1.574e+04 2wL 1.491e+07 fp domain it 4
+      x 5.567..5.375 depth 6 newton 30 acc False res 3.5e+08 trail 5.5e-07 cond 4.289e+06 2wL 0.2223 fp domain it 3
+      x 5.375..5.19 depth 6 newton 30 acc False res 1.1e+05 trail 8.0e-07 cond 2.655e+04 2wL 0.1901 fp domain it 4
+      x 5.19..5.011 depth 6 newton 30 acc False res 1.6e+13 trail 1.6e-10 cond 4.505e+03 2wL 2.075e+04 fp domain it 3
+      x 5.011..4.839 depth 6 newton 30 acc False res 2.6e-02 trail 2.3e-13 cond 1.150e+16 2wL 0.359 fp domain it 3
+      x 4.839..4.672 depth 6 newton 30 acc False res 6.1e+03 trail 6.0e-13 cond 1.367e+09 2wL 3.311 fp domain it 3
+      x 4.672..4.511 depth 6 newton 30 acc False res 1.4e+00 trail 5.8e-11 cond 4.262e+15 2wL 0.05859 fp domain it 3
+      x 4.511..4.356 depth 6 newton 30 acc False res 8.9e+09 trail 2.2e-09 cond 4.051e+07 2wL 0.7571 fp domain it 4
+      x 4.356..4.206 depth 6 newton 30 acc False res 1.1e+04 trail 2.4e-08 cond 3.023e+07 2wL 0.3086 fp domain it 3
+      x 4.206..4.061 depth 6 newton 30 acc False res 1.2e+82 trail 1.0e-08 cond 1.706e+02 2wL 2.447e+39 fp domain it 4
+      x 4.061..3.921 depth 6 newton 30 acc False res 7.3e+02 trail 5.8e-09 cond 2.096e+10 2wL 0.799 fp domain it 3
+      x 3.921..3.786 depth 6 newton 30 acc False res 5.0e+02 trail 1.0e-11 cond 3.503e+13 2wL 0.6134 fp domain it 3
+      x 3.786..3.656 depth 6 newton 30 acc False res 7.3e-01 trail 1.2e-12 cond 1.311e+15 2wL 0.121 fp domain it 3
+      x 3.656..3.53 depth 6 newton 30 acc False res 2.9e+00 trail 4.3e-13 cond 4.657e+15 2wL 0.6383 fp domain it 3
+      x 3.53..3.408 depth 6 newton 30 acc False res 8.2e+24 trail 1.0e-04 cond 9.283e+20 2wL 11.77 fp domain it 3
+      x 3.408..3.291 depth 6 newton 30 acc False res 6.8e+01 trail 4.3e-14 cond 1.169e+17 2wL 0.2887 fp domain it 3
+      x 3.291..3.178 depth 6 newton 30 acc False res 3.7e-01 trail 2.5e-13 cond 7.220e+15 2wL 0.7414 fp domain it 3
+      x 3.178..3.068 depth 6 newton 30 acc False res 8.7e+17 trail 3.9e-11 cond 1.083e+03 2wL 6.081e+06 fp domain it 3
+      x 3.068..2.963 depth 6 newton 30 acc False res 4.4e+00 trail 1.3e-10 cond 1.150e+15 2wL 0.08613 fp domain it 3
+      x 2.963..2.861 depth 6 newton 30 acc False res 9.0e-01 trail 8.6e-14 cond 4.389e+16 2wL 0.1244 fp domain it 3
+      x 2.861..2.762 depth 6 newton 30 acc False res 6.7e+268 trail 4.7e-13 cond 6.821e+01 2wL 6.05e+132 fp domain it 3
+      x 2.762..2.667 depth 6 newton 30 acc False res 2.1e+03 trail 2.2e-10 cond 4.236e+13 2wL 0.04119 fp domain it 3
+      x 2.667..2.575 depth 6 newton 30 acc False res 1.1e+12 trail 6.9e-08 cond 2.366e+08 2wL 2.999 fp domain it 3
+      x 2.575..2.487 depth 6 newton 30 acc False res 2.0e+01 trail 1.2e-11 cond 2.452e+16 2wL 0.04221 fp domain it 2
+      x 2.487..2.401 depth 6 newton 30 acc False res 2.8e+40 trail 6.3e-04 cond 1.426e+34 2wL 297.3 fp domain it 2
+      x 2.401..2.318 depth 6 newton 30 acc False res 7.5e+00 trail 5.8e-11 cond 4.720e+15 2wL 0.07232 fp domain it 2
+      x 2.318..2.239 depth 6 newton 30 acc False res 2.8e+02 trail 3.4e-08 cond 1.256e+12 2wL 0.026 fp domain it 2
+      x 2.239..2.161 depth 6 newton 30 acc False res 2.6e+05 trail 5.3e-06 cond 1.054e+05 2wL 0.1084 fp domain it 2
+      x 2.161..2.087 depth 6 newton 30 acc False res 6.2e+02 trail 1.3e-12 cond 6.321e+13 2wL 3.05 fp domain it 2
+      x 2.087..2.015 depth 6 newton 4 acc False res inf trail nan cond inf 2wL inf fp domain it 2
+      x 2.015..1.946 depth 6 newton 30 acc False res 1.6e+11 trail 2.0e-06 cond 2.588e+08 2wL 0.2049 fp domain it 2
+      x 1.946..1.879 depth 6 newton 30 acc False res 6.6e+00 trail 2.3e-12 cond 4.162e+15 2wL 0.1508 fp domain it 2
+      x 1.879..1.814 depth 6 newton 2 acc False res inf trail nan cond inf 2wL inf fp domain it 1
+      x 1.814..1.752 depth 6 newton 30 acc False res 2.3e+01 trail 2.6e-11 cond 5.976e+15 2wL 0.04781 fp domain it 3
+      x 1.752..1.691 depth 6 newton 29 acc False res inf trail nan cond inf 2wL inf fp domain it 3
+      x 1.691..1.633 depth 6 newton 30 acc False res 5.9e+00 trail 1.6e-13 cond 1.058e+17 2wL 0.1556 fp domain it 3
+      x 1.633..1.577 depth 6 newton 30 acc False res 5.4e+01 trail 5.9e-10 cond 3.815e+12 2wL 0.1192 fp domain it 1
+      x 1.577..1.523 depth 6 newton 30 acc False res 1.2e+06 trail 1.1e-07 cond 2.017e+04 2wL 1.692 fp domain it 1
+      x 1.523..1.47 depth 6 newton 30 acc False res 7.7e+53 trail 1.6e-02 cond 1.462e+40 2wL 7.764e+05 fp domain it 1
+      x 1.47..1.42 depth 6 newton 30 acc False res 2.7e+24 trail 5.6e-04 cond 1.216e+21 2wL 0.1391 fp domain it 1
+      x 1.42..1.371 depth 6 newton 30 acc False res 1.6e+17 trail 3.8e-10 cond 1.409e+10 2wL 395.2 fp domain it 1
+      x 1.371..1.324 depth 6 newton 30 acc False res 3.0e+01 trail 8.7e-14 cond 2.343e+16 2wL 0.691 fp domain it 1
+      x 1.324..1.278 depth 6 newton 4 acc False res inf trail nan cond inf 2wL inf fp domain it 1
+      x 1.278..1.234 depth 6 newton 30 acc False res 7.2e+20 trail 3.5e-08 cond 1.178e+15 2wL 59.4 fp domain it 1
+      x 1.234..1.191 depth 6 newton 30 acc False res 2.2e+01 trail 7.1e-13 cond 1.529e+16 2wL 0.1236 fp domain it 1
+      x 1.191..1.15 depth 6 newton 30 acc False res 2.4e+01 trail 1.9e-13 cond 2.618e+16 2wL 1.476 fp domain it 1
+      x 1.15..1.111 depth 6 newton 30 acc False res 3.1e+42 trail 8.8e-12 cond 1.415e+02 2wL 1.2e+19 fp domain it 1
+      x 1.111..1.073 depth 6 newton 30 acc False res 4.6e+20 trail 4.2e-04 cond 3.117e+16 2wL 6.803 fp domain it 1
+      x 1.073..1.036 depth 6 newton 3 acc False res inf trail 5.0e-09 cond inf 2wL 1.815e+296 fp domain it 1
+      x 1.036..1 depth 6 newton 30 acc False res 4.9e+09 trail 1.8e-06 cond 1.946e+06 2wL 0.2407 fp domain it 1
+T w=2/9 tol=1e-11: intervals=71 (9.11/decade, 134 attempts) accepted=7 down to x=9.415 newton=1805 maxjoin(accepted)=5.55e-16 x_cond=9.415 condfloor<window=True admixture=1.483e-17 exact@handover=True worst/band=0.000285 <1e-7=True floor=6.01259 fixed-point converged 6/71
+    x=400: w -8.966e-17 M -1.391e-18 E -6.072e-18 | x=100: w -1.339e-17 M +8.125e-16 E -1.214e-17 | x=19: w +5.692e-17 M -4.888e-16 E -5.412e-16 | x=10: w -3.555e-16 M -1.822e-15 E -8.327e-16 | x=5: w +1.742e-01 M -8.770e+00 E +nan | x=2: w +2.788e+00 M -2.059e+01 E +nan
+      x 6.175e+07..6.558e+06 depth 0 newton 1 acc True res 1.0e-29 trail 1.7e-17 cond 1.000e+00 2wL 2.941e+07 fp converged it 1
+      x 6.558e+06..6.966e+05 depth 0 newton 1 acc True res 2.6e-26 trail 2.6e-17 cond 1.000e+00 2wL 3.124e+06 fp converged it 1
+      x 6.966e+05..7.398e+04 depth 0 newton 2 acc True res 3.2e-26 trail 6.8e-17 cond 1.000e+00 2wL 3.318e+05 fp converged it 2
+      x 7.398e+04..7858 depth 0 newton 2 acc True res 9.1e-24 trail 1.2e-16 cond 1.000e+00 2wL 3.524e+04 fp converged it 2
+      x 7858..834.6 depth 0 newton 2 acc True res 2.6e-22 trail 1.3e-16 cond 1.015e+00 2wL 3743 fp converged it 2
+      x 834.6..88.64 depth 0 newton 3 acc True res 2.7e-20 trail 1.5e-16 cond 3.005e+00 2wL 397.5 fp converged it 3
+      x 88.64..9.415 depth 0 newton 3 acc True res 1.5e-15 trail 1.3e-16 cond 6.705e+02 2wL 41.6 fp stalled (update grew 10 times running) it 17
+      x 9.415..9.091 depth 6 newton 30 acc False res 2.4e+01 trail 1.8e-12 cond 5.823e+14 2wL 0.4879 fp domain it 4
+      x 9.091..8.778 depth 6 newton 30 acc False res 1.8e-01 trail 5.7e-14 cond 1.270e+16 2wL 0.6208 fp domain it 4
+      x 8.778..8.476 depth 6 newton 30 acc False res 5.2e-01 trail 3.4e-13 cond 4.896e+15 2wL 0.6768 fp domain it 4
+      x 8.476..8.184 depth 6 newton 30 acc False res 8.0e+05 trail 6.5e-07 cond 4.092e+04 2wL 0.212 fp domain it 4
+      x 8.184..7.902 depth 6 newton 30 acc False res 1.1e+12 trail 6.4e-06 cond 2.604e+09 2wL 2.554 fp domain it 3
+      x 7.902..7.63 depth 6 newton 30 acc False res 5.5e+245 trail 4.1e-06 cond 9.932e+242 2wL 0.003078 fp domain it 3
+      x 7.63..7.367 depth 6 newton 30 acc False res 4.6e+00 trail 3.0e-12 cond 1.266e+15 2wL 0.1605 fp domain it 4
+      x 7.367..7.114 depth 6 newton 9 acc False res inf trail nan cond inf 2wL inf fp domain it 4
+      x 7.114..6.869 depth 6 newton 30 acc False res 5.7e-02 trail 2.0e-13 cond 5.341e+15 2wL 1.18 fp domain it 4
+      x 6.869..6.632 depth 6 newton 30 acc False res 2.3e+03 trail 1.4e-13 cond 2.347e+08 2wL 1.712 fp domain it 4
+      x 6.632..6.404 depth 6 newton 30 acc False res 5.0e+08 trail 2.5e-06 cond 5.661e+06 2wL 0.3536 fp domain it 4
+      x 6.404..6.183 depth 6 newton 30 acc False res 1.4e+02 trail 5.3e-10 cond 3.175e+11 2wL 0.215 fp domain it 4
+      x 6.183..5.971 depth 6 newton 30 acc False res 3.1e+14 trail 3.5e-14 cond 1.778e+00 2wL 5.495e+06 fp domain it 3
+      x 5.971..5.765 depth 6 newton 30 acc False res 3.1e+08 trail 4.1e-08 cond 3.333e+06 2wL 0.5052 fp domain it 3
+      x 5.765..5.567 depth 6 newton 30 acc False res 2.1e+19 trail 1.6e-07 cond 1.574e+04 2wL 1.491e+07 fp domain it 4
+      x 5.567..5.375 depth 6 newton 30 acc False res 3.5e+08 trail 5.5e-07 cond 4.289e+06 2wL 0.2223 fp domain it 3
+      x 5.375..5.19 depth 6 newton 30 acc False res 1.1e+05 trail 8.0e-07 cond 2.655e+04 2wL 0.1901 fp domain it 4
+      x 5.19..5.011 depth 6 newton 30 acc False res 1.6e+13 trail 1.6e-10 cond 4.505e+03 2wL 2.075e+04 fp domain it 3
+      x 5.011..4.839 depth 6 newton 30 acc False res 2.6e-02 trail 2.3e-13 cond 1.150e+16 2wL 0.359 fp domain it 3
+      x 4.839..4.672 depth 6 newton 30 acc False res 6.1e+03 trail 6.0e-13 cond 1.367e+09 2wL 3.311 fp domain it 3
+      x 4.672..4.511 depth 6 newton 30 acc False res 1.4e+00 trail 5.8e-11 cond 4.262e+15 2wL 0.05859 fp domain it 3
+      x 4.511..4.356 depth 6 newton 30 acc False res 8.9e+09 trail 2.2e-09 cond 4.051e+07 2wL 0.7571 fp domain it 4
+      x 4.356..4.206 depth 6 newton 30 acc False res 1.1e+04 trail 2.4e-08 cond 3.023e+07 2wL 0.3086 fp domain it 3
+      x 4.206..4.061 depth 6 newton 30 acc False res 1.2e+82 trail 1.0e-08 cond 1.706e+02 2wL 2.447e+39 fp domain it 4
+      x 4.061..3.921 depth 6 newton 30 acc False res 7.3e+02 trail 5.8e-09 cond 2.096e+10 2wL 0.799 fp domain it 3
+      x 3.921..3.786 depth 6 newton 30 acc False res 5.0e+02 trail 1.0e-11 cond 3.503e+13 2wL 0.6134 fp domain it 3
+      x 3.786..3.656 depth 6 newton 30 acc False res 7.3e-01 trail 1.2e-12 cond 1.311e+15 2wL 0.121 fp domain it 3
+      x 3.656..3.53 depth 6 newton 30 acc False res 2.9e+00 trail 4.3e-13 cond 4.657e+15 2wL 0.6383 fp domain it 3
+      x 3.53..3.408 depth 6 newton 30 acc False res 8.2e+24 trail 1.0e-04 cond 9.283e+20 2wL 11.77 fp domain it 3
+      x 3.408..3.291 depth 6 newton 30 acc False res 6.8e+01 trail 4.3e-14 cond 1.169e+17 2wL 0.2887 fp domain it 3
+      x 3.291..3.178 depth 6 newton 30 acc False res 3.7e-01 trail 2.5e-13 cond 7.220e+15 2wL 0.7414 fp domain it 3
+      x 3.178..3.068 depth 6 newton 30 acc False res 8.7e+17 trail 3.9e-11 cond 1.083e+03 2wL 6.081e+06 fp domain it 3
+      x 3.068..2.963 depth 6 newton 30 acc False res 4.4e+00 trail 1.3e-10 cond 1.150e+15 2wL 0.08613 fp domain it 3
+      x 2.963..2.861 depth 6 newton 30 acc False res 9.0e-01 trail 8.6e-14 cond 4.389e+16 2wL 0.1244 fp domain it 3
+      x 2.861..2.762 depth 6 newton 30 acc False res 6.7e+268 trail 4.7e-13 cond 6.821e+01 2wL 6.05e+132 fp domain it 3
+      x 2.762..2.667 depth 6 newton 30 acc False res 2.1e+03 trail 2.2e-10 cond 4.236e+13 2wL 0.04119 fp domain it 3
+      x 2.667..2.575 depth 6 newton 30 acc False res 1.1e+12 trail 6.9e-08 cond 2.366e+08 2wL 2.999 fp domain it 3
+      x 2.575..2.487 depth 6 newton 30 acc False res 2.0e+01 trail 1.2e-11 cond 2.452e+16 2wL 0.04221 fp domain it 2
+      x 2.487..2.401 depth 6 newton 30 acc False res 2.8e+40 trail 6.3e-04 cond 1.426e+34 2wL 297.3 fp domain it 2
+      x 2.401..2.318 depth 6 newton 30 acc False res 7.5e+00 trail 5.8e-11 cond 4.720e+15 2wL 0.07232 fp domain it 2
+      x 2.318..2.239 depth 6 newton 30 acc False res 2.8e+02 trail 3.4e-08 cond 1.256e+12 2wL 0.026 fp domain it 2
+      x 2.239..2.161 depth 6 newton 30 acc False res 2.6e+05 trail 5.3e-06 cond 1.054e+05 2wL 0.1084 fp domain it 2
+      x 2.161..2.087 depth 6 newton 30 acc False res 6.2e+02 trail 1.3e-12 cond 6.321e+13 2wL 3.05 fp domain it 2
+      x 2.087..2.015 depth 6 newton 4 acc False res inf trail nan cond inf 2wL inf fp domain it 2
+      x 2.015..1.946 depth 6 newton 30 acc False res 1.6e+11 trail 2.0e-06 cond 2.588e+08 2wL 0.2049 fp domain it 2
+      x 1.946..1.879 depth 6 newton 30 acc False res 6.6e+00 trail 2.3e-12 cond 4.162e+15 2wL 0.1508 fp domain it 2
+      x 1.879..1.814 depth 6 newton 2 acc False res inf trail nan cond inf 2wL inf fp domain it 1
+      x 1.814..1.752 depth 6 newton 30 acc False res 2.3e+01 trail 2.6e-11 cond 5.976e+15 2wL 0.04781 fp domain it 3
+      x 1.752..1.691 depth 6 newton 29 acc False res inf trail nan cond inf 2wL inf fp domain it 3
+      x 1.691..1.633 depth 6 newton 30 acc False res 5.9e+00 trail 1.6e-13 cond 1.058e+17 2wL 0.1556 fp domain it 3
+      x 1.633..1.577 depth 6 newton 30 acc False res 5.4e+01 trail 5.9e-10 cond 3.815e+12 2wL 0.1192 fp domain it 1
+      x 1.577..1.523 depth 6 newton 30 acc False res 1.2e+06 trail 1.1e-07 cond 2.017e+04 2wL 1.692 fp domain it 1
+      x 1.523..1.47 depth 6 newton 30 acc False res 7.7e+53 trail 1.6e-02 cond 1.462e+40 2wL 7.764e+05 fp domain it 1
+      x 1.47..1.42 depth 6 newton 30 acc False res 2.7e+24 trail 5.6e-04 cond 1.216e+21 2wL 0.1391 fp domain it 1
+      x 1.42..1.371 depth 6 newton 30 acc False res 1.6e+17 trail 3.8e-10 cond 1.409e+10 2wL 395.2 fp domain it 1
+      x 1.371..1.324 depth 6 newton 30 acc False res 3.0e+01 trail 8.7e-14 cond 2.343e+16 2wL 0.691 fp domain it 1
+      x 1.324..1.278 depth 6 newton 4 acc False res inf trail nan cond inf 2wL inf fp domain it 1
+      x 1.278..1.234 depth 6 newton 30 acc False res 7.2e+20 trail 3.5e-08 cond 1.178e+15 2wL 59.4 fp domain it 1
+      x 1.234..1.191 depth 6 newton 30 acc False res 2.2e+01 trail 7.1e-13 cond 1.529e+16 2wL 0.1236 fp domain it 1
+      x 1.191..1.15 depth 6 newton 30 acc False res 2.4e+01 trail 1.9e-13 cond 2.618e+16 2wL 1.476 fp domain it 1
+      x 1.15..1.111 depth 6 newton 30 acc False res 3.1e+42 trail 8.8e-12 cond 1.415e+02 2wL 1.2e+19 fp domain it 1
+      x 1.111..1.073 depth 6 newton 30 acc False res 4.6e+20 trail 4.2e-04 cond 3.117e+16 2wL 6.803 fp domain it 1
+      x 1.073..1.036 depth 6 newton 3 acc False res inf trail 5.0e-09 cond inf 2wL 1.815e+296 fp domain it 1
+      x 1.036..1 depth 6 newton 30 acc False res 4.9e+09 trail 1.8e-06 cond 1.946e+06 2wL 0.2407 fp domain it 1
