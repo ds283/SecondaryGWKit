@@ -1,0 +1,277 @@
+# s06_readings.txt
+# script s06_readings.py sha256 523f82003468bb2c8a99e4c2cd88e73c86e938fe4464942ee22a95062fa609b9
+# ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# python 3.13.16 numpy 2.2.4 mpmath 1.3.0
+
+inputs: s02 (script sha256 416cf0760c3c3bffada1d4ea3c8bc3cc9887eb1695c43be306bd151765bf11c0), s03 (script sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079), s04 (script sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05)
+
+== terms.md reading 4: L_x is O(x^-4)
+   T w=1/3: c2 -7.641e-09 (limit 1.00e-06) slope -4.0003 -> holds
+   G w=1/3: c2 +1.022e-11 (limit 1.00e-06) slope +0.0393 -> exact, no power law
+   T w=2/9: c2 +6.450e-08 (limit 5.50e-07) slope -4.0012 -> holds
+   G w=2/9: c2 -4.115e-08 (limit 5.50e-07) slope -3.9980 -> holds
+   T w=1/5: c2 +8.122e-08 (limit 7.03e-07) slope -4.0014 -> holds
+   G w=1/5: c2 -5.064e-08 (limit 7.03e-07) slope -3.9981 -> holds
+   T w=1/9: c2 +1.070e-07 (limit 1.56e-06) slope -4.0027 -> holds
+   G w=1/9: c2 -8.242e-08 (limit 1.56e-06) slope -3.9986 -> holds
+
+== terms.md reading 1: K is exact to tolerance at the hand-over (both tolerances)
+   T w=1/3 start Lz x_s 1e+02: does not hold (worst error/band 513 at 1e-10, 5.13e+03 at 1e-11); all < 1e-7: False
+   T w=1/3 start Lz x_s 1e+03: holds (worst error/band 0.0833 at 1e-10, 0.89 at 1e-11); all < 1e-7: True
+   T w=1/3 start Lz x_s 1e+04: holds (worst error/band 0.0466 at 1e-10, 0.0557 at 1e-11); all < 1e-7: True
+   T w=1/3 start Lz x_s 1e+06: holds (worst error/band 0.0819 at 1e-10, 0.0832 at 1e-11); all < 1e-7: True
+   T w=1/3 start Lz x_s x_prod: holds (worst error/band 0.0348 at 1e-10, 0.0429 at 1e-11); all < 1e-7: True
+   T w=1/3 start Lx x_s 1e+02: does not hold (worst error/band 513 at 1e-10, 5.13e+03 at 1e-11); all < 1e-7: False
+   T w=1/3 start Lx x_s 1e+03: holds (worst error/band 0.0833 at 1e-10, 0.89 at 1e-11); all < 1e-7: True
+   T w=1/3 start Lx x_s 1e+04: holds (worst error/band 0.0466 at 1e-10, 0.0557 at 1e-11); all < 1e-7: True
+   T w=1/3 start Lx x_s 1e+06: holds (worst error/band 0.0819 at 1e-10, 0.0832 at 1e-11); all < 1e-7: True
+   T w=1/3 start Lx x_s x_prod: holds (worst error/band 0.0348 at 1e-10, 0.0429 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lz x_s 1e+02: holds (worst error/band 1.26e-07 at 1e-10, 1.26e-06 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lz x_s 1e+03: holds (worst error/band 1.12e-07 at 1e-10, 1.12e-06 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lz x_s 1e+04: holds (worst error/band 1.26e-07 at 1e-10, 1.26e-06 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lz x_s 1e+06: holds (worst error/band 1.11e-07 at 1e-10, 1.11e-06 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lz x_s x_prod: holds (worst error/band 1.76e-06 at 1e-10, 0.000215 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lx x_s 1e+02: holds (worst error/band 1.26e-07 at 1e-10, 1.26e-06 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lx x_s 1e+03: holds (worst error/band 1.12e-07 at 1e-10, 1.12e-06 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lx x_s 1e+04: holds (worst error/band 1.26e-07 at 1e-10, 1.26e-06 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lx x_s 1e+06: holds (worst error/band 2.07e-07 at 1e-10, 4.63e-05 at 1e-11); all < 1e-7: True
+   G w=1/3 start Lx x_s x_prod: holds (worst error/band 1.76e-06 at 1e-10, 0.000215 at 1e-11); all < 1e-7: True
+   T w=2/9 start Lz x_s 1e+02: does not hold (worst error/band 1.7e+05 at 1e-10, 1.7e+06 at 1e-11); all < 1e-7: False
+   T w=2/9 start Lz x_s 1e+03: does not hold (worst error/band 7.32e+03 at 1e-10, 7.32e+04 at 1e-11); all < 1e-7: False
+   T w=2/9 start Lz x_s 1e+04: does not hold (worst error/band 97.3 at 1e-10, 988 at 1e-11); all < 1e-7: True
+   T w=2/9 start Lz x_s 1e+06: holds (worst error/band 0.0256 at 1e-10, 0.0702 at 1e-11); all < 1e-7: True
+   T w=2/9 start Lz x_s x_prod: holds (worst error/band 0.0247 at 1e-10, 0.0806 at 1e-11); all < 1e-7: True
+   T w=2/9 start Lx x_s 1e+02: does not hold (worst error/band 616 at 1e-10, 6.16e+03 at 1e-11); all < 1e-7: False
+   T w=2/9 start Lx x_s 1e+03: does not hold (worst error/band 0.068 at 1e-10, 1.28 at 1e-11); all < 1e-7: True
+   T w=2/9 start Lx x_s 1e+04: holds (worst error/band 0.0362 at 1e-10, 0.0889 at 1e-11); all < 1e-7: True
+   T w=2/9 start Lx x_s 1e+06: holds (worst error/band 0.049 at 1e-10, 0.103 at 1e-11); all < 1e-7: True
+   T w=2/9 start Lx x_s x_prod: holds (worst error/band 0.025 at 1e-10, 0.059 at 1e-11); all < 1e-7: True
+   G w=2/9 start Lz x_s 1e+02: does not hold (worst error/band 3.4e+05 at 1e-10, 3.4e+06 at 1e-11); all < 1e-7: False
+   G w=2/9 start Lz x_s 1e+03: does not hold (worst error/band 1.46e+04 at 1e-10, 1.46e+05 at 1e-11); all < 1e-7: False
+   G w=2/9 start Lz x_s 1e+04: does not hold (worst error/band 194 at 1e-10, 1.97e+03 at 1e-11); all < 1e-7: False
+   G w=2/9 start Lz x_s 1e+06: holds (worst error/band 0.0907 at 1e-10, 0.0968 at 1e-11); all < 1e-7: True
+   G w=2/9 start Lz x_s x_prod: holds (worst error/band 0.0735 at 1e-10, 0.145 at 1e-11); all < 1e-7: True
+   G w=2/9 start Lx x_s 1e+02: does not hold (worst error/band 112 at 1e-10, 1.12e+03 at 1e-11); all < 1e-7: False
+   G w=2/9 start Lx x_s 1e+03: holds (worst error/band 0.0792 at 1e-10, 0.158 at 1e-11); all < 1e-7: True
+   G w=2/9 start Lx x_s 1e+04: holds (worst error/band 0.0797 at 1e-10, 0.163 at 1e-11); all < 1e-7: True
+   G w=2/9 start Lx x_s 1e+06: holds (worst error/band 0.0963 at 1e-10, 0.0685 at 1e-11); all < 1e-7: True
+   G w=2/9 start Lx x_s x_prod: holds (worst error/band 0.0242 at 1e-10, 0.0182 at 1e-11); all < 1e-7: True
+   T w=1/5 start Lz x_s 1e+02: does not hold (worst error/band 2.13e+05 at 1e-10, 2.13e+06 at 1e-11); all < 1e-7: False
+   T w=1/5 start Lz x_s 1e+03: does not hold (worst error/band 9.15e+03 at 1e-10, 9.15e+04 at 1e-11); all < 1e-7: False
+   T w=1/5 start Lz x_s 1e+04: does not hold (worst error/band 122 at 1e-10, 1.23e+03 at 1e-11); all < 1e-7: False
+   T w=1/5 start Lz x_s 1e+06: holds (worst error/band 0.0382 at 1e-10, 0.0178 at 1e-11); all < 1e-7: True
+   T w=1/5 start Lz x_s x_prod: holds (worst error/band 0.0144 at 1e-10, 0.118 at 1e-11); all < 1e-7: True
+   T w=1/5 start Lx x_s 1e+02: does not hold (worst error/band 641 at 1e-10, 6.41e+03 at 1e-11); all < 1e-7: False
+   T w=1/5 start Lx x_s 1e+03: holds (worst error/band 0.0664 at 1e-10, 0.976 at 1e-11); all < 1e-7: True
+   T w=1/5 start Lx x_s 1e+04: holds (worst error/band 0.0748 at 1e-10, 0.075 at 1e-11); all < 1e-7: True
+   T w=1/5 start Lx x_s 1e+06: holds (worst error/band 0.025 at 1e-10, 0.0629 at 1e-11); all < 1e-7: True
+   T w=1/5 start Lx x_s x_prod: holds (worst error/band 0.0321 at 1e-10, 0.0676 at 1e-11); all < 1e-7: True
+   G w=1/5 start Lz x_s 1e+02: does not hold (worst error/band 4.25e+05 at 1e-10, 4.25e+06 at 1e-11); all < 1e-7: False
+   G w=1/5 start Lz x_s 1e+03: does not hold (worst error/band 1.83e+04 at 1e-10, 1.83e+05 at 1e-11); all < 1e-7: False
+   G w=1/5 start Lz x_s 1e+04: does not hold (worst error/band 243 at 1e-10, 2.47e+03 at 1e-11); all < 1e-7: False
+   G w=1/5 start Lz x_s 1e+06: holds (worst error/band 0.0965 at 1e-10, 0.204 at 1e-11); all < 1e-7: True
+   G w=1/5 start Lz x_s x_prod: holds (worst error/band 0.0805 at 1e-10, 0.186 at 1e-11); all < 1e-7: True
+   G w=1/5 start Lx x_s 1e+02: does not hold (worst error/band 142 at 1e-10, 1.42e+03 at 1e-11); all < 1e-7: False
+   G w=1/5 start Lx x_s 1e+03: holds (worst error/band 0.0913 at 1e-10, 0.132 at 1e-11); all < 1e-7: True
+   G w=1/5 start Lx x_s 1e+04: holds (worst error/band 0.093 at 1e-10, 0.04 at 1e-11); all < 1e-7: True
+   G w=1/5 start Lx x_s 1e+06: holds (worst error/band 0.107 at 1e-10, 0.154 at 1e-11); all < 1e-7: True
+   G w=1/5 start Lx x_s x_prod: holds (worst error/band 0.0804 at 1e-10, 0.197 at 1e-11); all < 1e-7: True
+   T w=1/9 start Lz x_s 1e+02: does not hold (worst error/band 4.26e+05 at 1e-10, 4.26e+06 at 1e-11); all < 1e-7: False
+   T w=1/9 start Lz x_s 1e+03: does not hold (worst error/band 1.83e+04 at 1e-10, 1.83e+05 at 1e-11); all < 1e-7: False
+   T w=1/9 start Lz x_s 1e+04: does not hold (worst error/band 246 at 1e-10, 2.47e+03 at 1e-11); all < 1e-7: False
+   T w=1/9 start Lz x_s 1e+06: holds (worst error/band 0.0279 at 1e-10, 0.0356 at 1e-11); all < 1e-7: True
+   T w=1/9 start Lz x_s x_prod: holds (worst error/band 0.0574 at 1e-10, 0.0276 at 1e-11); all < 1e-7: True
+   T w=1/9 start Lx x_s 1e+02: does not hold (worst error/band 771 at 1e-10, 7.71e+03 at 1e-11); all < 1e-7: False
+   T w=1/9 start Lx x_s 1e+03: does not hold (worst error/band 0.0548 at 1e-10, 2.19 at 1e-11); all < 1e-7: True
+   T w=1/9 start Lx x_s 1e+04: holds (worst error/band 0.0527 at 1e-10, 0.0439 at 1e-11); all < 1e-7: True
+   T w=1/9 start Lx x_s 1e+06: holds (worst error/band 0.031 at 1e-10, 0.0292 at 1e-11); all < 1e-7: True
+   T w=1/9 start Lx x_s x_prod: holds (worst error/band 0.04 at 1e-10, 0.0871 at 1e-11); all < 1e-7: True
+   G w=1/9 start Lz x_s 1e+02: does not hold (worst error/band 8.51e+05 at 1e-10, 8.51e+06 at 1e-11); all < 1e-7: False
+   G w=1/9 start Lz x_s 1e+03: does not hold (worst error/band 3.66e+04 at 1e-10, 3.66e+05 at 1e-11); all < 1e-7: False
+   G w=1/9 start Lz x_s 1e+04: does not hold (worst error/band 491 at 1e-10, 4.94e+03 at 1e-11); all < 1e-7: False
+   G w=1/9 start Lz x_s 1e+06: holds (worst error/band 0.0892 at 1e-10, 0.129 at 1e-11); all < 1e-7: True
+   G w=1/9 start Lz x_s x_prod: holds (worst error/band 0.0335 at 1e-10, 0.0568 at 1e-11); all < 1e-7: True
+   G w=1/9 start Lx x_s 1e+02: does not hold (worst error/band 307 at 1e-10, 3.07e+03 at 1e-11); all < 1e-7: False
+   G w=1/9 start Lx x_s 1e+03: holds (worst error/band 0.101 at 1e-10, 0.135 at 1e-11); all < 1e-7: True
+   G w=1/9 start Lx x_s 1e+04: holds (worst error/band 0.128 at 1e-10, 0.0706 at 1e-11); all < 1e-7: True
+   G w=1/9 start Lx x_s 1e+06: holds (worst error/band 0.0865 at 1e-10, 0.133 at 1e-11); all < 1e-7: True
+   G w=1/9 start Lx x_s x_prod: holds (worst error/band 0.0503 at 1e-10, 0.215 at 1e-11); all < 1e-7: True
+
+== terms.md reading 2: K is selected (per family)
+   T w=1/3 start Lz tol 1e-10: does not hold; (a) per x_s: 1.50e-08/1.50e-08 1.85e-13/1.00e-09 6.88e-14/1.00e-09 1.47e-14/1.00e-09 1.08e-14/1.00e-09; (b) steps/cycle 42.2 > 2.74 > 0.271 > 0.00305 > 5.3e-05 -> falls strictly
+   T w=1/3 start Lz tol 1e-11: does not hold; (a) per x_s: 1.50e-08/1.50e-08 8.55e-13/1.00e-10 7.39e-15/1.00e-10 4.88e-15/1.00e-10 1.63e-15/1.00e-10; (b) steps/cycle 71.1 > 10.5 > 0.456 > 0.00487 > 8.27e-05 -> falls strictly
+   T w=1/3 start Lx tol 1e-10: does not hold; (a) per x_s: 1.50e-08/1.50e-08 1.85e-13/1.00e-09 6.88e-14/1.00e-09 1.47e-14/1.00e-09 1.08e-14/1.00e-09; (b) steps/cycle 42.2 > 2.74 > 0.271 > 0.00305 > 5.3e-05 -> falls strictly
+   T w=1/3 start Lx tol 1e-11: does not hold; (a) per x_s: 1.50e-08/1.50e-08 8.55e-13/1.00e-10 7.39e-15/1.00e-10 4.88e-15/1.00e-10 1.63e-15/1.00e-10; (b) steps/cycle 71.1 > 10.5 > 0.456 > 0.00487 > 8.27e-05 -> falls strictly
+   G w=1/3 start Lz tol 1e-10: holds; (a) per x_s: 1.49e-17/1.00e-09 1.14e-17/1.00e-09 3.57e-18/1.00e-09 6.57e-18/1.00e-09 2.72e-17/1.00e-09; (b) steps/cycle 0.571 > 0.0566 > 0.00566 > 6.28e-05 > 3.66e-08 -> falls strictly
+   G w=1/3 start Lz tol 1e-11: holds; (a) per x_s: 1.49e-17/1.00e-10 1.14e-17/1.00e-10 3.57e-18/1.00e-10 6.57e-18/1.00e-10 1.25e-16/1.00e-10; (b) steps/cycle 0.571 > 0.0566 > 0.00566 > 6.28e-05 > 1.37e-08 -> falls strictly
+   G w=1/3 start Lx tol 1e-10: holds; (a) per x_s: 1.49e-17/1.00e-09 1.14e-17/1.00e-09 3.57e-18/1.00e-09 2.96e-17/1.00e-09 2.72e-17/1.00e-09; (b) steps/cycle 0.571 > 0.0566 > 0.00566 > 5.03e-05 > 3.66e-08 -> falls strictly
+   G w=1/3 start Lx tol 1e-11: holds; (a) per x_s: 1.49e-17/1.00e-10 1.14e-17/1.00e-10 3.57e-18/1.00e-10 1.53e-17/1.00e-10 1.25e-16/1.00e-10; (b) steps/cycle 0.571 > 0.0566 > 0.00566 > 5.03e-05 > 1.37e-08 -> falls strictly
+   T w=2/9 start Lz tol 1e-10: does not hold; (a) per x_s: 5.48e-06/5.48e-06 5.50e-08/5.50e-08 5.48e-10/1.00e-09 4.39e-15/1.00e-09 5.83e-14/1.00e-09; (b) steps/cycle 127 > 71.9 > 42 > 0.00327 > 5.65e-05 -> falls strictly
+   T w=2/9 start Lz tol 1e-11: does not hold; (a) per x_s: 5.48e-06/5.48e-06 5.50e-08/5.50e-08 5.50e-10/5.50e-10 3.37e-14/1.00e-10 6.20e-15/1.00e-10; (b) steps/cycle 214 > 118 > 69.2 > 3.31 > 8.9e-05 -> falls strictly
+   T w=2/9 start Lx tol 1e-10: does not hold; (a) per x_s: 1.98e-08/1.98e-08 2.41e-13/1.00e-09 1.06e-13/1.00e-09 8.90e-14/1.00e-09 4.50e-14/1.00e-09; (b) steps/cycle 44.9 > 3.03 > 0.288 > 0.00322 > 5.58e-05 -> falls strictly
+   T w=2/9 start Lx tol 1e-11: does not hold; (a) per x_s: 1.98e-08/1.98e-08 1.35e-12/1.00e-10 1.53e-14/1.00e-10 1.98e-14/1.00e-10 5.13e-15/1.00e-10; (b) steps/cycle 75.5 > 12.3 > 0.49 > 0.00529 > 8.86e-05 -> falls strictly
+   G w=2/9 start Lz tol 1e-10: does not hold; (a) per x_s: 5.50e-06/5.50e-06 5.50e-08/5.50e-08 5.48e-10/1.00e-09 2.08e-14/1.00e-09 4.26e-14/1.00e-09; (b) steps/cycle 121 > 71 > 41.9 > 0.00229 > 1.87e-06 -> falls strictly
+   G w=2/9 start Lz tol 1e-11: does not hold; (a) per x_s: 5.50e-06/5.50e-06 5.50e-08/5.50e-08 5.50e-10/5.50e-10 3.49e-14/1.00e-10 8.71e-15/1.00e-10; (b) steps/cycle 202 > 117 > 69.1 > 3.27 > 2.27e-06 -> falls strictly
+   G w=2/9 start Lx tol 1e-10: holds; (a) per x_s: 1.80e-09/1.80e-09 4.77e-13/1.00e-09 8.27e-14/1.00e-09 3.78e-13/1.00e-09 1.09e-13/1.00e-09; (b) steps/cycle 25.2 > 1.77 > 0.2 > 0.00226 > 1.81e-06 -> falls strictly
+   G w=2/9 start Lx tol 1e-11: does not hold; (a) per x_s: 1.80e-09/1.80e-09 1.95e-14/1.00e-10 3.13e-14/1.00e-10 1.10e-14/1.00e-10 2.75e-15/1.00e-10; (b) steps/cycle 41.4 > 2.77 > 0.26 > 0.00285 > 2.31e-06 -> falls strictly
+   T w=1/5 start Lz tol 1e-10: does not hold; (a) per x_s: 7.01e-06/7.01e-06 7.03e-08/7.03e-08 7.01e-10/1.00e-09 7.16e-14/1.00e-09 2.77e-14/1.00e-09; (b) steps/cycle 133 > 75.3 > 44.2 > 0.00331 > 5.69e-05 -> falls strictly
+   T w=1/5 start Lz tol 1e-11: does not hold; (a) per x_s: 7.01e-06/7.01e-06 7.03e-08/7.03e-08 7.03e-10/7.03e-10 4.35e-14/1.00e-10 3.16e-15/1.00e-10; (b) steps/cycle 224 > 124 > 72.7 > 4.48 > 9.03e-05 -> falls strictly
+   T w=1/5 start Lx tol 1e-10: does not hold; (a) per x_s: 2.11e-08/2.11e-08 2.26e-13/1.00e-09 1.42e-13/1.00e-09 1.25e-13/1.00e-09 2.36e-14/1.00e-09; (b) steps/cycle 45.4 > 3.07 > 0.292 > 0.0033 > 5.68e-05 -> falls strictly
+   T w=1/5 start Lx tol 1e-11: does not hold; (a) per x_s: 2.11e-08/2.11e-08 1.32e-12/1.00e-10 1.18e-14/1.00e-10 9.45e-15/1.00e-10 3.12e-15/1.00e-10; (b) steps/cycle 76.7 > 13.1 > 0.501 > 0.00535 > 8.95e-05 -> falls strictly
+   G w=1/5 start Lz tol 1e-10: does not hold; (a) per x_s: 7.03e-06/7.03e-06 7.03e-08/7.03e-08 7.01e-10/1.00e-09 4.11e-14/1.00e-09 8.45e-14/1.00e-09; (b) steps/cycle 127 > 74.4 > 44.1 > 0.00234 > 1.89e-06 -> falls strictly
+   G w=1/5 start Lz tol 1e-11: does not hold; (a) per x_s: 7.03e-06/7.03e-06 7.03e-08/7.03e-08 7.03e-10/7.03e-10 4.46e-14/1.00e-10 1.01e-14/1.00e-10; (b) steps/cycle 215 > 123 > 72.6 > 4.41 > 2.44e-06 -> falls strictly
+   G w=1/5 start Lx tol 1e-10: holds; (a) per x_s: 2.34e-09/2.34e-09 8.20e-14/1.00e-09 1.06e-13/1.00e-09 2.38e-14/1.00e-09 7.06e-14/1.00e-09; (b) steps/cycle 26.4 > 1.88 > 0.208 > 0.00231 > 1.91e-06 -> falls strictly
+   G w=1/5 start Lx tol 1e-11: does not hold; (a) per x_s: 2.34e-09/2.34e-09 3.08e-14/1.00e-10 2.86e-14/1.00e-10 1.23e-14/1.00e-10 8.35e-15/1.00e-10; (b) steps/cycle 43.8 > 3.03 > 0.28 > 0.00306 > 2.43e-06 -> falls strictly
+   T w=1/9 start Lz tol 1e-10: does not hold; (a) per x_s: 1.56e-05/1.56e-05 1.56e-07/1.56e-07 1.56e-09/1.56e-09 9.23e-14/1.00e-09 5.67e-14/1.00e-09; (b) steps/cycle 157 > 87.6 > 51.6 > 0.398 > 6.12e-05 -> falls strictly
+   T w=1/9 start Lz tol 1e-11: does not hold; (a) per x_s: 1.56e-05/1.56e-05 1.56e-07/1.56e-07 1.56e-09/1.56e-09 1.01e-13/1.00e-10 7.31e-15/1.00e-10; (b) steps/cycle 271 > 146 > 84.7 > 10.4 > 9.69e-05 -> falls strictly
+   T w=1/9 start Lx tol 1e-10: does not hold; (a) per x_s: 2.81e-08/2.81e-08 4.97e-13/1.00e-09 3.01e-13/1.00e-09 1.30e-13/1.00e-09 8.74e-14/1.00e-09; (b) steps/cycle 48.5 > 3.35 > 0.315 > 0.00351 > 6.09e-05 -> falls strictly
+   T w=1/9 start Lx tol 1e-11: does not hold; (a) per x_s: 2.81e-08/2.81e-08 2.00e-12/1.00e-10 1.03e-14/1.00e-10 1.08e-14/1.00e-10 8.29e-15/1.00e-10; (b) steps/cycle 82.3 > 14.2 > 0.54 > 0.0058 > 9.69e-05 -> falls strictly
+   G w=1/9 start Lz tol 1e-10: does not hold; (a) per x_s: 1.56e-05/1.56e-05 1.56e-07/1.56e-07 1.56e-09/1.56e-09 9.45e-14/1.00e-09 4.25e-14/1.00e-09; (b) steps/cycle 151 > 87.1 > 51.6 > 0.426 > 1.97e-06 -> falls strictly
+   G w=1/9 start Lz tol 1e-11: does not hold; (a) per x_s: 1.56e-05/1.56e-05 1.56e-07/1.56e-07 1.56e-09/1.56e-09 1.01e-13/1.00e-10 8.98e-15/1.00e-10; (b) steps/cycle 258 > 144 > 84.7 > 10.4 > 2.9e-06 -> falls strictly
+   G w=1/9 start Lx tol 1e-10: holds; (a) per x_s: 5.62e-09/5.62e-09 1.98e-13/1.00e-09 1.16e-13/1.00e-09 6.64e-14/1.00e-09 8.70e-14/1.00e-09; (b) steps/cycle 31.4 > 1.97 > 0.21 > 0.00259 > 2.1e-06 -> falls strictly
+   G w=1/9 start Lx tol 1e-11: does not hold; (a) per x_s: 5.62e-09/5.62e-09 1.91e-13/1.00e-10 1.22e-14/1.00e-10 3.97e-15/1.00e-10 1.17e-14/1.00e-10; (b) steps/cycle 53.5 > 4.71 > 0.34 > 0.00371 > 2.87e-06 -> falls strictly
+
+== terms.md reading 3: K has a floor in the hand-over window
+   T w=1/3 start Lz x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=1/3 start Lz x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: 841.4
+   T w=1/3 start Lz x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/3 start Lz x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/3 start Lz x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/3 start Lx x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=1/3 start Lx x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: 841.4
+   T w=1/3 start Lx x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/3 start Lx x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/3 start Lx x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lz x_s 1e+02: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lz x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lz x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lz x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lz x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lx x_s 1e+02: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lx x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lx x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lx x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/3 start Lx x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=2/9 start Lz x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=2/9 start Lz x_s 1e+03: does not hold; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=2/9 start Lz x_s 1e+04: does not hold; 1e-10: 7943  1e-11: never within tolerance
+   T w=2/9 start Lz x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=2/9 start Lz x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=2/9 start Lx x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=2/9 start Lx x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: 707.9
+   T w=2/9 start Lx x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=2/9 start Lx x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=2/9 start Lx x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=2/9 start Lz x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   G w=2/9 start Lz x_s 1e+03: does not hold; 1e-10: never within tolerance  1e-11: never within tolerance
+   G w=2/9 start Lz x_s 1e+04: does not hold; 1e-10: 7943  1e-11: never within tolerance
+   G w=2/9 start Lz x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=2/9 start Lz x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=2/9 start Lx x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   G w=2/9 start Lx x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=2/9 start Lx x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=2/9 start Lx x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=2/9 start Lx x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/5 start Lz x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=1/5 start Lz x_s 1e+03: does not hold; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=1/5 start Lz x_s 1e+04: does not hold; 1e-10: 7943  1e-11: never within tolerance
+   T w=1/5 start Lz x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/5 start Lz x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/5 start Lx x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=1/5 start Lx x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: 707.9
+   T w=1/5 start Lx x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/5 start Lx x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/5 start Lx x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/5 start Lz x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   G w=1/5 start Lz x_s 1e+03: does not hold; 1e-10: never within tolerance  1e-11: never within tolerance
+   G w=1/5 start Lz x_s 1e+04: does not hold; 1e-10: 7943  1e-11: never within tolerance
+   G w=1/5 start Lz x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/5 start Lz x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/5 start Lx x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   G w=1/5 start Lx x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/5 start Lx x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/5 start Lx x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/5 start Lx x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/9 start Lz x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=1/9 start Lz x_s 1e+03: does not hold; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=1/9 start Lz x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: never within tolerance
+   T w=1/9 start Lz x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: 7.079e+05
+   T w=1/9 start Lz x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/9 start Lx x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   T w=1/9 start Lx x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: 707.9
+   T w=1/9 start Lx x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/9 start Lx x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   T w=1/9 start Lx x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/9 start Lz x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   G w=1/9 start Lz x_s 1e+03: does not hold; 1e-10: never within tolerance  1e-11: never within tolerance
+   G w=1/9 start Lz x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: never within tolerance
+   G w=1/9 start Lz x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: 7.079e+05
+   G w=1/9 start Lz x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/9 start Lx x_s 1e+02: holds; 1e-10: never within tolerance  1e-11: never within tolerance
+   G w=1/9 start Lx x_s 1e+03: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/9 start Lx x_s 1e+04: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/9 start Lx x_s 1e+06: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+   G w=1/9 start Lx x_s x_prod: does not hold; 1e-10: none above x = 1  1e-11: none above x = 1
+
+== terms.md reading 5: K_c is exact to tolerance at the hand-over
+   T w=1/3: holds (worst error/band 1.33e-06, 1.33e-05)
+   G w=1/3: holds (worst error/band 1.28e-05, 0.000128)
+   T w=2/9: holds (worst error/band 2.85e-05, 0.000285)
+   G w=2/9: holds (worst error/band 3.23e-05, 0.000323)
+   T w=1/5: holds (worst error/band 3.16e-06, 3.16e-05)
+   G w=1/5: holds (worst error/band 2.96e-05, 0.000296)
+   T w=1/9: holds (worst error/band 1.7e-06, 1.7e-05)
+   G w=1/9: holds (worst error/band 4.31e-06, 4.31e-05)
+
+== terms.md reading 6: K_c's conditioning floor lies below the hand-over window
+   T w=1/3 tol 1e-10: x_cond = 9.415 -> holds
+   T w=1/3 tol 1e-11: x_cond = 9.415 -> holds
+   G w=1/3 tol 1e-10: x_cond = none down to x = 1 -> holds
+   G w=1/3 tol 1e-11: x_cond = none down to x = 1 -> holds
+   T w=2/9 tol 1e-10: x_cond = 9.415 -> holds
+   T w=2/9 tol 1e-11: x_cond = 9.415 -> holds
+   G w=2/9 tol 1e-10: x_cond = none down to x = 1 -> holds
+   G w=2/9 tol 1e-11: x_cond = none down to x = 1 -> holds
+   T w=1/5 tol 1e-10: x_cond = 9.415 -> holds
+   T w=1/5 tol 1e-11: x_cond = 9.415 -> holds
+   G w=1/5 tol 1e-10: x_cond = none down to x = 1 -> holds
+   G w=1/5 tol 1e-11: x_cond = none down to x = 1 -> holds
+   T w=1/9 tol 1e-10: x_cond = 9.415 -> holds
+   T w=1/9 tol 1e-11: x_cond = 9.415 -> holds
+   G w=1/9 tol 1e-10: x_cond = none down to x = 1 -> holds
+   G w=1/9 tol 1e-11: x_cond = none down to x = 1 -> holds
+
+== both tolerances side by side: readings that differ by more than the tighter band (10 x 1e-11)
+   K T w=2/9 start Lz x_s 1e+04 x=400 e_dlnM: -9.725e-08 vs -9.876e-08
+   K T w=2/9 start Lz x_s 1e+04 x=100 e_dlnM: +2.421e-08 vs +2.485e-08
+   K G w=2/9 start Lz x_s 1e+03 x=19 e_dlnM: +9.477e-07 vs +9.478e-07
+   K G w=2/9 start Lz x_s 1e+04 x=400 e_dlnM: -1.944e-07 vs -1.973e-07
+   K G w=2/9 start Lz x_s 1e+04 x=100 e_dlnM: +4.837e-08 vs +4.960e-08
+   K G w=2/9 start Lz x_s 1e+04 x=19 e_dlnM: +2.706e-09 vs +2.862e-09
+   K T w=1/5 start Lz x_s 1e+04 x=400 e_dlnM: -1.221e-07 vs -1.235e-07
+   K T w=1/5 start Lz x_s 1e+04 x=100 e_dlnM: +3.050e-08 vs +3.109e-08
+   K G w=1/5 start Lz x_s 1e+03 x=19 e_dlnM: +1.185e-06 vs +1.185e-06
+   K G w=1/5 start Lz x_s 1e+04 x=400 e_dlnM: -2.431e-07 vs -2.468e-07
+   K G w=1/5 start Lz x_s 1e+04 x=100 e_dlnM: +6.065e-08 vs +6.204e-08
+   K G w=1/5 start Lz x_s 1e+04 x=19 e_dlnM: +3.354e-09 vs +3.538e-09
+   K G w=1/5 start Lx x_s 1e+06 x=100 e_dlnM: -1.069e-10 vs +1.403e-12
+   K T w=1/9 start Lz x_s 1e+04 x=400 e_dlnM: -2.459e-07 vs -2.472e-07
+   K T w=1/9 start Lz x_s 1e+04 x=100 e_dlnM: +6.175e-08 vs +6.227e-08
+   K G w=1/9 start Lz x_s 1e+03 x=19 e_dlnM: +2.371e-06 vs +2.371e-06
+   K G w=1/9 start Lz x_s 1e+04 x=400 e_dlnM: -4.913e-07 vs -4.938e-07
+   K G w=1/9 start Lz x_s 1e+04 x=100 e_dlnM: +1.232e-07 vs +1.242e-07
+   K G w=1/9 start Lz x_s 1e+04 x=19 e_dlnM: +6.396e-09 vs +6.563e-09
+   K G w=1/9 start Lx x_s 1e+04 x=100 e_dlnM: +1.277e-10 vs +3.969e-13
+   K_c T w=1/3 x=5 E: +nan vs +nan
+   K_c T w=1/3 x=2 e_omega: +inf vs +inf
+   K_c T w=1/3 x=2 E: +nan vs +nan
+   K_c T w=2/9 x=5 E: +nan vs +nan
+   K_c T w=2/9 x=2 E: +nan vs +nan
+   K_c T w=1/5 x=5 E: +nan vs +nan
+   K_c T w=1/5 x=2 E: +nan vs +nan
+   K_c G w=1/5 x=5 e_dlnM: +2.095e-10 vs -5.545e-11
+   K_c G w=1/5 x=2 e_dlnM: +8.303e-11 vs -2.407e-11
+   K_c T w=1/9 x=5 E: +nan vs +nan
+   K_c T w=1/9 x=2 E: +nan vs +nan
+   K_c G w=1/9 x=5 e_dlnM: -3.831e-10 vs -1.610e-10
+   32 flagged

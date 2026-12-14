@@ -1,0 +1,124 @@
+# s05_lcdm.txt
+# script s05_lcdm.py sha256 079c5f21aae13255451c71790f80b916cac5fe4b72a8b51e036f60e6619bdd19
+# ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# python 3.13.16 numpy 2.2.4 mpmath 1.3.0
+
+imports s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079, s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+LambdaCDM Planck2018, version-2 grid (1778 nodes, z 0.1..2.064e+16), zend = 0.1
+k=1e+05/Mpc T: x_top = 6.1746663300e+07
+   K tol=1e-10: steps 464 nfev 5788 wall 0.088 s status ok
+   Kc tol=1e-10: intervals 9 attempts 10 wall 0.011 s accepted down to x = 2; x_cond = none
+   K tol=1e-11: steps 628035 nfev 5274583 wall 79.359 s status ok
+   Kc tol=1e-11: intervals 9 attempts 10 wall 0.002 s accepted down to x = 2; x_cond = none
+   omega, relative differences:
+            x                  Lz-K                  Lx-K     K(1e-10)-K(1e-11)           Kc(1e-11)-K   Kc(1e-10)-Kc(1e-11)                 Lz-Lx
+        1e+07            +1.998e-15            +0.000e+00            +0.000e+00            +0.000e+00            +0.000e+00            +1.998e-15
+        1e+05            +4.441e-16            -1.443e-15            +6.217e-15            -1.665e-15            +0.000e+00            +1.998e-15
+        1e+04            +1.332e-15            -6.661e-16            -4.441e-16            -5.551e-16            +0.000e+00            +1.998e-15
+         1000            -1.498e-12            -1.500e-12            +6.661e-16            -2.220e-16            +0.000e+00            +1.998e-15
+          400            -5.858e-11            -5.859e-11            +7.327e-15            +9.104e-15            +0.000e+00            +1.998e-15
+          100            -1.500e-08            -1.500e-08            -2.964e-14            +7.994e-15            +0.000e+00            +1.998e-15
+           19            -1.153e-05            -1.153e-05            -1.188e-13            +3.331e-15            +0.000e+00            +1.998e-15
+           10            -1.510e-04            -1.510e-04            -2.142e-13            +4.663e-15            +0.000e+00            +1.998e-15
+            5            -2.467e-03            -2.467e-03            +4.201e-13            -1.477e-14            +0.000e+00            +2.220e-15
+            2            -1.161e-01            -1.161e-01            +4.285e-14            +4.530e-14            +0.000e+00            +3.997e-15
+   phase from x_top, differences in radians:
+            x                  Lz-K                  Lx-K     K(1e-10)-K(1e-11)           Kc(1e-11)-K   Kc(1e-10)-Kc(1e-11)                 Lz-Lx
+        1e+07            +6.836e-08            -2.076e-10            +7.665e-10            -2.076e-10            +0.000e+00            +6.857e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+        1e+05            +8.722e-08            -1.372e-09            +8.471e-11            -1.372e-09            +0.000e+00            +8.860e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+        1e+04            +8.736e-08            -1.418e-09            +1.065e-10            -1.417e-09            +0.000e+00            +8.878e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+         1000            +8.688e-08            -1.918e-09            +1.065e-10            -1.418e-09            +0.000e+00            +8.880e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+          400            +7.957e-08            -9.230e-09            +1.065e-10            -1.418e-09            +0.000e+00            +8.880e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+          100            -4.126e-07            -5.014e-07            +1.064e-10            -1.418e-09            +0.000e+00            +8.880e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+           19            -7.277e-05            -7.286e-05            +1.067e-10            -1.418e-09            +0.000e+00            +8.880e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+           10            -4.989e-04            -4.990e-04            +1.070e-10            -1.418e-09            +0.000e+00            +8.880e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+            5            -3.971e-03            -3.971e-03            +1.066e-10            -1.418e-09            +0.000e+00            +8.880e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+            2            -6.129e-02            -6.129e-02            +1.064e-10            -1.418e-09            +0.000e+00            +8.880e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+k=1e+05/Mpc G: x_top = 1.3728009502e+09
+   K tol=1e-10: steps 123 nfev 2081 wall 0.030 s status ok
+   Kc tol=1e-10: intervals 11 attempts 12 wall 0.002 s accepted down to x = 2; x_cond = none
+   K tol=1e-11: steps 6370 nfev 54941 wall 0.793 s status ok
+   Kc tol=1e-11: intervals 11 attempts 12 wall 0.002 s accepted down to x = 2; x_cond = none
+   omega, relative differences:
+            x                  Lz-K                  Lx-K     K(1e-10)-K(1e-11)           Kc(1e-11)-K   Kc(1e-10)-Kc(1e-11)                 Lz-Lx
+        1e+07            +4.441e-16            +2.220e-16            +1.110e-15            +0.000e+00            +0.000e+00            +2.220e-16
+        1e+05            +6.661e-16            +0.000e+00            -5.107e-15            +0.000e+00            +0.000e+00            +6.661e-16
+        1e+04            -2.993e-13            -2.999e-13            -2.957e-13            -2.999e-13            +0.000e+00            +6.661e-16
+         1000            +6.661e-16            +0.000e+00            +1.745e-13            +0.000e+00            +0.000e+00            +6.661e-16
+          400            -7.313e-13            -7.320e-13            -6.521e-13            -7.319e-13            +0.000e+00            +6.661e-16
+          100            -7.883e-15            -8.327e-15            +3.453e-13            +8.882e-16            +0.000e+00            +4.441e-16
+           19            -1.319e-12            -1.320e-12            +9.015e-14            +7.772e-15            +0.000e+00            +6.661e-16
+           10            -8.886e-12            -8.887e-12            +3.797e-14            +3.664e-14            +0.000e+00            +6.661e-16
+            5            -6.640e-11            -6.640e-11            -1.056e-13            +2.620e-14            +0.000e+00            +6.661e-16
+            2            -7.642e-10            -7.642e-10            +2.220e-16            -5.462e-14            +0.000e+00            +4.441e-16
+   phase from x_top, differences in radians:
+            x                  Lz-K                  Lx-K     K(1e-10)-K(1e-11)           Kc(1e-11)-K   Kc(1e-10)-Kc(1e-11)                 Lz-Lx
+        1e+07            +7.796e-09            -1.628e-09            +2.399e-09            -1.628e-09            +0.000e+00            +9.424e-09   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+        1e+05            +1.084e-08            -2.236e-09            +2.809e-09            -2.236e-09            +0.000e+00            +1.307e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+        1e+04            +9.623e-09            -3.495e-09            +1.362e-09            -3.495e-09            +0.000e+00            +1.312e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+         1000            +9.623e-09            -3.499e-09            +1.370e-09            -3.499e-09            +0.000e+00            +1.312e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+          400            +9.592e-09            -3.531e-09            +1.344e-09            -3.531e-09            +0.000e+00            +1.312e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+          100            +9.588e-09            -3.535e-09            +1.351e-09            -3.535e-09            +0.000e+00            +1.312e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+           19            +9.575e-09            -3.547e-09            +1.351e-09            -3.535e-09            +0.000e+00            +1.312e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+           10            +9.543e-09            -3.580e-09            +1.351e-09            -3.535e-09            +0.000e+00            +1.312e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+            5            +9.414e-09            -3.709e-09            +1.351e-09            -3.535e-09            +0.000e+00            +1.312e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+            2            +8.676e-09            -4.447e-09            +1.351e-09            -3.535e-09            +0.000e+00            +1.312e-08   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+k=3e+08/Mpc T: x_top = 1.8523998990e+11
+   K tol=1e-10: steps 474 nfev 6209 wall 0.090 s status ok
+   Kc tol=1e-10: intervals 13 attempts 14 wall 0.003 s accepted down to x = 2; x_cond = none
+   K tol=1e-11: steps 782 nfev 8962 wall 0.129 s status ok
+   Kc tol=1e-11: intervals 13 attempts 14 wall 0.003 s accepted down to x = 2; x_cond = none
+   omega, relative differences:
+            x                  Lz-K                  Lx-K     K(1e-10)-K(1e-11)           Kc(1e-11)-K   Kc(1e-10)-Kc(1e-11)                 Lz-Lx
+        1e+07            +0.000e+00            +0.000e+00            +9.992e-15            +0.000e+00            +0.000e+00            +0.000e+00
+        1e+05            +0.000e+00            +0.000e+00            +0.000e+00            +0.000e+00            +0.000e+00            +0.000e+00
+        1e+04            +0.000e+00            +0.000e+00            +2.220e-16            +0.000e+00            +0.000e+00            +0.000e+00
+         1000            -1.500e-12            -1.500e-12            +1.110e-15            -1.110e-16            +0.000e+00            +0.000e+00
+          400            -5.859e-11            -5.859e-11            -9.992e-16            +1.332e-15            +0.000e+00            +0.000e+00
+          100            -1.500e-08            -1.500e-08            -2.986e-14            +3.997e-15            +0.000e+00            +0.000e+00
+           19            -1.153e-05            -1.153e-05            -4.607e-14            -8.660e-15            +0.000e+00            +0.000e+00
+           10            -1.510e-04            -1.510e-04            -1.389e-13            -3.553e-15            +0.000e+00            +0.000e+00
+            5            -2.467e-03            -2.467e-03            +3.371e-13            -2.143e-14            +0.000e+00            +0.000e+00
+            2            -1.161e-01            -1.161e-01            -1.144e-14            -1.366e-14            +0.000e+00            -2.220e-16
+   phase from x_top, differences in radians:
+            x                  Lz-K                  Lx-K     K(1e-10)-K(1e-11)           Kc(1e-11)-K   Kc(1e-10)-Kc(1e-11)                 Lz-Lx
+        1e+07            +5.192e-09            +5.162e-09            +1.073e-07            +5.162e-09            +0.000e+00            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+        1e+05            +5.171e-09            +5.141e-09            +1.073e-07            +5.141e-09            +0.000e+00            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+        1e+04            +5.170e-09            +5.141e-09            +1.073e-07            +5.141e-09            +0.000e+00            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+         1000            +4.671e-09            +4.641e-09            +1.073e-07            +5.141e-09            +0.000e+00            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+          400            -2.642e-09            -2.671e-09            +1.073e-07            +5.141e-09            +8.674e-19            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+          100            -4.948e-07            -4.948e-07            +1.073e-07            +5.141e-09            +1.735e-18            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+           19            -7.285e-05            -7.285e-05            +1.073e-07            +5.141e-09            +0.000e+00            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+           10            -4.990e-04            -4.990e-04            +1.073e-07            +5.141e-09            +0.000e+00            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+            5            -3.971e-03            -3.971e-03            +1.073e-07            +5.141e-09            +0.000e+00            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+            2            -6.129e-02            -6.129e-02            +1.073e-07            +5.141e-09            +0.000e+00            +2.963e-11   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+k=3e+08/Mpc G: x_top = 4.1184028507e+12
+   K tol=1e-10: steps 81 nfev 1673 wall 0.023 s status ok
+   Kc tol=1e-10: intervals 14 attempts 15 wall 0.002 s accepted down to x = 2; x_cond = none
+   K tol=1e-11: steps 87 nfev 1502 wall 0.021 s status ok
+   Kc tol=1e-11: intervals 14 attempts 15 wall 0.002 s accepted down to x = 2; x_cond = none
+   omega, relative differences:
+            x                  Lz-K                  Lx-K     K(1e-10)-K(1e-11)           Kc(1e-11)-K   Kc(1e-10)-Kc(1e-11)                 Lz-Lx
+        1e+07            +0.000e+00            +0.000e+00            +0.000e+00            +0.000e+00            +0.000e+00            +0.000e+00
+        1e+05            +0.000e+00            +0.000e+00            +1.177e-14            +0.000e+00            +0.000e+00            +0.000e+00
+        1e+04            -1.210e-14            -1.210e-14            -1.210e-14            -1.221e-14            +0.000e+00            +0.000e+00
+         1000            -1.066e-14            -1.066e-14            -1.077e-14            -1.055e-14            +0.000e+00            +0.000e+00
+          400            -3.331e-16            -3.331e-16            +3.331e-15            -3.331e-16            +0.000e+00            +0.000e+00
+          100            -3.331e-16            -3.331e-16            +1.998e-15            -2.220e-16            +0.000e+00            +0.000e+00
+           19            +3.997e-15            +3.997e-15            +3.331e-15            +4.219e-15            +0.000e+00            +0.000e+00
+           10            -3.886e-15            -3.886e-15            +5.329e-15            -9.992e-16            +0.000e+00            +0.000e+00
+            5            -2.509e-14            -2.509e-14            -8.271e-14            -2.776e-15            +0.000e+00            +0.000e+00
+            2            -2.196e-13            -2.196e-13            -3.308e-14            +3.553e-14            +0.000e+00            +0.000e+00
+   phase from x_top, differences in radians:
+            x                  Lz-K                  Lx-K     K(1e-10)-K(1e-11)           Kc(1e-11)-K   Kc(1e-10)-Kc(1e-11)                 Lz-Lx
+        1e+07            +1.583e-09            +1.579e-09            -8.220e-09            +1.579e-09            +0.000e+00            +4.372e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+        1e+05            +1.401e-09            +1.397e-09            -7.852e-09            +1.397e-09            +0.000e+00            +4.373e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+        1e+04            +1.324e-09            +1.319e-09            -7.918e-09            +1.319e-09            +0.000e+00            +4.373e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+         1000            +1.323e-09            +1.319e-09            -7.918e-09            +1.319e-09            +0.000e+00            +4.373e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+          400            +1.323e-09            +1.319e-09            -7.918e-09            +1.319e-09            +0.000e+00            +4.373e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+          100            +1.323e-09            +1.319e-09            -7.917e-09            +1.319e-09            +0.000e+00            +4.373e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+           19            +1.324e-09            +1.320e-09            -7.916e-09            +1.320e-09            +0.000e+00            +4.373e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+           10            +1.324e-09            +1.320e-09            -7.916e-09            +1.320e-09            +0.000e+00            +4.373e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+            5            +1.324e-09            +1.320e-09            -7.916e-09            +1.320e-09            +0.000e+00            +4.373e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+            2            +1.324e-09            +1.320e-09            -7.916e-09            +1.320e-09            +0.000e+00            +4.373e-12   (L quadrature 16 vs 32 per unit t: Lz +0.0e+00, Lx +0.0e+00)
+wall time 81.8 s

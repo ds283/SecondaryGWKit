@@ -1,0 +1,45 @@
+# s01_references.txt
+# script s01_references.py sha256 bb325e9bf78bf19669c231b72a13763728143cae3b90be27ce6045bead454ee8
+# ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# python 3.13.16 numpy 2.2.4 mpmath 1.3.0
+
+model T w=1/3: nodes=870  Hubble=9.72e-17  epsilon=0.00e+00  d_epsilon_dz=0.00e+00  d2_epsilon_dz2=0.00e+00  wPerturbations=0.00e+00  d_wPerturbations_dz=0.00e+00  d2_wPerturbations_dz2=0.00e+00  d_lnH_dz=7.17e-17  d2_lnH_dz2=1.47e-16  d3_lnH_dz3=5.67e-17  Q_z (A+B+C)=1.55e-16  leading A=2.05e-16  correction B+C=1.33e-16  d ln omega/dz=1.86e-16  k * leading table .delta=3.95e-16  friction_F.delta=3.23e-16
+model G w=1/3: nodes=1070  Hubble=9.72e-17  epsilon=0.00e+00  d_epsilon_dz=0.00e+00  d2_epsilon_dz2=0.00e+00  wPerturbations=0.00e+00  d_wPerturbations_dz=0.00e+00  d2_wPerturbations_dz2=0.00e+00  d_lnH_dz=4.85e-17  d2_lnH_dz2=1.47e-16  d3_lnH_dz3=1.01e-16  Q_z (A+B+C)=2.21e-16  leading A=2.21e-16  correction B+C=0.00e+00  d ln omega/dz=4.85e-17  k * leading table .delta=3.61e-16  friction_F.delta=2.59e-16
+model T w=2/9: nodes=1035  Hubble=9.02e-17  epsilon=0.00e+00  d_epsilon_dz=0.00e+00  d2_epsilon_dz2=0.00e+00  wPerturbations=0.00e+00  d_wPerturbations_dz=0.00e+00  d2_wPerturbations_dz2=0.00e+00  d_lnH_dz=5.25e-17  d2_lnH_dz2=1.36e-16  d3_lnH_dz3=1.20e-16  Q_z (A+B+C)=2.50e-16  leading A=1.18e-16  correction B+C=3.76e-16  d ln omega/dz=2.59e-16  k * leading table .delta=3.27e-16  friction_F.delta=3.60e-16
+model G w=2/9: nodes=1275  Hubble=8.51e-17  epsilon=0.00e+00  d_epsilon_dz=0.00e+00  d2_epsilon_dz2=0.00e+00  wPerturbations=0.00e+00  d_wPerturbations_dz=0.00e+00  d2_wPerturbations_dz2=0.00e+00  d_lnH_dz=5.30e-17  d2_lnH_dz2=1.36e-16  d3_lnH_dz3=1.20e-16  Q_z (A+B+C)=9.55e-16  leading A=1.05e-16  correction B+C=2.42e-15  d ln omega/dz=6.16e-16  k * leading table .delta=3.17e-16  friction_F.delta=3.95e-16
+model T w=1/5: nodes=1076  Hubble=6.80e-17  epsilon=0.00e+00  d_epsilon_dz=0.00e+00  d2_epsilon_dz2=0.00e+00  wPerturbations=0.00e+00  d_wPerturbations_dz=0.00e+00  d2_wPerturbations_dz2=0.00e+00  d_lnH_dz=6.24e-17  d2_lnH_dz2=8.18e-17  d3_lnH_dz3=7.48e-17  Q_z (A+B+C)=2.80e-16  leading A=2.27e-16  correction B+C=3.33e-16  d ln omega/dz=9.49e-17  k * leading table .delta=2.41e-16  friction_F.delta=2.63e-16
+model G w=1/5: nodes=1326  Hubble=6.52e-17  epsilon=0.00e+00  d_epsilon_dz=0.00e+00  d2_epsilon_dz2=0.00e+00  wPerturbations=0.00e+00  d_wPerturbations_dz=0.00e+00  d2_wPerturbations_dz2=0.00e+00  d_lnH_dz=8.48e-17  d2_lnH_dz2=7.59e-17  d3_lnH_dz3=1.14e-16  Q_z (A+B+C)=3.41e-16  leading A=2.27e-16  correction B+C=7.00e-17  d ln omega/dz=2.66e-16  k * leading table .delta=2.79e-16  friction_F.delta=2.10e-16
+model T w=1/9: nodes=1282  Hubble=7.95e-17  epsilon=0.00e+00  d_epsilon_dz=0.00e+00  d2_epsilon_dz2=0.00e+00  wPerturbations=0.00e+00  d_wPerturbations_dz=0.00e+00  d2_wPerturbations_dz2=0.00e+00  d_lnH_dz=8.60e-17  d2_lnH_dz2=7.66e-17  d3_lnH_dz3=8.58e-17  Q_z (A+B+C)=3.97e-16  leading A=3.53e-16  correction B+C=9.58e-17  d ln omega/dz=2.78e-16  k * leading table .delta=4.16e-16  friction_F.delta=3.01e-16
+model G w=1/9: nodes=1582  Hubble=1.02e-16  epsilon=0.00e+00  d_epsilon_dz=0.00e+00  d2_epsilon_dz2=0.00e+00  wPerturbations=0.00e+00  d_wPerturbations_dz=0.00e+00  d2_wPerturbations_dz2=0.00e+00  d_lnH_dz=6.10e-17  d2_lnH_dz2=7.38e-17  d3_lnH_dz3=6.62e-17  Q_z (A+B+C)=6.86e-15  leading A=2.60e-16  correction B+C=1.38e-15  d ln omega/dz=9.62e-15  k * leading table .delta=3.79e-16  friction_F.delta=2.61e-16
+nu T w=1/3: c0=-2  nu^2=9/4  expected (3/2+b)^2=9/4  exact=True  ref nu=1.4999999999999999907  oracle nu=1.5  domenech w_of_b(b)-w=0.0e+00
+nu G w=1/3: c0=0  nu^2=1/4  expected (1/2+b)^2=1/4  exact=True  ref nu=0.5  oracle nu=0.5  domenech w_of_b(b)-w=0.0e+00
+nu T w=2/9: c0=-253/144  nu^2=289/100  expected (3/2+b)^2=289/100  exact=True  ref nu=1.6999999999999997281  oracle nu=1.7  domenech w_of_b(b)-w=5.6e-17
+nu G w=2/9: c0=-13/144  nu^2=49/100  expected (1/2+b)^2=49/100  exact=True  ref nu=0.69999999999999978684  oracle nu=0.7000000000000001  domenech w_of_b(b)-w=5.6e-17
+nu T w=1/5: c0=-171/100  nu^2=49/16  expected (3/2+b)^2=49/16  exact=True  ref nu=1.7500000000000003469  oracle nu=1.75  domenech w_of_b(b)-w=0.0e+00
+nu G w=1/5: c0=-11/100  nu^2=9/16  expected (1/2+b)^2=9/16  exact=True  ref nu=0.75000000000000027756  oracle nu=0.75  domenech w_of_b(b)-w=0.0e+00
+nu T w=1/9: c0=-55/36  nu^2=4  expected (3/2+b)^2=4  exact=True  ref nu=1.9999999999999998022  oracle nu=2.0  domenech w_of_b(b)-w=0.0e+00
+nu G w=1/9: c0=-7/36  nu^2=1  expected (1/2+b)^2=1  exact=True  ref nu=0.99999999999999983347  oracle nu=1.0  domenech w_of_b(b)-w=0.0e+00
+oracle forms w=1/3: analytic_Tk.compute_analytic_T vs 2^nu Gamma(5/2+b) x^-nu J_nu: 5.81e-15;  analytic_Gk.compute_analytic_G vs reference Bessel form: 3.03e-14
+oracle forms w=2/9: analytic_Tk.compute_analytic_T vs 2^nu Gamma(5/2+b) x^-nu J_nu: 2.32e-14;  analytic_Gk.compute_analytic_G vs reference Bessel form: 5.58e-15
+oracle forms w=1/5: analytic_Tk.compute_analytic_T vs 2^nu Gamma(5/2+b) x^-nu J_nu: 3.50e-15;  analytic_Gk.compute_analytic_G vs reference Bessel form: 4.76e-14
+oracle forms w=1/9: analytic_Tk.compute_analytic_T vs 2^nu Gamma(5/2+b) x^-nu J_nu: 1.72e-15;  analytic_Gk.compute_analytic_G vs reference Bessel form: 4.28e-15
+substitution T w=1/3: code's ODE residual (J and Y) max 1.38e-61;  Kummer residual of the modulus phase max 2.31e-61  (60 digits)
+substitution G w=1/3: code's ODE residual (J and Y) max 1.24e-61;  Kummer residual of the modulus phase max 3.11e-61  (60 digits)
+substitution T w=2/9: code's ODE residual (J and Y) max 5.41e-61;  Kummer residual of the modulus phase max 1.64e-61  (60 digits)
+substitution G w=2/9: code's ODE residual (J and Y) max 2.93e-61;  Kummer residual of the modulus phase max 1.35e-61  (60 digits)
+substitution T w=1/5: code's ODE residual (J and Y) max 6.85e-61;  Kummer residual of the modulus phase max 2.07e-61  (60 digits)
+substitution G w=1/5: code's ODE residual (J and Y) max 6.02e-61;  Kummer residual of the modulus phase max 2.11e-61  (60 digits)
+substitution T w=1/9: code's ODE residual (J and Y) max 5.17e-61;  Kummer residual of the modulus phase max 1.74e-61  (60 digits)
+substitution G w=1/9: code's ODE residual (J and Y) max 5.07e-61;  Kummer residual of the modulus phase max 1.74e-61  (60 digits)
+reference vs Hankel series T w=1/3, x in 1e7..1e10: 2.67e-51
+reference vs Hankel series G w=1/3, x in 1e7..1e10: 2.67e-51
+reference vs Hankel series T w=2/9, x in 1e7..1e10: 1.77e-42
+reference vs Hankel series G w=2/9, x in 1e7..1e10: 7.6e-43
+reference vs Hankel series T w=1/5, x in 1e7..1e10: 2.28e-42
+reference vs Hankel series G w=1/5, x in 1e7..1e10: 9.37e-43
+reference vs Hankel series T w=1/9, x in 1e7..1e10: 4.61e-42
+reference vs Hankel series G w=1/9, x in 1e7..1e10: 1.54e-42
+x_prod at k=1e+05/Mpc, zend=0.1: T (k tau_s) = 6.1746663300e+07   G (k tau) = 1.3728009502e+09
+x_prod at k=3e+08/Mpc, zend=0.1: T (k tau_s) = 1.8523998990e+11   G (k tau) = 4.1184028507e+12
+  tau(zend) table 1.372800950219117e+04 vs quad 1.372800950219116e+04;  cs_tau(zend) table 6.174666329990954e+02 vs quad 6.174666329990952e+02
+wall time 10.0 s

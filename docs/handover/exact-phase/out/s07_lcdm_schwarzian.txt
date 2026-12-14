@@ -1,0 +1,23 @@
+# s07_lcdm_schwarzian.txt
+# script s07_lcdm_schwarzian.py sha256 04ad921796b37065203808a4030fa90ea5a4d61b185e0fe6d577868001491df6
+# ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# python 3.13.16 numpy 2.2.4 mpmath 1.3.0
+
+imports s05_lcdm.py sha256 079c5f21aae13255451c71790f80b916cac5fe4b72a8b51e036f60e6619bdd19
+Omega_m = 0.31110000000000004, Omega_r = 9.138963454890973e-05
+k=1e+05/Mpc T x=1e+07: z=1.3244e+03 1-3w=7.198e-01 C/A=-4.505e-14 (1+z)^2 {x,z}=+2.5903e-01  analytic (radiation + matter) +3.2982e+00
+k=1e+05/Mpc T x=10000: z=2.6743e+06 1-3w=1.271e-03 C/A=-2.001e-08 (1+z)^2 {x,z}=+8.0810e-07  analytic (radiation + matter) +8.1016e-07
+k=1e+05/Mpc T x=400: z=6.6897e+07 1-3w=5.088e-05 C/A=-1.250e-05 (1+z)^2 {x,z}=+1.2945e-09  analytic (radiation + matter) +1.2947e-09
+k=1e+05/Mpc T x=19: z=1.4084e+09 1-3w=2.417e-06 C/A=-5.540e-03 (1+z)^2 {x,z}=+2.9206e-12  analytic (radiation + matter) +2.9210e-12
+k=1e+05/Mpc G x=1e+07: z=3.9149e+03 1-3w=4.650e-01 C/A=-2.562e-15 (1+z)^2 {x,z}=+8.1099e-02
+k=1e+05/Mpc G x=10000: z=4.6340e+06 1-3w=7.340e-04 C/A=-3.671e-12 (1+z)^2 {x,z}=+2.0206e-07
+k=1e+05/Mpc G x=400: z=1.1587e+08 1-3w=2.938e-05 C/A=-9.180e-11 (1+z)^2 {x,z}=+3.2364e-10
+k=1e+05/Mpc G x=19: z=2.4394e+09 1-3w=1.395e-06 C/A=-1.933e-09 (1+z)^2 {x,z}=+7.3120e-13
+k=3e+08/Mpc T x=1e+07: z=8.0262e+06 1-3w=4.239e-04 C/A=-2.000e-14 (1+z)^2 {x,z}=+8.9865e-08  analytic (radiation + matter) +8.9941e-08
+k=3e+08/Mpc T x=10000: z=8.0279e+09 1-3w=4.240e-07 C/A=-2.000e-08 (1+z)^2 {x,z}=+8.8436e-14  analytic (radiation + matter) +8.9903e-14
+k=3e+08/Mpc T x=400: z=2.0070e+11 1-3w=1.696e-08 C/A=-1.250e-05 (1+z)^2 {x,z}=-7.1022e-16  analytic (radiation + matter) +1.4384e-16
+k=3e+08/Mpc T x=19: z=4.2252e+12 1-3w=8.057e-10 C/A=-5.540e-03 (1+z)^2 {x,z}=-8.1974e-16  analytic (radiation + matter) +3.2455e-19
+k=3e+08/Mpc G x=1e+07: z=1.3904e+07 1-3w=2.448e-04 C/A=-1.224e-18 (1+z)^2 {x,z}=+2.2468e-08
+k=3e+08/Mpc G x=10000: z=1.3905e+10 1-3w=2.448e-07 C/A=-1.224e-15 (1+z)^2 {x,z}=+2.2109e-14
+k=3e+08/Mpc G x=400: z=3.4762e+11 1-3w=9.793e-09 C/A=-3.060e-14 (1+z)^2 {x,z}=-7.1022e-16
+k=3e+08/Mpc G x=19: z=7.3183e+12 1-3w=4.652e-10 C/A=-6.443e-13 (1+z)^2 {x,z}=-2.1518e-15
