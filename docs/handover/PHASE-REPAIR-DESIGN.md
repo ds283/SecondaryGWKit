@@ -1,7 +1,8 @@
 # The phase repair in production: option (d) with R1 — design
 
-**Status:** drafted 2026-12-15 (`91da67649`), and **§2's four decisions taken by the user the same day**. One
-question stays open: whether `AdaptiveLevin`'s optional `mpmath` and `seaborn`/`matplotlib` imports go (§2, P1).
+**Status:** drafted 2026-12-15 (`91da67649`), and **§2's four decisions taken by the user the same day**. The
+question left open, whether `AdaptiveLevin`'s optional `mpmath` and `seaborn`/`matplotlib` imports go (§2, P1), was
+answered by the user after prompt 20 landed, also on 2026-12-15: they stay.
 **Decision:** `handover` README §7 **D8** (option (d) with R1,
 the ripple accepted, the reasons recorded as comments in the code). **Evidence:**
 [`HYBRID-BREAKPOINTS.md`](HYBRID-BREAKPOINTS.md) (prompt 19), [`HYBRID-PHASE.md`](HYBRID-PHASE.md) (prompt 18),
@@ -108,9 +109,10 @@ options not taken are kept, because they are the reasons.
 - **Two facts bear on this:**
   - `AdaptiveLevin` imports `utilities.format_time` (:241), the one project coupling, which goes. It also imports
     `mpmath` lazily on its Clenshaw–Curtis fallback path (:2450), and `seaborn`/`matplotlib` for diagnostics only
-    (:6536). **Do those two stay, as optional third-party imports, or must they go too? Still open.** Prompt 20 leaves
-    them where they are, and its boundary test names them as the only third-party imports `AdaptiveLevin` keeps
-    besides numpy and scipy. `mpmath` computes the 160-bit node corrections of Levin's double-double fallback
+    (:6536). **Do those two stay, as optional third-party imports, or must they go too? DECIDED 2026-12-15, after
+    prompt 20 landed: they stay.** The user: *"The lazy imports in `AdaptiveLevin` are OK."* Prompt 20 left them
+    where they are, and its boundary test names them as the only third-party imports `AdaptiveLevin` keeps besides
+    numpy and scipy, each lazy at its one site. `mpmath` computes the 160-bit node corrections of Levin's double-double fallback
     (`_chebyshev_base_corrections`, :2437), so removing it is a change to Levin's arithmetic and would be a prompt
     of its own.
   - Moving the derivative matrix changes $K_c$'s arithmetic by up to $8.5\times10^{-13}$ against the harness's

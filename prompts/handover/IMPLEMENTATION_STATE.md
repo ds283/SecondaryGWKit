@@ -283,7 +283,8 @@ written after the user has seen the result. Whether `AdaptiveLevin`'s lazy `mpma
 and the boundary test checks the tests too. It opened
 `[20-adaptivelevins-parent-comparison-tests-need-this-repositorys-history]`. A second closed
 `[20-ks-radau-failure-refusal-has-no-test]` with a test on a problem whose solution blows up, so §3
-holds **twenty-six**.
+holds **twenty-six**. **The user answered the open question the same day:** `AdaptiveLevin`'s lazy
+`mpmath`, `seaborn` and `matplotlib` imports stay (design §2, P1).
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·

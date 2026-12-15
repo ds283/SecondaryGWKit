@@ -7,7 +7,7 @@ double-double fallback), and ``seaborn`` and ``matplotlib`` in ``_write_progress
 diagnostics writer). It imports no other module of this repository; until prompt 20 it imported
 ``utilities.format_time``.
 
-Whether the three lazy imports stay is the user's open question (``PHASE-REPAIR-DESIGN.md`` §2,
+The user decided on 2026-12-15 that the three lazy imports stay (``PHASE-REPAIR-DESIGN.md`` §2,
 P1); this test names them so that any other import, or any of them elsewhere, fails.
 
 The tests may import more (``mpmath`` at module scope, say), but no module of this repository
