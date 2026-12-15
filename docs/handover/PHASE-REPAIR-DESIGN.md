@@ -95,7 +95,7 @@ options not taken are kept, because they are the reasons.
 - One in-repository package, `Collocation/`, importing only stdlib, numpy and scipy, holding:
   - `chebyshev.py`: Lobatto nodes, the first-derivative matrix, Clenshaw–Curtis weights, Chebyshev coefficients,
     interpolant evaluation and antiderivative. The first three **move** from `AdaptiveLevin/levin_quadrature.py`
-    (`_chebyshev_base` :2278, `chebyshev_matrices` :2338, `_cc_weights_base` :2378). `AdaptiveLevin` then imports
+    (`_chebyshev_base` :2279, `chebyshev_matrices` :2338, `_cc_weights_base` :2378). `AdaptiveLevin` then imports
     them, one way, and its results must stay bit-identical.
   - `kummer_collocation.py`: $K_c$.
   - `kummer_ivp.py`: $K$ and its restart rules.
@@ -108,9 +108,11 @@ options not taken are kept, because they are the reasons.
 - **Two facts bear on this:**
   - `AdaptiveLevin` imports `utilities.format_time` (:241), the one project coupling, which goes. It also imports
     `mpmath` lazily on its Clenshaw–Curtis fallback path (:2450), and `seaborn`/`matplotlib` for diagnostics only
-    (:6536). **Do those two stay, as optional third-party imports, or must they go too? Still open.** Prompt 20 is
-    written to leave them where they are and to make its boundary test name them as the only third-party
-    imports `AdaptiveLevin` keeps besides numpy and scipy; its orchestrator asks the user before dispatch.
+    (:6536). **Do those two stay, as optional third-party imports, or must they go too? Still open.** Prompt 20 leaves
+    them where they are, and its boundary test names them as the only third-party imports `AdaptiveLevin` keeps
+    besides numpy and scipy. `mpmath` computes the 160-bit node corrections of Levin's double-double fallback
+    (`_chebyshev_base_corrections`, :2437), so removing it is a change to Levin's arithmetic and would be a prompt
+    of its own.
   - Moving the derivative matrix changes $K_c$'s arithmetic by up to $8.5\times10^{-13}$ against the harness's
     Trefethen `cheb_D` (degree 24). So production's $K_c$ is checked against prompt 19's records to a stated
     tolerance, not bit for bit.
@@ -195,7 +197,8 @@ Each item is settled inside the prompt that owns it, which states the alternativ
 
 ## 4. The prompts
 
-These are written in batches, each after the previous one lands. Numbering continues from 19.
+These are written in batches, each after the previous one lands. Numbering continues from 19. **Prompt 20 was
+written on 2026-12-15:** [`prompts/handover/20-the-collocation-package.md`](../../prompts/handover/20-the-collocation-package.md).
 
 | # | Prompt | Lands | Depends on |
 |---|---|---|---|

@@ -367,6 +367,8 @@ that file says why (until then it read "A4 next, before A3").
 
 **Prompt 17 was added on 2026-12-14** ([`17-collocation-domain-and-handover-margin.md`](17-collocation-domain-and-handover-margin.md)), after the user chose $K_c$, the exact non-oscillatory phase by collocation, from prompt 16's readings. It measures where the solve can start, near production's $T$ hand-over at $x_T \approx 11.6$–18. It also checks whether the phase holds to $z = 0.1$ at production's $k$ on LambdaCDM and QCD. The user then decides whether the hand-over window moves. Three repair prompts follow: the collocation machinery moved out of `AdaptiveLevin` into an extractable package, a generic Kummer solver, and the wiring into $T$ and $G$.
 
+**Prompts 20–24 are the phase repair** (§7 **D8**), designed in [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4: the `Collocation` package (20), the adapter that solves per model, $k$ and sector (21), $T$ end to end (22), $G$ end to end (23), and certification by a rehearsal pair on the Mac Studio (24). **Prompt 20 was written on 2026-12-15** ([`20-the-collocation-package.md`](20-the-collocation-package.md)); each later one is written after the one before it lands. B2a resumes after 24.
+
 **A4 was added after A2 landed** and is not in the original plan. A2's realistic fixture builds the
 Green's-function phase as a raw `phase_spline`, the construction `GkSourcePolicyData._build_phase`
 abandoned at `GkTk-remedial` prompt 09, so its representation term and its Levin cost curve are
