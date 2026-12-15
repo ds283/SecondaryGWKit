@@ -1,0 +1,47 @@
+# q123_reproduction_shard2of5.txt
+# script docs/handover/t-exact-phase/scripts/q123_reproduction.py sha256 c37969f16b3f3a5202c523345ccf616447fc9fa2ccfa163702cc686a259207f3
+# te_common.py sha256 8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1
+# state/rules.md sha256 d187056e6aaa555314822332b24bbae9352d7b46b2e3aac71555c5c142997d2a
+# git HEAD 261f53eb055f7de9eb634d23b166d534bc975eaf (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# ComputeTargets/TkWKBIntegration.py sha256 db7a219c20805bc512e7c67538d267320c856f00740c8aeb838d67612b0cb711
+# ComputeTargets/TkSourceFunctions.py sha256 7060cee1b673d5ee90499f3174f99ab017244e9595798bd8d16a7b0b1dff507f
+# ComputeTargets/primitive_phase.py sha256 feeb87127eb6c6861a54fe6f05df3876fd47be18cef6c69e0293e2bc28ba4a6c
+# Quadrature/integrators/WKB_phase_function.py sha256 a3008a0fa9966e1b164f90b08fa6fad7e2e78f74e9a6a11255ccb5bc8be61333
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 fdf72a5e7a9c6ab946dca38321383940a708016a528dd8b58d8f7c864f12963a
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+LambdaCDM k=1.3865e+05 (index 2): 1038 values, 1 pieces; Q1 T 5.68e-14 dT 4.71e-14 B 2.8e-14 delta 7.9e-14 anchors True; Q1@Part4 T 6.13e-14 dT 5.97e-14 (88 samples, 0 missing); Q2 T 9.73e-14 dT 1.28e-13 (231 points); ref prod 1.13e-07/4.42e-08 d 1.13e-07/4.42e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; 1.0 s
+LambdaCDM k=3.1386e+05 (index 7): 1074 values, 1 pieces; Q1 T 5.86e-14 dT 4.16e-14 B 1.5e-14 delta 7.8e-14 anchors True; Q1@Part4 T 6.86e-14 dT 5.94e-14 (88 samples, 0 missing); Q2 T 1.43e-13 dT 5.66e-14 (231 points); ref prod 1.15e-07/2.65e-08 d 1.15e-07/2.65e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; 0.9 s
+LambdaCDM k=7.1046e+05 (index 12): 1109 values, 1 pieces; Q1 T 5.82e-14 dT 4.89e-14 B 2.8e-14 delta 8.2e-14 anchors True; Q1@Part4 T 5.77e-14 dT 5.91e-14 (88 samples, 0 missing); Q2 T 1.09e-13 dT 1.25e-13 (231 points); ref prod 1.15e-07/4.23e-08 d 1.15e-07/4.23e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; 0.9 s
+LambdaCDM k=1.6082e+06 (index 17): 1165 values, 1 pieces; Q1 T 8.04e-14 dT 6.76e-14 B 4.4e-14 delta 1.1e-13 anchors True; Q1@Part4 T 7.91e-14 dT 7.73e-14 (108 samples, 0 missing); Q2 T 1.17e-13 dT 9.11e-14 (291 points); ref prod 1.15e-07/2.43e-08 d 1.15e-07/2.43e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; 1.0 s
+LambdaCDM k=3.6405e+06 (index 22): 1218 values, 1 pieces; Q1 T 5.82e-14 dT 4.29e-14 B 4.0e-14 delta 2.0e-14 anchors True; Q1@Part4 T 5.70e-14 dT 4.32e-14 (126 samples, 0 missing); Q2 T 1.15e-13 dT 9.57e-14 (345 points); ref prod 1.15e-07/4.02e-08 d 1.15e-07/4.02e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; 1.1 s
+LambdaCDM k=8.2407e+06 (index 27): 1261 values, 1 pieces; Q1 T 5.70e-14 dT 3.87e-14 B 3.7e-14 delta 2.0e-14 anchors True; Q1@Part4 T 5.76e-14 dT 4.68e-14 (116 samples, 0 missing); Q2 T 5.81e-14 dT 5.91e-14 (315 points); ref prod 1.10e-07/5.76e-08 d 1.10e-07/5.76e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; 1.1 s
+LambdaCDM k=1.8654e+07 (index 32): 1297 values, 1 pieces; Q1 T 5.82e-14 dT 2.63e-14 B 2.2e-15 delta 3.2e-14 anchors True; Q1@Part4 T 5.93e-14 dT 2.94e-14 (98 samples, 0 missing); Q2 T 5.98e-14 dT 3.26e-14 (261 points); ref prod 1.14e-07/3.76e-08 d 1.14e-07/3.76e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; 1.0 s
+LambdaCDM k=4.2226e+07 (index 37): 1332 values, 1 pieces; Q1 T 5.83e-14 dT 3.09e-14 B 1.0e-14 delta 5.8e-14 anchors True; Q1@Part4 T 5.78e-14 dT 4.22e-14 (87 samples, 0 missing); Q2 T 1.33e-13 dT 9.95e-14 (228 points); ref prod 1.12e-07/5.59e-08 d 1.12e-07/5.59e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; 1.0 s
+LambdaCDM k=9.5585e+07 (index 42): 1368 values, 1 pieces; Q1 T 5.83e-14 dT 4.15e-14 B 1.1e-14 delta 7.9e-14 anchors True; Q1@Part4 T 5.89e-14 dT 4.51e-14 (88 samples, 0 missing); Q2 T 1.46e-13 dT 9.38e-14 (231 points); ref prod 1.16e-07/3.56e-08 d 1.16e-07/3.56e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; 1.0 s
+LambdaCDM k=2.1637e+08 (index 47): 1403 values, 1 pieces; Q1 T 5.78e-14 dT 2.97e-14 B 8.2e-15 delta 5.6e-14 anchors True; Q1@Part4 T 5.80e-14 dT 3.94e-14 (88 samples, 0 missing); Q2 T 5.96e-14 dT 1.42e-13 (231 points); ref prod 1.12e-07/5.37e-08 d 1.12e-07/5.37e-08; Q3 0.0e+00/0.0e+00; control {'T': True, 'dT': False}; round trip 30871 readings, 0 differ; 2.0 s
+QCD k=1.3865e+05 (index 2): 1057 values, 2 pieces; Q1 T 8.29e-14 dT 7.92e-14 B 1.6e-14 delta 5.7e-14 anchors True; Q1@Part4 T 8.16e-14 dT 7.83e-14 (90 samples, 0 missing); Q2 T 1.79e-13 dT 1.13e-13 (237 points); ref prod 1.22e-07/2.73e-08 d 1.22e-07/2.73e-08; Q3 0.0e+00/5.9e-16; control {'T': True, 'dT': False}; 4.8 s
+QCD k=3.1386e+05 (index 7): 1092 values, 2 pieces; Q1 T 2.98e-13 dT 2.98e-13 B 2.3e-13 delta 4.1e-13 anchors True; Q1@Part4 T 2.97e-13 dT 2.82e-13 (88 samples, 0 missing); Q2 T 3.65e-13 dT 4.03e-13 (231 points); ref prod 1.07e-07/4.78e-08 d 1.07e-07/4.78e-08; Q3 1.7e-16/2.2e-16; control {'T': True, 'dT': False}; 5.3 s
+QCD k=7.1046e+05 (index 12): 1160 values, 3 pieces; Q1 T 2.36e-13 dT 2.47e-13 B 1.3e-13 delta 3.5e-13 anchors True; Q1@Part4 T 2.35e-13 dT 2.50e-13 (122 samples, 0 missing); Q2 T 2.33e-13 dT 3.22e-13 (327 points); ref prod 1.85e-08/1.28e-08 d 1.85e-08/1.28e-08; Q3 2.1e-16/1.7e-14; control {'T': True, 'dT': False}; 6.6 s
+QCD k=1.6082e+06 (index 17): 1239 values, 3 pieces; Q1 T 1.30e-13 dT 1.24e-13 B 9.4e-14 delta 1.3e-13 anchors True; Q1@Part4 T 1.31e-13 dT 1.26e-13 (166 samples, 0 missing); Q2 T 1.67e-13 dT 2.55e-13 (459 points); ref prod 1.03e-07/4.10e-08 d 1.03e-07/4.10e-08; Q3 3.5e-16/9.7e-15; control {'T': True, 'dT': False}; 8.2 s
+QCD k=3.6405e+06 (index 22): 1299 values, 3 pieces; Q1 T 5.62e-14 dT 5.51e-14 B 3.8e-14 delta 6.0e-14 anchors True; Q1@Part4 T 5.93e-14 dT 5.74e-14 (166 samples, 0 missing); Q2 T 7.88e-14 dT 2.02e-13 (459 points); ref prod 1.06e-07/5.56e-08 d 1.06e-07/5.56e-08; Q3 3.0e-16/3.2e-15; control {'T': True, 'dT': False}; 11.2 s
+QCD k=8.2407e+06 (index 27): 1351 values, 3 pieces; Q1 T 8.29e-14 dT 8.28e-14 B 6.9e-14 delta 6.3e-14 anchors True; Q1@Part4 T 9.30e-14 dT 8.33e-14 (134 samples, 0 missing); Q2 T 9.16e-14 dT 9.10e-14 (369 points); ref prod 3.17e-08/2.51e-08 d 3.17e-08/2.51e-08; Q3 1.2e-16/3.1e-15; control {'T': True, 'dT': False}; 7.9 s
+QCD k=1.8654e+07 (index 32): 1415 values, 3 pieces; Q1 T 2.41e-14 dT 2.43e-14 B 2.2e-14 delta 1.1e-14 anchors True; Q1@Part4 T 2.59e-14 dT 2.52e-14 (135 samples, 0 missing); Q2 T 3.40e-14 dT 3.48e-14 (372 points); ref prod 1.42e-08/1.62e-08 d 1.42e-08/1.62e-08; Q3 2.9e-16/3.8e-16; control {'T': True, 'dT': False}; 9.0 s
+QCD k=4.2226e+07 (index 37): 1468 values, 4 pieces; Q1 T 5.77e-14 dT 4.86e-14 B 3.0e-14 delta 7.2e-14 anchors True; Q1@Part4 T 5.23e-14 dT 4.75e-14 (136 samples, 0 missing); Q2 T 6.13e-14 dT 5.95e-14 (369 points); ref prod 1.84e-05/4.49e-06 d 1.84e-05/4.49e-06; Q3 1.7e-16/6.7e-14; control {'T': True, 'dT': False}; 9.2 s
+QCD k=9.5585e+07 (index 42): 1539 values, 4 pieces; Q1 T 3.35e-14 dT 3.34e-14 B 2.8e-14 delta 3.5e-14 anchors True; Q1@Part4 T 3.49e-14 dT 3.99e-14 (145 samples, 0 missing); Q2 T 3.95e-14 dT 8.51e-14 (396 points); ref prod 7.79e-07/4.05e-06 d 7.79e-07/4.05e-06; Q3 1.7e-16/1.7e-14; control {'T': True, 'dT': False}; 11.5 s
+QCD k=2.1637e+08 (index 47): 1585 values, 4 pieces; Q1 T 6.82e-15 dT 6.35e-15 B 3.1e-15 delta 7.8e-15 anchors True; Q1@Part4 T 1.24e-14 dT 9.56e-15 (147 samples, 0 missing); Q2 T 1.60e-13 dT 1.32e-13 (402 points); ref prod 2.85e-05/6.64e-05 d 2.85e-05/6.64e-05; Q3 2.3e-16/4.0e-15; control {'T': True, 'dT': False}; round trip 34968 readings, 0 differ; 27.9 s
+wall time 120.2 s

@@ -21,6 +21,7 @@ sharded_tables = {
     "TkNumericValue": "k",
     "TkWKBIntegration": "k",
     "TkWKBValue": "k",
+    "TkWKBPiece": "k",
     "QuadSource": "q",
     "QuadSourceValue": "q",
     "GkNumericIntegration": "k",

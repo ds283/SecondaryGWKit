@@ -154,6 +154,13 @@ def plot_Tk(
     H_ratio_column = []
     omega_WKB_sq_column = []
     WKB_criterion_column = []
+    # the exact phase's columns (handover prompt 22): the amplitude, d ln M/dz, omega, phi and the
+    # piece; None on the numeric rows
+    M_column = []
+    dlnM_dz_column = []
+    omega_column = []
+    phi_column = []
+    piece_column = []
     type_column = []
 
     if Tk_numeric.available:
@@ -209,6 +216,14 @@ def plot_Tk(
         H_ratio_column.extend(None for _ in range(len(values)))
         omega_WKB_sq_column.extend(value.omega_WKB_sq for value in values)
         WKB_criterion_column.extend(value.WKB_criterion for value in values)
+        for column in (
+            M_column,
+            dlnM_dz_column,
+            omega_column,
+            phi_column,
+            piece_column,
+        ):
+            column.extend(None for _ in range(len(values)))
         type_column.extend(0 for _ in range(len(values)))
 
     theta_x = None
@@ -272,6 +287,11 @@ def plot_Tk(
         H_ratio_column.extend(value.H_ratio for value in values)
         omega_WKB_sq_column.extend(value.omega_WKB_sq for value in values)
         WKB_criterion_column.extend(value.WKB_criterion for value in values)
+        M_column.extend(value.M for value in values)
+        dlnM_dz_column.extend(value.dlnM_dz for value in values)
+        omega_column.extend(value.omega for value in values)
+        phi_column.extend(value.theta_residual for value in values)
+        piece_column.extend(value.piece_index for value in values)
         type_column.extend(1 for _ in range(len(values)))
 
     add_zexit_lines(ax, k_exit)
@@ -370,6 +390,11 @@ def plot_Tk(
             "H_ratio": H_ratio_column,
             "omega_WKB_sq": omega_WKB_sq_column,
             "WKB_criterion": WKB_criterion_column,
+            "M": M_column,
+            "dlnM_dz": dlnM_dz_column,
+            "omega": omega_column,
+            "phi": phi_column,
+            "piece_index": piece_column,
             "type": type_column,
         }  # Add model identifier
     )
@@ -461,8 +486,9 @@ def run_pipeline(model_data):
     def build_plot_Tk_work(k_exit: wavenumber_exit_time):
         # TkNumericIntegration keeps its tolerance pair -- it reaches a DOP853 solver -- while
         # TkWKBIntegration lost it to rho_gauss_order in prompt 05 of
-        # prompts/tolerance-convergence, and that order is read from its single declaration
-        # rather than supplied here. So the two lookups no longer share one payload.
+        # prompts/tolerance-convergence, and since handover prompt 22 is keyed on the exact
+        # phase's settings, read from their single declaration rather than supplied here. So the
+        # two lookups no longer share one payload.
         query_payload = {
             "solver_labels": [],
             "model": model_proxy,

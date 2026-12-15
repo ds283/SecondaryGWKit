@@ -1,0 +1,38 @@
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+LambdaCDM k=1.0000e+05 (index 0): 1024 samples; best of 3: compute+store 0.071 s, TkSourceFunctions 0.012 s, total 0.083 s
+LambdaCDM k=2.2636e+05 (index 5): 1059 samples; best of 3: compute+store 0.076 s, TkSourceFunctions 0.012 s, total 0.088 s
+LambdaCDM k=6.0336e+05 (index 11): 1102 samples; best of 3: compute+store 0.080 s, TkSourceFunctions 0.012 s, total 0.092 s
+LambdaCDM k=1.3658e+06 (index 16): 1153 samples; best of 3: compute+store 0.085 s, TkSourceFunctions 0.013 s, total 0.098 s
+LambdaCDM k=3.6405e+06 (index 22): 1218 samples; best of 3: compute+store 0.090 s, TkSourceFunctions 0.015 s, total 0.105 s
+LambdaCDM k=8.2407e+06 (index 27): 1261 samples; best of 3: compute+store 0.090 s, TkSourceFunctions 0.013 s, total 0.104 s
+LambdaCDM k=2.1965e+07 (index 33): 1304 samples; best of 3: compute+store 0.096 s, TkSourceFunctions 0.014 s, total 0.110 s
+LambdaCDM k=4.9721e+07 (index 38): 1339 samples; best of 3: compute+store 0.095 s, TkSourceFunctions 0.015 s, total 0.110 s
+LambdaCDM k=1.3253e+08 (index 44): 1382 samples; best of 3: compute+store 0.101 s, TkSourceFunctions 0.015 s, total 0.116 s
+LambdaCDM k=2.1637e+08 (index 47): 1403 samples; best of 3: compute+store 0.106 s, TkSourceFunctions 0.015 s, total 0.122 s
+LambdaCDM k=3.0000e+08 (index 49): 1418 samples; best of 3: compute+store 0.103 s, TkSourceFunctions 0.015 s, total 0.118 s
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD k=1.0000e+05 (index 0): 1042 samples; best of 3: compute+store 0.578 s, TkSourceFunctions 0.155 s, total 0.733 s
+QCD k=2.2636e+05 (index 5): 1078 samples; best of 3: compute+store 0.625 s, TkSourceFunctions 0.162 s, total 0.787 s
+QCD k=6.0336e+05 (index 11): 1144 samples; best of 3: compute+store 0.684 s, TkSourceFunctions 0.167 s, total 0.851 s
+QCD k=1.3658e+06 (index 16): 1225 samples; best of 3: compute+store 0.803 s, TkSourceFunctions 0.264 s, total 1.067 s
+QCD k=3.6405e+06 (index 22): 1299 samples; best of 3: compute+store 0.888 s, TkSourceFunctions 0.267 s, total 1.155 s
+QCD k=8.2407e+06 (index 27): 1351 samples; best of 3: compute+store 0.944 s, TkSourceFunctions 0.287 s, total 1.231 s
+QCD k=2.1965e+07 (index 33): 1425 samples; best of 3: compute+store 1.020 s, TkSourceFunctions 0.299 s, total 1.319 s
+QCD k=4.9721e+07 (index 38): 1484 samples; best of 3: compute+store 0.941 s, TkSourceFunctions 0.224 s, total 1.164 s
+QCD k=1.3253e+08 (index 44): 1558 samples; best of 3: compute+store 1.027 s, TkSourceFunctions 0.239 s, total 1.266 s
+QCD k=2.1637e+08 (index 47): 1585 samples; best of 3: compute+store 1.244 s, TkSourceFunctions 0.300 s, total 1.544 s
+QCD k=3.0000e+08 (index 49): 1602 samples; best of 3: compute+store 1.129 s, TkSourceFunctions 0.320 s, total 1.449 s

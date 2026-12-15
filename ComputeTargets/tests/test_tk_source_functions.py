@@ -37,6 +37,13 @@ They differ because the exact Bessel envelope is *not* the Liouville-Green ampli
 differ by the LG truncation error, ~1e-5 in d ln M/dz at 3.5 e-folds sub-horizon (measured
 below, and grid-independent), which is far above the 1e-6 the identity check needs.
 
+**Since handover prompt 22** the consumer splines the stored phi, M and d ln M/dz of the exact
+phase per piece (``TkSourceFunctions``' module docstring), so each fixture stores those columns
+too: the "exact" fixture the exact envelope, its logarithmic derivative and the exact phase rate;
+the "LG" fixture the Liouville-Green amplitude and its closed-form d ln M/dz (``LG_amplitude``),
+so that the identities it checks are now identities of the consumer's splines. Each fixture's row
+has one piece (``one_piece``): no declared point lies in its range.
+
 Three error sources therefore sit under the numbers this module prints, and they must not be
 conflated (prompts/transfer-remedial/DRAFT-PLAN.md 8.3):
 
@@ -55,12 +62,12 @@ from math import log, exp, sqrt, sin, pi, gamma, atan, fabs
 
 import numpy as np
 from scipy.integrate import solve_ivp
-from scipy.special import jv
+from scipy.special import jv, jvp, yv, yvp
 
 from ComputeTargets.BackgroundModel import ModelFunctions
 from ComputeTargets.TkSourceFunctions import TkSourceFunctions
 from ComputeTargets.handover import HANDOVER_OVERLAP_NODES, handover_switch_node
-from ComputeTargets.WKB_Tk import Tk_omegaEff_sq
+from ComputeTargets.WKB_Tk import Tk_d_ln_omegaEff_dz, Tk_omegaEff_sq
 from ComputeTargets.analytic_Tk import compute_analytic_T, compute_analytic_Tprime
 from ComputeTargets.tests.wkb_reference import ClosedFormPrimitive
 from LiouvilleGreen.WKBtools import WKB_mod_2pi
@@ -164,6 +171,10 @@ class FakeWKBValue:
         H_ratio,
         omega_WKB_sq,
         theta_residual=None,
+        M=None,
+        dlnM_dz=None,
+        omega=None,
+        piece_index=0,
     ):
         self.z = FakeRedshift(z)
         self.theta_div_2pi = theta_div_2pi
@@ -174,6 +185,28 @@ class FakeWKBValue:
         self.friction = friction
         self.H_ratio = H_ratio
         self.omega_WKB_sq = omega_WKB_sq
+        # the exact phase's columns (handover prompt 22): the amplitude M, d ln M/dz, the
+        # frequency and the piece. The consumer splines M and d ln M/dz from them
+        self.M = M
+        self.dlnM_dz = dlnM_dz
+        self.omega = omega
+        self.piece_index = piece_index
+
+
+class FakePiece:
+    """A ``TkWKBPiece`` stand-in: the span (t_bottom, t_top] in log(1+z) and the end samples."""
+
+    def __init__(self, index, t_top, t_bottom, top_end=None, bottom_end=None):
+        self.index = index
+        self.t_top = t_top
+        self.t_bottom = t_bottom
+        self.top_end = top_end
+        self.bottom_end = bottom_end
+
+
+def one_piece(values, z_init):
+    """The single piece of a row with no declared point in its range (handover prompt 22)."""
+    return [FakePiece(0, log(1.0 + z_init), log(1.0 + min(v.z.z for v in values)))]
 
 
 def closed_form_residual(model, k, z_init, z, theta, sign=+1):
@@ -196,11 +229,31 @@ class FakeTkNumeric:
 
 
 class FakeTkWKB:
-    def __init__(self, values, sin_coeff, z_init, cos_coeff=0.0):
+    def __init__(self, values, sin_coeff, z_init, cos_coeff=0.0, pieces=None):
         self.values = values
         self.sin_coeff = sin_coeff
         self.cos_coeff = cos_coeff
         self.z_init = z_init
+        self.pieces = one_piece(values, z_init) if pieces is None else pieces
+
+
+def LG_amplitude(model, k, z_init, z, sin_coeff, friction):
+    """
+    The Liouville-Green amplitude ``M = B sqrt(H_init/H) omega^-1/2 e^F`` and its ``d ln M/dz``
+    in closed form, the representation ``TkSourceFunctions`` built before handover prompt 22.
+    A fixture whose phase is the Liouville-Green one stores these as its M and d ln M/dz, so
+    that the consumer's splines carry the same representation as before.
+    """
+    omega = sqrt(Tk_omegaEff_sq(model, k, z))
+    H_ratio = model.functions.Hubble(z_init) / model.functions.Hubble(z)
+    M = sin_coeff * sqrt(H_ratio / omega) * exp(friction)
+    one_plus_z = 1.0 + z
+    dlnM_dz = (
+        -model.functions.epsilon(z) / (2.0 * one_plus_z)
+        - 0.5 * Tk_d_ln_omegaEff_dz(model, k, z)
+        + 1.5 * (1.0 + model.functions.wPerturbations(z)) / one_plus_z
+    )
+    return M, dlnM_dz, omega
 
 
 class FakeWavenumber:
@@ -365,6 +418,22 @@ class Fixture:
             * self._bessel["mod"](x)
         )
 
+    def dlnM_dz_exact(self, z):
+        """d ln M_exact/dz = (-nu/x + m'/m) dx/dz, with m^2 = J^2 + Y^2 (scipy) and
+        dx/dz = -k c_s/H."""
+        x = self.x(z)
+        J, Y = jv(self.nu, x), yv(self.nu, x)
+        dlnm = (J * jvp(self.nu, x) + Y * yvp(self.nu, x)) / (J * J + Y * Y)
+        return (-self.nu / x + dlnm) * (-self.k * self.cs / self.model.Hubble(z))
+
+    def omega_exact(self, z):
+        """d theta_exact/dz = vartheta'(x) k c_s/H, vartheta' = 2/(pi x m^2) (the Wronskian)."""
+        x = self.x(z)
+        J, Y = jv(self.nu, x), yv(self.nu, x)
+        return (
+            2.0 / (pi * x * (J * J + Y * Y)) * self.k * self.cs / self.model.Hubble(z)
+        )
+
     def theta_exact(self, z):
         """
         The exact phase, rotated into the code's convention. bessel_phase's vartheta *increases*
@@ -469,6 +538,9 @@ class Fixture:
                     theta_residual=closed_form_residual(
                         self.model, self.k, z_init, z, theta
                     ),
+                    M=self.M_exact(z),
+                    dlnM_dz=self.dlnM_dz_exact(z),
+                    omega=self.omega_exact(z),
                 )
             )
 
@@ -503,6 +575,9 @@ class Fixture:
             omega = self.omega(z)
             H_ratio = self.model.Hubble(self.crossover_z) / self.model.Hubble(z)
             friction = 1.5 * (1.0 + self.w) * log((1.0 + z) / (1.0 + self.crossover_z))
+            M, dlnM_dz, _ = LG_amplitude(
+                self.model, self.k, self.crossover_z, z, sin_coeff, friction
+            )
             values.append(
                 FakeWKBValue(
                     z,
@@ -514,6 +589,9 @@ class Fixture:
                     theta_residual=closed_form_residual(
                         self.model, self.k, self.crossover_z, z, sol.y[0][i]
                     ),
+                    M=M,
+                    dlnM_dz=dlnM_dz,
+                    omega=omega,
                 )
             )
 
@@ -617,6 +695,18 @@ class AnalyticRadiationFixture:
         x = self.x(z)
         return pi - (x - atan(x))
 
+    def dlnM_dz_exact(self, z):
+        """d ln M/dz = (x/(1+x^2) - 3/x) dx/dz, dx/dz = -k c_s/H."""
+        x = self.x(z)
+        return (x / (1.0 + x * x) - 3.0 / x) * (
+            -self.k * self.cs / self.model.Hubble(z)
+        )
+
+    def omega_exact(self, z):
+        """d theta/dz = psi'(x) k c_s/H, psi' = x^2/(1+x^2)."""
+        x = self.x(z)
+        return x * x / (1.0 + x * x) * self.k * self.cs / self.model.Hubble(z)
+
     def exact_envelope_F(self, z):
         return log(self.M_exact(z) * sqrt(self.omega(z))) + 0.5 * log(
             self.model.Hubble(z)
@@ -670,6 +760,9 @@ class AnalyticRadiationFixture:
                     theta_residual=closed_form_residual(
                         self.model, self.k, z_init, z, theta
                     ),
+                    M=self.M_exact(z),
+                    dlnM_dz=self.dlnM_dz_exact(z),
+                    omega=self.omega_exact(z),
                 )
             )
 
@@ -834,23 +927,24 @@ class TestExactLGFixture(unittest.TestCase):
                     f"\n[exact LG fixture, w={w:.5g}] max |dM|/M = {err_M:.3e}; "
                     f"|T_WKB - M sin(theta)|/envelope = {err_T:.3e}; vs scipy J_nu = {err_scipy:.3e}"
                 )
-                # err_M is the amplitude path only: the friction samples are backed out from
-                # M_exact and re-splined, so the residual is the amplitude re-spline plus the
-                # arithmetic of the reconstruction. Measured 1.272e-13 (w = 1/3) and 7.843e-14
-                # (w = 0.2), essentially unchanged by the campaign (1.268e-13 and 7.708e-14
-                # before it) -- the old oracle's amplitude was already good to ~5e-14. Tightened
-                # from 1e-8 to 1e-12, about eight times the measured maximum.
-                self.assertLess(err_M, 1.0e-12)
-                # err_T is **not** tightened. What limits it is the consumer re-spline -- the
-                # h^4 cubic fit TkSourceFunctions puts through the sampled phase on this
-                # fixture's grid -- which this campaign does not touch: measured 3.021e-08
-                # (w = 1/3) and 2.234e-08 (w = 0.2), against 3.021e-08 and 2.215e-08 before it,
-                # and shown to be the re-spline rather than the oracle by
-                # test_spline_error_dominates_on_the_production_grid and by the [grid refinement]
-                # line, which moves by two orders (6.090e-06 -> 3.021e-08) when the grid is
-                # tripled. 1e-7 leaves a factor 3.3, which is the right margin for a fit error
-                # whose size depends on where the grid lands.
-                self.assertLess(err_T, 1.0e-7)
+                # err_M is the amplitude path only. Since handover prompt 22 the consumer
+                # splines the stored M itself in log(1+z), as prompt 19's consumer_d splines its
+                # envelope (design §1.3), rather than re-splining a friction exponent under a
+                # closed-form envelope: the residual is that cubic's h^4 error on an amplitude
+                # that falls as x^-(nu+1/2). Measured 1.447e-09 (w = 1/3) and 9.553e-10
+                # (w = 0.2) on this refined grid, against 1.272e-13 and 7.843e-14 for the
+                # closed-form path it replaces. 5e-9 leaves a factor 3.5; scipy's own error in
+                # M_exact (~1e-15 relative) is six orders below it.
+                self.assertLess(err_M, 5.0e-9)
+                # What limits err_T is the consumer re-spline -- the h^4 cubic fits
+                # TkSourceFunctions puts through the stored phi and M on this fixture's grid --
+                # shown to be the re-spline rather than the oracle by
+                # test_spline_error_dominates_on_the_production_grid. Since handover prompt 22
+                # (phi and M splined per piece, as prompt 19's consumer_d) it is measured
+                # 1.383e-09 (w = 1/3) and 7.912e-10 (w = 0.2), against 3.021e-08 and 2.234e-08
+                # for the closed-form consumer it replaces. 5e-9 leaves a factor 3.6, the margin
+                # for a fit error whose size depends on where the grid lands.
+                self.assertLess(err_T, 5.0e-9)
 
     def test_phase_convention(self):
         f = Fixture(1.0 / 3.0)
@@ -900,11 +994,10 @@ class TestExactLGFixture(unittest.TestCase):
             f"{PRODUCTION_SAMPLES_PER_LOG10Z}/decade {errors[PRODUCTION_SAMPLES_PER_LOG10Z]:.3e}, "
             f"{REFINED_SAMPLES_PER_LOG10Z}/decade {errors[REFINED_SAMPLES_PER_LOG10Z]:.3e}"
         )
-        # not tightened: this *is* the consumer re-spline floor, which the transfer-remedial
-        # campaign does not improve. Measured 6.090e-06 on both the pre-campaign tree and the
-        # current one, against 1e-5 -- a factor 1.6, which is as tight as a grid-dependent fit
-        # error should be asserted
-        self.assertLess(errors[PRODUCTION_SAMPLES_PER_LOG10Z], 1.0e-5)
+        # this *is* the consumer re-spline floor. Measured 6.090e-06 before handover prompt 22,
+        # with 1e-5 asserted; since prompt 22 (phi and M splined per piece) 9.847e-08. 3e-7
+        # leaves a factor 3, as tight as a grid-dependent fit error should be asserted
+        self.assertLess(errors[PRODUCTION_SAMPLES_PER_LOG10Z], 3.0e-7)
         self.assertLess(
             errors[REFINED_SAMPLES_PER_LOG10Z],
             errors[PRODUCTION_SAMPLES_PER_LOG10Z] / 10.0,
@@ -1370,6 +1463,9 @@ class TestPrimitivePhaseConsumer(unittest.TestCase):
                 omega = f.omega(z)
                 H_ratio = f.model.Hubble(f.crossover_z) / f.model.Hubble(z)
                 friction = 1.5 * (1.0 + f.w) * log((1.0 + z) / (1.0 + f.crossover_z))
+                M, dlnM_dz, _ = LG_amplitude(
+                    f.model, f.k, f.crossover_z, z, 0.37, friction
+                )
                 if i == index:
                     friction = friction + perturbation
                 values.append(
@@ -1383,6 +1479,9 @@ class TestPrimitivePhaseConsumer(unittest.TestCase):
                         theta_residual=closed_form_residual(
                             f.model, f.k, f.crossover_z, z, sol.y[0][i]
                         ),
+                        M=M,
+                        dlnM_dz=dlnM_dz,
+                        omega=omega,
                     )
                 )
 

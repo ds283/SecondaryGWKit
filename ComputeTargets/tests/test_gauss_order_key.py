@@ -56,6 +56,13 @@ orders its tables were built at, each ``store()`` records the payload's value, a
 ``build()`` hands the row's column to the constructor. ``TestAnObjectReportsTheOrderItWasBuiltAt``
 below is the demonstration, on both paths.
 
+**Handover prompt 22** moved ``TkWKBIntegration`` off the residual table: ``T`` is built on the
+exact phase, and its key is that adapter's settings (the ``ep_`` columns), not
+``rho_gauss_order``. So ``TkWKBIntegration`` stays among the four targets for what is still true
+of it -- the vestigial pair is gone, and the rest of its key is undisturbed -- but its row of
+``ORDER_COLUMNS`` is empty, and the schema test asserts it carries *no* Gauss order. The tests of
+its exact-phase key are ``ObjectFactories/tests``' and ``test_tk_wkb_phase``'s.
+
 Nothing here needs Ray, a datastore or SQLite. The tables are built from the factories' own
 ``register()`` output in the shape ``datastorekit.SQL.Datastore._build_schema`` builds them, and the
 connection is a stand-in that captures the query instead of executing it.
@@ -73,6 +80,7 @@ import numpy as np
 import sqlalchemy as sqla
 
 import ComputeTargets.phase_residual as phase_residual
+from ComputeTargets.exact_phase import exact_phase_settings
 from ComputeTargets.WKB_Gk import Gk_d_ln_omegaEff_dz, Gk_omegaEff_sq
 from ComputeTargets.phase_residual import (
     cached_phase_residual,
@@ -304,7 +312,8 @@ ORDER_COLUMNS = {
         "friction_F_gauss_order": "friction_F_gauss_order",
     },
     "GkWKBIntegration": {"rho_gauss_order": "rho_gauss_order"},
-    "TkWKBIntegration": {"rho_gauss_order": "rho_gauss_order"},
+    # none since handover prompt 22: T's key is the exact phase's settings (module docstring)
+    "TkWKBIntegration": {},
     "GkSource": {},
 }
 
@@ -440,6 +449,10 @@ class _WKBStandIn:
         # a freshly computed object: WKB_phase_function built the residual table at the order the
         # run is configured at and handed it back in its payload, and store() recorded it
         self._rho_gauss_order = phase_residual.RHO_GAUSS_ORDER
+        # what TkWKBIntegration's store() writes in place of an order since handover prompt 22:
+        # the exact phase's settings, and its pieces (none here)
+        self.exact_phase_settings = exact_phase_settings()
+        self.pieces = []
 
     @property
     def rho_gauss_order(self) -> int:
@@ -495,6 +508,9 @@ def _store_payload(target: str) -> dict:
     # that row, and the tables it is read from; the other two read neither
     wkb = target in ("GkWKBIntegration", "TkWKBIntegration")
     inserters = {tag_table: None, value_table: None}
+    if target == "TkWKBIntegration":
+        # the pieces, written with the values since handover prompt 22
+        inserters["TkWKBPiece"] = None
     if target == "GkSource":
         # GkSource's store() also writes its parent set (prompts/datastore-integrity prompt 09b)
         inserters["GkSource_parents"] = lambda conn, data: None
@@ -1134,7 +1150,8 @@ class TestAnObjectReportsTheOrderItWasBuiltAt(unittest.TestCase):
         )
 
     def test_a_rehydrated_wkb_object_reports_its_row_and_not_the_module(self):
-        for target in ("GkWKBIntegration", "TkWKBIntegration"):
+        # GkWKBIntegration only since handover prompt 22 (module docstring)
+        for target in ("GkWKBIntegration",):
             with self.subTest(target=target):
                 obj = _rehydrate(target, _WKBRowConnection(ROW_ORDERS["rho"]))
 

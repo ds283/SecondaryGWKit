@@ -27,7 +27,8 @@ The seven items of prompt 06 §4, in order:
    without the rebase): the stored unwrapped phase is the exact phase plus an integer number of
    cycles, that integer changes only where the stop point moves to the next extremum, and it
    changes there by exactly one cycle; no object carries a rebase offset;
-6. the payload contract, including the ``initial_data_only`` and ``friction=True`` cases;
+6. the payload contract, including the ``initial_data_only`` case, and the refusal of the ``Tk``
+   sector, whose path (with its ``friction=True`` case) handover prompt 22 retired;
 7. the cost per object on LambdaCDM at ``k = 3e8`` over the full production response grid.
 
 Plus the §5 greps as a source-inspection test, and the ``main.py`` solver registration.
@@ -129,9 +130,6 @@ SWEEP_CYCLE_TOL = 1.0e-9
 # item 7 / README §6: wall time per GkWKBIntegration object at k = 3e8 on LambdaCDM
 COST_WALL_TIME_LIMIT = 0.05
 COST_REPEATS = 3
-
-# the theta_T control in item 6 uses the exact rho_T primitive of the radiation model
-RADIATION_TK_TOL = 1.0e-8
 
 # --------------------------------------------------------------------------------------------
 # stand-ins
@@ -289,7 +287,7 @@ def _unwrapped(payload) -> np.ndarray:
     )
 
 
-def _run_Gk(model, units, k: float, z_init: float, z_sample, friction=False) -> dict:
+def _run_Gk(model, units, k: float, z_init: float, z_sample) -> dict:
     return _phase(
         _Proxy(model, units),
         _KExit(k, units),
@@ -298,22 +296,6 @@ def _run_Gk(model, units, k: float, z_init: float, z_sample, friction=False) -> 
         sector="Gk",
         omega_sq=Gk_omegaEff_sq,
         d_ln_omega_dz=Gk_d_ln_omegaEff_dz,
-        friction=friction,
-        task_label="test_gk_wkb_phase",
-        object_label="test",
-    )
-
-
-def _run_Tk(model, units, k: float, z_init: float, z_sample) -> dict:
-    return _phase(
-        _Proxy(model, units),
-        _KExit(k, units),
-        z_init,
-        z_sample,
-        sector="Tk",
-        omega_sq=Tk_omegaEff_sq,
-        d_ln_omega_dz=Tk_d_ln_omegaEff_dz,
-        friction=True,
         task_label="test_gk_wkb_phase",
         object_label="test",
     )
@@ -902,7 +884,6 @@ class TestPayloadContract(unittest.TestCase):
         "theta_exact_sample",
         "rho_delta_sample",
     }
-    FRICTION_KEYS = {"friction_sample", "friction_data", "friction_solver_label"}
 
     @classmethod
     def setUpClass(cls):
@@ -979,56 +960,33 @@ class TestPayloadContract(unittest.TestCase):
         self._assert_empty(payload["stage_2_data"])
         self.assertEqual(payload["phase_solver_label"], PHASE_SOLVER_LABEL)
 
-        payload = _run_Tk(
-            self.model,
-            self.units,
-            self.k,
-            self.z_init,
-            to_redshift_array([self.z_init]),
-        )
-        self.assertEqual(payload["friction_sample"], [0.0])
-        self._assert_empty(payload["friction_data"])
-        self.assertEqual(payload["friction_solver_label"], PHASE_SOLVER_LABEL)
-
-    def test_friction_and_the_transfer_function_sector(self):
-        """``friction=True`` returns ``friction_F.delta(z_init, z)`` per sample (bit-equal to
-        the accessor, and equal to the closed form ``2 log((1+z)/(1+z_init))``), and the
-        ``Tk`` sector's phase is ``-k cs_tau.delta - rho_T`` against the exact radiation
-        primitive -- the interim transfer-function path of prompt 06 §3.4."""
-        payload = _run_Tk(self.model, self.units, self.k, self.z_init, self.response)
-        self.assertTrue(self.FRICTION_KEYS.issubset(payload.keys()))
-        self.assertEqual(payload["friction_solver_label"], PHASE_SOLVER_LABEL)
-        self._assert_empty(payload["friction_data"])
-        self.assertEqual(payload["metadata"]["sector"], "Tk")
-
-        zs = self.response.as_float_list()
-        friction_F = self.model.functions.friction_F
-        worst_F = 0.0
-        for z, f in zip(zs, payload["friction_sample"]):
-            self.assertEqual(f, friction_F.delta(self.z_init, z))
-            worst_F = max(
-                worst_F, fabs(f - self.model.friction_F_delta(z, self.z_init))
+    def test_the_transfer_function_sector_is_refused(self):
+        """Handover prompt 22 retired the ``Tk`` sector and its ``friction=True`` case: ``T`` is
+        built on the exact phase (``ComputeTargets/TkWKBIntegration.py``). The test this replaces,
+        ``test_friction_and_the_transfer_function_sector``, scored that path's friction and
+        ``theta_T`` against the radiation closed forms; its subject is gone. The sector is now
+        refused before any work, and the keyword with it."""
+        with self.assertRaisesRegex(ValueError, "handover prompt 22"):
+            _phase(
+                _Proxy(self.model, self.units),
+                _KExit(self.k, self.units),
+                self.z_init,
+                self.response,
+                sector="Tk",
+                omega_sq=Tk_omegaEff_sq,
+                d_ln_omega_dz=Tk_d_ln_omegaEff_dz,
             )
-            self.assertLess(f, 0.0)
-
-        theta = _unwrapped(payload)
-        worst_T, worst_z = 0.0, None
-        for z, got in zip(zs, theta):
-            ref = -self.k * self.model.cs_tau_delta(self.z_init, z) - self.model.rho_T(
-                self.k, z, self.z_init
+        with self.assertRaises(TypeError):
+            _phase(
+                _Proxy(self.model, self.units),
+                _KExit(self.k, self.units),
+                self.z_init,
+                self.response,
+                sector="Gk",
+                omega_sq=Gk_omegaEff_sq,
+                d_ln_omega_dz=Gk_d_ln_omegaEff_dz,
+                friction=True,
             )
-            err = phase_error(got, ref)
-            if err > worst_T:
-                worst_T, worst_z = err, z
-        print(
-            f"\n[Tk sector] k = {self.k:.1e}: friction vs closed form {worst_F:.3e}; theta_T vs "
-            f"the exact radiation primitive {worst_T:.3e} rad at z = {worst_z:.6g} over "
-            f"{len(zs)} samples; rho_T over the range {payload['metadata']['rho_end']:.6e} rad"
-        )
-        self.assertLessEqual(worst_F, 1.0e-13)
-        self.assertLessEqual(worst_T, RADIATION_TK_TOL)
-        # rho_T is not negligible and is carried (review §12.2): 1/x - 1/x_i with x_i = e^3
-        self.assertLess(payload["metadata"]["rho_end"], -0.04)
 
     def test_guards(self):
         with self.assertRaises(ValueError):
@@ -1153,10 +1111,13 @@ class TestSourceHygiene(unittest.TestCase):
             self.assertNotIn(pattern, source, msg=pattern)
         self.assertIn("reduce_exactly_mod_2pi", source)
 
-    def test_tk_compute_uses_the_primitive(self):
+    def test_tk_compute_uses_the_exact_phase(self):
+        """Rewritten by handover prompt 22: ``T``'s task reads the exact phase, not this
+        function (it used to assert ``sector="Tk"`` and ``friction=True`` here)."""
         source = self._source("ComputeTargets/TkWKBIntegration.py")
-        self.assertIn('sector="Tk"', source)
-        self.assertIn("friction=True", source)
+        self.assertIn("cached_exact_phase(", source)
+        self.assertNotIn("WKB_phase_function(", source)
+        self.assertNotIn("friction=True", source)
         self.assertNotIn("friction=friction_RHS", source)
         self.assertNotIn("atol=self._atol.tol", source)
 

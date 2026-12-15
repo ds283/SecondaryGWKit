@@ -1,6 +1,13 @@
 """
-The Liouville-Green (WKB) phase of the tensor Green's function and of the transfer function,
-evaluated from the background model's cumulative tables.
+The Liouville-Green (WKB) phase of the tensor Green's function, evaluated from the background
+model's cumulative tables.
+
+**The transfer function's half is retired** (handover prompt 22). ``sector="Tk"`` and its friction
+integral were ``TkWKBIntegration``'s path until then; ``T`` is now built on the exact phase
+(``ComputeTargets/exact_phase.py``, ``ComputeTargets/TkWKBIntegration.py``), and this function
+refuses the ``Tk`` sector. What follows describes both sectors as they were, because the residual
+table it reads (``ComputeTargets/phase_residual.py``) still holds both until handover prompt 23
+moves ``G`` to the exact phase too.
 
 **What is computed.** With the frequency split into a leading part and a correction
 (``ComputeTargets/phase_residual.py``; review §6),
@@ -111,8 +118,9 @@ PHASE_SOLVER_LABEL_BASE = "wkb-primitive"
 PHASE_SOLVER_STEPPING = phase_residual.RHO_GAUSS_ORDER
 PHASE_SOLVER_LABEL = f"{PHASE_SOLVER_LABEL_BASE}-stepping{PHASE_SOLVER_STEPPING}"
 
-# which background primitive carries the leading term k * delta in each sector
-SECTOR_LEADING_PRIMITIVE = {"Gk": "tau", "Tk": "cs_tau"}
+# which background primitive carries the leading term k * delta, by sector. Only "Gk" since
+# handover prompt 22 retired the transfer function's path (module docstring)
+SECTOR_LEADING_PRIMITIVE = {"Gk": "tau"}
 
 
 def _empty_integration_data() -> IntegrationData:
@@ -183,7 +191,6 @@ def WKB_phase_function(
     sector: str,
     omega_sq,
     d_ln_omega_dz,
-    friction: bool = False,
     task_label: str = "WKB_phase_function",
     object_label: str = "(object)",
 ) -> dict:
@@ -199,14 +206,11 @@ def WKB_phase_function(
     :param z_init: the anchor redshift at which ``theta = 0``; the numeric hand-over point for
         numeric-initialised objects (off the grid), the source redshift otherwise
     :param z_sample: the response redshifts, all ``<= z_init``
-    :param sector: ``"Gk"`` (leading primitive ``tau``) or ``"Tk"`` (``cs_tau``)
-    :param omega_sq: ``Gk_omegaEff_sq`` or ``Tk_omegaEff_sq``, used only for the WKB-criterion
-        diagnostic; the phase itself is built from the split functions inside
-        ``cached_phase_residual``
-    :param d_ln_omega_dz: the matching ``*_d_ln_omegaEff_dz``, for the same diagnostic
-    :param friction: if ``True`` (the ``Tk`` sector) also return
-        ``friction_F.delta(z_init, z)`` for every sample, the exponent of the transfer function's
-        friction factor
+    :param sector: ``"Gk"`` (leading primitive ``tau``), the only sector since handover prompt
+        22 retired ``"Tk"`` (module docstring); anything else raises ``ValueError``
+    :param omega_sq: ``Gk_omegaEff_sq``, used only for the WKB-criterion diagnostic; the phase
+        itself is built from the split functions inside ``cached_phase_residual``
+    :param d_ln_omega_dz: the matching ``Gk_d_ln_omegaEff_dz``, for the same diagnostic
     :return: the payload described in the module docstring; keys ``"stage_1_data"``,
         ``"stage_2_data"``, ``"theta_div_2pi_sample"`` and ``"theta_mod_2pi_sample"`` (the exact
         cycle count and the exact remainder against 2pi, rounded once, of the phase
@@ -219,9 +223,16 @@ def WKB_phase_function(
         ``"phase_solver_label"``, ``"has_WKB_violation"``, ``"WKB_violation_z"``,
         ``"WKB_violation_efolds_subh"``, ``"rho_gauss_order"`` (the order the residual table was
         built at, which is what the producer records and the lookup key carries),
-        ``"metadata"``; and, when ``friction`` is set,
-        ``"friction_sample"``, ``"friction_data"``, ``"friction_solver_label"``
+        ``"metadata"``
     """
+    # the transfer function's path is retired (handover prompt 22): T is built on the exact phase
+    if sector not in SECTOR_LEADING_PRIMITIVE:
+        raise ValueError(
+            f"{task_label}: sector '{sector}' is not served here (expected one of "
+            f"{tuple(SECTOR_LEADING_PRIMITIVE)}); the transfer function's phase is "
+            f"ComputeTargets.TkWKBIntegration's, on the exact phase, since handover prompt 22"
+        )
+
     start_time = time.perf_counter()
 
     k_wavenumber: wavenumber = k.k
@@ -281,10 +292,6 @@ def WKB_phase_function(
             # metadata above reports and the same one the lookup key filters on
             "rho_gauss_order": int(metadata["N_rho"]),
         }
-        if friction:
-            payload["friction_sample"] = [0.0]
-            payload["friction_data"] = _empty_integration_data()
-            payload["friction_solver_label"] = PHASE_SOLVER_LABEL
 
         return payload | {"metadata": metadata}
 
@@ -383,20 +390,6 @@ def WKB_phase_function(
             break
 
     payload = {}
-    if friction:
-        friction_F = model.functions.friction_F
-        if friction_F is None or not hasattr(friction_F, "delta"):
-            raise RuntimeError(
-                f"{task_label}: model.functions.friction_F does not provide an interval accessor 'delta'; the background model predates prompts/GkTk-remedial prompt 04 and must be regenerated"
-            )
-        payload["friction_sample"] = [
-            friction_F.delta(z_init, z) for z in z_sample_list
-        ]
-        # the friction integral is a table lookup with no solve of its own; the ODE it replaced
-        # reported here, and the datastore column set is nullable (prompt 07 removes this key's
-        # consumer)
-        payload["friction_data"] = _empty_integration_data()
-        payload["friction_solver_label"] = PHASE_SOLVER_LABEL
 
     elapsed = time.perf_counter() - start_time
 

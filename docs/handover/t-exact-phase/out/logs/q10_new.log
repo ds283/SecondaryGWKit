@@ -1,0 +1,38 @@
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+LambdaCDM k=1.0000e+05 (index 0): 1024 samples; best of 3: compute+store 0.228 s, TkSourceFunctions 0.016 s, total 0.243 s | sparse stop set (2 stops against 132): total 1.642 s, largest |dT|/env 2.053e-14
+LambdaCDM k=2.2636e+05 (index 5): 1059 samples; best of 3: compute+store 0.239 s, TkSourceFunctions 0.013 s, total 0.252 s | sparse stop set (2 stops against 136): total 1.266 s, largest |dT|/env 1.328e-14
+LambdaCDM k=6.0336e+05 (index 11): 1102 samples; best of 3: compute+store 0.194 s, TkSourceFunctions 0.014 s, total 0.207 s | sparse stop set (2 stops against 160): total 1.321 s, largest |dT|/env 2.170e-14
+LambdaCDM k=1.3658e+06 (index 16): 1153 samples; best of 3: compute+store 0.194 s, TkSourceFunctions 0.015 s, total 0.209 s | sparse stop set (2 stops against 174): total 1.705 s, largest |dT|/env 4.588e-14
+LambdaCDM k=3.6405e+06 (index 22): 1218 samples; best of 3: compute+store 0.190 s, TkSourceFunctions 0.014 s, total 0.204 s | sparse stop set (2 stops against 178): total 1.901 s, largest |dT|/env 3.919e-14
+LambdaCDM k=8.2407e+06 (index 27): 1261 samples; best of 3: compute+store 0.193 s, TkSourceFunctions 0.015 s, total 0.208 s | sparse stop set (2 stops against 159): total 1.597 s, largest |dT|/env 3.510e-14
+LambdaCDM k=2.1965e+07 (index 33): 1304 samples; best of 3: compute+store 0.188 s, TkSourceFunctions 0.015 s, total 0.204 s | sparse stop set (2 stops against 139): total 1.392 s, largest |dT|/env 1.241e-14
+LambdaCDM k=4.9721e+07 (index 38): 1339 samples; best of 3: compute+store 0.195 s, TkSourceFunctions 0.016 s, total 0.211 s | sparse stop set (2 stops against 133): total 1.332 s, largest |dT|/env 1.634e-14
+LambdaCDM k=1.3253e+08 (index 44): 1382 samples; best of 3: compute+store 0.197 s, TkSourceFunctions 0.016 s, total 0.213 s | sparse stop set (2 stops against 132): total 1.353 s, largest |dT|/env 3.156e-14
+LambdaCDM k=2.1637e+08 (index 47): 1403 samples; best of 3: compute+store 0.197 s, TkSourceFunctions 0.017 s, total 0.214 s | sparse stop set (2 stops against 132): total 1.413 s, largest |dT|/env 1.373e-14
+LambdaCDM k=3.0000e+08 (index 49): 1418 samples; best of 3: compute+store 0.195 s, TkSourceFunctions 0.018 s, total 0.212 s | sparse stop set (2 stops against 133): total 1.595 s, largest |dT|/env 2.186e-14
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD k=1.0000e+05 (index 0): 1042 samples; best of 3: compute+store 0.899 s, TkSourceFunctions 0.153 s, total 1.052 s | sparse stop set (2 stops against 140): total 9.517 s, largest |dT|/env 2.088e-13
+QCD k=2.2636e+05 (index 5): 1078 samples; best of 3: compute+store 1.024 s, TkSourceFunctions 0.160 s, total 1.185 s | sparse stop set (6 stops against 182): total 9.112 s, largest |dT|/env 7.292e-13
+QCD k=6.0336e+05 (index 11): 1144 samples; best of 3: compute+store 1.152 s, TkSourceFunctions 0.201 s, total 1.353 s | sparse stop set (6 stops against 223): total 14.449 s, largest |dT|/env 1.506e-13
+QCD k=1.3658e+06 (index 16): 1225 samples; best of 3: compute+store 1.464 s, TkSourceFunctions 0.253 s, total 1.717 s | sparse stop set (6 stops against 245): total 17.733 s, largest |dT|/env 3.455e-13
+QCD k=3.6405e+06 (index 22): 1299 samples; best of 3: compute+store 2.219 s, TkSourceFunctions 0.281 s, total 2.500 s | sparse stop set (4 stops against 242): total 96.099 s, largest |dT|/env 5.809e-15
+QCD k=8.2407e+06 (index 27): 1351 samples; best of 3: compute+store 1.436 s, TkSourceFunctions 0.288 s, total 1.724 s | sparse stop set (2 stops against 208): total 17.172 s, largest |dT|/env 1.459e-13
+QCD k=2.1965e+07 (index 33): 1425 samples; best of 3: compute+store 1.743 s, TkSourceFunctions 0.298 s, total 2.041 s | sparse stop set (6 stops against 224): total 19.298 s, largest |dT|/env 5.866e-14
+QCD k=4.9721e+07 (index 38): 1484 samples; best of 3: compute+store 2.067 s, TkSourceFunctions 0.230 s, total 2.297 s | sparse stop set (6 stops against 227): total 17.551 s, largest |dT|/env 1.391e-13
+QCD k=1.3253e+08 (index 44): 1558 samples; best of 3: compute+store 3.677 s, TkSourceFunctions 0.242 s, total 3.919 s | sparse stop set (6 stops against 204): total 108.996 s, largest |dT|/env 2.647e-14
+QCD k=2.1637e+08 (index 47): 1585 samples; best of 3: compute+store 5.622 s, TkSourceFunctions 0.244 s, total 5.867 s | sparse stop set (6 stops against 210): total 263.246 s, largest |dT|/env 1.782e-13
+QCD k=3.0000e+08 (index 49): 1602 samples; best of 3: compute+store 7.083 s, TkSourceFunctions 0.232 s, total 7.315 s | sparse stop set (4 stops against 217): total 481.666 s, largest |dT|/env 4.879e-15

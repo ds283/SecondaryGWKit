@@ -641,6 +641,11 @@ KNOWN_BLIND = {
     "BackgroundModel.py:sqla_BackgroundModelFactory.build.row_data": (
         "row comes from rows[0] of a conditionally-built query in a nested helper"
     ),
+    # handover prompt 22: the pieces are read with select(table), every column, and the end
+    # samples by getattr(row, f"{side}_end_{field}") over TK_PIECE_END_SIDES/_FIELDS
+    "TkWKBIntegration.py:sqla_TkWKBPiece_factory.read_pieces.row": (
+        "row of select(table) over every column; end samples read by runtime-built names"
+    ),
     # Prompt 04 (G1)'s manufactured entry for OneLoopIntegral.py's module-level read_batch --
     # a function with no return statement, whose make_object was defined but never called -- is
     # gone: prompt 05b (P8) made read_batch a method of sqla_OneLoopIntegral_factory with a
@@ -781,6 +786,17 @@ KNOWN_BLIND_COLUMNS: Dict[str, str] = {
     "BackgroundModel.py:sqla_BackgroundModelFactory.store": (
         "table.c[name] for name in key_columns, a tuple of literal column names"
     ),
+    # handover prompt 22: the exact phase's settings are key columns named from
+    # exact_phase_settings() at call time (ep_<name>), so the build's select and
+    # validate_on_startup's report read them by a loop over exact_phase_key_columns()
+    "TkWKBIntegration.py:sqla_TkWKBIntegration_factory.build": (
+        "table.c[name] for name in exact_phase_key_columns(), named from "
+        "exact_phase_settings()"
+    ),
+    "TkWKBIntegration.py:sqla_TkWKBIntegration_factory.validate_on_startup": (
+        "table.c[name] for name in exact_phase_key_columns(), named from "
+        "exact_phase_settings()"
+    ),
 }
 
 
@@ -848,6 +864,13 @@ KNOWN_UNRESOLVED_TABLES: Dict[UnresolvedTableSite, str] = {
         "TkWKBIntegration.py:sqla_TkWKBIntegration_factory.build",
         "query.subquery()",
     ): "query.subquery().c.numeric_serial; _table_of does not follow .subquery()",
+    # handover prompt 22: the module-level filter on the exact phase's key columns takes the table
+    # it filters as its parameter (TkWKBIntegration, or the value reads' wkb_table), and names its
+    # columns from exact_phase_settings() at call time
+    (
+        "TkWKBIntegration.py:<module-level>._exact_phase_key_filter",
+        "table",
+    ): "table is the parameter of a module-level helper; its columns are named at call time",
 }
 
 # Insert calls G2 does not check because the payload is not a dict literal (prompt 04b, G6, review
@@ -859,6 +882,14 @@ KNOWN_UNRESOLVED_TABLES: Dict[UnresolvedTableSite, str] = {
 InsertSite = Tuple[str, str, str, str]
 
 KNOWN_UNCHECKED_INSERTS: Dict[InsertSite, str] = {
+    # handover prompt 22: each TkWKBPiece row is built by sqla_TkWKBPiece_factory.row(), whose
+    # end-sample columns are named from TK_PIECE_END_SIDES and TK_PIECE_END_FIELDS
+    (
+        "TkWKBIntegration.py",
+        "sqla_TkWKBIntegration_factory",
+        "store",
+        "piece_inserter",
+    ): "piece_inserter(conn, sqla_TkWKBPiece_factory.row(store_id, piece)), a call",
     # x is the function's own `payload` parameter, whose keys are the caller's to choose --
     # nothing here says what they are, so there is no literal set to check.
     (

@@ -39,6 +39,16 @@ A lookup names its parent ("numeric_serial"), or asks for the labels-only reader
 ("labels_only": True), which D1 (prompts/datastore-integrity README §6.2) allows a reader holding
 only physical labels: it refuses when more than one stored row matches, naming the parents that
 distinguish them. A lookup that does neither raises.
+
+SCHEMA NOTE (handover prompt 22). T is built on the exact phase (ComputeTargets/exact_phase.py) and
+re-matched at every declared point (docs/handover/PHASE-REPAIR-DESIGN.md §1.2, §3).
+"rho_gauss_order" leaves the key: T no longer has a residual table. The exact phase's settings
+take its place, one column each ("ep_kc_degree", "ep_kc_tol", "ep_k_tol", "ep_junction_efolds",
+"ep_junction_span", "ep_top_efolds"), named from and filtered on exact_phase_settings() read at
+call time. TkWKBValue gains "M", "dlnM_dz", "omega" and "piece_index", and "theta_residual" now
+holds phi = c_j + delta_j - R_a + R. A child table, TkWKBPiece, holds one row per piece with its
+constants and its end samples at u -+ 2 sigma, written and read with the object, in its
+transaction. Nothing is backfilled: a store written before is read at its own SHA.
 """
 
 import json
@@ -54,8 +64,13 @@ from ComputeTargets import (
     TkWKBIntegration,
     TkWKBValue,
 )
-import ComputeTargets.phase_residual as phase_residual
 from ComputeTargets.BackgroundModel import ModelProxy
+from ComputeTargets.TkWKBIntegration import (
+    TK_PIECE_END_FIELDS,
+    TK_PIECE_END_SIDES,
+    TkWKBPiece,
+)
+from ComputeTargets.exact_phase import exact_phase_settings
 from CosmologyConcepts import wavenumber_exit_time, redshift_array, redshift
 from datastorekit.SQL.factory_base import SQLAFactoryBase
 from MetadataConcepts import store_tag
@@ -82,6 +97,61 @@ def _numeric_parent_filter(column, numeric_serial):
             f"{numeric_serial!r}"
         )
     return column == numeric_serial
+
+
+# The exact phase's settings are the accuracy half of the key (handover prompt 22 §2.3), one
+# column each, named from exact_phase_settings() and read from it at call time: the work item, the
+# lookup and the inventory all see the same values, and none is a literal here.
+EXACT_PHASE_KEY_PREFIX = "ep_"
+
+
+def exact_phase_key_columns() -> List[str]:
+    """The key columns of the adapter's settings, in exact_phase_settings()' order."""
+    return [f"{EXACT_PHASE_KEY_PREFIX}{name}" for name in exact_phase_settings()]
+
+
+def _exact_phase_key_schema() -> List[sqla.Column]:
+    columns = []
+    for name, value in exact_phase_settings().items():
+        kind = (
+            sqla.Integer
+            if isinstance(value, int) and not isinstance(value, bool)
+            else sqla.Float(64)
+        )
+        columns.append(
+            sqla.Column(
+                f"{EXACT_PHASE_KEY_PREFIX}{name}", kind, index=True, nullable=False
+            )
+        )
+    return columns
+
+
+def exact_phase_key_row() -> dict:
+    """The key columns' values at the settings a run reads now: what a row written now holds."""
+    return _exact_phase_key_values(exact_phase_settings())
+
+
+def _exact_phase_key_filter(table):
+    """The settings this run is configured at, read now: a row solved at others is another row."""
+    return and_(
+        *(
+            table.c[f"{EXACT_PHASE_KEY_PREFIX}{name}"] == value
+            for name, value in exact_phase_settings().items()
+        )
+    )
+
+
+def _exact_phase_key_values(settings: dict) -> dict:
+    """An object's own settings as the key columns' values."""
+    if set(settings) != set(exact_phase_settings()):
+        raise RuntimeError(
+            f"TkWKBIntegration: the object's exact-phase settings {sorted(settings)} are not the "
+            f"adapter's {sorted(exact_phase_settings())}"
+        )
+    return {
+        f"{EXACT_PHASE_KEY_PREFIX}{name}": settings[name]
+        for name in exact_phase_settings()
+    }
 
 
 class sqla_TkWKBTagAssociation_factory(SQLAFactoryBase):
@@ -178,12 +248,9 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                     index=True,
                     nullable=False,
                 ),
-                # the Gauss-Legendre order of the phase residual table rho (module docstring
-                # above). This is the accuracy parameter of this object: an integer, not a
-                # tolerance, and the only one it has.
-                sqla.Column(
-                    "rho_gauss_order", sqla.Integer, index=True, nullable=False
-                ),
+                # the exact phase's settings (handover prompt 22 §2.3; module docstring), the
+                # accuracy half of the key
+                *_exact_phase_key_schema(),
                 sqla.Column(
                     "phase_solver_serial",
                     sqla.Integer,
@@ -304,10 +371,9 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                 table.c.WKB_violation_efolds_subh,
                 table.c.init_efolds_subh,
                 table.c.metadata,
-                # selected, not merely filtered on: the object must report the order its own row
-                # records rather than the current module constant
-                # (prompts/tolerance-convergence, prompt 05b)
-                table.c.rho_gauss_order,
+                # selected, not merely filtered on: the object reports the settings its own row
+                # records (as rho_gauss_order was, prompts/tolerance-convergence prompt 05b)
+                *(table.c[name] for name in exact_phase_key_columns()),
                 table.c.label,
                 table.c.numeric_serial,
                 table.c.z_samples,
@@ -334,11 +400,9 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                 table.c.validated == True,
                 table.c.wavenumber_exit_serial == k_exit.store_id,
                 table.c.model_serial == model_proxy.store_id,
-                # the accuracy half of the key. Read from the single declaration of the order at
-                # call time, never inlined as a literal: a literal would stop tracking the
-                # constant the moment a later prompt moved it, which is the exact failure this
-                # key exists to prevent
-                table.c.rho_gauss_order == phase_residual.RHO_GAUSS_ORDER,
+                # the accuracy half of the key: the exact phase's settings, read from
+                # exact_phase_settings() at call time, never inlined as literals
+                _exact_phase_key_filter(table),
             )
         )
 
@@ -441,6 +505,10 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                     value_table.c.analytic_Tprime_rad,
                     value_table.c.analytic_T_w,
                     value_table.c.analytic_Tprime_w,
+                    value_table.c.M,
+                    value_table.c.dlnM_dz,
+                    value_table.c.omega,
+                    value_table.c.piece_index,
                 )
                 .select_from(
                     value_table.join(
@@ -481,9 +549,22 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                         sin_coeff=sin_coeff,
                         cos_coeff=cos_coeff,
                         z_init=z_init,
+                        M=row.M,
+                        dlnM_dz=row.dlnM_dz,
+                        omega=row.omega,
+                        piece_index=row.piece_index,
                     )
                 )
             imported_z_sample = redshift_array(z_points)
+
+            # the pieces, read with the values (handover prompt 22 §2.3)
+            pieces = sqla_TkWKBPiece_factory.read_pieces(
+                conn, tables["TkWKBPiece"], store_id
+            )
+            if len(pieces) == 0:
+                raise RuntimeError(
+                    f'No pieces were recovered from the validated TkWKBIntegration "{store_label}"'
+                )
 
             if row_data.z_samples is not None:
                 if len(imported_z_sample) != row_data.z_samples:
@@ -494,6 +575,7 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
             attributes = {"_deserialized": True}
         else:
             values = None
+            pieces = None
             imported_z_sample = None
 
             attributes = {"_do_not_populate": True, "_deserialized": True}
@@ -536,11 +618,13 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                     if row_data.metadata is not None
                     else None
                 ),
-                # the row's own order, which is the order this object's phase residual was
-                # tabulated at. build() filters on the current module constant, so this is that
-                # constant today; it is read off the row all the same, because what the object
-                # reports must be a property of the object and not of the module
-                "rho_gauss_order": row_data.rho_gauss_order,
+                # the row's own settings: build() filters on the adapter's current ones, so
+                # these are those today; they are read off the row all the same, because what the
+                # object reports must be a property of the object and not of the module
+                "exact_phase_settings": {
+                    name[len(EXACT_PHASE_KEY_PREFIX) :]: getattr(row_data, name)
+                    for name in exact_phase_key_columns()
+                },
                 "phase_solver": (
                     IntegrationSolver(
                         store_id=row_data.phase_solver_serial,
@@ -556,6 +640,7 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                     )
                 ),
                 "values": values,
+                "pieces": pieces,
             },
             solver_labels=solver_labels,
             k=k_exit,
@@ -591,13 +676,11 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                 "wavenumber_exit_serial": obj._k_exit.store_id,
                 "model_serial": obj.model_proxy.store_id,
                 "numeric_serial": obj.numeric_serial,
-                # the order the residual table this object's phase came from was actually
-                # built at: since prompt 05b the accessor reports the object's own order --
-                # carried out of the table by WKB_phase_function on the compute path, read off
-                # the row on the rehydration path -- rather than re-reading the module constant.
-                # build() goes on filtering on that constant, so a row written at another order
-                # is simply a different row (README §7 D10).
-                "rho_gauss_order": obj.rho_gauss_order,
+                # the settings the object's exact phase was solved at, carried out of the solve
+                # on the compute path and read off the row on the rehydration path. build()
+                # filters on the adapter's current settings, so a row solved at others is
+                # simply a different row
+                **_exact_phase_key_values(obj.exact_phase_settings),
                 "phase_solver_serial": obj.phase_solver.store_id,
                 "friction_solver_serial": obj.friction_solver.store_id,
                 "z_min_serial": obj.z_sample.min.store_id,
@@ -737,11 +820,22 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                     "analytic_Tprime_rad": value.analytic_Tprime_rad,
                     "analytic_T_w": value.analytic_T_w,
                     "analytic_Tprime_w": value.analytic_Tprime_w,
+                    "M": value.M,
+                    "dlnM_dz": value.dlnM_dz,
+                    "omega": value.omega,
+                    "piece_index": value.piece_index,
                 },
             )
 
             # set store_id on behalf of the TkWKBValue instance
             value._my_id = value_id
+
+        # and the pieces, in the same transaction
+        piece_inserter = inserters["TkWKBPiece"]
+        for piece in obj.pieces:
+            piece._my_id = piece_inserter(
+                conn, sqla_TkWKBPiece_factory.row(store_id, piece)
+            )
 
         return obj
 
@@ -845,8 +939,17 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
             )
         ).scalar()
 
-        # check if we counted as many rows as we expected
-        validated: bool = num_samples == expected_samples
+        piece_table = tables["TkWKBPiece"]
+        num_pieces = conn.execute(
+            sqla.select(sqla.func.count(piece_table.c.serial)).filter(
+                piece_table.c.wkb_serial == obj.store_id
+            )
+        ).scalar()
+
+        # check if we counted as many rows as we expected, and that the pieces were written
+        validated: bool = num_samples == expected_samples and num_pieces == len(
+            obj.pieces
+        )
         if not validated:
             print(
                 f'!! WARNING: WKB tensor Green function "{obj.label}" did not validate after serialization'
@@ -870,6 +973,7 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
         wavenumber_exit_table = tables["wavenumber_exit_time"]
         wavenumber_table = tables["wavenumber"]
         value_table = tables["TkWKBValue"]
+        piece_table = tables["TkWKBPiece"]
         tags_table = tables["TkWKB_tags"]
 
         # bake results into a list so that we can close this query; we are going to want to run
@@ -883,7 +987,7 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                     wavenumber_table.c.k_inv_Mpc.label("k_inv_Mpc"),
                     phase_solver_table.c.label.label("phase_solver_label"),
                     friction_solver_table.c.label.label("friction_solver_label"),
-                    table.c.rho_gauss_order,
+                    *(table.c[name] for name in exact_phase_key_columns()),
                 )
                 .select_from(
                     table.join(
@@ -918,8 +1022,12 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
             "     The following unvalidated integrations were detected in the datastore:",
         ]
         for integration in not_validated:
+            settings = ", ".join(
+                f"{name}={getattr(integration, name)!r}"
+                for name in exact_phase_key_columns()
+            )
             msgs.append(
-                f'       -- "{integration.label}" (store_id={integration.serial}) for k={integration.k_inv_Mpc:.5g}/Mpc (N_rho={integration.rho_gauss_order})'
+                f'       -- "{integration.label}" (store_id={integration.serial}) for k={integration.k_inv_Mpc:.5g}/Mpc ({settings})'
             )
             rows = conn.execute(
                 sqla.select(sqla.func.count(value_table.c.serial)).filter(
@@ -936,6 +1044,11 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                 conn.execute(
                     sqla.delete(value_table).where(
                         value_table.c.wkb_serial.in_(invalid_serials)
+                    )
+                )
+                conn.execute(
+                    sqla.delete(piece_table).where(
+                        piece_table.c.wkb_serial.in_(invalid_serials)
                     )
                 )
                 conn.execute(
@@ -961,15 +1074,15 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
     @staticmethod
     def inventory_spec():
         # the physical identity of a TkWKBIntegration row (store-fingerprint prompt 02): what build()
-        # filters on -- the model, the wavenumber exit, rho_gauss_order and, since
-        # prompts/datastore-integrity prompt 07, the numeric parent (same shard, so a key parent)
-        # -- with its tags, its validated flag and its TkWKBValue count. z_init left the key with
-        # prompt 07: it is a function of the parent. The solvers are not in the lookup and are not
-        # identity
+        # filters on -- the model, the wavenumber exit, the exact phase's settings (since handover
+        # prompt 22, in place of rho_gauss_order) and, since prompts/datastore-integrity prompt 07,
+        # the numeric parent (same shard, so a key parent) -- with its tags, its validated flag,
+        # its TkWKBValue count and its TkWKBPiece count. z_init left the key with prompt 07: it is
+        # a function of the parent. The solvers are not in the lookup and are not identity
         from datastorekit.store_inventory import InventorySpec, Parent
 
         return InventorySpec(
-            leaves=("rho_gauss_order",),
+            leaves=tuple(exact_phase_key_columns()),
             parents={
                 "model": Parent("model_serial", "BackgroundModel"),
                 "k": Parent("wavenumber_exit_serial", "wavenumber_exit_time"),
@@ -978,7 +1091,144 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
             tags=("TkWKB_tags", "wkb_serial"),
             values=("TkWKBValue", "wkb_serial"),
             validated="validated",
+            extra_values={"TkWKBPiece": "wkb_serial"},
         )
+
+
+def _end_column(side: str, field: str) -> str:
+    return f"{side}_end_{field}"
+
+
+class sqla_TkWKBPiece_factory(SQLAFactoryBase):
+    """
+    One row per piece of a TkWKBIntegration's representation (ComputeTargets.TkWKBIntegration's
+    TkWKBPiece; handover prompt 22 §2.3), sharded with its parent by k (config/sharding.py). The
+    end samples are columns of the piece, not TkWKBValue rows: they lie 4e-12 apart in log(1+z),
+    where a redshift row is identified to 1e-7 relative.
+    """
+
+    #: a piece is told apart from the other pieces of its parent by its index, not by a row it
+    #: names: tools/store_value_diff.py matches the rows of two stores by it
+    VALUE_ORDINAL_COLUMNS = ("piece_index",)
+
+    def __init__(self):
+        pass
+
+    @staticmethod
+    def register():
+        columns = [
+            sqla.Column(
+                "wkb_serial",
+                sqla.Integer,
+                sqla.ForeignKey("TkWKBIntegration.serial"),
+                index=True,
+                nullable=False,
+            ),
+            sqla.Column("piece_index", sqla.Integer, nullable=False),
+            sqla.Column("t_top", sqla.Float(64), nullable=False),
+            sqla.Column("z_top", sqla.Float(64), nullable=False),
+            sqla.Column("t_bottom", sqla.Float(64), nullable=False),
+            sqla.Column("z_bottom", sqla.Float(64), nullable=False),
+            sqla.Column("t_anchor", sqla.Float(64), nullable=False),
+            sqla.Column("z_anchor", sqla.Float(64), nullable=False),
+            sqla.Column("B", sqla.Float(64), nullable=False),
+            sqla.Column("delta", sqla.Float(64), nullable=False),
+            sqla.Column("c", sqla.Float(64), nullable=False),
+            sqla.Column("R_anchor", sqla.Float(64), nullable=False),
+            sqla.Column("H_anchor", sqla.Float(64), nullable=False),
+        ]
+        # the end samples, NULL where the piece does not end at a point inside the sampled range
+        for side in TK_PIECE_END_SIDES:
+            for field in TK_PIECE_END_FIELDS:
+                columns.append(
+                    sqla.Column(_end_column(side, field), sqla.Float(64), nullable=True)
+                )
+        return {
+            "version": False,
+            "timestamp": False,
+            "stepping": False,
+            "columns": columns,
+        }
+
+    @staticmethod
+    def build(payload, conn, table, inserter, tables, inserters):
+        # pieces are read and written only with their TkWKBIntegration
+        raise NotImplementedError
+
+    @staticmethod
+    def row(wkb_serial: int, piece: TkWKBPiece) -> dict:
+        """The row of one piece, for the parent's store()."""
+        row = {
+            "wkb_serial": wkb_serial,
+            "piece_index": piece.index,
+            "t_top": piece.t_top,
+            "z_top": piece.z_top,
+            "t_bottom": piece.t_bottom,
+            "z_bottom": piece.z_bottom,
+            "t_anchor": piece.t_anchor,
+            "z_anchor": piece.z_anchor,
+            "B": piece.B,
+            "delta": piece.delta,
+            "c": piece.c,
+            "R_anchor": piece.R_anchor,
+            "H_anchor": piece.H_anchor,
+        }
+        for side, end in (("top", piece.top_end), ("bottom", piece.bottom_end)):
+            for field in TK_PIECE_END_FIELDS:
+                row[_end_column(side, field)] = end[field] if end is not None else None
+        return row
+
+    @staticmethod
+    def read_pieces(conn, table, wkb_serial: int) -> List[TkWKBPiece]:
+        """The pieces of one TkWKBIntegration, in order."""
+        rows = conn.execute(
+            sqla.select(table)
+            .filter(table.c.wkb_serial == wkb_serial)
+            .order_by(table.c.piece_index)
+        )
+        pieces = []
+        for row in rows:
+            ends = {}
+            for side in TK_PIECE_END_SIDES:
+                values = {
+                    field: getattr(row, _end_column(side, field))
+                    for field in TK_PIECE_END_FIELDS
+                }
+                missing = [f for f, v in values.items() if v is None]
+                if len(missing) == len(values):
+                    ends[side] = None
+                elif len(missing) > 0:
+                    raise RuntimeError(
+                        f"TkWKBPiece: piece {row.piece_index} of TkWKBIntegration "
+                        f"{wkb_serial} has a partial {side} end sample (missing {missing})"
+                    )
+                else:
+                    ends[side] = values
+            pieces.append(
+                TkWKBPiece(
+                    row.serial,
+                    row.piece_index,
+                    row.t_top,
+                    row.z_top,
+                    row.t_bottom,
+                    row.z_bottom,
+                    row.t_anchor,
+                    row.z_anchor,
+                    row.B,
+                    row.delta,
+                    row.c,
+                    row.R_anchor,
+                    row.H_anchor,
+                    top_end=ends["top"],
+                    bottom_end=ends["bottom"],
+                )
+            )
+        if [p.index for p in pieces] != list(range(len(pieces))):
+            raise RuntimeError(
+                f"TkWKBPiece: the pieces of TkWKBIntegration {wkb_serial} are not numbered "
+                f"0..n-1 (got {[p.index for p in pieces]})"
+            )
+        return pieces
 
 
 class sqla_TkWKBValue_factory(SQLAFactoryBase):
@@ -1018,6 +1268,14 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
                 sqla.Column("analytic_Tprime_rad", sqla.Float(64), nullable=True),
                 sqla.Column("analytic_T_w", sqla.Float(64), nullable=True),
                 sqla.Column("analytic_Tprime_w", sqla.Float(64), nullable=True),
+                # the exact phase's readings and the piece (handover prompt 22 §2.2): M with its
+                # e^F, d ln M/dz, the exact omega, and which piece of the representation the
+                # sample is on. Nullable as theta_residual is: the consumer refuses a value
+                # without them, and every row the producer writes has them
+                sqla.Column("M", sqla.Float(64), nullable=True),
+                sqla.Column("dlnM_dz", sqla.Float(64), nullable=True),
+                sqla.Column("omega", sqla.Float(64), nullable=True),
+                sqla.Column("piece_index", sqla.Integer, nullable=True),
             ],
         }
 
@@ -1104,6 +1362,10 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
                     table.c.analytic_Tprime_rad,
                     table.c.analytic_T_w,
                     table.c.analytic_Tprime_w,
+                    table.c.M,
+                    table.c.dlnM_dz,
+                    table.c.omega,
+                    table.c.piece_index,
                     wkb_table.c.sin_coeff,
                     wkb_table.c.cos_coeff,
                     wkb_table.c.z_init,
@@ -1251,9 +1513,7 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
                 wkb_table.c.validated == True,
             )
 
-            wkb_query = wkb_query.filter(
-                wkb_table.c.rho_gauss_order == phase_residual.RHO_GAUSS_ORDER
-            )
+            wkb_query = wkb_query.filter(_exact_phase_key_filter(wkb_table))
 
             # the numeric parent is in the parent's key when it is given (prompt 07, in place of
             # 05c's z_init). With none, the read spans every parent, and a second one is refused
@@ -1293,6 +1553,10 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
                     table.c.analytic_Tprime_rad,
                     table.c.analytic_T_w,
                     table.c.analytic_Tprime_w,
+                    table.c.M,
+                    table.c.dlnM_dz,
+                    table.c.omega,
+                    table.c.piece_index,
                     subquery.c.sin_coeff,
                     subquery.c.cos_coeff,
                     subquery.c.z_init,
@@ -1370,9 +1634,7 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
             wkb_table.c.validated == True,
         )
 
-        wkb_query = wkb_query.filter(
-            wkb_table.c.rho_gauss_order == phase_residual.RHO_GAUSS_ORDER
-        )
+        wkb_query = wkb_query.filter(_exact_phase_key_filter(wkb_table))
 
         # the numeric parent is in the parent's key when it is given (prompt 07, in place of 05c's
         # z_init). With none, the read spans every parent, and a second one is refused below
@@ -1413,6 +1675,10 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
             table.c.analytic_Tprime_rad,
             table.c.analytic_T_w,
             table.c.analytic_Tprime_w,
+            table.c.M,
+            table.c.dlnM_dz,
+            table.c.omega,
+            table.c.piece_index,
             subquery.c.sin_coeff,
             subquery.c.cos_coeff,
             subquery.c.z_init,

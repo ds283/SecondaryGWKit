@@ -2375,6 +2375,96 @@ class TestRegionGuards(unittest.TestCase):
         self.assertEqual(skipped[0]["log_width"], 0.0)
 
 
+class _SegmentedTk(_MinimalTk):
+    """
+    ``_MinimalTk`` with declared points (handover prompt 22): ``break_points`` in log(1+z), as
+    ``TkSourceFunctions`` reports them, and ``segment_for``, which records each oscillatory
+    sub-interval it is asked for and refuses one that holds a point, as the real one does.
+    """
+
+    def __init__(self, crossover_z: float, points_z=()):
+        super().__init__(crossover_z)
+        self.break_points = tuple(sorted(log(1.0 + z) for z in points_z))
+        self.requests = []
+
+    def segment_for(self, log_z_max: float, log_z_min: float):
+        for u in self.break_points:
+            if log_z_min < u < log_z_max:
+                raise RuntimeError(f"a sub-interval holds the declared point {u!r}")
+        self.requests.append((log_z_max, log_z_min))
+        return ("segment", log_z_max, log_z_min)
+
+
+class TestTransferFunctionPointsAreEdges(unittest.TestCase):
+    """
+    Q7 of handover prompt 22. T is re-matched at every declared point, so its phi jumps there and
+    ``adaptive_levin_sincos``, which assumes a smooth phase on its span, must not be handed a
+    sub-interval across one: every point inside a transfer function's oscillatory range is a
+    partition edge, and each oscillatory sub-interval is given the one segment that holds it. A
+    point outside every oscillatory range -- above the hand-over, or below the response redshift
+    -- adds nothing.
+    """
+
+    Z_TOP, Z_BOTTOM = 1.0e5, 10.0
+    CROSSOVER_Q, CROSSOVER_R = 1.0e3, 2.0e2
+
+    def _partition(self, Tq, Tr):
+        policy = FakeGkPolicy(
+            _MinimalGk(), "numeric", None, (self.Z_TOP, self.Z_BOTTOM), None
+        )
+        return build_partition(
+            policy,
+            Tq,
+            Tr,
+            _MinimalSource(self.Z_TOP, self.Z_BOTTOM),
+            self.Z_BOTTOM,
+            self.Z_TOP,
+        )
+
+    def test_a_point_inside_the_oscillatory_range_is_an_edge(self):
+        # one point in Tq's oscillatory range; one above its hand-over, one below z_response
+        Tq = _SegmentedTk(self.CROSSOVER_Q, (500.0, 2.0e3, 5.0))
+        Tr = _SegmentedTk(self.CROSSOVER_R, (50.0,))
+        partition = self._partition(Tq, Tr)
+        u_q = log(1.0 + 500.0)
+        u_r = log(1.0 + 50.0)
+
+        recorded = partition["metadata"]["T_points"]
+        self.assertEqual([r["factor"] for r in recorded], ["Tq", "Tr"])
+
+        # the points are edges: a sub-interval ends at each and the next begins there
+        for T, u in ((Tq, u_q), (Tr, u_r)):
+            self.assertIn(u, [hi for hi, _ in T.requests])
+            self.assertIn(u, [lo for _, lo in T.requests])
+            for hi, lo in T.requests:
+                for v in T.break_points:
+                    self.assertFalse(lo < v < hi, (lo, v, hi))
+        # every oscillatory sub-interval of Tq holds its own segment
+        for item in partition["subintervals"]:
+            if item["regime"][1]:
+                self.assertEqual(item["Tq"][0], "segment")
+            else:
+                self.assertIs(item["Tq"], Tq)
+
+        # the points outside Tq's oscillatory range made no edge: the partition is the same as
+        # with only the one inside declared
+        only_inside = self._partition(
+            _SegmentedTk(self.CROSSOVER_Q, (500.0,)),
+            _SegmentedTk(self.CROSSOVER_R, (50.0,)),
+        )
+        widths = [r["log_width"] for r in partition["subintervals"]]
+        self.assertEqual(widths, [r["log_width"] for r in only_inside["subintervals"]])
+        # and with none declared there are two edges fewer
+        none = self._partition(
+            _SegmentedTk(self.CROSSOVER_Q), _SegmentedTk(self.CROSSOVER_R)
+        )
+        self.assertEqual(
+            len(partition["metadata"]["subintervals"]),
+            len(none["metadata"]["subintervals"]) + 2,
+        )
+        self.assertEqual(none["metadata"]["T_points"], [])
+
+
 class TestRegionCoverageTolerance(unittest.TestCase):
     """
     Prompt 13. `_check_region_covers` compares in log(1+z), the variable build_partition actually

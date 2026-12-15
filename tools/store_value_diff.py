@@ -29,7 +29,9 @@ be kept beside its identity; nothing in ``datastorekit`` is changed or patched.
   reference digest, never its serial;
 - **every row of each value table** of the class (``InventorySpec.values`` and ``extra_values``),
   matched by its parent's identity and by the identity of every other row it names (a value row's
-  redshift, for example). Its other columns are compared as a row's are.
+  redshift, for example), and by the columns its factory declares as its ordinals
+  (``VALUE_ORDINAL_COLUMNS``: a ``TkWKBPiece``'s ``piece_index``, since handover prompt 22). Its other
+  columns are compared as a row's are.
 
 A replicated class, and a replicated value table, is compared on its lowest-serial shard, which is
 the shard whose records the inventory reports for it (the inventory names any divergence between
@@ -270,6 +272,14 @@ def read_store(
     specs = inventory_specs(factories)
     wanted = set(names if classes is None else classes)
 
+    # a value table whose rows under one parent are told apart by a column of their own (an
+    # ordinal) rather than by a row they name declares it on its factory, VALUE_ORDINAL_COLUMNS
+    # (handover prompt 22's TkWKBPiece, by piece_index)
+    ordinals = {
+        table: tuple(getattr(f, "VALUE_ORDINAL_COLUMNS", ()))
+        for table, f in factories.items()
+    }
+
     with open_read_only(primary, factories) as store:
         replicated = set(store.replicated_tables)
         shard_serials = [shard.serial for shard in store.shards]
@@ -363,6 +373,7 @@ def read_store(
                     digests,
                     all_digests,
                     records_by_identity,
+                    ordinals,
                 )
 
             not_compared = _tables_not_accounted_for(store.tables, specs)
@@ -406,6 +417,7 @@ def _read_class(
     digests,
     all_digests,
     records_by_identity,
+    ordinals: Optional[Mapping[str, Tuple[str, ...]]] = None,
 ) -> _ClassRead:
     table = store.tables[name]
     shards = [s for s in store.shards if name not in replicated or s.serial == lowest]
@@ -463,6 +475,7 @@ def _read_class(
         if len(v_unresolvable) > 0:
             unresolvable_columns[value_table] = v_unresolvable
         ref_names = sorted(v_refs)
+        v_ordinals = list((ordinals or {}).get(value_table, ()))
         v_compared = [
             c.name
             for c in vt.columns
@@ -470,6 +483,7 @@ def _read_class(
             and c.name != parent_column
             and c.name not in v_refs
             and c.name not in v_unresolvable
+            and c.name not in v_ordinals
         ]
         v_shards = [
             s
@@ -479,7 +493,7 @@ def _read_class(
         read = _TableRead(columns=tuple(v_compared))
         for shard in v_shards:
             serial_identity = identities[shard.serial][name]
-            columns = ["serial", parent_column] + ref_names + v_compared
+            columns = ["serial", parent_column] + ref_names + v_ordinals + v_compared
             for row in conns[shard.serial].execute(
                 sqla.select(*[shard.tables[value_table].c[c] for c in columns])
             ):
@@ -512,7 +526,15 @@ def _read_class(
                 if problem is not None:
                     read.unmatched.append(problem)
                     continue
-                key = (parent, tuple(named))
+                key = (
+                    (parent, tuple(named))
+                    if len(v_ordinals) == 0
+                    else (
+                        parent,
+                        tuple(named),
+                        tuple((c, mapping[c]) for c in v_ordinals),
+                    )
+                )
                 read.rows.setdefault(key, []).append(
                     _Row(
                         shard.serial,
@@ -905,17 +927,22 @@ def compare_stores(
             return {"identity": digest, "key": describer.key(_name, key)}
 
         def describe_value(match_key, _describe_row=describe_row):
-            parent, named = match_key
+            parent, named = match_key[0], match_key[1]
+            own = match_key[2] if len(match_key) > 2 else ()
             out = {"parent": _describe_row(parent)}
             for column, target, digest in named:
                 out[column] = describer.reference(target, digest)
-            # the value row's own identity: its parent's, and those of the rows it names
-            out["identity"] = canonical_json(
-                {
-                    "parent": out["parent"].get("identity"),
-                    "named": [[column, digest] for column, _target, digest in named],
-                }
-            )
+            for column, value in own:
+                out[column] = value
+            # the value row's own identity: its parent's, those of the rows it names, and its
+            # declared ordinals (VALUE_ORDINAL_COLUMNS), where it has any
+            identity = {
+                "parent": out["parent"].get("identity"),
+                "named": [[column, digest] for column, _target, digest in named],
+            }
+            if len(own) > 0:
+                identity["ordinals"] = [[column, value] for column, value in own]
+            out["identity"] = canonical_json(identity)
             return out
 
         rows = _compare_tables(ca.rows, cb.rows, describe_row)

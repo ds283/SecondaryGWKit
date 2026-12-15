@@ -1,0 +1,62 @@
+# q5_controls.txt
+# script docs/handover/t-exact-phase/scripts/q5_controls.py sha256 3604460a3e6a948b4d69d04006d538d82d6c470ec5deeebf4e6bfdebdf6333eb
+# te_common.py sha256 8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1
+# state/rules.md sha256 d187056e6aaa555314822332b24bbae9352d7b46b2e3aac71555c5c142997d2a
+# git HEAD 261f53eb055f7de9eb634d23b166d534bc975eaf (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# ComputeTargets/TkWKBIntegration.py sha256 db7a219c20805bc512e7c67538d267320c856f00740c8aeb838d67612b0cb711
+# ComputeTargets/TkSourceFunctions.py sha256 7060cee1b673d5ee90499f3174f99ab017244e9595798bd8d16a7b0b1dff507f
+# ComputeTargets/primitive_phase.py sha256 feeb87127eb6c6861a54fe6f05df3876fd47be18cef6c69e0293e2bc28ba4a6c
+# Quadrature/integrators/WKB_phase_function.py sha256 a3008a0fa9966e1b164f90b08fa6fad7e2e78f74e9a6a11255ccb5bc8be61333
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 fdf72a5e7a9c6ab946dca38321383940a708016a528dd8b58d8f7c864f12963a
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+Q5: |c2| <= 5e-06 for the consumer's omega and dlnM_dz at every w (rules.md §4); stored columns and the LG closed forms reported, not barred
+
+    w  reading              n           x range           c2           c4           c6       rms   max|rel|
+  1/3  consumer omega      37    15.85- 1000.00  -8.9116e-08   9.8440e-05  -1.5083e-02  1.61e-01  5.770e-10
+  1/3  consumer dlnM_dz    37    15.85- 1000.00   1.4104e-10   5.9502e-07  -1.7426e-04  2.17e-01  7.257e-13
+  1/3  stored omega       181    15.85- 1000.00  -3.6690e-11   3.6675e-08  -7.6248e-06  1.81e-01  3.061e-14
+  1/3  stored dlnM_dz     181    15.85- 1000.00   2.4921e-10   6.8557e-07  -2.2661e-04  1.43e-01  1.051e-12
+  1/3  LG omega            37    15.85- 1000.00  -5.4449e-10  -1.5000e+00  -1.0061e+00  1.97e-07  2.384e-05
+  1/3  LG dlnM_dz          37    15.85- 1000.00   2.4129e-09   1.5000e+00   7.7627e-01  8.49e-07  2.382e-05
+  1/3  threshold met: True
+
+  2/9  consumer omega      37    15.85- 1000.00  -6.8115e-08   7.4698e-05  -1.1316e-02  1.61e-01  4.465e-10
+  2/9  consumer dlnM_dz    37    15.85- 1000.00   3.3806e-09  -3.8394e-06   8.2943e-04  1.61e-01  9.946e-13
+  2/9  stored omega       217    15.85- 1000.00   3.3956e-11  -6.2120e-08   1.6163e-05  1.95e-01  2.533e-14
+  2/9  stored dlnM_dz     217    15.85- 1000.00   7.7460e-10  -3.8522e-07   4.9641e-05  7.09e-02  1.021e-12
+  2/9  LG omega            37    15.85- 1000.00   5.5000e-02  -1.8364e+00  -4.5777e+00  2.20e-07  1.896e-04
+  2/9  LG dlnM_dz          37    15.85- 1000.00  -2.5000e-02   1.6859e+00   5.0598e+00  8.50e-07  7.249e-05
+  2/9  threshold met: True
+
+  1/5  consumer omega      37    15.85- 1000.00  -6.3567e-08   7.1710e-05  -1.2247e-02  1.64e-01  4.225e-10
+  1/5  consumer dlnM_dz    37    15.85- 1000.00  -4.9421e-09   5.0553e-06  -1.1285e-03  1.59e-01  7.325e-12
+  1/5  stored omega       226    15.85- 1000.00   6.3161e-12  -1.9061e-08   5.4747e-06  1.74e-01  2.539e-14
+  1/5  stored dlnM_dz     226    15.85- 1000.00  -3.2305e-10   1.1771e-06  -3.3288e-04  6.93e-02  1.009e-12
+  1/5  LG omega            37    15.85- 1000.00   7.0313e-02  -1.9142e+00  -5.7841e+00  2.19e-07  2.492e-04
+  1/5  LG dlnM_dz          37    15.85- 1000.00  -3.1250e-02   1.7233e+00   6.4107e+00  8.84e-07  9.669e-05
+  1/5  threshold met: True
+
+  1/9  consumer omega      37    15.85- 1000.00  -5.2029e-08   7.5498e-05  -1.8365e-02  1.61e-01  8.808e-11
+  1/9  consumer dlnM_dz    37    15.85- 1000.00  -7.5435e-10   1.9643e-07  -4.3552e-05  3.48e-01  5.538e-12
+  1/9  stored omega       271    15.85- 1000.00  -1.8383e-11   2.1857e-08  -5.0062e-06  1.75e-01  1.387e-14
+  1/9  stored dlnM_dz     271    15.85- 1000.00   9.4044e-11   3.1177e-07  -1.0439e-04  1.59e-01  5.386e-13
+  1/9  LG omega            37    15.85- 1000.00   1.5625e-01  -2.2389e+00  -1.4017e+01  1.57e-07  5.857e-04
+  1/9  LG dlnM_dz          37    15.85- 1000.00  -6.2500e-02   1.8480e+00   1.4936e+01  7.96e-07  2.186e-04
+  1/9  threshold met: True
+
+VERDICT: every w meets |c2| <= 5e-06 in the consumer's omega and dlnM_dz

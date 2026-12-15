@@ -1,0 +1,54 @@
+# q10_cost_today.txt
+# script docs/handover/t-exact-phase/scripts/q10_cost.py sha256 72bfe35fcda6faffaa779c0a6def59f7ee2c111102b3119fc36940ccf9796244
+# te_common.py sha256 8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1
+# state/rules.md sha256 d187056e6aaa555314822332b24bbae9352d7b46b2e3aac71555c5c142997d2a
+# git HEAD 261f53eb055f7de9eb634d23b166d534bc975eaf (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# ComputeTargets/TkWKBIntegration.py sha256 aae63cfc17d28bacc1f8e17ac6ea9872be526279b92fad1b35c8dca66f2ab20e
+# ComputeTargets/TkSourceFunctions.py sha256 1e10ef516bd9de9246a9759dced42744f299b50e1e4f39e29a05a522b52ea8cc
+# ComputeTargets/primitive_phase.py sha256 bb693c561a70ccd6fc52038bcbe606fc78450ed64c41278bd0f98d61073c9544
+# Quadrature/integrators/WKB_phase_function.py sha256 1cf4d856a07c638e6422abbbfb07d0b362c818c8b6c61652443327355f6cd490
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 defd6befe2a4d73d3e56f677feff538c85407350842b81a4c5fdf2e26ea7d501
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+LambdaCDM k=1.0000e+05 (index 0): 1024 samples; best of 3: compute+store 0.071 s, TkSourceFunctions 0.012 s, total 0.083 s
+LambdaCDM k=2.2636e+05 (index 5): 1059 samples; best of 3: compute+store 0.076 s, TkSourceFunctions 0.012 s, total 0.088 s
+LambdaCDM k=6.0336e+05 (index 11): 1102 samples; best of 3: compute+store 0.080 s, TkSourceFunctions 0.012 s, total 0.092 s
+LambdaCDM k=1.3658e+06 (index 16): 1153 samples; best of 3: compute+store 0.085 s, TkSourceFunctions 0.013 s, total 0.098 s
+LambdaCDM k=3.6405e+06 (index 22): 1218 samples; best of 3: compute+store 0.090 s, TkSourceFunctions 0.015 s, total 0.105 s
+LambdaCDM k=8.2407e+06 (index 27): 1261 samples; best of 3: compute+store 0.090 s, TkSourceFunctions 0.013 s, total 0.104 s
+LambdaCDM k=2.1965e+07 (index 33): 1304 samples; best of 3: compute+store 0.096 s, TkSourceFunctions 0.014 s, total 0.110 s
+LambdaCDM k=4.9721e+07 (index 38): 1339 samples; best of 3: compute+store 0.095 s, TkSourceFunctions 0.015 s, total 0.110 s
+LambdaCDM k=1.3253e+08 (index 44): 1382 samples; best of 3: compute+store 0.101 s, TkSourceFunctions 0.015 s, total 0.116 s
+LambdaCDM k=2.1637e+08 (index 47): 1403 samples; best of 3: compute+store 0.106 s, TkSourceFunctions 0.015 s, total 0.122 s
+LambdaCDM k=3.0000e+08 (index 49): 1418 samples; best of 3: compute+store 0.103 s, TkSourceFunctions 0.015 s, total 0.118 s
+QCD k=1.0000e+05 (index 0): 1042 samples; best of 3: compute+store 0.578 s, TkSourceFunctions 0.155 s, total 0.733 s
+QCD k=2.2636e+05 (index 5): 1078 samples; best of 3: compute+store 0.625 s, TkSourceFunctions 0.162 s, total 0.787 s
+QCD k=6.0336e+05 (index 11): 1144 samples; best of 3: compute+store 0.684 s, TkSourceFunctions 0.167 s, total 0.851 s
+QCD k=1.3658e+06 (index 16): 1225 samples; best of 3: compute+store 0.803 s, TkSourceFunctions 0.264 s, total 1.067 s
+QCD k=3.6405e+06 (index 22): 1299 samples; best of 3: compute+store 0.888 s, TkSourceFunctions 0.267 s, total 1.155 s
+QCD k=8.2407e+06 (index 27): 1351 samples; best of 3: compute+store 0.944 s, TkSourceFunctions 0.287 s, total 1.231 s
+QCD k=2.1965e+07 (index 33): 1425 samples; best of 3: compute+store 1.020 s, TkSourceFunctions 0.299 s, total 1.319 s
+QCD k=4.9721e+07 (index 38): 1484 samples; best of 3: compute+store 0.941 s, TkSourceFunctions 0.224 s, total 1.164 s
+QCD k=1.3253e+08 (index 44): 1558 samples; best of 3: compute+store 1.027 s, TkSourceFunctions 0.239 s, total 1.266 s
+QCD k=2.1637e+08 (index 47): 1585 samples; best of 3: compute+store 1.244 s, TkSourceFunctions 0.300 s, total 1.544 s
+QCD k=3.0000e+08 (index 49): 1602 samples; best of 3: compute+store 1.129 s, TkSourceFunctions 0.320 s, total 1.449 s
+LambdaCDM compute_store: median 0.090 s, range 0.071..0.106 s over 11 cells
+LambdaCDM functions: median 0.014 s, range 0.012..0.015 s over 11 cells
+LambdaCDM total: median 0.105 s, range 0.083..0.122 s over 11 cells
+QCD compute_store: median 0.941 s, range 0.578..1.244 s over 11 cells
+QCD functions: median 0.264 s, range 0.155..0.320 s over 11 cells
+QCD total: median 1.164 s, range 0.733..1.544 s over 11 cells

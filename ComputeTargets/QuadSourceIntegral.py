@@ -192,7 +192,11 @@ def _phase_group_knots(
         if sign == 0 or not oscillatory:
             continue
         phase = functions.phase
-        xs.update(_spline_knots(phase))
+        # a segmented phase (TkSourceFunctions on a piece-wise representation) has one spline
+        # per segment: every segment's knots are the integrand's
+        for part in getattr(phase, "segments", (phase,)):
+            xs.update(_spline_knots(part))
+        phase = getattr(phase, "segments", (phase,))[0]
         leading_table = getattr(getattr(phase, "_leading", None), "table", None)
         if leading_table is not None:
             tables.append(leading_table)
@@ -413,6 +417,38 @@ def build_partition(
                     "reason": "hand-over within MIN_SUBINTERVAL_LOG_WIDTH of the sub-interval above it",
                 }
             )
+    # --- the transfer functions' declared points inside their oscillatory ranges ----------
+    # [19-levins-work-on-a-window-above-a-qcd-break-point-is-up-to-79-times-a-window-below]. Each
+    # is an edge because the composed phase jumps there: T is re-matched at every declared point
+    # (TkWKBIntegration), so its phi jumps by the change in delta_j, and adaptive_levin_sincos
+    # assumes a smooth phase on its span. Prompt 19 measured Levin only on windows above a point,
+    # so this is correct by construction, not by measurement; the extra work Levin does on a window
+    # above a QCD discontinuity, up to 79 times a window below, is open. The points come from
+    # each factor's own pieces, which come from the cosmology's declaration; G's are prompt 23's.
+    T_points = []
+    for label, functions, log_brk in (
+        ("Tq", Tq_f, q_log_break),
+        ("Tr", Tr_f, r_log_break),
+    ):
+        for u in getattr(functions, "break_points", ()):
+            u = float(u)
+            if log_bottom < u < min(log_top, log_brk):
+                T_points.append((u, label))
+    for u in sorted({u for u, _ in T_points}, reverse=True):
+        nearest = min(abs(u - e) for e in edges + [log_bottom])
+        if nearest <= MIN_SUBINTERVAL_LOG_WIDTH:
+            # a declared point is never a grid node: the source grid keeps a quarter interval
+            # either side of each one, so this cannot happen on the grid main.py builds
+            raise RuntimeError(
+                f"compute_QuadSource_integral: the transfer functions' declared point "
+                f"log(1+z) = {u!r} (z = {exp(u) - 1.0:.10g}) lies within "
+                f"MIN_SUBINTERVAL_LOG_WIDTH = {MIN_SUBINTERVAL_LOG_WIDTH:g} of a partition edge "
+                f"(edges {edges!r}, response log(1+z) = {log_bottom!r}); it cannot be made an "
+                f"edge of its own"
+            )
+        edges.append(u)
+    edges = sorted(edges, reverse=True)
+
     if edges[-1] - log_bottom > MIN_SUBINTERVAL_LOG_WIDTH:
         edges.append(log_bottom)
     else:
@@ -511,6 +547,8 @@ def build_partition(
         else:
             method = "Levin"
 
+        # an oscillatory transfer function hands the sub-interval the one segment of its
+        # representation that holds it (no declared point lies inside: each is an edge above)
         subintervals.append(
             {
                 "z_max": z_hi,
@@ -518,8 +556,8 @@ def build_partition(
                 "log_width": log_hi - log_lo,
                 "regime": regime,
                 "method": method,
-                "Tq": Tq_f,
-                "Tr": Tr_f,
+                "Tq": _segment_of(Tq_f, q_osc, log_hi, log_lo),
+                "Tr": _segment_of(Tr_f, r_osc, log_hi, log_lo),
             }
         )
         records.append(
@@ -557,11 +595,28 @@ def build_partition(
         ),
         "min_subinterval_log_width": MIN_SUBINTERVAL_LOG_WIDTH,
         "skipped": skipped,
+        # the transfer functions' declared points made edges, as z
+        "T_points": [
+            {"factor": label, "z": exp(u) - 1.0}
+            for u, label in sorted(T_points, reverse=True)
+        ],
         "handover": handover,
         "subintervals": records,
     }
 
     return {"subintervals": subintervals, "metadata": metadata}
+
+
+def _segment_of(functions, oscillatory: bool, log_hi: float, log_lo: float):
+    """
+    The representation of a transfer function a sub-interval uses: on an oscillatory one, the
+    segment that holds it (``TkSourceFunctions.segment_for``; the object itself when it has one
+    segment, or for a stand-in without segments); on a smooth one, the object, whose numeric
+    accessors are read.
+    """
+    if oscillatory and hasattr(functions, "segment_for"):
+        return functions.segment_for(log_hi, log_lo)
+    return functions
 
 
 def _check_region_covers(

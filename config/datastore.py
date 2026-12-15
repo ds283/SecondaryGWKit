@@ -73,6 +73,7 @@ from ObjectFactories.TkNumericIntegration import (
 )
 from ObjectFactories.TkWKBIntegration import (
     sqla_TkWKBIntegration_factory,
+    sqla_TkWKBPiece_factory,
     sqla_TkWKBTagAssociation_factory,
     sqla_TkWKBValue_factory,
 )
@@ -107,6 +108,8 @@ factories = {
     "TkWKBIntegration": sqla_TkWKBIntegration_factory,
     "TkWKB_tags": sqla_TkWKBTagAssociation_factory,
     "TkWKBValue": sqla_TkWKBValue_factory,
+    # the pieces of T's representation (handover prompt 22)
+    "TkWKBPiece": sqla_TkWKBPiece_factory,
     "GkNumericIntegration": sqla_GkNumericIntegration_factory,
     "GkNumeric_tags": sqla_GkNumericTagAssociation_factory,
     "GkNumericValue": sqla_GkNumericValue_factory,
@@ -132,7 +135,7 @@ factories = {
 
 drop_groups = {
     "tk-numeric": ["TkNumericIntegration", "TkNumeric_tags", "TkNumericValue"],
-    "tk-wkb": ["TkWKBIntegration", "TkWKB_tags", "TkWKBValue"],
+    "tk-wkb": ["TkWKBIntegration", "TkWKB_tags", "TkWKBValue", "TkWKBPiece"],
     "quad-source": ["QuadSource", "QuadSource_tags", "QuadSourceValue"],
     "gk-numeric": ["GkNumericIntegration", "GkNumeric_tags", "GkNumericValue"],
     "gk-wkb": ["GkWKBIntegration", "GkWKB_tags", "GkWKBValue"],
@@ -166,6 +169,8 @@ serial_batch_sizes = {
     "TkWKBIntegration": 200,
     "TkWKB_tags": 1000,
     "TkWKBValue": 7500,
+    # a handful per object: one per declared point below z_init, plus one
+    "TkWKBPiece": 1000,
     "GkNumericIntegration": 200,
     "GkNumeric_tags": 1000,
     "GkNumericValue": 7500,

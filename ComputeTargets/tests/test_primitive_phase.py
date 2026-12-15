@@ -31,7 +31,11 @@ from scipy.interpolate import make_interp_spline
 
 from ComputeTargets.BackgroundModel import TablePrimitive
 from ComputeTargets.cumulative_table import CumulativeTable
-from ComputeTargets.primitive_phase import PrimitivePhase, build_phi_samples
+from ComputeTargets.primitive_phase import (
+    PrimitivePhase,
+    SegmentedPrimitivePhase,
+    build_phi_samples,
+)
 from ComputeTargets.tests.test_numeric_break_points import _repeated_knot_vector
 from LiouvilleGreen.WKBtools import WKB_mod_2pi
 from LiouvilleGreen.constants import TWO_PI
@@ -637,7 +641,7 @@ class TestConstructor(unittest.TestCase):
 
 
 # ------------------------------------------------------------------------------------------------
-# 8. why the phi spline keeps make_interp_spline's default knots (qcd-background-audit prompt 10)
+# 8. one spline or one per segment (qcd-background-audit prompt 10; handover prompt 22)
 # ------------------------------------------------------------------------------------------------
 
 
@@ -665,6 +669,18 @@ class TestBreakPointKnotsBuyWhatTheSamplesResolve(unittest.TestCase):
         is recovered by sampling.
 
     `docs/qcd-background-audit/consumer_knot_scheme_scan.py` is the production-geometry version.
+
+    **Why production changed (handover prompt 22).** Prompt 10's finding is about a ``phi`` that
+    is *smooth* across the break, and it stands: for one, a single spline is better than a spline
+    per segment (``test_one_spline_is_better_for_a_smooth_phi``). On the exact phase the transfer
+    function's ``phi`` is no longer smooth there. The representation is re-matched at every
+    declared point, so ``delta_j``, and with it ``phi``, *jumps* at the point, by an amount set by
+    the background's jump (design §1.3). A single spline across a jump is wrong by a fraction of
+    the jump itself, and no knot placement helps; a spline per segment, run to the point through
+    an end sample on each side, recovers it as well as it recovers a smooth ``phi``
+    (``test_segments_with_end_samples_recover_a_jump``). So ``TkSourceFunctions`` splines ``phi``
+    once per piece (``SegmentedPrimitivePhase``), with the end samples at ``u -+ 2 sigma``;
+    ``G``'s phase, which is not re-matched, keeps one spline.
     """
 
     # the break sits strictly inside a sample interval, as every declared break point does on the
@@ -672,6 +688,10 @@ class TestBreakPointKnotsBuyWhatTheSamplesResolve(unittest.TestCase):
     BREAK_FRACTION = 0.6424
     KINK_SLOPE = 0.5
     BUMP_AMPLITUDE = 1.0e-3
+    # the smooth phi of the segment tests, and the jump the re-match puts in it
+    SMOOTH_AMPLITUDE = 0.3
+    SMOOTH_RATE = 3.0
+    JUMP = 1.0e-3
 
     def setUp(self):
         _Geometry.build()
@@ -752,6 +772,193 @@ class TestBreakPointKnotsBuyWhatTheSamplesResolve(unittest.TestCase):
         self.assertGreater(with_knot, default / 1.1)
         # the samples buy an order of magnitude
         self.assertLess(denser, default / 10.0)
+
+    def _smooth(self, u):
+        return self.SMOOTH_AMPLITUDE * np.sin(
+            self.SMOOTH_RATE * np.asarray(u, dtype=float)
+        )
+
+    def _segments(self, phi_lo, phi_hi, end_samples: bool) -> float:
+        """Worst error of a cubic per segment, split at the break: below it on the samples below
+        (and, with ``end_samples``, ``phi_lo`` at the break itself), above it likewise.
+        """
+        lo = self.u[self.u < self.u_break]
+        hi = self.u[self.u > self.u_break]
+        if end_samples:
+            lo = np.append(lo, self.u_break)
+            hi = np.insert(hi, 0, self.u_break)
+        s_lo = make_interp_spline(lo, phi_lo(lo), k=3)
+        s_hi = make_interp_spline(hi, phi_hi(hi), k=3)
+        below = self.u_fine < self.u_break
+        err_lo = np.abs(s_lo(self.u_fine[below]) - phi_lo(self.u_fine[below]))
+        err_hi = np.abs(s_hi(self.u_fine[~below]) - phi_hi(self.u_fine[~below]))
+        return float(max(np.max(err_lo), np.max(err_hi)))
+
+    def test_one_spline_is_better_for_a_smooth_phi(self):
+        """
+        Prompt 10's case: ``phi`` smooth across the break. One spline through every sample beats
+        a spline per segment -- by a factor of ~3 with an end sample at the break on each side,
+        and by two orders without one, where each segment extrapolates to the break.
+        """
+        one = self._score(self._smooth)
+        ends = self._segments(self._smooth, self._smooth, end_samples=True)
+        bare = self._segments(self._smooth, self._smooth, end_samples=False)
+        print(
+            f"[prompt 22] smooth phi: one spline {one:.4e}; a spline per segment with end "
+            f"samples {ends:.4e}, without {bare:.4e}"
+        )
+        self.assertLess(one, ends / 2.0)
+        self.assertLess(ends, bare / 10.0)
+
+    def test_segments_with_end_samples_recover_a_jump(self):
+        """
+        Prompt 22's case: ``phi`` jumps by ``JUMP`` at the break, as the re-match makes it. One
+        spline is wrong by a large fraction of the jump; a spline per segment with an end sample
+        on each side recovers the jump to the accuracy it has on the smooth ``phi`` (the two
+        sides differ by a constant, which a spline carries exactly).
+        """
+
+        def phi_hi(u):
+            return self._smooth(u) + self.JUMP
+
+        def jumping(u):
+            u = np.asarray(u, dtype=float)
+            return np.where(u > self.u_break, phi_hi(u), self._smooth(u))
+
+        one = self._score(jumping)
+        ends = self._segments(self._smooth, phi_hi, end_samples=True)
+        smooth_ends = self._segments(self._smooth, self._smooth, end_samples=True)
+        print(
+            f"[prompt 22] phi jumping by {self.JUMP:g}: one spline {one:.4e}; a spline per "
+            f"segment with end samples {ends:.4e} (on the smooth phi {smooth_ends:.4e})"
+        )
+        self.assertGreater(one, 0.1 * self.JUMP)
+        self.assertLess(ends, 1.0e-4 * self.JUMP)
+        self.assertLessEqual(ends, 1.01 * smooth_ends)
+
+
+# ------------------------------------------------------------------------------------------------
+# 9. a phase in segments (handover prompt 22)
+# ------------------------------------------------------------------------------------------------
+
+
+class TestSegmentedPrimitivePhase(unittest.TestCase):
+    """
+    ``SegmentedPrimitivePhase``: ``PrimitivePhase`` segments on closed intervals of ``u =
+    log(1+z)`` meeting at declared points. A read inside a segment is that segment's own, in
+    ``float.hex``; a read at a point needs a side; a read between segments is refused. A phase of
+    one segment is not wrapped (``TkSourceFunctions`` holds the ``PrimitivePhase`` itself), and a
+    ``PrimitivePhase`` of the default order is the formula it was before prompt 22, bit for bit.
+    """
+
+    JUMP = 0.25
+
+    @classmethod
+    def setUpClass(cls):
+        _Geometry.build()
+        z = np.asarray(_Geometry.z_samples, dtype=float)
+        u = np.log1p(z)
+        mid = len(u) // 2
+        cls.u_point = float(0.5 * (u[mid] + u[mid + 1]))
+        z_point = float(np.expm1(cls.u_point))
+        lo = [float(x) for x in z if np.log1p(x) < cls.u_point] + [z_point]
+        hi = [z_point] + [float(x) for x in z if np.log1p(x) > cls.u_point]
+        cls.lo = PrimitivePhase(
+            K,
+            _Geometry.leading,
+            _Geometry.z_response,
+            lo,
+            [_phi_exact(x) for x in lo],
+            sign=-1,
+            model_functions=_Functions,
+            label="lo",
+        )
+        cls.hi = PrimitivePhase(
+            K,
+            _Geometry.leading,
+            _Geometry.z_response,
+            hi,
+            [_phi_exact(x) + cls.JUMP for x in hi],
+            sign=-1,
+            model_functions=_Functions,
+            label="hi",
+        )
+        cls.bounds = (
+            (float(np.log1p(lo[0])), cls.u_point),
+            (cls.u_point, float(np.log1p(hi[-1]))),
+        )
+        cls.phase = SegmentedPrimitivePhase(
+            [cls.lo, cls.hi], cls.bounds, label="segmented"
+        )
+
+    def test_a_read_inside_a_segment_is_that_segments(self):
+        n = 0
+        for segment, (a, b) in zip((self.lo, self.hi), self.bounds):
+            for u in np.linspace(a, b, 23)[1:-1]:
+                u = float(u)
+                for name in ("raw_theta", "theta_mod_2pi", "phi", "phi_deriv"):
+                    self.assertEqual(
+                        float.hex(getattr(self.phase, name)(u, x_is_log=True)),
+                        float.hex(getattr(segment, name)(u, x_is_log=True)),
+                        (name, u),
+                    )
+                self.assertEqual(
+                    float.hex(self.phase.theta_deriv(u, x_is_log=True)),
+                    float.hex(segment.theta_deriv(u, x_is_log=True)),
+                )
+                n += 1
+        self.assertGreater(n, 40)
+
+    def test_a_read_at_a_point_needs_a_side(self):
+        u = self.u_point
+        with self.assertRaisesRegex(ValueError, "side"):
+            self.phase.phi(u, x_is_log=True)
+        with self.assertRaisesRegex(ValueError, "side"):
+            self.phase.raw_theta(u, x_is_log=True, side="up")
+        lo = self.phase.phi(u, x_is_log=True, side="lo")
+        hi = self.phase.phi(u, x_is_log=True, side="hi")
+        self.assertEqual(float.hex(lo), float.hex(self.lo.phi(u, x_is_log=True)))
+        self.assertEqual(float.hex(hi), float.hex(self.hi.phi(u, x_is_log=True)))
+        self.assertAlmostEqual(hi - lo, self.JUMP, delta=1.0e-12)
+
+    def test_a_read_between_segments_is_refused(self):
+        (a, b), (c, d) = self.bounds
+        gap = SegmentedPrimitivePhase(
+            [self.lo, self.hi], ((a, b - 1.0e-3), (b + 1.0e-3, d)), label="gap"
+        )
+        with self.assertRaisesRegex(ValueError, "no segment"):
+            gap.phi(b, x_is_log=True)
+        # intervals must ascend without overlap, and a phase needs two segments
+        with self.assertRaises(ValueError):
+            SegmentedPrimitivePhase(
+                [self.lo, self.hi], ((a, b + 1.0e-3), (c, d)), label="overlap"
+            )
+        with self.assertRaises(ValueError):
+            SegmentedPrimitivePhase([self.lo], ((a, b),), label="one")
+
+    def test_a_default_phase_is_its_own_formula(self):
+        """The order-3 ``PrimitivePhase`` every one-segment phase is: ``raw_theta`` and
+        ``theta_deriv`` are ``sign k leading.delta + spline(u)`` and ``sign k rate +
+        spline'(u)/(1+z)``, with the same ``make_interp_spline`` as before prompt 22, to the
+        bit."""
+        z_s = np.asarray(_Geometry.z_samples, dtype=float)
+        phi = [_phi_exact(z) for z in z_s]
+        pp = _phase(phi)
+        u = np.log1p(z_s)
+        spline = make_interp_spline(u, phi, k=3)
+        d_spline = spline.derivative()
+        for z in list(z_s[::9]) + [
+            float(np.expm1(0.5 * (a + b))) for a, b in zip(u[::13], u[1::13])
+        ]:
+            z = float(z)
+            uz = log1p(z)
+            raw = -K * _Geometry.leading.delta(z, _Geometry.z_response) + float(
+                spline(uz)
+            )
+            self.assertEqual(float.hex(pp.raw_theta(z)), float.hex(raw))
+            self.assertEqual(
+                float.hex(pp.phi_deriv(z)), float.hex(float(d_spline(uz))), z
+            )
 
 
 if __name__ == "__main__":

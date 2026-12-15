@@ -1,0 +1,35 @@
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+QCD k index 22 (3.6405e+06/Mpc): pure WKB at z_source = 3.354520e+10, 1247 samples, B = 24677.01568100825
+QCD k index 22 (3.6405e+06/Mpc): seeded at z_init = 8.333849e+10 (z_source 2.566820e+11), 1314 samples, B = 2.0144302663484914e-06
+QCD k index 22 (3.6405e+06/Mpc): PrimitivePhase on 16 sources read at z_R = 1.486361e+10, 122 readings
+QCD k index 47 (2.1637e+08/Mpc): pure WKB at z_source = 2.491979e+12, 1545 samples, B = 213572.36597775578
+QCD k index 47 (2.1637e+08/Mpc): seeded at z_init = 6.597507e+12 (z_source 2.027632e+13), 1596 samples, B = 2.2597183925458582e-07
+QCD k index 47 (2.1637e+08/Mpc): PrimitivePhase on 16 sources read at z_R = 8.939780e+11, 122 readings
+LambdaCDM k index 47 (2.1637e+08/Mpc): pure WKB at z_source = 1.834635e+12, 1372 samples, B = 183202.1695774973
+LambdaCDM k index 47 (2.1637e+08/Mpc): seeded at z_init = 4.517782e+12 (z_source 1.329780e+13), 1412 samples, B = 2.736601930449594e-07
+LambdaCDM k index 47 (2.1637e+08/Mpc): PrimitivePhase on 16 sources read at z_R = 3.260986e+11, 122 readings
+compared with q6_g_before.json: 147091 recorded values, 0 differ

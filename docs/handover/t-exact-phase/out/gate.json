@@ -1,0 +1,102 @@
+{
+ "provenance": {
+  "script": "docs/handover/t-exact-phase/scripts/gate.py",
+  "script_sha256": "daebfd09fca7294d76970377a9a710b5204bbecf9ab1f01e2db614af9f111e9a",
+  "te_common_sha256": "8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1",
+  "rules_md_sha256": "d187056e6aaa555314822332b24bbae9352d7b46b2e3aac71555c5c142997d2a",
+  "production_sha256": {
+   "ComputeTargets/exact_phase.py": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+   "ComputeTargets/TkWKBIntegration.py": "db7a219c20805bc512e7c67538d267320c856f00740c8aeb838d67612b0cb711",
+   "ComputeTargets/TkSourceFunctions.py": "7060cee1b673d5ee90499f3174f99ab017244e9595798bd8d16a7b0b1dff507f",
+   "ComputeTargets/primitive_phase.py": "feeb87127eb6c6861a54fe6f05df3876fd47be18cef6c69e0293e2bc28ba4a6c",
+   "Quadrature/integrators/WKB_phase_function.py": "a3008a0fa9966e1b164f90b08fa6fad7e2e78f74e9a6a11255ccb5bc8be61333"
+  },
+  "harness_copies_sha256": {
+   "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+   "bp_rep.py": "b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089",
+   "p1_treatments.py": "e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363",
+   "p3_option_d.py": "2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1",
+   "p4_consumers.py": "fdf72a5e7a9c6ab946dca38321383940a708016a528dd8b58d8f7c864f12963a",
+   "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+   "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+   "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+   "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+   "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+   "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+   "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+   "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+   "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+  },
+  "git_head": "261f53eb055f7de9eb634d23b166d534bc975eaf",
+  "tree_dirty": true,
+  "python": "3.13.16",
+  "numpy": "2.2.4",
+  "scipy": "1.16.3",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+ },
+ "cells": 100,
+ "per_model": {
+  "LambdaCDM": 50,
+  "QCD": 50
+ },
+ "nodes_contiguous": true,
+ "pairs": [
+  {
+   "z_b": 42533685.43220589,
+   "expected_rel": 0.005826127071366871,
+   "pair": true,
+   "pair_z": [
+    42781492.094173595,
+    42285878.77023819
+   ],
+   "nodes_between_pair": [
+    42580959.064138874
+   ],
+   "nearest_rel": [
+    0.001111439799800339,
+    0.0058261270713668165
+   ],
+   "in_part4_nodes": false
+  },
+  {
+   "z_b": 11872142813.46822,
+   "expected_rel": 0.005826127071366871,
+   "pair": true,
+   "pair_z": [
+    11941311426.114727,
+    11802974200.821712
+   ],
+   "nodes_between_pair": [
+    11896259366.682505
+   ],
+   "nearest_rel": [
+    0.0020313563938006867,
+    0.005826127071366895
+   ],
+   "in_part4_nodes": false
+  },
+  {
+   "z_b": 864478111114.0702,
+   "expected_rel": 0.005826127071366871,
+   "pair": true,
+   "pair_z": [
+    869514670439.8418,
+    859441551788.2986
+   ],
+   "nodes_between_pair": [
+    863613639675.2592
+   ],
+   "nearest_rel": [
+    0.0058261270713668685,
+    0.0009999922816969578
+   ],
+   "in_part4_nodes": true
+  }
+ ],
+ "z_init_outside": [],
+ "margins": {
+  "LambdaCDM": 1.291086631488131,
+  "QCD": 1.2913202776368564
+ },
+ "pass": true
+}

@@ -69,20 +69,15 @@ from ComputeTargets.phase_groups import (
     signs_label,
 )
 from ComputeTargets.TkSourceFunctions import TkSourceFunctions
-from ComputeTargets.WKB_Tk import Tk_d_ln_omegaEff_dz
 from ComputeTargets.cumulative_table import CumulativeTable
 from ComputeTargets.tests.test_tk_source_functions import (
     Fixture,
     FakeModel,
-    FakeWKBValue,
-    closed_form_residual,
-    FakeTkWKB,
     log_grid,
     W_VALUES,
     PRODUCTION_SAMPLES_PER_LOG10Z,
     REFINED_SAMPLES_PER_LOG10Z,
 )
-from scipy.integrate import solve_ivp
 from LiouvilleGreen.WKBtools import WKB_mod_2pi
 from LiouvilleGreen.bessel_phase import bessel_phase
 from LiouvilleGreen.constants import TWO_PI
@@ -684,81 +679,6 @@ def max_relative_residual(groups, reference, log_z_values, extra_scale=None):
     return worst
 
 
-def matched_LG_functions(fixture: Fixture) -> TkSourceFunctions:
-    """
-    A TkSourceFunctions built from the code's own Liouville-Green ingredients AND matched to the
-    exact T, dT/dz at the hand-over exactly as TkWKBIntegration.store() does
-    (TkWKBIntegration.py:436-462): raw sin/cos coefficients from (T_init, T'_init), the phase
-    shifted by deltaTheta = atan2(raw_cos, raw_sin) so that only a sine survives, and
-    sin_coeff = +-B. Unlike Fixture.LG_functions(), whose phase starts at zero with an arbitrary
-    sin_coeff and which exists only for the closed-form identity checks, this is the LG
-    representation production would carry for this transfer function: it differs from the exact
-    solution by the LG truncation error and by nothing else.
-    """
-    model = fixture.model
-    k = fixture.k
-    z_init = fixture.crossover_z
-    one_plus_z_init = 1.0 + z_init
-
-    T_init = fixture.T_exact(z_init)
-    Tprime_init = fixture.Tprime_exact(z_init)
-    omega_init = fixture.omega(z_init)
-    sqrt_omega_init = sqrt(omega_init)
-    d_ln_omega_init = Tk_d_ln_omegaEff_dz(model, k, z_init)
-    eps_init = model.functions.epsilon(z_init)
-    cs2_init = model.functions.wPerturbations(z_init)
-
-    raw_cos_coeff = sqrt_omega_init * T_init
-    raw_sin_coeff = (
-        Tprime_init
-        + (T_init / 2.0)
-        * (d_ln_omega_init + (eps_init - 3.0 * (1.0 + cs2_init)) / one_plus_z_init)
-    ) / sqrt_omega_init
-    deltaTheta = atan2(raw_cos_coeff, raw_sin_coeff)
-    B = sqrt(raw_cos_coeff * raw_cos_coeff + raw_sin_coeff * raw_sin_coeff)
-    sgn = (+1 if sin(deltaTheta) >= 0.0 else -1) * (+1 if T_init >= 0.0 else -1)
-    sin_coeff = sgn * B
-
-    sol = solve_ivp(
-        lambda z, y: [fixture.omega(z)],
-        t_span=(z_init, fixture.z_WKB[-1]),
-        y0=[deltaTheta],
-        t_eval=fixture.z_WKB,
-        method="DOP853",
-        atol=1.0e-14,
-        rtol=1.0e-13,
-    )
-    assert sol.success, sol.message
-
-    values = []
-    for i, z in enumerate(fixture.z_WKB):
-        div_2pi, mod_2pi = WKB_mod_2pi(sol.y[0][i])
-        omega = fixture.omega(z)
-        H_ratio = model.Hubble(z_init) / model.Hubble(z)
-        friction = 1.5 * (1.0 + fixture.w) * log((1.0 + z) / one_plus_z_init)
-        values.append(
-            FakeWKBValue(
-                z,
-                div_2pi,
-                mod_2pi,
-                friction,
-                H_ratio,
-                omega * omega,
-                # a solve_ivp phase has no separate small terms: the residual is formed in
-                # double (prompts/levin-phase-floor prompt 06 §2)
-                theta_residual=closed_form_residual(model, k, z_init, z, sol.y[0][i]),
-            )
-        )
-
-    return TkSourceFunctions(
-        model,
-        fixture.k_object,
-        fixture.Tk_numeric,
-        FakeTkWKB(values, sin_coeff, z_init),
-        exact_remainder=False,
-    )
-
-
 # =============================================================================================
 # API and structure
 # =============================================================================================
@@ -1085,13 +1005,18 @@ class TestOracle2Bessel(unittest.TestCase):
                 + "  ".join(f"w={w:.4g}: {table[(w, regime)]:.3e}" for w in W_VALUES)
             )
 
-    # The realistic fixtures cannot reach the 1e-8 of the exact stand-ins, and the reason is
-    # neither bessel_phase nor the phase re-spline (~h^4 x/384): the residual is
-    # grid-independent. It is the Liouville-Green truncation of the *derivative* pieces that
-    # TkSourceFunctions supplies in closed form -- omega = sqrt(Tk_omegaEff_sq) and d ln M/dz --
-    # which on the exact fixture differ from the exact d theta/dz and d ln M/dz by O(x^-4)
-    # relative near the hand-over (logs/05 deviation 5 measured 8.5e-6 at w = 1/3 and 7.0e-5 at
-    # w = 0.2 in d ln M/dz). Those pieces dominate f through DT_q DT_r.
+    # Until handover prompt 22 the realistic fixtures could not reach the 1e-8 of the exact
+    # stand-ins, and the reason was neither bessel_phase nor the phase re-spline: the residual
+    # was grid-independent, 1.375e-04 at w = 0.2. It was the Liouville-Green truncation of the
+    # *derivative* pieces TkSourceFunctions supplied in closed form -- omega =
+    # sqrt(Tk_omegaEff_sq) and d ln M/dz -- which differ from the exact d theta/dz and d ln M/dz
+    # by O(x^-2) near the hand-over ([14-the-lg-frequency-in-z-is-off-by-x-minus-2-away-from-
+    # radiation]). Since prompt 22 the consumer reads omega = sqrt(A) + phi' and d ln M/dz from
+    # the exact phase's stored columns (here the fixture's exact ones), so what is left is the
+    # consumer's re-spline: 4.225e-08 (w = 1/3) and 1.007e-08 (w = 0.2) at 100/decade, falling
+    # to 3.199e-10 and 1.478e-10 at 300/decade (h^4.5), a grid effect (measured after the
+    # consumer moved to splining (1+z) d ln M/dz, prompt 22's option (b); 4.752e-08 and
+    # 2.313e-08 at 100/decade before it).
     #
     # The "not bessel_phase" clause used to rest on an inference; it is now measured twice over.
     # (i) The oracle changed by eight orders across prompts/transfer-remedial's prompt 05 --
@@ -1101,16 +1026,18 @@ class TestOracle2Bessel(unittest.TestCase):
     # section-2.4 citation is gone from this comment, not merely re-worded: at these orders the
     # Bessel oracle now sits eight orders under the term that binds.
     #
-    # The threshold is the measured floor with headroom: 1.375e-04 at w = 0.2, 100/decade.
-    REALISTIC_THRESHOLD = 5.0e-4
+    # The threshold is the measured floor with headroom: 4.225e-08 at w = 1/3, 100/decade; 2e-7
+    # leaves a factor 4.7. The scipy oracle's own error is below 1e-13.
+    REALISTIC_THRESHOLD = 2.0e-7
 
     def test_realistic_fixtures_vs_scipy(self):
         """
         The all-oscillatory regime on real TkSourceFunctions objects and the realistic
         G fixture against the scipy oracle. The residual is the fixtures' floor, reported for
         prompt 08 as an acceptance threshold; the same points restricted to x_q > 100 show how
-        fast it falls away from the hand-over, and the 300/decade repeat shows it is not a grid
-        effect.
+        fast it falls away from the hand-over, and the 300/decade repeat shows that since
+        handover prompt 22 it is a grid effect (the consumer's re-spline; before, it was the
+        Liouville-Green truncation, which is not).
         """
         for w in W_VALUES:
             with self.subTest(w=w):
@@ -1158,11 +1085,16 @@ class TestOracle2Bessel(unittest.TestCase):
                     results[REFINED_SAMPLES_PER_LOG10Z], self.REALISTIC_THRESHOLD
                 )
 
-    def test_LG_truncation_is_the_realistic_floor(self):
+    def test_the_derivative_pieces_are_no_longer_the_floor(self):
         """
-        Pin the attribution: replacing the fixture's LG closed forms omega and d ln M/dz by the
-        exact d theta/dz and d ln M/dz (while keeping its bessel_phase amplitude and re-splined
-        phase) must remove most of the residual of the test above.
+        Pin the attribution, rewritten for handover prompt 22. Until then replacing the
+        consumer's Liouville-Green closed forms omega and d ln M/dz by the exact d theta/dz and
+        d ln M/dz removed most of the residual of the test above (the LG truncation was the
+        floor). Since prompt 22 the consumer's omega and d ln M/dz are the exact phase's, so the
+        same replacement must change almost nothing: measured 4.702e-08 -> 4.743e-08 (w = 1/3) and
+        2.314e-08 -> 2.314e-08 (w = 0.2), with the consumer splining (1+z) d ln M/dz (prompt 22's
+        option (b)). A consumer that went back to the closed forms would
+        have a floor of 1.4e-4 that the replacement halves, and fail both assertions.
         """
         for w in W_VALUES:
             with self.subTest(w=w):
@@ -1193,11 +1125,11 @@ class TestOracle2Bessel(unittest.TestCase):
                 )
                 after = max_relative_residual(groups, case.scipy_oracle, log_z)
                 print(
-                    f"\n[LG truncation attribution, w={w:.5g}] realistic floor {before:.3e} -> "
+                    f"\n[derivative-piece attribution, w={w:.5g}] realistic floor {before:.3e} -> "
                     f"{after:.3e} with exact omega, d ln M/dz"
                 )
-                self.assertLess(after, before / 2.0)
-                self.assertLess(after, 1.0e-5)
+                self.assertGreater(after, before / 2.0)
+                self.assertLess(before, self.REALISTIC_THRESHOLD)
 
 
 # =============================================================================================
@@ -1548,9 +1480,11 @@ class TestBoundaryConsistency(unittest.TestCase):
 
     def test_exact_fixture_seam(self):
         """
-        Exact-envelope fixture (exact M and theta; LG closed-form omega and d ln M/dz): at the
-        extended spline's own nodes the residual is the LG truncation of the derivative pieces
-        (see TestOracle2Bessel.REALISTIC_THRESHOLD); between nodes the numeric dT/dz spline's fit
+        Exact-envelope fixture (exact M, theta, omega and d ln M/dz since handover prompt 22;
+        before it, LG closed-form omega and d ln M/dz): at the extended spline's own nodes the
+        residual is now the consumer's re-spline, 6.776e-08 (w = 1/3) and 1.969e-08 (w = 0.2),
+        where it was the LG truncation of the derivative pieces (see
+        TestOracle2Bessel.REALISTIC_THRESHOLD); between nodes the numeric dT/dz spline's fit
         error is added (board issue [05-numeric-region-is-now-the-accuracy-floor]: 2.7e-4 of
         envelope between grid points at the hand-over).
 
@@ -1575,30 +1509,10 @@ class TestBoundaryConsistency(unittest.TestCase):
                 case = Case.get(w)
                 out = self._seam(w, case.Tr_real, "exact fixture")
                 for G_osc in (False, True):
-                    self.assertLess(out[(G_osc, "nodes")], 5.0e-4)
+                    # nodes: 6.776e-08 measured since handover prompt 22 (1.514e-04 before);
+                    # 3e-7 leaves a factor 4.4
+                    self.assertLess(out[(G_osc, "nodes")], 3.0e-7)
                     self.assertLess(out[(G_osc, "mids")], 2.0e-3)
-
-    def test_matched_LG_fixture_seam(self):
-        """
-        Documentation for prompt 08, not a threshold on this module: with the code's own
-        Liouville-Green representation, matched to T and dT/dz at the hand-over exactly as
-        TkWKBIntegration.store() matches it, the seam carries the LG truncation error of the
-        representation itself -- audit TK-8(e) gives 3.7e-4 to 5.6e-3 of envelope in T at
-        3 e-folds sub-horizon. A residual of this size at the hand-over is the representation,
-        not a bug.
-        """
-        for w in W_VALUES:
-            with self.subTest(w=w):
-                case = Case.get(w)
-                matched = matched_LG_functions(case.Fr)
-                # the matching must reproduce T at the hand-over
-                z_init = case.Fr.crossover_z
-                self.assertAlmostEqual(
-                    matched.T_WKB(z_init) / case.Fr.T_exact(z_init), 1.0, delta=1.0e-10
-                )
-                out = self._seam(w, matched, "matched LG fixture")
-                for G_osc in (False, True):
-                    self.assertLess(out[(G_osc, "nodes")], 5.0e-2)
 
 
 if __name__ == "__main__":

@@ -169,6 +169,11 @@ def _remainder_against_two_pi(theta: Fraction) -> float:
     return to_float(r._mpf_, rnd=round_nearest)
 
 
+#: the orders a ``phi`` spline may have: 3 (the default) and 5, and 1 and 2 for a segment of the
+#: transfer function's phase that holds too few samples for a cubic (``TkSourceFunctions``)
+SPLINE_ORDERS = (1, 2, 3, 5)
+
+
 class PrimitivePhase:
     """
     ``theta(x) = sign * k * leading.delta(x, x_anchor) + phi(x)``, evaluated from a per-model
@@ -196,7 +201,9 @@ class PrimitivePhase:
         ``model_functions.Hubble`` always returns the genuine Hubble rate off this object,
         never a repurposed one
     :param label: a name for error messages
-    :param spline_order: the order of the ``phi`` spline (3, the default, or 5)
+    :param spline_order: the order of the ``phi`` spline: 3, the default, or 5; or 1 or 2 for a
+        segment of the transfer function's phase too short for a cubic (``TkSourceFunctions``
+        takes ``min(3, n - 1)`` for a piece of ``n`` samples, as prompt 19's ``split_splines`` did)
     :param rate: ``d/dz [leading.delta(z, z_anchor)]``'s magnitude, e.g. ``1/H(z)`` for ``tau``
         or ``c_s(z)/H(z)`` for ``cs_tau``. Defaults to ``None``, which builds
         ``lambda z: 1.0 / model_functions.Hubble(z)`` -- the value every caller that predates
@@ -268,9 +275,10 @@ class PrimitivePhase:
             )
 
         spline_order = int(spline_order)
-        if spline_order not in (3, 5):
+        if spline_order not in SPLINE_ORDERS:
             raise ValueError(
-                f"PrimitivePhase[{label}]: spline_order must be 3 or 5 (got {spline_order})"
+                f"PrimitivePhase[{label}]: spline_order must be one of {SPLINE_ORDERS} "
+                f"(got {spline_order})"
             )
         if z.size < spline_order + 1:
             raise RuntimeError(
@@ -457,6 +465,11 @@ class PrimitivePhase:
 
         return dtheta_dz_leading + dphi_du / (1.0 + raw_x)
 
+    def phi_deriv(self, x: float, x_is_log: bool = False) -> float:
+        """``d phi / d log(1+z)``, the derivative of the ``phi`` spline in its own variable."""
+        raw_x, log_x = self._get_x(x, x_is_log)
+        return float(self._spline_deriv(self._clamped_u(raw_x, log_x)))
+
     @property
     def num_chunks(self) -> int:
         """Always 1. ``QuadSourceIntegral`` reads this through ``getattr`` into its stored
@@ -503,6 +516,136 @@ class PrimitivePhase:
     @property
     def spline_order(self) -> int:
         return self._spline_order
+
+    @property
+    def label(self) -> str:
+        return self._label
+
+
+class SegmentedPrimitivePhase:
+    """
+    A phase made of ``PrimitivePhase`` segments, each on a closed interval of ``u = log(1+z)``
+    between two declared points (handover prompt 22 §2.4; docs/handover/PHASE-REPAIR-DESIGN.md
+    §1.3). Every segment shares the leading term and its anchor; each has its own spline of
+    ``phi``, because ``phi`` jumps where the representation is re-matched.
+
+    - A read strictly inside one segment's interval is that segment's.
+    - A read exactly at an inner edge must say which side it wants: ``side="lo"`` the segment
+      below, ``side="hi"`` the segment above; it is the one-sided limit from inside that segment.
+      Without a side it is refused.
+    - A read in no segment is refused, by the segment nearest it (its own range check) at the
+      outer ends, and here where two segments do not meet.
+
+    ``segment(i)`` and ``segments`` give the segments themselves: each is an ordinary
+    ``PrimitivePhase``, which is what ``QuadSourceIntegral`` hands a sub-interval that lies inside
+    one. A phase of one segment is never wrapped: the consumers hold the ``PrimitivePhase``
+    itself, so it is today's object, bit for bit.
+    """
+
+    def __init__(self, segments, bounds, label: str):
+        """
+        :param segments: ``PrimitivePhase`` objects, ascending in ``u``
+        :param bounds: ``(u_lo, u_hi)`` of each segment's closed interval, ascending; an inner edge
+            is shared by the two segments that meet there
+        """
+        if len(segments) < 2 or len(segments) != len(bounds):
+            raise ValueError(
+                f"SegmentedPrimitivePhase[{label}]: needs at least two segments, one interval "
+                f"each (got {len(segments)} segments, {len(bounds)} intervals)"
+            )
+        for (a, b), (c, d) in zip(bounds[:-1], bounds[1:]):
+            if not (a < b <= c < d):
+                raise ValueError(
+                    f"SegmentedPrimitivePhase[{label}]: the intervals must ascend without "
+                    f"overlap (got ({a!r}, {b!r}) then ({c!r}, {d!r}))"
+                )
+        self._segments = tuple(segments)
+        self._bounds = tuple((float(a), float(b)) for a, b in bounds)
+        self._label = label
+
+    @property
+    def segments(self):
+        return self._segments
+
+    @property
+    def bounds(self):
+        return self._bounds
+
+    def segment(self, i: int) -> PrimitivePhase:
+        return self._segments[i]
+
+    def index(self, x: float, x_is_log: bool = False, side=None) -> int:
+        """The segment a read at ``x`` belongs to (class docstring)."""
+        if side not in (None, "lo", "hi"):
+            raise ValueError(
+                f"SegmentedPrimitivePhase[{self._label}]: side must be None, 'lo' or 'hi', "
+                f"got {side!r}"
+            )
+        u = float(x) if x_is_log else log1p(float(x))
+        n = len(self._bounds)
+        for i, (a, b) in enumerate(self._bounds):
+            if a < u < b:
+                return i
+            if u == b and i + 1 < n and self._bounds[i + 1][0] == b:
+                # an inner edge: both segments hold it
+                if side is None:
+                    raise ValueError(
+                        f"SegmentedPrimitivePhase[{self._label}]: a read at log(1+z) = {u!r} "
+                        f"is at a declared point, where the phase has two one-sided values; "
+                        f"say which side (side='lo' or 'hi')"
+                    )
+                return i if side == "lo" else i + 1
+            if u == b and (i + 1 == n or self._bounds[i + 1][0] != b):
+                return i
+            if u == a and (i == 0 or self._bounds[i - 1][1] != a):
+                return i
+        if u < self._bounds[0][0]:
+            return 0
+        if u > self._bounds[-1][1]:
+            return n - 1
+        raise ValueError(
+            f"SegmentedPrimitivePhase[{self._label}]: log(1+z) = {u!r} lies in no segment "
+            f"(intervals {self._bounds!r})"
+        )
+
+    def raw_theta(self, x: float, x_is_log: bool = False, side=None) -> float:
+        return self._segments[self.index(x, x_is_log, side)].raw_theta(x, x_is_log)
+
+    def theta_mod_2pi(self, x: float, x_is_log: bool = False, side=None) -> float:
+        return self._segments[self.index(x, x_is_log, side)].theta_mod_2pi(x, x_is_log)
+
+    def theta_deriv(
+        self, x: float, x_is_log: bool = False, log_derivative: bool = False, side=None
+    ) -> float:
+        return self._segments[self.index(x, x_is_log, side)].theta_deriv(
+            x, x_is_log, log_derivative
+        )
+
+    def phi(self, x: float, x_is_log: bool = False, side=None) -> float:
+        return self._segments[self.index(x, x_is_log, side)].phi(x, x_is_log)
+
+    def phi_deriv(self, x: float, x_is_log: bool = False, side=None) -> float:
+        return self._segments[self.index(x, x_is_log, side)].phi_deriv(x, x_is_log)
+
+    @property
+    def num_chunks(self) -> int:
+        return 1
+
+    @property
+    def k(self) -> float:
+        return self._segments[0].k
+
+    @property
+    def sign(self) -> int:
+        return self._segments[0].sign
+
+    @property
+    def z_anchor(self) -> float:
+        return self._segments[0].z_anchor
+
+    @property
+    def exact_remainder(self) -> bool:
+        return self._segments[0].exact_remainder
 
     @property
     def label(self) -> str:

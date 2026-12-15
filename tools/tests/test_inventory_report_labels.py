@@ -166,13 +166,14 @@ def _chain(stand: _Stand, set_a: str, set_b: Optional[str] = None) -> Dict[str, 
     """The rows of one integral and everything it names, over the parent set ``set_a``; and, with
     ``set_b``, a second ``GkSource`` over that set."""
     # each Tk row has a leaf of its own, which its line shows: ``break_point_kind=kind-<i>`` for a
-    # numeric row and ``rho_gauss_order=<n>`` for a WKB one. The WKB rows order the other way from
+    # numeric row and ``ep_kc_degree=<n>`` for a WKB one (one of the exact phase's key leaves since
+    # handover prompt 22). The WKB rows order the other way from
     # the numeric rows they name, so that the order a label is met in is not the physical order
     t = {i: stand.row("TkNumericIntegration", break_point_kind=KIND[i]) for i in (0, 1)}
     w = {
         i: stand.row(
             "TkWKBIntegration",
-            rho_gauss_order=RHO[i],
+            ep_kc_degree=RHO[i],
             numeric=stand.ref("TkNumericIntegration", t[i]),
         )
         for i in (0, 1)
@@ -492,8 +493,8 @@ class TestEveryLabelIsDefinedOnce(_Fixture):
                 self.assertIn(
                     f"break_point_kind={KIND[1]}", defining(common["Tr_numeric"])
                 )
-                self.assertIn(f"rho_gauss_order={RHO[0]}", defining(common["Tq_WKB"]))
-                self.assertIn(f"rho_gauss_order={RHO[1]}", defining(common["Tr_WKB"]))
+                self.assertIn(f"ep_kc_degree={RHO[0]}", defining(common["Tq_WKB"]))
+                self.assertIn(f"ep_kc_degree={RHO[1]}", defining(common["Tr_WKB"]))
                 # the two integrals name the two numeric rows, one each
                 kinds = sorted(
                     re.search(r"break_point_kind=(kind-\d)", defining(value)).group(1)
@@ -512,7 +513,7 @@ class TestEveryLabelIsDefinedOnce(_Fixture):
                 )
                 for _, line in wkb.records:
                     value = dict(fields_of(line))
-                    rho = int(value["rho_gauss_order"])
+                    rho = int(value["ep_kc_degree"])
                     kind = KIND[0] if rho == RHO[0] else KIND[1]
                     self.assertIn(
                         f"break_point_kind={kind}", defining(value["numeric"])

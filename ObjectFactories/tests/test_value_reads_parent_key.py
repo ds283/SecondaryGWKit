@@ -54,7 +54,10 @@ from ObjectFactories.GkWKBIntegration import sqla_GkWKBValue_factory
 from ObjectFactories.TkNumericIntegration import (
     sqla_TkNumericValue_factory,
 )
-from ObjectFactories.TkWKBIntegration import sqla_TkWKBValue_factory
+from ObjectFactories.TkWKBIntegration import (
+    exact_phase_key_row,
+    sqla_TkWKBValue_factory,
+)
 from datastorekit.SQL.schema import build_schema
 from ObjectFactories.tests.test_factory_select_columns import (
     FACTORY_DIR,
@@ -285,7 +288,7 @@ def _tk_wkb(s, serial, z_init=1.0e4, tags=(), z_values=(2,), numeric_serial=1):
         wavenumber_exit_serial=K_EXIT.store_id,
         model_serial=MODEL.store_id,
         numeric_serial=numeric_serial,
-        rho_gauss_order=phase_residual.RHO_GAUSS_ORDER,
+        **exact_phase_key_row(),
         phase_solver_serial=1,
         friction_solver_serial=1,
         z_min_serial=2,

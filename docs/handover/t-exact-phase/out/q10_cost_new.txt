@@ -1,0 +1,56 @@
+# q10_cost_new.txt
+# script docs/handover/t-exact-phase/scripts/q10_cost.py sha256 72bfe35fcda6faffaa779c0a6def59f7ee2c111102b3119fc36940ccf9796244
+# te_common.py sha256 8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1
+# state/rules.md sha256 d187056e6aaa555314822332b24bbae9352d7b46b2e3aac71555c5c142997d2a
+# git HEAD 261f53eb055f7de9eb634d23b166d534bc975eaf (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# ComputeTargets/TkWKBIntegration.py sha256 db7a219c20805bc512e7c67538d267320c856f00740c8aeb838d67612b0cb711
+# ComputeTargets/TkSourceFunctions.py sha256 7060cee1b673d5ee90499f3174f99ab017244e9595798bd8d16a7b0b1dff507f
+# ComputeTargets/primitive_phase.py sha256 feeb87127eb6c6861a54fe6f05df3876fd47be18cef6c69e0293e2bc28ba4a6c
+# Quadrature/integrators/WKB_phase_function.py sha256 a3008a0fa9966e1b164f90b08fa6fad7e2e78f74e9a6a11255ccb5bc8be61333
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 fdf72a5e7a9c6ab946dca38321383940a708016a528dd8b58d8f7c864f12963a
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+LambdaCDM k=1.0000e+05 (index 0): 1024 samples; best of 3: compute+store 0.228 s, TkSourceFunctions 0.016 s, total 0.243 s | sparse stop set (2 stops against 132): total 1.642 s, largest |dT|/env 2.053e-14
+LambdaCDM k=2.2636e+05 (index 5): 1059 samples; best of 3: compute+store 0.239 s, TkSourceFunctions 0.013 s, total 0.252 s | sparse stop set (2 stops against 136): total 1.266 s, largest |dT|/env 1.328e-14
+LambdaCDM k=6.0336e+05 (index 11): 1102 samples; best of 3: compute+store 0.194 s, TkSourceFunctions 0.014 s, total 0.207 s | sparse stop set (2 stops against 160): total 1.321 s, largest |dT|/env 2.170e-14
+LambdaCDM k=1.3658e+06 (index 16): 1153 samples; best of 3: compute+store 0.194 s, TkSourceFunctions 0.015 s, total 0.209 s | sparse stop set (2 stops against 174): total 1.705 s, largest |dT|/env 4.588e-14
+LambdaCDM k=3.6405e+06 (index 22): 1218 samples; best of 3: compute+store 0.190 s, TkSourceFunctions 0.014 s, total 0.204 s | sparse stop set (2 stops against 178): total 1.901 s, largest |dT|/env 3.919e-14
+LambdaCDM k=8.2407e+06 (index 27): 1261 samples; best of 3: compute+store 0.193 s, TkSourceFunctions 0.015 s, total 0.208 s | sparse stop set (2 stops against 159): total 1.597 s, largest |dT|/env 3.510e-14
+LambdaCDM k=2.1965e+07 (index 33): 1304 samples; best of 3: compute+store 0.188 s, TkSourceFunctions 0.015 s, total 0.204 s | sparse stop set (2 stops against 139): total 1.392 s, largest |dT|/env 1.241e-14
+LambdaCDM k=4.9721e+07 (index 38): 1339 samples; best of 3: compute+store 0.195 s, TkSourceFunctions 0.016 s, total 0.211 s | sparse stop set (2 stops against 133): total 1.332 s, largest |dT|/env 1.634e-14
+LambdaCDM k=1.3253e+08 (index 44): 1382 samples; best of 3: compute+store 0.197 s, TkSourceFunctions 0.016 s, total 0.213 s | sparse stop set (2 stops against 132): total 1.353 s, largest |dT|/env 3.156e-14
+LambdaCDM k=2.1637e+08 (index 47): 1403 samples; best of 3: compute+store 0.197 s, TkSourceFunctions 0.017 s, total 0.214 s | sparse stop set (2 stops against 132): total 1.413 s, largest |dT|/env 1.373e-14
+LambdaCDM k=3.0000e+08 (index 49): 1418 samples; best of 3: compute+store 0.195 s, TkSourceFunctions 0.018 s, total 0.212 s | sparse stop set (2 stops against 133): total 1.595 s, largest |dT|/env 2.186e-14
+QCD k=1.0000e+05 (index 0): 1042 samples; best of 3: compute+store 0.899 s, TkSourceFunctions 0.153 s, total 1.052 s | sparse stop set (2 stops against 140): total 9.517 s, largest |dT|/env 2.088e-13
+QCD k=2.2636e+05 (index 5): 1078 samples; best of 3: compute+store 1.024 s, TkSourceFunctions 0.160 s, total 1.185 s | sparse stop set (6 stops against 182): total 9.112 s, largest |dT|/env 7.292e-13
+QCD k=6.0336e+05 (index 11): 1144 samples; best of 3: compute+store 1.152 s, TkSourceFunctions 0.201 s, total 1.353 s | sparse stop set (6 stops against 223): total 14.449 s, largest |dT|/env 1.506e-13
+QCD k=1.3658e+06 (index 16): 1225 samples; best of 3: compute+store 1.464 s, TkSourceFunctions 0.253 s, total 1.717 s | sparse stop set (6 stops against 245): total 17.733 s, largest |dT|/env 3.455e-13
+QCD k=3.6405e+06 (index 22): 1299 samples; best of 3: compute+store 2.219 s, TkSourceFunctions 0.281 s, total 2.500 s | sparse stop set (4 stops against 242): total 96.099 s, largest |dT|/env 5.809e-15
+QCD k=8.2407e+06 (index 27): 1351 samples; best of 3: compute+store 1.436 s, TkSourceFunctions 0.288 s, total 1.724 s | sparse stop set (2 stops against 208): total 17.172 s, largest |dT|/env 1.459e-13
+QCD k=2.1965e+07 (index 33): 1425 samples; best of 3: compute+store 1.743 s, TkSourceFunctions 0.298 s, total 2.041 s | sparse stop set (6 stops against 224): total 19.298 s, largest |dT|/env 5.866e-14
+QCD k=4.9721e+07 (index 38): 1484 samples; best of 3: compute+store 2.067 s, TkSourceFunctions 0.230 s, total 2.297 s | sparse stop set (6 stops against 227): total 17.551 s, largest |dT|/env 1.391e-13
+QCD k=1.3253e+08 (index 44): 1558 samples; best of 3: compute+store 3.677 s, TkSourceFunctions 0.242 s, total 3.919 s | sparse stop set (6 stops against 204): total 108.996 s, largest |dT|/env 2.647e-14
+QCD k=2.1637e+08 (index 47): 1585 samples; best of 3: compute+store 5.622 s, TkSourceFunctions 0.244 s, total 5.867 s | sparse stop set (6 stops against 210): total 263.246 s, largest |dT|/env 1.782e-13
+QCD k=3.0000e+08 (index 49): 1602 samples; best of 3: compute+store 7.083 s, TkSourceFunctions 0.232 s, total 7.315 s | sparse stop set (4 stops against 217): total 481.666 s, largest |dT|/env 4.879e-15
+LambdaCDM compute_store: median 0.195 s, range 0.188..0.239 s over 11 cells
+LambdaCDM functions: median 0.015 s, range 0.013..0.018 s over 11 cells
+LambdaCDM total: median 0.211 s, range 0.204..0.252 s over 11 cells
+LambdaCDM sparse total: median 1.413 s, range 1.266..1.901 s; largest |dT|/env 4.588e-14
+QCD compute_store: median 1.743 s, range 0.899..7.083 s over 11 cells
+QCD functions: median 0.242 s, range 0.153..0.298 s over 11 cells
+QCD total: median 2.041 s, range 1.052..7.315 s over 11 cells
+QCD sparse total: median 17.733 s, range 9.112..481.666 s; largest |dT|/env 7.292e-13

@@ -1,0 +1,74 @@
+# q123_summary.txt
+# script docs/handover/t-exact-phase/scripts/q123_summary.py sha256 7764e4a96c98cbc1855d1c57c588dccb05785534bd271bf0314a2bc9c86de348
+# te_common.py sha256 8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1
+# state/rules.md sha256 d187056e6aaa555314822332b24bbae9352d7b46b2e3aac71555c5c142997d2a
+# git HEAD 261f53eb055f7de9eb634d23b166d534bc975eaf (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# ComputeTargets/TkWKBIntegration.py sha256 db7a219c20805bc512e7c67538d267320c856f00740c8aeb838d67612b0cb711
+# ComputeTargets/TkSourceFunctions.py sha256 7060cee1b673d5ee90499f3174f99ab017244e9595798bd8d16a7b0b1dff507f
+# ComputeTargets/primitive_phase.py sha256 feeb87127eb6c6861a54fe6f05df3876fd47be18cef6c69e0293e2bc28ba4a6c
+# Quadrature/integrators/WKB_phase_function.py sha256 a3008a0fa9966e1b164f90b08fa6fad7e2e78f74e9a6a11255ccb5bc8be61333
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 fdf72a5e7a9c6ab946dca38321383940a708016a528dd8b58d8f7c864f12963a
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+## LambdaCDM (50 cells)
+Q1 T                   8.204e-14 at k index 19 (k=2.2298e+06), z=2.254438e+10, above a discontinuity; Part 4's (d) for the cell T 1.139e-07 dT 2.907e-08; bar 1e-09: within
+Q1 T (columns)         8.204e-14 at k index 19 (k=2.2298e+06), z=2.254438e+10, above a discontinuity; Part 4's (d) for the cell T 1.139e-07 dT 2.907e-08
+Q1 dT                  7.102e-14 at k index 18 (k=1.8937e+06), z=9.384286e+07, above a discontinuity; Part 4's (d) for the cell T 1.141e-07 dT 2.637e-08; bar 1e-09: within
+Q1@Part4 T             8.417e-14 at k index 19 (k=2.2298e+06), z=2.254438e+10, None; Part 4's (d) for the cell T 1.139e-07 dT 2.907e-08; bar 1e-09: within
+Q1@Part4 dT            7.730e-14 at k index 17 (k=1.6082e+06), z=4.601015e+09, None; Part 4's (d) for the cell T 1.150e-07 dT 2.457e-08; bar 1e-09: within
+Q2 T                   1.567e-13 at k index 9 (k=4.3517e+05), z=1.281460e+09, above a discontinuity; Part 4's (d) for the cell T 1.155e-07 dT 3.178e-08; bar 1e-09: within
+Q2 dT                  1.519e-13 at k index 46 (k=1.8375e+08), z=5.319928e+11, above a discontinuity; Part 4's (d) for the cell T 1.130e-07 dT 5.110e-08; bar 1e-09: within
+Q2 T (T_WKB)           1.567e-13 at k index 9 (k=4.3517e+05), z=1.281460e+09, above a discontinuity; Part 4's (d) for the cell T 1.155e-07 dT 3.178e-08
+Q2 dT (dT_WKB_dz)      1.519e-13 at k index 46 (k=1.8375e+08), z=5.319928e+11, above a discontinuity; Part 4's (d) for the cell T 1.130e-07 dT 5.110e-08
+ref prod T             1.169e-07 at k index 20 (k=2.6256e+06), z=4.473197e+10, above a discontinuity; Part 4's (d) for the cell T 1.169e-07 dT 3.380e-08
+ref prod dT            5.936e-08 at k index 38 (k=4.9721e+07), z=8.288145e+11, above a discontinuity; Part 4's (d) for the cell T 1.102e-07 dT 6.018e-08
+ref d T                1.169e-07 at k index 20 (k=2.6256e+06), z=4.473197e+10, above a discontinuity; Part 4's (d) for the cell T 1.169e-07 dT 3.380e-08
+ref d dT               5.936e-08 at k index 38 (k=4.9721e+07), z=8.288145e+11, above a discontinuity; Part 4's (d) for the cell T 1.102e-07 dT 6.018e-08
+Q1 pieces: |B/B_Rep - 1| 4.841e-14, |wrap(delta - delta_Rep)| 1.270e-13 rad, anchors identical in float.hex: True, piece counts equal: True; pieces per cell [1]
+Q2 beside (split_splines on production's own samples vs consumer_d): T 8.784e-14 dT 8.495e-14, 0 points unrepresented
+Q2 against the tight reference: production T 1.169e-07 dT 5.936e-08; consumer_d T 1.169e-07 dT 5.936e-08; Part 4's T 1.170e-07 dT 6.020e-08
+Q3: no re-match in any cell
+control: Part 4's (d) worst T reproduced bit for bit in every cell: True; dT (consumer_d now splines (1+z) dlnM/dz) equal in 0 of 50 cells, now/Part 4 in 0.9693..0.9887; harness solves failed in cells []; Part 4 samples with no production counterpart: 0
+round trip (k index 47): 30871 float.hex readings, 0 differ; 1403 values, 1 pieces, 2805 consumer points
+
+## QCD (50 cells)
+Q1 T                   7.649e-13 at k index 5 (k=2.2636e+05), z=2.210879e+08, above a discontinuity; Part 4's (d) for the cell T 1.214e-07 dT 4.506e-08; bar 1e-09: within
+Q1 T (columns)         7.649e-13 at k index 5 (k=2.2636e+05), z=2.210879e+08, above a discontinuity; Part 4's (d) for the cell T 1.214e-07 dT 4.506e-08
+Q1 dT                  7.644e-13 at k index 5 (k=2.2636e+05), z=5.685456e+08, above a discontinuity; Part 4's (d) for the cell T 1.214e-07 dT 4.506e-08; bar 1e-09: within
+Q1@Part4 T             7.668e-13 at k index 5 (k=2.2636e+05), z=6.528217e+08, None; Part 4's (d) for the cell T 1.214e-07 dT 4.506e-08; bar 1e-09: within
+Q1@Part4 dT            7.686e-13 at k index 5 (k=2.2636e+05), z=7.670591e+08, None; Part 4's (d) for the cell T 1.214e-07 dT 4.506e-08; bar 1e-09: within
+Q2 T                   8.353e-13 at k index 5 (k=2.2636e+05), z=9.276179e+08, above a discontinuity; Part 4's (d) for the cell T 1.214e-07 dT 4.506e-08; bar 1e-09: within
+Q2 dT                  9.151e-13 at k index 5 (k=2.2636e+05), z=1.065120e+09, above a discontinuity; Part 4's (d) for the cell T 1.214e-07 dT 4.506e-08; bar 1e-09: within
+Q2 T (T_WKB)           8.353e-13 at k index 5 (k=2.2636e+05), z=9.276179e+08, above a discontinuity; Part 4's (d) for the cell T 1.214e-07 dT 4.506e-08
+Q2 dT (dT_WKB_dz)      9.151e-13 at k index 5 (k=2.2636e+05), z=1.065120e+09, above a discontinuity; Part 4's (d) for the cell T 1.214e-07 dT 4.506e-08
+ref prod T             1.457e-04 at k index 49 (k=3.0000e+08), z=1.484002e+12, above a discontinuity; Part 4's (d) for the cell T 1.457e-04 dT 2.403e-04
+ref prod dT            2.394e-04 at k index 49 (k=3.0000e+08), z=1.425364e+12, above a discontinuity; Part 4's (d) for the cell T 1.457e-04 dT 2.403e-04
+ref d T                1.457e-04 at k index 49 (k=3.0000e+08), z=1.484002e+12, above a discontinuity; Part 4's (d) for the cell T 1.457e-04 dT 2.403e-04
+ref d dT               2.394e-04 at k index 49 (k=3.0000e+08), z=1.425364e+12, above a discontinuity; Part 4's (d) for the cell T 1.457e-04 dT 2.403e-04
+Q1 pieces: |B/B_Rep - 1| 4.206e-13, |wrap(delta - delta_Rep)| 1.343e-12 rad, anchors identical in float.hex: True, piece counts equal: True; pieces per cell [2, 3, 4]
+Q2 beside (split_splines on production's own samples vs consumer_d): T 8.283e-13 dT 9.151e-13, 0 points unrepresented
+Q2 against the tight reference: production T 1.457e-04 dT 2.394e-04; consumer_d T 1.457e-04 dT 2.394e-04; Part 4's T 1.460e-04 dT 2.400e-04
+Q3: 101 re-matches; |T_above - T_below|/env 3.654e-16 (k index 3, z=4.2534e+07); |T'_above - T'_below|/(env omega) 6.663e-14 (k index 37, z=8.6448e+11)
+  point u=27.485392 (z=8.6448e+11), in K's range, 13 re-matches: B_j/B_equiv - 1 - (1/2) dH/H in [-2.370e-09, -2.370e-09] (Rep's own [-2.370e-09, -2.370e-09], production - Rep at most 6.7e-16); (1/2) dH/H in [-6.8846e-05, -6.8846e-05]; |d alpha/alpha| <= 3.331e-16; |d(p/2 alpha)| <= 3.046e-04
+  point u=23.197461 (z=1.1872e+10), in Kc's range, 24 re-matches: B_j/B_equiv - 1 - (1/2) dH/H in [-3.542e-08, 4.253e-08] (Rep's own [-3.542e-08, 4.253e-08], production - Rep at most 8.9e-16); (1/2) dH/H in [-1.9951e-12, -1.9951e-12]; |d alpha/alpha| <= 1.004e-09; |d(p/2 alpha)| <= 1.030e-07
+  point u=23.197461 (z=1.1872e+10), in K's range, 14 re-matches: B_j/B_equiv - 1 - (1/2) dH/H in [-1.149e-14, 2.048e-14] (Rep's own [-1.182e-14, 2.048e-14], production - Rep at most 4.4e-16); (1/2) dH/H in [-1.9951e-12, -1.9951e-12]; |d alpha/alpha| <= 3.331e-16; |d(p/2 alpha)| <= 5.429e-11
+  point u=17.565807 (z=4.2534e+07), in Kc's range, 50 re-matches: B_j/B_equiv - 1 - (1/2) dH/H in [-9.677e-04, 9.829e-04] (Rep's own [-9.677e-04, 9.829e-04], production - Rep at most 5.6e-16); (1/2) dH/H in [-9.8304e-04, -9.8304e-04]; |d alpha/alpha| <= 1.970e-03; |d(p/2 alpha)| <= 1.564e-06
+  prompt 19 (R1, discontinuities in K's band): -2.37e-09 at every one
+control: Part 4's (d) worst T reproduced bit for bit in every cell: True; dT (consumer_d now splines (1+z) dlnM/dz) equal in 0 of 50 cells, now/Part 4 in 0.9479..1.0710; harness solves failed in cells []; Part 4 samples with no production counterpart: 0
+round trip (k index 47): 34968 float.hex readings, 0 differ; 1585 values, 4 pieces, 3169 consumer points
+
+VERDICT: every barred reading within 1e-9 in both models

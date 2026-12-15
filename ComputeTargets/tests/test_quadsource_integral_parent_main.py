@@ -40,6 +40,7 @@ from ComputeTargets import QuadSourceIntegral
 from ComputeTargets.tests.test_main_plumbing import MAIN_PY
 from config.datastore import factories as _factories
 from ObjectFactories.GkSource import GkSource_parents_digest
+from ObjectFactories.TkWKBIntegration import exact_phase_key_row
 from ObjectFactories.tests.test_quadsource_integral_parent_key import (
     OTHER,
     PARENTS,
@@ -54,7 +55,6 @@ from ObjectFactories.tests.test_wkb_numeric_parent_key import (
     _base_store,
     _Ref,
 )
-import ComputeTargets.phase_residual as phase_residual
 from CosmologyConcepts import redshift
 
 # the module itself: `import ComputeTargets.QuadSourceIntegral as ...` binds the package's
@@ -721,7 +721,8 @@ def _pipeline_store():
             ),
             model_serial=MODEL.store_id,
             numeric_serial=numeric,
-            rho_gauss_order=phase_residual.RHO_GAUSS_ORDER,
+            # the exact phase's settings (handover prompt 22)
+            **exact_phase_key_row(),
             phase_solver_serial=1,
             friction_solver_serial=1,
             z_min_serial=3,

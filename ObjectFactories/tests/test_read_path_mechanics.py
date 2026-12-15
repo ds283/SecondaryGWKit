@@ -52,7 +52,10 @@ from ObjectFactories.QuadSource import sqla_QuadSourceValue_factory
 from ObjectFactories.TkNumericIntegration import (
     sqla_TkNumericValue_factory,
 )
-from ObjectFactories.TkWKBIntegration import sqla_TkWKBValue_factory
+from ObjectFactories.TkWKBIntegration import (
+    exact_phase_key_row,
+    sqla_TkWKBValue_factory,
+)
 from datastorekit.SQL.schema import build_schema
 from Units import Mpc_units
 
@@ -185,7 +188,7 @@ def _tk_wkb_parent(
         # the numeric parent (NOT NULL since prompts/datastore-integrity prompt 07): serial 1,
         # which _tk_numeric_parent writes where a test has one; foreign keys are not enforced here
         numeric_serial=1,
-        rho_gauss_order=phase_residual.RHO_GAUSS_ORDER,
+        **exact_phase_key_row(),
         phase_solver_serial=1,
         friction_solver_serial=1,
         z_min_serial=2,

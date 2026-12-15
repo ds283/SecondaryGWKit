@@ -48,6 +48,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Tuple
 import sqlalchemy as sqla
 
 from config.datastore import factories as _factories
+from ObjectFactories.TkWKBIntegration import exact_phase_key_row
 from ObjectFactories.GkSource import GkSource_parents_digest
 from datastorekit.SQL.schema import build_schema
 from datastorekit.shard_paths import shard_file_name
@@ -544,6 +545,20 @@ FULL_REPLICATED_ROWS: RowSet = with_rows(
 )
 
 
+# a TkWKBIntegration row's key columns for the exact phase's settings, at the values a run reads
+_TK_WKB_KEY = exact_phase_key_row()
+
+
+def _pieces(parent: int, serials) -> RowSet:
+    """TkWKBPiece rows of one TkWKBIntegration, numbered 0..n-1; other columns filled."""
+    return {
+        "TkWKBPiece": [
+            {"serial": serial, "wkb_serial": parent, "piece_index": i}
+            for i, serial in enumerate(serials)
+        ]
+    }
+
+
 def _values(table: str, parent_column: str, parent: int, serials_and_z) -> RowSet:
     return {
         table: [
@@ -639,7 +654,9 @@ def _full_shard0() -> RowSet:
                     "wavenumber_exit_serial": 1,
                     "model_serial": 1,
                     "numeric_serial": 1,
-                    "rho_gauss_order": 10,
+                    # the exact phase's settings, the accuracy half of the key since handover
+                    # prompt 22
+                    **_TK_WKB_KEY,
                     "phase_solver_serial": 1,
                     "friction_solver_serial": 1,
                     "z_min_serial": 3,
@@ -656,7 +673,9 @@ def _full_shard0() -> RowSet:
                     "wavenumber_exit_serial": 1,
                     "model_serial": 1,
                     "numeric_serial": 1,
-                    "rho_gauss_order": 10,
+                    # the exact phase's settings, the accuracy half of the key since handover
+                    # prompt 22
+                    **_TK_WKB_KEY,
                     "phase_solver_serial": 1,
                     "friction_solver_serial": 1,
                     "z_min_serial": 3,
@@ -672,6 +691,8 @@ def _full_shard0() -> RowSet:
         _tags("TkWKB_tags", "wkb_serial", 2, (1,)),
         _values("TkWKBValue", "wkb_serial", 1, ((101, 1), (102, 2), (103, 3))),
         _values("TkWKBValue", "wkb_serial", 2, ((104, 1),)),
+        _pieces(1, (201, 202)),
+        _pieces(2, (203,)),
         {
             "GkNumericIntegration": [
                 {
@@ -903,7 +924,9 @@ def _full_shard1() -> RowSet:
                     "wavenumber_exit_serial": 2,
                     "model_serial": 1,
                     "numeric_serial": 2,
-                    "rho_gauss_order": 10,
+                    # the exact phase's settings, the accuracy half of the key since handover
+                    # prompt 22
+                    **_TK_WKB_KEY,
                     "phase_solver_serial": 1,
                     "friction_solver_serial": 1,
                     "z_min_serial": 3,
@@ -917,6 +940,7 @@ def _full_shard1() -> RowSet:
         },
         _tags("TkWKB_tags", "wkb_serial", 3, (1,)),
         _values("TkWKBValue", "wkb_serial", 3, ((105, 1), (106, 2))),
+        _pieces(3, (204,)),
         {
             "GkNumericIntegration": [
                 {

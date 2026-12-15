@@ -332,12 +332,15 @@ def T_part(M, S, bps):
         T, Tp, env, om, dlnM, ph = rep.at(z)
         return T, Tp, env, om, dlnM, ph
 
+    # d ln M/dz is splined as (1+z) d ln M/dz, nearly constant in u, and divided by 1+z on
+    # reading, as production's TkSourceFunctions does (handover prompt 22, the user's decision of
+    # 2026-12-15): a spline of d ln M/dz ~ e^-u itself is wrong by h^4/384 at mid-interval
     cols = {"phi": [], "A": [], "dlnM": []}
     for z in d_samples:
         T, Tp, env, om, dlnM, ph = exact(z)
         cols["phi"].append(ph + bg.lead_delta(z_stop, z))
         cols["A"].append(env)
-        cols["dlnM"].append(dlnM)
+        cols["dlnM"].append((1.0 + z) * dlnM)
     xd = [log1p(z) for z in d_samples]
     pieces = split_splines(
         xd, [unwrapped(xd, cols["phi"]), cols["A"], cols["dlnM"]], bps
@@ -345,7 +348,8 @@ def T_part(M, S, bps):
 
     def consumer_d(z):
         x = log1p(z)
-        phi, A, dlnM = eval_split(pieces, x)
+        phi, A, dlnM_scaled = eval_split(pieces, x)
+        dlnM = dlnM_scaled / (1.0 + z)
         dphi = eval_split(pieces, x, deriv=True)[0]
         th = phi - bg.lead_delta(z_stop, z)
         om = sqrt(ep.leading(model, "T", k, z)) + dphi / (1.0 + z)

@@ -1,0 +1,36 @@
+# q6_g_after.txt
+# script docs/handover/t-exact-phase/scripts/q6_g_unchanged.py sha256 89d29258d03f638715d27f9f10e5d2cea98257524f069522a686a65dcf72aa94
+# te_common.py sha256 8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1
+# state/rules.md sha256 d187056e6aaa555314822332b24bbae9352d7b46b2e3aac71555c5c142997d2a
+# git HEAD 261f53eb055f7de9eb634d23b166d534bc975eaf (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# ComputeTargets/TkWKBIntegration.py sha256 db7a219c20805bc512e7c67538d267320c856f00740c8aeb838d67612b0cb711
+# ComputeTargets/TkSourceFunctions.py sha256 7060cee1b673d5ee90499f3174f99ab017244e9595798bd8d16a7b0b1dff507f
+# ComputeTargets/primitive_phase.py sha256 feeb87127eb6c6861a54fe6f05df3876fd47be18cef6c69e0293e2bc28ba4a6c
+# Quadrature/integrators/WKB_phase_function.py sha256 a3008a0fa9966e1b164f90b08fa6fad7e2e78f74e9a6a11255ccb5bc8be61333
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 fdf72a5e7a9c6ab946dca38321383940a708016a528dd8b58d8f7c864f12963a
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+QCD k index 22 (3.6405e+06/Mpc): pure WKB at z_source = 3.354520e+10, 1247 samples, B = 24677.01568100825
+QCD k index 22 (3.6405e+06/Mpc): seeded at z_init = 8.333849e+10 (z_source 2.566820e+11), 1314 samples, B = 2.0144302663484914e-06
+QCD k index 22 (3.6405e+06/Mpc): PrimitivePhase on 16 sources read at z_R = 1.486361e+10, 122 readings
+QCD k index 47 (2.1637e+08/Mpc): pure WKB at z_source = 2.491979e+12, 1545 samples, B = 213572.36597775578
+QCD k index 47 (2.1637e+08/Mpc): seeded at z_init = 6.597507e+12 (z_source 2.027632e+13), 1596 samples, B = 2.2597183925458582e-07
+QCD k index 47 (2.1637e+08/Mpc): PrimitivePhase on 16 sources read at z_R = 8.939780e+11, 122 readings
+LambdaCDM k index 47 (2.1637e+08/Mpc): pure WKB at z_source = 1.834635e+12, 1372 samples, B = 183202.1695774973
+LambdaCDM k index 47 (2.1637e+08/Mpc): seeded at z_init = 4.517782e+12 (z_source 1.329780e+13), 1412 samples, B = 2.736601930449594e-07
+LambdaCDM k index 47 (2.1637e+08/Mpc): PrimitivePhase on 16 sources read at z_R = 3.260986e+11, 122 readings
+compared with q6_g_before.json: 147091 recorded values, 0 differ

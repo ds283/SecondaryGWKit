@@ -13,8 +13,9 @@ names.
 - `TestConfigFingerprint`: `config/fingerprint.py` and the config's naming of it.
 
 The golden files are under `data/`, one per format change and never overwritten. `GOLDEN` is the
-current one, `datastore-integrity-09c`'s with DatastoreKit's `encoding_format` added; its digest has
-not moved, so the format is still 6.
+current one, handover prompt 22's, at format 7: `TkWKBIntegration`'s key holds the exact phase's
+settings in place of `rho_gauss_order`, and its pieces (`TkWKBPiece`) are among its value tables.
+`GOLDEN_06`, format 6, is `datastore-integrity-09c`'s with DatastoreKit's `encoding_format` added.
 
 Stores are built with `StoreFixtures.real_store_fixtures` in temporary directories. No Ray is
 initialised and nothing under `var/` is opened; `TestConfigFingerprint` reads
@@ -44,7 +45,8 @@ from StoreFixtures.real_store_fixtures import build_full_store
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data"
-GOLDEN = DATA / "full_store_fingerprint_runregistry-extraction-06.json"
+GOLDEN = DATA / "full_store_fingerprint_handover-22.json"
+GOLDEN_06 = DATA / "full_store_fingerprint_runregistry-extraction-06.json"
 GOLDEN_09C = DATA / "full_store_fingerprint_datastore-integrity-09c.json"
 DIGEST_09C = "6576b85d72e8acb547bca59f9fd0214c3e96ef45a3cbc41298a4dff85192e759"
 QSI = "QuadSourceIntegral"
@@ -148,7 +150,7 @@ class TestConfigFingerprint(_FullStores):
         self.assertIs(loaded, config.fingerprint.fingerprinter)
         self.assertIsInstance(loaded, DatastoreKitFingerprinter)
         self.assertEqual(loaded.fingerprint_format, FINGERPRINT_FORMAT)
-        self.assertEqual(FINGERPRINT_FORMAT, 6)
+        self.assertEqual(FINGERPRINT_FORMAT, 7)
         self.assertIs(loaded.factories, config.datastore.factories)
 
     def test_the_fingerprinter_takes_the_golden_fingerprint(self):
@@ -161,8 +163,8 @@ class TestConfigFingerprint(_FullStores):
         golden = json.loads(GOLDEN.read_text())
         self.assertEqual(without_taken(fp), without_taken(golden))
 
-    def test_the_new_golden_is_the_old_one_with_its_encoding(self):
-        golden = json.loads(GOLDEN.read_text())
+    def test_the_format_6_golden_is_the_09c_one_with_its_encoding(self):
+        golden = json.loads(GOLDEN_06.read_text())
         old = json.loads(GOLDEN_09C.read_text())
         self.assertIn("encoding_format", golden)
         self.assertNotIn("encoding_format", old)
@@ -171,6 +173,23 @@ class TestConfigFingerprint(_FullStores):
         )
         self.assertEqual(old["digest"], DIGEST_09C)
         self.assertEqual(golden["digest"], DIGEST_09C)
+
+    def test_format_7_moved_only_the_classes_keyed_on_tk_wkb(self):
+        """Handover prompt 22 changed TkWKBIntegration's spec; QuadSourceIntegral's key resolves
+        its Tq and Tr WKB rows to their own identities, so it moves with them. Nothing else.
+        """
+        golden = json.loads(GOLDEN.read_text())
+        old = json.loads(GOLDEN_06.read_text())
+        self.assertEqual(
+            (golden["fingerprint_format"], old["fingerprint_format"]), (7, 6)
+        )
+        moved = {
+            name
+            for name in golden["classes"]
+            if golden["classes"][name] != old["classes"].get(name)
+        }
+        self.assertEqual(moved, {"TkWKBIntegration", QSI})
+        self.assertEqual(set(golden["classes"]), set(old["classes"]))
 
 
 if __name__ == "__main__":

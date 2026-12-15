@@ -33,6 +33,7 @@ from typing import Dict, List
 
 import ray
 
+from ObjectFactories.TkWKBIntegration import exact_phase_key_row
 from StoreFixtures import real_store_fixtures as rsf
 
 ADDED_TK_WKB = 10
@@ -60,7 +61,7 @@ def added_rows(tk_parent=ADDED_TK_PARENT, gk_parent=ADDED_GK_PARENT) -> rsf.RowS
                 "wavenumber_exit_serial": 4,
                 "model_serial": 2,
                 "numeric_serial": tk_parent,
-                "rho_gauss_order": 10,
+                **exact_phase_key_row(),
                 "phase_solver_serial": 1,
                 "friction_solver_serial": 1,
                 "z_min_serial": 3,

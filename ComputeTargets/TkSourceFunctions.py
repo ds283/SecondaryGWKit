@@ -26,110 +26,92 @@ Three regions, as z descends:
     default `compute_quad_source` already substitutes at `QuadSource.py:116-121`);
   * the *numeric* region, where T and dT/dz are smooth and are supplied as splines in
     log(1+z) through the stored `TkNumericValue.T`, `.Tprime` samples;
-  * the *WKB* (Liouville-Green) region, where T = M(z) sin(theta(z)) and the consumer is given
-    the amplitude M, its logarithmic derivative d ln M/dz (closed form; see below), the phase
-    theta as a `PrimitivePhase`, and d(theta)/dz = omega_eff (closed form).
+  * the *WKB* region, where T = M(z) sin(theta(z)) and the consumer is given the amplitude M,
+    its logarithmic derivative d ln M/dz, the phase theta and d(theta)/dz = omega, all from the
+    exact phase (below).
 
-Amplitude
----------
+The exact phase (handover prompt 22)
+------------------------------------
 
-From `TkWKBIntegration.store()` (`TkWKBIntegration.py:491-503`), with `cos_coeff = 0`
-(set at `TkWKBIntegration.py:443`),
+Since handover prompt 22 `TkWKBIntegration` builds T on the exact non-oscillatory phase
+(`ComputeTargets/exact_phase.py`; docs/handover/PHASE-REPAIR-DESIGN.md §1.2), not on the
+Liouville-Green closed forms this class used to supply. Each stored value carries, besides the
+reduced phase:
 
-    M(z) = sin_coeff * sqrt(H_init / H(z)) * omega_eff(z)^(-1/2) * exp(F(z))
+  * `M` -- the amplitude B_j sqrt(H_a/H) omega^(-1/2) e^F(z_a, z) of its piece, with omega the
+    exact frequency;
+  * `dlnM_dz` -- d ln M/dz of the exact phase;
+  * `omega` -- the exact d(theta)/dz, sqrt(A) + phi'/(1+z) in the adapter's terms;
+  * `theta_residual` -- phi_j = c_j + delta_j - R_a + R, formed from small terms;
+  * `piece_index` -- the piece it belongs to.
 
-with H_init = H(z_init) (the `H_ratio` stored per value is exactly H_init/H),
-omega_eff^2 = `WKB_Tk.Tk_omegaEff_sq(model, k, z)` and F the Liouville-Green friction integral,
-which the background model tabulates once per cosmology as `model.functions.friction_F`. F is
-read from that table as
+**Pieces.** Piece 0 is matched to (T_init, T'_init) at z_init; the representation is re-matched
+at every point the cosmology declares below z_init, so (B_j, delta_j), and with them M and phi,
+jump there while T and T' are continuous. The row's `pieces` (`TkWKBPiece`) hold each piece's
+span and its end samples at u -+ 2 sigma of the point. This class splines phi, M and d ln M/dz in
+log(1+z) **once per piece**, each run to its points through its end samples, and holds the phase
+as a `PrimitivePhase` per piece: a `SegmentedPrimitivePhase` when the WKB region holds a declared
+point, the `PrimitivePhase` itself when it holds none. A read exactly at a declared point must say
+which side it wants (`side="hi"` or `"lo"`); `break_points` lists the points and `segment_for`
+hands a sub-interval that lies inside one piece that piece's representation, which is what
+`QuadSourceIntegral` integrates (each point is a partition edge).
 
-    F(z) = friction_F.delta(z_init, z),
-
-exact to ~1e-14 absolute (prompts/GkTk-remedial log 04) and **not splined**: every factor of M
-is now a closed form or a table lookup, so nothing in the amplitude or in its derivative
-differentiates a spline. The stored `friction` samples are still read, but only to cross-check
-the table at construction: they must agree to `FRICTION_CROSS_CHECK_RTOL` of the largest |F| on
-the sampled range, which they do bit-for-bit for a `TkWKBIntegration` written by prompt 07 of
-`prompts/GkTk-remedial`. A datastore written by the *retired* friction ODE disagrees by
-2.261e-07 absolute in F (log 04) and is refused with a message saying so.
-
-The friction integrand is dF/dz = (3/2)(1 + c_s^2)/(1+z) with c_s^2 = `wPerturbations(z)` --
-exactly the integrand of spec 01 R23. (It used to be the right-hand side of a per-object ODE in
-`TkWKBIntegration`, which prompt 07 retired; that right-hand side survives verbatim in
-`ComputeTargets/tests/test_background_cs_tau_friction.py`, where prompt 04's
-`TestFrictionODEComparison` measures what it cost.) With d ln H/dz = epsilon/(1+z),
-R23/R24 give the closed form used by `dlnM_dz`:
-
-    d ln M / dz = - epsilon(z) / (2(1+z))
-                  - (1/2) d ln omega_eff / dz
-                  + (3/2) (1 + c_s^2(z)) / (1+z)
-
-the three terms being d ln sqrt(H_init/H)/dz, the derivative of omega_eff^(-1/2), and dF/dz
-respectively.
+**Amplitude.** M and d ln M/dz are the per-piece splines of the stored samples: no closed form is
+evaluated. d ln M/dz is splined as (1+z) d ln M/dz, which is nearly constant in log(1+z), and read
+back divided by 1+z: d ln M/dz itself goes like e^-u, and a cubic spline of e^-u in u carries a
+relative error of h^4/384 at mid-interval (7.32e-10 on the constant-w stand-ins' h = ln10/100, zero
+at a node), which a c_2/x^2 fit read as c_2 ~ -6e-5 at w = 1/5 and 1/9 (handover prompt 22's Q5
+stop; the user's decision of 2026-12-15). omega is sqrt(A) + phi'(u)/(1+z): the leading frequency k c_s/H in closed form plus
+the derivative of the piece's phi spline (prompt 19's consumer_d), which equals the stored exact
+omega to phi's spline accuracy and has no x^-2 error
+([14-the-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]). The stored `friction` F(z_init, z) is still read, only to cross-check
+`model.functions.friction_F` at construction (`FRICTION_CROSS_CHECK_RTOL`; a store written by the
+retired friction ODE disagrees by 2.261e-07 absolute in F and is refused). A value without the
+exact phase's columns, from a store written before prompt 22, is refused by name: there is no
+fallback.
 
 Phase
 -----
 
-The phase convention is the code's: d(theta)/dz = +omega_eff integrated towards *smaller* z
-from theta(z_init) = 0, so theta is negative and *decreasing* as z falls -- equivalently
-theta is an increasing function of z (audit `TK-report.md` TK-8(a)).
+The phase convention is the code's: d(theta)/dz = +omega integrated towards *smaller* z from
+theta(z_init) = delta_0, so theta is an increasing function of z (audit `TK-report.md` TK-8(a)).
 
-The phase is a `ComputeTargets.primitive_phase.PrimitivePhase`, not a cubic spline of the
-stored theta samples. A cubic spline of theta itself carries h^4 x_T/384 (review section 5, section
-12.6): 3.5e-3 rad at k = 1e5/Mpc and ~10 rad at k = 3e8/Mpc on the production 100-per-decade
-grid, because the phase it interpolates grows like x_T and reaches 1.4e10. Instead
+The phase is a `ComputeTargets.primitive_phase.PrimitivePhase` (per piece), not a cubic spline of
+the stored theta samples, whose h^4 x_T/384 error reaches ~10 rad at k = 3e8/Mpc (review section 5,
+section 12.6). Instead
 
     theta(z) = + k * cs_tau.delta(z, z_init) + phi(z)
 
 with `cs_tau` the background model's sound-horizon table int c_s dz/H, evaluated through its
-double-double interval accessor, and phi the small remainder -- the phase residual
-rho_T ~ -0.09 rad (review section 12.2) plus the initial-data offset deltaTheta that
-`TkWKBIntegration.store()` folded into the stored samples. phi is O(0.1) rad and smooth, so a
-cubic spline of *it* is limited by h^4 |phi''''|/384 instead.
-
-**phi is the producer's stored residual** (`prompts/levin-phase-floor` prompt 06).
-`TkWKBIntegration` is anchored at the same `z_init` and stores `theta_residual = deltaTheta -
-rho_T.delta(z_init, z)`, formed from those two small terms, which is phi exactly. Until then phi
-was recovered as `div * 2pi + mod - k cs_tau.delta(z, z_init)`, the difference of two numbers of
-size k cs_tau, and so was quantised to ulp(theta) on top of the granularity the stored sample
-already had (`[02-consumer-phi-below-the-storage-granularity]`). A sample without the residual is
-refused; there is no fallback.
+double-double interval accessor, and phi the small remainder: on piece j, phi_j = c_j + delta_j -
+R_a + R, where c_j = k cs_tau.delta(z_init, z_j) reduced exactly against 2pi, delta_j the piece's
+matching phase, and R the exact phase's non-oscillatory part. phi is formed by the producer from
+those small terms, summed exactly and rounded once: never the difference of two numbers of size
+k cs_tau, which is quantised to ulp(theta) (`[02-consumer-phi-below-the-storage-granularity]`).
 
 `sign = +1` here, against -1 for the Green's function: `PrimitivePhase` measures the leading
 term from a fixed anchor, and the transfer function's anchor is `z_init` at the *top* of its
 WKB region (the Green's function's is the response redshift at the bottom), so
 theta = +k cs_tau.delta(z, z_init) = -k cs_tau.delta(z_init, z), which is what
-`TkWKBIntegration` stores. `increasing` is no longer a concept: there is no spline of theta to
-order, and the sign convention is explicit. It is checked at construction against the stored
-samples: the stored remainder must equal (k cs_tau.delta(z, z_init) + phi) mod 2pi at every
-sample, which with the wrong sign it does not (`_check_phase_sign`).
+`TkWKBIntegration` stores. It is checked at construction against the stored samples: the stored
+remainder must equal (k cs_tau.delta(z, z_init) + phi) mod 2pi at every sample, which with the
+wrong sign it does not (`_check_phase_sign`).
 
 `PrimitivePhase` computes the leading part of d(theta)/dz in closed form as
-`sign * k * rate(z)`, where `rate(z)` is whatever makes d/dz[leading.delta(z, anchor)] =
-rate(z). For the Green's function the leading primitive is tau and rate = 1/H, which is
-`PrimitivePhase`'s own default; for the sound horizon d(cs_tau)/dz = -c_s/H, so
-rate = c_s/H, and `_sound_horizon_rate` below builds exactly that callable, passed to
-`PrimitivePhase` as its `rate` argument. `omega()` returns the closed-form
-sqrt(Tk_omegaEff_sq), and now equals `phase.theta_deriv(z)` to the accuracy of phi's spline
-derivative rather than to that of a spline of theta.
+`sign * k * rate(z)`, where for the sound horizon d(cs_tau)/dz = -c_s/H, so rate = c_s/H;
+`_sound_horizon_rate` below builds exactly that callable.
 
 **The remainder is node-anchored** (`exact_remainder=True`, the default;
 `prompts/levin-phase-floor` prompt 05a, on the user's decision of 2026-10-26). `theta_mod_2pi`
-no longer reduces one double of size k cs_tau(z), which carried eps k cs_tau(z) of rounding that
-is not smooth in z, against the double `TWO_PI`, which added a smooth 0.18 eps |theta|. Instead it
 reduces the large constant k [cs_tau(n_init) - cs_tau(n) + p_init] exactly against 2pi itself,
 once per table node n, and forms only the small part -k p_z + phi in double, exactly as
-`GkSourcePolicyData._build_phase` does for the Green's function since prompt 05
-(`primitive_phase.py`'s module docstring, "Anchoring"). Unlike the Green's function's anchor,
-`z_init` is a root, not a table node, so its end partial p_init is non-zero in production.
-`raw_theta` and `theta_deriv` are unchanged. The constructor keyword exists for test fixtures
-whose `cs_tau` is a closed form with no table nodes: they pass `exact_remainder=False`.
-Production never passes it. What the remainder still carries is the rounding of the abscissa
-itself, z = expm1(log(1+z)), about eps z/(1+z) |d theta/d log(1+z)|, which for T is the same size
-as the floor removed wherever z >> 1 (prompt 05a section 0.1).
+`GkSourcePolicyData._build_phase` does for the Green's function (`primitive_phase.py`'s module
+docstring, "Anchoring"). `z_init` is a root, not a table node, so its end partial p_init is
+non-zero in production. The constructor keyword exists for test fixtures whose `cs_tau` is a
+closed form with no table nodes: they pass `exact_remainder=False`. Production never passes it.
 
-`sin_coeff` is exposed as well: `M` already includes it (so `M` may be negative, and no
-absolute value is taken anywhere), but a consumer that wants T's sign convention needs it.
+`sin_coeff` is exposed as well (piece 0's B): `M` already includes it, but a consumer that wants
+T's sign convention needs it.
 
 Duck-typed input protocol
 -------------------------
@@ -156,11 +138,14 @@ attributes only, so that tests and future callers can pass synthetic stand-ins:
 
   `Tk_WKB` (a `TkWKBIntegration`, or anything exposing):
       `.values`     -- list of samples, in any z order, each with `.z.z`, `.theta_div_2pi`,
-                       `.theta_mod_2pi`, `.theta_residual` (phi; prompts/levin-phase-floor
-                       prompt 06), `.friction`. `.friction` is no longer *used* to build
-                       the amplitude -- it is cross-checked against `friction_F` and then
-                       discarded -- but it is still required, because that cross-check is what
-                       detects a datastore built by the retired friction ODE
+                       `.theta_mod_2pi`, `.theta_residual` (phi), `.M`, `.dlnM_dz`, `.omega`,
+                       `.piece_index` (handover prompt 22) and `.friction`. `.friction` is not
+                       used to build the amplitude -- it is cross-checked against `friction_F`
+                       and then discarded -- but it is still required, because that cross-check
+                       is what detects a datastore built by the retired friction ODE
+      `.pieces`     -- the `TkWKBPiece`s: `.index`, `.t_top`, `.t_bottom` (log(1+z)) and the
+                       end samples `.top_end`, `.bottom_end` (dicts with `t`, `M`, `dlnM_dz`,
+                       `phi`, `omega`, or None)
       `.sin_coeff`, `.cos_coeff` -- floats; `cos_coeff` must vanish
       `.z_init`     -- float, the Liouville-Green initialisation point (the phase extremum)
 
@@ -209,19 +194,19 @@ there is recorded, in `handover_continuity`, as a comparison of stored samples (
 docs/lg-phase-and-handover-followup-2026-09.md section 1.4 check).
 """
 
-from math import log, exp, sqrt, sin, cos, fabs
+from math import cos, exp, expm1, fabs, inf, log, log1p, sin, sqrt
 from typing import List, Tuple
 
 from scipy.interpolate import make_interp_spline
 
 from ComputeTargets.BackgroundModel import BackgroundModel
-from ComputeTargets.WKB_Tk import Tk_omegaEff_sq, Tk_d_ln_omegaEff_dz
+from ComputeTargets.WKB_Tk import Tk_omegaEff_sq_leading
 from ComputeTargets.handover import (
     HANDOVER_OVERLAP_NODES,
     handover_switch_node,
     same_redshift,
 )
-from ComputeTargets.primitive_phase import PrimitivePhase
+from ComputeTargets.primitive_phase import PrimitivePhase, SegmentedPrimitivePhase
 from ComputeTargets.spline_wrappers import ZSplineWrapper
 from LiouvilleGreen.WKBtools import WKB_mod_2pi
 from LiouvilleGreen.constants import TWO_PI
@@ -261,6 +246,15 @@ def _one_plus_z(z: float, z_is_log: bool) -> Tuple[float, float]:
         return exp(z) - 1.0, z
 
     return z, log(1.0 + z)
+
+
+def _segment_dlnM_dz(seg: dict, raw_z: float, log_z: float, z_is_log: bool) -> float:
+    """
+    d ln M/dz from a segment's spline of (1+z) d ln M/dz (see `_build_WKB`): divided by 1+z
+    formed from z when z is in hand, or as exp(log(1+z)) when only log(1+z) is.
+    """
+    one_plus_z = exp(log_z) if z_is_log else 1.0 + raw_z
+    return float(seg["dlnM_dz_scaled"](log_z)) / one_plus_z
 
 
 def _sound_horizon_rate(functions):
@@ -516,46 +510,153 @@ class TkSourceFunctions:
 
         z_points = [v.z.z for v in data]
 
-        # F is no longer splined: it comes from the background table as
-        # friction_F.delta(z_init, z). The stored samples are read once, here, to confirm
-        # that the table and the datastore describe the same friction integral.
+        # The stored friction F(z_init, z) is no longer used to build the amplitude (the stored
+        # M carries e^F, per piece); it is still read once, here, to confirm that the table and
+        # the datastore describe the same friction integral.
         self._check_friction_samples(z_points, [v.friction for v in data])
 
-        # theta = +k cs_tau.delta(z, z_init) + phi, with phi the small residual splined in
-        # log(1+z). See the module docstring for why the growing part is not interpolated.
-        #
-        # phi is the residual the producer stored (prompts/levin-phase-floor prompt 06):
-        # TkWKBIntegration is anchored at this same z_init, with the opposite sign of
-        # cs_tau.delta, so its theta_residual = theta + k cs_tau.delta(z_init, z) =
-        # theta - TK_PHASE_SIGN k cs_tau.delta(z, z_init) is phi itself, formed from its two small
-        # terms (deltaTheta - rho_T.delta). It is no longer recovered as the difference of the
-        # rebuilt div * 2pi + mod and the leading term, two numbers of size k cs_tau, which was
-        # quantised to ulp(theta) ([02-consumer-phi-below-the-storage-granularity]). A value
-        # without it, from a store written before prompt 06, is refused: no fallback.
-        missing = [v.z.z for v in data if getattr(v, "theta_residual", None) is None]
-        if len(missing) > 0:
+        # Since handover prompt 22 the transfer function is built on the exact phase
+        # (docs/handover/PHASE-REPAIR-DESIGN.md §1.3): every value carries phi (theta_residual),
+        # the amplitude M, d ln M/dz, the exact omega and its piece. A value without them, from a
+        # store written before then, is refused: no fallback.
+        for name in ("theta_residual", "M", "dlnM_dz", "omega", "piece_index"):
+            missing = [v.z.z for v in data if getattr(v, name, None) is None]
+            if len(missing) > 0:
+                raise RuntimeError(
+                    f"TkSourceFunctions: {len(missing)} of {len(data)} Liouville-Green samples "
+                    f"carry no {name} (first at z={missing[0]:.8g}), for k={self._k_float:.8g} "
+                    f"with z_init={self._z_init:.10g}. The producer stores it since handover "
+                    f"prompt 22, and T is built from it; a store written before then is read at "
+                    f"the commit that wrote it."
+                )
+        pieces = getattr(Tk_WKB, "pieces", None)
+        if not pieces:
             raise RuntimeError(
-                f"TkSourceFunctions: {len(missing)} of {len(data)} Liouville-Green samples carry "
-                f"no theta_residual (first at z={missing[0]:.8g}), for k={self._k_float:.8g} with "
-                f"z_init={self._z_init:.10g}. The producer stores it since prompt 06 of "
-                f"prompts/levin-phase-floor and the phase is built from it alone; a store written "
-                f"before then is read at the commit that wrote it."
+                f"TkSourceFunctions: the Liouville-Green row carries no pieces, for "
+                f"k={self._k_float:.8g} with z_init={self._z_init:.10g}. The producer stores them "
+                f"since handover prompt 22; a store written before then is read at the commit "
+                f"that wrote it."
             )
+        pieces = sorted(pieces, key=lambda p: p.index)
+
         phi_points = [float(v.theta_residual) for v in data]
         self._check_phase_sign(z_points, data, phi_points)
 
-        self._phase = PrimitivePhase(
-            self._k_float,
-            self._cs_tau,
-            self._z_init,
-            z_points,
-            phi_points,
-            sign=TK_PHASE_SIGN,
-            model_functions=self._model.functions,
-            rate=_sound_horizon_rate(self._model.functions),
-            label="T_k WKB phase",
-            exact_remainder=self._exact_remainder,
+        # The segmented splines:
+        # [19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines].
+        # phi, M and d ln M/dz are splined in log(1+z) once per piece, split
+        # at every declared point inside the region, because the re-match makes delta_j (so phi)
+        # and B_j (so M) jump there; one spline across a point would be wrong by the jump, which
+        # is why this overrides TestBreakPointKnotsBuyWhatTheSamplesResolve's finding that one
+        # spline is better for a smooth phi (that test now shows both cases). Each piece's
+        # splines run to the point through its end samples at u -+ 2 sigma (Q4 kept them). phi
+        # is the producer's c_j + delta_j - R_a + R, formed from small terms: never the float
+        # difference of two numbers of size k x, which is quantised to an ulp of k x
+        # ([02-consumer-phi-below-the-storage-granularity]). d ln M/dz is splined as
+        # (1+z) d ln M/dz, nearly constant in u, and divided by 1+z on reading: a cubic spline of
+        # d ln M/dz ~ e^-u itself is wrong by h^4/384 relative at mid-interval, 7.32e-10 on the
+        # constant-w stand-ins (h = ln10/100), which Q5's c_2 fit read as -6.8e-5 at w = 1/5
+        # (handover prompt 22's Q5 stop; the user's decision, 2026-12-15). 1+z is the stored z's,
+        # or exp(t) where only t is in hand, never recovered from log(1+z) in a comparison.
+        u_lo, u_hi = log1p(self._WKB_min_z), log1p(self._WKB_max_z)
+        edges = [p.t_bottom for p in pieces[:-1] if u_lo < p.t_bottom < u_hi]
+        if len(edges) != len(set(edges)) or edges != sorted(edges, reverse=True):
+            raise RuntimeError(
+                f"TkSourceFunctions: the pieces' declared points {edges!r} are not distinct "
+                f"and descending, for k={self._k_float:.8g}"
+            )
+        self._edges = tuple(sorted(edges))
+
+        by_piece = {}
+        for v in data:
+            by_piece.setdefault(int(v.piece_index), []).append(v)
+
+        segments = []
+        bounds = []
+        cuts = [u_lo] + list(self._edges) + [u_hi]
+        for a, b in zip(cuts[:-1], cuts[1:]):
+            # the piece whose span (t_bottom, t_top] holds this interval
+            mid = 0.5 * (a + b)
+            piece = next((p for p in pieces if p.t_bottom < mid <= p.t_top), None)
+            if piece is None:
+                raise RuntimeError(
+                    f"TkSourceFunctions: no piece spans log(1+z) in [{a!r}, {b!r}], for "
+                    f"k={self._k_float:.8g}"
+                )
+            # dlnMs holds (1+z) d ln M/dz (above)
+            us, phis, Ms, dlnMs, zs = [], [], [], [], []
+            for v in by_piece.get(piece.index, []):
+                u = log1p(v.z.z)
+                if a <= u <= b:
+                    us.append(u)
+                    zs.append(v.z.z)
+                    phis.append(float(v.theta_residual))
+                    Ms.append(float(v.M))
+                    dlnMs.append((1.0 + float(v.z.z)) * float(v.dlnM_dz))
+            for end in (piece.top_end, piece.bottom_end):
+                if end is not None and a < end["t"] < b:
+                    # in log1p(z) of the end sample's own z, as PrimitivePhase places it
+                    t_end = float(end["t"])
+                    z_end = expm1(t_end)
+                    us.append(log1p(z_end))
+                    zs.append(z_end)
+                    phis.append(float(end["phi"]))
+                    Ms.append(float(end["M"]))
+                    dlnMs.append(exp(t_end) * float(end["dlnM_dz"]))
+            if len(us) < 2:
+                raise RuntimeError(
+                    f"TkSourceFunctions: piece {piece.index} holds {len(us)} sample(s) on "
+                    f"log(1+z) in [{a!r}, {b!r}], for k={self._k_float:.8g}; a spline needs two"
+                )
+            order = sorted(range(len(us)), key=lambda i: us[i])
+            us = [us[i] for i in order]
+            # cubic where the piece has the samples for it, as p4_consumers.split_splines
+            degree = min(3, len(us) - 1)
+            segments.append(
+                {
+                    "piece": piece,
+                    "phase": PrimitivePhase(
+                        self._k_float,
+                        self._cs_tau,
+                        self._z_init,
+                        [zs[i] for i in order],
+                        [phis[i] for i in order],
+                        sign=TK_PHASE_SIGN,
+                        model_functions=self._model.functions,
+                        rate=_sound_horizon_rate(self._model.functions),
+                        label=f"T_k WKB phase, piece {piece.index}",
+                        spline_order=degree,
+                        exact_remainder=self._exact_remainder,
+                    ),
+                    "M": make_interp_spline(us, [Ms[i] for i in order], k=degree),
+                    "dlnM_dz_scaled": make_interp_spline(
+                        us, [dlnMs[i] for i in order], k=degree
+                    ),
+                    "bounds": (a, b),
+                }
+            )
+            bounds.append((a, b))
+        used = sum(
+            1
+            for seg in segments
+            for v in by_piece.get(seg["piece"].index, [])
+            if seg["bounds"][0] <= log1p(v.z.z) <= seg["bounds"][1]
         )
+        if used != len(data):
+            raise RuntimeError(
+                f"TkSourceFunctions: {len(data) - used} of {len(data)} Liouville-Green samples "
+                f"lie outside their own piece's span, for k={self._k_float:.8g}"
+            )
+        self._segments = segments
+        self._bounds = tuple(bounds)
+
+        if len(segments) == 1:
+            # one piece in the region: the phase is the PrimitivePhase itself
+            self._phase = segments[0]["phase"]
+        else:
+            self._phase = SegmentedPrimitivePhase(
+                [s["phase"] for s in segments], bounds, label="T_k WKB phase"
+            )
 
         self._H_init = self._model.functions.Hubble(self._z_init)
 
@@ -786,68 +887,151 @@ class TkSourceFunctions:
     # ------------------------------------------------------------------------------------
     # WKB region
 
+    @property
+    def break_points(self) -> Tuple[float, ...]:
+        """
+        The declared points inside the WKB region at which the representation was re-matched, in
+        log(1+z), ascending: the inner edges of the segmented splines. ``QuadSourceIntegral``
+        makes each a partition edge.
+        """
+        return self._edges
+
+    def _segment(self, log_z: float, side) -> dict:
+        """The segment a read at log(1+z) belongs to: inside one interval, that one; exactly at a
+        declared point, the side asked for, and refused without one."""
+        if len(self._segments) == 1:
+            return self._segments[0]
+        return self._segments[self._phase.index(log_z, x_is_log=True, side=side)]
+
+    def segment_for(self, log_z_max: float, log_z_min: float):
+        """
+        The representation on a sub-interval [log_z_min, log_z_max] that lies inside one segment:
+        this object if there is only one, else a view of the segment whose reads at the
+        sub-interval's own ends are the one-sided limits from inside it. A sub-interval holding a
+        declared point is refused: ``QuadSourceIntegral.build_partition`` makes every point an
+        edge.
+        """
+        if len(self._segments) == 1:
+            return self
+        lo, hi = min(log_z_min, log_z_max), max(log_z_min, log_z_max)
+        # the inner edges are the declared points, compared exactly (build_partition makes the
+        # same floats its edges); the outer ends are the WKB region's, which build_partition's
+        # coverage check holds the sub-interval to, in its own tolerance
+        inner = list(self._edges)
+        for i, (a, b) in enumerate(zip([-inf] + inner, inner + [inf])):
+            if a <= lo and hi <= b:
+                return TkSourceSegment(self, i)
+        raise RuntimeError(
+            f"TkSourceFunctions: the sub-interval log(1+z) in [{lo!r}, {hi!r}] holds a declared "
+            f"point of T (segments {self._bounds!r}), for k={self._k_float:.8g}; every declared "
+            f"point inside T's oscillatory range must be a partition edge"
+        )
+
     def friction(self, z: float, z_is_log: bool = False) -> float:
         """
         The Liouville-Green friction integral F(z) = friction_F.delta(z_init, z), read
         from the background model's table. No spline: this is exact to the table's own ~1e-14
-        absolute, and it is negative below z_init (`dF/dz > 0`).
+        absolute, and it is negative below z_init (`dF/dz > 0`). M no longer uses it: each piece's
+        stored M carries its own e^{F(z_a, z)}.
         """
         raw_z, log_z = _one_plus_z(z, z_is_log)
         self._check_WKB(raw_z, "the T_k friction function")
         return self._friction_F.delta(self._z_init, raw_z)
 
-    def M(self, z: float, z_is_log: bool = False) -> float:
+    def M(self, z: float, z_is_log: bool = False, side=None) -> float:
         """
-        Liouville-Green amplitude, WKB region only:
-        M = sin_coeff sqrt(H_init/H) omega_eff^(-1/2) exp(F). Carries the sign of sin_coeff.
-        """
-        raw_z, log_z = _one_plus_z(z, z_is_log)
-        self._check_WKB(raw_z, "the T_k LG amplitude")
-
-        H = self._model.functions.Hubble(raw_z)
-        omega = sqrt(Tk_omegaEff_sq(self._model, self._k_float, raw_z))
-
-        return (
-            self._sin_coeff
-            * sqrt(self._H_init / H / omega)
-            * exp(self._friction_F.delta(self._z_init, raw_z))
-        )
-
-    def dlnM_dz(self, z: float, z_is_log: bool = False) -> float:
-        """
-        d ln M/dz in closed form (spec 01 R23/R24; see the module docstring). No spline is
-        differentiated.
+        The amplitude M = B_j sqrt(H_a/H) omega^(-1/2) e^{F(z_a, z)} on piece j, splined in
+        log(1+z) from the stored samples and the piece's end samples (design §1.3). At a declared
+        point, ``side`` says which piece.
         """
         raw_z, log_z = _one_plus_z(z, z_is_log)
-        self._check_WKB(raw_z, "the T_k LG amplitude derivative")
+        self._check_WKB(raw_z, "the T_k amplitude")
+        return float(self._segment(log_z, side)["M"](log_z))
 
-        one_plus_z = 1.0 + raw_z
-        eps = self._model.functions.epsilon(raw_z)
-        cs2 = self._model.functions.wPerturbations(raw_z)
-        d_ln_omega_dz = Tk_d_ln_omegaEff_dz(self._model, self._k_float, raw_z)
+    def dlnM_dz(self, z: float, z_is_log: bool = False, side=None) -> float:
+        """d ln M/dz from the exact phase's stored readings, per piece: (1+z) d ln M/dz splined in
+        log(1+z), divided by 1+z (`_build_WKB`)."""
+        raw_z, log_z = _one_plus_z(z, z_is_log)
+        self._check_WKB(raw_z, "the T_k amplitude derivative")
+        return _segment_dlnM_dz(self._segment(log_z, side), raw_z, log_z, z_is_log)
 
-        return (
-            -eps / (2.0 * one_plus_z)
-            - d_ln_omega_dz / 2.0
-            + (3.0 / 2.0) * (1.0 + cs2) / one_plus_z
-        )
-
-    def omega(self, z: float, z_is_log: bool = False) -> float:
+    def omega(self, z: float, z_is_log: bool = False, side=None) -> float:
         """
-        d(theta)/dz = omega_eff, in closed form (not the spline derivative of the phase).
+        d(theta)/dz = sqrt(A) + phi'(z): the leading frequency k c_s/H in closed form plus the
+        derivative of the piece's phi spline (design §1.3; prompt 19's consumer_d). The
+        Liouville-Green closed form it replaces carried the x^-2 error of
+        [14-the-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation].
         """
         raw_z, log_z = _one_plus_z(z, z_is_log)
-        self._check_WKB(raw_z, "the T_k LG frequency")
+        self._check_WKB(raw_z, "the T_k frequency")
+        phase = self._segment(log_z, side)["phase"]
+        return sqrt(
+            Tk_omegaEff_sq_leading(self._model, self._k_float, raw_z)
+        ) + phase.phi_deriv(log_z, x_is_log=True) / (1.0 + raw_z)
 
-        return sqrt(Tk_omegaEff_sq(self._model, self._k_float, raw_z))
-
-    def T_WKB(self, z: float, z_is_log: bool = False) -> float:
+    def T_WKB(self, z: float, z_is_log: bool = False, side=None) -> float:
         """
         Convenience: M(z) sin(theta(z) mod 2pi), for tests and diagnostics.
         """
         raw_z, log_z = _one_plus_z(z, z_is_log)
         self._check_WKB(raw_z, "T_k^WKB")
-
-        return self.M(log_z, z_is_log=True) * sin(
-            self._phase.theta_mod_2pi(log_z, x_is_log=True)
+        seg = self._segment(log_z, side)
+        return float(seg["M"](log_z)) * sin(
+            seg["phase"].theta_mod_2pi(log_z, x_is_log=True)
         )
+
+    def dT_WKB_dz(self, z: float, z_is_log: bool = False, side=None) -> float:
+        """Convenience: M (d ln M/dz sin theta + omega cos theta), for tests and diagnostics."""
+        raw_z, log_z = _one_plus_z(z, z_is_log)
+        self._check_WKB(raw_z, "dT_k^WKB/dz")
+        seg = self._segment(log_z, side)
+        theta = seg["phase"].theta_mod_2pi(log_z, x_is_log=True)
+        return float(seg["M"](log_z)) * (
+            _segment_dlnM_dz(seg, raw_z, log_z, z_is_log) * sin(theta)
+            + self.omega(log_z, z_is_log=True, side=side) * cos(theta)
+        )
+
+
+class TkSourceSegment:
+    """
+    One segment of a ``TkSourceFunctions``, as ``QuadSourceIntegral`` hands it to a sub-interval
+    that lies inside it (``TkSourceFunctions.segment_for``): the WKB accessors read that segment
+    only, so a read at the sub-interval's end -- a declared point -- is the one-sided limit from
+    inside, and ``phase`` is the segment's own ``PrimitivePhase``. Everything else is the parent's.
+    """
+
+    def __init__(self, parent: TkSourceFunctions, index: int):
+        self._parent = parent
+        self._index = index
+        self._seg = parent._segments[index]
+        self._side = None
+        self.phase = self._seg["phase"]
+
+    @property
+    def bounds(self) -> Tuple[float, float]:
+        return self._parent._bounds[self._index]
+
+    def _read(self, z, z_is_log, label):
+        raw_z, log_z = _one_plus_z(z, z_is_log)
+        self._parent._check_WKB(raw_z, label)
+        return raw_z, log_z
+
+    def M(self, z: float, z_is_log: bool = False) -> float:
+        raw_z, log_z = self._read(z, z_is_log, "the T_k amplitude")
+        return float(self._seg["M"](log_z))
+
+    def dlnM_dz(self, z: float, z_is_log: bool = False) -> float:
+        raw_z, log_z = self._read(z, z_is_log, "the T_k amplitude derivative")
+        return _segment_dlnM_dz(self._seg, raw_z, log_z, z_is_log)
+
+    def omega(self, z: float, z_is_log: bool = False) -> float:
+        raw_z, log_z = self._read(z, z_is_log, "the T_k frequency")
+        p = self._parent
+        return sqrt(
+            Tk_omegaEff_sq_leading(p._model, p._k_float, raw_z)
+        ) + self.phase.phi_deriv(log_z, x_is_log=True) / (1.0 + raw_z)
+
+    def __getattr__(self, name):
+        # T, dT_dz, friction, crossover_z, z_init, the regions, handover_continuity, _friction_F:
+        # the parent's (only called for attributes this view does not define)
+        return getattr(self._parent, name)

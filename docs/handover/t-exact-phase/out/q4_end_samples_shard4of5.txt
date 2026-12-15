@@ -1,0 +1,47 @@
+# q4_end_samples_shard4of5.txt
+# script docs/handover/t-exact-phase/scripts/q4_end_samples.py sha256 3b1e987eb6d3a4f9c98dd826c7c712eeeee4502bd985a9a140d61480c33003ef
+# te_common.py sha256 8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1
+# state/rules.md sha256 d187056e6aaa555314822332b24bbae9352d7b46b2e3aac71555c5c142997d2a
+# git HEAD 261f53eb055f7de9eb634d23b166d534bc975eaf (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# ComputeTargets/TkWKBIntegration.py sha256 db7a219c20805bc512e7c67538d267320c856f00740c8aeb838d67612b0cb711
+# ComputeTargets/TkSourceFunctions.py sha256 7060cee1b673d5ee90499f3174f99ab017244e9595798bd8d16a7b0b1dff507f
+# ComputeTargets/primitive_phase.py sha256 feeb87127eb6c6861a54fe6f05df3876fd47be18cef6c69e0293e2bc28ba4a6c
+# Quadrature/integrators/WKB_phase_function.py sha256 a3008a0fa9966e1b164f90b08fa6fad7e2e78f74e9a6a11255ccb5bc8be61333
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 fdf72a5e7a9c6ab946dca38321383940a708016a528dd8b58d8f7c864f12963a
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+LambdaCDM k=1.9224e+05 (index 4): 77 band intervals, 0 side samples; worst T side 1.126e-07 pair 1.126e-07; dT/dz side 5.182e-08 pair 5.182e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.7 s
+LambdaCDM k=4.3517e+05 (index 9): 77 band intervals, 0 side samples; worst T side 1.155e-07 pair 1.155e-07; dT/dz side 3.087e-08 pair 3.087e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.8 s
+LambdaCDM k=9.8506e+05 (index 14): 85 band intervals, 0 side samples; worst T side 1.135e-07 pair 1.135e-07; dT/dz side 4.974e-08 pair 4.974e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.9 s
+LambdaCDM k=2.2298e+06 (index 19): 105 band intervals, 0 side samples; worst T side 1.139e-07 pair 1.139e-07; dT/dz side 2.818e-08 pair 2.818e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.9 s
+LambdaCDM k=5.0475e+06 (index 24): 114 band intervals, 0 side samples; worst T side 1.146e-07 pair 1.146e-07; dT/dz side 4.788e-08 pair 4.788e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 1.1 s
+LambdaCDM k=1.1426e+07 (index 29): 98 band intervals, 0 side samples; worst T side 1.160e-07 pair 1.160e-07; dT/dz side 2.713e-08 pair 2.713e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.9 s
+LambdaCDM k=2.5864e+07 (index 34): 83 band intervals, 0 side samples; worst T side 1.140e-07 pair 1.140e-07; dT/dz side 4.521e-08 pair 4.521e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.7 s
+LambdaCDM k=5.8547e+07 (index 39): 77 band intervals, 0 side samples; worst T side 1.155e-07 pair 1.155e-07; dT/dz side 2.667e-08 pair 2.667e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.8 s
+LambdaCDM k=1.3253e+08 (index 44): 77 band intervals, 0 side samples; worst T side 1.139e-07 pair 1.139e-07; dT/dz side 4.268e-08 pair 4.268e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.8 s
+LambdaCDM k=3.0000e+08 (index 49): 77 band intervals, 0 side samples; worst T side 1.164e-07 pair 1.164e-07; dT/dz side 2.539e-08 pair 2.539e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.9 s
+QCD k=1.9224e+05 (index 4): 78 band intervals, 0 side samples; worst T side 1.264e-07 pair 1.264e-07; dT/dz side 4.085e-08 pair 4.085e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 4.2 s
+QCD k=4.3517e+05 (index 9): 87 band intervals, 0 side samples; worst T side 1.403e-08 pair 1.403e-08; dT/dz side 1.771e-08 pair 1.771e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 5.3 s
+QCD k=9.8506e+05 (index 14): 129 band intervals, 2 side samples; worst T side 1.156e-08 pair 1.156e-08; dT/dz side 1.403e-08 pair 1.403e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 6.4 s
+QCD k=2.2298e+06 (index 19): 157 band intervals, 2 side samples; worst T side 1.019e-07 pair 1.019e-07; dT/dz side 4.568e-08 pair 4.568e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 9.5 s
+QCD k=5.0475e+06 (index 24): 178 band intervals, 2 side samples; worst T side 1.084e-07 pair 1.084e-07; dT/dz side 6.282e-08 pair 6.281e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 8.3 s
+QCD k=1.1426e+07 (index 29): 117 band intervals, 0 side samples; worst T side 5.117e-08 pair 5.117e-08; dT/dz side 2.052e-08 pair 2.052e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 5.5 s
+QCD k=2.5864e+07 (index 34): 121 band intervals, 0 side samples; worst T side 1.172e-07 pair 1.172e-07; dT/dz side 4.818e-08 pair 4.818e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 5.3 s
+QCD k=5.8547e+07 (index 39): 143 band intervals, 2 side samples; worst T side 1.573e-07 pair 9.727e-07; dT/dz side 6.843e-07 pair 8.459e-06; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 6.8 s
+QCD k=1.3253e+08 (index 44): 130 band intervals, 2 side samples; worst T side 2.818e-06 pair 1.924e-05; dT/dz side 1.207e-05 pair 1.752e-04; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 8.9 s
+QCD k=3.0000e+08 (index 49): 144 band intervals, 2 side samples; worst T side 1.457e-04 pair 1.723e-04; dT/dz side 2.394e-04 pair 2.394e-04; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 16.6 s
+wall time 94.6 s

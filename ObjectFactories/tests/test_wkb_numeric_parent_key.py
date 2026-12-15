@@ -76,8 +76,11 @@ from ObjectFactories.TkNumericIntegration import (
     sqla_TkNumericIntegration_factory,
 )
 from ObjectFactories.TkWKBIntegration import (
+    exact_phase_key_row,
     sqla_TkWKBIntegration_factory,
 )
+from ComputeTargets.TkWKBIntegration import TkWKBPiece
+from ComputeTargets.exact_phase import exact_phase_settings
 from datastorekit.SQL.schema import build_schema, drop_order
 from datastorekit.store_inventory import Parent, ShardContext, read_records
 from MetadataConcepts import tolerance
@@ -299,18 +302,23 @@ def _computed(obj, value_cls):
     """Fill in what compute() and the target's store() would have, so that the factory's store()
     can write the object: the phase fields, the solvers, one value per response redshift.
     """
-    obj._rho_gauss_order = phase_residual.RHO_GAUSS_ORDER
     obj._sin_coeff = 1.0
     obj._cos_coeff = 0.0
     obj._init_efolds_subh = 1.0
     obj._has_WKB_violation = False
     if value_cls is TkWKBValue:
+        # the exact phase's settings and one piece (handover prompt 22)
+        obj._exact_phase_settings = exact_phase_settings()
+        obj._pieces = [
+            TkWKBPiece(None, 0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0)
+        ]
         obj._phase_solver = SOLVER
         obj._friction_solver = SOLVER
         obj._values = [
             TkWKBValue(None, z, 1.0, 0.5, 3, -0.25, T_WKB=0.1) for z in Z_RESPONSES
         ]
     else:
+        obj._rho_gauss_order = phase_residual.RHO_GAUSS_ORDER
         obj._solver = SOLVER
         obj._values = [
             GkWKBValue(None, z, 1.0, 0.5, 3, omega_WKB_sq=2.0, WKB_criterion=0.1)
@@ -876,7 +884,7 @@ class TestDropOrder(unittest.TestCase):
             wavenumber_exit_serial=K_EXIT.store_id,
             model_serial=MODEL.store_id,
             numeric_serial=1,
-            rho_gauss_order=phase_residual.RHO_GAUSS_ORDER,
+            **exact_phase_key_row(),
             phase_solver_serial=1,
             friction_solver_serial=1,
             z_min_serial=3,

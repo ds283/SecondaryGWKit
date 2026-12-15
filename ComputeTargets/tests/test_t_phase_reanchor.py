@@ -95,6 +95,7 @@ from ComputeTargets.tests.test_tk_source_functions import (
     FakeTkNumeric,
     FakeTkWKB,
     FakeWKBValue,
+    LG_amplitude,
     Fixture,
     PRODUCTION_SAMPLES_PER_LOG10Z,
     log_grid,
@@ -261,16 +262,23 @@ class _LCDMTk:
             phi = float(_phi_true(log1p(z)))
             theta = k * cls.cs_tau.delta(z, z_init) + phi
             div, mod = WKB_mod_2pi(theta)
+            friction = functions.friction_F.delta(z_init, z)
+            # the amplitude columns the consumer splines since handover prompt 22; this module
+            # tests the phase, so the Liouville-Green amplitude serves
+            M, dlnM_dz, omega = LG_amplitude(cls.model, k, z_init, z, 0.37, friction)
             values.append(
                 FakeWKBValue(
                     z,
                     div,
                     mod,
-                    functions.friction_F.delta(z_init, z),
+                    friction,
                     H_init / _Hubble(z),
                     Tk_omegaEff_sq(cls.model, k, z),
                     # the residual from its small term, phi itself (prompt 06 §2)
                     theta_residual=phi,
+                    M=M,
+                    dlnM_dz=dlnM_dz,
+                    omega=omega,
                 )
             )
         return numeric, FakeTkWKB(values, 0.37, z_init)

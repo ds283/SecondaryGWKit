@@ -1,0 +1,62 @@
+# q4_summary.txt
+# script docs/handover/t-exact-phase/scripts/q4_summary.py sha256 ff262847508f6930aacf5e4dcdf92ff38b1621e09e564fdb77537fadf6fc4d69
+# te_common.py sha256 8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1
+# state/rules.md sha256 d187056e6aaa555314822332b24bbae9352d7b46b2e3aac71555c5c142997d2a
+# git HEAD 261f53eb055f7de9eb634d23b166d534bc975eaf (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# ComputeTargets/TkWKBIntegration.py sha256 db7a219c20805bc512e7c67538d267320c856f00740c8aeb838d67612b0cb711
+# ComputeTargets/TkSourceFunctions.py sha256 7060cee1b673d5ee90499f3174f99ab017244e9595798bd8d16a7b0b1dff507f
+# ComputeTargets/primitive_phase.py sha256 feeb87127eb6c6861a54fe6f05df3876fd47be18cef6c69e0293e2bc28ba4a6c
+# Quadrature/integrators/WKB_phase_function.py sha256 a3008a0fa9966e1b164f90b08fa6fad7e2e78f74e9a6a11255ccb5bc8be61333
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 fdf72a5e7a9c6ab946dca38321383940a708016a528dd8b58d8f7c864f12963a
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+inputs: 5 shard files, 100 cells
+  q4_end_samples_shard0of5.json: sha256 403221859ac816c62c201dae334e73561b621b2602863ee91ffd5a2df57d3065 (script 3b1e987eb6d3a4f9c98dd826c7c712eeeee4502bd985a9a140d61480c33003ef)
+  q4_end_samples_shard1of5.json: sha256 31060c1fa8cb541b431ac2dbcfdb6c9af06a4d37c8f2351e6e351f872d02c0ba (script 3b1e987eb6d3a4f9c98dd826c7c712eeeee4502bd985a9a140d61480c33003ef)
+  q4_end_samples_shard2of5.json: sha256 e343e82e697cbfb7c84681abcb607b7f9469241da87e343343d7087742431ecb (script 3b1e987eb6d3a4f9c98dd826c7c712eeeee4502bd985a9a140d61480c33003ef)
+  q4_end_samples_shard3of5.json: sha256 76e73559f81d5d23840c3995e58798323ee4c6b64db8f62a0b1e79237cbd8ef9 (script 3b1e987eb6d3a4f9c98dd826c7c712eeeee4502bd985a9a140d61480c33003ef)
+  q4_end_samples_shard4of5.json: sha256 28f5ea55fee81784755efa506b85e8a399dccb8fd4de84e4550677273deedf83 (script 3b1e987eb6d3a4f9c98dd826c7c712eeeee4502bd985a9a140d61480c33003ef)
+control: 'side' worst T equal to Part 4's shard (float after JSON) in 100 of 100 cells; dT equal in 0, now/Part 4 in 0.9479..1.0710
+LambdaCDM T: worst side 1.169e-07, worst pair 1.169e-07; pair no larger at 3 s.f.: True
+LambdaCDM dT/dz: worst side 5.936e-08, worst pair 5.936e-08; pair no larger at 3 s.f.: True
+LambdaCDM: 'pair' leaves points with no piece in 0 of 50 cells (0 points): 
+LambdaCDM: cells with side samples: 0 of 50; cells where the two arrangements differ at all: 0
+QCD T: worst side 1.457e-04, worst pair inf; pair no larger at 3 s.f.: False
+QCD dT/dz: worst side 2.394e-04, worst pair inf; pair no larger at 3 s.f.: False
+QCD: 'pair' leaves points with no piece in 1 of 50 cells (3 points): k index 37 (3)
+QCD: cells with side samples: 27 of 50; cells where the two arrangements differ at all: 21
+VERDICT (rules.md §1): the side samples are kept; the piece table carries the end samples
+the ten cells that differ most (pair / side, the larger of T and dT/dz):
+  QCD k=4.2226e+07 (index 37): ratio inf; T side 1.843e-05 pair inf; dT/dz side 4.488e-06 pair inf; pair's worst T interval z in [8.636136e+11, 8.695147e+11] (holding one), 3 unrepresented points there
+  QCD k=8.1176e+07 (index 41): ratio 22.1; T side 5.176e-07 pair 4.289e-06; dT/dz side 2.597e-06 pair 5.727e-05; pair's worst dT interval z in [8.636136e+11, 8.695147e+11] (holding one), 0 unrepresented points there
+  QCD k=9.5585e+07 (index 42): ratio 16; T side 7.787e-07 pair 4.832e-06; dT/dz side 4.046e-06 pair 6.480e-05; pair's worst dT interval z in [8.636136e+11, 8.695147e+11] (holding one), 0 unrepresented points there
+  QCD k=4.9721e+07 (index 38): ratio 15.8; T side 1.791e-07 pair 7.189e-07; dT/dz side 5.136e-07 pair 8.102e-06; pair's worst dT interval z in [8.636136e+11, 8.695147e+11] (holding one), 0 unrepresented points there
+  QCD k=1.5605e+08 (index 45): ratio 14.6; T side 7.717e-06 pair 3.944e-05; dT/dz side 1.831e-05 pair 2.666e-04; pair's worst dT interval z in [8.636136e+11, 8.695147e+11] (holding one), 0 unrepresented points there
+  QCD k=1.3253e+08 (index 44): ratio 14.5; T side 2.818e-06 pair 1.924e-05; dT/dz side 1.207e-05 pair 1.752e-04; pair's worst dT interval z in [8.636136e+11, 8.695147e+11] (holding one), 0 unrepresented points there
+  QCD k=5.8547e+07 (index 39): ratio 12.4; T side 1.573e-07 pair 9.727e-07; dT/dz side 6.843e-07 pair 8.459e-06; pair's worst dT interval z in [8.636136e+11, 8.695147e+11] (holding one), 0 unrepresented points there
+  QCD k=1.1255e+08 (index 43): ratio 10.7; T side 1.837e-06 pair 9.386e-06; dT/dz side 9.030e-06 pair 9.652e-05; pair's worst dT interval z in [8.636136e+11, 8.695147e+11] (holding one), 0 unrepresented points there
+  QCD k=1.8375e+08 (index 46): ratio 8.45; T side 1.602e-05 pair 3.611e-05; dT/dz side 4.043e-05 pair 3.416e-04; pair's worst dT interval z in [8.636136e+11, 8.695147e+11] (holding one), 0 unrepresented points there
+  QCD k=2.1637e+08 (index 47): ratio 7.78; T side 2.850e-05 pair 8.779e-05; dT/dz side 6.636e-05 pair 5.162e-04; pair's worst dT interval z in [8.636136e+11, 8.695147e+11] (holding one), 0 unrepresented points there
+p5_readings.py's discontinuities (from prompt 19's Part 1 census): [864478111000.0]
+by location (declared discontinuities), LambdaCDM T: above a discontinuity: 4331 intervals, side 1.169e-07 pair 1.169e-07; holding one: 10 intervals, side 1.279e-08 pair 1.279e-08; below every one: 0 intervals
+by location (declared discontinuities), LambdaCDM dT: above a discontinuity: 4331 intervals, side 5.936e-08 pair 5.936e-08; holding one: 10 intervals, side 1.173e-08 pair 1.173e-08; below every one: 0 intervals
+by location (declared discontinuities), QCD T: above a discontinuity: 6166 intervals, side 1.457e-04 pair 1.457e-04; holding one: 13 intervals, side 1.843e-05 pair inf; below every one: 0 intervals
+by location (declared discontinuities), QCD dT: above a discontinuity: 6166 intervals, side 2.394e-04 pair 2.394e-04; holding one: 13 intervals, side 8.203e-05 pair inf; below every one: 0 intervals
+by location (p5_readings.py's set), LambdaCDM T: above a discontinuity: 452 intervals, side 1.164e-07 pair 1.164e-07; holding one: 10 intervals, side 1.279e-08 pair 1.279e-08; below every one: 3879 intervals, side 1.169e-07 pair 1.169e-07
+by location (p5_readings.py's set), LambdaCDM dT: above a discontinuity: 452 intervals, side 5.687e-08 pair 5.687e-08; holding one: 10 intervals, side 1.173e-08 pair 1.173e-08; below every one: 3879 intervals, side 5.936e-08 pair 5.936e-08
+by location (p5_readings.py's set), QCD T: above a discontinuity: 994 intervals, side 1.457e-04 pair 1.457e-04; holding one: 13 intervals, side 1.843e-05 pair inf; below every one: 5172 intervals, side 1.479e-07 pair 1.479e-07
+by location (p5_readings.py's set), QCD dT: above a discontinuity: 994 intervals, side 2.394e-04 pair 2.394e-04; holding one: 13 intervals, side 8.203e-05 pair inf; below every one: 5172 intervals, side 9.954e-08 pair 1.882e-07

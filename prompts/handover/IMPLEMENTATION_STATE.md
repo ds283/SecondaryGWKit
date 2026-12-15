@@ -307,6 +307,23 @@ the adapter yet; prompt 22, $T$ end to end, is written after the user has seen t
 **Prompt 22, the transfer function on the exact phase, is written** (2026-12-15), after the user saw
 prompt 21's result.
 
+**Prompt 22 landed on 2026-12-15**, on the laptop in a worktree of its own, Ray-free; its review
+passed nine of nine. Production's $T$ is on the exact phase end to end: `TkWKBIntegration` calls
+`cached_exact_phase`, matches at $z_{\rm init}$ with the exact $\omega$ and re-matches at every
+declared point below it, with $\varphi$ formed exactly from small terms; a `TkWKBPiece` child table
+and the adapter's settings in the key (`FINGERPRINT_FORMAT` 7); `TkSourceFunctions` on a segmented
+`PrimitivePhase`; declared points as partition edges for $T$. It reproduces prompt 19's Part 4 on all
+100 cells, stored rows within $7.6\times10^{-13}$ of the envelope and the consumer within
+$9.2\times10^{-13}$, against bars of $10^{-9}$; $G$ is bit-identical. It stopped twice, and the user
+decided both: Q5's control failed at $w = 1/5$ and $1/9$ on the consumer's $h^4/384$ spline error in
+$d\ln M/dz$, so the consumer splines $(1+z)\,d\ln M/dz$; Q2 then failed against prompt 19's
+`consumer_d`, which was changed to match. `[14-the-lg-frequency-…]` is **closed** (§4);
+`[19-the-ripple-…]` is inert; `[16-…]`, `[18-the-representations-…]`, `[19-levins-work-…]` and
+`[21-the-fixed-stop-set-…]` are **narrowed**; four issues are **opened**, so §3 holds **thirty**.
+A $T$ object costs about twice today's; the sparse stop set would cost 7–10× more again. No rehearsal
+pair: design §4 gives it to prompt 24. Record: [`T-ON-THE-EXACT-PHASE.md`](../../docs/handover/T-ON-THE-EXACT-PHASE.md). Prompt 23,
+$G$ end to end, is written after the user has seen the result.
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -340,7 +357,7 @@ prompt 21's result.
 | 19 | [The hybrid at the break points](19-the-hybrid-at-the-break-points.md) | **19** — not a workstream item; after 18, on the user's request: at a declared QCD break point in $K$'s band, three treatments against production's numerical $T$ and $G$ — carry $\alpha$ continuously and re-match (R1), re-select by $K_c$ and re-match (R2), hand over below it (R3) — R1's ripple as Levin sees it, and option (d) whole on both backgrounds with re-matching at every declared point; break points from the cosmology's declaration only, never literals; laptop, worktree, Ray-free, no production change ([`orchestrator/prompt-19.md`](orchestrator/prompt-19.md)) | Opus | ✍️ 2026-12-14 | ✅ 2026-12-15: reviewed on the laptop, 9/9; C1, C2 and C3, one re-match by hand (production's formula), the Part 1 cell and two Part 3 cells re-run, and one Part 4 off-node error at two $k$ recomputed by the orchestrator | *"Record handover prompt 19, the hybrid at the break points"* | [`logs/19-…`](logs/19-the-hybrid-at-the-break-points.md) |
 | 20 | [The `Collocation` package](20-the-collocation-package.md) | **20** — the first of the phase repair's prompts (README §7 **D8**; [`PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4): a new in-repository package importing only the standard library, `numpy` and `scipy`; `AdaptiveLevin`'s Chebyshev primitives moved into it, Levin bit-identical; `format_time` removed from `AdaptiveLevin`; $K_c$ and $K$ against a generic problem interface, with the refusal (`KummerSolveError`), the continuous restart and two of D8's comments; `ast` import-boundary tests; unit tests on the constant-$w$ stand-in's exact solution; nothing in production calls it yet; laptop, worktree, Ray-free ([`orchestrator/prompt-20.md`](orchestrator/prompt-20.md)) | Opus | ✍️ 2026-12-15 | ✅ 2026-12-15: reviewed on the laptop, 9/9; Levin's identity re-taken at the dispatch SHA and after, the moved bodies diffed, both boundary tests and all three refusal tests seen to fail on a scratch mutation, the harness equivalence re-run, $\max\lvert\Delta D\rvert$ recomputed, and D8's two comments checked figure by figure | *"Land handover prompt 20, the Collocation package"* | [`logs/20-…`](logs/20-the-collocation-package.md) |
 | 21 | [The exact-phase adapter](21-the-exact-phase-adapter.md) | **21** — the second of the phase repair's prompts (README §7 **D8**; [`PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4): `ComputeTargets/exact_phase.py`, production's model as `Collocation`'s problem (from `WKB_Tk`/`WKB_Gk`), the junction rule, break points from the declaration, a fixed stop set for $K$ and the evaluation API, the per-worker cache (P2) and the refusal (P3), with three of D8's comments; reproduces prompt 19's Part 3 bit for bit on a sample when driven as the harness drove it, and within $10^{-9}$ on all 200 cells at $n = 5$ as production will call it; a moved junction's zero-length first segment crossed in the adapter; nothing in production calls it yet; laptop, worktree, Ray-free ([`orchestrator/prompt-21.md`](orchestrator/prompt-21.md)) | Opus | ✍️ 2026-12-15 | ✅ 2026-12-15: reviewed on the laptop, 9/9; the decomposition re-run against prompt 19's own `run_cell` on a moved junction and C2 (88 of 88 fields each, bit for bit), shard 0 of the production comparison reproduced and one cell's worst differences recomputed by hand, a moved and an unmoved junction computed by hand, `SectorProblem` read beside the harness, the stop-set, cache-key and failed-solve mutations seen to fail their tests, and D8's three comments checked figure by figure | *"Land handover prompt 21, the exact-phase adapter"* | [`logs/21-…`](logs/21-the-exact-phase-adapter.md) |
-| 22 | [The transfer function on the exact phase](22-the-transfer-function-on-the-exact-phase.md) | **22** — the third of the phase repair's prompts (README §7 **D8**; [`PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4): $T$ end to end on the exact phase, in one commit: `TkWKBIntegration` from `cached_exact_phase`, matched at its anchor with the exact $\omega$ and re-matched at every declared point below it; $\varphi$ formed exactly from small terms; a `TkWKBPiece` child table, new value columns, the adapter's settings in the key in place of `rho_gauss_order`, `FINGERPRINT_FORMAT` 7; `TkSourceFunctions` on a segmented `PrimitivePhase`; declared points as partition edges for $T$; the $T$ half of the $\rho$ path retired, $G$ bit-identical; three of D8's comments; acceptance by reproducing prompt 19's Part 4 for $T$ on all 100 cells within $10^{-9}$ of the envelope, and prompt 16's constant-$w$ control with no $c_2$; laptop, worktree, Ray-free ([`orchestrator/prompt-22.md`](orchestrator/prompt-22.md)) | Opus | ✍️ 2026-12-15 | ⬜ | — | — |
+| 22 | [The transfer function on the exact phase](22-the-transfer-function-on-the-exact-phase.md) | **22** — the third of the phase repair's prompts (README §7 **D8**; [`PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4): $T$ end to end on the exact phase, in one commit: `TkWKBIntegration` from `cached_exact_phase`, matched at its anchor with the exact $\omega$ and re-matched at every declared point below it; $\varphi$ formed exactly from small terms; a `TkWKBPiece` child table, new value columns, the adapter's settings in the key in place of `rho_gauss_order`, `FINGERPRINT_FORMAT` 7; `TkSourceFunctions` on a segmented `PrimitivePhase`; declared points as partition edges for $T$; the $T$ half of the $\rho$ path retired, $G$ bit-identical; three of D8's comments; acceptance by reproducing prompt 19's Part 4 for $T$ on all 100 cells within $10^{-9}$ of the envelope, and prompt 16's constant-$w$ control with no $c_2$; laptop, worktree, Ray-free ([`orchestrator/prompt-22.md`](orchestrator/prompt-22.md)) | Opus | ✍️ 2026-12-15 | ✅ 2026-12-15: reviewed on the laptop, 9/9, after two stops the user decided (option (b) for $d\ln M/dz$, `consumer_d` changed to match); the reproduction re-run on C2 and a LambdaCDM cell with the orchestrator's own comparison, six re-matches by hand bit for bit, $\Theta$ rebuilt from $\varphi$ exactly, $G$ identical on one cell from a dispatch-SHA checkout, the ten mutations seen to fail, all eight roots, and every record re-run at the final tree after the records-only `phase=` keyword was removed | *"Land handover prompt 22, the transfer function on the exact phase"* | [`logs/22-…`](logs/22-the-transfer-function-on-the-exact-phase.md) |
 | B3 | Give the seam a contract | **B3** | — | ⬜ no | ⬜ | — | — |
 | B4 | Make `incomplete` unreachable | **B4** | — | ⬜ no | ⬜ | — | — |
 | C1 | The stop point as an identity | **C1** | — | ⬜ no | ⬜ | — | — |
@@ -387,7 +404,7 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 | 19 | **MEASUREMENT** | Before choosing between option (d) and the hand-over at $e^5$ with (b)+(c), measure what the hybrid does at a declared break point in $K$'s band. **Part 1**, QCD, both sectors, $n$ = 4–6, every $k$ with a declared point between the numerical stop and the junction: R1 (carry $\alpha$ continuously, re-match $B$ and $\delta\theta$ by production's formula), R2 (re-select the non-oscillatory $\alpha$ above the point by $K_c$ up to $z_{e2}$, re-match), R3 (numerical solution carried below the point for that $k$; its phase per source-grid interval); against the numerical $T$ and $G$ at 10× their own error, with the re-matched constants, the $2\theta$ ripple and the cost. **Part 2**: R1's ripple as `AdaptiveLevin` sees it, on a model integral against dense quadrature. **Part 3**: option (d) whole, re-matched at every declared point, LambdaCDM and QCD, all 50 $k$, $n$ = 4–6: the numerical check, the across-depth difference, the repair's size and cost. **Part 4**, the other side: the off-node error production's consumer splines would hand on with the hand-over at $e^5$ (numerical $T$, $dT/dz$ and $G$ splined as `TkSourceFunctions` and `GkSourcePolicyData` spline them), against option (d)'s smooth parts splined the same way, against the same tight-tolerance reference; and the numerical-side cost. The document opens with direct answers to eight stated questions and a side-by-side table of the two designs. Controls: 18's two cells, and a null declared point on a stand-in. Break points only from `_cosmology_break_points`, passed as a list. Readings fixed in `terms.md` before any run. | 19 | ✅ **Done, 2026-12-15** (run 2026-12-14), on the laptop at `0e3d296f`, Ray-free, no store, no production change; the runs of record took about 37 min in at most 8 processes. **The copies** of 18's scripts are byte-identical (14 files). **The controls:** C1 and C2 reproduce 18's cells (37/37 lines each); C3, a null declared point on the stand-in, agrees within $B$ in 24/24 and leaves $B$ and $\delta$ unchanged to $10^{-13}$; LambdaCDM's 300 Part 3 cells reproduce 18's lines. **Part 1** (163 QCD cells, $n$ = 4–6, bar 10× the numerical error): R1 82/82 ($T$) and 81/81 ($G$), worst 1.3×; R2 33/82 and 54/81, available in 12/163, and at 423× at $T$, $k = 2.5478\times10^8$ where readable; R3 80/82 and 80/81, undefined in 3. The re-match moves $B$ by $\sqrt{H_-/H_+}$ to $2.4\times10^{-9}$, and the worst error falls from $6.895\times10^{-5}$ to $2.78\times10^{-7}$. **Part 2:** `AdaptiveLevin` within tolerance in every integral (R1 worst $2.3\times10^{-9}$); work within 2× of a window below the point in 102/163, up to 78.9×. **Part 3** (600 cells, two settings): 50/50 everywhere, worst 1.3 ($T$) and 1.03 ($G$); on QCD $R$ differs across $n$ by $2.16\times10^{-4}$ ($T$) and $6.89\times10^{-5}$ ($G$), at the 7 and 11 $k$ whose point changes side; repair material in 648/648 ($T$) and 645/648 ($G$) QCD readings. **Part 4**, worst off-node error over the envelope in the band, (d) / hand-over at $e^5$ / today's hand-over: LambdaCDM $T$ $1.2\times10^{-7}$ / 0.171 / $4.6\times10^{-5}$, $G$ $1.1\times10^{-7}$ / 1.83 / $5.6\times10^{-2}$; QCD $T$ $1.46\times10^{-4}$ / 0.162 / $6.7\times10^{-5}$, $dT/dz$ $2.40\times10^{-4}$ / 0.136 / $4.5\times10^{-5}$, $G$ $1.41\times10^{-4}$ / 1.82 / $5.2\times10^{-2}$; the $e^5$ hand-over costs +76–186 $T$ samples and +43–100 $G$ solves per $k$. **`terms.md`**, as the readings came out: 1 R1 yes, R2 no, R3 in 160/163; 2 no (12/163); 3 accuracy yes, work no; 4 no; 5 yes; 6 up to 1.60 ($T$) and 4.12 ($G$) rad per interval; 7, 8 and 9 yes. Records: [`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md), [`docs/handover/hybrid-breakpoints/`](../../docs/handover/hybrid-breakpoints/). *Before it ran:* ✍️ **Written 2026-12-14.** |
 | 20 | **FACILITY** | The phase repair's library (design §2, P1): `Collocation/`, with `chebyshev.py` (the four Chebyshev functions moved from `AdaptiveLevin`, which binds its old names to them), `kummer_collocation.py` ($K_c$) and `kummer_ivp.py` ($K$), against a problem given as five callables on $t$, with break points as a list and the standoff a parameter. A failed solve raises `KummerSolveError` (P3). `AdaptiveLevin` stays bit-identical, by a before-and-after record of at least 20 calls, and loses its import of `utilities`. Equivalence with prompt 19's harness: $K_c$ bit for bit with the harness's matrix substituted, $K$ bit for bit with `run_K`'s continuous restart. The record opens with direct answers to seven questions. | 20 | ✅ **Done, 2026-12-15**, on the laptop at `d867763e`, Ray-free, no store. **Q1** Levin bit-identical: 23 of 23 calls in every `float.hex` (plain 4, knots 2, stationary 9, Clenshaw–Curtis 18, double-double 18), `levin_before.json` = `levin_after.json` (`5040bdb8…`); `AdaptiveLevin/tests` 163 → 170, the new tests only. **Q2** yes and yes: `Collocation` imports the standard library, `numpy` and `scipy`; `AdaptiveLevin`'s one project import is `Collocation.chebyshev`, its three lazy imports at their named sites. **Q3** $K_c$ against the harness on the stand-ins: at most $\lvert\Delta y\rvert = 1.9\times10^{-15}$, $\lvert\Delta R\rvert = 9.9\times10^{-16}$ rad (32 runs: $T$, $G$, four $w$, degrees 24 and 32); with the harness's operators substituted, bit for bit in 32 of 32; $\max\lvert D_{\rm package}-D_{\rm Trefethen}\rvert = 8.53\times10^{-13}$ (24), $5.91\times10^{-12}$ (32). **Q4** $K$ bit for bit against `run_K(restart="continuous")`: 1,328 of 1,328 states, counters equal. **Q5** at the reference setting, against prompt 16's 40-digit reference: $K_c$ $y$ $4.7\times10^{-15}$, $R$ $2.5\times10^{-15}$ rad; $K$ $y$ $1.31\times10^{-13}$, $R$ $9.2\times10^{-14}$ rad; thresholds at least 11× `scipy.special`'s own error. **Q6** a null point costs nothing: $K_c$ with and without it within $9.9\times10^{-15}$; $\alpha$'s jump across $K$'s restart $\le 2.2\times10^{-16}$; $K$'s states above it move by $\approx 2\sigma m$ (`[20-a-null-point-shifts-ks-states-above-it-by-the-standoff]`). **Q7** yes, yes, yes: max depth, the stricter test and $K$'s step cap each raise `KummerSolveError` by name. Four issues opened. **Prompt 21 inherits:** the Chebyshev `lru_cache`s (32 entries) shared between Levin and the solvers in one process, which can cost time and never a value (`issues.md` item 7); C3's 1.6–1.8e-12 is $\alpha$'s own change over $2\sigma$, not a disagreement between solves (item 1). Records: [`COLLOCATION-PACKAGE.md`](../../docs/handover/COLLOCATION-PACKAGE.md), [`docs/handover/collocation-package/`](../../docs/handover/collocation-package/). *Before it ran:* ✍️ **Written 2026-12-15.** |
 | 21 | **FACILITY** | The phase repair's adapter (design §2, P2–P4; §3's first item): `ComputeTargets/exact_phase.py`. `SectorProblem` forms $\alpha_{\rm lead}$, $(\ln\alpha_{\rm lead})'$, $Q_t - \alpha_{\rm lead}^2$, the starting guess and $a_t$ from production's split of $Q_z$, operation for operation as prompt 19's harness. The domain is $z = 0.1$ to $z_{e2}$; the junction $z_{e5}$, moved below a declared point within 150 rad; break points from `_cosmology_break_points` only. $K$ is integrated once per (model, $k$, sector) over a fixed stop set (the grid in its band, the junction, $z_{e2}$, each point $\pm\sigma$ and $\pm 2\sigma$), and read between stops by a short integration that never joins the set. `cached_exact_phase` keyed as `cached_phase_residual`, with its guard and a measured cap; `KummerSolveError` propagates with a note, and nothing failed is cached. Acceptance: a decomposition bit for bit against the live harness on a stated sample (C1, C2, their $G$ and LambdaCDM analogues, a moved junction per sector), and all 200 Part 3 cells at $n = 5$ within $10^{-9}$ in $\alpha$, $p$, $R$ and $d\ln M/dz$, the bars fixed in `rules.md` before the run. The record opens with direct answers to eight questions. | 21 | ✅ **Done, 2026-12-15**, on the laptop at `ded999fe9`, Ray-free, no store. **Q1** yes: with the harness's operators and stops, 10 of 10 sampled cells and 768 of 768 reading fields bit for bit against the live harness, which equals prompt 19's JSON; four are moved junctions ($T$ and $G$ at $k = 3.6405\times10^6$ and $3\times10^8$). **Q2** within every bar, 1,832 of 1,832 readings over 200 cells: worst $\alpha$ $8.0\times10^{-12}$, $p$ $1.25\times10^{-10}$, $R$ $4.2\times10^{-12}$ rad, scaled $d\ln M/dz$ $6.2\times10^{-11}$, all on QCD $G$; the $p$ worst ($k = 3.6957\times10^5$, `bp1`) is where prompt 19's own two settings differ by $1.8\times10^{-10}$. **Q3** yes: 200 of 200 junctions bit for bit (11 moved), segment lists and interval lists identical, 2,011 intervals and 2,218 attempts. **Q4** yes: 200 of 200 solve with every interval accepted and the stricter test holding, as prompt 19's. **Q5** no dependence on order or cache. **Q6** 4.1× the residual table over the 200 cells (96.4 s against 23.5 s); median wall ratios 2.86, 0.57, 3.04, 1.76 against prompt 19's 1.54, 0.154, 1.63, 1.08, from the stop set (`[21-the-fixed-stop-set-makes-the-exact-phase-cost-four-times-the-residual-table]`); one short integration 0.16–14.6 ms; 0.226 MB a cache entry, cap 256. **Q7** yes for `MAX_DEPTH`, `STRICT_TEST`, `RADAU_FAILED` and `STEP_CAP`. **Q8** no: no bar reaches $10^{-12}$. `ComputeTargets/tests` 795 → 821. **Prompt 22 inherits:** `cached_exact_phase(model, k_exit, sector, z_grid, store_id)` and `read`/`read_t`, `exact_phase_settings()` for its key, and the stop-set cost question. Records: [`EXACT-PHASE-ADAPTER.md`](../../docs/handover/EXACT-PHASE-ADAPTER.md), [`docs/handover/exact-phase-adapter/`](../../docs/handover/exact-phase-adapter/). *Before it ran:* ✍️ **Written 2026-12-15.** |
-| 22 | **FACILITY** | The phase repair's $T$ (design §1.2–§1.3, §3, §5–§6): production's transfer function on the exact phase, producer, storage and consumers together. `TkWKBIntegration` calls `cached_exact_phase` in its Ray task; piece 0 is matched at $z_{\rm init}$ by production's formula with the exact $\omega$ and $d\ln\omega/dz$, and each declared point below it starts a re-matched piece (`bp_rep.Rep`'s construction). $\varphi = c_j + \delta_j - R_{a_j} + R(z)$ with $c_j$ reduced exactly, never a float difference of two numbers of size $k\,x$. Storage: `TkWKBPiece`, $M$, $d\ln M/dz$ and exact $\omega$ per sample, the adapter's settings in the key, `FINGERPRINT_FORMAT` 7. Consumers: `TkSourceFunctions` with splines split per piece through a segmented `PrimitivePhase` (one segment bit-identical to today's), and declared points as `build_partition` edges for $T$. Whether the source grid's straddling pair can end a piece in place of side samples at $u\pm2\sigma$ is measured first, in the harness, by a rule fixed in advance. Acceptance: all 100 Part 4 $T$ cells reproduced within $10^{-9}$ of the envelope (rows and consumer), $T$ continuous at every re-match, $c_2$ gone at constant $w$, $G$ identical in `float.hex`. No rehearsal pair: design §4 gives the certificate to prompt 24. The record opens with direct answers to ten questions. | 22 | ✍️ **Written 2026-12-15**; not run. |
+| 22 | **FACILITY** | The phase repair's $T$ (design §1.2–§1.3, §3, §5–§6): production's transfer function on the exact phase, producer, storage and consumers together. `TkWKBIntegration` calls `cached_exact_phase` in its Ray task; piece 0 is matched at $z_{\rm init}$ by production's formula with the exact $\omega$ and $d\ln\omega/dz$, and each declared point below it starts a re-matched piece (`bp_rep.Rep`'s construction). $\varphi = c_j + \delta_j - R_{a_j} + R(z)$ with $c_j$ reduced exactly, never a float difference of two numbers of size $k\,x$. Storage: `TkWKBPiece`, $M$, $d\ln M/dz$ and exact $\omega$ per sample, the adapter's settings in the key, `FINGERPRINT_FORMAT` 7. Consumers: `TkSourceFunctions` with splines split per piece through a segmented `PrimitivePhase` (one segment bit-identical to today's), and declared points as `build_partition` edges for $T$. Whether the source grid's straddling pair can end a piece in place of side samples at $u\pm2\sigma$ is measured first, in the harness, by a rule fixed in advance. Acceptance: all 100 Part 4 $T$ cells reproduced within $10^{-9}$ of the envelope (rows and consumer), $T$ continuous at every re-match, $c_2$ gone at constant $w$, $G$ identical in `float.hex`. No rehearsal pair: design §4 gives the certificate to prompt 24. The record opens with direct answers to ten questions. | 22 | ✅ **Done, 2026-12-15**, on the laptop at `261f53eb0`, Ray-free, no store beyond `StoreFixtures`. **Q1** yes: stored rows against `Rep` within $8.2\times10^{-14}$ (LambdaCDM) and $7.6\times10^{-13}$ (QCD) of the envelope on 100 of 100 cells; pieces, anchors and counts equal. **Q2** yes: the consumer against `consumer_d` within $1.6\times10^{-13}$ and $9.2\times10^{-13}$; against the tight reference $T$ $1.169\times10^{-7}$ / $1.457\times10^{-4}$ and $dT/dz$ $5.94\times10^{-8}$ / $2.394\times10^{-4}$ (Part 4's $6.02\times10^{-8}$ / $2.40\times10^{-4}$). **Q3** yes: 101 QCD re-matches, $T$ continuous to $3.7\times10^{-16}$, $B_j/B_{\rm equiv} - 1 - \tfrac12\Delta H/H = -2.370\times10^{-9}$ at the discontinuity. **Q4** no: the straddling pair leaves 3 points unrepresented (QCD $k$ index 37); side samples kept. **Q5** yes: $\lvert c_2\rvert \le 8.9\times10^{-8}$ (`omega`) and $4.9\times10^{-9}$ (`dlnM_dz`) at four $w$, after the user's option (b). **Q6** no: 147,091 of 147,091 $G$ values identical. **Q7–Q9** yes, each test seen to fail on its mutation; `FINGERPRINT_FORMAT` 6 → 7. **Q10** 0.211 s against 0.105 s (LambdaCDM), 2.04 s against 1.16 s (QCD); the sparse stop set 6.7× and 10.3× more, changing no $T$ beyond $7.3\times10^{-13}$. `ComputeTargets/tests` 821 → 837, `ObjectFactories/tests` 285 → 286. Records: [`T-ON-THE-EXACT-PHASE.md`](../../docs/handover/T-ON-THE-EXACT-PHASE.md), [`docs/handover/t-exact-phase/`](../../docs/handover/t-exact-phase/). *Before it ran:* ✍️ **Written 2026-12-15.** |
 | B3 | **REMEDY** | Make `quality = "incomplete"` and `type = "fail"` load-bearing; add the missing `_classify_crossover` tests; fix the ungated dump at `main.py:2929`. No prerequisites. | — | ⬜ **Grouping only.** |
 | B4 | **REMEDY** | Size the $G$ overlap by construction with L1/L2 so that `_classify_crossover` cannot fail on the grid that ships. Needs A3 (the unit is grid intervals) and README §7 **D7**. | — | ⬜ **Grouping only.** |
 | C1 | **REMEDY** | Tighten `find_phase_extremum`'s `root_scalar` to a floor justified by the method; key the two WKB row types on the numeric row rather than on an absolute-`1e-7` match of a $z\sim10^{12}$ float; filter the stored initial values. | — | ⬜ **Grouping only.** |
@@ -520,86 +537,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   stored seam band is not today's computation. **Next step:** score the 42 D rows and the 35 U rows
   against a converged reference. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-- **[14-the-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]** *(opened 2026-12-14 at prompt
-  14's Part A stop)* — Production's Liouville–Green frequency $\omega = \sqrt{Q_z}$
-  (`WKB_Tk.Tk_omegaEff_sq`, read by `TkSourceFunctions.omega`) differs from the exact phase rate
-  by $(1-m^2)/(8m^2x^2)$, with $m = (1+3w)/2$ and $x = k\tau_s \propto (1+z)^{-m}$ at constant $w$;
-  `dlnM_dz` correspondingly. Measured against `mpmath` Bessel functions over $x = 10$–$1000$:
-  $c_2 = 0.0550013$ at $w = 2/9$ (predicted 0.055) and $0.0703142$ at $w = 1/5$ (0.0703125);
-  zero at $w = 1/3$, where the error is $O(x^{-4})$. No term is missing from $Q_z$; first-order
-  Liouville–Green drops $\tfrac12\{\theta, z\}$, which in $z$ contains the Schwarzian $\{x, z\}$,
-  zero only for the Möbius map of exact radiation. **Impact:** production's $T$ freezes a phase
-  offset of $c_2/x$ at the hand-over (2.9e-3 rad at $x \approx 19$, $w = 2/9$), wherever
-  $w \ne 1/3$: small near the QCD transition, up to $c_2 = 0.375$ towards matter domination.
-  `[07-lg-derivative-truncation-at-handover]`'s $O(x^{-4})$, the 5e-4
-  `REALISTIC_LEVIN_THRESHOLD` and `test_tk_source_functions.Fixture.theta_exact`'s docstring
-  rest on the radiation-only premise. `WKB_Gk` forms $G$'s frequency the same way and very likely
-  carries the same error. The measurement is prompt 14's, in its paused worktree
-  (`docs/handover/b2a/measurement/omega_scaling.py`, uncommitted); prompt 16's control arm
-  reproduces it in committed records. **Next step:** prompt 16 measures the two repairs; the user
-  then chooses one, and it lands before B2a resumes and before E1. Assigned to this campaign.
-  Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-  **Narrowed 2026-12-14 by prompt 16** ([`EXACT-PHASE-PROTOTYPE.md`](../../docs/handover/EXACT-PHASE-PROTOTYPE.md)).
-  Confirmed by its control on constant-$w$ stand-ins, with production's `TkSourceFunctions.omega`
-  and `.dlnM_dz`: $c_2$ within $3\times10^{-6}$ relative of $(1-m^2)/(8m^2)$ at $w$ = 2/9, 1/5 and
-  1/9. $G$ carries the same coefficient:
-  `[16-the-gk-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]`, opened. $L_x$ removes it
-  ($|c_2| \le 1.1\times10^{-7}$; slope −4.00). On production's LambdaCDM it is second order in the
-  hand-over window, where $L_x$ and $L_z$ agree to rounding and production's error is the radiation
-  $-1.5/x^4$; it acts near $x_{\rm prod}$ ($\le 9\times10^{-8}$ rad of phase). QCD not measured.
-  Repair not chosen: 16 reports $L_x$, $K$ and $K_c$ side by side and recommends nothing. **Next
-  step:** the user chooses a repair; it lands before B2a resumes and before E1.
-
-  **Repair chosen 2026-12-14 by the user: $K_c$**, the exact non-oscillatory phase by collocation.
-  It is to be built as a generic Kummer solver in a package shared with `AdaptiveLevin`, which
-  stays extractable, and the phase keeps its form
-  $\theta = -[k\,\tau_s.\text{delta} + R.\text{delta}]$. **Next step:** prompt 17 measures where
-  the solve can start for $T$, whether its phase holds to $z = 0.1$, and its size and cost on
-  LambdaCDM and QCD. The user then decides on the hand-over window, and the repair's prompts
-  follow.
-
-  **Narrowed 2026-12-14 by prompt 17** ([`COLLOCATION-DOMAIN.md`](../../docs/handover/COLLOCATION-DOMAIN.md),
-  [`collocation-domain/issues.md`](../../docs/handover/collocation-domain/issues.md) §1). Measured on
-  production's QCD, $K_c$ against production from $T$'s numeric stop to $z = 0.1$
-  ($z_{\rm top} = z_{e3}$, degree 24): phase $3\times10^{-6}$–$3\times10^{-3}$ rad, matched amplitude
-  $\le 1.0\times10^{-4}$, `dlnM_dz` $\le 2.8\times10^{-4}$ relative, at the 35–38 of 50 $k$ where
-  $K_c$ solved the whole domain (the rest are
-  `[17-kc-with-no-boundary-condition-does-not-solve-every-segment-of-qcds-domain]`). Across the
-  transition $1 - 3c_s^2$ at the stop runs from $-7\times10^{-4}$ to 0.248. On LambdaCDM the repair
-  is $+1.34\times10^{-4}$ rad at every $k$, `[00-tk-lg-truncation-floor]`'s $0.5/x_T^3$ at
-  $x_T = 15.51$, not this term; the orchestrator recomputed it at $k = 10^5$ from its own call of
-  `cached_phase_residual`. **Next step:** the user decides the hand-over window and the solver's
-  domain rule, acceptance test and break-point treatment; the repair's prompts follow.
-
-  **Narrowed 2026-12-14 by prompt 18** ([`HYBRID-PHASE.md`](../../docs/handover/HYBRID-PHASE.md) §5.3, [`hybrid-phase/issues.md`](../../docs/handover/hybrid-phase/issues.md)): the first check against the
-  numerical solution itself. Production's present representation ($L_z$'s $\omega$,
-  `cached_phase_residual`'s $\rho$), matched at the numerical stop by production's formula and read
-  against production's numerical $T$ at every source-grid sample from the stop to $z_{e6}$, errs by
-  up to $1.41\times10^{-4}$ of the envelope on LambdaCDM and $4.96\times10^{-3}$ on QCD. The
-  numerical $T$'s own error there, measured by tighter re-runs, is at most $3.9\times10^{-8}$. The
-  hybrid ($K_c$ below a junction at $e^5$, prompt 16's $K$ above it) reproduces the numerical $T$
-  to within that error at all 50 $k$ on LambdaCDM, and on QCD wherever no break point lies in the
-  window (`[18-k-restarted-with-the-same-state-at-a-break-point-is-not-the-continued-solution]`,
-  `[18-the-representations-amplitude-jumps-with-h-at-qcds-break-points]`). **Next step:** the user
-  decides between the hybrid, a deeper hand-over and neither; the repair's prompts follow.
-
-  **Narrowed 2026-12-15 by prompt 19** ([`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) §7, [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md)). With $K$ carried continuously across
-  every declared point in its band and the representation re-matched at every declared point,
-  option (d) reproduces production's numerical $T$ within 10× its own error at 50 of 50 $k$ on QCD
-  too (every $n$ and setting, worst 1.3×), against 37 of 50 in prompt 18. The repair from
-  production's present phase is material at all 648 QCD readings, largest $9.88\times10^{-3}$. In
-  the band from $z_{e5}$ to today's stop, (d) hands production's consumer splines at most
-  $1.46\times10^{-4}$ ($T$) and $2.40\times10^{-4}$ ($dT/dz$) of the envelope on QCD, all above the
-  discontinuity (`[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]`),
-  and $1.2\times10^{-7}$ on LambdaCDM. A hand-over at $e^5$ with (b)+(c) hands them up to 0.17
-  (`[19-a-hand-over-at-e5-hands-the-consumers-errors-of-order-one]`). **Next step:** the user
-  decides between option (d) and a hand-over at $e^5$, and the break-point treatment; the repair's
-  prompts follow.
-
-  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. **Next step:** the production repair,
-  designed in [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md); its prompts follow the design's review.
-
 - **[16-the-gk-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]** *(opened 2026-12-14 by
   prompt 16, its `issues.md` item 2)* — Production's Liouville–Green frequency for $G_k$,
   $\sqrt{Q_z}$ from `WKB_Gk.Gk_omegaEff_sq`, is off by $(1-m^2)/(8m^2x^2)$ with $x = k\tau$,
@@ -641,6 +578,13 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   LambdaCDM; a hand-over at $e^5$ hands them up to 1.83. **Next step:** as `[14-…]`.
 
   **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. **Next step:** as `[14-…]`.
+
+  **Narrowed 2026-12-15 by prompt 22** ([`T-ON-THE-EXACT-PHASE.md`](../../docs/handover/T-ON-THE-EXACT-PHASE.md) §7, [`t-exact-phase/issues.md`](../../docs/handover/t-exact-phase/issues.md) §5).
+  `[14-…]`, $T$'s half, is closed. Its control found one more thing $G$ will meet: a consumer that
+  splines $d\ln M/dz$ itself is wrong by $h^4/384$ relative at mid-interval ($7.3\times10^{-10}$ at
+  100 samples a decade), which the $c_2$ fit reads as $\sim6\times10^{-5}$. $T$'s consumer splines
+  $(1+z)\,d\ln M/dz$ (the user's choice); prompt 19's harness `G_part` still splines $d\ln M/dz$.
+  **Next step:** prompt 23, $G$ end to end, with the same control.
 
 - **[17-kc-with-no-boundary-condition-does-not-solve-every-segment-of-qcds-domain]** *(opened
   2026-12-14 by prompt 17, its `issues.md` item 3)* — On production's QCD background, 260 of 800
@@ -744,6 +688,14 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. The repair re-matches at every declared point. **Next step:**
   the repair; this closes when it lands.
 
+  **Narrowed 2026-12-15 by prompt 22** ([`T-ON-THE-EXACT-PHASE.md`](../../docs/handover/T-ON-THE-EXACT-PHASE.md) §1, Q3; design §6). For $T$ it is
+  repaired: `TkWKBIntegration` re-matches at every declared point below its anchor, and the comment
+  D8 requires is at the re-match. Across QCD's 101 re-matches over 50 $k$, $T$ is continuous to
+  $3.7\times10^{-16}$ of the envelope, and at the 13 at $8.64\times10^{11}$
+  $B_j/B_{\rm equiv} - 1 - \tfrac12\Delta H/H = -2.370\times10^{-9}$, prompt 19's figure; the
+  orchestrator recomputed six re-matches by hand, bit for bit. **Open for $G$**, which prompt 23
+  re-matches.
+
 - **[18-the-exact-phase-is-not-non-oscillatory-across-a-qcd-break-point]** *(opened 2026-12-14 by
   prompt 18, its `issues.md`)* — Where $\alpha$ is continued across a QCD break point, as the
   numerical solution is, the result above it carries a $2\theta$ admixture: $K_c$ with no boundary
@@ -797,6 +749,12 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   19 did not carry into a `QuadSourceIntegral`. **Next step:** the repair records it in a code
   comment; the row then moves to the index's Inert section.
 
+  **Inert 2026-12-15, prompt 22** (design §6): both comments are in, prompt 21's at `ComputeTargets/exact_phase.py`
+  and prompt 22's at `TkSourceFunctions`' segmented splines. The index row moves to its Inert section.
+  Prompt 22 measured what the consumer hands on, now production's: $T$ $1.457\times10^{-4}$ and $dT/dz$
+  $2.394\times10^{-4}$ of the envelope at QCD $k = 3\times10^8$, against prompt 19's $1.46$ and
+  $2.40\times10^{-4}$.
+
 - **[19-the-phase-differs-across-junction-depths-where-a-break-point-changes-side]** *(opened
   2026-12-15 by prompt 19, its `issues.md`)* — Under option (d) with R1, $R$ from the stop down
   depends on the junction depth $n$ where a declared point lies in $K$'s band at some $n$ and below
@@ -832,6 +790,11 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 
   **Decided 2026-12-15** (README §7 **D8**): option (d) with R1 is taken with this open.
   **Next step:** the user's; it can be measured in a real `QuadSourceIntegral` once the repair lands.
+
+  **2026-12-15, prompt 22:** the comment D8 requires is in for $T$, at `QuadSourceIntegral.build_partition`, where
+  every declared point inside $T_q$'s or $T_r$'s oscillatory range is now a partition edge. Still
+  open (design §6): the extra work is not measured in a real `QuadSourceIntegral`; the test fixtures
+  declare no point.
 
 - **[20-a-null-point-shifts-ks-states-above-it-by-the-standoff]** *(opened 2026-12-15 by prompt
   20, its `issues.md` item 2)* — $K$'s continuous restart carries $\alpha$ unchanged from
@@ -896,6 +859,63 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   (design §2, P4). Records:
   [`exact-phase-adapter/issues.md`](../../docs/handover/exact-phase-adapter/issues.md),
   `out/cost_summary.txt`. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Narrowed 2026-12-15 by prompt 22** ([`T-ON-THE-EXACT-PHASE.md`](../../docs/handover/T-ON-THE-EXACT-PHASE.md) §1, Q10, §6), for $T$. On
+  11 cells a model, best of three, one arm after the other on the laptop: a $T$ object (compute,
+  store, then `TkSourceFunctions`) costs a median 0.211 s on LambdaCDM against 0.105 s today, and
+  2.04 s on QCD against 1.16 s (per cell 1.95× and 1.61×; up to 7.3 s at $k = 3\times10^8$). The
+  sparse stop set ($t_j$, $t_{\rm top}$ and the side stops) costs **more**: medians 1.41 s and
+  17.7 s, 6.7× and 10.3× the fixed set, up to 482 s, because every stored sample is then read by
+  a short integration; its solve alone is cheap (0.06 s, 0.75 s). It changes no stored $T$ by more
+  than $7.3\times10^{-13}$ of the envelope. Production keeps the fixed set. **Next step:** the
+  user's, for $T$; $G$ is prompt 23's.
+
+- **[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]** *(opened 2026-12-15 by
+  prompt 22, its `issues.md` §1)* — `TkSourceFunctions` splines the amplitude $M \sim e^{pu}$
+  itself in $u = \log(1+z)$, per piece, as design §1.3 and `consumer_d` do. A cubic spline of it is
+  wrong by $h^4p^4/384$ relative at mid-interval: measured at the stored samples' log-midpoints,
+  the median matches that to four figures on the constant-$w$ stand-ins ($1.17\times10^{-8}$ at
+  $w = 1/3$), and end intervals reach $1.19\times10^{-7}$; on LambdaCDM at $k = 2.16\times10^8$,
+  $1.17\times10^{-7}$. A spline of $\ln M$ would be $2\times10^{-10}$. On QCD's ripple cells the
+  ripple ($3.4\times10^{-5}$) dominates either way. **Impact:** an error of $T$ per unit envelope;
+  probably what sets production's LambdaCDM $T$ error against the tight reference,
+  $1.169\times10^{-7}$ (not established cell by cell). The same class as the $d\ln M/dz$ error the
+  user removed after prompt 22's Q5 stop. **Next step:** the user's. Records:
+  [`t-exact-phase/issues.md`](../../docs/handover/t-exact-phase/issues.md), `out/m_spline_error.txt`.
+  Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[22-the-scaled-dlnm-dz-spline-is-worse-in-the-top-end-interval]** *(opened 2026-12-15 by
+  prompt 22, its `issues.md` §2)* — The user's option (b) splines $(1+z)\,d\ln M/dz$ and divides
+  by $1+z$; in the interior it is far better than a spline of $d\ln M/dz$ (Q5's largest relative
+  error at $w = 1/5$ falls from $7.3\times10^{-10}$ to $7.3\times10^{-12}$). In the spline's end
+  interval at the top of the WKB region it can be worse: at QCD $k$ index 23, against the adapter's
+  exact $d\ln M/dz$, $1.95\times10^{-9}$ against $2.0\times10^{-10}$ per $\omega$. **Impact:**
+  below every tight-reference figure; production's $dT/dz$ worst against the tight reference
+  improved ($6.018\to5.936\times10^{-8}$ LambdaCDM, $2.403\to2.394\times10^{-4}$ QCD).
+  **Next step:** none unless the end intervals are treated together with
+  `[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]`. Records:
+  [`t-exact-phase/issues.md`](../../docs/handover/t-exact-phase/issues.md). Assigned to this
+  campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[22-the-exact-phase-cache-shares-a-solve-between-models-given-one-store-id]** *(opened
+  2026-12-15 by prompt 22, its `issues.md` §3)* — `cached_exact_phase` keys a model by its
+  `store_id` when given one, so two models given the same id in one process share a solve. In
+  production every model has its own id in a store, so it cannot happen there. It did in prompt
+  22's own record script: both models had id 1, and QCD's store round trip was served LambdaCDM's
+  solve (one piece, not four) and reported 0 differences, until the script cleared the cache.
+  **Impact:** a trap for scripts and tests; none in production unless a worker serves two stores.
+  **Next step:** the user's; prompt 23's scripts must not repeat it. Records:
+  [`t-exact-phase/issues.md`](../../docs/handover/t-exact-phase/issues.md). Assigned to this
+  campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[22-phase-residual-integrand-builds-the-source-grid-and-must-outlive-phase-residual]**
+  *(opened 2026-12-15 by prompt 22, its `issues.md` §6)* — `main.py`'s
+  `source_grid_spacing_profile` builds the source grid from `phase_residual_integrand`, for both
+  sectors (`main.py:785-940`). Prompt 23 retires `phase_residual.py` with $G$'s $\rho$ path.
+  **Impact:** if the function goes or changes, the grid moves and every stored value with it.
+  **Next step:** prompt 23 keeps it, or moves it bit for bit. Records:
+  [`t-exact-phase/issues.md`](../../docs/handover/t-exact-phase/issues.md). Assigned to this
+  campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
   15, its `issues.md` item 2)* — The oracle `analytic_rad` reports itself unconverged on 605 of
@@ -1126,6 +1146,100 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by prompt 22, 2026-12-15:
+
+- **[14-the-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]** *(opened 2026-12-14 at prompt
+  14's Part A stop)* — Production's Liouville–Green frequency $\omega = \sqrt{Q_z}$
+  (`WKB_Tk.Tk_omegaEff_sq`, read by `TkSourceFunctions.omega`) differs from the exact phase rate
+  by $(1-m^2)/(8m^2x^2)$, with $m = (1+3w)/2$ and $x = k\tau_s \propto (1+z)^{-m}$ at constant $w$;
+  `dlnM_dz` correspondingly. Measured against `mpmath` Bessel functions over $x = 10$–$1000$:
+  $c_2 = 0.0550013$ at $w = 2/9$ (predicted 0.055) and $0.0703142$ at $w = 1/5$ (0.0703125);
+  zero at $w = 1/3$, where the error is $O(x^{-4})$. No term is missing from $Q_z$; first-order
+  Liouville–Green drops $\tfrac12\{\theta, z\}$, which in $z$ contains the Schwarzian $\{x, z\}$,
+  zero only for the Möbius map of exact radiation. **Impact:** production's $T$ freezes a phase
+  offset of $c_2/x$ at the hand-over (2.9e-3 rad at $x \approx 19$, $w = 2/9$), wherever
+  $w \ne 1/3$: small near the QCD transition, up to $c_2 = 0.375$ towards matter domination.
+  `[07-lg-derivative-truncation-at-handover]`'s $O(x^{-4})$, the 5e-4
+  `REALISTIC_LEVIN_THRESHOLD` and `test_tk_source_functions.Fixture.theta_exact`'s docstring
+  rest on the radiation-only premise. `WKB_Gk` forms $G$'s frequency the same way and very likely
+  carries the same error. The measurement is prompt 14's, in its paused worktree
+  (`docs/handover/b2a/measurement/omega_scaling.py`, uncommitted); prompt 16's control arm
+  reproduces it in committed records. **Next step:** prompt 16 measures the two repairs; the user
+  then chooses one, and it lands before B2a resumes and before E1. Assigned to this campaign.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Narrowed 2026-12-14 by prompt 16** ([`EXACT-PHASE-PROTOTYPE.md`](../../docs/handover/EXACT-PHASE-PROTOTYPE.md)).
+  Confirmed by its control on constant-$w$ stand-ins, with production's `TkSourceFunctions.omega`
+  and `.dlnM_dz`: $c_2$ within $3\times10^{-6}$ relative of $(1-m^2)/(8m^2)$ at $w$ = 2/9, 1/5 and
+  1/9. $G$ carries the same coefficient:
+  `[16-the-gk-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]`, opened. $L_x$ removes it
+  ($|c_2| \le 1.1\times10^{-7}$; slope −4.00). On production's LambdaCDM it is second order in the
+  hand-over window, where $L_x$ and $L_z$ agree to rounding and production's error is the radiation
+  $-1.5/x^4$; it acts near $x_{\rm prod}$ ($\le 9\times10^{-8}$ rad of phase). QCD not measured.
+  Repair not chosen: 16 reports $L_x$, $K$ and $K_c$ side by side and recommends nothing. **Next
+  step:** the user chooses a repair; it lands before B2a resumes and before E1.
+
+  **Repair chosen 2026-12-14 by the user: $K_c$**, the exact non-oscillatory phase by collocation.
+  It is to be built as a generic Kummer solver in a package shared with `AdaptiveLevin`, which
+  stays extractable, and the phase keeps its form
+  $\theta = -[k\,\tau_s.\text{delta} + R.\text{delta}]$. **Next step:** prompt 17 measures where
+  the solve can start for $T$, whether its phase holds to $z = 0.1$, and its size and cost on
+  LambdaCDM and QCD. The user then decides on the hand-over window, and the repair's prompts
+  follow.
+
+  **Narrowed 2026-12-14 by prompt 17** ([`COLLOCATION-DOMAIN.md`](../../docs/handover/COLLOCATION-DOMAIN.md),
+  [`collocation-domain/issues.md`](../../docs/handover/collocation-domain/issues.md) §1). Measured on
+  production's QCD, $K_c$ against production from $T$'s numeric stop to $z = 0.1$
+  ($z_{\rm top} = z_{e3}$, degree 24): phase $3\times10^{-6}$–$3\times10^{-3}$ rad, matched amplitude
+  $\le 1.0\times10^{-4}$, `dlnM_dz` $\le 2.8\times10^{-4}$ relative, at the 35–38 of 50 $k$ where
+  $K_c$ solved the whole domain (the rest are
+  `[17-kc-with-no-boundary-condition-does-not-solve-every-segment-of-qcds-domain]`). Across the
+  transition $1 - 3c_s^2$ at the stop runs from $-7\times10^{-4}$ to 0.248. On LambdaCDM the repair
+  is $+1.34\times10^{-4}$ rad at every $k$, `[00-tk-lg-truncation-floor]`'s $0.5/x_T^3$ at
+  $x_T = 15.51$, not this term; the orchestrator recomputed it at $k = 10^5$ from its own call of
+  `cached_phase_residual`. **Next step:** the user decides the hand-over window and the solver's
+  domain rule, acceptance test and break-point treatment; the repair's prompts follow.
+
+  **Narrowed 2026-12-14 by prompt 18** ([`HYBRID-PHASE.md`](../../docs/handover/HYBRID-PHASE.md) §5.3, [`hybrid-phase/issues.md`](../../docs/handover/hybrid-phase/issues.md)): the first check against the
+  numerical solution itself. Production's present representation ($L_z$'s $\omega$,
+  `cached_phase_residual`'s $\rho$), matched at the numerical stop by production's formula and read
+  against production's numerical $T$ at every source-grid sample from the stop to $z_{e6}$, errs by
+  up to $1.41\times10^{-4}$ of the envelope on LambdaCDM and $4.96\times10^{-3}$ on QCD. The
+  numerical $T$'s own error there, measured by tighter re-runs, is at most $3.9\times10^{-8}$. The
+  hybrid ($K_c$ below a junction at $e^5$, prompt 16's $K$ above it) reproduces the numerical $T$
+  to within that error at all 50 $k$ on LambdaCDM, and on QCD wherever no break point lies in the
+  window (`[18-k-restarted-with-the-same-state-at-a-break-point-is-not-the-continued-solution]`,
+  `[18-the-representations-amplitude-jumps-with-h-at-qcds-break-points]`). **Next step:** the user
+  decides between the hybrid, a deeper hand-over and neither; the repair's prompts follow.
+
+  **Narrowed 2026-12-15 by prompt 19** ([`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) §7, [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md)). With $K$ carried continuously across
+  every declared point in its band and the representation re-matched at every declared point,
+  option (d) reproduces production's numerical $T$ within 10× its own error at 50 of 50 $k$ on QCD
+  too (every $n$ and setting, worst 1.3×), against 37 of 50 in prompt 18. The repair from
+  production's present phase is material at all 648 QCD readings, largest $9.88\times10^{-3}$. In
+  the band from $z_{e5}$ to today's stop, (d) hands production's consumer splines at most
+  $1.46\times10^{-4}$ ($T$) and $2.40\times10^{-4}$ ($dT/dz$) of the envelope on QCD, all above the
+  discontinuity (`[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]`),
+  and $1.2\times10^{-7}$ on LambdaCDM. A hand-over at $e^5$ with (b)+(c) hands them up to 0.17
+  (`[19-a-hand-over-at-e5-hands-the-consumers-errors-of-order-one]`). **Next step:** the user
+  decides between option (d) and a hand-over at $e^5$, and the break-point treatment; the repair's
+  prompts follow.
+
+  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. **Next step:** the production repair,
+  designed in [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md); its prompts follow the design's review.
+
+  **Closed 2026-12-15 by prompt 22** ([`T-ON-THE-EXACT-PHASE.md`](../../docs/handover/T-ON-THE-EXACT-PHASE.md) §1, Q5; design §6).
+  Production's $T$ is now built on the exact phase, producer to consumer: `TkWKBIntegration` from
+  `cached_exact_phase`, `TkSourceFunctions` with $\omega = \sqrt A + \varphi'$. Prompt 16's control,
+  repeated on prompt 21's `ConstWModel` with production's `TkSourceFunctions.omega` and `.dlnM_dz`,
+  fits $\lvert c_2\rvert \le 8.9\times10^{-8}$ in `omega` and $\le 4.9\times10^{-9}$ in `dlnM_dz` at
+  $w$ = 1/3, 2/9, 1/5 and 1/9, against a threshold of $5\times10^{-6}$ fixed in `rules.md` before the
+  run and $0.0550013$ before at $w = 2/9$. On the way it stopped once: the consumer's cubic spline
+  of $d\ln M/dz \sim e^{-u}$ itself is wrong by $h^4/384$ at mid-interval, which the fit read as
+  $c_2 \approx -6.8\times10^{-5}$ at $w = 1/5$; the user chose to spline $(1+z)\,d\ln M/dz$ instead,
+  and the code comment at the segmented splines says why. $G$'s half is
+  `[16-the-gk-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]`, open until prompt 23.
 
 Closed by follow-up commits to prompt 20, 2026-12-15:
 

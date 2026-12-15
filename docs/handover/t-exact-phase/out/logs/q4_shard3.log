@@ -1,0 +1,45 @@
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+LambdaCDM k=1.6326e+05 (index 3): 77 band intervals, 0 side samples; worst T side 1.136e-07 pair 1.136e-07; dT/dz side 4.819e-08 pair 4.819e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.7 s
+LambdaCDM k=3.6957e+05 (index 8): 77 band intervals, 0 side samples; worst T side 1.162e-07 pair 1.162e-07; dT/dz side 2.746e-08 pair 2.746e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.9 s
+LambdaCDM k=8.3657e+05 (index 13): 81 band intervals, 0 side samples; worst T side 1.149e-07 pair 1.149e-07; dT/dz side 4.644e-08 pair 4.644e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.8 s
+LambdaCDM k=1.8937e+06 (index 18): 101 band intervals, 0 side samples; worst T side 1.141e-07 pair 1.141e-07; dT/dz side 2.607e-08 pair 2.607e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 1.0 s
+LambdaCDM k=4.2867e+06 (index 23): 116 band intervals, 0 side samples; worst T side 1.145e-07 pair 1.145e-07; dT/dz side 4.373e-08 pair 4.373e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 1.0 s
+LambdaCDM k=9.7035e+06 (index 28): 102 band intervals, 0 side samples; worst T side 1.154e-07 pair 1.154e-07; dT/dz side 2.615e-08 pair 2.615e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.9 s
+LambdaCDM k=2.1965e+07 (index 33): 85 band intervals, 0 side samples; worst T side 1.148e-07 pair 1.148e-07; dT/dz side 4.157e-08 pair 4.157e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.7 s
+LambdaCDM k=4.9721e+07 (index 38): 76 band intervals, 0 side samples; worst T side 1.102e-07 pair 1.102e-07; dT/dz side 5.936e-08 pair 5.936e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.8 s
+LambdaCDM k=1.1255e+08 (index 43): 77 band intervals, 0 side samples; worst T side 1.145e-07 pair 1.145e-07; dT/dz side 3.902e-08 pair 3.902e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.8 s
+LambdaCDM k=2.5478e+08 (index 48): 76 band intervals, 0 side samples; worst T side 1.103e-07 pair 1.103e-07; dT/dz side 5.687e-08 pair 5.687e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 0.8 s
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD k=1.6326e+05 (index 3): 79 band intervals, 0 side samples; worst T side 1.140e-07 pair 1.140e-07; dT/dz side 3.138e-08 pair 3.138e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 4.2 s
+QCD k=3.6957e+05 (index 8): 82 band intervals, 0 side samples; worst T side 1.077e-08 pair 1.077e-08; dT/dz side 1.210e-08 pair 1.210e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 5.2 s
+QCD k=8.3657e+05 (index 13): 120 band intervals, 2 side samples; worst T side 2.486e-08 pair 2.486e-08; dT/dz side 2.225e-08 pair 2.225e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 5.8 s
+QCD k=1.8937e+06 (index 18): 159 band intervals, 2 side samples; worst T side 1.947e-08 pair 1.947e-08; dT/dz side 2.483e-08 pair 2.483e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 9.6 s
+QCD k=4.2867e+06 (index 23): 167 band intervals, 2 side samples; worst T side 1.062e-07 pair 1.062e-07; dT/dz side 4.019e-08 pair 4.018e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 7.6 s
+QCD k=9.7035e+06 (index 28): 118 band intervals, 0 side samples; worst T side 1.006e-07 pair 1.006e-07; dT/dz side 4.798e-08 pair 4.798e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 5.3 s
+QCD k=2.1965e+07 (index 33): 123 band intervals, 0 side samples; worst T side 1.190e-07 pair 1.190e-07; dT/dz side 3.019e-08 pair 3.019e-08; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 5.3 s
+QCD k=4.9721e+07 (index 38): 130 band intervals, 2 side samples; worst T side 1.791e-07 pair 7.189e-07; dT/dz side 5.136e-07 pair 8.102e-06; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 6.3 s
+QCD k=1.1255e+08 (index 43): 132 band intervals, 2 side samples; worst T side 1.837e-06 pair 9.386e-06; dT/dz side 9.030e-06 pair 9.652e-05; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 8.3 s
+QCD k=2.5478e+08 (index 48): 133 band intervals, 2 side samples; worst T side 6.088e-05 pair 2.306e-04; dT/dz side 1.342e-04 pair 1.342e-04; pair leaves 0 points with no piece; control (side = Part 4's shard) T True dT False; 14.1 s

@@ -19,6 +19,13 @@ move; the exact-radiation control survives; and the amortised cost.
 
 Stand-ins and fixtures are prompt 06's, imported from ``test_gk_wkb_phase``. No Ray, no
 datastore.
+
+**Handover prompt 22** retired ``WKB_phase_function``'s ``Tk`` sector and its ``friction`` keyword
+(``T`` is built on the exact phase). The residual table itself keeps both sectors until prompt 23,
+so the tests of ``cached_phase_residual`` in the ``Tk`` sector stay; those that ran the ``Tk``
+payload through ``WKB_phase_function`` run the ``Gk`` sector only, and item 3's
+``test_phase_is_unchanged_in_the_transfer_function_sector``, which compared the ``Tk`` payload's
+phase, is removed with that path.
 """
 
 import json
@@ -29,7 +36,6 @@ from typing import Optional
 import numpy as np
 
 from ComputeTargets.WKB_Gk import Gk_d_ln_omegaEff_dz, Gk_omegaEff_sq
-from ComputeTargets.WKB_Tk import Tk_d_ln_omegaEff_dz, Tk_omegaEff_sq
 from ComputeTargets.phase_residual import (
     RHO_GAUSS_ORDER,
     build_phase_residual,
@@ -79,9 +85,9 @@ REFERENCE_K_KEYS = ("1.000000e+05", "1.000000e+07", "3.000000e+08")
 # item 5: how many objects of one wavenumber the amortised cost is measured over
 COST_OBJECT_COUNT = 50
 
+# "Gk" only: handover prompt 22 retired WKB_phase_function's "Tk" sector (module docstring)
 _SECTOR_DIAGNOSTICS = {
     "Gk": (Gk_omegaEff_sq, Gk_d_ln_omegaEff_dz),
-    "Tk": (Tk_omegaEff_sq, Tk_d_ln_omegaEff_dz),
 }
 
 
@@ -105,7 +111,6 @@ def _run(model, units, k, z_init, z_sample, sector="Gk", store_id=None) -> dict:
         sector=sector,
         omega_sq=omega_sq,
         d_ln_omega_dz=d_ln_omega_dz,
-        friction=False,
         task_label="test_residual_table_reuse",
         object_label="test",
     )
@@ -258,7 +263,7 @@ class TestTableIsShared(unittest.TestCase):
         samples = to_redshift_array([z for z in self.s.z_nodes if z <= anchor])
 
         worst, worst_label = 0, None
-        for sector in ("Gk", "Tk"):
+        for sector in ("Gk",):
             for call in (1, 2):
                 payload = _run(model, units, k, anchor, samples, sector=sector)
                 length = len(json.dumps(payload["metadata"]))
@@ -501,44 +506,6 @@ class TestAnchoringIsFree(unittest.TestCase):
                 worst_rho, worst_rho_case = err_rho, (name, f"{k:.3e}", err_rho_z)
         print(
             f"[anchoring] worst over {len(cases)} (model, k) cases: theta {worst:.3e} rad at "
-            f"{worst_case}, rho {worst_rho:.3e} rad at {worst_rho_case}; threshold "
-            f"{ANCHORING_TOL:g}"
-        )
-        self.assertLessEqual(worst, ANCHORING_TOL)
-        self.assertLessEqual(worst_rho, ANCHORING_TOL)
-
-    def test_phase_is_unchanged_in_the_transfer_function_sector(self):
-        """The ``Tk`` sector carries ``rho_T ~ -0.09`` rad, six orders larger than ``rho_G``, so
-        it is the sector where an anchoring change would show."""
-        response = production_response_grid(self.s.grid).as_float_list()
-        worst, worst_case = 0.0, None
-        worst_rho, worst_rho_case = 0.0, None
-        for model_key, model in (
-            ("LambdaCDMModel", self.s.lambdacdm),
-            ("QCDModel", self.s.qcd),
-        ):
-            for k, k_key in zip(REUSE_K_VALUES, REFERENCE_K_KEYS):
-                z_init = self.s.anchor(model_key, k_key)
-                samples = [z for z in response if z <= z_init]
-                err, err_z, err_rho, err_rho_z = self._compare(
-                    model,
-                    model.cosmology.units,
-                    self.s.z_nodes,
-                    k,
-                    z_init,
-                    samples,
-                    sector="Tk",
-                )
-                if err > worst:
-                    worst, worst_case = err, (model_key, f"{k:.3e}", err_z)
-                if err_rho > worst_rho:
-                    worst_rho, worst_rho_case = err_rho, (
-                        model_key,
-                        f"{k:.3e}",
-                        err_rho_z,
-                    )
-        print(
-            f"\n[anchoring, Tk] worst over six (model, k) cases: theta {worst:.3e} rad at "
             f"{worst_case}, rho {worst_rho:.3e} rad at {worst_rho_case}; threshold "
             f"{ANCHORING_TOL:g}"
         )

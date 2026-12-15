@@ -1,46 +1,392 @@
-from math import sqrt, log, atan2, sin, fabs, cos, exp
+import time
 from fractions import Fraction
-from typing import Optional, List
+from math import atan2, cos, exp, expm1, fabs, log, log1p, sin, sqrt
+from typing import List, Optional
 
 import ray
 
-from ComputeTargets import ModelProxy, BackgroundModel
-from ComputeTargets.WKB_Tk import Tk_omegaEff_sq, Tk_d_ln_omegaEff_dz
+from ComputeTargets import BackgroundModel, ModelProxy
+from ComputeTargets.WKB_Tk import Tk_d_ln_omegaEff_dz, Tk_omegaEff_sq
 from ComputeTargets.analytic_Tk import compute_analytic_T, compute_analytic_Tprime
-from CosmologyConcepts import wavenumber_exit_time, redshift_array, wavenumber, redshift
+from ComputeTargets.exact_phase import (
+    SIDE_SAMPLE_STANDOFFS,
+    cached_exact_phase,
+)
+from ComputeTargets.primitive_phase import exact_leading_phase, reduce_exactly_mod_2pi
+from CosmologyConcepts import redshift, redshift_array, wavenumber, wavenumber_exit_time
 from datastorekit import DatastoreObject
-from ComputeTargets.primitive_phase import reduce_exactly_mod_2pi
 from LiouvilleGreen.constants import TWO_PI
 from MetadataConcepts import store_tag
 from Quadrature.integration_metadata import IntegrationData, IntegrationSolver
-from Quadrature.integrators.WKB_phase_function import WKB_phase_function
+from Quadrature.integrators.WKB_phase_function import PHASE_SOLVER_LABEL
 from Units import check_units
 from config.defaults import DEFAULT_FLOAT_PRECISION
+
+#: the sector the transfer function's exact phase is solved in (ComputeTargets/exact_phase.py)
+TK_SECTOR = "Tk"
+
+#: the solver label the object records its phase and friction under. main.py registers one
+#: label for the WKB phase, today's; handover prompt 23 replaces it for both sectors
+#: (docs/handover/PHASE-REPAIR-DESIGN.md §4), so until then T records the label main.py has
+TK_PHASE_SOLVER_LABEL = PHASE_SOLVER_LABEL
+
+
+def _empty_integration_data() -> IntegrationData:
+    return IntegrationData(
+        compute_time=None,
+        compute_steps=None,
+        RHS_evaluations=None,
+        mean_RHS_time=None,
+        max_RHS_time=None,
+        min_RHS_time=None,
+    )
+
+
+# ---------------------------------------------------------------------------------------------
+# the representation (docs/handover/PHASE-REPAIR-DESIGN.md §1.2)
+# ---------------------------------------------------------------------------------------------
+
+
+def _match(model, z: float, omega: float, dln_omega_dz: float, T: float, Tprime: float):
+    """
+    Production's matching formula, unchanged: ``(B, delta)`` with
+    ``T = B sqrt(H_a/H) omega^-1/2 e^F sin(Theta + delta)``, ``Theta = 0`` at ``z``, reproducing
+    ``(T, T')`` there. ``omega`` and ``d ln omega/dz`` are the exact phase's; epsilon and c_s^2 are
+    read at ``z``.
+    """
+    f = model.functions
+    one_plus_z = 1.0 + z
+    eps = f.epsilon(z)
+    cs2 = f.wPerturbations(z)
+    sqrt_omega = sqrt(omega)
+    raw_cos = sqrt_omega * T
+    raw_sin = (
+        Tprime + (T / 2.0) * (dln_omega_dz + (eps - 3.0 * (1.0 + cs2)) / one_plus_z)
+    ) / sqrt_omega
+    # with delta = atan2(raw_cos, raw_sin), B > 0 reproduces the initial data (review §8.1)
+    return sqrt(raw_cos * raw_cos + raw_sin * raw_sin), atan2(raw_cos, raw_sin)
+
+
+def _converted(model, reading, z_at: float):
+    """
+    omega, d ln omega/dz and d ln M/dz from a reading taken at one side of a declared point:
+    alpha = (1+z) omega is formed there, the background (epsilon, c_s^2) read there, and both are
+    converted at the point's own 1 + z_at, so that the two sides are compared at the same 1 + z
+    (prompt 19's ``bp_rep.Bg.local`` with ``z_at``).
+    """
+    f = model.functions
+    s = 1.0 + z_at
+    omega = reading.alpha / s
+    dln_omega_dz = (reading.p - 1.0) / s
+    dlnM_dz = (
+        -f.epsilon(reading.z) / (2.0 * s)
+        - 0.5 * dln_omega_dz
+        + 1.5 * (1.0 + f.wPerturbations(reading.z)) / s
+    )
+    return omega, dln_omega_dz, dlnM_dz
+
+
+class _PieceBuilder:
+    """One piece while the task builds it: anchored at z_a (t_a), valid for t in (t_bottom, t_top]."""
+
+    def __init__(self, index, t_anchor, z_anchor, t_top, z_top, B, delta, c, R_a, H_a):
+        self.index = index
+        self.t_anchor = t_anchor
+        self.z_anchor = z_anchor
+        self.t_top = t_top
+        self.z_top = z_top
+        self.t_bottom = None
+        self.z_bottom = None
+        self.B = B
+        self.delta = delta
+        self.c = c
+        self.R_anchor = R_a
+        self.H_anchor = H_a
+        self.ends = {}
+
+    def theta_exact(self, k: float, cs_tau, z: float, R: float) -> Fraction:
+        """``Theta_j(z) = -[k cs_tau.delta(z_a, z) + R_a - R] + delta_j``, exactly."""
+        return exact_leading_phase(
+            k,
+            cs_tau,
+            self.z_anchor,
+            z,
+            sign=-1,
+            small_terms=(-self.R_anchor, R, self.delta),
+        )
+
+    def phi(self, R: float) -> float:
+        """``phi_j = c_j + delta_j - R_a + R``: four small terms, summed exactly, rounded once."""
+        return float(
+            Fraction(self.c)
+            + Fraction(self.delta)
+            - Fraction(self.R_anchor)
+            + Fraction(R)
+        )
+
+    def amplitude(self, model, z: float, omega: float, H: float) -> float:
+        """``M = B_j sqrt(H_a/H) omega^-1/2 e^{F(z_a, z)}``."""
+        return (
+            self.B
+            * sqrt(self.H_anchor / H / omega)
+            * exp(model.functions.friction_F.delta(self.z_anchor, z))
+        )
+
+    def end_sample(self, model, phase, t: float) -> dict:
+        """The piece's own reading at t = u -+ 2 sigma (an end sample: not a redshift row)."""
+        r = phase.read_t(t)
+        H = model.functions.Hubble(r.z)
+        return {
+            "t": t,
+            "M": self.amplitude(model, r.z, r.omega, H),
+            "dlnM_dz": r.dlnM_dz,
+            "phi": self.phi(r.R),
+            "omega": r.omega,
+        }
+
+    def payload(self) -> dict:
+        return {
+            "index": self.index,
+            "t_top": self.t_top,
+            "z_top": self.z_top,
+            "t_bottom": self.t_bottom,
+            "z_bottom": self.z_bottom,
+            "t_anchor": self.t_anchor,
+            "z_anchor": self.z_anchor,
+            "B": self.B,
+            "delta": self.delta,
+            "c": self.c,
+            "R_anchor": self.R_anchor,
+            "H_anchor": self.H_anchor,
+            "ends": {side: dict(v) for side, v in self.ends.items()},
+        }
+
+
+def Tk_WKB_payload(
+    model_proxy,
+    k_exit,
+    z_init: float,
+    T_init: float,
+    Tprime_init: float,
+    z_sample,
+) -> dict:
+    """
+    The transfer function on the exact phase (docs/handover/PHASE-REPAIR-DESIGN.md §1.2), as
+    prompt 19's ``bp_rep.Rep`` builds it, with the phase formed exactly. The body of the Ray task
+    ``compute_Tk_WKB``; callable directly, with no Ray runtime.
+
+    - **The solve:** ``cached_exact_phase(model, k_exit, "Tk", model.z_sample, store_id)``, one
+      per (model, k) per worker. A ``KummerSolveError`` propagates, with the adapter's note naming
+      the store id, k and the sector: nothing is returned and nothing is stored (design §2, P3).
+    - **Piece 0** is anchored at ``z_init``: production's matching formula with the exact omega and
+      d ln omega/dz read there, and ``T_init``, ``Tprime_init``.
+    - **A re-match at every declared point** ``u`` below the anchor and above the lowest sample,
+      from the adapter's own points (the cosmology's declaration): T and T' from the piece above,
+      its state at ``u + sigma`` and its phase, friction and 1 + z at ``u``; matched with the lower
+      side's omega, d ln omega/dz, epsilon and c_s^2 at ``u - sigma``; the new piece anchored at
+      ``z(u)`` with ``R_a = R(u - sigma)``, ``H_a = H(u - sigma)``.
+    - **Per sample:** ``Theta_j`` exactly (``exact_leading_phase``) and reduced exactly; ``M``,
+      ``d ln M/dz``, the exact omega; ``phi_j = c_j + delta_j - R_a + R`` from small terms;
+      ``T = M sin Theta_j``.
+    - **End samples** at ``u -+ 2 sigma`` for each point inside the sampled range, so that each
+      piece's splines run to its ends (prompt 22 §2.1, Q4: the straddling pair was measured and
+      not taken).
+    """
+    start = time.perf_counter()
+
+    k_wavenumber: wavenumber = k_exit.k
+    k = float(k_wavenumber.k)
+    z_init = float(z_init)
+    check_units(k_wavenumber, model_proxy)
+
+    model: BackgroundModel = model_proxy.get()
+    f = model.functions
+    cs_tau = f.cs_tau
+
+    z_list: List[float] = z_sample.as_float_list()
+    if len(z_list) == 0:
+        raise RuntimeError("Tk_WKB_payload: no sample redshifts were supplied")
+
+    phase, reused = cached_exact_phase(
+        model,
+        k_exit,
+        TK_SECTOR,
+        model.z_sample,
+        store_id=getattr(model_proxy, "store_id", None),
+    )
+    solve_time = time.perf_counter() - start
+
+    standoff = phase.standoff
+
+    # piece 0, at the numerical stop
+    t_init = log1p(z_init)
+    r0 = phase.read_t(t_init)
+    H_init = f.Hubble(z_init)
+    B0, delta0 = _match(model, z_init, r0.omega, r0.dln_omega_dz, T_init, Tprime_init)
+    piece = _PieceBuilder(
+        0, t_init, z_init, t_init, z_init, B0, delta0, 0.0, r0.R, H_init
+    )
+    pieces = [piece]
+
+    t_samples = [log1p(z) for z in z_list]
+    t_lowest, t_highest = min(t_samples), max(t_samples)
+
+    # The re-match: [18-the-representations-amplitude-jumps-with-h-at-qcds-break-points]. The
+    # amplitude carries sqrt(H), so carried across a discontinuity unchanged it would jump by
+    # (1/2) Delta H/H. Matching (T, T') again on the lower side moves B by exactly
+    # sqrt(H_-/H_+), up to the square root's second-order term -(Delta H/H)^2/8, -2.37e-9 at
+    # QCD's points (HYBRID-BREAKPOINTS.md §5.2, R1; design §5 rounds it to 2.4e-9).
+    below = sorted((u for u in phase.points if t_lowest < u < t_init), reverse=True)
+    for u in below:
+        z_b = expm1(u)
+        r_hi = phase.read_t(u + standoff, "hi")
+        r_lo = phase.read_t(u - standoff, "lo")
+
+        # the piece above at the point: its state at u + sigma, its phase, friction and 1 + z at
+        # u. The phase is formed exactly over the piece's span and reduced exactly before its
+        # sine and cosine: never k * float(delta), which costs an ulp of k x
+        # ([02-consumer-phi-below-the-storage-granularity])
+        om_hi, _, dlnM_hi = _converted(model, r_hi, z_b)
+        _, theta_up = reduce_exactly_mod_2pi(piece.theta_exact(k, cs_tau, z_b, r_hi.R))
+        a_up = piece.amplitude(model, z_b, om_hi, f.Hubble(r_hi.z))
+        T_up = a_up * sin(theta_up)
+        Tprime_up = T_up * dlnM_hi + a_up * om_hi * cos(theta_up)
+
+        # the lower side at u - sigma, converted at 1 + z(u); matched there
+        om_lo, dlno_lo, _ = _converted(model, r_lo, z_b)
+        B_lo, delta_lo = _match(model, r_lo.z, om_lo, dlno_lo, T_up, Tprime_up)
+
+        # c_j = k cs_tau.delta(z_init, z(u)), reduced exactly: phi on the new piece is formed from
+        # it and small terms, never from the difference of two numbers of size k x
+        _, c_lo = reduce_exactly_mod_2pi(
+            exact_leading_phase(k, cs_tau, z_init, z_b, sign=+1)
+        )
+
+        piece.t_bottom = u
+        piece.z_bottom = z_b
+        piece = _PieceBuilder(
+            len(pieces), u, z_b, u, z_b, B_lo, delta_lo, c_lo, r_lo.R, f.Hubble(r_lo.z)
+        )
+        pieces.append(piece)
+    piece.t_bottom = t_lowest
+    piece.z_bottom = expm1(t_lowest)
+
+    # end samples, u -+ 2 sigma, for each point strictly inside the sampled range (prompt 19's
+    # side_samples): the bottom end of the piece above it and the top end of the piece below
+    side = SIDE_SAMPLE_STANDOFFS * standoff
+    for above, below_piece in zip(pieces[:-1], pieces[1:]):
+        u = above.t_bottom
+        if t_lowest < u < t_highest:
+            above.ends["bottom"] = above.end_sample(model, phase, u + side)
+            below_piece.ends["top"] = below_piece.end_sample(model, phase, u - side)
+
+    # the samples
+    values = []
+    has_WKB_violation = False
+    WKB_violation_z = None
+    WKB_violation_efolds_subh = None
+    for z, t in zip(z_list, t_samples):
+        pc = next(p for p in pieces if t > p.t_bottom or p is pieces[-1])
+        r = phase.read(z)
+        H = f.Hubble(z)
+        theta_div_2pi, theta_mod_2pi = reduce_exactly_mod_2pi(
+            pc.theta_exact(k, cs_tau, z, r.R)
+        )
+        M = pc.amplitude(model, z, r.omega, H)
+
+        # the Liouville-Green diagnostics, as before: the frequency LG would have used and its
+        # validity criterion (nothing is built from them)
+        omega_WKB_sq = Tk_omegaEff_sq(model, k, z)
+        WKB_criterion = fabs(Tk_d_ln_omegaEff_dz(model, k, z)) / sqrt(
+            fabs(omega_WKB_sq)
+        )
+        if WKB_criterion > 1.0 and not has_WKB_violation:
+            has_WKB_violation = True
+            WKB_violation_z = z
+            WKB_violation_efolds_subh = log((1.0 + z) * k / H)
+
+        values.append(
+            {
+                "piece_index": pc.index,
+                "H_ratio": H_init / H,
+                "theta_div_2pi": theta_div_2pi,
+                "theta_mod_2pi": theta_mod_2pi,
+                "phi": pc.phi(r.R),
+                "friction": f.friction_F.delta(z_init, z),
+                "M": M,
+                "dlnM_dz": r.dlnM_dz,
+                "omega": r.omega,
+                "T_WKB": M * sin(theta_mod_2pi),
+                "omega_WKB_sq": omega_WKB_sq,
+                "WKB_criterion": WKB_criterion,
+            }
+        )
+
+    elapsed = time.perf_counter() - start
+    diagnostics = phase.diagnostics
+    return {
+        "exact_phase_settings": dict(phase.settings),
+        "pieces": [p.payload() for p in pieces],
+        "values": values,
+        "stage_1_data": IntegrationData(
+            compute_time=solve_time,
+            compute_steps=int(diagnostics["K_steps"]),
+            RHS_evaluations=int(diagnostics["problem_calls_total"]),
+            mean_RHS_time=None,
+            max_RHS_time=None,
+            min_RHS_time=None,
+        ),
+        "stage_2_data": IntegrationData(
+            compute_time=elapsed - solve_time,
+            compute_steps=len(values),
+            RHS_evaluations=None,
+            mean_RHS_time=None,
+            max_RHS_time=None,
+            min_RHS_time=None,
+        ),
+        "friction_data": _empty_integration_data(),
+        "phase_solver_label": TK_PHASE_SOLVER_LABEL,
+        "friction_solver_label": TK_PHASE_SOLVER_LABEL,
+        "has_WKB_violation": has_WKB_violation,
+        "WKB_violation_z": WKB_violation_z,
+        "WKB_violation_efolds_subh": WKB_violation_efolds_subh,
+        # compact: persisted as JSON in a String(DEFAULT_STRING_LENGTH) column
+        "metadata": {
+            "solver": "exact-phase",
+            "sector": TK_SECTOR,
+            "reused": bool(reused),
+            "pieces": len(pieces),
+            "junction_moved": bool(phase.junction.moved),
+            "kc_intervals": int(diagnostics["kc_intervals"]),
+            "K_steps": int(diagnostics["K_steps"]),
+        },
+    }
+
+
+@ray.remote
+def compute_Tk_WKB(model_proxy, k_exit, z_init, T_init, Tprime_init, z_sample) -> dict:
+    """The Ray task: a thin wrapper of ``Tk_WKB_payload``, whose result is a plain payload."""
+    return Tk_WKB_payload(model_proxy, k_exit, z_init, T_init, Tprime_init, z_sample)
 
 
 class TkWKBIntegration(DatastoreObject):
     """
-    Encapsulates all sample points produced for a calculation of the Liouville-Green (WKB)
-    phase function for the transfer function.
+    The transfer function in its Liouville-Green (WKB) region, on the exact phase
+    (``docs/handover/PHASE-REPAIR-DESIGN.md`` §1.2; handover prompt 22).
 
-    Both of the redshift-dependent quantities this class stores come from the background
-    model's cumulative Gauss-Legendre tables (``prompts/GkTk-remedial``, prompts 03, 04, 06,
-    07), not from an ODE: the phase is
-    ``theta_T(z; z_init) = -[k cs_tau.delta(z_init, z) + rho_T.delta(z_init, z)]`` with
-    ``cs_tau`` the sound horizon ``int c_s dz/H``, and the Liouville-Green friction exponent is
-    ``friction_F.delta(z_init, z)`` with ``dF/dz = +(3/2)(1 + c_s^2)/(1+z)``, negative for
-    ``z < z_init``. The friction ODE that used to supply the latter -- a DOP853 solve of
-    ``dF/dz`` at the production tolerances, whose right-hand side lived in this module -- carried
-    2.3e-7 to 4.1e-7 of relative amplitude error set by ``rtol`` (review §12.3), where the table
-    is at 1e-14 absolute in ``F``. It survives only inside
-    ``ComputeTargets/tests/test_background_cs_tau_friction.py``, the test that measures what it
-    cost.
+    ``compute()`` runs ``compute_Tk_WKB``, whose body is ``Tk_WKB_payload``: one solve of Kummer's
+    equation per (model, k) for the exact non-oscillatory phase (``ComputeTargets/exact_phase.py``,
+    served from the worker's cache), then the representation of ``bp_rep.Rep``: piece 0 matched to
+    ``(T_init, T'_init)`` at ``z_init`` with production's matching formula and the exact omega, and
+    a re-match at every declared point below it. ``store()`` turns that payload into the values and
+    the pieces. Per sample a value holds ``Theta`` (exactly reduced), ``phi`` (``theta_residual``,
+    formed from small terms), the amplitude ``M`` with its ``e^F``, ``d ln M/dz``, the exact omega and
+    the piece index; per piece a ``TkWKBPiece`` holds its constants and its end samples.
 
-    There is no tolerance anywhere in this object. ``atol`` and ``rtol`` lost their referent in
-    the computation when the tables replaced the ODEs, and prompt 05 of
-    ``prompts/tolerance-convergence`` removed them from the datastore lookup key as well: what
-    keys this target now is ``rho_gauss_order``, the order of the phase residual table, which is
-    the one accuracy parameter it has.
+    The lookup key's accuracy half is the exact phase's settings (``exact_phase_settings()``); the
+    phase residual table ``rho`` and its Gauss order no longer enter ``T`` (they stay for ``G`` until
+    handover prompt 23). A solve that does not pass raises ``KummerSolveError`` out of ``store()``,
+    with the adapter's note naming the store id, ``k`` and the sector; nothing is stored.
 
     It starts from a ``TkNumericIntegration``'s stop point, and since prompt 07 of
     ``prompts/datastore-integrity`` it carries that row's serial, ``numeric_serial``, from
@@ -127,9 +473,10 @@ class TkWKBIntegration(DatastoreObject):
             self._init_efolds_subh = None
             self._metadata = None
 
-            # nothing has been computed and no row is behind us, so there is no order to report
-            # yet; store() fills it from the payload the phase function returns
-            self._rho_gauss_order = None
+            # nothing has been computed and no row is behind us, so there are no settings to
+            # report yet; store() fills them from the payload the task returns
+            self._exact_phase_settings = None
+            self._pieces = None
 
             self._phase_solver = None
             self._friction_solver = None
@@ -152,10 +499,11 @@ class TkWKBIntegration(DatastoreObject):
             self._init_efolds_subh = payload["init_efolds_subh"]
             self._metadata = payload["metadata"]
 
-            # the order the row records, which is the order this object's phase was tabulated
-            # at. It is a payload key of its own and not read off "metadata", because that
-            # column is nullable and carries JSON the factory may not have to hand
-            self._rho_gauss_order = payload["rho_gauss_order"]
+            # the exact phase's settings the row records, which are the settings this object's
+            # phase was solved at. A payload key of its own and not read off "metadata", because
+            # that column is nullable and carries JSON the factory may not have to hand
+            self._exact_phase_settings = payload["exact_phase_settings"]
+            self._pieces = payload["pieces"]
 
             self._phase_solver = payload["phase_solver"]
             self._friction_solver = payload["friction_solver"]
@@ -199,28 +547,34 @@ class TkWKBIntegration(DatastoreObject):
 
         self._compute_ref = None
 
-    # The Gauss-Legendre order of the phase residual table, and -- since prompt 05 of
-    # prompts/tolerance-convergence -- this object's datastore lookup key.
-    #
-    # Prompt 05 made this accessor read phase_residual.RHO_GAUSS_ORDER at call time, which is the
-    # right answer for the *key* and the wrong one for the *object*: a property that re-reads a
-    # module constant reports what the module currently says, not what this object was built at.
-    # Since prompt 05b it reports the order recorded on the path the object came into existence
-    # by -- the residual table's own order on the compute path (store(), from the phase
-    # function's payload), the row's column on the rehydration path (__init__, from the
-    # factory's payload). build() goes on filtering on the module constant, which is the lookup
-    # semantics -- give me a row computed at the order this run is configured for -- so a row
-    # written at any other order is a different row rather than a miss to repair.
+    # The exact phase's settings, and -- since handover prompt 22 -- the accuracy half of this
+    # object's datastore lookup key, in place of rho_gauss_order. As rho_gauss_order did since
+    # prompts/tolerance-convergence prompt 05b, this reports what the object was built at -- the
+    # solve's own settings on the compute path (store(), from the task's payload), the row's
+    # columns on the rehydration path (__init__, from the factory's payload) -- while build()
+    # filters on exact_phase_settings() read at call time, so a row solved at other settings is a
+    # different row rather than a miss to repair.
     @property
-    def rho_gauss_order(self) -> int:
-        if self._rho_gauss_order is None:
+    def exact_phase_settings(self) -> dict:
+        if self._exact_phase_settings is None:
             raise RuntimeError(
-                "TkWKBIntegration: rho_gauss_order was read before this object had one. It is "
-                "the order the phase residual table was built at, so it exists only once the "
-                "object has been computed (store()) or rehydrated from a row."
+                "TkWKBIntegration: exact_phase_settings was read before this object had them. "
+                "They are the settings its exact phase was solved at, so they exist only once "
+                "the object has been computed (store()) or rehydrated from a row."
             )
 
-        return self._rho_gauss_order
+        return dict(self._exact_phase_settings)
+
+    @property
+    def pieces(self) -> List["TkWKBPiece"]:
+        """The representation's pieces, in order from the anchor down (``TkWKBPiece``)."""
+        if hasattr(self, "_do_not_populate"):
+            raise RuntimeError(
+                "TkWKBIntegration: pieces read but _do_not_populate is set"
+            )
+        if self._pieces is None:
+            raise RuntimeError("pieces have not yet been populated")
+        return self._pieces
 
     @property
     def numeric_serial(self) -> Optional[int]:
@@ -414,24 +768,15 @@ class TkWKBIntegration(DatastoreObject):
             )
             print(f"     This may lead to meaningless results.")
 
-        # phase and friction both come from the background model's tables (sound horizon and
-        # friction_F); no tolerances, and since prompt 05 of prompts/tolerance-convergence none in
-        # the lookup key either -- what is keyed is the residual table's Gauss order.
-        # WKB_phase_function builds that table at the order this run is configured at
-        # (phase_residual.RHO_GAUSS_ORDER, resolved when the table is built) and hands the order
-        # back in its payload, which is what store() records as self.rho_gauss_order -- so the
-        # object reports what it used (prompt 05b).
-        self._compute_ref = WKB_phase_function.remote(
+        # the exact phase, the representation and the samples: Tk_WKB_payload, run as a Ray task
+        # so that the adapter's per-worker cache serves every object of this k (design §2, P2)
+        self._compute_ref = compute_Tk_WKB.remote(
             self._model_proxy,
             self._k_exit,
             self._z_init,
+            self._T_init,
+            self._Tprime_init,
             self._z_sample,
-            sector="Tk",
-            omega_sq=Tk_omegaEff_sq,
-            d_ln_omega_dz=Tk_d_ln_omegaEff_dz,
-            friction=True,
-            task_label="compute_Tk_WKB_phase",
-            object_label="T_k(z)",
         )
         return self._compute_ref
 
@@ -448,9 +793,20 @@ class TkWKBIntegration(DatastoreObject):
         if len(resolved) == 0:
             return None
 
-        # retrieve result and populate our internal fields from the payload
+        # retrieve result and populate our internal fields from the payload. A solve that did not
+        # pass raises KummerSolveError here, with the adapter's note naming the store id, k and
+        # the sector (design §2, P3): nothing below runs, and nothing is stored
         data = ray.get(self._compute_ref)
         self._compute_ref = None
+
+        model: BackgroundModel = self._model_proxy.get()
+
+        values = data["values"]
+        if len(values) != len(self._z_sample):
+            raise RuntimeError(
+                f"TkWKBIntegration: the task returned {len(values)} samples for "
+                f"{len(self._z_sample)} sample redshifts"
+            )
 
         self._stage_1 = data["stage_1_data"]
         self._stage_2 = data["stage_2_data"]
@@ -462,106 +818,21 @@ class TkWKBIntegration(DatastoreObject):
 
         self._metadata = data["metadata"]
 
-        # the order the residual table was actually built at, carried out of the table by
-        # WKB_phase_function. This is what makes the record faithful: the factory's store()
-        # writes this value into the key column, so a table built at any order records that
-        # order rather than whatever the module constant happens to say when the row is written
-        self._rho_gauss_order = int(data["rho_gauss_order"])
-
-        model: BackgroundModel = self._model_proxy.get()
+        # the settings the exact phase was actually solved at, carried out of the solve: the
+        # factory writes these into the key columns
+        self._exact_phase_settings = dict(data["exact_phase_settings"])
 
         H_init = model.functions.Hubble(self._z_init)
-        eps_init = model.functions.epsilon(self._z_init)
+        self._init_efolds_subh = log((1.0 + self._z_init) * self.k.k / H_init)
 
-        one_plus_z_init = 1.0 + self._z_init
-        k_over_aH = one_plus_z_init * self.k.k / H_init
-        self._init_efolds_subh = log(k_over_aH)
-
-        # can assume here that omega_WKB_sq_init > 0 and the WKB criterion < 1.
-        # This has been checked in compute()
-        omega_WKB_sq_init = Tk_omegaEff_sq(model, self._k_exit.k.k, self._z_init)
-        d_ln_omega_WKB_init = Tk_d_ln_omegaEff_dz(model, self._k_exit.k.k, self._z_init)
-        cs2_init = model.functions.wPerturbations(self._z_init)
-
-        # in the Green's function WKB calculation we adjust the phase so that the cos part of the
-        # solution is absent. This is because when we compute Gr_k(z, z') for a source z' inside the horizon,
-        # the boundary conditions kill the cos part. Hence, when we fix the response time z and
-        # assemble Gr_k for all possible values of z', we will pick up a discontinuity in the phase and
-        # coefficient if we don't also kill the cos for z' outside the horizon.
-
-        # there is no similar effect for the transfer function, but we still make the same shift
-        # so that we only get a sin solution. This at least simplifies the representation a bit.
-
-        # STEP 1. USE INITIAL DATA TO FIX THE COEFFICIENTS OF THE LIOUVILLE-GREEN SOLUTION
-        #   alpha sin( theta ) + beta cos( theta )
-        # (for now we are ignoring the effective friction term, except for its contribution
-        # to fixing the values of alpha and beta
-        omega_WKB_init = sqrt(omega_WKB_sq_init)
-        sqrt_omega_WKB_init = sqrt(omega_WKB_init)
-
-        raw_cos_coeff = sqrt_omega_WKB_init * self._T_init
-        raw_sin_coeff = (
-            self._Tprime_init
-            + (self._T_init / 2.0)
-            * (
-                d_ln_omega_WKB_init
-                + (eps_init - 3.0 * (1.0 + cs2_init)) / one_plus_z_init
-            )
-        ) / sqrt_omega_WKB_init
-
-        # STEP 2. WRITE THE SOLUTION IN THE FORM
-        #   B sin ( theta + deltaTheta )
-        # With deltaTheta = atan2(raw_cos, raw_sin) the sign of B sin(deltaTheta) is the sign of
-        # raw_cos, i.e. of T_init, so B > 0 already reproduces the initial data: the sign
-        # correction that used to follow here was provably +1 in every case (review §8.1, and
-        # the identical code in GkWKBIntegration.store() that prompt 06 removed) and has been
-        # removed.
-        deltaTheta = atan2(raw_cos_coeff, raw_sin_coeff)
-        B = sqrt(raw_cos_coeff * raw_cos_coeff + raw_sin_coeff * raw_sin_coeff)
-
-        # evaluate the new coefficients of the sin and cos terms
+        # the pieces; piece 0's B is the object's sin_coeff, as the matching formula's B was
+        # before (cos_coeff = 0: the representation is a pure sine, review §8.1)
+        self._pieces = [TkWKBPiece.from_payload(piece) for piece in data["pieces"]]
+        self._sin_coeff = self._pieces[0].B
         self._cos_coeff = 0.0
-        self._sin_coeff = B
 
-        # STEP 3. APPLY THE SHIFT TO THE PHASE FUNCTION
-        # change theta to theta + deltaTheta per sample. Since prompts/levin-phase-floor prompt
-        # 06 the sum is formed exactly -- WKB_phase_function hands back each sample's phase as an
-        # exact rational, deltaTheta is added to it exactly -- and reduced exactly against 2pi
-        # itself (reduce_exactly_mod_2pi), where until then deltaTheta was added to a double
-        # remainder already reduced against TWO_PI. No cross-sample rebase (README §2 (e); review
-        # §8.1). There is only one TkWKBIntegration object per k, so the cross-object stitching
-        # the Green's function needs does not arise here (review §12.7); the exactness is still
-        # worth having, because the stored theta + deltaTheta is then the phase and nothing else.
-        #
-        # The small part of the phase, theta_residual = theta + k cs_tau.delta(z_init, z) =
-        # deltaTheta - rho_T.delta(z_init, z), is stored beside it, formed from those two small
-        # terms and never by subtracting two numbers of size k cs_tau. TkSourceFunctions, anchored
-        # at the same z_init, takes it as its phi directly
-        # ([02-consumer-phi-below-the-storage-granularity]).
-        delta_theta_exact = Fraction(deltaTheta)
-        theta_div_2pi_sample = []
-        theta_mod_2pi_sample = []
-        theta_residual_sample = []
-        for theta_exact, rho_delta in zip(
-            data["theta_exact_sample"], data["rho_delta_sample"]
-        ):
-            theta_div_2pi, theta_mod_2pi = reduce_exactly_mod_2pi(
-                theta_exact + delta_theta_exact
-            )
-            theta_div_2pi_sample.append(theta_div_2pi)
-            theta_mod_2pi_sample.append(theta_mod_2pi)
-            theta_residual_sample.append(deltaTheta - rho_delta)
-
-        # friction_sample[i] is friction_F.delta(z_init, z_i) = F(z_i) - F(z_init), evaluated
-        # from the background model's friction_F table (prompt 04). It is negative for
-        # z_i < z_init, which is the sign exp() below needs; the retired ODE accumulated the
-        # same quantity from F(z_init) = 0.
-        friction_sample = data["friction_sample"]
-
-        # STEP 4. EVALUATE THE FULL LIOUVILLE-GREEN SOLUTIONS
         self._values = []
-        for i in range(len(theta_mod_2pi_sample)):
-            current_z = self._z_sample[i]
+        for current_z, value in zip(self._z_sample, values):
             current_z_float = current_z.z
             H = model.functions.Hubble(current_z_float)
             tau = model.functions.tau(current_z_float)
@@ -575,40 +846,18 @@ class TkWKBIntegration(DatastoreObject):
                 self.k.k, wPerturbations, tau, H
             )
 
-            omega_sq = Tk_omegaEff_sq(model, self.k.k, current_z_float)
-            omega = sqrt(omega_sq)
-
-            WKB_criterion = fabs(
-                Tk_d_ln_omegaEff_dz(model, self.k.k, current_z_float)
-            ) / sqrt(fabs(omega_sq))
-
-            H_ratio = H_init / H
-            norm_factor = sqrt(H_ratio / omega)
-
-            # no need to include theta div 2pi in the calculation of the Liouville-Green solution
-            # (and indeed it may be more accurate if we don't)
-            T_WKB = (
-                norm_factor
-                * exp(friction_sample[i])
-                * (
-                    self._cos_coeff * cos(theta_mod_2pi_sample[i])
-                    + self._sin_coeff * sin(theta_mod_2pi_sample[i])
-                )
-            )
-
-            # create new GkWKBValue object
             self._values.append(
                 TkWKBValue(
                     None,
                     current_z,
-                    H_ratio,
-                    theta_mod_2pi_sample[i],
-                    theta_div_2pi_sample[i],
-                    friction_sample[i],
-                    theta_residual=theta_residual_sample[i],
-                    omega_WKB_sq=omega_sq,
-                    WKB_criterion=WKB_criterion,
-                    T_WKB=T_WKB,
+                    value["H_ratio"],
+                    value["theta_mod_2pi"],
+                    value["theta_div_2pi"],
+                    value["friction"],
+                    theta_residual=value["phi"],
+                    omega_WKB_sq=value["omega_WKB_sq"],
+                    WKB_criterion=value["WKB_criterion"],
+                    T_WKB=value["T_WKB"],
                     analytic_T_rad=analytic_T_rad,
                     analytic_Tprime_rad=analytic_Tprime_rad,
                     analytic_T_w=analytic_T_w,
@@ -616,6 +865,10 @@ class TkWKBIntegration(DatastoreObject):
                     sin_coeff=self._sin_coeff,
                     cos_coeff=self._cos_coeff,
                     z_init=self._z_init,
+                    M=value["M"],
+                    dlnM_dz=value["dlnM_dz"],
+                    omega=value["omega"],
+                    piece_index=value["piece_index"],
                 )
             )
 
@@ -645,6 +898,10 @@ class TkWKBValue(DatastoreObject):
         analytic_T_w: Optional[float] = None,
         analytic_Tprime_w: Optional[float] = None,
         theta_residual: Optional[float] = None,
+        M: Optional[float] = None,
+        dlnM_dz: Optional[float] = None,
+        omega: Optional[float] = None,
+        piece_index: Optional[int] = None,
     ):
         DatastoreObject.__init__(self, store_id)
 
@@ -653,10 +910,17 @@ class TkWKBValue(DatastoreObject):
 
         self._theta_mod_2pi = theta_mod_2pi
         self._theta_div_2pi = theta_div_2pi
-        # the small part of the phase, theta + k L.delta(z_init, z) = deltaTheta - rho.delta,
-        # formed from those two small terms (prompts/levin-phase-floor prompt 06); None for a
-        # value read from a store written before it
+        # phi, the small part of the phase, theta + k cs_tau.delta(z_init, z): since handover
+        # prompt 22, c_j + delta_j - R_a + R on piece j, formed from those small terms
+        # (prompts/levin-phase-floor prompt 06 began storing it); None for a value read from a
+        # store written before prompt 06
         self._theta_residual = theta_residual
+        # the exact phase's readings and the piece (handover prompt 22): the amplitude M with its
+        # e^F, d ln M/dz, the exact omega, and which piece of the representation the sample is on
+        self._M = M
+        self._dlnM_dz = dlnM_dz
+        self._omega = omega
+        self._piece_index = piece_index
         self._friction = friction
         self._omega_WKB_sq = omega_WKB_sq
         self._WKB_criterion = WKB_criterion
@@ -698,13 +962,34 @@ class TkWKBValue(DatastoreObject):
 
     @property
     def theta_residual(self) -> Optional[float]:
-        """``theta + k L.delta(z_init, z) = deltaTheta - rho.delta(z_init, z)``, the small part of
-        the phase, formed from its two small terms; the consumers build their ``phi`` from it.
+        """``phi = theta + k cs_tau.delta(z_init, z)``, the small part of the phase: on piece j,
+        ``c_j + delta_j - R_a + R(z)``, formed from those small terms. ``TkSourceFunctions``
+        splines it per piece.
         """
         return self._theta_residual
 
     @property
-    def theta(self) -> int:
+    def M(self) -> Optional[float]:
+        """The amplitude ``B_j sqrt(H_a/H) omega^-1/2 e^{F(z_a, z)}`` on the sample's piece."""
+        return self._M
+
+    @property
+    def dlnM_dz(self) -> Optional[float]:
+        """``d ln M/dz`` from the exact phase's reading."""
+        return self._dlnM_dz
+
+    @property
+    def omega(self) -> Optional[float]:
+        """The exact phase's omega, ``d theta/dz`` (not the Liouville-Green one)."""
+        return self._omega
+
+    @property
+    def piece_index(self) -> Optional[int]:
+        """The index of the piece of the representation the sample lies on."""
+        return self._piece_index
+
+    @property
+    def theta(self) -> float:
         return self._theta_div_2pi * TWO_PI + self._theta_mod_2pi
 
     @property
@@ -750,3 +1035,142 @@ class TkWKBValue(DatastoreObject):
     @property
     def z_init(self) -> Optional[float]:
         return self._z_init
+
+
+#: the end samples a piece carries, by side, and the quantities each holds
+TK_PIECE_END_SIDES = ("top", "bottom")
+TK_PIECE_END_FIELDS = ("t", "M", "dlnM_dz", "phi", "omega")
+
+
+class TkWKBPiece(DatastoreObject):
+    """
+    One piece of the representation of ``T`` (``docs/handover/PHASE-REPAIR-DESIGN.md`` §1.2, §3):
+    valid for ``log(1+z)`` in ``(t_bottom, t_top]``, anchored at ``z_anchor`` (``z_init`` for piece 0,
+    a declared point's own ``z(u)`` for the others), with ``T = B sqrt(H_anchor/H) omega^-1/2
+    e^{F(z_anchor, z)} sin(Theta)``, ``Theta = -[k cs_tau.delta(z_anchor, z) + R_anchor - R] + delta``,
+    and ``c = k cs_tau.delta(z_init, z_anchor)`` reduced exactly modulo 2pi (zero on piece 0), so
+    that ``phi = c + delta - R_anchor + R``.
+
+    ``top_end`` and ``bottom_end`` are its end samples, at ``u -+ 2 sigma`` of the declared point that
+    ends it, where that point lies inside the sampled range (handover prompt 22 §2.1, Q4): dicts
+    of ``t``, ``M``, ``d ln M/dz``, ``phi`` and ``omega``, or ``None``. They are not redshift rows: two
+    of them lie 4 sigma = 4e-12 apart in ``t``, where a redshift row is identified to 1e-7 relative.
+    """
+
+    def __init__(
+        self,
+        store_id: Optional[int],
+        index: int,
+        t_top: float,
+        z_top: float,
+        t_bottom: float,
+        z_bottom: float,
+        t_anchor: float,
+        z_anchor: float,
+        B: float,
+        delta: float,
+        c: float,
+        R_anchor: float,
+        H_anchor: float,
+        top_end: Optional[dict] = None,
+        bottom_end: Optional[dict] = None,
+    ):
+        DatastoreObject.__init__(self, store_id)
+        self._index = int(index)
+        self._t_top = t_top
+        self._z_top = z_top
+        self._t_bottom = t_bottom
+        self._z_bottom = z_bottom
+        self._t_anchor = t_anchor
+        self._z_anchor = z_anchor
+        self._B = B
+        self._delta = delta
+        self._c = c
+        self._R_anchor = R_anchor
+        self._H_anchor = H_anchor
+        for name, end in (("top_end", top_end), ("bottom_end", bottom_end)):
+            if end is not None and set(end) != set(TK_PIECE_END_FIELDS):
+                raise ValueError(
+                    f"TkWKBPiece: {name} must hold exactly {TK_PIECE_END_FIELDS} "
+                    f"(got {sorted(end)})"
+                )
+        self._top_end = dict(top_end) if top_end is not None else None
+        self._bottom_end = dict(bottom_end) if bottom_end is not None else None
+
+    @classmethod
+    def from_payload(cls, piece: dict) -> "TkWKBPiece":
+        """From one entry of ``Tk_WKB_payload``'s ``"pieces"``."""
+        ends = piece["ends"]
+        return cls(
+            None,
+            piece["index"],
+            piece["t_top"],
+            piece["z_top"],
+            piece["t_bottom"],
+            piece["z_bottom"],
+            piece["t_anchor"],
+            piece["z_anchor"],
+            piece["B"],
+            piece["delta"],
+            piece["c"],
+            piece["R_anchor"],
+            piece["H_anchor"],
+            top_end=ends.get("top"),
+            bottom_end=ends.get("bottom"),
+        )
+
+    @property
+    def index(self) -> int:
+        return self._index
+
+    @property
+    def t_top(self) -> float:
+        return self._t_top
+
+    @property
+    def z_top(self) -> float:
+        return self._z_top
+
+    @property
+    def t_bottom(self) -> float:
+        return self._t_bottom
+
+    @property
+    def z_bottom(self) -> float:
+        return self._z_bottom
+
+    @property
+    def t_anchor(self) -> float:
+        return self._t_anchor
+
+    @property
+    def z_anchor(self) -> float:
+        return self._z_anchor
+
+    @property
+    def B(self) -> float:
+        return self._B
+
+    @property
+    def delta(self) -> float:
+        return self._delta
+
+    @property
+    def c(self) -> float:
+        return self._c
+
+    @property
+    def R_anchor(self) -> float:
+        return self._R_anchor
+
+    @property
+    def H_anchor(self) -> float:
+        return self._H_anchor
+
+    @property
+    def top_end(self) -> Optional[dict]:
+        return dict(self._top_end) if self._top_end is not None else None
+
+    @property
+    def bottom_end(self) -> Optional[dict]:
+        return dict(self._bottom_end) if self._bottom_end is not None else None
