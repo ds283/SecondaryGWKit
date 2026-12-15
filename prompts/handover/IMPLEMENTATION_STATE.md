@@ -278,6 +278,12 @@ Four issues are **opened** from its `issues.md`, so §3 holds **twenty-seven**. 
 written after the user has seen the result. Whether `AdaptiveLevin`'s lazy `mpmath`, `seaborn` and
 `matplotlib` imports stay is still the user's question (design §2, P1).
 
+**A follow-up commit to prompt 20 (2026-12-15)** closed
+`[20-adaptivelevins-tests-still-import-utilities]`: no `AdaptiveLevin` test imports `utilities` now,
+and the boundary test checks the tests too. It opened
+`[20-adaptivelevins-parent-comparison-tests-need-this-repositorys-history]`, so §3 still holds
+**twenty-seven**.
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -805,15 +811,19 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   `out/harness_equivalence.txt` §5. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md`
   §1.1.
 
-- **[20-adaptivelevins-tests-still-import-utilities]** *(opened 2026-12-15 by prompt 20, its
-  `issues.md` item 3)* — `AdaptiveLevin` no longer imports `utilities`, but
-  `AdaptiveLevin/tests/test_levin_quadrature.py:21` still does, for `format_time` in progress
-  prints. Prompt 20 forbade editing an existing `AdaptiveLevin` test, and §2.5's boundary covers the
-  library, not its tests. The prompt's Gate grep, written as finding one line, found these two.
-  **Impact:** `AdaptiveLevin` cannot be extracted with its tests as they stand. **Next step:** the
-  test imports `levin_quadrature._format_time` instead. Records:
-  [`collocation-package/issues.md`](../../docs/handover/collocation-package/issues.md). Indexed at
-  `docs/OPEN_ISSUES.md` §1.1.
+- **[20-adaptivelevins-parent-comparison-tests-need-this-repositorys-history]** *(opened
+  2026-12-15 by a follow-up commit to prompt 20)* — Five `AdaptiveLevin` test modules
+  (`test_levin_cc_estimate`, `test_levin_end_nodes`, `test_levin_knots`, `test_levin_leaf_values`,
+  `test_levin_trust_yardstick`) compare today's `levin_quadrature` with an earlier one: they read
+  `AdaptiveLevin/levin_quadrature.py` at a fixed commit of this repository with `git show` and
+  execute it under another name. Each of those six sources (4f4f9ed, 50277f3, 5ff8a5e, ca1d8cf and
+  d405658, plus the 3f2a36d that `test_levin_global_budget` cites but does not run) has
+  `from utilities import format_time` at module scope. The import-boundary test reads the tests'
+  own imports with `ast` and cannot see these. **Impact:** `AdaptiveLevin`'s tests still need this
+  repository's git history and its `utilities` module, so `AdaptiveLevin` cannot be extracted with
+  them as they stand. **Next step:** at extraction, either carry each parent source in as a fixture
+  file and drop its `utilities` import, or retire the comparisons whose campaign has closed.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
 - **[20-the-collocation-tests-cannot-see-a-kc-regression-below-1e-13]** *(opened 2026-12-15 by
   prompt 20, its `issues.md` item 4)* — The `Collocation` tests read $K_c$'s error against
@@ -1065,6 +1075,28 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by follow-up commits to prompt 20, 2026-12-15:
+
+- **[20-adaptivelevins-tests-still-import-utilities]** *(opened 2026-12-15 by prompt 20, its
+  `issues.md` item 3)* — `AdaptiveLevin` no longer imports `utilities`, but
+  `AdaptiveLevin/tests/test_levin_quadrature.py:21` still does, for `format_time` in progress
+  prints. Prompt 20 forbade editing an existing `AdaptiveLevin` test, and §2.5's boundary covers the
+  library, not its tests. The prompt's Gate grep, written as finding one line, found these two.
+  **Impact:** `AdaptiveLevin` cannot be extracted with its tests as they stand. **Next step:** the
+  test imports `levin_quadrature._format_time` instead. Records:
+  [`collocation-package/issues.md`](../../docs/handover/collocation-package/issues.md). Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+  **Closed 2026-12-15 by a follow-up commit to prompt 20.** `test_levin_quadrature.py` imports
+  `levin_quadrature._format_time` (as `format_time`, so its four progress prints are unchanged), and
+  `test_levin_format_time.py` compares `_format_time` with `utilities.format_time`'s strings, taken
+  at b3ec00810 and written into the test. A new test in `test_levin_import_boundary.py` checks that
+  no module under `AdaptiveLevin/tests/` imports a module of this repository other than
+  `AdaptiveLevin` and `Collocation`. It was seen to fail with a `utilities` import put back.
+  `AdaptiveLevin/tests` went from 170 to 171 tests, all passing. Tests that execute old sources
+  fetched with `git show` are outside what an `ast` check sees:
+  `[20-adaptivelevins-parent-comparison-tests-need-this-repositorys-history]`, opened in §3.
 
 Closed by the user's decision D8, 2026-12-15:
 

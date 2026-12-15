@@ -17,8 +17,8 @@ from AdaptiveLevin.levin_quadrature import (
     _sample_vectorized,
     _changes_sign,
     _node_partition_variation,
+    _format_time as format_time,
 )
-from utilities import format_time
 
 
 def _phase_variation(theta_nodes, theta_prime_nodes) -> float:

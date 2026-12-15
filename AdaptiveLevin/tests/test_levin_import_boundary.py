@@ -10,6 +10,11 @@ diagnostics writer). It imports no other module of this repository; until prompt
 Whether the three lazy imports stay is the user's open question (``PHASE-REPAIR-DESIGN.md`` §2,
 P1); this test names them so that any other import, or any of them elsewhere, fails.
 
+The tests may import more (``mpmath`` at module scope, say), but no module of this repository
+but AdaptiveLevin and ``Collocation`` (``[20-adaptivelevins-tests-still-import-utilities]``,
+closed). Five of them also execute an earlier ``levin_quadrature.py`` read with ``git show``, which
+this check cannot see: ``[20-adaptivelevins-parent-comparison-tests-need-this-repositorys-history]``.
+
 Each module's source is read with ``ast`` and every ``Import`` and ``ImportFrom`` walked, those
 inside functions included; a name's top-level package is classified by
 ``sys.stdlib_module_names``.
@@ -123,6 +128,15 @@ class TestAdaptiveLevinImportBoundary(unittest.TestCase):
         self.assertIn("Collocation", names)
         for path in package_modules():
             tops = {top for top, _, _ in imports_of(path.read_text())}
+            with self.subTest(module=path.name):
+                self.assertEqual(tops & names, {"Collocation", SELF} & tops)
+
+    def test_no_test_imports_a_module_of_this_repository_but_these_two(self):
+        names = repository_modules()
+        tests = sorted((PACKAGE / "tests").rglob("*.py"))
+        self.assertIn(Path(__file__).resolve(), tests)
+        for path in tests:
+            tops = {top for top, _, _ in imports_of(path.read_text(), str(path))}
             with self.subTest(module=path.name):
                 self.assertEqual(tops & names, {"Collocation", SELF} & tops)
 
