@@ -711,6 +711,49 @@ campaign decision in terms.
 
 ---
 
+**D8 — the phase repair's design. DECIDED 2026-12-15 by the user: option (d) with R1.**
+The choice was between two designs that agree below $z_{e5}$ and differ in what covers the band
+from $z_{e5}$ up to today's numerical stop. Prompt 19 measured both ([`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) §1):
+- **Option (d)**, chosen. The hand-over stays at today's stop. $K_c$ (collocation, the exact
+  non-oscillatory phase) is solved from a junction at $z_{e5}$, moved by the 150-rad per-$k$ rule,
+  down to $z = 0.1$, segment by segment between declared break points. Above the junction, $K$
+  (Kummer's equation as an initial-value problem) carries $\alpha$ up past the stop to $z_{e2}$.
+- **R1**, chosen, at a declared point in $K$'s band. $K$ carries $\alpha$ continuously across it, and
+  the representation's $(B, \delta)$ is re-matched there by production's matching formula. The
+  same re-match is made at every declared point below the junction.
+- **Not chosen:** the hand-over at $e^5$ with prompt 17's rules (b)+(c). Its consumer splines would
+  read the numerical solution at up to 2.1 ($T$) and 3.5 ($G$) rad per interval, and would hand on
+  errors up to 0.17 and 1.83 of the envelope. Nor R2, re-selecting by $K_c$ above the point, which
+  is available in 12 of 163 cells, nor R3, handing over below the point.
+
+**What the user accepted with it:**
+- **R1's $2\theta$ ripple** above QCD's discontinuity. The consumers' splines alias it, which
+  costs up to $1.46\times10^{-4}$ ($T$), $2.40\times10^{-4}$ ($dT/dz$) and $1.41\times10^{-4}$
+  ($G$) of the local envelope
+  (`[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]`).
+
+**Still open:**
+- **The junction-depth dependence of the phase**
+  (`[19-the-phase-differs-across-junction-depths-where-a-break-point-changes-side]`). Production
+  fixes $n = 5$; $G$'s sum is unexplained.
+- **Levin's extra work above the point**
+  (`[19-levins-work-on-a-window-above-a-qcd-break-point-is-up-to-79-times-a-window-below]`).
+
+**One requirement, stated by the user:** the reasons above are recorded *in the code*, as concise
+comments at the functions they shape, each citing its issue, for a reader who never opens this
+board. The repair's prompts require them and their reviews check them. The comments must say:
+- why $K$ runs above the junction and $K_c$ below it;
+- why the representation is re-matched at every declared point;
+- that R1 leaves a ripple above a discontinuity, which the consumers alias;
+- why R2 was not taken;
+- that the phase depends on junction depth where a point changes side.
+
+Break points come only from the cosmology's declaration, passed to the solvers as a list (§2). The
+design of the production repair is drafted next, in `docs/handover/PHASE-REPAIR-DESIGN.md`; the
+repair lands before B2a resumes and before E1.
+
+---
+
 ## 8. Reading order for a new agent
 
 0. [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) — **the

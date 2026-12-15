@@ -253,6 +253,12 @@ the orchestrator overwrote `out/c00_controls.txt` by running prompt 18's copy of
 script, and restored it from the run's JSON and console output, which agree line for line (log,
 "Orchestrator review").
 
+**The user chose option (d) with R1 on 2026-12-15** (README §7 **D8**), and accepted R1's
+ripple above QCD's discontinuity. The reasons are to be recorded as comments in the repair's code.
+`[19-a-hand-over-at-e5-hands-the-consumers-errors-of-order-one]` is **closed**, because it describes
+a design not taken, so §3 holds **twenty-three**. The production repair's design is drafted next,
+in `docs/handover/PHASE-REPAIR-DESIGN.md`.
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -537,6 +543,9 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   decides between option (d) and a hand-over at $e^5$, and the break-point treatment; the repair's
   prompts follow.
 
+  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. **Next step:** the production repair,
+  designed in `docs/handover/PHASE-REPAIR-DESIGN.md`; its prompts follow the design's review.
+
 - **[16-the-gk-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]** *(opened 2026-12-14 by
   prompt 16, its `issues.md` item 2)* — Production's Liouville–Green frequency for $G_k$,
   $\sqrt{Q_z}$ from `WKB_Gk.Gk_omegaEff_sq`, is off by $(1-m^2)/(8m^2x^2)$ with $x = k\tau$,
@@ -576,6 +585,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   prompt 18; the repair is material at 645 of 648 QCD readings, largest $1.39\times10^{-3}$. Off the
   nodes in the band it hands the consumers $1.41\times10^{-4}$ on QCD and $1.1\times10^{-7}$ on
   LambdaCDM; a hand-over at $e^5$ hands them up to 1.83. **Next step:** as `[14-…]`.
+
+  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. **Next step:** as `[14-…]`.
 
 - **[17-kc-with-no-boundary-condition-does-not-solve-every-segment-of-qcds-domain]** *(opened
   2026-12-14 by prompt 17, its `issues.md` item 3)* — On production's QCD background, 260 of 800
@@ -632,6 +643,12 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   `[19-kc-cannot-solve-the-segment-above-a-qcd-break-point-at-most-k]`; it is recorded here
   instead, because it is this issue on a new segment. **Next step:** unchanged, the user's.
 
+  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. R2 is not taken, so $K_c$ is never asked to solve the segment
+  above a break point in $K$'s band. What stays open is $K_c$ below the junction: its domain rule (the
+  150-rad per-$k$ rule) and acceptance test (prompt 18's stricter test), which the repair adopts, and
+  the unexplained failure of long top segments near the hand-over. **Next step:** the repair adopts
+  prompt 18's rule and test, and records in a comment why $K_c$ does not start at the hand-over.
+
 - **[18-the-representations-amplitude-jumps-with-h-at-qcds-break-points]** *(opened 2026-12-14 by
   prompt 18, its `issues.md`)* — QCD's $H$ is discontinuous at its break points ($+1.97\times10^{-3}$
   at $z = 4.25\times10^7$, $+1.377\times10^{-4}$ at $8.64\times10^{11}$), while the numerical $T$
@@ -659,6 +676,9 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   $2.78\times10^{-7}$. **What remains:** production's representation has no re-match, and carries
   the factor wherever it is matched on one side of a discontinuity and used on the other.
   **Next step:** the user's, with the choice of design.
+
+  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. The repair re-matches at every declared point. **Next step:**
+  the repair; this closes when it lands.
 
 - **[18-the-exact-phase-is-not-non-oscillatory-across-a-qcd-break-point]** *(opened 2026-12-14 by
   prompt 18, its `issues.md`)* — Where $\alpha$ is continued across a QCD break point, as the
@@ -689,6 +709,9 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   `[19-levins-work-…]`; the re-selection that would remove the ripple is `[17-kc-…]`'s. **Next
   step:** the user's.
 
+  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. **Next step:** the repair, with its code comments; this closes
+  when it lands, leaving the `[19-…]` issues.
+
 - **[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]** *(opened
   2026-12-15 by prompt 19, its `issues.md`)* — Under option (d) with R1, $\alpha$ and the amplitude
   carry the $2\theta$ ripple above $z = 8.64\times10^{11}$. Production's consumers spline the phase,
@@ -704,6 +727,11 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   discontinuity; still $10^2$–$10^3$ times below a hand-over at $e^5$. **Next step:** the user's.
   Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md), `out/p5_readings_part4.txt`. Assigned to
   this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Accepted 2026-12-15 by the user** (README §7 **D8**): the ripple and its aliasing stay. The
+  measure is the error over the local envelope, pointwise, off the source-grid nodes, which prompt
+  19 did not carry into a `QuadSourceIntegral`. **Next step:** the repair records it in a code
+  comment; the row then moves to the index's Inert section.
 
 - **[19-the-phase-differs-across-junction-depths-where-a-break-point-changes-side]** *(opened
   2026-12-15 by prompt 19, its `issues.md`)* — Under option (d) with R1, $R$ from the stop down
@@ -721,6 +749,10 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   depth-independent as a function, or only the representation. Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md),
   `out/p5_readings_part3.txt`. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
+  **Decided 2026-12-15** (README §7 **D8**): production fixes the junction at $n = 5$, so the
+  representation is unique; the dependence is recorded in a code comment. **Still open:** why $G$'s
+  $R_{\rm eff} + \delta_{\rm stop}$ does not close across depths. **Next step:** the user's.
+
 - **[19-levins-work-on-a-window-above-a-qcd-break-point-is-up-to-79-times-a-window-below]**
   *(opened 2026-12-15 by prompt 19, its `issues.md`)* — `AdaptiveLevin`, called as production calls
   it for a `QuadSourceIntegral`, integrating the representation over the window from the lowest
@@ -734,20 +766,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   user's. Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md), `out/p5_readings_part2.txt`. Assigned to this campaign.
   Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-- **[19-a-hand-over-at-e5-hands-the-consumers-errors-of-order-one]** *(opened 2026-12-15 by prompt
-  19, its `issues.md`)* — With the hand-over moved to $e^5$ under prompt 17's rules (b)+(c), the
-  consumers read the numerical solution through their splines in the band between that stop and
-  today's (`TkSourceFunctions._build_numeric`'s $T$ and $dT/dz$, `GkSourcePolicyData`'s $G$), at up
-  to 2.1 rad ($T$) and 3.5 rad ($G$) per source-grid interval. Measured in Part 4, off the nodes,
-  over the envelope: LambdaCDM $T$ $0.171$, $dT/dz$ $0.143$, $G$ $1.83$; QCD $0.162$, $0.136$,
-  $1.82$. The node values' own error is at most $1.6\times10^{-8}$ ($T$) and $1.1\times10^{-7}$
-  ($G$), so the splines, not the solution, set the error; the orchestrator recomputed two
-  intervals from its own spline and reference (0.1648 against 0.1652; 0.0194 against 0.0192).
-  Today's hand-over, read the same way over its last intervals, is $4.6$–$6.7\times10^{-5}$ ($T$)
-  and $5.2$–$5.6\times10^{-2}$ ($G$), which item D1 and `[06-source-spline-residual-vs-handover]`
-  describe. **Impact:** under that design the error handed on in the band is of order one for
-  $G$. **Next step:** the user's. Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md), `out/p5_readings_part4.txt`.
-  Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1 is taken with this open.
+  **Next step:** the user's; it can be measured in a real `QuadSourceIntegral` once the repair lands.
 
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
   15, its `issues.md` item 2)* — The oracle `analytic_rad` reports itself unconverged on 605 of
@@ -978,6 +998,28 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by the user's decision D8, 2026-12-15:
+
+- **[19-a-hand-over-at-e5-hands-the-consumers-errors-of-order-one]** *(opened 2026-12-15 by prompt
+  19, its `issues.md`)* — With the hand-over moved to $e^5$ under prompt 17's rules (b)+(c), the
+  consumers read the numerical solution through their splines in the band between that stop and
+  today's (`TkSourceFunctions._build_numeric`'s $T$ and $dT/dz$, `GkSourcePolicyData`'s $G$), at up
+  to 2.1 rad ($T$) and 3.5 rad ($G$) per source-grid interval. Measured in Part 4, off the nodes,
+  over the envelope: LambdaCDM $T$ $0.171$, $dT/dz$ $0.143$, $G$ $1.83$; QCD $0.162$, $0.136$,
+  $1.82$. The node values' own error is at most $1.6\times10^{-8}$ ($T$) and $1.1\times10^{-7}$
+  ($G$), so the splines, not the solution, set the error; the orchestrator recomputed two
+  intervals from its own spline and reference (0.1648 against 0.1652; 0.0194 against 0.0192).
+  Today's hand-over, read the same way over its last intervals, is $4.6$–$6.7\times10^{-5}$ ($T$)
+  and $5.2$–$5.6\times10^{-2}$ ($G$), which item D1 and `[06-source-spline-residual-vs-handover]`
+  describe. **Impact:** under that design the error handed on in the band is of order one for
+  $G$. **Next step:** the user's. Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md), `out/p5_readings_part4.txt`.
+  Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Closed 2026-12-15 by the user's decision** (README §7 **D8**). The hand-over stays at today's stop
+  under option (d), so no consumer reads the numerical solution at $e^5$'s spacing. The measurement
+  stands as the reason. Today's hand-over baseline it read beside it ($T$ $4.6$–$6.7\times10^{-5}$, $G$
+  $5.2$–$5.6\times10^{-2}$) belongs to `[06-source-spline-residual-vs-handover]`, which stays open.
 
 Closed by prompt 19, 2026-12-15 (records in [`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) and [`docs/handover/hybrid-breakpoints/`](../../docs/handover/hybrid-breakpoints/)):
 
