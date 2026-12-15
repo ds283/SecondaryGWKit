@@ -1,0 +1,121 @@
+# harness_equivalence.txt
+# script docs/handover/collocation-package/scripts/harness_equivalence.py sha256 aa762851b5c8ac6f2b146853399202400ab7d73d3eaea199d965b5e577adc642
+# git HEAD d867763e2f58b5918b86a6a5aaec37781b258b25 (tree dirty: True)
+# copy docs/handover/hybrid-breakpoints/scripts/from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# copy docs/handover/hybrid-breakpoints/scripts/from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# copy docs/handover/hybrid-breakpoints/scripts/from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# copy docs/handover/hybrid-breakpoints/scripts/from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# copy docs/handover/hybrid-breakpoints/scripts/from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# copy docs/handover/hybrid-breakpoints/scripts/from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# copy docs/handover/hybrid-breakpoints/scripts/from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# package Collocation/__init__.py sha256 b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9
+# package Collocation/chebyshev.py sha256 f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4
+# package Collocation/kummer_collocation.py sha256 b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382
+# package Collocation/kummer_ivp.py sha256 a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22
+# package Collocation/problem.py sha256 f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9
+# package Collocation/tests/__init__.py sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+# package Collocation/tests/standin.py sha256 a09388c47afb517906f4440993c4724f3e3ac41146cea7eb2f9b26206dc2c37e
+# package Collocation/tests/test_chebyshev.py sha256 abd3002b7cb01adebc824d6ec2e2ecb56fb9e6c46c93c1be996271b8633bec42
+# package Collocation/tests/test_import_boundary.py sha256 2efd93ec176232214ff95b5f3aa75fa2a2831c697c5066fb1975ec5a7315a9a9
+# package Collocation/tests/test_kummer_collocation.py sha256 44190e1139e357aab957a00679ff9134547950f15cf4413f3d2e33eb2de322c0
+# package Collocation/tests/test_kummer_ivp.py sha256 8d0ab61178a2fba52708569c68ae30ecb2a1a2c3907d2988918a3f8f86922506
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+1. The stand-in check: ConstantW (closed forms) against ConstWModel through production
+  T w=1/3: 50 nodes; alpha_lead rel 3.33e-16, dln_alpha_lead 0.00e+00, q_rest 0.00e+00, y_guess 6.51e-19, friction 0.00e+00; nu 1.5 vs nu_from_code_Qz 1.5
+  T w=2/9: 50 nodes; alpha_lead rel 1.78e-15, dln_alpha_lead 0.00e+00, q_rest 4.44e-16, y_guess 9.97e-18, friction 0.00e+00; nu 1.7 vs nu_from_code_Qz 1.6999999999999997
+  T w=1/5: 50 nodes; alpha_lead rel 1.89e-15, dln_alpha_lead 0.00e+00, q_rest 2.22e-16, y_guess 6.94e-18, friction 0.00e+00; nu 1.7500000000000007 vs nu_from_code_Qz 1.7500000000000004
+  T w=1/9: 50 nodes; alpha_lead rel 2.00e-15, dln_alpha_lead 0.00e+00, q_rest 2.22e-16, y_guess 9.97e-18, friction 0.00e+00; nu 1.9999999999999998 vs nu_from_code_Qz 1.9999999999999998
+  G w=1/3: 50 nodes; alpha_lead rel 2.22e-16, dln_alpha_lead 0.00e+00, q_rest 0.00e+00, y_guess 0.00e+00, friction 0.00e+00; nu 0.5 vs nu_from_code_Qz 0.5
+  G w=2/9: 50 nodes; alpha_lead rel 1.89e-15, dln_alpha_lead 0.00e+00, q_rest 0.00e+00, y_guess 4.61e-19, friction 0.00e+00; nu 0.7000000000000001 vs nu_from_code_Qz 0.6999999999999998
+  G w=1/5: 50 nodes; alpha_lead rel 1.67e-15, dln_alpha_lead 0.00e+00, q_rest 0.00e+00, y_guess 5.69e-19, friction 0.00e+00; nu 0.7500000000000003 vs nu_from_code_Qz 0.7500000000000003
+  G w=1/9: 50 nodes; alpha_lead rel 1.55e-15, dln_alpha_lead 0.00e+00, q_rest 0.00e+00, y_guess 1.30e-18, friction 0.00e+00; nu 1.0 vs nu_from_code_Qz 0.9999999999999998
+2. K_c against kc_solver.solve_segments (tolerance 1e-11)
+  degree 24: max|D_package - D_Trefethen| 8.527e-13 (max|D| 233.8); max|D^2 diff| 2.619e-10; max|nodes - cos| 2.78e-16; CC weights bit-identical True
+  degree 32: max|D_package - D_Trefethen| 5.912e-12 (max|D| 415.3); max|D^2 diff| 3.463e-09; max|nodes - cos| 2.22e-16; CC weights bit-identical True
+  T w=1/3 deg 24 point False: own operators |dy| 2.60e-18 |dp| 2.22e-16 |dR| 1.39e-17 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/3 deg 32 point False: own operators |dy| 2.47e-17 |dp| 1.55e-15 |dR| 2.78e-17 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/3 deg 24 point True : own operators |dy| 7.25e-16 |dp| 1.58e-14 |dR| 2.43e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/3 deg 32 point True : own operators |dy| 6.30e-16 |dp| 2.62e-14 |dR| 3.12e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  T w=2/9 deg 24 point False: own operators |dy| 8.67e-18 |dp| 1.76e-13 |dR| 6.46e-17 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  T w=2/9 deg 32 point False: own operators |dy| 2.26e-17 |dp| 1.22e-15 |dR| 2.08e-17 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  T w=2/9 deg 24 point True : own operators |dy| 8.17e-16 |dp| 1.99e-13 |dR| 3.61e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  T w=2/9 deg 32 point True : own operators |dy| 1.38e-15 |dp| 1.84e-13 |dR| 6.73e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/5 deg 24 point False: own operators |dy| 1.35e-15 |dp| 4.61e-14 |dR| 6.25e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/5 deg 32 point False: own operators |dy| 1.06e-15 |dp| 3.03e-13 |dR| 4.86e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/5 deg 24 point True : own operators |dy| 4.03e-17 |dp| 1.02e-14 |dR| 3.47e-17 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/5 deg 32 point True : own operators |dy| 9.15e-17 |dp| 4.11e-15 |dR| 5.55e-17 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/9 deg 24 point False: own operators |dy| 3.82e-17 |dp| 6.66e-15 |dR| 4.16e-17 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/9 deg 32 point False: own operators |dy| 6.03e-16 |dp| 1.67e-14 |dR| 2.91e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/9 deg 24 point True : own operators |dy| 1.91e-15 |dp| 4.21e-14 |dR| 6.38e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  T w=1/9 deg 32 point True : own operators |dy| 3.36e-16 |dp| 6.51e-14 |dR| 1.53e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/3 deg 24 point False: own operators |dy| 9.86e-30 |dp| 0.00e+00 |dR| 3.75e-30 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/3 deg 32 point False: own operators |dy| 9.92e-16 |dp| 1.93e-13 |dR| 3.41e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/3 deg 24 point True : own operators |dy| 9.29e-16 |dp| 2.95e-14 |dR| 3.52e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/3 deg 32 point True : own operators |dy| 8.77e-16 |dp| 3.59e-14 |dR| 4.32e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  G w=2/9 deg 24 point False: own operators |dy| 6.44e-16 |dp| 2.04e-14 |dR| 3.12e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  G w=2/9 deg 32 point False: own operators |dy| 8.96e-16 |dp| 1.01e-13 |dR| 4.71e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  G w=2/9 deg 24 point True : own operators |dy| 1.17e-15 |dp| 1.55e-13 |dR| 5.23e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  G w=2/9 deg 32 point True : own operators |dy| 1.39e-15 |dp| 4.84e-14 |dR| 5.16e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/5 deg 24 point False: own operators |dy| 8.65e-16 |dp| 4.49e-14 |dR| 4.35e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/5 deg 32 point False: own operators |dy| 6.79e-16 |dp| 3.03e-13 |dR| 4.68e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/5 deg 24 point True : own operators |dy| 1.70e-16 |dp| 2.55e-14 |dR| 1.01e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/5 deg 32 point True : own operators |dy| 9.15e-17 |dp| 3.13e-14 |dR| 6.61e-17 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/9 deg 24 point False: own operators |dy| 1.25e-15 |dp| 4.09e-14 |dR| 7.95e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/9 deg 32 point False: own operators |dy| 1.91e-15 |dp| 9.94e-14 |dR| 9.92e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/9 deg 24 point True : own operators |dy| 1.20e-16 |dp| 1.58e-13 |dR| 1.42e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (451/451 states, 32/32 interval fields, attempts True, strict True)
+  G w=1/9 deg 32 point True : own operators |dy| 4.66e-16 |dp| 7.82e-14 |dR| 1.75e-16 rad, partition same True, harness intervals with an end node off 0 of 2 | substituted: bit-identical True (467/467 states, 32/32 interval fields, attempts True, strict True)
+  K_c summary: largest |dy| 1.908e-15, largest |dR| 9.923e-16 rad (own operators, 32 runs); substituted runs bit-identical 32 of 32; harness intervals with an end node off 0 of 64
+3. K against hybrid.run_K(restart="continuous")
+  T w=1/3 tol 1e-10 point False: 41/41 states bit-identical, keys True, counters True (255, 2861, 179, 468); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/3 tol 1e-11 point False: 41/41 states bit-identical, keys True, counters True (358, 3627, 182, 470); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/3 tol 1e-10 point True : 42/42 states bit-identical, keys True, counters True (255, 2861, 179, 468); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/3 tol 1e-11 point True : 42/42 states bit-identical, keys True, counters True (358, 3627, 181, 470); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=2/9 tol 1e-10 point False: 41/41 states bit-identical, keys True, counters True (261, 2861, 178, 446); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=2/9 tol 1e-11 point False: 41/41 states bit-identical, keys True, counters True (376, 3837, 189, 482); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=2/9 tol 1e-10 point True : 42/42 states bit-identical, keys True, counters True (261, 2861, 178, 446); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=2/9 tol 1e-11 point True : 42/42 states bit-identical, keys True, counters True (376, 3837, 189, 482); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/5 tol 1e-10 point False: 41/41 states bit-identical, keys True, counters True (268, 2865, 178, 442); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/5 tol 1e-11 point False: 41/41 states bit-identical, keys True, counters True (379, 3846, 192, 486); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/5 tol 1e-10 point True : 42/42 states bit-identical, keys True, counters True (268, 2865, 178, 442); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/5 tol 1e-11 point True : 42/42 states bit-identical, keys True, counters True (380, 3853, 192, 488); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/9 tol 1e-10 point False: 41/41 states bit-identical, keys True, counters True (275, 2848, 169, 422); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/9 tol 1e-11 point False: 41/41 states bit-identical, keys True, counters True (400, 3957, 182, 482); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/9 tol 1e-10 point True : 42/42 states bit-identical, keys True, counters True (275, 2848, 169, 422); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  T w=1/9 tol 1e-11 point True : 42/42 states bit-identical, keys True, counters True (400, 3957, 182, 482); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/3 tol 1e-10 point False: 41/41 states bit-identical, keys True, counters True (137, 1063, 40, 282); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/3 tol 1e-11 point False: 41/41 states bit-identical, keys True, counters True (141, 1079, 40, 286); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/3 tol 1e-10 point True : 42/42 states bit-identical, keys True, counters True (79, 735, 56, 166); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/3 tol 1e-11 point True : 42/42 states bit-identical, keys True, counters True (95, 832, 64, 194); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=2/9 tol 1e-10 point False: 41/41 states bit-identical, keys True, counters True (184, 2166, 155, 412); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=2/9 tol 1e-11 point False: 41/41 states bit-identical, keys True, counters True (239, 2509, 166, 414); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=2/9 tol 1e-10 point True : 42/42 states bit-identical, keys True, counters True (184, 2166, 155, 412); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=2/9 tol 1e-11 point True : 42/42 states bit-identical, keys True, counters True (239, 2509, 166, 414); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/5 tol 1e-10 point False: 41/41 states bit-identical, keys True, counters True (190, 2208, 158, 406); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/5 tol 1e-11 point False: 41/41 states bit-identical, keys True, counters True (264, 2684, 167, 444); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/5 tol 1e-10 point True : 42/42 states bit-identical, keys True, counters True (190, 2208, 158, 406); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/5 tol 1e-11 point True : 42/42 states bit-identical, keys True, counters True (264, 2684, 166, 442); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/9 tol 1e-10 point False: 41/41 states bit-identical, keys True, counters True (214, 2466, 164, 448); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/9 tol 1e-11 point False: 41/41 states bit-identical, keys True, counters True (298, 2991, 179, 470); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/9 tol 1e-10 point True : 42/42 states bit-identical, keys True, counters True (214, 2466, 164, 448); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  G w=1/9 tol 1e-11 point True : 42/42 states bit-identical, keys True, counters True (298, 2991, 179, 470); max diff ['0.0e+00', '0.0e+00', '0.0e+00']; status ('ok', 'ok')
+  K summary: runs bit-identical 32 of 32; states 1328 of 1328
+4. Accuracy at the reference setting (degree 24, tolerances 1e-11), and the reference's own error
+  K_c T w=1/3 x 1000..20.09 (401 points): y err vs scipy 4.759e-15 (vs 40-digit 4.026e-16; scipy's own 4.80e-15; threshold 1e-12, 208x scipy's) | R err vs scipy 1.481e-13 rad (vs 40-digit 2.677e-16; scipy's own 1.48e-13; threshold 2e-12, 14x)
+  K   T w=1/3 x 148.4..7.389 (41 points): y err vs scipy 1.356e-13 (vs 40-digit 1.305e-13; scipy's own 2.61e-14; threshold 2e-12, 77x scipy's) | R err vs scipy 1.067e-13 rad (vs 40-digit 8.541e-14; scipy's own 3.06e-14; threshold 2e-12, 65x)
+  K_c T w=2/9 x 1000..20.09 (401 points): y err vs scipy 6.609e-14 (vs 40-digit 4.686e-15; scipy's own 6.37e-14; threshold 1e-12, 16x scipy's) | R err vs scipy 1.325e-13 rad (vs 40-digit 2.466e-15; scipy's own 1.33e-13; threshold 2e-12, 15x)
+  K   T w=2/9 x 148.4..7.389 (41 points): y err vs scipy 1.282e-13 (vs 40-digit 9.384e-14; scipy's own 7.45e-14; threshold 2e-12, 27x scipy's) | R err vs scipy 6.489e-14 rad (vs 40-digit 6.392e-14; scipy's own 2.01e-14; threshold 2e-12, 100x)
+  K_c G w=1/3 x 1000..20.09 (401 points): y err vs scipy 1.616e-14 (vs 40-digit 6.358e-16; scipy's own 1.67e-14; threshold 1e-12, 60x scipy's) | R err vs scipy 1.137e-13 rad (vs 40-digit 2.930e-16; scipy's own 1.14e-13; threshold 2e-12, 18x)
+  K   G w=1/3 x 148.4..7.389 (41 points): y err vs scipy 4.263e-14 (vs 40-digit 4.441e-16; scipy's own 4.26e-14; threshold 2e-12, 47x scipy's) | R err vs scipy 2.844e-14 rad (vs 40-digit 2.034e-17; scipy's own 2.84e-14; threshold 2e-12, 70x)
+  K_c G w=2/9 x 1000..20.09 (401 points): y err vs scipy 9.440e-14 (vs 40-digit 3.393e-15; scipy's own 9.14e-14; threshold 1e-12, 11x scipy's) | R err vs scipy 1.473e-13 rad (vs 40-digit 2.157e-15; scipy's own 1.47e-13; threshold 2e-12, 14x)
+  K   G w=2/9 x 148.4..7.389 (41 points): y err vs scipy 1.170e-13 (vs 40-digit 1.092e-13; scipy's own 8.12e-14; threshold 2e-12, 25x scipy's) | R err vs scipy 1.120e-13 rad (vs 40-digit 9.215e-14; scipy's own 3.68e-14; threshold 2e-12, 54x)
+5. The null point (Q6), as the tests run it
+  T w=0.3333: K_c with-without alpha 5.55e-16 y 5.82e-16 R 2.84e-16; jump across the gap -2.0003e-12 (exact -2.0012e-12, 2 standoffs x m 2.0000e-12) | K jump across the restart +0.0e+00; with-without y 1.95e-12 R 1.05e-12
+  T w=0.2222: K_c with-without alpha 9.88e-15 y 9.90e-15 R 3.45e-15; jump across the gap -1.6639e-12 (exact -1.6648e-12, 2 standoffs x m 1.6667e-12) | K jump across the restart +2.2e-16; with-without y 1.63e-12 R 8.98e-13
+  G w=0.3333: K_c with-without alpha 8.88e-16 y 7.00e-16 R 4.58e-16; jump across the gap -1.9966e-12 (exact -1.9960e-12, 2 standoffs x m 2.0000e-12) | K jump across the restart +0.0e+00; with-without y 1.61e-12 R 8.78e-13
+  G w=0.2222: K_c with-without alpha 2.00e-15 y 2.29e-15 R 2.31e-15; jump across the gap -1.6639e-12 (exact -1.6624e-12, 2 standoffs x m 1.6667e-12) | K jump across the restart +0.0e+00; with-without y 1.65e-12 R 8.32e-13
+6. The refusals (Q7)
+  K_c max depth (x = 12 .. 5, degree 24): raised 'interval not accepted at maximum depth': interval not accepted at maximum depth: K_c interval [21.886031024590093, 21.902446063415475] kept at depth 6 without being accepted (64 such interval(s) of 64) | refuse=False: {'failed': 64, 'strict': {'max_cond_accepted': None, 'cond_ok': False, 'halved_below_span': 126, 'min_halved_span': 0.13773187336733228, 'holds': False}}
+  K_c stricter test (x = 34 .. e^2, degree 32): raised 'stricter test does not hold': stricter test does not hold: K_c on [20.636286374796295, 22.467919004335688]: largest accepted condition number 25161.41562559386 (limit 10000); 0 halved attempt(s) spanning under 30 rad | refuse=False: {'failed': 0, 'strict': {'max_cond_accepted': 25161.41562559386, 'cond_ok': False, 'halved_below_span': 0, 'min_halved_span': None, 'holds': False}}
+  K step cap (25): raised 'step cap reached': step cap reached: K: capped at 25 accepted steps, t=19.169707931841618 | refuse=False: {'status': 'capped at 25 accepted steps, t=19.169707931841618', 'reason': 'step cap reached', 'nsteps': 25}
+harness copies unchanged: True; wall time 10.8 s

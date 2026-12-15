@@ -193,9 +193,10 @@ RayPoolKit's `docs/rehearsal-lock.md` at `v0.3.0`. This repository's values are
   `./venv/bin/pip install -r requirements.txt`, never by hand. It moved from 3.12.15 on
   2026-10-25 in the `py313-venv` campaign (the laptop in its prompt 01, the Mac Studio in 02).
 - **Tests** live in `<package>/tests/` as `unittest` modules and run from the repository root. There
-  are seven roots, each run by its own command:
+  are eight roots, each run by its own command:
   ```bash
   PYTHONPATH=. ./venv/bin/python -m unittest discover -s AdaptiveLevin/tests -t .
+  PYTHONPATH=. ./venv/bin/python -m unittest discover -s Collocation/tests -t .
   PYTHONPATH=. ./venv/bin/python -m unittest discover -s ComputeTargets/tests -t .
   PYTHONPATH=. ./venv/bin/python -m unittest discover -s CosmologyModels/tests -t .
   PYTHONPATH=. ./venv/bin/python -m unittest discover -s LiouvilleGreen/tests -t .
