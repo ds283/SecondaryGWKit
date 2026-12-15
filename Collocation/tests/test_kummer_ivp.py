@@ -1,7 +1,8 @@
 """
 K (``Collocation/kummer_ivp.py``) on prompt 16's constant-w stand-in (``standin.py``), against its
 exact solution; with a null break point (prompt 19's control C3); the restart rule on a problem that
-steps at a point; and the step cap's refusal. No Ray, no store, no project module.
+steps at a point; and the refusals on the step cap and on a failed Radau step. No Ray, no store, no
+project module.
 
 Thresholds as in ``test_kummer_collocation.py``: the measured worst with a stated margin, and
 scipy's own error at least ten times below each accuracy threshold
@@ -189,6 +190,31 @@ class TestRestartRule(unittest.TestCase):
         self.assertLessEqual(abs(jump - 1.0), 4.0 * EPS)
 
 
+class Blowup:
+    """
+    A problem whose K solution blows up at t = T_BLOWUP, so that Radau's step size falls below the
+    spacing of the floats and the stepper fails. With alpha_lead negligible and dln_alpha_lead and
+    q_rest zero, p' = p^2/2, so from p(0) = 1, p = 2/(2 - t).
+    """
+
+    T_BLOWUP = 2.0
+
+    def alpha_lead(self, t):
+        return 1.0e-30
+
+    def dln_alpha_lead(self, t):
+        return 0.0
+
+    def q_rest(self, t):
+        return 0.0
+
+    def y_guess(self, t):
+        return 0.0
+
+    def friction(self, t):
+        return 0.0
+
+
 class TestRefusals(unittest.TestCase):
     def test_the_step_cap_refuses(self):
         """The cap, lowered through the keyword (the constant stays STEP_CAP = 200,000)."""
@@ -205,6 +231,25 @@ class TestRefusals(unittest.TestCase):
         t0, t_top = si.k_domain(P)
         self.assertNotIn(t_top, res.states)
         self.assertEqual(cm.exception.result.nsteps, 25)
+
+    def test_a_failed_radau_step_refuses(self):
+        """
+        Radau fails on a solution that blows up in finite time (``Blowup``, at t = 2); the run
+        stops there and refuses (``[20-ks-radau-failure-refusal-has-no-test]``, closed).
+        """
+        P = Blowup()
+        kw = dict(points=[], standoff=STANDOFF, tol=si.REFERENCE_TOL)
+        with self.assertRaises(KummerSolveError) as cm:
+            integrate_kummer(P, 0.0, (0.0, 1.0, 0.0), 3.0, **kw)
+        self.assertEqual(cm.exception.reason, KummerSolveError.RADAU_FAILED)
+        self.assertIn("Radau step failed", str(cm.exception))
+        res = integrate_kummer(P, 0.0, (0.0, 1.0, 0.0), 3.0, refuse=False, **kw)
+        self.assertEqual(res.reason, KummerSolveError.RADAU_FAILED)
+        self.assertTrue(res.status.startswith("Radau failed at t="), res.status)
+        t_failed = float(res.status.split("t=", 1)[1].split(":", 1)[0])
+        self.assertAlmostEqual(t_failed, Blowup.T_BLOWUP, delta=1.0e-6)
+        self.assertNotIn(3.0, res.states)
+        self.assertEqual(cm.exception.result.status, res.status)
 
     def test_numpy_error_state_is_left_alone(self):
         before = np.geterr()

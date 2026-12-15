@@ -281,8 +281,9 @@ written after the user has seen the result. Whether `AdaptiveLevin`'s lazy `mpma
 **A follow-up commit to prompt 20 (2026-12-15)** closed
 `[20-adaptivelevins-tests-still-import-utilities]`: no `AdaptiveLevin` test imports `utilities` now,
 and the boundary test checks the tests too. It opened
-`[20-adaptivelevins-parent-comparison-tests-need-this-repositorys-history]`, so §3 still holds
-**twenty-seven**.
+`[20-adaptivelevins-parent-comparison-tests-need-this-repositorys-history]`. A second closed
+`[20-ks-radau-failure-refusal-has-no-test]` with a test on a problem whose solution blows up, so §3
+holds **twenty-six**.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -837,15 +838,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   [`collocation-package/issues.md`](../../docs/handover/collocation-package/issues.md),
   `out/harness_equivalence.txt` §4. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-- **[20-ks-radau-failure-refusal-has-no-test]** *(opened 2026-12-15 by prompt 20, its `issues.md`
-  item 6)* — `integrate_kummer` refuses when `scipy`'s Radau reports failure
-  (`KummerSolveError.RADAU_FAILED`), as design §2 P3 requires, but no test reaches that branch: on
-  the stand-ins Radau does not fail. The prompt asked for three refusal tests (max depth, the
-  stricter test, the step cap), and each was seen to fail with its refusal removed. **Impact:** the
-  fourth refusal is untested. **Next step:** a test problem built to make the stepper fail.
-  Records: [`collocation-package/issues.md`](../../docs/handover/collocation-package/issues.md).
-  Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
   15, its `issues.md` item 2)* — The oracle `analytic_rad` reports itself unconverged on 605 of
   6080 seam-band rows at today's code (938 in A3 v2 as stored), on 307 of the 308 listed rows with
@@ -1077,6 +1069,25 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ## 4. Resolved issues
 
 Closed by follow-up commits to prompt 20, 2026-12-15:
+
+- **[20-ks-radau-failure-refusal-has-no-test]** *(opened 2026-12-15 by prompt 20, its `issues.md`
+  item 6)* — `integrate_kummer` refuses when `scipy`'s Radau reports failure
+  (`KummerSolveError.RADAU_FAILED`), as design §2 P3 requires, but no test reaches that branch: on
+  the stand-ins Radau does not fail. The prompt asked for three refusal tests (max depth, the
+  stricter test, the step cap), and each was seen to fail with its refusal removed. **Impact:** the
+  fourth refusal is untested. **Next step:** a test problem built to make the stepper fail.
+  Records: [`collocation-package/issues.md`](../../docs/handover/collocation-package/issues.md).
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Closed 2026-12-15 by a follow-up commit to prompt 20.** `Collocation/tests/test_kummer_ivp.py`
+  adds `Blowup`, a problem on which $p' = p^2/2$ (with $\alpha_{\rm lead}$ negligible and
+  `dln_alpha_lead` and `q_rest` zero), so that from $p(0) = 1$ the solution $p = 2/(2-t)$ blows up
+  at $t = 2$. Radau's step falls below the spacing of the floats there and the stepper fails.
+  `test_a_failed_radau_step_refuses` checks that the run raises `KummerSolveError` with reason
+  `RADAU_FAILED`. It also checks that with `refuse=False` the result says so, names a failure $t$
+  within $10^{-6}$ of 2 (measured: 2.00000000000003, after 5,175 steps), and holds no state at
+  $t_{\rm top}$. With the refusal branch made unreachable, the test failed. `Collocation/tests`
+  went from 25 to 26 tests, all passing.
 
 - **[20-adaptivelevins-tests-still-import-utilities]** *(opened 2026-12-15 by prompt 20, its
   `issues.md` item 3)* — `AdaptiveLevin` no longer imports `utilities`, but
