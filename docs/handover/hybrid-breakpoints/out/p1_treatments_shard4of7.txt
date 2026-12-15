@@ -1,0 +1,832 @@
+# p1_treatments_shard4of7.txt
+# script p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# imports bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# imports from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# imports bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# imports from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# imports from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# imports from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# imports from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# imports from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# imports from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# imports from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# imports from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+QCD k=6.0336e+05 G n=4: z_j=5.592168e+09 moved False | K's band [z=1.1872e+10 kink x=25.92 2(x_bp-x_stop)=2.6] | K_c's window — | R2 available False (24:1e-11: 1 iv 0 failed, strict False, maxcond 1.5e+04, span 36.8 rad) | R3 stop 1.249486e+10 -> 9.943781e+09 (x 24.64 -> 30.92; dx/interval 0.281 -> 0.354; +22 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 0 failed strict False available False span 46.2] [24:1e-11: 0 failed strict False available False span 46.2] [32:1e-10: 0 failed strict False available False span 46.2] [32:1e-11: 0 failed strict False available False span 46.2]
+    24:1e-10:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.791e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 1.89e-10 dlnM 2.53e-08 pred 8.09e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.794e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -4.243e-11 ddelta +2.21e-11 1/2dH/H -1.995e-12 da +6.93e-11 d(p/2a) -3.67e-12)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.782e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.791e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 1.47e-10 dlnM 2.42e-08 pred 8.10e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.00e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.794e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -4.246e-11 ddelta +2.21e-11 1/2dH/H -1.995e-12 da +6.93e-11 d(p/2a) -3.79e-12)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.782e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.791e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 1.89e-10 dlnM 2.53e-08 pred 8.09e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.794e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -4.243e-11 ddelta +2.21e-11 1/2dH/H -1.995e-12 da +6.93e-11 d(p/2a) -3.67e-12)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.782e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.791e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 1.47e-10 dlnM 2.42e-08 pred 8.10e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.00e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.794e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -4.246e-11 ddelta +2.21e-11 1/2dH/H -1.995e-12 da +6.93e-11 d(p/2a) -3.79e-12)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.782e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.787e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.93e-09 dlnM 8.44e-08 pred 2.83e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.786e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -4.143e-10 ddelta +7.28e-12 1/2dH/H -1.995e-12 da -7.75e-10 d(p/2a) -2.70e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.778e-09 own 2.47e-09 ratio 1.12 | n=132 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.787e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.97e-09 dlnM 8.44e-08 pred 2.83e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.786e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -4.143e-10 ddelta +7.31e-12 1/2dH/H -1.995e-12 da -7.75e-10 d(p/2a) -2.70e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.778e-09 own 2.47e-09 ratio 1.12 | n=132 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.787e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.93e-09 dlnM 8.44e-08 pred 2.83e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.786e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -4.143e-10 ddelta +7.28e-12 1/2dH/H -1.995e-12 da -7.75e-10 d(p/2a) -2.70e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.778e-09 own 2.47e-09 ratio 1.12 | n=132 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.787e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.97e-09 dlnM 8.44e-08 pred 2.83e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.786e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -4.143e-10 ddelta +7.31e-12 1/2dH/H -1.995e-12 da -7.75e-10 d(p/2a) -2.70e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.778e-09 own 2.47e-09 ratio 1.12 | n=132 | — | 
+QCD k=6.0336e+05 G n=5: z_j=2.026627e+09 moved False | K's band [z=1.1872e+10 kink x=25.92 2(x_bp-x_stop)=2.6] | K_c's window — | R2 available False (24:1e-11: 1 iv 0 failed, strict False, maxcond 1.5e+04, span 36.8 rad) | R3 stop 1.249486e+10 -> 9.943781e+09 (x 24.64 -> 30.92; dx/interval 0.281 -> 0.354; +22 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 0 failed strict False available False span 46.2] [24:1e-11: 0 failed strict False available False span 46.2] [32:1e-10: 0 failed strict False available False span 46.2] [32:1e-11: 0 failed strict False available False span 46.2]
+    24:1e-10:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.798e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.36e-10 dlnM 2.59e-08 pred 4.70e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.11e-15 1/2dH/H -1.995e-12 da -2.22e-16 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.800e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -2.124e-11 ddelta +1.26e-11 1/2dH/H -1.995e-12 da +4.70e-11 d(p/2a) +3.95e-11)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.789e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.797e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.02e-10 dlnM 2.48e-08 pred 4.70e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.800e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -1.875e-11 ddelta +1.17e-11 1/2dH/H -1.995e-12 da +4.60e-11 d(p/2a) +4.71e-11)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.788e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.798e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.36e-10 dlnM 2.59e-08 pred 4.70e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.11e-15 1/2dH/H -1.995e-12 da -2.22e-16 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.800e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -2.124e-11 ddelta +1.26e-11 1/2dH/H -1.995e-12 da +4.70e-11 d(p/2a) +3.95e-11)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.789e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.797e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.02e-10 dlnM 2.48e-08 pred 4.70e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.800e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -1.875e-11 ddelta +1.17e-11 1/2dH/H -1.995e-12 da +4.60e-11 d(p/2a) +4.71e-11)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.788e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.797e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.90e-09 dlnM 8.38e-08 pred 2.80e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.796e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -3.932e-10 ddelta -2.45e-12 1/2dH/H -1.995e-12 da -7.99e-10 d(p/2a) -2.66e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.788e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.796e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.93e-09 dlnM 8.36e-08 pred 2.79e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.795e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -3.907e-10 ddelta -3.33e-12 1/2dH/H -1.995e-12 da -8.00e-10 d(p/2a) -2.65e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.787e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.797e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.90e-09 dlnM 8.38e-08 pred 2.80e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.796e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -3.932e-10 ddelta -2.45e-12 1/2dH/H -1.995e-12 da -7.99e-10 d(p/2a) -2.66e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.788e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.796e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.93e-09 dlnM 8.36e-08 pred 2.79e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.795e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -3.907e-10 ddelta -3.33e-12 1/2dH/H -1.995e-12 da -8.00e-10 d(p/2a) -2.65e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.787e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+QCD k=6.0336e+05 G n=6: z_j=7.135090e+08 moved False | K's band [z=1.1872e+10 kink x=25.92 2(x_bp-x_stop)=2.6] | K_c's window — | R2 available False (24:1e-11: 1 iv 0 failed, strict False, maxcond 1.5e+04, span 36.8 rad) | R3 stop 1.249486e+10 -> 9.943781e+09 (x 24.64 -> 30.92; dx/interval 0.281 -> 0.354; +22 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 0 failed strict False available False span 46.2] [24:1e-11: 0 failed strict False available False span 46.2] [32:1e-10: 0 failed strict False available False span 46.2] [32:1e-11: 0 failed strict False available False span 46.2]
+    24:1e-10:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.793e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.35e-10 dlnM 2.57e-08 pred 5.45e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.796e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -2.405e-11 ddelta +1.45e-11 1/2dH/H -1.995e-12 da +5.44e-11 d(p/2a) +4.08e-11)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.784e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.792e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.00e-10 dlnM 2.46e-08 pred 5.67e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.795e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -2.288e-11 ddelta +1.44e-11 1/2dH/H -1.995e-12 da +5.59e-11 d(p/2a) +4.75e-11)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.783e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.793e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.35e-10 dlnM 2.57e-08 pred 5.45e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.796e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -2.405e-11 ddelta +1.45e-11 1/2dH/H -1.995e-12 da +5.44e-11 d(p/2a) +4.08e-11)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.784e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.792e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.00e-10 dlnM 2.46e-08 pred 5.67e-11 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.795e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.56e-07 dlnM/scale 1.48e-08 dlnM/omega 5.89e-10 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -2.288e-11 ddelta +1.44e-11 1/2dH/H -1.995e-12 da +5.59e-11 d(p/2a) +4.75e-11)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.783e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.793e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.89e-09 dlnM 8.37e-08 pred 2.80e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.984e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.793e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -3.961e-10 ddelta -5.03e-13 1/2dH/H -1.995e-12 da -7.92e-10 d(p/2a) -2.66e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.784e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.792e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.93e-09 dlnM 8.35e-08 pred 2.79e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.791e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -3.949e-10 ddelta -6.13e-13 1/2dH/H -1.995e-12 da -7.90e-10 d(p/2a) -2.65e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.783e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.793e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.89e-09 dlnM 8.37e-08 pred 2.80e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.984e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.793e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -3.961e-10 ddelta -5.03e-13 1/2dH/H -1.995e-12 da -7.92e-10 d(p/2a) -2.66e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.784e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.792e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y — dlnM/scale — dlnM/omega — vsR2 y 2.93e-09 dlnM 8.35e-08 pred 2.79e-09 cyc 0.196 | (z=1.1872e+10 Bratio -1.985e-12 ddelta -3.05e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.68e-11)
+        R2: prod worst 2.564e-07 own 2.52e-07 ratio 1.02 | tight worst 2.791e-09 own 2.47e-09 ratio 1.13 | n=154 | rip y 4.55e-07 dlnM/scale 3.84e-08 dlnM/omega 1.53e-09 vsR2 y — dlnM — pred — cyc 0.204 | (z=1.1872e+10 Bratio -3.949e-10 ddelta -6.13e-13 1/2dH/H -1.995e-12 da -7.90e-10 d(p/2a) -2.65e-09)
+        R3: prod worst 2.544e-07 own 2.52e-07 ratio 1.01 | tight worst 2.783e-09 own 2.47e-09 ratio 1.13 | n=132 | — | 
+QCD k=1.8937e+06 T n=4: z_j=1.187214e+10 moved True | K's band [z=1.1872e+10 kink x=46.76 2(x_bp-x_stop)=62.3] | K_c's window — | R2 available False (24:1e-11: 65 iv 64 failed, strict False, maxcond 1.5e+03, span 85.0 rad) | R3 stop 3.563522e+10 -> 1.177894e+10 (x 15.59 -> 47.13; dx/interval 0.360 -> 0.172; +105 samples; below junction True)
+    R2 with its top at z_e1: [24:1e-10: 64 failed strict False available False span 90.4] [24:1e-11: 64 failed strict False available False span 90.4] [32:1e-10: 64 failed strict False available False span 90.4] [32:1e-11: 64 failed strict False available False span 90.4]
+    24:1e-10:1e-10:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.181e-10 own 1.50e-09 ratio 0.345 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y 3.83e-07 dlnM 6.44e-06 pred 3.83e-07 cyc 4.94 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: prod worst 2.316e-08 own 2.25e-08 ratio 1.03 | tight worst 5.546e-10 own 1.50e-09 ratio 0.369 | n=200 | rip y 1.65e-13 dlnM/scale 1.97e-11 dlnM/omega 1.26e-12 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio +1.360e-07 ddelta +3.26e-07 1/2dH/H -1.995e-12 da -1.37e-08 d(p/2a) -3.83e-07)
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.506e-10 own 1.50e-09 ratio 0.366 | n=95 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.181e-10 own 1.50e-09 ratio 0.345 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y 3.83e-07 dlnM 6.50e-06 pred 3.83e-07 cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: prod worst 2.316e-08 own 2.25e-08 ratio 1.03 | tight worst 5.546e-10 own 1.50e-09 ratio 0.369 | n=200 | rip y 1.65e-13 dlnM/scale 1.97e-11 dlnM/omega 1.26e-12 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio +1.360e-07 ddelta +3.26e-07 1/2dH/H -1.995e-12 da -1.37e-08 d(p/2a) -3.83e-07)
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.506e-10 own 1.50e-09 ratio 0.366 | n=95 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.181e-10 own 1.50e-09 ratio 0.345 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y — dlnM — pred — cyc 4.94 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.506e-10 own 1.50e-09 ratio 0.366 | n=95 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.181e-10 own 1.50e-09 ratio 0.345 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.506e-10 own 1.50e-09 ratio 0.366 | n=95 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.079e-10 own 1.50e-09 ratio 0.338 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y — dlnM — pred — cyc 4.94 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.240e-08 own 2.25e-08 ratio 0.994 | tight worst 5.402e-10 own 1.50e-09 ratio 0.359 | n=95 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.079e-10 own 1.50e-09 ratio 0.338 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.240e-08 own 2.25e-08 ratio 0.994 | tight worst 5.402e-10 own 1.50e-09 ratio 0.359 | n=95 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.079e-10 own 1.50e-09 ratio 0.338 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y — dlnM — pred — cyc 4.94 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.240e-08 own 2.25e-08 ratio 0.994 | tight worst 5.402e-10 own 1.50e-09 ratio 0.359 | n=95 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.079e-10 own 1.50e-09 ratio 0.338 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.240e-08 own 2.25e-08 ratio 0.994 | tight worst 5.402e-10 own 1.50e-09 ratio 0.359 | n=95 | — | 
+QCD k=1.8937e+06 T n=5: z_j=6.461688e+09 moved False | K's band [z=1.1872e+10 kink x=46.76 2(x_bp-x_stop)=62.3] | K_c's window — | R2 available False (24:1e-11: 65 iv 64 failed, strict False, maxcond 1.5e+03, span 85.0 rad) | R3 stop 3.563522e+10 -> 1.177894e+10 (x 15.59 -> 47.13; dx/interval 0.360 -> 0.172; +105 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 64 failed strict False available False span 90.4] [24:1e-11: 64 failed strict False available False span 90.4] [32:1e-10: 64 failed strict False available False span 90.4] [32:1e-11: 64 failed strict False available False span 90.4]
+    24:1e-10:1e-10:
+        R1: prod worst 2.315e-08 own 2.25e-08 ratio 1.03 | tight worst 5.227e-10 own 1.50e-09 ratio 0.348 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y 3.83e-07 dlnM 6.44e-06 pred 3.83e-07 cyc 4.94 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: prod worst 2.317e-08 own 2.25e-08 ratio 1.03 | tight worst 5.592e-10 own 1.50e-09 ratio 0.372 | n=200 | rip y 1.65e-13 dlnM/scale 1.97e-11 dlnM/omega 1.26e-12 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio +1.360e-07 ddelta +3.26e-07 1/2dH/H -1.995e-12 da -1.37e-08 d(p/2a) -3.83e-07)
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.568e-10 own 1.50e-09 ratio 0.371 | n=95 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.315e-08 own 2.25e-08 ratio 1.03 | tight worst 5.226e-10 own 1.50e-09 ratio 0.348 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y 3.83e-07 dlnM 6.50e-06 pred 3.83e-07 cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: prod worst 2.317e-08 own 2.25e-08 ratio 1.03 | tight worst 5.591e-10 own 1.50e-09 ratio 0.372 | n=200 | rip y 1.65e-13 dlnM/scale 1.97e-11 dlnM/omega 1.26e-12 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio +1.360e-07 ddelta +3.26e-07 1/2dH/H -1.995e-12 da -1.37e-08 d(p/2a) -3.83e-07)
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.567e-10 own 1.50e-09 ratio 0.37 | n=95 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.315e-08 own 2.25e-08 ratio 1.03 | tight worst 5.227e-10 own 1.50e-09 ratio 0.348 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y — dlnM — pred — cyc 4.94 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.568e-10 own 1.50e-09 ratio 0.371 | n=95 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.315e-08 own 2.25e-08 ratio 1.03 | tight worst 5.226e-10 own 1.50e-09 ratio 0.348 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.567e-10 own 1.50e-09 ratio 0.37 | n=95 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.210e-10 own 1.50e-09 ratio 0.347 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y — dlnM — pred — cyc 4.94 | (z=1.1872e+10 Bratio -1.988e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.551e-10 own 1.50e-09 ratio 0.369 | n=95 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.209e-10 own 1.50e-09 ratio 0.347 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.550e-10 own 1.50e-09 ratio 0.369 | n=95 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.210e-10 own 1.50e-09 ratio 0.347 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y — dlnM — pred — cyc 4.94 | (z=1.1872e+10 Bratio -1.988e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.551e-10 own 1.50e-09 ratio 0.369 | n=95 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.314e-08 own 2.25e-08 ratio 1.03 | tight worst 5.209e-10 own 1.50e-09 ratio 0.347 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.241e-08 own 2.25e-08 ratio 0.995 | tight worst 5.550e-10 own 1.50e-09 ratio 0.369 | n=95 | — | 
+QCD k=1.8937e+06 T n=6: z_j=2.348668e+09 moved False | K's band [z=1.1872e+10 kink x=46.76 2(x_bp-x_stop)=62.3] | K_c's window — | R2 available False (24:1e-11: 65 iv 64 failed, strict False, maxcond 1.5e+03, span 85.0 rad) | R3 stop 3.563522e+10 -> 1.177894e+10 (x 15.59 -> 47.13; dx/interval 0.360 -> 0.172; +105 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 64 failed strict False available False span 90.4] [24:1e-11: 64 failed strict False available False span 90.4] [32:1e-10: 64 failed strict False available False span 90.4] [32:1e-11: 64 failed strict False available False span 90.4]
+    24:1e-10:1e-10:
+        R1: prod worst 2.316e-08 own 2.25e-08 ratio 1.03 | tight worst 5.465e-10 own 1.50e-09 ratio 0.364 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y 3.83e-07 dlnM 6.44e-06 pred 3.83e-07 cyc 4.94 | (z=1.1872e+10 Bratio -1.988e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: prod worst 2.318e-08 own 2.25e-08 ratio 1.03 | tight worst 5.830e-10 own 1.50e-09 ratio 0.388 | n=200 | rip y 1.65e-13 dlnM/scale 1.97e-11 dlnM/omega 1.26e-12 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio +1.361e-07 ddelta +3.26e-07 1/2dH/H -1.995e-12 da -1.37e-08 d(p/2a) -3.83e-07)
+        R3: prod worst 2.242e-08 own 2.25e-08 ratio 0.995 | tight worst 5.806e-10 own 1.50e-09 ratio 0.386 | n=95 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.315e-08 own 2.25e-08 ratio 1.03 | tight worst 5.482e-10 own 1.50e-09 ratio 0.365 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y 3.83e-07 dlnM 6.50e-06 pred 3.83e-07 cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: prod worst 2.317e-08 own 2.25e-08 ratio 1.03 | tight worst 5.848e-10 own 1.50e-09 ratio 0.389 | n=200 | rip y 1.65e-13 dlnM/scale 1.97e-11 dlnM/omega 1.26e-12 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio +1.361e-07 ddelta +3.26e-07 1/2dH/H -1.995e-12 da -1.37e-08 d(p/2a) -3.83e-07)
+        R3: prod worst 2.242e-08 own 2.25e-08 ratio 0.995 | tight worst 5.824e-10 own 1.50e-09 ratio 0.388 | n=95 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.316e-08 own 2.25e-08 ratio 1.03 | tight worst 5.465e-10 own 1.50e-09 ratio 0.364 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y — dlnM — pred — cyc 4.94 | (z=1.1872e+10 Bratio -1.988e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.242e-08 own 2.25e-08 ratio 0.995 | tight worst 5.806e-10 own 1.50e-09 ratio 0.386 | n=95 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.315e-08 own 2.25e-08 ratio 1.03 | tight worst 5.482e-10 own 1.50e-09 ratio 0.365 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.242e-08 own 2.25e-08 ratio 0.995 | tight worst 5.824e-10 own 1.50e-09 ratio 0.388 | n=95 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.316e-08 own 2.25e-08 ratio 1.03 | tight worst 5.419e-10 own 1.50e-09 ratio 0.361 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y — dlnM — pred — cyc 4.94 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.242e-08 own 2.25e-08 ratio 0.995 | tight worst 5.760e-10 own 1.50e-09 ratio 0.383 | n=95 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.315e-08 own 2.25e-08 ratio 1.03 | tight worst 5.482e-10 own 1.50e-09 ratio 0.365 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.242e-08 own 2.25e-08 ratio 0.995 | tight worst 5.824e-10 own 1.50e-09 ratio 0.388 | n=95 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.316e-08 own 2.25e-08 ratio 1.03 | tight worst 5.419e-10 own 1.50e-09 ratio 0.361 | n=200 | rip y 3.83e-07 dlnM/scale 6.92e-06 dlnM/omega 4.16e-07 vsR2 y — dlnM — pred — cyc 4.94 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.242e-08 own 2.25e-08 ratio 0.995 | tight worst 5.760e-10 own 1.50e-09 ratio 0.383 | n=95 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.315e-08 own 2.25e-08 ratio 1.03 | tight worst 5.482e-10 own 1.50e-09 ratio 0.365 | n=200 | rip y 3.83e-07 dlnM/scale 6.93e-06 dlnM/omega 4.12e-07 vsR2 y — dlnM — pred — cyc 4.95 | (z=1.1872e+10 Bratio -1.987e-12 ddelta +1.78e-14 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +2.03e-11)
+        R2: —
+        R3: prod worst 2.242e-08 own 2.25e-08 ratio 0.995 | tight worst 5.824e-10 own 1.50e-09 ratio 0.388 | n=95 | — | 
+QCD k=1.8937e+06 G n=4: z_j=1.187214e+10 moved True | K's band [z=1.1872e+10 kink x=81.37 2(x_bp-x_stop)=113.4] | K_c's window — | R2 available False (24:1e-11: 2 iv 0 failed, strict False, maxcond 2.9e+04, span 147.2 rad) | R3 stop 3.960005e+10 -> 1.103315e+10 (x 24.69 -> 87.52; dx/interval 0.555 -> 1.002; +120 samples; below junction True)
+    R2 with its top at z_e1: [24:1e-10: 0 failed strict False available False span 156.9] [24:1e-11: 0 failed strict False available False span 156.9] [32:1e-10: 0 failed strict False available False span 156.9] [32:1e-11: 64 failed strict False available False span 156.9]
+    24:1e-10:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.533e-09 own 2.75e-09 ratio 0.923 | n=209 | rip y 2.89e-11 dlnM/scale 1.32e-09 dlnM/omega 2.46e-11 vsR2 y 3.13e-11 dlnM 1.29e-09 pred 1.61e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.697e-09 own 2.75e-09 ratio 0.982 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio -3.492e-12 ddelta +1.59e-11 1/2dH/H -1.995e-12 da +1.13e-12 d(p/2a) -4.30e-12)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.89 | tight worst 2.299e-09 own 2.75e-09 ratio 0.837 | n=89 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.533e-09 own 2.75e-09 ratio 0.923 | n=209 | rip y 2.93e-11 dlnM/scale 1.31e-09 dlnM/omega 2.42e-11 vsR2 y 3.16e-11 dlnM 1.31e-09 pred 1.61e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.697e-09 own 2.75e-09 ratio 0.982 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio -3.492e-12 ddelta +1.59e-11 1/2dH/H -1.995e-12 da +1.13e-12 d(p/2a) -4.30e-12)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.89 | tight worst 2.299e-09 own 2.75e-09 ratio 0.837 | n=89 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.533e-09 own 2.75e-09 ratio 0.923 | n=209 | rip y 2.89e-11 dlnM/scale 1.32e-09 dlnM/omega 2.46e-11 vsR2 y 3.13e-11 dlnM 1.29e-09 pred 1.61e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.697e-09 own 2.75e-09 ratio 0.982 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio -3.492e-12 ddelta +1.59e-11 1/2dH/H -1.995e-12 da +1.13e-12 d(p/2a) -4.30e-12)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.89 | tight worst 2.299e-09 own 2.75e-09 ratio 0.837 | n=89 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.533e-09 own 2.75e-09 ratio 0.923 | n=209 | rip y 2.93e-11 dlnM/scale 1.31e-09 dlnM/omega 2.42e-11 vsR2 y 3.16e-11 dlnM 1.31e-09 pred 1.61e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.697e-09 own 2.75e-09 ratio 0.982 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio -3.492e-12 ddelta +1.59e-11 1/2dH/H -1.995e-12 da +1.13e-12 d(p/2a) -4.30e-12)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.89 | tight worst 2.299e-09 own 2.75e-09 ratio 0.837 | n=89 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.608e-07 own 2.58e-07 ratio 1.01 | tight worst 2.532e-09 own 2.75e-09 ratio 0.922 | n=209 | rip y 2.62e-11 dlnM/scale 1.16e-09 dlnM/omega 2.17e-11 vsR2 y 1.27e-10 dlnM 3.86e-09 pred 1.49e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio -3.201e-12 ddelta +1.48e-11 1/2dH/H -1.995e-12 da +1.41e-12 d(p/2a) -3.10e-12)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.89 | tight worst 2.295e-09 own 2.75e-09 ratio 0.836 | n=89 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.608e-07 own 2.58e-07 ratio 1.01 | tight worst 2.531e-09 own 2.75e-09 ratio 0.922 | n=209 | rip y 2.66e-11 dlnM/scale 1.16e-09 dlnM/omega 2.14e-11 vsR2 y 1.44e-10 dlnM 4.14e-09 pred 1.49e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio -3.201e-12 ddelta +1.48e-11 1/2dH/H -1.995e-12 da +1.41e-12 d(p/2a) -3.10e-12)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.89 | tight worst 2.295e-09 own 2.75e-09 ratio 0.836 | n=89 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.608e-07 own 2.58e-07 ratio 1.01 | tight worst 2.532e-09 own 2.75e-09 ratio 0.922 | n=209 | rip y 2.62e-11 dlnM/scale 1.16e-09 dlnM/omega 2.17e-11 vsR2 y 1.27e-10 dlnM 3.86e-09 pred 1.49e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio -3.201e-12 ddelta +1.48e-11 1/2dH/H -1.995e-12 da +1.41e-12 d(p/2a) -3.10e-12)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.89 | tight worst 2.295e-09 own 2.75e-09 ratio 0.836 | n=89 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.608e-07 own 2.58e-07 ratio 1.01 | tight worst 2.531e-09 own 2.75e-09 ratio 0.922 | n=209 | rip y 2.66e-11 dlnM/scale 1.16e-09 dlnM/omega 2.14e-11 vsR2 y 1.44e-10 dlnM 4.14e-09 pred 1.49e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio -3.201e-12 ddelta +1.48e-11 1/2dH/H -1.995e-12 da +1.41e-12 d(p/2a) -3.10e-12)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.89 | tight worst 2.295e-09 own 2.75e-09 ratio 0.836 | n=89 | — | 
+QCD k=1.8937e+06 G n=5: z_j=6.461688e+09 moved False | K's band [z=1.1872e+10 kink x=81.37 2(x_bp-x_stop)=113.4] | K_c's window — | R2 available False (24:1e-11: 2 iv 0 failed, strict False, maxcond 2.9e+04, span 147.2 rad) | R3 stop 3.960005e+10 -> 1.103315e+10 (x 24.69 -> 87.52; dx/interval 0.555 -> 1.002; +120 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 0 failed strict False available False span 156.9] [24:1e-11: 0 failed strict False available False span 156.9] [32:1e-10: 0 failed strict False available False span 156.9] [32:1e-11: 64 failed strict False available False span 156.9]
+    24:1e-10:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.554e-09 own 2.75e-09 ratio 0.931 | n=209 | rip y 1.16e-11 dlnM/scale 1.01e-09 dlnM/omega 1.88e-11 vsR2 y 9.75e-12 dlnM 8.66e-10 pred 2.55e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.718e-09 own 2.75e-09 ratio 0.99 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +5.837e-12 ddelta -2.18e-11 1/2dH/H -1.995e-12 da +1.00e-11 d(p/2a) +3.52e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.318e-09 own 2.75e-09 ratio 0.844 | n=89 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.555e-09 own 2.75e-09 ratio 0.931 | n=209 | rip y 1.30e-11 dlnM/scale 1.12e-09 dlnM/omega 2.04e-11 vsR2 y 1.15e-11 dlnM 9.89e-10 pred 2.71e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.718e-09 own 2.75e-09 ratio 0.99 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +6.858e-12 ddelta -2.25e-11 1/2dH/H -1.995e-12 da +1.19e-11 d(p/2a) +3.62e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.318e-09 own 2.75e-09 ratio 0.844 | n=89 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.554e-09 own 2.75e-09 ratio 0.931 | n=209 | rip y 1.16e-11 dlnM/scale 1.01e-09 dlnM/omega 1.88e-11 vsR2 y 9.75e-12 dlnM 8.66e-10 pred 2.55e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.718e-09 own 2.75e-09 ratio 0.99 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +5.837e-12 ddelta -2.18e-11 1/2dH/H -1.995e-12 da +1.00e-11 d(p/2a) +3.52e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.318e-09 own 2.75e-09 ratio 0.844 | n=89 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.555e-09 own 2.75e-09 ratio 0.931 | n=209 | rip y 1.30e-11 dlnM/scale 1.12e-09 dlnM/omega 2.04e-11 vsR2 y 1.15e-11 dlnM 9.89e-10 pred 2.71e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.718e-09 own 2.75e-09 ratio 0.99 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +6.858e-12 ddelta -2.25e-11 1/2dH/H -1.995e-12 da +1.19e-11 d(p/2a) +3.62e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.318e-09 own 2.75e-09 ratio 0.844 | n=89 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.553e-09 own 2.75e-09 ratio 0.93 | n=209 | rip y 1.16e-11 dlnM/scale 1.01e-09 dlnM/omega 1.88e-11 vsR2 y 1.53e-10 dlnM 5.22e-09 pred 2.37e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +4.994e-12 ddelta -2.06e-11 1/2dH/H -1.995e-12 da +8.63e-12 d(p/2a) +3.38e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.316e-09 own 2.75e-09 ratio 0.844 | n=89 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.553e-09 own 2.75e-09 ratio 0.93 | n=209 | rip y 1.29e-11 dlnM/scale 1.12e-09 dlnM/omega 2.04e-11 vsR2 y 1.70e-10 dlnM 5.54e-09 pred 2.53e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +6.014e-12 ddelta -2.13e-11 1/2dH/H -1.995e-12 da +1.05e-11 d(p/2a) +3.48e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.317e-09 own 2.75e-09 ratio 0.844 | n=89 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.553e-09 own 2.75e-09 ratio 0.93 | n=209 | rip y 1.16e-11 dlnM/scale 1.01e-09 dlnM/omega 1.88e-11 vsR2 y 1.53e-10 dlnM 5.22e-09 pred 2.37e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +4.994e-12 ddelta -2.06e-11 1/2dH/H -1.995e-12 da +8.63e-12 d(p/2a) +3.38e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.316e-09 own 2.75e-09 ratio 0.844 | n=89 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.553e-09 own 2.75e-09 ratio 0.93 | n=209 | rip y 1.29e-11 dlnM/scale 1.12e-09 dlnM/omega 2.04e-11 vsR2 y 1.70e-10 dlnM 5.54e-09 pred 2.53e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +6.014e-12 ddelta -2.13e-11 1/2dH/H -1.995e-12 da +1.05e-11 d(p/2a) +3.48e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.317e-09 own 2.75e-09 ratio 0.844 | n=89 | — | 
+QCD k=1.8937e+06 G n=6: z_j=2.348668e+09 moved False | K's band [z=1.1872e+10 kink x=81.37 2(x_bp-x_stop)=113.4] | K_c's window — | R2 available False (24:1e-11: 2 iv 0 failed, strict False, maxcond 2.9e+04, span 147.2 rad) | R3 stop 3.960005e+10 -> 1.103315e+10 (x 24.69 -> 87.52; dx/interval 0.555 -> 1.002; +120 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 0 failed strict False available False span 156.9] [24:1e-11: 0 failed strict False available False span 156.9] [32:1e-10: 0 failed strict False available False span 156.9] [32:1e-11: 64 failed strict False available False span 156.9]
+    24:1e-10:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.552e-09 own 2.75e-09 ratio 0.929 | n=209 | rip y 8.18e-12 dlnM/scale 7.94e-10 dlnM/omega 1.48e-11 vsR2 y 5.76e-12 dlnM 6.66e-10 pred 2.16e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.715e-09 own 2.75e-09 ratio 0.989 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +3.507e-12 ddelta -1.97e-11 1/2dH/H -1.995e-12 da +5.90e-12 d(p/2a) +3.26e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.315e-09 own 2.75e-09 ratio 0.843 | n=89 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.550e-09 own 2.75e-09 ratio 0.929 | n=209 | rip y 5.81e-12 dlnM/scale 7.04e-10 dlnM/omega 1.29e-11 vsR2 y 4.72e-12 dlnM 5.95e-10 pred 2.01e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.714e-09 own 2.75e-09 ratio 0.989 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +4.515e-12 ddelta -1.67e-11 1/2dH/H -1.995e-12 da +8.68e-12 d(p/2a) +2.99e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.314e-09 own 2.75e-09 ratio 0.843 | n=89 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.552e-09 own 2.75e-09 ratio 0.929 | n=209 | rip y 8.18e-12 dlnM/scale 7.94e-10 dlnM/omega 1.48e-11 vsR2 y 5.76e-12 dlnM 6.66e-10 pred 2.16e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.715e-09 own 2.75e-09 ratio 0.989 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +3.507e-12 ddelta -1.97e-11 1/2dH/H -1.995e-12 da +5.90e-12 d(p/2a) +3.26e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.315e-09 own 2.75e-09 ratio 0.843 | n=89 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.550e-09 own 2.75e-09 ratio 0.929 | n=209 | rip y 5.81e-12 dlnM/scale 7.04e-10 dlnM/omega 1.29e-11 vsR2 y 4.72e-12 dlnM 5.95e-10 pred 2.01e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.610e-07 own 2.58e-07 ratio 1.01 | tight worst 2.714e-09 own 2.75e-09 ratio 0.989 | n=209 | rip y 1.31e-13 dlnM/scale 3.27e-11 dlnM/omega 6.21e-13 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +4.515e-12 ddelta -1.67e-11 1/2dH/H -1.995e-12 da +8.68e-12 d(p/2a) +2.99e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.314e-09 own 2.75e-09 ratio 0.843 | n=89 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.552e-09 own 2.75e-09 ratio 0.93 | n=209 | rip y 8.18e-12 dlnM/scale 7.94e-10 dlnM/omega 1.48e-11 vsR2 y 1.48e-10 dlnM 5.20e-09 pred 1.99e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +2.671e-12 ddelta -1.85e-11 1/2dH/H -1.995e-12 da +4.53e-12 d(p/2a) +3.12e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.315e-09 own 2.75e-09 ratio 0.843 | n=89 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.550e-09 own 2.75e-09 ratio 0.929 | n=209 | rip y 5.84e-12 dlnM/scale 7.06e-10 dlnM/omega 1.29e-11 vsR2 y 1.66e-10 dlnM 5.41e-09 pred 1.83e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +3.683e-12 ddelta -1.56e-11 1/2dH/H -1.995e-12 da +7.31e-12 d(p/2a) +2.86e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.314e-09 own 2.75e-09 ratio 0.843 | n=89 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.552e-09 own 2.75e-09 ratio 0.93 | n=209 | rip y 8.18e-12 dlnM/scale 7.94e-10 dlnM/omega 1.48e-11 vsR2 y 1.48e-10 dlnM 5.20e-09 pred 1.99e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.994e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +2.671e-12 ddelta -1.85e-11 1/2dH/H -1.995e-12 da +4.53e-12 d(p/2a) +3.12e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.315e-09 own 2.75e-09 ratio 0.843 | n=89 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.609e-07 own 2.58e-07 ratio 1.01 | tight worst 2.550e-09 own 2.75e-09 ratio 0.929 | n=209 | rip y 5.84e-12 dlnM/scale 7.06e-10 dlnM/omega 1.29e-11 vsR2 y 1.66e-10 dlnM 5.41e-09 pred 1.83e-11 cyc 8.99 | (z=1.1872e+10 Bratio -1.993e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +1.17e-11)
+        R2: prod worst 2.427e-07 own 2.58e-07 ratio 0.942 | tight worst 1.840e-08 own 2.75e-09 ratio 6.7 | n=209 | rip y 2.31e-11 dlnM/scale 6.74e-10 dlnM/omega 1.28e-11 vsR2 y — dlnM — pred — cyc 9.02 | (z=1.1872e+10 Bratio +3.683e-12 ddelta -1.56e-11 1/2dH/H -1.995e-12 da +7.31e-12 d(p/2a) +2.86e-11)
+        R3: prod worst 2.294e-07 own 2.58e-07 ratio 0.891 | tight worst 2.314e-09 own 2.75e-09 ratio 0.843 | n=89 | — | 
+QCD k=5.9435e+06 T n=5: z_j=1.187214e+10 moved True | K's band [z=1.1872e+10 kink x=146.76 2(x_bp-x_stop)=262.2] | K_c's window — | R2 available False (24:1e-11: 2 iv 0 failed, strict False, maxcond 1.2e+04, span 284.9 rad) | R3 stop 1.118203e+11 -> 1.179133e+10 (x 15.64 -> 147.76; dx/interval 0.178 -> 0.539; +186 samples; below junction True)
+    R2 with its top at z_e1: [24:1e-10: 96 failed strict False available False span 290.4] [24:1e-11: 128 failed strict False available False span 290.4] [32:1e-10: 128 failed strict False available False span 290.4] [32:1e-11: 128 failed strict False available False span 290.4]
+    24:1e-10:1e-10:
+        R1: prod worst 2.239e-08 own 3.02e-08 ratio 0.741 | tight worst 4.325e-10 own 5.07e-10 ratio 0.854 | n=225 | rip y 1.21e-07 dlnM/scale 6.14e-06 dlnM/omega 1.22e-07 vsR2 y 1.21e-07 dlnM 6.01e-06 pred 1.21e-07 cyc 20.8 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.233e-08 own 3.02e-08 ratio 0.739 | tight worst 4.606e-10 own 5.07e-10 ratio 0.909 | n=225 | rip y 3.60e-12 dlnM/scale 1.67e-11 dlnM/omega 4.11e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.39e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.788e-10 own 5.07e-10 ratio 0.353 | n=39 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.239e-08 own 3.02e-08 ratio 0.741 | tight worst 4.341e-10 own 5.07e-10 ratio 0.857 | n=225 | rip y 1.21e-07 dlnM/scale 6.18e-06 dlnM/omega 1.23e-07 vsR2 y 1.21e-07 dlnM 6.08e-06 pred 1.21e-07 cyc 20.9 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.233e-08 own 3.02e-08 ratio 0.739 | tight worst 4.606e-10 own 5.07e-10 ratio 0.909 | n=225 | rip y 3.60e-12 dlnM/scale 1.67e-11 dlnM/omega 4.11e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.39e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.788e-10 own 5.07e-10 ratio 0.353 | n=39 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.239e-08 own 3.02e-08 ratio 0.741 | tight worst 4.325e-10 own 5.07e-10 ratio 0.854 | n=225 | rip y 1.21e-07 dlnM/scale 6.14e-06 dlnM/omega 1.22e-07 vsR2 y 1.21e-07 dlnM 6.01e-06 pred 1.21e-07 cyc 20.8 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.233e-08 own 3.02e-08 ratio 0.739 | tight worst 4.606e-10 own 5.07e-10 ratio 0.909 | n=225 | rip y 3.60e-12 dlnM/scale 1.67e-11 dlnM/omega 4.11e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.39e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.788e-10 own 5.07e-10 ratio 0.353 | n=39 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.239e-08 own 3.02e-08 ratio 0.741 | tight worst 4.341e-10 own 5.07e-10 ratio 0.857 | n=225 | rip y 1.21e-07 dlnM/scale 6.18e-06 dlnM/omega 1.23e-07 vsR2 y 1.21e-07 dlnM 6.08e-06 pred 1.21e-07 cyc 20.9 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.233e-08 own 3.02e-08 ratio 0.739 | tight worst 4.606e-10 own 5.07e-10 ratio 0.909 | n=225 | rip y 3.60e-12 dlnM/scale 1.67e-11 dlnM/omega 4.11e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.39e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.788e-10 own 5.07e-10 ratio 0.353 | n=39 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.305e-10 own 5.07e-10 ratio 0.85 | n=225 | rip y 1.21e-07 dlnM/scale 6.14e-06 dlnM/omega 1.22e-07 vsR2 y 1.21e-07 dlnM 6.01e-06 pred 1.21e-07 cyc 20.8 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.729e-10 own 5.07e-10 ratio 0.933 | n=225 | rip y 7.00e-12 dlnM/scale 3.13e-11 dlnM/omega 7.71e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.39e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.760e-10 own 5.07e-10 ratio 0.347 | n=39 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.321e-10 own 5.07e-10 ratio 0.853 | n=225 | rip y 1.21e-07 dlnM/scale 6.18e-06 dlnM/omega 1.23e-07 vsR2 y 1.21e-07 dlnM 6.08e-06 pred 1.21e-07 cyc 20.9 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.729e-10 own 5.07e-10 ratio 0.933 | n=225 | rip y 7.00e-12 dlnM/scale 3.13e-11 dlnM/omega 7.71e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.39e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.760e-10 own 5.07e-10 ratio 0.347 | n=39 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.305e-10 own 5.07e-10 ratio 0.85 | n=225 | rip y 1.21e-07 dlnM/scale 6.14e-06 dlnM/omega 1.22e-07 vsR2 y 1.21e-07 dlnM 6.01e-06 pred 1.21e-07 cyc 20.8 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.729e-10 own 5.07e-10 ratio 0.933 | n=225 | rip y 7.00e-12 dlnM/scale 3.13e-11 dlnM/omega 7.71e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.39e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.760e-10 own 5.07e-10 ratio 0.347 | n=39 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.321e-10 own 5.07e-10 ratio 0.853 | n=225 | rip y 1.21e-07 dlnM/scale 6.18e-06 dlnM/omega 1.23e-07 vsR2 y 1.21e-07 dlnM 6.08e-06 pred 1.21e-07 cyc 20.9 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.729e-10 own 5.07e-10 ratio 0.933 | n=225 | rip y 7.00e-12 dlnM/scale 3.13e-11 dlnM/omega 7.71e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.39e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.760e-10 own 5.07e-10 ratio 0.347 | n=39 | — | 
+QCD k=5.9435e+06 T n=6: z_j=7.465107e+09 moved False | K's band [z=1.1872e+10 kink x=146.76 2(x_bp-x_stop)=262.2] | K_c's window — | R2 available False (24:1e-11: 2 iv 0 failed, strict False, maxcond 1.2e+04, span 284.9 rad) | R3 stop 1.118203e+11 -> 1.179133e+10 (x 15.64 -> 147.76; dx/interval 0.178 -> 0.539; +186 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 96 failed strict False available False span 290.4] [24:1e-11: 128 failed strict False available False span 290.4] [32:1e-10: 128 failed strict False available False span 290.4] [32:1e-11: 128 failed strict False available False span 290.4]
+    24:1e-10:1e-10:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.306e-10 own 5.07e-10 ratio 0.85 | n=225 | rip y 1.21e-07 dlnM/scale 6.14e-06 dlnM/omega 1.22e-07 vsR2 y 1.21e-07 dlnM 6.01e-06 pred 1.21e-07 cyc 20.8 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.593e-10 own 5.07e-10 ratio 0.907 | n=225 | rip y 3.60e-12 dlnM/scale 1.67e-11 dlnM/omega 4.11e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.40e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.776e-10 own 5.07e-10 ratio 0.351 | n=39 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.320e-10 own 5.07e-10 ratio 0.853 | n=225 | rip y 1.21e-07 dlnM/scale 6.18e-06 dlnM/omega 1.23e-07 vsR2 y 1.21e-07 dlnM 6.08e-06 pred 1.21e-07 cyc 20.9 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.589e-10 own 5.07e-10 ratio 0.906 | n=225 | rip y 3.60e-12 dlnM/scale 1.67e-11 dlnM/omega 4.11e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.40e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.777e-10 own 5.07e-10 ratio 0.351 | n=39 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.306e-10 own 5.07e-10 ratio 0.85 | n=225 | rip y 1.21e-07 dlnM/scale 6.14e-06 dlnM/omega 1.22e-07 vsR2 y 1.21e-07 dlnM 6.01e-06 pred 1.21e-07 cyc 20.8 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.593e-10 own 5.07e-10 ratio 0.907 | n=225 | rip y 3.60e-12 dlnM/scale 1.67e-11 dlnM/omega 4.11e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.40e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.776e-10 own 5.07e-10 ratio 0.351 | n=39 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.320e-10 own 5.07e-10 ratio 0.853 | n=225 | rip y 1.21e-07 dlnM/scale 6.18e-06 dlnM/omega 1.23e-07 vsR2 y 1.21e-07 dlnM 6.08e-06 pred 1.21e-07 cyc 20.9 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.589e-10 own 5.07e-10 ratio 0.906 | n=225 | rip y 3.60e-12 dlnM/scale 1.67e-11 dlnM/omega 4.11e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.40e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.777e-10 own 5.07e-10 ratio 0.351 | n=39 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.306e-10 own 5.07e-10 ratio 0.85 | n=225 | rip y 1.21e-07 dlnM/scale 6.14e-06 dlnM/omega 1.22e-07 vsR2 y 1.21e-07 dlnM 6.01e-06 pred 1.21e-07 cyc 20.8 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da -1.11e-16 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.732e-10 own 5.07e-10 ratio 0.934 | n=225 | rip y 7.00e-12 dlnM/scale 3.13e-11 dlnM/omega 7.71e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.40e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.776e-10 own 5.07e-10 ratio 0.351 | n=39 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.320e-10 own 5.07e-10 ratio 0.853 | n=225 | rip y 1.21e-07 dlnM/scale 6.18e-06 dlnM/omega 1.23e-07 vsR2 y 1.21e-07 dlnM 6.08e-06 pred 1.21e-07 cyc 20.9 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.728e-10 own 5.07e-10 ratio 0.933 | n=225 | rip y 7.00e-12 dlnM/scale 3.13e-11 dlnM/omega 7.71e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.40e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.777e-10 own 5.07e-10 ratio 0.351 | n=39 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.306e-10 own 5.07e-10 ratio 0.85 | n=225 | rip y 1.21e-07 dlnM/scale 6.14e-06 dlnM/omega 1.22e-07 vsR2 y 1.21e-07 dlnM 6.01e-06 pred 1.21e-07 cyc 20.8 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da -1.11e-16 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.732e-10 own 5.07e-10 ratio 0.934 | n=225 | rip y 7.00e-12 dlnM/scale 3.13e-11 dlnM/omega 7.71e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.40e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.776e-10 own 5.07e-10 ratio 0.351 | n=39 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.238e-08 own 3.02e-08 ratio 0.741 | tight worst 4.320e-10 own 5.07e-10 ratio 0.853 | n=225 | rip y 1.21e-07 dlnM/scale 6.18e-06 dlnM/omega 1.23e-07 vsR2 y 1.21e-07 dlnM 6.08e-06 pred 1.21e-07 cyc 20.9 | (z=1.1872e+10 Bratio -1.992e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16 d(p/2a) +6.47e-12)
+        R2: prod worst 2.232e-08 own 3.02e-08 ratio 0.739 | tight worst 4.728e-10 own 5.07e-10 ratio 0.933 | n=225 | rip y 7.00e-12 dlnM/scale 3.13e-11 dlnM/omega 7.71e-13 vsR2 y — dlnM — pred — cyc 20.9 | (z=1.1872e+10 Bratio +5.446e-08 ddelta +3.39e-08 1/2dH/H -1.995e-12 da -1.40e-09 d(p/2a) -1.21e-07)
+        R3: prod worst 1.476e-08 own 3.02e-08 ratio 0.489 | tight worst 1.777e-10 own 5.07e-10 ratio 0.351 | n=39 | — | 
+QCD k=5.9435e+06 G n=6: z_j=7.465107e+09 moved False | K's band [z=1.1872e+10 kink x=255.37 2(x_bp-x_stop)=461.4] | K_c's window — | R2 available False (24:1e-11: 2 iv 0 failed, strict True, maxcond 2.4e+03, span 494.8 rad) | R3 stop 1.289927e+11 -> 1.179031e+10 (x 24.66 -> 257.13; dx/interval 0.541 -> 0.933; +195 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 96 failed strict False available False span 504.8] [24:1e-11: 96 failed strict False available False span 504.8] [32:1e-10: 96 failed strict False available False span 504.8] [32:1e-11: 96 failed strict False available False span 504.8]
+    24:1e-10:1e-10:
+        R1: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.382e-09 own 2.08e-09 ratio 1.14 | n=234 | rip y 1.85e-11 dlnM/scale 6.85e-10 dlnM/omega 4.67e-12 vsR2 y 1.96e-11 dlnM 6.76e-10 pred 2.83e-12 cyc 36.6 | (z=1.1872e+10 Bratio -1.995e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.74e-12)
+        R2: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.393e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 7.68e-14 dlnM/scale 1.78e-11 dlnM/omega 1.28e-13 vsR2 y — dlnM — pred — cyc 36.7 | (z=1.1872e+10 Bratio -7.611e-13 ddelta -5.12e-13 1/2dH/H -1.995e-12 da -2.81e-12 d(p/2a) +3.37e-12)
+        R3: prod worst 1.015e-07 own 2.42e-07 ratio 0.419 | tight worst 9.579e-10 own 2.08e-09 ratio 0.46 | n=39 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.383e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 1.96e-11 dlnM/scale 9.43e-10 dlnM/omega 6.16e-12 vsR2 y 2.07e-11 dlnM 9.26e-10 pred 2.80e-12 cyc 36.6 | (z=1.1872e+10 Bratio -1.995e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.74e-12)
+        R2: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.393e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 7.68e-14 dlnM/scale 1.78e-11 dlnM/omega 1.28e-13 vsR2 y — dlnM — pred — cyc 36.7 | (z=1.1872e+10 Bratio -6.116e-13 ddelta -5.12e-13 1/2dH/H -1.995e-12 da -2.72e-12 d(p/2a) +4.38e-12)
+        R3: prod worst 1.015e-07 own 2.42e-07 ratio 0.419 | tight worst 9.574e-10 own 2.08e-09 ratio 0.46 | n=39 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.382e-09 own 2.08e-09 ratio 1.14 | n=234 | rip y 1.85e-11 dlnM/scale 6.85e-10 dlnM/omega 4.67e-12 vsR2 y 1.96e-11 dlnM 6.76e-10 pred 2.83e-12 cyc 36.6 | (z=1.1872e+10 Bratio -1.995e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.74e-12)
+        R2: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.393e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 7.68e-14 dlnM/scale 1.78e-11 dlnM/omega 1.28e-13 vsR2 y — dlnM — pred — cyc 36.7 | (z=1.1872e+10 Bratio -7.611e-13 ddelta -5.12e-13 1/2dH/H -1.995e-12 da -2.81e-12 d(p/2a) +3.37e-12)
+        R3: prod worst 1.015e-07 own 2.42e-07 ratio 0.419 | tight worst 9.579e-10 own 2.08e-09 ratio 0.46 | n=39 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.383e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 1.96e-11 dlnM/scale 9.43e-10 dlnM/omega 6.16e-12 vsR2 y 2.07e-11 dlnM 9.26e-10 pred 2.80e-12 cyc 36.6 | (z=1.1872e+10 Bratio -1.995e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.74e-12)
+        R2: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.393e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 7.68e-14 dlnM/scale 1.78e-11 dlnM/omega 1.28e-13 vsR2 y — dlnM — pred — cyc 36.7 | (z=1.1872e+10 Bratio -6.116e-13 ddelta -5.12e-13 1/2dH/H -1.995e-12 da -2.72e-12 d(p/2a) +4.38e-12)
+        R3: prod worst 1.015e-07 own 2.42e-07 ratio 0.419 | tight worst 9.574e-10 own 2.08e-09 ratio 0.46 | n=39 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.382e-09 own 2.08e-09 ratio 1.14 | n=234 | rip y 1.85e-11 dlnM/scale 6.85e-10 dlnM/omega 4.67e-12 vsR2 y 1.96e-11 dlnM 6.76e-10 pred 2.76e-12 cyc 36.6 | (z=1.1872e+10 Bratio -1.995e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.74e-12)
+        R2: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.383e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 8.47e-14 dlnM/scale 1.69e-11 dlnM/omega 1.21e-13 vsR2 y — dlnM — pred — cyc 36.7 | (z=1.1872e+10 Bratio -7.795e-13 ddelta -4.83e-13 1/2dH/H -1.995e-12 da -2.74e-12 d(p/2a) +3.42e-12)
+        R3: prod worst 1.015e-07 own 2.42e-07 ratio 0.419 | tight worst 9.579e-10 own 2.08e-09 ratio 0.46 | n=39 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.383e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 1.96e-11 dlnM/scale 9.43e-10 dlnM/omega 6.16e-12 vsR2 y 2.06e-11 dlnM 9.26e-10 pred 2.75e-12 cyc 36.6 | (z=1.1872e+10 Bratio -1.994e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da -1.11e-16 d(p/2a) +3.74e-12)
+        R2: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.383e-09 own 2.08e-09 ratio 1.14 | n=234 | rip y 8.47e-14 dlnM/scale 1.69e-11 dlnM/omega 1.21e-13 vsR2 y — dlnM — pred — cyc 36.7 | (z=1.1872e+10 Bratio -6.296e-13 ddelta -5.12e-13 1/2dH/H -1.995e-12 da -2.66e-12 d(p/2a) +4.44e-12)
+        R3: prod worst 1.015e-07 own 2.42e-07 ratio 0.419 | tight worst 9.574e-10 own 2.08e-09 ratio 0.46 | n=39 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.382e-09 own 2.08e-09 ratio 1.14 | n=234 | rip y 1.85e-11 dlnM/scale 6.85e-10 dlnM/omega 4.67e-12 vsR2 y 1.96e-11 dlnM 6.76e-10 pred 2.76e-12 cyc 36.6 | (z=1.1872e+10 Bratio -1.995e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00 d(p/2a) +3.74e-12)
+        R2: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.383e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 8.47e-14 dlnM/scale 1.69e-11 dlnM/omega 1.21e-13 vsR2 y — dlnM — pred — cyc 36.7 | (z=1.1872e+10 Bratio -7.795e-13 ddelta -4.83e-13 1/2dH/H -1.995e-12 da -2.74e-12 d(p/2a) +3.42e-12)
+        R3: prod worst 1.015e-07 own 2.42e-07 ratio 0.419 | tight worst 9.579e-10 own 2.08e-09 ratio 0.46 | n=39 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.383e-09 own 2.08e-09 ratio 1.15 | n=234 | rip y 1.96e-11 dlnM/scale 9.43e-10 dlnM/omega 6.16e-12 vsR2 y 2.06e-11 dlnM 9.26e-10 pred 2.75e-12 cyc 36.6 | (z=1.1872e+10 Bratio -1.994e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da -1.11e-16 d(p/2a) +3.74e-12)
+        R2: prod worst 2.493e-07 own 2.42e-07 ratio 1.03 | tight worst 2.383e-09 own 2.08e-09 ratio 1.14 | n=234 | rip y 8.47e-14 dlnM/scale 1.69e-11 dlnM/omega 1.21e-13 vsR2 y — dlnM — pred — cyc 36.7 | (z=1.1872e+10 Bratio -6.296e-13 ddelta -5.12e-13 1/2dH/H -1.995e-12 da -2.66e-12 d(p/2a) +4.44e-12)
+        R3: prod worst 1.015e-07 own 2.42e-07 ratio 0.419 | tight worst 9.574e-10 own 2.08e-09 ratio 0.46 | n=39 | — | 
+QCD k=5.8547e+07 T n=4: z_j=5.779372e+11 moved False | K's band [z=8.6448e+11 discontinuity x=21.76 2(x_bp-x_stop)=12.4] | K_c's window — | R2 available False (24:1e-11: 64 iv 64 failed, strict False, maxcond —, span 35.0 rad) | R3 stop 1.256259e+12 -> 8.581339e+11 (x 15.56 -> 21.91; dx/interval 0.158 -> 0.057; +40 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 128 failed strict False available False span 40.4] [24:1e-11: 128 failed strict False available False span 40.4] [32:1e-10: 128 failed strict False available False span 40.4] [32:1e-11: 128 failed strict False available False span 40.4]
+    24:1e-10:1e-10:
+        R1: prod worst 3.644e-08 own 3.69e-08 ratio 0.989 | tight worst 2.158e-09 own 1.42e-09 ratio 1.52 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.710e-08 own 3.69e-08 ratio 1.01 | tight worst 8.703e-10 own 1.42e-09 ratio 0.614 | n=159 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 3.644e-08 own 3.69e-08 ratio 0.989 | tight worst 2.158e-09 own 1.42e-09 ratio 1.52 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.710e-08 own 3.69e-08 ratio 1.01 | tight worst 8.703e-10 own 1.42e-09 ratio 0.614 | n=159 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 3.644e-08 own 3.69e-08 ratio 0.989 | tight worst 2.158e-09 own 1.42e-09 ratio 1.52 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.710e-08 own 3.69e-08 ratio 1.01 | tight worst 8.703e-10 own 1.42e-09 ratio 0.614 | n=159 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 3.644e-08 own 3.69e-08 ratio 0.989 | tight worst 2.158e-09 own 1.42e-09 ratio 1.52 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.710e-08 own 3.69e-08 ratio 1.01 | tight worst 8.703e-10 own 1.42e-09 ratio 0.614 | n=159 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 3.642e-08 own 3.69e-08 ratio 0.988 | tight worst 2.178e-09 own 1.42e-09 ratio 1.54 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.708e-08 own 3.69e-08 ratio 1.01 | tight worst 8.555e-10 own 1.42e-09 ratio 0.603 | n=159 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 3.642e-08 own 3.69e-08 ratio 0.988 | tight worst 2.178e-09 own 1.42e-09 ratio 1.54 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.708e-08 own 3.69e-08 ratio 1.01 | tight worst 8.555e-10 own 1.42e-09 ratio 0.603 | n=159 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 3.642e-08 own 3.69e-08 ratio 0.988 | tight worst 2.178e-09 own 1.42e-09 ratio 1.54 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.708e-08 own 3.69e-08 ratio 1.01 | tight worst 8.555e-10 own 1.42e-09 ratio 0.603 | n=159 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 3.642e-08 own 3.69e-08 ratio 0.988 | tight worst 2.178e-09 own 1.42e-09 ratio 1.54 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.708e-08 own 3.69e-08 ratio 1.01 | tight worst 8.555e-10 own 1.42e-09 ratio 0.603 | n=159 | — | 
+QCD k=5.8547e+07 T n=5: z_j=2.038826e+11 moved False | K's band [z=8.6448e+11 discontinuity x=21.76 2(x_bp-x_stop)=12.4] | K_c's window — | R2 available False (24:1e-11: 64 iv 64 failed, strict False, maxcond —, span 35.0 rad) | R3 stop 1.256259e+12 -> 8.581339e+11 (x 15.56 -> 21.91; dx/interval 0.158 -> 0.057; +40 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 128 failed strict False available False span 40.4] [24:1e-11: 128 failed strict False available False span 40.4] [32:1e-10: 128 failed strict False available False span 40.4] [32:1e-11: 128 failed strict False available False span 40.4]
+    24:1e-10:1e-10:
+        R1: prod worst 3.648e-08 own 3.69e-08 ratio 0.989 | tight worst 2.166e-09 own 1.42e-09 ratio 1.53 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.713e-08 own 3.69e-08 ratio 1.01 | tight worst 9.078e-10 own 1.42e-09 ratio 0.64 | n=159 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 3.648e-08 own 3.69e-08 ratio 0.989 | tight worst 2.166e-09 own 1.42e-09 ratio 1.53 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da -1.11e-16 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.713e-08 own 3.69e-08 ratio 1.01 | tight worst 9.080e-10 own 1.42e-09 ratio 0.64 | n=159 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 3.648e-08 own 3.69e-08 ratio 0.989 | tight worst 2.166e-09 own 1.42e-09 ratio 1.53 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.713e-08 own 3.69e-08 ratio 1.01 | tight worst 9.078e-10 own 1.42e-09 ratio 0.64 | n=159 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 3.648e-08 own 3.69e-08 ratio 0.989 | tight worst 2.166e-09 own 1.42e-09 ratio 1.53 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da -1.11e-16 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.713e-08 own 3.69e-08 ratio 1.01 | tight worst 9.080e-10 own 1.42e-09 ratio 0.64 | n=159 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 3.648e-08 own 3.69e-08 ratio 0.989 | tight worst 2.166e-09 own 1.42e-09 ratio 1.53 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da -3.33e-16 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.713e-08 own 3.69e-08 ratio 1.01 | tight worst 9.084e-10 own 1.42e-09 ratio 0.641 | n=159 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 3.648e-08 own 3.69e-08 ratio 0.989 | tight worst 2.166e-09 own 1.42e-09 ratio 1.53 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.713e-08 own 3.69e-08 ratio 1.01 | tight worst 9.085e-10 own 1.42e-09 ratio 0.641 | n=159 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 3.648e-08 own 3.69e-08 ratio 0.989 | tight worst 2.166e-09 own 1.42e-09 ratio 1.53 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da -3.33e-16 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.713e-08 own 3.69e-08 ratio 1.01 | tight worst 9.084e-10 own 1.42e-09 ratio 0.641 | n=159 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 3.648e-08 own 3.69e-08 ratio 0.989 | tight worst 2.166e-09 own 1.42e-09 ratio 1.53 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da -3.33e-16 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.713e-08 own 3.69e-08 ratio 1.01 | tight worst 9.085e-10 own 1.42e-09 ratio 0.641 | n=159 | — | 
+QCD k=5.8547e+07 T n=6: z_j=7.368807e+10 moved False | K's band [z=8.6448e+11 discontinuity x=21.76 2(x_bp-x_stop)=12.4] | K_c's window — | R2 available False (24:1e-11: 64 iv 64 failed, strict False, maxcond —, span 35.0 rad) | R3 stop 1.256259e+12 -> 8.581339e+11 (x 15.56 -> 21.91; dx/interval 0.158 -> 0.057; +40 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 128 failed strict False available False span 40.4] [24:1e-11: 128 failed strict False available False span 40.4] [32:1e-10: 128 failed strict False available False span 40.4] [32:1e-11: 128 failed strict False available False span 40.4]
+    24:1e-10:1e-10:
+        R1: prod worst 3.650e-08 own 3.69e-08 ratio 0.99 | tight worst 2.210e-09 own 1.42e-09 ratio 1.56 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.716e-08 own 3.69e-08 ratio 1.01 | tight worst 9.423e-10 own 1.42e-09 ratio 0.665 | n=159 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 3.650e-08 own 3.69e-08 ratio 0.99 | tight worst 2.212e-09 own 1.42e-09 ratio 1.56 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.716e-08 own 3.69e-08 ratio 1.01 | tight worst 9.433e-10 own 1.42e-09 ratio 0.665 | n=159 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 3.650e-08 own 3.69e-08 ratio 0.99 | tight worst 2.210e-09 own 1.42e-09 ratio 1.56 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.716e-08 own 3.69e-08 ratio 1.01 | tight worst 9.423e-10 own 1.42e-09 ratio 0.665 | n=159 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 3.650e-08 own 3.69e-08 ratio 0.99 | tight worst 2.212e-09 own 1.42e-09 ratio 1.56 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.716e-08 own 3.69e-08 ratio 1.01 | tight worst 9.433e-10 own 1.42e-09 ratio 0.665 | n=159 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 3.650e-08 own 3.69e-08 ratio 0.99 | tight worst 2.210e-09 own 1.42e-09 ratio 1.56 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.716e-08 own 3.69e-08 ratio 1.01 | tight worst 9.423e-10 own 1.42e-09 ratio 0.665 | n=159 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 3.650e-08 own 3.69e-08 ratio 0.99 | tight worst 2.212e-09 own 1.42e-09 ratio 1.56 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.716e-08 own 3.69e-08 ratio 1.01 | tight worst 9.433e-10 own 1.42e-09 ratio 0.665 | n=159 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 3.650e-08 own 3.69e-08 ratio 0.99 | tight worst 2.210e-09 own 1.42e-09 ratio 1.56 | n=199 | rip y 5.31e-04 dlnM/scale 8.71e-03 dlnM/omega 1.02e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.716e-08 own 3.69e-08 ratio 1.01 | tight worst 9.423e-10 own 1.42e-09 ratio 0.665 | n=159 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 3.650e-08 own 3.69e-08 ratio 0.99 | tight worst 2.212e-09 own 1.42e-09 ratio 1.56 | n=199 | rip y 5.30e-04 dlnM/scale 8.77e-03 dlnM/omega 1.03e-03 vsR2 y — dlnM — pred — cyc 0.982 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +4.53e-14 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -2.19e-04)
+        R2: —
+        R3: prod worst 3.716e-08 own 3.69e-08 ratio 1.01 | tight worst 9.433e-10 own 1.42e-09 ratio 0.665 | n=159 | — | 
+QCD k=5.8547e+07 G n=4: z_j=5.779372e+11 moved False | K's band [z=8.6448e+11 discontinuity x=41.36 2(x_bp-x_stop)=33.5] | K_c's window — | R2 available False (24:1e-11: 64 iv 64 failed, strict False, maxcond —, span 67.5 rad) | R3 stop 1.534422e+12 -> 8.183456e+11 (x 24.60 -> 43.45; dx/interval 0.525 -> 0.450; +61 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 8 failed strict False available False span 77.2] [24:1e-11: 80 failed strict False available False span 77.2] [32:1e-10: 96 failed strict False available False span 77.2] [32:1e-11: 128 failed strict False available False span 77.2]
+    24:1e-10:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.615e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y 2.25e-04 dlnM 8.36e-03 pred 3.97e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: prod worst 2.245e-04 own 2.65e-07 ratio 848 | tight worst 2.245e-04 own 2.53e-09 ratio 8.88e+04 | n=212 | rip y 1.70e-03 dlnM/scale 4.11e-02 dlnM/omega 1.29e-03 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -2.229e-04 ddelta +1.95e-04 1/2dH/H -6.885e-05 da +3.71e-04 d(p/2a) -2.63e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.731e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.615e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y 2.27e-04 dlnM 8.53e-03 pred 3.97e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: prod worst 2.245e-04 own 2.65e-07 ratio 848 | tight worst 2.245e-04 own 2.53e-09 ratio 8.88e+04 | n=212 | rip y 1.70e-03 dlnM/scale 4.11e-02 dlnM/omega 1.29e-03 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -2.229e-04 ddelta +1.95e-04 1/2dH/H -6.885e-05 da +3.71e-04 d(p/2a) -2.63e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.731e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.615e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.731e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.615e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.731e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.596e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y 1.41e-04 dlnM 4.56e-03 pred 1.41e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: prod worst 2.671e-07 own 2.65e-07 ratio 1.01 | tight worst 2.194e-09 own 2.53e-09 ratio 0.868 | n=212 | rip y 3.36e-11 dlnM/scale 6.58e-08 dlnM/omega 2.06e-09 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -1.032e-04 ddelta +6.04e-05 1/2dH/H -6.885e-05 da +1.41e-04 d(p/2a) -1.22e-04)
+        R3: prod worst 2.584e-07 own 2.65e-07 ratio 0.977 | tight worst 2.711e-09 own 2.53e-09 ratio 1.07 | n=151 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.596e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y 1.41e-04 dlnM 4.58e-03 pred 1.41e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da -1.11e-16 d(p/2a) -1.27e-04)
+        R2: prod worst 2.671e-07 own 2.65e-07 ratio 1.01 | tight worst 2.194e-09 own 2.53e-09 ratio 0.868 | n=212 | rip y 3.36e-11 dlnM/scale 6.58e-08 dlnM/omega 2.06e-09 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -1.032e-04 ddelta +6.04e-05 1/2dH/H -6.885e-05 da +1.41e-04 d(p/2a) -1.22e-04)
+        R3: prod worst 2.584e-07 own 2.65e-07 ratio 0.977 | tight worst 2.711e-09 own 2.53e-09 ratio 1.07 | n=151 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.596e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.584e-07 own 2.65e-07 ratio 0.977 | tight worst 2.711e-09 own 2.53e-09 ratio 1.07 | n=151 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.596e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da -1.11e-16 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.584e-07 own 2.65e-07 ratio 0.977 | tight worst 2.711e-09 own 2.53e-09 ratio 1.07 | n=151 | — | 
+QCD k=5.8547e+07 G n=5: z_j=2.038826e+11 moved False | K's band [z=8.6448e+11 discontinuity x=41.36 2(x_bp-x_stop)=33.5] | K_c's window — | R2 available False (24:1e-11: 64 iv 64 failed, strict False, maxcond —, span 67.5 rad) | R3 stop 1.534422e+12 -> 8.183456e+11 (x 24.60 -> 43.45; dx/interval 0.525 -> 0.450; +61 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 8 failed strict False available False span 77.2] [24:1e-11: 80 failed strict False available False span 77.2] [32:1e-10: 96 failed strict False available False span 77.2] [32:1e-11: 128 failed strict False available False span 77.2]
+    24:1e-10:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.613e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y 2.25e-04 dlnM 8.36e-03 pred 3.97e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da -1.11e-16 d(p/2a) -1.27e-04)
+        R2: prod worst 2.245e-04 own 2.65e-07 ratio 848 | tight worst 2.245e-04 own 2.53e-09 ratio 8.88e+04 | n=212 | rip y 1.70e-03 dlnM/scale 4.11e-02 dlnM/omega 1.29e-03 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -2.229e-04 ddelta +1.95e-04 1/2dH/H -6.885e-05 da +3.71e-04 d(p/2a) -2.63e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.729e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.613e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y 2.27e-04 dlnM 8.53e-03 pred 3.97e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: prod worst 2.245e-04 own 2.65e-07 ratio 848 | tight worst 2.245e-04 own 2.53e-09 ratio 8.88e+04 | n=212 | rip y 1.70e-03 dlnM/scale 4.11e-02 dlnM/omega 1.29e-03 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -2.229e-04 ddelta +1.95e-04 1/2dH/H -6.885e-05 da +3.71e-04 d(p/2a) -2.63e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.728e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.613e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da -1.11e-16 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.729e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.613e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.728e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.615e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y 1.41e-04 dlnM 4.56e-03 pred 1.41e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: prod worst 2.671e-07 own 2.65e-07 ratio 1.01 | tight worst 2.213e-09 own 2.53e-09 ratio 0.876 | n=212 | rip y 3.36e-11 dlnM/scale 6.58e-08 dlnM/omega 2.06e-09 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -1.032e-04 ddelta +6.04e-05 1/2dH/H -6.885e-05 da +1.41e-04 d(p/2a) -1.22e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.730e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.614e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y 1.41e-04 dlnM 4.58e-03 pred 1.41e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: prod worst 2.671e-07 own 2.65e-07 ratio 1.01 | tight worst 2.213e-09 own 2.53e-09 ratio 0.876 | n=212 | rip y 3.36e-11 dlnM/scale 6.58e-08 dlnM/omega 2.06e-09 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -1.032e-04 ddelta +6.04e-05 1/2dH/H -6.885e-05 da +1.41e-04 d(p/2a) -1.22e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.730e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.615e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.730e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.614e-09 own 2.53e-09 ratio 1.03 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.730e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+QCD k=5.8547e+07 G n=6: z_j=7.368807e+10 moved False | K's band [z=8.6448e+11 discontinuity x=41.36 2(x_bp-x_stop)=33.5] | K_c's window — | R2 available False (24:1e-11: 64 iv 64 failed, strict False, maxcond —, span 67.5 rad) | R3 stop 1.534422e+12 -> 8.183456e+11 (x 24.60 -> 43.45; dx/interval 0.525 -> 0.450; +61 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 8 failed strict False available False span 77.2] [24:1e-11: 80 failed strict False available False span 77.2] [32:1e-10: 96 failed strict False available False span 77.2] [32:1e-11: 128 failed strict False available False span 77.2]
+    24:1e-10:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.617e-09 own 2.53e-09 ratio 1.04 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y 2.25e-04 dlnM 8.36e-03 pred 3.97e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: prod worst 2.245e-04 own 2.65e-07 ratio 848 | tight worst 2.245e-04 own 2.53e-09 ratio 8.88e+04 | n=212 | rip y 1.70e-03 dlnM/scale 4.11e-02 dlnM/omega 1.29e-03 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -2.229e-04 ddelta +1.95e-04 1/2dH/H -6.885e-05 da +3.71e-04 d(p/2a) -2.63e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.732e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.617e-09 own 2.53e-09 ratio 1.04 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y 2.27e-04 dlnM 8.53e-03 pred 3.97e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: prod worst 2.245e-04 own 2.65e-07 ratio 848 | tight worst 2.245e-04 own 2.53e-09 ratio 8.88e+04 | n=212 | rip y 1.70e-03 dlnM/scale 4.11e-02 dlnM/omega 1.29e-03 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -2.229e-04 ddelta +1.95e-04 1/2dH/H -6.885e-05 da +3.71e-04 d(p/2a) -2.63e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.732e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.617e-09 own 2.53e-09 ratio 1.04 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.732e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.617e-09 own 2.53e-09 ratio 1.04 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.732e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.617e-09 own 2.53e-09 ratio 1.04 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y 1.41e-04 dlnM 4.56e-03 pred 1.41e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: prod worst 2.671e-07 own 2.65e-07 ratio 1.01 | tight worst 2.215e-09 own 2.53e-09 ratio 0.877 | n=212 | rip y 3.36e-11 dlnM/scale 6.58e-08 dlnM/omega 2.06e-09 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -1.032e-04 ddelta +6.04e-05 1/2dH/H -6.885e-05 da +1.41e-04 d(p/2a) -1.22e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.732e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.617e-09 own 2.53e-09 ratio 1.04 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y 1.41e-04 dlnM 4.58e-03 pred 1.41e-04 cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da -1.11e-16 d(p/2a) -1.27e-04)
+        R2: prod worst 2.671e-07 own 2.65e-07 ratio 1.01 | tight worst 2.215e-09 own 2.53e-09 ratio 0.876 | n=212 | rip y 3.36e-11 dlnM/scale 6.58e-08 dlnM/omega 2.06e-09 vsR2 y — dlnM — pred — cyc 2.67 | (z=8.6448e+11 Bratio -1.032e-04 ddelta +6.04e-05 1/2dH/H -6.885e-05 da +1.41e-04 d(p/2a) -1.22e-04)
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.732e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.617e-09 own 2.53e-09 ratio 1.04 | n=212 | rip y 1.41e-04 dlnM/scale 5.09e-03 dlnM/omega 1.56e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -5.33e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.732e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.675e-07 own 2.65e-07 ratio 1.01 | tight worst 2.617e-09 own 2.53e-09 ratio 1.04 | n=212 | rip y 1.41e-04 dlnM/scale 5.08e-03 dlnM/omega 1.55e-04 vsR2 y — dlnM — pred — cyc 2.66 | (z=8.6448e+11 Bratio -6.885e-05 ddelta -7.11e-15 1/2dH/H -6.885e-05 da -1.11e-16 d(p/2a) -1.27e-04)
+        R2: —
+        R3: prod worst 2.585e-07 own 2.65e-07 ratio 0.977 | tight worst 2.732e-09 own 2.53e-09 ratio 1.08 | n=151 | — | 
+QCD k=1.8375e+08 T n=4: z_j=8.644781e+11 moved True | K's band [z=8.6448e+11 discontinuity x=68.29 2(x_bp-x_stop)=105.5] | K_c's window — | R2 available False (24:1e-11: 75 iv 72 failed, strict False, maxcond 5.1e+09, span 128.0 rad) | R3 stop 4.528547e+12 -> 8.134463e+11 (x 15.53 -> 72.24; dx/interval 0.339 -> 0.774; +121 samples; below junction True)
+    R2 with its top at z_e1: [24:1e-10: 64 failed strict False available False span 133.5] [24:1e-11: 88 failed strict False available False span 133.5] [32:1e-10: 64 failed strict False available False span 133.5] [32:1e-11: 72 failed strict False available False span 133.5]
+    24:1e-10:1e-10:
+        R1: prod worst 3.777e-08 own 3.62e-08 ratio 1.04 | tight worst 1.987e-09 own 1.53e-09 ratio 1.3 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.41e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da -2.22e-16 d(p/2a) -6.97e-05)
+        R2: prod worst 3.809e-08 own 3.62e-08 ratio 1.05 | tight worst 3.496e-09 own 1.53e-09 ratio 2.29 | n=199 | rip y 7.13e-10 dlnM/scale 2.68e-08 dlnM/omega 1.35e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.507e-08 own 3.62e-08 ratio 0.97 | tight worst 8.823e-10 own 1.53e-09 ratio 0.578 | n=78 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 3.777e-08 own 3.62e-08 ratio 1.04 | tight worst 1.987e-09 own 1.53e-09 ratio 1.3 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.42e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da -2.22e-16 d(p/2a) -6.97e-05)
+        R2: prod worst 3.809e-08 own 3.62e-08 ratio 1.05 | tight worst 3.496e-09 own 1.53e-09 ratio 2.29 | n=199 | rip y 7.13e-10 dlnM/scale 2.68e-08 dlnM/omega 1.35e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.507e-08 own 3.62e-08 ratio 0.97 | tight worst 8.823e-10 own 1.53e-09 ratio 0.578 | n=78 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 3.786e-08 own 3.62e-08 ratio 1.05 | tight worst 2.157e-09 own 1.53e-09 ratio 1.41 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +2.22e-16 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.500e-08 own 3.62e-08 ratio 0.968 | tight worst 8.130e-10 own 1.53e-09 ratio 0.533 | n=78 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 3.786e-08 own 3.62e-08 ratio 1.05 | tight worst 2.157e-09 own 1.53e-09 ratio 1.41 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +2.22e-16 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.500e-08 own 3.62e-08 ratio 0.968 | tight worst 8.130e-10 own 1.53e-09 ratio 0.533 | n=78 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 3.782e-08 own 3.62e-08 ratio 1.05 | tight worst 2.170e-09 own 1.53e-09 ratio 1.42 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.41e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: prod worst 7.398e-07 own 3.62e-08 ratio 20.5 | tight worst 7.211e-07 own 1.53e-09 ratio 472 | n=199 | rip y 8.74e-09 dlnM/scale 5.60e-08 dlnM/omega 2.82e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.498e-08 own 3.62e-08 ratio 0.967 | tight worst 7.892e-10 own 1.53e-09 ratio 0.517 | n=78 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 3.782e-08 own 3.62e-08 ratio 1.05 | tight worst 2.170e-09 own 1.53e-09 ratio 1.42 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.42e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: prod worst 7.398e-07 own 3.62e-08 ratio 20.5 | tight worst 7.211e-07 own 1.53e-09 ratio 472 | n=199 | rip y 8.74e-09 dlnM/scale 5.60e-08 dlnM/omega 2.82e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.498e-08 own 3.62e-08 ratio 0.967 | tight worst 7.892e-10 own 1.53e-09 ratio 0.517 | n=78 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 3.782e-08 own 3.62e-08 ratio 1.05 | tight worst 2.170e-09 own 1.53e-09 ratio 1.42 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.498e-08 own 3.62e-08 ratio 0.967 | tight worst 7.892e-10 own 1.53e-09 ratio 0.517 | n=78 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 3.782e-08 own 3.62e-08 ratio 1.05 | tight worst 2.170e-09 own 1.53e-09 ratio 1.42 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.498e-08 own 3.62e-08 ratio 0.967 | tight worst 7.892e-10 own 1.53e-09 ratio 0.517 | n=78 | — | 
+QCD k=1.8375e+08 T n=5: z_j=6.714685e+11 moved False | K's band [z=8.6448e+11 discontinuity x=68.29 2(x_bp-x_stop)=105.5] | K_c's window — | R2 available False (24:1e-11: 75 iv 72 failed, strict False, maxcond 5.1e+09, span 128.0 rad) | R3 stop 4.528547e+12 -> 8.134463e+11 (x 15.53 -> 72.24; dx/interval 0.339 -> 0.774; +121 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 64 failed strict False available False span 133.5] [24:1e-11: 88 failed strict False available False span 133.5] [32:1e-10: 64 failed strict False available False span 133.5] [32:1e-11: 72 failed strict False available False span 133.5]
+    24:1e-10:1e-10:
+        R1: prod worst 3.802e-08 own 3.62e-08 ratio 1.05 | tight worst 2.254e-09 own 1.53e-09 ratio 1.48 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.41e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +2.22e-16 d(p/2a) -6.97e-05)
+        R2: prod worst 3.835e-08 own 3.62e-08 ratio 1.06 | tight worst 3.710e-09 own 1.53e-09 ratio 2.43 | n=199 | rip y 7.13e-10 dlnM/scale 2.68e-08 dlnM/omega 1.35e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.514e-08 own 3.62e-08 ratio 0.972 | tight worst 9.487e-10 own 1.53e-09 ratio 0.621 | n=78 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 3.802e-08 own 3.62e-08 ratio 1.05 | tight worst 2.254e-09 own 1.53e-09 ratio 1.48 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.42e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +2.22e-16 d(p/2a) -6.97e-05)
+        R2: prod worst 3.835e-08 own 3.62e-08 ratio 1.06 | tight worst 3.710e-09 own 1.53e-09 ratio 2.43 | n=199 | rip y 7.13e-10 dlnM/scale 2.68e-08 dlnM/omega 1.35e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.514e-08 own 3.62e-08 ratio 0.972 | tight worst 9.486e-10 own 1.53e-09 ratio 0.621 | n=78 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 3.802e-08 own 3.62e-08 ratio 1.05 | tight worst 2.254e-09 own 1.53e-09 ratio 1.48 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +2.22e-16 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.514e-08 own 3.62e-08 ratio 0.972 | tight worst 9.487e-10 own 1.53e-09 ratio 0.621 | n=78 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 3.802e-08 own 3.62e-08 ratio 1.05 | tight worst 2.254e-09 own 1.53e-09 ratio 1.48 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +2.22e-16 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.514e-08 own 3.62e-08 ratio 0.972 | tight worst 9.486e-10 own 1.53e-09 ratio 0.621 | n=78 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 3.802e-08 own 3.62e-08 ratio 1.05 | tight worst 2.257e-09 own 1.53e-09 ratio 1.48 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.41e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: prod worst 7.399e-07 own 3.62e-08 ratio 20.5 | tight worst 7.211e-07 own 1.53e-09 ratio 472 | n=199 | rip y 8.74e-09 dlnM/scale 5.60e-08 dlnM/omega 2.82e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.514e-08 own 3.62e-08 ratio 0.972 | tight worst 9.464e-10 own 1.53e-09 ratio 0.62 | n=78 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 3.802e-08 own 3.62e-08 ratio 1.05 | tight worst 2.257e-09 own 1.53e-09 ratio 1.48 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.42e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: prod worst 7.399e-07 own 3.62e-08 ratio 20.5 | tight worst 7.211e-07 own 1.53e-09 ratio 472 | n=199 | rip y 8.74e-09 dlnM/scale 5.60e-08 dlnM/omega 2.82e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.514e-08 own 3.62e-08 ratio 0.972 | tight worst 9.463e-10 own 1.53e-09 ratio 0.62 | n=78 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 3.802e-08 own 3.62e-08 ratio 1.05 | tight worst 2.257e-09 own 1.53e-09 ratio 1.48 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.514e-08 own 3.62e-08 ratio 0.972 | tight worst 9.464e-10 own 1.53e-09 ratio 0.62 | n=78 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 3.802e-08 own 3.62e-08 ratio 1.05 | tight worst 2.257e-09 own 1.53e-09 ratio 1.48 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.514e-08 own 3.62e-08 ratio 0.972 | tight worst 9.463e-10 own 1.53e-09 ratio 0.62 | n=78 | — | 
+QCD k=1.8375e+08 T n=6: z_j=2.367881e+11 moved False | K's band [z=8.6448e+11 discontinuity x=68.29 2(x_bp-x_stop)=105.5] | K_c's window — | R2 available False (24:1e-11: 75 iv 72 failed, strict False, maxcond 5.1e+09, span 128.0 rad) | R3 stop 4.528547e+12 -> 8.134463e+11 (x 15.53 -> 72.24; dx/interval 0.339 -> 0.774; +121 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 64 failed strict False available False span 133.5] [24:1e-11: 88 failed strict False available False span 133.5] [32:1e-10: 64 failed strict False available False span 133.5] [32:1e-11: 72 failed strict False available False span 133.5]
+    24:1e-10:1e-10:
+        R1: prod worst 3.796e-08 own 3.62e-08 ratio 1.05 | tight worst 2.235e-09 own 1.53e-09 ratio 1.46 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.41e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: prod worst 3.828e-08 own 3.62e-08 ratio 1.06 | tight worst 3.712e-09 own 1.53e-09 ratio 2.43 | n=199 | rip y 7.13e-10 dlnM/scale 2.68e-08 dlnM/omega 1.35e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.508e-08 own 3.62e-08 ratio 0.97 | tight worst 8.872e-10 own 1.53e-09 ratio 0.581 | n=78 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 3.796e-08 own 3.62e-08 ratio 1.05 | tight worst 2.235e-09 own 1.53e-09 ratio 1.46 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.42e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da -2.22e-16 d(p/2a) -6.97e-05)
+        R2: prod worst 3.828e-08 own 3.62e-08 ratio 1.06 | tight worst 3.711e-09 own 1.53e-09 ratio 2.43 | n=199 | rip y 7.13e-10 dlnM/scale 2.68e-08 dlnM/omega 1.35e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.508e-08 own 3.62e-08 ratio 0.97 | tight worst 8.870e-10 own 1.53e-09 ratio 0.581 | n=78 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 3.796e-08 own 3.62e-08 ratio 1.05 | tight worst 2.235e-09 own 1.53e-09 ratio 1.46 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.508e-08 own 3.62e-08 ratio 0.97 | tight worst 8.872e-10 own 1.53e-09 ratio 0.581 | n=78 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 3.796e-08 own 3.62e-08 ratio 1.05 | tight worst 2.235e-09 own 1.53e-09 ratio 1.46 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da -2.22e-16 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.508e-08 own 3.62e-08 ratio 0.97 | tight worst 8.870e-10 own 1.53e-09 ratio 0.581 | n=78 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 3.796e-08 own 3.62e-08 ratio 1.05 | tight worst 2.235e-09 own 1.53e-09 ratio 1.46 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.41e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: prod worst 7.399e-07 own 3.62e-08 ratio 20.5 | tight worst 7.211e-07 own 1.53e-09 ratio 472 | n=199 | rip y 8.74e-09 dlnM/scale 5.60e-08 dlnM/omega 2.82e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.508e-08 own 3.62e-08 ratio 0.97 | tight worst 8.873e-10 own 1.53e-09 ratio 0.581 | n=78 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 3.796e-08 own 3.62e-08 ratio 1.05 | tight worst 2.235e-09 own 1.53e-09 ratio 1.46 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y 6.29e-04 dlnM 1.42e-02 pred 6.29e-04 cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: prod worst 7.399e-07 own 3.62e-08 ratio 20.5 | tight worst 7.211e-07 own 1.53e-09 ratio 472 | n=199 | rip y 8.74e-09 dlnM/scale 5.60e-08 dlnM/omega 2.82e-09 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio +3.803e-05 ddelta -1.62e-04 1/2dH/H -6.885e-05 da +5.69e-04 d(p/2a) -3.33e-04)
+        R3: prod worst 3.508e-08 own 3.62e-08 ratio 0.97 | tight worst 8.870e-10 own 1.53e-09 ratio 0.581 | n=78 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 3.796e-08 own 3.62e-08 ratio 1.05 | tight worst 2.235e-09 own 1.53e-09 ratio 1.46 | n=199 | rip y 6.29e-04 dlnM/scale 1.45e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.508e-08 own 3.62e-08 ratio 0.97 | tight worst 8.873e-10 own 1.53e-09 ratio 0.581 | n=78 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 3.796e-08 own 3.62e-08 ratio 1.05 | tight worst 2.235e-09 own 1.53e-09 ratio 1.46 | n=199 | rip y 6.29e-04 dlnM/scale 1.46e-02 dlnM/omega 6.47e-04 vsR2 y — dlnM — pred — cyc 8.39 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +7.11e-15 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -6.97e-05)
+        R2: —
+        R3: prod worst 3.508e-08 own 3.62e-08 ratio 0.97 | tight worst 8.870e-10 own 1.53e-09 ratio 0.581 | n=78 | — | 
+QCD k=1.8375e+08 G n=4: z_j=8.644781e+11 moved True | K's band [z=8.6448e+11 discontinuity x=129.81 2(x_bp-x_stop)=210.4] | K_c's window — | R2 available False (24:1e-11: 4 iv 0 failed, strict True, maxcond 4.2e+03, span 244.6 rad) | R3 stop 5.132878e+12 -> 8.528078e+11 (x 24.59 -> 131.41; dx/interval 0.548 -> 0.454; +120 samples; below junction True)
+    R2 with its top at z_e1: [24:1e-10: 0 failed strict False available False span 254.2] [24:1e-11: 0 failed strict False available False span 254.2] [32:1e-10: 0 failed strict False available False span 254.2] [32:1e-11: 0 failed strict False available False span 254.2]
+    24:1e-10:1e-10:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.189e-09 own 2.43e-09 ratio 1.31 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.365e-09 own 2.43e-09 ratio 1.39 | n=205 | rip y 5.33e-12 dlnM/scale 1.40e-09 dlnM/omega 1.83e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.056e-07 own 2.56e-07 ratio 0.804 | tight worst 2.147e-09 own 2.43e-09 ratio 0.885 | n=85 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.188e-09 own 2.43e-09 ratio 1.31 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.365e-09 own 2.43e-09 ratio 1.39 | n=205 | rip y 5.33e-12 dlnM/scale 1.40e-09 dlnM/omega 1.83e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.056e-07 own 2.56e-07 ratio 0.804 | tight worst 2.147e-09 own 2.43e-09 ratio 0.885 | n=85 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.189e-09 own 2.43e-09 ratio 1.31 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.02 | tight worst 3.287e-09 own 2.43e-09 ratio 1.35 | n=205 | rip y 2.33e-12 dlnM/scale 3.77e-10 dlnM/omega 4.91e-12 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.056e-07 own 2.56e-07 ratio 0.804 | tight worst 2.147e-09 own 2.43e-09 ratio 0.885 | n=85 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.188e-09 own 2.43e-09 ratio 1.31 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.02 | tight worst 3.287e-09 own 2.43e-09 ratio 1.35 | n=205 | rip y 2.33e-12 dlnM/scale 3.77e-10 dlnM/omega 4.91e-12 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.056e-07 own 2.56e-07 ratio 0.804 | tight worst 2.147e-09 own 2.43e-09 ratio 0.885 | n=85 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.214e-09 own 2.43e-09 ratio 1.32 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.401e-09 own 2.43e-09 ratio 1.4 | n=205 | rip y 1.15e-11 dlnM/scale 1.37e-09 dlnM/omega 1.79e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.803 | tight worst 2.070e-09 own 2.43e-09 ratio 0.853 | n=85 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.213e-09 own 2.43e-09 ratio 1.32 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.401e-09 own 2.43e-09 ratio 1.4 | n=205 | rip y 1.15e-11 dlnM/scale 1.37e-09 dlnM/omega 1.79e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.803 | tight worst 2.070e-09 own 2.43e-09 ratio 0.853 | n=85 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.214e-09 own 2.43e-09 ratio 1.32 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.01 | tight worst 3.284e-09 own 2.43e-09 ratio 1.35 | n=205 | rip y 4.20e-12 dlnM/scale 8.18e-10 dlnM/omega 1.06e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.803 | tight worst 2.070e-09 own 2.43e-09 ratio 0.853 | n=85 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.213e-09 own 2.43e-09 ratio 1.32 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.01 | tight worst 3.284e-09 own 2.43e-09 ratio 1.35 | n=205 | rip y 4.20e-12 dlnM/scale 8.18e-10 dlnM/omega 1.06e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.803 | tight worst 2.070e-09 own 2.43e-09 ratio 0.853 | n=85 | — | 
+QCD k=1.8375e+08 G n=5: z_j=6.714685e+11 moved False | K's band [z=8.6448e+11 discontinuity x=129.81 2(x_bp-x_stop)=210.4] | K_c's window — | R2 available False (24:1e-11: 4 iv 0 failed, strict True, maxcond 4.2e+03, span 244.6 rad) | R3 stop 5.132878e+12 -> 8.528078e+11 (x 24.59 -> 131.41; dx/interval 0.548 -> 0.454; +120 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 0 failed strict False available False span 254.2] [24:1e-11: 0 failed strict False available False span 254.2] [32:1e-10: 0 failed strict False available False span 254.2] [32:1e-11: 0 failed strict False available False span 254.2]
+    24:1e-10:1e-10:
+        R1: prod worst 2.595e-07 own 2.56e-07 ratio 1.01 | tight worst 3.311e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.451e-09 own 2.43e-09 ratio 1.42 | n=205 | rip y 5.33e-12 dlnM/scale 1.40e-09 dlnM/omega 1.83e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.139e-09 own 2.43e-09 ratio 0.882 | n=85 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.595e-07 own 2.56e-07 ratio 1.01 | tight worst 3.310e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.451e-09 own 2.43e-09 ratio 1.42 | n=205 | rip y 5.33e-12 dlnM/scale 1.40e-09 dlnM/omega 1.83e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.139e-09 own 2.43e-09 ratio 0.882 | n=85 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.595e-07 own 2.56e-07 ratio 1.01 | tight worst 3.311e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.373e-09 own 2.43e-09 ratio 1.39 | n=205 | rip y 2.33e-12 dlnM/scale 3.77e-10 dlnM/omega 4.91e-12 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.139e-09 own 2.43e-09 ratio 0.882 | n=85 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.595e-07 own 2.56e-07 ratio 1.01 | tight worst 3.310e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.373e-09 own 2.43e-09 ratio 1.39 | n=205 | rip y 2.33e-12 dlnM/scale 3.77e-10 dlnM/omega 4.91e-12 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.139e-09 own 2.43e-09 ratio 0.882 | n=85 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.595e-07 own 2.56e-07 ratio 1.01 | tight worst 3.309e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.488e-09 own 2.43e-09 ratio 1.44 | n=205 | rip y 1.15e-11 dlnM/scale 1.37e-09 dlnM/omega 1.79e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.137e-09 own 2.43e-09 ratio 0.881 | n=85 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.595e-07 own 2.56e-07 ratio 1.01 | tight worst 3.309e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.488e-09 own 2.43e-09 ratio 1.44 | n=205 | rip y 1.15e-11 dlnM/scale 1.37e-09 dlnM/omega 1.79e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.137e-09 own 2.43e-09 ratio 0.881 | n=85 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.595e-07 own 2.56e-07 ratio 1.01 | tight worst 3.309e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.02 | tight worst 3.372e-09 own 2.43e-09 ratio 1.39 | n=205 | rip y 4.20e-12 dlnM/scale 8.18e-10 dlnM/omega 1.06e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.137e-09 own 2.43e-09 ratio 0.881 | n=85 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.595e-07 own 2.56e-07 ratio 1.01 | tight worst 3.309e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.02 | tight worst 3.372e-09 own 2.43e-09 ratio 1.39 | n=205 | rip y 4.20e-12 dlnM/scale 8.18e-10 dlnM/omega 1.06e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.137e-09 own 2.43e-09 ratio 0.881 | n=85 | — | 
+QCD k=1.8375e+08 G n=6: z_j=2.367881e+11 moved False | K's band [z=8.6448e+11 discontinuity x=129.81 2(x_bp-x_stop)=210.4] | K_c's window — | R2 available False (24:1e-11: 4 iv 0 failed, strict True, maxcond 4.2e+03, span 244.6 rad) | R3 stop 5.132878e+12 -> 8.528078e+11 (x 24.59 -> 131.41; dx/interval 0.548 -> 0.454; +120 samples; below junction False)
+    R2 with its top at z_e1: [24:1e-10: 0 failed strict False available False span 254.2] [24:1e-11: 0 failed strict False available False span 254.2] [32:1e-10: 0 failed strict False available False span 254.2] [32:1e-11: 0 failed strict False available False span 254.2]
+    24:1e-10:1e-10:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.290e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.428e-09 own 2.43e-09 ratio 1.41 | n=205 | rip y 5.33e-12 dlnM/scale 1.40e-09 dlnM/omega 1.83e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.115e-09 own 2.43e-09 ratio 0.872 | n=85 | — | 
+    24:1e-10:1e-11:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.288e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da -2.22e-16 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.427e-09 own 2.43e-09 ratio 1.41 | n=205 | rip y 5.33e-12 dlnM/scale 1.40e-09 dlnM/omega 1.83e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.115e-09 own 2.43e-09 ratio 0.871 | n=85 | — | 
+    24:1e-11:1e-10:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.290e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.02 | tight worst 3.350e-09 own 2.43e-09 ratio 1.38 | n=205 | rip y 2.33e-12 dlnM/scale 3.77e-10 dlnM/omega 4.91e-12 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.115e-09 own 2.43e-09 ratio 0.872 | n=85 | — | 
+    24:1e-11:1e-11:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.288e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da -2.22e-16 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.02 | tight worst 3.349e-09 own 2.43e-09 ratio 1.38 | n=205 | rip y 2.33e-12 dlnM/scale 3.77e-10 dlnM/omega 4.91e-12 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.115e-09 own 2.43e-09 ratio 0.871 | n=85 | — | 
+    32:1e-10:1e-10:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.290e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da -2.22e-16 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.467e-09 own 2.43e-09 ratio 1.43 | n=205 | rip y 1.15e-11 dlnM/scale 1.37e-09 dlnM/omega 1.79e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.116e-09 own 2.43e-09 ratio 0.872 | n=85 | — | 
+    32:1e-10:1e-11:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.288e-09 own 2.43e-09 ratio 1.35 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.597e-07 own 2.56e-07 ratio 1.02 | tight worst 3.466e-09 own 2.43e-09 ratio 1.43 | n=205 | rip y 1.15e-11 dlnM/scale 1.37e-09 dlnM/omega 1.79e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.115e-09 own 2.43e-09 ratio 0.871 | n=85 | — | 
+    32:1e-11:1e-10:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.290e-09 own 2.43e-09 ratio 1.36 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.24e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da -2.22e-16 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.02 | tight worst 3.351e-09 own 2.43e-09 ratio 1.38 | n=205 | rip y 4.20e-12 dlnM/scale 8.18e-10 dlnM/omega 1.06e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.116e-09 own 2.43e-09 ratio 0.872 | n=85 | — | 
+    32:1e-11:1e-11:
+        R1: prod worst 2.594e-07 own 2.56e-07 ratio 1.01 | tight worst 3.288e-09 own 2.43e-09 ratio 1.35 | n=205 | rip y 1.38e-04 dlnM/scale 1.24e-02 dlnM/omega 1.39e-04 vsR2 y 1.38e-04 dlnM 1.23e-02 pred 1.38e-04 cyc 16.7 | (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00 d(p/2a) -4.03e-05)
+        R2: prod worst 2.596e-07 own 2.56e-07 ratio 1.02 | tight worst 3.350e-09 own 2.43e-09 ratio 1.38 | n=205 | rip y 4.20e-12 dlnM/scale 8.18e-10 dlnM/omega 1.06e-11 vsR2 y — dlnM — pred — cyc 16.7 | (z=8.6448e+11 Bratio -1.378e-04 ddelta +3.59e-06 1/2dH/H -6.885e-05 da +1.38e-04 d(p/2a) -3.97e-05)
+        R3: prod worst 2.055e-07 own 2.56e-07 ratio 0.804 | tight worst 2.115e-09 own 2.43e-09 ratio 0.871 | n=85 | — | 
+wall time 1023.6 s

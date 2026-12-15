@@ -1,0 +1,2188 @@
+{
+ "provenance": {
+  "script": "p2_levin.py",
+  "script_sha256": "f87307164a88951f63ccbcc1b409f0613a2c2f50c1fea7af60ff0a9d695fe38f",
+  "imports_sha256": {
+   "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+   "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+   "p1_treatments.py": "e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363",
+   "bp_rep.py": "b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089",
+   "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+   "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+   "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+   "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+   "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+   "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+   "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05",
+   "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981"
+  },
+  "python": "3.13.16",
+  "numpy": "2.2.4",
+  "scipy": "1.16.3",
+  "mpmath": "1.3.0",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+ },
+ "cells": [
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 603362.3976290593,
+   "sector": "G",
+   "n": 4,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    23.248583357991635
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 238842444612.39474,
+     "error": 0.00054931640625,
+     "panels": 1,
+     "cycles": 0.204494276293378
+    },
+    "levin": {
+     "value": 238842444612.395,
+     "abserr": 0.00569997660055415,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 0.5396420829929411,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.000244140625,
+     "rel_error": 1.0221827422517108e-15,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    23.14633774764767,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": -110357721908.8223,
+     "error": 0.00030517578125,
+     "panels": 1,
+     "cycles": 0.21520427798511366
+    },
+    "levin": {
+     "value": -110357721908.82242,
+     "abserr": 0.007548199580548899,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 0.5014948330353945,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.0001220703125,
+     "rel_error": 1.1061329500880297e-15,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 1,
+    "failed": 0,
+    "span_rad": 36.807127223428616,
+    "available": false,
+    "strict": false
+   },
+   "R2": {
+    "ref": {
+     "value": 238842444612.14294,
+     "error": 0.000518798828125,
+     "panels": 1,
+     "cycles": 0.20449427629616493
+    },
+    "levin": {
+     "value": 238842444612.1432,
+     "abserr": 0.005706784512153244,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 0.5289651250932366,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.000244140625,
+     "rel_error": 1.0221827422527884e-15,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.0
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 603362.3976290593,
+   "sector": "G",
+   "n": 5,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    23.248583357991635
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 238842444612.396,
+     "error": 0.000579833984375,
+     "panels": 1,
+     "cycles": 0.20449427629923603
+    },
+    "levin": {
+     "value": 238842444612.39624,
+     "abserr": 0.0056959302951801755,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 0.5023867499548942,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.000244140625,
+     "rel_error": 1.0221827422517053e-15,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    23.14633774764767,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": -110357721908.84256,
+     "error": 0.0003204345703125,
+     "panels": 1,
+     "cycles": 0.21520427797710764
+    },
+    "levin": {
+     "value": -110357721908.84268,
+     "abserr": 0.007404669501361681,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 0.5131043330766261,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.0001220703125,
+     "rel_error": 1.1061329500878266e-15,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 1,
+    "failed": 0,
+    "span_rad": 36.807127223428616,
+    "available": false,
+    "strict": false
+   },
+   "R2": {
+    "ref": {
+     "value": 238842444612.14294,
+     "error": 0.000518798828125,
+     "panels": 1,
+     "cycles": 0.20449427629616493
+    },
+    "levin": {
+     "value": 238842444612.1432,
+     "abserr": 0.005706784512153244,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 0.6113326249178499,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.000244140625,
+     "rel_error": 1.0221827422527884e-15,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.0
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 603362.3976290593,
+   "sector": "G",
+   "n": 6,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    23.248583357991635
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 238842444612.3956,
+     "error": 0.00048828125,
+     "panels": 1,
+     "cycles": 0.20449427629980374
+    },
+    "levin": {
+     "value": 238842444612.39594,
+     "abserr": 0.0057075174501434595,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 0.4743748751934618,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.000335693359375,
+     "rel_error": 1.4055012705960972e-15,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    23.14633774764767,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": -110357721908.82611,
+     "error": 0.0002899169921875,
+     "panels": 1,
+     "cycles": 0.21520427797731312
+    },
+    "levin": {
+     "value": -110357721908.82626,
+     "abserr": 0.007466271792595881,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 0.49490916612558067,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.000152587890625,
+     "rel_error": 1.3826661876099894e-15,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 1,
+    "failed": 0,
+    "span_rad": 36.807127223428616,
+    "available": false,
+    "strict": false
+   },
+   "R2": {
+    "ref": {
+     "value": 238842444612.14294,
+     "error": 0.000518798828125,
+     "panels": 1,
+     "cycles": 0.20449427629616493
+    },
+    "levin": {
+     "value": 238842444612.1432,
+     "abserr": 0.005706784512153244,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 0.5647876670118421,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.000244140625,
+     "rel_error": 1.0221827422527884e-15,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.0
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 1893694.1984829674,
+   "sector": "G",
+   "n": 4,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    24.40209609377091
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 2767559397.531004,
+     "error": 0.001705169677734375,
+     "panels": 19,
+     "cycles": 9.020512274236166
+    },
+    "levin": {
+     "value": 2767559397.53183,
+     "abserr": 1.7644347913594574,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 1,
+     "evaluations": 15,
+     "f_evals": 4912,
+     "wall": 0.5834394998382777,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.0008258819580078125,
+     "rel_error": 2.9841526029923645e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    21.992825011868394,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": -1012292191.6033766,
+     "error": 0.0004630088806152344,
+     "panels": 60,
+     "cycles": 29.992780619405377
+    },
+    "levin": {
+     "value": -1012292191.6049405,
+     "abserr": 0.0008630673540398124,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 0,
+     "evaluations": 7,
+     "f_evals": 664,
+     "wall": 0.4523087500128895,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.0015639066696166992,
+     "rel_error": 1.544916262901936e-12,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 2,
+    "failed": 0,
+    "span_rad": 147.2232348708134,
+    "available": false,
+    "strict": false
+   },
+   "R2": {
+    "ref": {
+     "value": 2767559395.9430075,
+     "error": 0.0080108642578125,
+     "panels": 19,
+     "cycles": 9.020512274233358
+    },
+    "levin": {
+     "value": 2767559395.9446983,
+     "abserr": 0.4316380227799888,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 0,
+     "evaluations": 7,
+     "f_evals": 1952,
+     "wall": 0.526159250177443,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.0016908645629882812,
+     "rel_error": 6.109587261133171e-13,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 2.0,
+    "evaluations": 2.142857142857143,
+    "f_evals": 7.397590361445783
+   },
+   "costs_nothing": false
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 1893694.1984829674,
+   "sector": "G",
+   "n": 5,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    24.40209609377091
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 2767559397.467161,
+     "error": 0.005478858947753906,
+     "panels": 19,
+     "cycles": 9.020512274236818
+    },
+    "levin": {
+     "value": 2767559397.4608345,
+     "abserr": 3.784192741805249,
+     "converged": true,
+     "num_regions": 3,
+     "num_simple_regions": 2,
+     "evaluations": 23,
+     "f_evals": 7872,
+     "wall": 0.7843665420077741,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.0063266754150390625,
+     "rel_error": 2.286012513707624e-12,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    21.992825011868394,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": -1012292191.6269081,
+     "error": 0.0003948211669921875,
+     "panels": 60,
+     "cycles": 29.992780619401973
+    },
+    "levin": {
+     "value": -1012292191.6207514,
+     "abserr": 2.002726801827694,
+     "converged": true,
+     "num_regions": 4,
+     "num_simple_regions": 2,
+     "evaluations": 31,
+     "f_evals": 8900,
+     "wall": 1.2608659169636667,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.0061566829681396484,
+     "rel_error": 6.081922807529434e-12,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 2,
+    "failed": 0,
+    "span_rad": 147.2232348708134,
+    "available": false,
+    "strict": false
+   },
+   "R2": {
+    "ref": {
+     "value": 2767559395.9430075,
+     "error": 0.0080108642578125,
+     "panels": 19,
+     "cycles": 9.020512274233358
+    },
+    "levin": {
+     "value": 2767559395.9446983,
+     "abserr": 0.4316380227799888,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 0,
+     "evaluations": 7,
+     "f_evals": 1952,
+     "wall": 0.526225124951452,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.0016908645629882812,
+     "rel_error": 6.109587261133171e-13,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 0.75,
+    "evaluations": 0.7419354838709677,
+    "f_evals": 0.8844943820224719
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 1893694.1984829674,
+   "sector": "G",
+   "n": 6,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    24.40209609377091
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 2767559397.513176,
+     "error": 0.0033731460571289062,
+     "panels": 19,
+     "cycles": 9.020512274236548
+    },
+    "levin": {
+     "value": 2767559397.5145874,
+     "abserr": 2.5599667889666913,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 1,
+     "evaluations": 15,
+     "f_evals": 4912,
+     "wall": 0.6566048748791218,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.00141143798828125,
+     "rel_error": 5.099937473968994e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    21.992825011868394,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": -1012292191.6403449,
+     "error": 0.0006887912750244141,
+     "panels": 60,
+     "cycles": 29.992780619402268
+    },
+    "levin": {
+     "value": -1012292191.6586866,
+     "abserr": 1.0074313740806449,
+     "converged": true,
+     "num_regions": 5,
+     "num_simple_regions": 1,
+     "evaluations": 39,
+     "f_evals": 11860,
+     "wall": 0.9483826670330018,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.018341779708862305,
+     "rel_error": 1.811905679045178e-11,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 2,
+    "failed": 0,
+    "span_rad": 147.2232348708134,
+    "available": false,
+    "strict": false
+   },
+   "R2": {
+    "ref": {
+     "value": 2767559395.9430075,
+     "error": 0.0080108642578125,
+     "panels": 19,
+     "cycles": 9.020512274233358
+    },
+    "levin": {
+     "value": 2767559395.9446983,
+     "abserr": 0.4316380227799888,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 0,
+     "evaluations": 7,
+     "f_evals": 1952,
+     "wall": 0.531350834062323,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.0016908645629882812,
+     "rel_error": 6.109587261133171e-13,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 0.4,
+    "evaluations": 0.38461538461538464,
+    "f_evals": 0.4141652613827993
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 1893694.1984829674,
+   "sector": "T",
+   "n": 4,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    24.296600266966333
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.0001990298875190623,
+     "error": 2.122325752640375e-17,
+     "panels": 10,
+     "cycles": 4.954745782849034
+    },
+    "levin": {
+     "value": 0.0001990298875190045,
+     "abserr": 3.2724228919072285e-15,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 2.369720249902457,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 5.778797579347739e-17,
+     "rel_error": 2.903482311818253e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    22.098320838672972,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 1.0846553635080522e-05,
+     "error": 7.199780051661553e-19,
+     "panels": 30,
+     "cycles": 14.850905070290429
+    },
+    "levin": {
+     "value": 1.0846553635092956e-05,
+     "abserr": 1.7478611491104775e-18,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 0,
+     "evaluations": 7,
+     "f_evals": 1308,
+     "wall": 1.8212032921146601,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 1.2434443665693129e-17,
+     "rel_error": 1.146395812350659e-12,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 65,
+    "failed": 64,
+    "span_rad": 84.97332170350465,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.9847094801223242
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 1893694.1984829674,
+   "sector": "T",
+   "n": 5,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    24.296600266966333
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.00019902988751905134,
+     "error": 2.1006417091906648e-17,
+     "panels": 10,
+     "cycles": 4.9547457828487245
+    },
+    "levin": {
+     "value": 0.00019902988751900505,
+     "abserr": 3.303448880361747e-15,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 2.1859105001203716,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 4.629543276513104e-17,
+     "rel_error": 2.326054309843269e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    22.098320838672972,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 1.0846553635519237e-05,
+     "error": 2.1514636860259229e-19,
+     "panels": 30,
+     "cycles": 14.850905070289757
+    },
+    "levin": {
+     "value": 1.0846553635510867e-05,
+     "abserr": 7.816071155269541e-16,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 0,
+     "evaluations": 15,
+     "f_evals": 4268,
+     "wall": 2.223656832939014,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 8.370379584766996e-18,
+     "rel_error": 7.717086796451633e-13,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 65,
+    "failed": 64,
+    "span_rad": 84.97332170350465,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 0.5,
+    "evaluations": 0.4666666666666667,
+    "f_evals": 0.6082474226804123
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 1893694.1984829674,
+   "sector": "T",
+   "n": 6,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    24.296600266966333
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.00019902988751902684,
+     "error": 2.1196152472091612e-17,
+     "panels": 10,
+     "cycles": 4.954745782846221
+    },
+    "levin": {
+     "value": 0.0001990298875190046,
+     "abserr": 3.544873953519869e-15,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 2.1431350829079747,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 2.222614453595284e-17,
+     "rel_error": 1.1167239660841424e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    22.098320838672972,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 1.0846553635521661e-05,
+     "error": 3.105222784634265e-18,
+     "panels": 30,
+     "cycles": 14.850905070289869
+    },
+    "levin": {
+     "value": 1.0846553635520476e-05,
+     "abserr": 4.608663591606466e-15,
+     "converged": true,
+     "num_regions": 4,
+     "num_simple_regions": 2,
+     "evaluations": 31,
+     "f_evals": 10188,
+     "wall": 4.193462916184217,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 1.1858461261560205e-18,
+     "rel_error": 1.0932930090092968e-13,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 65,
+    "failed": 64,
+    "span_rad": 84.97332170350465,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 0.25,
+    "evaluations": 0.22580645161290322,
+    "f_evals": 0.25480957989791914
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 5943488.907263223,
+   "sector": "G",
+   "n": 6,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    25.58302145125778
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": -3422921708.9166603,
+     "error": 0.009339332580566406,
+     "panels": 74,
+     "cycles": 36.71944226247671
+    },
+    "levin": {
+     "value": -3422921708.875575,
+     "abserr": 6.294998646475898,
+     "converged": true,
+     "num_regions": 7,
+     "num_simple_regions": 4,
+     "evaluations": 55,
+     "f_evals": 17136,
+     "wall": 1.1444962921086699,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.041085243225097656,
+     "rel_error": 1.2002974861525816e-11,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    20.811899654381527,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 6853622681.380367,
+     "error": 0.015592575073242188,
+     "panels": 783,
+     "cycles": 391.4612071912956
+    },
+    "levin": {
+     "value": 6853622681.349522,
+     "abserr": 0.2653685290949296,
+     "converged": true,
+     "num_regions": 11,
+     "num_simple_regions": 8,
+     "evaluations": 87,
+     "f_evals": 24468,
+     "wall": 1.5959753750357777,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.03084564208984375,
+     "rel_error": 4.5006332451951124e-12,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 2,
+    "failed": 0,
+    "span_rad": 494.7973829362069,
+    "available": true,
+    "strict": true
+   },
+   "R2": {
+    "ref": {
+     "value": -3422921709.4992046,
+     "error": 0.007887840270996094,
+     "panels": 74,
+     "cycles": 36.71944226248181
+    },
+    "levin": {
+     "value": -3422921709.484288,
+     "abserr": 0.9082944055315252,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 0,
+     "evaluations": 15,
+     "f_evals": 2658,
+     "wall": 0.5334557078313082,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.014916419982910156,
+     "rel_error": 4.357803434859316e-12,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 0.6363636363636364,
+    "evaluations": 0.632183908045977,
+    "f_evals": 0.7003433055419324
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 5943488.907263223,
+   "sector": "T",
+   "n": 5,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    25.440159378847888
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.00010322114799809161,
+     "error": 6.453713431719965e-17,
+     "panels": 42,
+     "cycles": 20.858505073139696
+    },
+    "levin": {
+     "value": 0.00010322114799806844,
+     "abserr": 4.2635453377101686e-12,
+     "converged": true,
+     "num_regions": 5,
+     "num_simple_regions": 3,
+     "evaluations": 39,
+     "f_evals": 12504,
+     "wall": 4.137313707964495,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 2.3174821436877657e-17,
+     "rel_error": 2.2451621481003216e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    20.954761726791418,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 3.4358494210078384e-07,
+     "error": 1.12125986392788e-19,
+     "panels": 388,
+     "cycles": 193.56244862738504
+    },
+    "levin": {
+     "value": 3.4358494210092026e-07,
+     "abserr": 2.370104538950285e-19,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 0,
+     "evaluations": 7,
+     "f_evals": 342,
+     "wall": 1.5622869590297341,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 1.3642524406714575e-19,
+     "rel_error": 3.970640949309359e-13,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 2,
+    "failed": 0,
+    "span_rad": 284.9375809552126,
+    "available": false,
+    "strict": false
+   },
+   "R2": {
+    "ref": {
+     "value": 0.00010322114801323103,
+     "error": 6.844026213814747e-18,
+     "panels": 42,
+     "cycles": 20.85850508468904
+    },
+    "levin": {
+     "value": 0.00010322114801323484,
+     "abserr": 3.7711549318706e-15,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 0,
+     "evaluations": 15,
+     "f_evals": 3624,
+     "wall": 2.661279041087255,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 3.808260130855334e-18,
+     "rel_error": 3.6894185001383497e-14,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 5.0,
+    "evaluations": 5.571428571428571,
+    "f_evals": 36.56140350877193
+   },
+   "costs_nothing": false
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 5943488.907263223,
+   "sector": "T",
+   "n": 6,
+   "u_low_z": 11872142813.46822,
+   "u_low_kind": "kink",
+   "window_t": [
+    23.19746055282065,
+    25.440159378847888
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.00010322114799806524,
+     "error": 6.541804858234412e-17,
+     "panels": 42,
+     "cycles": 20.85850507314011
+    },
+    "levin": {
+     "value": 0.0001032211479980661,
+     "abserr": 4.263574116211163e-12,
+     "converged": true,
+     "num_regions": 5,
+     "num_simple_regions": 3,
+     "evaluations": 39,
+     "f_evals": 12504,
+     "wall": 6.804221540922299,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 8.673617379884035e-19,
+     "rel_error": 8.402946051371771e-15,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    20.954761726791418,
+    23.197460552818654
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 3.435849421001421e-07,
+     "error": 8.592090458710809e-20,
+     "panels": 388,
+     "cycles": 193.56244862738504
+    },
+    "levin": {
+     "value": 3.435849421003729e-07,
+     "abserr": 2.0079594292712922e-18,
+     "converged": true,
+     "num_regions": 5,
+     "num_simple_regions": 1,
+     "evaluations": 39,
+     "f_evals": 7996,
+     "wall": 2.9419526669662446,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 2.3081647812679684e-19,
+     "rel_error": 6.717886899115693e-13,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 2,
+    "failed": 0,
+    "span_rad": 284.9375809552126,
+    "available": false,
+    "strict": false
+   },
+   "R2": {
+    "ref": {
+     "value": 0.00010322114801323103,
+     "error": 6.844026213814747e-18,
+     "panels": 42,
+     "cycles": 20.85850508468904
+    },
+    "levin": {
+     "value": 0.00010322114801323484,
+     "abserr": 3.7711549318706e-15,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 0,
+     "evaluations": 15,
+     "f_evals": 3624,
+     "wall": 2.4758333330973983,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 3.808260130855334e-18,
+     "rel_error": 3.6894185001383497e-14,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.5637818909454728
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 49721361.6855913,
+   "sector": "G",
+   "n": 4,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    27.880982334748268
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": -2304314893053.442,
+     "error": 0.71728515625,
+     "panels": 4,
+     "cycles": 1.6767388014773512
+    },
+    "levin": {
+     "value": -2304314893052.2944,
+     "abserr": 123.76934381889714,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 2,
+     "evaluations": 15,
+     "f_evals": 5556,
+     "wall": 0.45088554196991026,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 1.1474609375,
+     "rel_error": 4.979618631807315e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    27.089801309340245,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 3448835264927.87,
+     "error": 0.29052734375,
+     "panels": 5,
+     "cycles": 2.4143145370585772
+    },
+    "levin": {
+     "value": 3448835264927.973,
+     "abserr": 2.779469441741801,
+     "converged": true,
+     "num_regions": 3,
+     "num_simple_regions": 3,
+     "evaluations": 23,
+     "f_evals": 8516,
+     "wall": 0.7511722908820957,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.10302734375,
+     "rel_error": 2.987308347189344e-14,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 64,
+    "failed": 64,
+    "span_rad": 54.947674369844364,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 0.6666666666666666,
+    "evaluations": 0.6521739130434783,
+    "f_evals": 0.6524189760450916
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 49721361.6855913,
+   "sector": "G",
+   "n": 5,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    27.880982334748268
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": -2304314893052.924,
+     "error": 0.669921875,
+     "panels": 4,
+     "cycles": 1.6767388014796831
+    },
+    "levin": {
+     "value": -2304314893052.294,
+     "abserr": 128.68251807285222,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 2,
+     "evaluations": 15,
+     "f_evals": 5556,
+     "wall": 0.452114500105381,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.6298828125,
+     "rel_error": 2.733492780865056e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    27.089801309340245,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 3448835264928.104,
+     "error": 0.08642578125,
+     "panels": 5,
+     "cycles": 2.4143145370597963
+    },
+    "levin": {
+     "value": 3448835264927.9697,
+     "abserr": 2.827295088310929,
+     "converged": true,
+     "num_regions": 3,
+     "num_simple_regions": 3,
+     "evaluations": 23,
+     "f_evals": 8516,
+     "wall": 0.7484336250927299,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.13427734375,
+     "rel_error": 3.89341135297163e-14,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 64,
+    "failed": 64,
+    "span_rad": 54.947674369844364,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 0.6666666666666666,
+    "evaluations": 0.6521739130434783,
+    "f_evals": 0.6524189760450916
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 49721361.6855913,
+   "sector": "G",
+   "n": 6,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    27.880982334748268
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": -2304314893053.0166,
+     "error": 0.54345703125,
+     "panels": 4,
+     "cycles": 1.6767388014802278
+    },
+    "levin": {
+     "value": -2304314893052.292,
+     "abserr": 129.74989168421112,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 2,
+     "evaluations": 15,
+     "f_evals": 5556,
+     "wall": 0.45112950005568564,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.724609375,
+     "rel_error": 3.144576191320604e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    27.089801309340245,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 3448835264928.153,
+     "error": 0.1689453125,
+     "panels": 5,
+     "cycles": 2.414314537059431
+    },
+    "levin": {
+     "value": 3448835264928.0127,
+     "abserr": 2.789629231362819,
+     "converged": true,
+     "num_regions": 3,
+     "num_simple_regions": 3,
+     "evaluations": 23,
+     "f_evals": 8516,
+     "wall": 0.7944373751524836,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.14013671875,
+     "rel_error": 4.063305666555789e-14,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 64,
+    "failed": 64,
+    "span_rad": 54.947674369844364,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 0.6666666666666666,
+    "evaluations": 0.6521739130434783,
+    "f_evals": 0.6524189760450916
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 49721361.6855913,
+   "sector": "T",
+   "n": 4,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    27.67463635650603
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.002494810089946234,
+     "error": 3.43908929112402e-15,
+     "panels": 1,
+     "cycles": 0.46152286981920765
+    },
+    "levin": {
+     "value": 0.002494810089948323,
+     "abserr": 3.0191990017664606e-14,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 1.57871558284387,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 2.08904074594507e-15,
+     "rel_error": 8.373546164349893e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    27.29614728758248,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": -0.0013108845818538147,
+     "error": 4.228388472693467e-17,
+     "panels": 2,
+     "cycles": 0.5651009784460506
+    },
+    "levin": {
+     "value": -0.0013108845818538104,
+     "abserr": 2.9428903573978346e-14,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 2.166084500029683,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 4.336808689942018e-18,
+     "rel_error": 3.3083070393649986e-15,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 64,
+    "failed": 64,
+    "span_rad": 28.403147258337683,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.0
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 49721361.6855913,
+   "sector": "T",
+   "n": 5,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    27.67463635650603
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.002494810089946236,
+     "error": 3.4395229719930143e-15,
+     "panels": 1,
+     "cycles": 0.4615228698191825
+    },
+    "levin": {
+     "value": 0.0024948100899483236,
+     "abserr": 2.7581399908959155e-14,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 1.5565097089856863,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 2.0877397033380873e-15,
+     "rel_error": 8.368331167776698e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    27.29614728758248,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": -0.0013108845818536991,
+     "error": 8.044780119842443e-17,
+     "panels": 2,
+     "cycles": 0.5651009784462434
+    },
+    "levin": {
+     "value": -0.0013108845818537022,
+     "abserr": 3.167085618828437e-14,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 2.170862458180636,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 3.0357660829594124e-18,
+     "rel_error": 2.315814927555703e-15,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 64,
+    "failed": 64,
+    "span_rad": 28.403147258337683,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.0
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 49721361.6855913,
+   "sector": "T",
+   "n": 6,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    27.67463635650603
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.002494810089946235,
+     "error": 3.4399566528620085e-15,
+     "panels": 1,
+     "cycles": 0.46152286981763874
+    },
+    "levin": {
+     "value": 0.0024948100899483236,
+     "abserr": 2.9623851254534477e-14,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 1.566748709185049,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 2.0886070650760757e-15,
+     "rel_error": 8.371807832158827e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    27.29614728758248,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": -0.0013108845818537943,
+     "error": 1.5612511283791264e-17,
+     "panels": 2,
+     "cycles": 0.5651009784488046
+    },
+    "levin": {
+     "value": -0.0013108845818538154,
+     "abserr": 2.7995777066247107e-14,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 1,
+     "evaluations": 7,
+     "f_evals": 2596,
+     "wall": 2.163022667169571,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 2.1033522146218786e-17,
+     "rel_error": 1.604528914092049e-14,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 64,
+    "failed": 64,
+    "span_rad": 28.403147258337683,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.0
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 156053898.17905805,
+   "sector": "G",
+   "n": 4,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    29.0978547730594
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": -380394159985.1124,
+     "error": 0.17242431640625,
+     "panels": 28,
+     "cycles": 13.631850219233224
+    },
+    "levin": {
+     "value": -380394159985.5408,
+     "abserr": 119.80256994970375,
+     "converged": true,
+     "num_regions": 6,
+     "num_simple_regions": 6,
+     "evaluations": 47,
+     "f_evals": 16430,
+     "wall": 0.9113350410480052,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.4283447265625,
+     "rel_error": 1.1260549493695283e-12,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    25.872928871029114,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 619970769940.7244,
+     "error": 0.5628662109375,
+     "panels": 122,
+     "cycles": 60.68727382572661
+    },
+    "levin": {
+     "value": 619970769939.5518,
+     "abserr": 157.62020202993907,
+     "converged": true,
+     "num_regions": 1,
+     "num_simple_regions": 0,
+     "evaluations": 7,
+     "f_evals": 342,
+     "wall": 0.41686870879493654,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 1.172607421875,
+     "rel_error": 1.8913914634832113e-12,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 4,
+    "failed": 0,
+    "span_rad": 205.48568079106727,
+    "available": true,
+    "strict": true
+   },
+   "R2": {
+    "ref": {
+     "value": -380394159842.9165,
+     "error": 0.42633056640625,
+     "panels": 28,
+     "cycles": 13.631839252431378
+    },
+    "levin": {
+     "value": -380394159842.7821,
+     "abserr": 573.3091940383339,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 1,
+     "evaluations": 15,
+     "f_evals": 4590,
+     "wall": 0.47646391694433987,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.1343994140625,
+     "rel_error": 3.5331618686785344e-13,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 6.0,
+    "evaluations": 6.714285714285714,
+    "f_evals": 48.04093567251462
+   },
+   "costs_nothing": false
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 156053898.17905805,
+   "sector": "G",
+   "n": 5,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    29.0978547730594
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": -380394159986.02203,
+     "error": 0.30010986328125,
+     "panels": 28,
+     "cycles": 13.631850219220786
+    },
+    "levin": {
+     "value": -380394159985.57056,
+     "abserr": 207.49788117920414,
+     "converged": true,
+     "num_regions": 6,
+     "num_simple_regions": 6,
+     "evaluations": 47,
+     "f_evals": 16430,
+     "wall": 0.8934825831092894,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.45147705078125,
+     "rel_error": 1.1868664092998694e-12,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    25.872928871029114,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 619970769760.7507,
+     "error": 0.310791015625,
+     "panels": 122,
+     "cycles": 60.68727382573373
+    },
+    "levin": {
+     "value": 619970769764.1602,
+     "abserr": 314.6531673684539,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 0,
+     "evaluations": 15,
+     "f_evals": 1370,
+     "wall": 0.452308707870543,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 3.409423828125,
+     "rel_error": 5.499329959444234e-12,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 4,
+    "failed": 0,
+    "span_rad": 205.48568079106727,
+    "available": true,
+    "strict": true
+   },
+   "R2": {
+    "ref": {
+     "value": -380394159842.9165,
+     "error": 0.42633056640625,
+     "panels": 28,
+     "cycles": 13.631839252431378
+    },
+    "levin": {
+     "value": -380394159842.7821,
+     "abserr": 573.3091940383339,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 1,
+     "evaluations": 15,
+     "f_evals": 4590,
+     "wall": 0.4852206250652671,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.1343994140625,
+     "rel_error": 3.5331618686785344e-13,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 3.0,
+    "evaluations": 3.1333333333333333,
+    "f_evals": 11.992700729927007
+   },
+   "costs_nothing": false
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 156053898.17905805,
+   "sector": "G",
+   "n": 6,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    29.0978547730594
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": -380394159986.2556,
+     "error": 0.04046630859375,
+     "panels": 28,
+     "cycles": 13.631850219217513
+    },
+    "levin": {
+     "value": -380394159985.5283,
+     "abserr": 121.00718664318661,
+     "converged": true,
+     "num_regions": 6,
+     "num_simple_regions": 6,
+     "evaluations": 47,
+     "f_evals": 16430,
+     "wall": 0.8985592499375343,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.727294921875,
+     "rel_error": 1.911950808869617e-12,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    25.872928871029114,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 619970769753.4156,
+     "error": 0.4249267578125,
+     "panels": 122,
+     "cycles": 60.687273825737165
+    },
+    "levin": {
+     "value": 619970769756.8416,
+     "abserr": 122.92084419035103,
+     "converged": true,
+     "num_regions": 6,
+     "num_simple_regions": 0,
+     "evaluations": 47,
+     "f_evals": 11922,
+     "wall": 0.9138915829826146,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 3.4259033203125,
+     "rel_error": 5.525911038798012e-12,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 4,
+    "failed": 0,
+    "span_rad": 205.48568079106727,
+    "available": true,
+    "strict": true
+   },
+   "R2": {
+    "ref": {
+     "value": -380394159842.9165,
+     "error": 0.42633056640625,
+     "panels": 28,
+     "cycles": 13.631839252431378
+    },
+    "levin": {
+     "value": -380394159842.7821,
+     "abserr": 573.3091940383339,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 1,
+     "evaluations": 15,
+     "f_evals": 4590,
+     "wall": 0.4811976251658052,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 0.1343994140625,
+     "rel_error": 3.5331618686785344e-13,
+     "within": true
+    }
+   },
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.378124475759101
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 156053898.17905805,
+   "sector": "T",
+   "n": 4,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    28.96647172473825
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.00015946977131287568,
+     "error": 6.69494841509799e-18,
+     "panels": 14,
+     "cycles": 6.749601161264601
+    },
+    "levin": {
+     "value": 0.00015946977131281963,
+     "abserr": 3.9334995559810286e-14,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 2,
+     "evaluations": 15,
+     "f_evals": 5234,
+     "wall": 2.0001627921592444,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 5.605325231750058e-17,
+     "rel_error": 3.5149766539468794e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    26.004311919350265,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 8.964681883479818e-06,
+     "error": 5.251604272976662e-19,
+     "panels": 58,
+     "cycles": 28.50300805152323
+    },
+    "levin": {
+     "value": 8.964681883476284e-06,
+     "abserr": 2.977186416662695e-16,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 0,
+     "evaluations": 15,
+     "f_evals": 2980,
+     "wall": 2.3688735419418663,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 3.533821455944941e-18,
+     "rel_error": 3.941937373658616e-13,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 128,
+    "failed": 128,
+    "span_rad": 107.45471089200217,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.7563758389261745
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 156053898.17905805,
+   "sector": "T",
+   "n": 5,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    28.96647172473825
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.00015946977131282245,
+     "error": 7.643625316022806e-18,
+     "panels": 14,
+     "cycles": 6.7496011612782905
+    },
+    "levin": {
+     "value": 0.00015946977131281988,
+     "abserr": 3.930152795059147e-14,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 2,
+     "evaluations": 15,
+     "f_evals": 5234,
+     "wall": 1.9366446670610458,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 2.574980159653073e-18,
+     "rel_error": 1.614713646639579e-14,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    26.004311919350265,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 8.964681882934575e-06,
+     "error": 8.91078660511524e-19,
+     "panels": 58,
+     "cycles": 28.503008051514083
+    },
+    "levin": {
+     "value": 8.964681882931563e-06,
+     "abserr": 2.8236218345021522e-15,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 0,
+     "evaluations": 15,
+     "f_evals": 2980,
+     "wall": 2.243917333893478,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 3.012049160436292e-18,
+     "rel_error": 3.359906352248946e-13,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 128,
+    "failed": 128,
+    "span_rad": 107.45471089200217,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 1.0,
+    "evaluations": 1.0,
+    "f_evals": 1.7563758389261745
+   },
+   "costs_nothing": true
+  },
+  {
+   "model": "QCD",
+   "k_inv_Mpc": 156053898.17905805,
+   "sector": "T",
+   "n": 6,
+   "u_low_z": 864478111114.0702,
+   "u_low_kind": "discontinuity",
+   "window_t": [
+    27.485391822045255,
+    28.96647172473825
+   ],
+   "inside_z": [],
+   "K_status": "ok",
+   "R1": {
+    "ref": {
+     "value": 0.00015946977131288533,
+     "error": 9.2970336290632e-18,
+     "panels": 14,
+     "cycles": 6.749601161287364
+    },
+    "levin": {
+     "value": 0.00015946977131281955,
+     "abserr": 3.919989756174676e-14,
+     "converged": true,
+     "num_regions": 2,
+     "num_simple_regions": 2,
+     "evaluations": 15,
+     "f_evals": 5234,
+     "wall": 1.951187792001292,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 6.578396681555798e-17,
+     "rel_error": 4.1251684425186456e-13,
+     "within": true
+    }
+   },
+   "baseline_window_t": [
+    26.004311919350265,
+    27.48539182204326
+   ],
+   "baseline_points_inside": [],
+   "baseline": {
+    "ref": {
+     "value": 8.96468188289508e-06,
+     "error": 3.2526065174565133e-18,
+     "panels": 58,
+     "cycles": 28.503008051510797
+    },
+    "levin": {
+     "value": 8.964681882897197e-06,
+     "abserr": 1.231608611425916e-15,
+     "converged": true,
+     "num_regions": 4,
+     "num_simple_regions": 0,
+     "evaluations": 31,
+     "f_evals": 8900,
+     "wall": 3.3709224169142544,
+     "rtol": 1e-07,
+     "atol": 1e-32,
+     "error": 2.117582368135751e-18,
+     "rel_error": 2.3621388865746265e-13,
+     "within": true
+    }
+   },
+   "R2_upper": {
+    "intervals": 128,
+    "failed": 128,
+    "span_rad": 107.45471089200217,
+    "available": false,
+    "strict": false
+   },
+   "R2": null,
+   "R1_over_baseline": {
+    "num_regions": 0.5,
+    "evaluations": 0.4838709677419355,
+    "f_evals": 0.5880898876404494
+   },
+   "costs_nothing": true
+  }
+ ],
+ "wall_seconds": 198.07995854108594
+}

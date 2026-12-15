@@ -1,0 +1,977 @@
+# p3_option_d_shard2of5.txt
+# script p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# imports bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# imports from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# imports p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# imports bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# imports from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# imports from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# imports from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# imports from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# imports from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# imports from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# imports from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# imports from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+LambdaCDM k=1.3865e+05 T n=4: z_j=1.177023e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.259e-08 own 2.33e-08 ratio 0.969 | tight worst 2.663e-10 own 2.37e-10 ratio 1.12 | n=118 | vs p18 rep +3.5e-16 | stop a 1.545038434110e+01 dlnM +8.380401e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265349450131e-02 Reff +3.265349450131e-02 z_eq: R +6.436694129726e-02 Reff +6.436694129726e-02 z=0.1: R +6.436758659071e-02 Reff +6.436758659071e-02
+    32:1e-10:1e-10: check prod worst 2.259e-08 own 2.33e-08 ratio 0.969 | tight worst 2.663e-10 own 2.37e-10 ratio 1.12 | n=118 | vs p18 rep +2.9e-16 | stop a 1.545038434109e+01 dlnM +8.380401e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265349450129e-02 Reff +3.265349450129e-02 z_eq: R +6.436694129724e-02 Reff +6.436694129724e-02 z=0.1: R +6.436758659069e-02 Reff +6.436758659069e-02
+    repair (24:1e-11): stop: dR +7.74e-17 dReff +7.74e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +2.27e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.75e-13
+LambdaCDM k=1.3865e+05 T n=5: z_j=4.330015e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.259e-08 own 2.33e-08 ratio 0.969 | tight worst 2.663e-10 own 2.37e-10 ratio 1.12 | n=118 | vs p18 rep -2.7e-14 | stop a 1.545038434110e+01 dlnM +8.380401e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269658510159e-02 Reff +5.269658510159e-02 z_eq: R +6.436694129724e-02 Reff +6.436694129724e-02 z=0.1: R +6.436758659068e-02 Reff +6.436758659068e-02
+    32:1e-10:1e-10: check prod worst 2.259e-08 own 2.33e-08 ratio 0.969 | tight worst 2.662e-10 own 2.37e-10 ratio 1.12 | n=118 | vs p18 rep +1.8e-16 | stop a 1.545038434109e+01 dlnM +8.380401e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269658510158e-02 Reff +5.269658510158e-02 z_eq: R +6.436694129723e-02 Reff +6.436694129723e-02 z=0.1: R +6.436758659067e-02 Reff +6.436758659067e-02
+    repair (24:1e-11): stop: dR +7.74e-17 dReff +7.74e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +4.54e-16 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.21e-12
+LambdaCDM k=1.3865e+05 T n=6: z_j=1.592913e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.259e-08 own 2.33e-08 ratio 0.969 | tight worst 2.663e-10 own 2.37e-10 ratio 1.12 | n=118 | vs p18 rep +2.9e-16 | stop a 1.545038434110e+01 dlnM +8.380401e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007326939346e-02 Reff +6.007326939346e-02 z_eq: R +6.436694129724e-02 Reff +6.436694129724e-02 z=0.1: R +6.436758659068e-02 Reff +6.436758659068e-02
+    32:1e-10:1e-10: check prod worst 2.259e-08 own 2.33e-08 ratio 0.969 | tight worst 2.663e-10 own 2.37e-10 ratio 1.12 | n=118 | vs p18 rep +2.3e-16 | stop a 1.545038434109e+01 dlnM +8.380401e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007326939352e-02 Reff +6.007326939352e-02 z_eq: R +6.436694129730e-02 Reff +6.436694129730e-02 z=0.1: R +6.436758659074e-02 Reff +6.436758659074e-02
+    repair (24:1e-11): stop: dR +7.74e-17 dReff +7.74e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.93e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +6.46e-13
+LambdaCDM k=1.3865e+05 G n=4: z_j=1.177023e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.535e-07 own 2.51e-07 ratio 1.01 | tight worst 2.396e-09 own 2.39e-09 ratio 1 | n=122 | vs p18 rep -5.5e-14 | stop a 2.636871835182e+01 dlnM +1.028254e-19
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +9.634739405078e-09 Reff +9.634739405078e-09 z_eq: R +1.735405357882e-07 Reff +1.735405357882e-07 z=0.1: R +1.968469847887e-07 Reff +1.968469847887e-07
+    32:1e-10:1e-10: check prod worst 2.535e-07 own 2.51e-07 ratio 1.01 | tight worst 2.396e-09 own 2.39e-09 ratio 1 | n=122 | vs p18 rep -5.5e-14 | stop a 2.636871835182e+01 dlnM +1.028173e-19
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +9.634738832658e-09 Reff +9.634738832658e-09 z_eq: R +1.735405358400e-07 Reff +1.735405358400e-07 z=0.1: R +1.968469848404e-07 Reff +1.968469848404e-07
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -5.12e-13 | z_eq: dR -2.90e-09 dReff -2.90e-09 M +1.80e-13 Mre +1.80e-13 dlnM +8.44e-15 | z=0.1: dR -9.46e-09 dReff -9.46e-09 M +1.80e-13 Mre +1.80e-13 dlnM -4.95e-13
+LambdaCDM k=1.3865e+05 G n=5: z_j=4.330015e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.535e-07 own 2.51e-07 ratio 1.01 | tight worst 2.396e-09 own 2.39e-09 ratio 1 | n=122 | vs p18 rep -1.8e-16 | stop a 2.636871835182e+01 dlnM +1.028146e-19
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.287655130637e-08 Reff +2.287655130637e-08 z_eq: R +1.735405151423e-07 Reff +1.735405151423e-07 z=0.1: R +1.968469641427e-07 Reff +1.968469641427e-07
+    32:1e-10:1e-10: check prod worst 2.535e-07 own 2.51e-07 ratio 1.01 | tight worst 2.396e-09 own 2.39e-09 ratio 1 | n=122 | vs p18 rep -5.5e-14 | stop a 2.636871835182e+01 dlnM +1.028151e-19
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.287652157210e-08 Reff +2.287652157210e-08 z_eq: R +1.735404853263e-07 Reff +1.735404853263e-07 z=0.1: R +1.968469343268e-07 Reff +1.968469343268e-07
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -5.38e-13 | z_eq: dR -2.90e-09 dReff -2.90e-09 M +1.80e-13 Mre +1.80e-13 dlnM +9.70e-15 | z=0.1: dR -9.46e-09 dReff -9.46e-09 M +1.80e-13 Mre +1.80e-13 dlnM +1.98e-12
+LambdaCDM k=1.3865e+05 G n=6: z_j=1.592913e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.535e-07 own 2.51e-07 ratio 1.01 | tight worst 2.396e-09 own 2.39e-09 ratio 1 | n=122 | vs p18 rep -1.8e-16 | stop a 2.636871835182e+01 dlnM +1.028147e-19
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.611919976150e-08 Reff +3.611919976150e-08 z_eq: R +1.735405010568e-07 Reff +1.735405010568e-07 z=0.1: R +1.968469500572e-07 Reff +1.968469500572e-07
+    32:1e-10:1e-10: check prod worst 2.535e-07 own 2.51e-07 ratio 1.01 | tight worst 2.396e-09 own 2.39e-09 ratio 1 | n=122 | vs p18 rep -5.5e-14 | stop a 2.636871835182e+01 dlnM +1.028151e-19
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.611910777125e-08 Reff +3.611910777125e-08 z_eq: R +1.735404089556e-07 Reff +1.735404089556e-07 z=0.1: R +1.968468579561e-07 Reff +1.968468579561e-07
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -5.38e-13 | z_eq: dR -2.90e-09 dReff -2.90e-09 M +1.80e-13 Mre +1.80e-13 dlnM +6.18e-14 | z=0.1: dR -9.46e-09 dReff -9.46e-09 M +1.80e-13 Mre +1.80e-13 dlnM -1.28e-12
+LambdaCDM k=3.1386e+05 T n=4: z_j=2.664364e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.419e-08 own 2.41e-08 ratio 1 | tight worst 2.781e-10 own 2.47e-10 ratio 1.13 | n=118 | vs p18 rep +1.7e-16 | stop a 1.545039044020e+01 dlnM +3.702171e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265347659563e-02 Reff +3.265347659563e-02 z_eq: R +6.436668018262e-02 Reff +6.436668018262e-02 z=0.1: R +6.436696525094e-02 Reff +6.436696525094e-02
+    32:1e-10:1e-10: check prod worst 2.418e-08 own 2.41e-08 ratio 1 | tight worst 2.779e-10 own 2.47e-10 ratio 1.13 | n=118 | vs p18 rep +2.8e-14 | stop a 1.545039044019e+01 dlnM +3.702171e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265347659547e-02 Reff +3.265347659547e-02 z_eq: R +6.436668018246e-02 Reff +6.436668018246e-02 z=0.1: R +6.436696525078e-02 Reff +6.436696525078e-02
+    repair (24:1e-11): stop: dR -6.83e-17 dReff -6.83e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +2.95e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.06e-12
+LambdaCDM k=3.1386e+05 T n=5: z_j=9.801637e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.419e-08 own 2.41e-08 ratio 1 | tight worst 2.781e-10 own 2.47e-10 ratio 1.13 | n=118 | vs p18 rep +2.8e-14 | stop a 1.545039044020e+01 dlnM +3.702171e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269654158152e-02 Reff +5.269654158152e-02 z_eq: R +6.436668018260e-02 Reff +6.436668018260e-02 z=0.1: R +6.436696525092e-02 Reff +6.436696525092e-02
+    32:1e-10:1e-10: check prod worst 2.418e-08 own 2.41e-08 ratio 1 | tight worst 2.778e-10 own 2.47e-10 ratio 1.13 | n=118 | vs p18 rep +1.7e-16 | stop a 1.545039044019e+01 dlnM +3.702171e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269654158137e-02 Reff +5.269654158137e-02 z_eq: R +6.436668018245e-02 Reff +6.436668018245e-02 z=0.1: R +6.436696525077e-02 Reff +6.436696525077e-02
+    repair (24:1e-11): stop: dR -6.83e-17 dReff -6.83e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -8.18e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.36e-13
+LambdaCDM k=3.1386e+05 T n=6: z_j=3.605810e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.419e-08 own 2.41e-08 ratio 1 | tight worst 2.781e-10 own 2.47e-10 ratio 1.13 | n=118 | vs p18 rep +2.0e-16 | stop a 1.545039044020e+01 dlnM +3.702171e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007320026347e-02 Reff +6.007320026347e-02 z_eq: R +6.436668018261e-02 Reff +6.436668018261e-02 z=0.1: R +6.436696525093e-02 Reff +6.436696525093e-02
+    32:1e-10:1e-10: check prod worst 2.418e-08 own 2.41e-08 ratio 1 | tight worst 2.779e-10 own 2.47e-10 ratio 1.13 | n=118 | vs p18 rep +1.6e-16 | stop a 1.545039044019e+01 dlnM +3.702171e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007320026330e-02 Reff +6.007320026330e-02 z_eq: R +6.436668018244e-02 Reff +6.436668018244e-02 z=0.1: R +6.436696525076e-02 Reff +6.436696525076e-02
+    repair (24:1e-11): stop: dR -6.83e-17 dReff -6.83e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +6.81e-16 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.42e-12
+LambdaCDM k=3.1386e+05 G n=4: z_j=2.664364e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.187e-07 own 2.16e-07 ratio 1.01 | tight worst 2.143e-09 own 2.11e-09 ratio 1.01 | n=121 | vs p18 rep +2.2e-16 | stop a 2.636872051696e+01 dlnM +2.006171e-20
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.256294033655e-09 Reff +4.256294033655e-09 z_eq: R +8.144368699051e-08 Reff +8.144368699051e-08 z=0.1: R +9.173967000936e-08 Reff +9.173967000936e-08
+    32:1e-10:1e-10: check prod worst 2.187e-07 own 2.16e-07 ratio 1.01 | tight worst 2.143e-09 own 2.11e-09 ratio 1.01 | n=121 | vs p18 rep +1.1e-16 | stop a 2.636872051696e+01 dlnM +2.006146e-20
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.256294172561e-09 Reff +4.256294172561e-09 z_eq: R +8.144368703754e-08 Reff +8.144368703754e-08 z=0.1: R +9.173967005639e-08 Reff +9.173967005639e-08
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -2.55e-13 | z_eq: dR -1.28e-09 dReff -1.28e-09 M +7.93e-14 Mre +7.93e-14 dlnM -5.48e-15 | z=0.1: dR -4.18e-09 dReff -4.18e-09 M +7.93e-14 Mre +7.93e-14 dlnM -5.93e-13
+LambdaCDM k=3.1386e+05 G n=5: z_j=9.801637e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.187e-07 own 2.16e-07 ratio 1.01 | tight worst 2.143e-09 own 2.11e-09 ratio 1.01 | n=121 | vs p18 rep -5.4e-14 | stop a 2.636872051696e+01 dlnM +2.006510e-20
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.010605681750e-08 Reff +1.010605681750e-08 z_eq: R +8.144366577892e-08 Reff +8.144366577892e-08 z=0.1: R +9.173964879777e-08 Reff +9.173964879777e-08
+    32:1e-10:1e-10: check prod worst 2.187e-07 own 2.16e-07 ratio 1.01 | tight worst 2.143e-09 own 2.11e-09 ratio 1.01 | n=121 | vs p18 rep -5.4e-14 | stop a 2.636872051696e+01 dlnM +2.006505e-20
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.010605483029e-08 Reff +1.010605483029e-08 z_eq: R +8.144366394853e-08 Reff +8.144366394853e-08 z=0.1: R +9.173964696737e-08 Reff +9.173964696737e-08
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -2.37e-13 | z_eq: dR -1.28e-09 dReff -1.28e-09 M +7.95e-14 Mre +7.95e-14 dlnM +7.38e-15 | z=0.1: dR -4.18e-09 dReff -4.18e-09 M +7.95e-14 Mre +7.95e-14 dlnM +4.99e-13
+LambdaCDM k=3.1386e+05 G n=6: z_j=3.605810e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.187e-07 own 2.16e-07 ratio 1.01 | tight worst 2.143e-09 own 2.11e-09 ratio 1.01 | n=121 | vs p18 rep +2.2e-16 | stop a 2.636872051696e+01 dlnM +2.006502e-20
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.595619276425e-08 Reff +1.595619276425e-08 z_eq: R +8.144365128555e-08 Reff +8.144365128555e-08 z=0.1: R +9.173963430441e-08 Reff +9.173963430441e-08
+    32:1e-10:1e-10: check prod worst 2.187e-07 own 2.16e-07 ratio 1.01 | tight worst 2.143e-09 own 2.11e-09 ratio 1.01 | n=121 | vs p18 rep +1.6e-16 | stop a 2.636872051696e+01 dlnM +2.006505e-20
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.595617229606e-08 Reff +1.595617229606e-08 z_eq: R +8.144363087180e-08 Reff +8.144363087180e-08 z=0.1: R +9.173961389066e-08 Reff +9.173961389066e-08
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -2.37e-13 | z_eq: dR -1.28e-09 dReff -1.28e-09 M +7.95e-14 Mre +7.95e-14 dlnM -8.86e-15 | z=0.1: dR -4.18e-09 dReff -4.18e-09 M +7.95e-14 Mre +7.95e-14 dlnM +1.09e-12
+LambdaCDM k=7.1046e+05 T n=4: z_j=6.031176e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.200e-08 own 2.19e-08 ratio 1 | tight worst 2.396e-10 own 2.15e-10 ratio 1.12 | n=118 | vs p18 rep -3.3e-16 | stop a 1.545039313436e+01 dlnM +1.635491e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346868641e-02 Reff +3.265346868641e-02 z_eq: R +6.436655558960e-02 Reff +6.436655558960e-02 z=0.1: R +6.436668152292e-02 Reff +6.436668152292e-02
+    32:1e-10:1e-10: check prod worst 2.200e-08 own 2.19e-08 ratio 1 | tight worst 2.394e-10 own 2.15e-10 ratio 1.11 | n=118 | vs p18 rep -2.2e-16 | stop a 1.545039313435e+01 dlnM +1.635491e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346868638e-02 Reff +3.265346868638e-02 z_eq: R +6.436655558957e-02 Reff +6.436655558957e-02 z=0.1: R +6.436668152289e-02 Reff +6.436668152289e-02
+    repair (24:1e-11): stop: dR -3.02e-17 dReff -3.02e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +3.75e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +2.40e-13
+LambdaCDM k=7.1046e+05 T n=5: z_j=2.218745e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.200e-08 own 2.19e-08 ratio 1 | tight worst 2.395e-10 own 2.15e-10 ratio 1.12 | n=118 | vs p18 rep -1.1e-16 | stop a 1.545039313436e+01 dlnM +1.635491e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269652235679e-02 Reff +5.269652235679e-02 z_eq: R +6.436655558957e-02 Reff +6.436655558957e-02 z=0.1: R +6.436668152289e-02 Reff +6.436668152289e-02
+    32:1e-10:1e-10: check prod worst 2.200e-08 own 2.19e-08 ratio 1 | tight worst 2.393e-10 own 2.15e-10 ratio 1.11 | n=118 | vs p18 rep -2.2e-16 | stop a 1.545039313435e+01 dlnM +1.635491e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269652235676e-02 Reff +5.269652235676e-02 z_eq: R +6.436655558954e-02 Reff +6.436655558954e-02 z=0.1: R +6.436668152287e-02 Reff +6.436668152287e-02
+    repair (24:1e-11): stop: dR -3.02e-17 dReff -3.02e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -7.72e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +4.76e-13
+LambdaCDM k=7.1046e+05 T n=6: z_j=8.162295e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.200e-08 own 2.19e-08 ratio 1 | tight worst 2.395e-10 own 2.15e-10 ratio 1.12 | n=118 | vs p18 rep -3.3e-16 | stop a 1.545039313436e+01 dlnM +1.635491e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007316972528e-02 Reff +6.007316972528e-02 z_eq: R +6.436655558957e-02 Reff +6.436655558957e-02 z=0.1: R +6.436668152289e-02 Reff +6.436668152289e-02
+    32:1e-10:1e-10: check prod worst 2.200e-08 own 2.19e-08 ratio 1 | tight worst 2.394e-10 own 2.15e-10 ratio 1.11 | n=118 | vs p18 rep -2.2e-16 | stop a 1.545039313435e+01 dlnM +1.635491e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007316972534e-02 Reff +6.007316972534e-02 z_eq: R +6.436655558963e-02 Reff +6.436655558963e-02 z=0.1: R +6.436668152296e-02 Reff +6.436668152296e-02
+    repair (24:1e-11): stop: dR -3.02e-17 dReff -3.02e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -6.02e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +2.23e-13
+LambdaCDM k=7.1046e+05 G n=4: z_j=6.031176e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.454e-07 own 2.42e-07 ratio 1.01 | tight worst 2.328e-09 own 2.32e-09 ratio 1 | n=125 | vs p18 rep +1.4e-16 | stop a 2.636872147344e+01 dlnM +3.915679e-21
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.880283225248e-09 Reff +1.880283225248e-09 z_eq: R +3.809041293329e-08 Reff +3.809041293329e-08 z=0.1: R +4.263882210203e-08 Reff +4.263882210203e-08
+    32:1e-10:1e-10: check prod worst 2.454e-07 own 2.42e-07 ratio 1.01 | tight worst 2.328e-09 own 2.32e-09 ratio 1 | n=125 | vs p18 rep +9.5e-17 | stop a 2.636872147344e+01 dlnM +3.917928e-21
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.880283350885e-09 Reff +1.880283350885e-09 z_eq: R +3.809041248256e-08 Reff +3.809041248256e-08 z=0.1: R +4.263882165130e-08 Reff +4.263882165130e-08
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -1.07e-13 | z_eq: dR -5.67e-10 dReff -5.67e-10 M +3.46e-14 Mre +3.46e-14 dlnM +1.12e-14 | z=0.1: dR -1.85e-09 dReff -1.85e-09 M +3.46e-14 Mre +3.46e-14 dlnM -2.39e-12
+LambdaCDM k=7.1046e+05 G n=5: z_j=2.218745e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.454e-07 own 2.42e-07 ratio 1.01 | tight worst 2.328e-09 own 2.32e-09 ratio 1 | n=125 | vs p18 rep +5.5e-14 | stop a 2.636872147344e+01 dlnM +3.915847e-21
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.464505563343e-09 Reff +4.464505563343e-09 z_eq: R +3.809040303853e-08 Reff +3.809040303853e-08 z=0.1: R +4.263881220728e-08 Reff +4.263881220728e-08
+    32:1e-10:1e-10: check prod worst 2.454e-07 own 2.42e-07 ratio 1.01 | tight worst 2.328e-09 own 2.32e-09 ratio 1 | n=125 | vs p18 rep +5.5e-14 | stop a 2.636872147344e+01 dlnM +3.915847e-21
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.464505575199e-09 Reff +4.464505575199e-09 z_eq: R +3.809040301952e-08 Reff +3.809040301952e-08 z=0.1: R +4.263881218826e-08 Reff +4.263881218826e-08
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -1.04e-13 | z_eq: dR -5.67e-10 dReff -5.67e-10 M +3.53e-14 Mre +3.53e-14 dlnM -1.31e-13 | z=0.1: dR -1.85e-09 dReff -1.85e-09 M +3.53e-14 Mre +3.53e-14 dlnM -1.04e-14
+LambdaCDM k=7.1046e+05 G n=6: z_j=8.162295e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.454e-07 own 2.42e-07 ratio 1.01 | tight worst 2.328e-09 own 2.32e-09 ratio 1 | n=125 | vs p18 rep +5.5e-14 | stop a 2.636872147344e+01 dlnM +3.915860e-21
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.048886663484e-09 Reff +7.048886663484e-09 z_eq: R +3.809039002306e-08 Reff +3.809039002306e-08 z=0.1: R +4.263879919180e-08 Reff +4.263879919180e-08
+    32:1e-10:1e-10: check prod worst 2.454e-07 own 2.42e-07 ratio 1.01 | tight worst 2.328e-09 own 2.32e-09 ratio 1 | n=125 | vs p18 rep +5.5e-14 | stop a 2.636872147344e+01 dlnM +3.915860e-21
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.048884652500e-09 Reff +7.048884652500e-09 z_eq: R +3.809038813386e-08 Reff +3.809038813386e-08 z=0.1: R +4.263879730260e-08 Reff +4.263879730260e-08
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -1.04e-13 | z_eq: dR -5.67e-10 dReff -5.67e-10 M +3.53e-14 Mre +3.53e-14 dlnM +0.00e+00 | z=0.1: dR -1.85e-09 dReff -1.85e-09 M +3.53e-14 Mre +3.53e-14 dlnM -4.95e-13
+LambdaCDM k=1.6082e+06 T n=4: z_j=1.365244e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.137e-08 own 2.12e-08 ratio 1.01 | tight worst 2.565e-10 own 2.27e-10 ratio 1.13 | n=138 | vs p18 rep +1.7e-16 | stop a 1.545039432476e+01 dlnM +7.225034e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346519149e-02 Reff +3.265346519149e-02 z_eq: R +6.436649646480e-02 Reff +6.436649646480e-02 z=0.1: R +6.436655209778e-02 Reff +6.436655209778e-02
+    32:1e-10:1e-10: check prod worst 2.137e-08 own 2.12e-08 ratio 1.01 | tight worst 2.554e-10 own 2.27e-10 ratio 1.13 | n=138 | vs p18 rep +2.8e-14 | stop a 1.545039432480e+01 dlnM +7.225034e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346519037e-02 Reff +3.265346519037e-02 z_eq: R +6.436649646368e-02 Reff +6.436649646368e-02 z=0.1: R +6.436655209667e-02 Reff +6.436655209667e-02
+    repair (24:1e-11): stop: dR +4.44e-17 dReff +4.44e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.25e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +2.04e-13
+LambdaCDM k=1.6082e+06 T n=5: z_j=5.022452e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.137e-08 own 2.12e-08 ratio 1.01 | tight worst 2.564e-10 own 2.27e-10 ratio 1.13 | n=138 | vs p18 rep +2.0e-16 | stop a 1.545039432476e+01 dlnM +7.225034e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269651386310e-02 Reff +5.269651386310e-02 z_eq: R +6.436649646478e-02 Reff +6.436649646478e-02 z=0.1: R +6.436655209777e-02 Reff +6.436655209777e-02
+    32:1e-10:1e-10: check prod worst 2.137e-08 own 2.12e-08 ratio 1.01 | tight worst 2.554e-10 own 2.27e-10 ratio 1.13 | n=138 | vs p18 rep +1.7e-16 | stop a 1.545039432480e+01 dlnM +7.225034e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269651386198e-02 Reff +5.269651386198e-02 z_eq: R +6.436649646367e-02 Reff +6.436649646367e-02 z=0.1: R +6.436655209666e-02 Reff +6.436655209666e-02
+    repair (24:1e-11): stop: dR +4.44e-17 dReff +4.44e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.29e-14 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.90e-13
+LambdaCDM k=1.6082e+06 T n=6: z_j=1.847656e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.137e-08 own 2.12e-08 ratio 1.01 | tight worst 2.564e-10 own 2.27e-10 ratio 1.13 | n=138 | vs p18 rep +1.7e-16 | stop a 1.545039432476e+01 dlnM +7.225034e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007315623373e-02 Reff +6.007315623373e-02 z_eq: R +6.436649646480e-02 Reff +6.436649646480e-02 z=0.1: R +6.436655209779e-02 Reff +6.436655209779e-02
+    32:1e-10:1e-10: check prod worst 2.137e-08 own 2.12e-08 ratio 1.01 | tight worst 2.554e-10 own 2.27e-10 ratio 1.13 | n=138 | vs p18 rep +1.4e-16 | stop a 1.545039432480e+01 dlnM +7.225034e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007315623259e-02 Reff +6.007315623259e-02 z_eq: R +6.436649646366e-02 Reff +6.436649646366e-02 z=0.1: R +6.436655209665e-02 Reff +6.436655209665e-02
+    repair (24:1e-11): stop: dR +4.44e-17 dReff +4.44e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +3.63e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +4.78e-13
+LambdaCDM k=1.6082e+06 G n=4: z_j=1.365244e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.301e-07 own 2.28e-07 ratio 1.01 | tight worst 2.162e-09 own 2.17e-09 ratio 0.996 | n=145 | vs p18 rep +9.4e-16 | stop a 2.636872189598e+01 dlnM +7.645023e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +8.306446974967e-10 Reff +8.306446974967e-10 z_eq: R +1.775977485203e-08 Reff +1.775977485203e-08 z=0.1: R +1.976910469731e-08 Reff +1.976910469731e-08
+    32:1e-10:1e-10: check prod worst 2.301e-07 own 2.28e-07 ratio 1.01 | tight worst 2.162e-09 own 2.17e-09 ratio 0.996 | n=145 | vs p18 rep +8.5e-16 | stop a 2.636872189598e+01 dlnM +7.645023e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +8.306446519634e-10 Reff +8.306446519634e-10 z_eq: R +1.775977469804e-08 Reff +1.775977469804e-08 z=0.1: R +1.976910454332e-08 Reff +1.976910454332e-08
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -3.76e-14 | z_eq: dR -2.50e-10 dReff -2.50e-10 M +1.58e-14 Mre +1.58e-14 dlnM +8.86e-15 | z=0.1: dR -8.16e-10 dReff -8.16e-10 M +1.58e-14 Mre +1.58e-14 dlnM -2.42e-13
+LambdaCDM k=1.6082e+06 G n=5: z_j=5.022452e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.301e-07 own 2.28e-07 ratio 1.01 | tight worst 2.162e-09 own 2.17e-09 ratio 0.996 | n=145 | vs p18 rep +1.1e-15 | stop a 2.636872189598e+01 dlnM +7.641016e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.972264750693e-09 Reff +1.972264750693e-09 z_eq: R +1.775977080131e-08 Reff +1.775977080131e-08 z=0.1: R +1.976910064659e-08 Reff +1.976910064659e-08
+    32:1e-10:1e-10: check prod worst 2.301e-07 own 2.28e-07 ratio 1.01 | tight worst 2.162e-09 own 2.17e-09 ratio 0.996 | n=145 | vs p18 rep +1.1e-15 | stop a 2.636872189598e+01 dlnM +7.641016e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.972264766567e-09 Reff +1.972264766567e-09 z_eq: R +1.775977082372e-08 Reff +1.775977082372e-08 z=0.1: R +1.976910066900e-08 Reff +1.976910066900e-08
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -4.90e-14 | z_eq: dR -2.50e-10 dReff -2.50e-10 M +1.55e-14 Mre +1.55e-14 dlnM +5.91e-15 | z=0.1: dR -8.16e-10 dReff -8.16e-10 M +1.55e-14 Mre +1.55e-14 dlnM -1.68e-13
+LambdaCDM k=1.6082e+06 G n=6: z_j=1.847656e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.301e-07 own 2.28e-07 ratio 1.01 | tight worst 2.162e-09 own 2.17e-09 ratio 0.996 | n=145 | vs p18 rep +9.4e-16 | stop a 2.636872189598e+01 dlnM +7.640952e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.113954217486e-09 Reff +3.113954217486e-09 z_eq: R +1.775976435085e-08 Reff +1.775976435085e-08 z=0.1: R +1.976909419613e-08 Reff +1.976909419613e-08
+    32:1e-10:1e-10: check prod worst 2.301e-07 own 2.28e-07 ratio 1.01 | tight worst 2.162e-09 own 2.17e-09 ratio 0.996 | n=145 | vs p18 rep +9.4e-16 | stop a 2.636872189598e+01 dlnM +7.640952e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.113954109534e-09 Reff +3.113954109534e-09 z_eq: R +1.775976436366e-08 Reff +1.775976436366e-08 z=0.1: R +1.976909420894e-08 Reff +1.976909420894e-08
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -4.91e-14 | z_eq: dR -2.50e-10 dReff -2.50e-10 M +1.55e-14 Mre +1.55e-14 dlnM -3.23e-14 | z=0.1: dR -8.16e-10 dReff -8.16e-10 M +1.55e-14 Mre +1.55e-14 dlnM +7.59e-14
+LambdaCDM k=3.6405e+06 T n=4: z_j=3.090429e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.167e-08 own 2.17e-08 ratio 1 | tight worst 2.751e-10 own 2.45e-10 ratio 1.12 | n=156 | vs p18 rep -3.9e-16 | stop a 1.545039485050e+01 dlnM +3.191770e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346364817e-02 Reff +3.265346364817e-02 z_eq: R +6.436646854239e-02 Reff +6.436646854239e-02 z=0.1: R +6.436649311912e-02 Reff +6.436649311912e-02
+    32:1e-10:1e-10: check prod worst 2.167e-08 own 2.17e-08 ratio 1 | tight worst 2.759e-10 own 2.45e-10 ratio 1.12 | n=156 | vs p18 rep -4.2e-16 | stop a 1.545039485054e+01 dlnM +3.191770e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346364851e-02 Reff +3.265346364851e-02 z_eq: R +6.436646854273e-02 Reff +6.436646854273e-02 z=0.1: R +6.436649311946e-02 Reff +6.436649311946e-02
+    repair (24:1e-11): stop: dR +5.48e-17 dReff +5.48e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -3.97e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -2.38e-14
+LambdaCDM k=3.6405e+06 T n=5: z_j=1.136905e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.167e-08 own 2.17e-08 ratio 1 | tight worst 2.751e-10 own 2.45e-10 ratio 1.12 | n=156 | vs p18 rep -4.2e-16 | stop a 1.545039485050e+01 dlnM +3.191770e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269651011149e-02 Reff +5.269651011149e-02 z_eq: R +6.436646854238e-02 Reff +6.436646854238e-02 z=0.1: R +6.436649311911e-02 Reff +6.436649311911e-02
+    32:1e-10:1e-10: check prod worst 2.167e-08 own 2.17e-08 ratio 1 | tight worst 2.759e-10 own 2.45e-10 ratio 1.12 | n=156 | vs p18 rep -3.9e-16 | stop a 1.545039485054e+01 dlnM +3.191770e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269651011180e-02 Reff +5.269651011180e-02 z_eq: R +6.436646854269e-02 Reff +6.436646854269e-02 z=0.1: R +6.436649311942e-02 Reff +6.436649311942e-02
+    repair (24:1e-11): stop: dR +5.48e-17 dReff +5.48e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +4.20e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.17e-14
+LambdaCDM k=3.6405e+06 T n=6: z_j=4.182439e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.167e-08 own 2.17e-08 ratio 1 | tight worst 2.751e-10 own 2.45e-10 ratio 1.12 | n=156 | vs p18 rep -3.9e-16 | stop a 1.545039485050e+01 dlnM +3.191770e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007315027422e-02 Reff +6.007315027422e-02 z_eq: R +6.436646854238e-02 Reff +6.436646854238e-02 z=0.1: R +6.436649311911e-02 Reff +6.436649311911e-02
+    32:1e-10:1e-10: check prod worst 2.167e-08 own 2.17e-08 ratio 1 | tight worst 2.760e-10 own 2.45e-10 ratio 1.12 | n=156 | vs p18 rep -4.4e-16 | stop a 1.545039485054e+01 dlnM +3.191770e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007315027465e-02 Reff +6.007315027465e-02 z_eq: R +6.436646854280e-02 Reff +6.436646854280e-02 z=0.1: R +6.436649311953e-02 Reff +6.436649311953e-02
+    repair (24:1e-11): stop: dR +5.48e-17 dReff +5.48e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -1.25e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +2.27e-13
+LambdaCDM k=3.6405e+06 G n=4: z_j=3.090429e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.402e-07 own 2.39e-07 ratio 1 | tight worst 2.263e-09 own 2.25e-09 ratio 1 | n=161 | vs p18 rep -8.8e-16 | stop a 2.636872208265e+01 dlnM +1.492673e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.669500739858e-10 Reff +3.669500739858e-10 z_eq: R +8.257709737829e-09 Reff +8.257709737829e-09 z=0.1: R +9.145362162524e-09 Reff +9.145362162524e-09
+    32:1e-10:1e-10: check prod worst 2.402e-07 own 2.39e-07 ratio 1 | tight worst 2.263e-09 own 2.25e-09 ratio 1 | n=161 | vs p18 rep -8.8e-16 | stop a 2.636872208265e+01 dlnM +1.488279e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.669500197868e-10 Reff +3.669500197868e-10 z_eq: R +8.257710270928e-09 Reff +8.257710270928e-09 z=0.1: R +9.145362695624e-09 Reff +9.145362695624e-09
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -1.22e-14 | z_eq: dR -1.11e-10 dReff -1.11e-10 M +7.33e-15 Mre +7.33e-15 dlnM +8.44e-16 | z=0.1: dR -3.60e-10 dReff -3.60e-10 M +7.33e-15 Mre +7.33e-15 dlnM +6.08e-13
+LambdaCDM k=3.6405e+06 G n=5: z_j=1.136905e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.402e-07 own 2.39e-07 ratio 1 | tight worst 2.263e-09 own 2.25e-09 ratio 1 | n=161 | vs p18 rep -8.8e-16 | stop a 2.636872208265e+01 dlnM +1.491445e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +8.712793100192e-10 Reff +8.712793100192e-10 z_eq: R +8.257708942297e-09 Reff +8.257708942297e-09 z=0.1: R +9.145361366993e-09 Reff +9.145361366993e-09
+    32:1e-10:1e-10: check prod worst 2.402e-07 own 2.39e-07 ratio 1 | tight worst 2.263e-09 own 2.25e-09 ratio 1 | n=161 | vs p18 rep -8.8e-16 | stop a 2.636872208265e+01 dlnM +1.491478e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +8.712794200428e-10 Reff +8.712794200428e-10 z_eq: R +8.257708988193e-09 Reff +8.257708988193e-09 z=0.1: R +9.145361412888e-09 Reff +9.145361412888e-09
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +2.22e-16 Mre +2.22e-16 dlnM -2.01e-14 | z_eq: dR -1.11e-10 dReff -1.11e-10 M +7.11e-15 Mre +7.11e-15 dlnM -1.27e-14 | z=0.1: dR -3.60e-10 dReff -3.60e-10 M +7.11e-15 Mre +7.11e-15 dlnM +4.53e-13
+LambdaCDM k=3.6405e+06 G n=6: z_j=4.182439e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.402e-07 own 2.39e-07 ratio 1 | tight worst 2.263e-09 own 2.25e-09 ratio 1 | n=161 | vs p18 rep -8.8e-16 | stop a 2.636872208265e+01 dlnM +1.491478e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.375638067303e-09 Reff +1.375638067303e-09 z_eq: R +8.257706046429e-09 Reff +8.257706046429e-09 z=0.1: R +9.145358471124e-09 Reff +9.145358471124e-09
+    32:1e-10:1e-10: check prod worst 2.402e-07 own 2.39e-07 ratio 1 | tight worst 2.263e-09 own 2.25e-09 ratio 1 | n=161 | vs p18 rep -8.8e-16 | stop a 2.636872208265e+01 dlnM +1.491445e-22
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.375638223742e-09 Reff +1.375638223742e-09 z_eq: R +8.257706078341e-09 Reff +8.257706078341e-09 z=0.1: R +9.145358503037e-09 Reff +9.145358503037e-09
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +2.22e-16 Mre +2.22e-16 dlnM -1.98e-14 | z_eq: dR -1.11e-10 dReff -1.11e-10 M +7.11e-15 Mre +7.11e-15 dlnM +5.06e-15 | z=0.1: dR -3.60e-10 dReff -3.60e-10 M +7.11e-15 Mre +7.11e-15 dlnM -1.19e-12
+LambdaCDM k=8.2407e+06 T n=4: z_j=6.995633e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.039e-08 own 2.05e-08 ratio 0.997 | tight worst 2.327e-10 own 2.09e-10 ratio 1.11 | n=163 | vs p18 rep -3.0e-16 | stop a 1.545039508279e+01 dlnM +1.410014e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346296621e-02 Reff +3.265346296621e-02 z_eq: R +6.436645541023e-02 Reff +6.436645541023e-02 z=0.1: R +6.436646626738e-02 Reff +6.436646626738e-02
+    32:1e-10:1e-10: check prod worst 2.039e-08 own 2.05e-08 ratio 0.997 | tight worst 2.332e-10 own 2.09e-10 ratio 1.11 | n=163 | vs p18 rep -2.0e-16 | stop a 1.545039508281e+01 dlnM +1.410014e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346296638e-02 Reff +3.265346296638e-02 z_eq: R +6.436645541041e-02 Reff +6.436645541041e-02 z=0.1: R +6.436646626756e-02 Reff +6.436646626756e-02
+    repair (24:1e-11): stop: dR +5.55e-17 dReff +5.55e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +4.66e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +3.71e-15
+LambdaCDM k=8.2407e+06 T n=5: z_j=2.573549e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.039e-08 own 2.05e-08 ratio 0.997 | tight worst 2.327e-10 own 2.09e-10 ratio 1.11 | n=163 | vs p18 rep +2.7e-14 | stop a 1.545039508279e+01 dlnM +1.410014e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650845400e-02 Reff +5.269650845400e-02 z_eq: R +6.436645541024e-02 Reff +6.436645541024e-02 z=0.1: R +6.436646626739e-02 Reff +6.436646626739e-02
+    32:1e-10:1e-10: check prod worst 2.039e-08 own 2.05e-08 ratio 0.997 | tight worst 2.331e-10 own 2.09e-10 ratio 1.11 | n=163 | vs p18 rep +2.7e-14 | stop a 1.545039508280e+01 dlnM +1.410014e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650845418e-02 Reff +5.269650845418e-02 z_eq: R +6.436645541042e-02 Reff +6.436645541042e-02 z=0.1: R +6.436646626757e-02 Reff +6.436646626757e-02
+    repair (24:1e-11): stop: dR +5.55e-17 dReff +5.55e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -4.54e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +2.60e-13
+LambdaCDM k=8.2407e+06 T n=6: z_j=9.467558e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.039e-08 own 2.05e-08 ratio 0.997 | tight worst 2.327e-10 own 2.09e-10 ratio 1.11 | n=163 | vs p18 rep +2.7e-14 | stop a 1.545039508279e+01 dlnM +1.410014e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314764137e-02 Reff +6.007314764137e-02 z_eq: R +6.436645541025e-02 Reff +6.436645541025e-02 z=0.1: R +6.436646626740e-02 Reff +6.436646626740e-02
+    32:1e-10:1e-10: check prod worst 2.039e-08 own 2.05e-08 ratio 0.997 | tight worst 2.331e-10 own 2.09e-10 ratio 1.11 | n=163 | vs p18 rep -2.8e-14 | stop a 1.545039508280e+01 dlnM +1.410014e-11
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314764164e-02 Reff +6.007314764164e-02 z_eq: R +6.436645541051e-02 Reff +6.436645541051e-02 z=0.1: R +6.436646626766e-02 Reff +6.436646626766e-02
+    repair (24:1e-11): stop: dR +5.55e-17 dReff +5.55e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -2.27e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +4.04e-14
+LambdaCDM k=8.2407e+06 G n=4: z_j=6.995633e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.571e-07 own 2.56e-07 ratio 1 | tight worst 2.418e-09 own 2.41e-09 ratio 1 | n=167 | vs p18 rep -5.3e-14 | stop a 2.636872216511e+01 dlnM +2.899817e-23
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.621056940561e-10 Reff +1.621056940561e-10 z_eq: R +3.830002789702e-09 Reff +3.830002789702e-09 z=0.1: R +4.222136927817e-09 Reff +4.222136927817e-09
+    32:1e-10:1e-10: check prod worst 2.571e-07 own 2.56e-07 ratio 1 | tight worst 2.418e-09 own 2.41e-09 ratio 1 | n=167 | vs p18 rep -5.3e-14 | stop a 2.636872216511e+01 dlnM +2.889397e-23
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.621057728391e-10 Reff +1.621057728391e-10 z_eq: R +3.830003082002e-09 Reff +3.830003082002e-09 z=0.1: R +4.222137220117e-09 Reff +4.222137220117e-09
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -2.47e-14 | z_eq: dR -4.89e-11 dReff -4.89e-11 M +2.44e-15 Mre +2.44e-15 dlnM -1.03e-14 | z=0.1: dR -1.59e-10 dReff -1.59e-10 M +2.44e-15 Mre +2.44e-15 dlnM -1.22e-12
+LambdaCDM k=8.2407e+06 G n=5: z_j=2.573549e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.571e-07 own 2.56e-07 ratio 1 | tight worst 2.418e-09 own 2.41e-09 ratio 1 | n=167 | vs p18 rep -5.3e-14 | stop a 2.636872216511e+01 dlnM +2.909188e-23
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.849010166115e-10 Reff +3.849010166115e-10 z_eq: R +3.830002063612e-09 Reff +3.830002063612e-09 z=0.1: R +4.222136201727e-09 Reff +4.222136201727e-09
+    32:1e-10:1e-10: check prod worst 2.571e-07 own 2.56e-07 ratio 1 | tight worst 2.418e-09 own 2.41e-09 ratio 1 | n=167 | vs p18 rep -5.3e-14 | stop a 2.636872216511e+01 dlnM +2.909188e-23
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.849007045613e-10 Reff +3.849007045613e-10 z_eq: R +3.830002016020e-09 Reff +3.830002016020e-09 z=0.1: R +4.222136154135e-09 Reff +4.222136154135e-09
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -1.11e-14 | z_eq: dR -4.89e-11 dReff -4.89e-11 M +3.11e-15 Mre +3.11e-15 dlnM -2.95e-15 | z=0.1: dR -1.59e-10 dReff -1.59e-10 M +3.11e-15 Mre +3.11e-15 dlnM +5.24e-13
+LambdaCDM k=8.2407e+06 G n=6: z_j=9.467558e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.571e-07 own 2.56e-07 ratio 1 | tight worst 2.418e-09 own 2.41e-09 ratio 1 | n=167 | vs p18 rep -6.0e-16 | stop a 2.636872216511e+01 dlnM +2.909188e-23
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.077098080078e-10 Reff +6.077098080078e-10 z_eq: R +3.830001297339e-09 Reff +3.830001297339e-09 z=0.1: R +4.222135435454e-09 Reff +4.222135435454e-09
+    32:1e-10:1e-10: check prod worst 2.571e-07 own 2.56e-07 ratio 1 | tight worst 2.418e-09 own 2.41e-09 ratio 1 | n=167 | vs p18 rep -6.0e-16 | stop a 2.636872216511e+01 dlnM +2.909188e-23
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.077099709242e-10 Reff +6.077099709242e-10 z_eq: R +3.830001320474e-09 Reff +3.830001320474e-09 z=0.1: R +4.222135458590e-09 Reff +4.222135458590e-09
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -1.11e-14 | z_eq: dR -4.89e-11 dReff -4.89e-11 M +3.11e-15 Mre +3.11e-15 dlnM -1.35e-14 | z=0.1: dR -1.59e-10 dReff -1.59e-10 M +3.11e-15 Mre +3.11e-15 dlnM -1.61e-12
+LambdaCDM k=1.8654e+07 T n=4: z_j=1.583563e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.253e-08 own 2.33e-08 ratio 0.968 | tight worst 2.449e-10 own 2.16e-10 ratio 1.14 | n=149 | vs p18 rep +1.8e-15 | stop a 1.545039518525e+01 dlnM +6.228952e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346266560e-02 Reff +3.265346266560e-02 z_eq: R +6.436644925755e-02 Reff +6.436644925755e-02 z=0.1: R +6.436645405387e-02 Reff +6.436645405387e-02
+    32:1e-10:1e-10: check prod worst 2.253e-08 own 2.33e-08 ratio 0.968 | tight worst 2.448e-10 own 2.16e-10 ratio 1.13 | n=149 | vs p18 rep +2.1e-15 | stop a 1.545039518524e+01 dlnM +6.228952e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346266554e-02 Reff +3.265346266554e-02 z_eq: R +6.436644925749e-02 Reff +6.436644925749e-02 z=0.1: R +6.436645405381e-02 Reff +6.436645405381e-02
+    repair (24:1e-11): stop: dR -6.16e-17 dReff -6.16e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -1.59e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -2.10e-13
+LambdaCDM k=1.8654e+07 T n=5: z_j=5.825602e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.253e-08 own 2.33e-08 ratio 0.968 | tight worst 2.449e-10 own 2.16e-10 ratio 1.14 | n=149 | vs p18 rep +2.1e-15 | stop a 1.545039518525e+01 dlnM +6.228952e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650772242e-02 Reff +5.269650772242e-02 z_eq: R +6.436644925755e-02 Reff +6.436644925755e-02 z=0.1: R +6.436645405386e-02 Reff +6.436645405386e-02
+    32:1e-10:1e-10: check prod worst 2.253e-08 own 2.33e-08 ratio 0.968 | tight worst 2.448e-10 own 2.16e-10 ratio 1.13 | n=149 | vs p18 rep +1.8e-15 | stop a 1.545039518524e+01 dlnM +6.228952e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650772235e-02 Reff +5.269650772235e-02 z_eq: R +6.436644925748e-02 Reff +6.436644925748e-02 z=0.1: R +6.436645405380e-02 Reff +6.436645405380e-02
+    repair (24:1e-11): stop: dR -6.16e-17 dReff -6.16e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +2.16e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -7.83e-14
+LambdaCDM k=1.8654e+07 T n=6: z_j=2.143119e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.253e-08 own 2.33e-08 ratio 0.968 | tight worst 2.449e-10 own 2.16e-10 ratio 1.14 | n=149 | vs p18 rep +2.0e-15 | stop a 1.545039518525e+01 dlnM +6.228952e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314647889e-02 Reff +6.007314647889e-02 z_eq: R +6.436644925754e-02 Reff +6.436644925754e-02 z=0.1: R +6.436645405385e-02 Reff +6.436645405385e-02
+    32:1e-10:1e-10: check prod worst 2.252e-08 own 2.33e-08 ratio 0.968 | tight worst 2.445e-10 own 2.16e-10 ratio 1.13 | n=149 | vs p18 rep +2.0e-15 | stop a 1.545039518523e+01 dlnM +6.228952e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314647855e-02 Reff +6.007314647855e-02 z_eq: R +6.436644925719e-02 Reff +6.436644925719e-02 z=0.1: R +6.436645405350e-02 Reff +6.436645405350e-02
+    repair (24:1e-11): stop: dR -6.16e-17 dReff -6.16e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -2.38e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +4.71e-13
+LambdaCDM k=1.8654e+07 G n=4: z_j=1.583563e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.507e-07 own 2.46e-07 ratio 1.02 | tight worst 2.395e-09 own 2.39e-09 ratio 1 | n=153 | vs p18 rep -5.7e-14 | stop a 2.636872220154e+01 dlnM +5.677173e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.161272009351e-11 Reff +7.161272009351e-11 z_eq: R +1.772377973467e-09 Reff +1.772377973467e-09 z=0.1: R +1.945609272112e-09 Reff +1.945609272112e-09
+    32:1e-10:1e-10: check prod worst 2.507e-07 own 2.46e-07 ratio 1.02 | tight worst 2.395e-09 own 2.39e-09 ratio 1 | n=153 | vs p18 rep -5.7e-14 | stop a 2.636872220154e+01 dlnM +5.743412e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.161277774010e-11 Reff +7.161277774010e-11 z_eq: R +1.772377464316e-09 Reff +1.772377464316e-09 z=0.1: R +1.945608762961e-09 Reff +1.945608762961e-09
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -5.03e-15 | z_eq: dR -2.16e-11 dReff -2.16e-11 M +1.33e-15 Mre +1.33e-15 dlnM +7.59e-15 | z=0.1: dR -7.03e-11 dReff -7.03e-11 M +1.33e-15 Mre +1.33e-15 dlnM -7.67e-13
+LambdaCDM k=1.8654e+07 G n=5: z_j=5.825602e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.507e-07 own 2.46e-07 ratio 1.02 | tight worst 2.395e-09 own 2.39e-09 ratio 1 | n=153 | vs p18 rep -5.7e-14 | stop a 2.636872220154e+01 dlnM +5.682020e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.700358045921e-10 Reff +1.700358045921e-10 z_eq: R +1.772377743236e-09 Reff +1.772377743236e-09 z=0.1: R +1.945609041880e-09 Reff +1.945609041880e-09
+    32:1e-10:1e-10: check prod worst 2.507e-07 own 2.46e-07 ratio 1.02 | tight worst 2.395e-09 own 2.39e-09 ratio 1 | n=153 | vs p18 rep -5.7e-14 | stop a 2.636872220154e+01 dlnM +5.681616e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.700356650160e-10 Reff +1.700356650160e-10 z_eq: R +1.772377700294e-09 Reff +1.772377700294e-09 z=0.1: R +1.945608998938e-09 Reff +1.945608998938e-09
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -3.44e-15 | z_eq: dR -2.16e-11 dReff -2.16e-11 M +1.33e-15 Mre +1.33e-15 dlnM -6.33e-16 | z=0.1: dR -7.03e-11 dReff -7.03e-11 M +1.33e-15 Mre +1.33e-15 dlnM +2.94e-13
+LambdaCDM k=1.8654e+07 G n=6: z_j=2.143119e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.507e-07 own 2.46e-07 ratio 1.02 | tight worst 2.395e-09 own 2.39e-09 ratio 1 | n=153 | vs p18 rep -5.7e-14 | stop a 2.636872220154e+01 dlnM +5.682020e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.684651546016e-10 Reff +2.684651546016e-10 z_eq: R +1.772377408360e-09 Reff +1.772377408360e-09 z=0.1: R +1.945608707005e-09 Reff +1.945608707005e-09
+    32:1e-10:1e-10: check prod worst 2.507e-07 own 2.46e-07 ratio 1.02 | tight worst 2.395e-09 own 2.39e-09 ratio 1 | n=153 | vs p18 rep -5.7e-14 | stop a 2.636872220154e+01 dlnM +5.682020e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.684652078661e-10 Reff +2.684652078661e-10 z_eq: R +1.772377432444e-09 Reff +1.772377432444e-09 z=0.1: R +1.945608731088e-09 Reff +1.945608731088e-09
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -3.44e-15 | z_eq: dR -2.16e-11 dReff -2.16e-11 M +1.33e-15 Mre +1.33e-15 dlnM -2.28e-14 | z=0.1: dR -7.03e-11 dReff -7.03e-11 M +1.33e-15 Mre +1.33e-15 dlnM -2.14e-12
+LambdaCDM k=4.2226e+07 T n=4: z_j=3.584624e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.165e-08 own 2.15e-08 ratio 1 | tight worst 2.428e-10 own 2.19e-10 ratio 1.11 | n=129 | vs p18 rep +2.7e-16 | stop a 1.545039523077e+01 dlnM +2.751736e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346253175e-02 Reff +3.265346253175e-02 z_eq: R +6.436644638295e-02 Reff +6.436644638295e-02 z=0.1: R +6.436644850180e-02 Reff +6.436644850180e-02
+    32:1e-10:1e-10: check prod worst 2.165e-08 own 2.15e-08 ratio 1 | tight worst 2.430e-10 own 2.19e-10 ratio 1.11 | n=129 | vs p18 rep +2.7e-16 | stop a 1.545039523078e+01 dlnM +2.751736e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346253175e-02 Reff +3.265346253175e-02 z_eq: R +6.436644638295e-02 Reff +6.436644638295e-02 z=0.1: R +6.436644850179e-02 Reff +6.436644850179e-02
+    repair (24:1e-11): stop: dR +6.50e-17 dReff +6.50e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +0.00e+00 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -1.21e-13
+LambdaCDM k=4.2226e+07 T n=5: z_j=1.318709e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.165e-08 own 2.15e-08 ratio 1 | tight worst 2.428e-10 own 2.19e-10 ratio 1.11 | n=129 | vs p18 rep +2.7e-16 | stop a 1.545039523077e+01 dlnM +2.751736e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650739818e-02 Reff +5.269650739818e-02 z_eq: R +6.436644638294e-02 Reff +6.436644638294e-02 z=0.1: R +6.436644850179e-02 Reff +6.436644850179e-02
+    32:1e-10:1e-10: check prod worst 2.165e-08 own 2.15e-08 ratio 1 | tight worst 2.428e-10 own 2.19e-10 ratio 1.11 | n=129 | vs p18 rep +1.6e-16 | stop a 1.545039523077e+01 dlnM +2.751736e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650739816e-02 Reff +5.269650739816e-02 z_eq: R +6.436644638292e-02 Reff +6.436644638292e-02 z=0.1: R +6.436644850176e-02 Reff +6.436644850176e-02
+    repair (24:1e-11): stop: dR +6.50e-17 dReff +6.50e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +9.77e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +6.06e-15
+LambdaCDM k=4.2226e+07 T n=6: z_j=4.851261e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.165e-08 own 2.15e-08 ratio 1 | tight worst 2.428e-10 own 2.19e-10 ratio 1.11 | n=129 | vs p18 rep +2.2e-16 | stop a 1.545039523077e+01 dlnM +2.751736e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314596435e-02 Reff +6.007314596435e-02 z_eq: R +6.436644638297e-02 Reff +6.436644638297e-02 z=0.1: R +6.436644850182e-02 Reff +6.436644850182e-02
+    32:1e-10:1e-10: check prod worst 2.165e-08 own 2.15e-08 ratio 1 | tight worst 2.428e-10 own 2.19e-10 ratio 1.11 | n=129 | vs p18 rep +2.2e-16 | stop a 1.545039523077e+01 dlnM +2.751736e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314596431e-02 Reff +6.007314596431e-02 z_eq: R +6.436644638293e-02 Reff +6.436644638293e-02 z=0.1: R +6.436644850178e-02 Reff +6.436644850178e-02
+    repair (24:1e-11): stop: dR +6.50e-17 dReff +6.50e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +5.00e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.11e-13
+LambdaCDM k=4.2226e+07 G n=4: z_j=3.584624e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.462e-07 own 2.43e-07 ratio 1.01 | tight worst 2.364e-09 own 2.35e-09 ratio 1.01 | n=133 | vs p18 rep +5.5e-14 | stop a 2.636872209381e+01 dlnM +1.095368e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.163594955592e-11 Reff +3.163594955592e-11 z_eq: R +8.185002987301e-10 Reff +8.185002987301e-10 z=0.1: R +8.950278945532e-10 Reff +8.950278945532e-10
+    32:1e-10:1e-10: check prod worst 2.462e-07 own 2.43e-07 ratio 1.01 | tight worst 2.364e-09 own 2.35e-09 ratio 1.01 | n=133 | vs p18 rep +5.5e-14 | stop a 2.636872209381e+01 dlnM +1.127680e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.163602725528e-11 Reff +3.163602725528e-11 z_eq: R +8.184997472181e-10 Reff +8.184997472181e-10 z=0.1: R +8.950273430411e-10 Reff +8.950273430411e-10
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -1.15e-14 | z_eq: dR -9.54e-12 dReff -9.54e-12 M +2.22e-16 Mre +2.22e-16 dlnM +1.35e-14 | z=0.1: dR -3.11e-11 dReff -3.11e-11 M +2.22e-16 Mre +2.22e-16 dlnM +1.71e-13
+LambdaCDM k=4.2226e+07 G n=5: z_j=1.318709e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.462e-07 own 2.43e-07 ratio 1.01 | tight worst 2.364e-09 own 2.35e-09 ratio 1.01 | n=133 | vs p18 rep +5.5e-14 | stop a 2.636872209381e+01 dlnM +1.108697e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.511597982466e-11 Reff +7.511597982466e-11 z_eq: R +8.184998853369e-10 Reff +8.184998853369e-10 z=0.1: R +8.950274811600e-10 Reff +8.950274811600e-10
+    32:1e-10:1e-10: check prod worst 2.462e-07 own 2.43e-07 ratio 1.01 | tight worst 2.364e-09 own 2.35e-09 ratio 1.01 | n=133 | vs p18 rep +5.5e-14 | stop a 2.636872209381e+01 dlnM +1.108495e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.511568742492e-11 Reff +7.511568742492e-11 z_eq: R +8.184998252384e-10 Reff +8.184998252384e-10 z=0.1: R +8.950274210615e-10 Reff +8.950274210615e-10
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -1.65e-15 | z_eq: dR -9.54e-12 dReff -9.54e-12 M +6.66e-16 Mre +6.66e-16 dlnM -1.48e-14 | z=0.1: dR -3.11e-11 dReff -3.11e-11 M +6.66e-16 Mre +6.66e-16 dlnM -4.91e-13
+LambdaCDM k=4.2226e+07 G n=6: z_j=4.851261e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.462e-07 own 2.43e-07 ratio 1.01 | tight worst 2.364e-09 own 2.35e-09 ratio 1.01 | n=133 | vs p18 rep +5.5e-14 | stop a 2.636872209381e+01 dlnM +1.108697e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.185985558329e-10 Reff +1.185985558329e-10 z_eq: R +8.184996858981e-10 Reff +8.184996858981e-10 z=0.1: R +8.950272817212e-10 Reff +8.950272817212e-10
+    32:1e-10:1e-10: check prod worst 2.462e-07 own 2.43e-07 ratio 1.01 | tight worst 2.364e-09 own 2.35e-09 ratio 1.01 | n=133 | vs p18 rep +5.5e-14 | stop a 2.636872209381e+01 dlnM +1.108495e-24
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.185986550572e-10 Reff +1.185986550572e-10 z_eq: R +8.184996986780e-10 Reff +8.184996986780e-10 z=0.1: R +8.950272945011e-10 Reff +8.950272945011e-10
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -1.65e-15 | z_eq: dR -9.54e-12 dReff -9.54e-12 M +6.66e-16 Mre +6.66e-16 dlnM +1.08e-14 | z=0.1: dR -3.11e-11 dReff -3.11e-11 M +6.66e-16 Mre +6.66e-16 dlnM -4.56e-13
+LambdaCDM k=9.5585e+07 T n=4: z_j=8.114316e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 1.878e-08 own 1.89e-08 ratio 0.996 | tight worst 2.564e-10 own 2.30e-10 ratio 1.11 | n=119 | vs p18 rep -5.3e-16 | stop a 1.545039525074e+01 dlnM +1.215622e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346232966e-02 Reff +3.265346232966e-02 z_eq: R +6.436644504492e-02 Reff +6.436644504492e-02 z=0.1: R +6.436644598096e-02 Reff +6.436644598096e-02
+    32:1e-10:1e-10: check prod worst 1.878e-08 own 1.89e-08 ratio 0.996 | tight worst 2.561e-10 own 2.30e-10 ratio 1.11 | n=119 | vs p18 rep -4.2e-16 | stop a 1.545039525073e+01 dlnM +1.215622e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346232958e-02 Reff +3.265346232958e-02 z_eq: R +6.436644504485e-02 Reff +6.436644504485e-02 z=0.1: R +6.436644598088e-02 Reff +6.436644598088e-02
+    repair (24:1e-11): stop: dR -9.43e-18 dReff -9.43e-18 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +1.51e-14 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -1.04e-13
+LambdaCDM k=9.5585e+07 T n=5: z_j=2.985090e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 1.878e-08 own 1.89e-08 ratio 0.996 | tight worst 2.564e-10 own 2.30e-10 ratio 1.11 | n=119 | vs p18 rep -5.3e-16 | stop a 1.545039525074e+01 dlnM +1.215622e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650725550e-02 Reff +5.269650725550e-02 z_eq: R +6.436644504490e-02 Reff +6.436644504490e-02 z=0.1: R +6.436644598093e-02 Reff +6.436644598093e-02
+    32:1e-10:1e-10: check prod worst 1.878e-08 own 1.89e-08 ratio 0.996 | tight worst 2.561e-10 own 2.30e-10 ratio 1.11 | n=119 | vs p18 rep -4.2e-16 | stop a 1.545039525073e+01 dlnM +1.215622e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650725538e-02 Reff +5.269650725538e-02 z_eq: R +6.436644504479e-02 Reff +6.436644504479e-02 z=0.1: R +6.436644598082e-02 Reff +6.436644598082e-02
+    repair (24:1e-11): stop: dR -9.43e-18 dReff -9.43e-18 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -7.38e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -2.14e-13
+LambdaCDM k=9.5585e+07 T n=6: z_j=1.098153e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 1.878e-08 own 1.89e-08 ratio 0.996 | tight worst 2.564e-10 own 2.30e-10 ratio 1.11 | n=119 | vs p18 rep -4.2e-16 | stop a 1.545039525074e+01 dlnM +1.215622e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314573753e-02 Reff +6.007314573753e-02 z_eq: R +6.436644504489e-02 Reff +6.436644504489e-02 z=0.1: R +6.436644598092e-02 Reff +6.436644598092e-02
+    32:1e-10:1e-10: check prod worst 1.878e-08 own 1.89e-08 ratio 0.996 | tight worst 2.561e-10 own 2.30e-10 ratio 1.11 | n=119 | vs p18 rep +1.7e-14 | stop a 1.545039525073e+01 dlnM +1.215622e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314573753e-02 Reff +6.007314573753e-02 z_eq: R +6.436644504489e-02 Reff +6.436644504489e-02 z=0.1: R +6.436644598092e-02 Reff +6.436644598092e-02
+    repair (24:1e-11): stop: dR -9.43e-18 dReff -9.43e-18 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -3.41e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +2.28e-13
+LambdaCDM k=9.5585e+07 G n=4: z_j=8.114316e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.331e-07 own 2.30e-07 ratio 1.01 | tight worst 2.198e-09 own 2.20e-09 ratio 0.999 | n=123 | vs p18 rep -5.3e-14 | stop a 2.636872229296e+01 dlnM +2.143682e-25
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.397571016831e-11 Reff +1.397571016831e-11 z_eq: R +3.772787262320e-10 Reff +3.772787262320e-10 z=0.1: R +4.110859710445e-10 Reff +4.110859710445e-10
+    32:1e-10:1e-10: check prod worst 2.331e-07 own 2.30e-07 ratio 1.01 | tight worst 2.198e-09 own 2.20e-09 ratio 0.999 | n=123 | vs p18 rep -5.3e-14 | stop a 2.636872229296e+01 dlnM +2.023523e-25
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.397568248869e-11 Reff +1.397568248869e-11 z_eq: R +3.772790985208e-10 Reff +3.772790985208e-10 z=0.1: R +4.110863433333e-10 Reff +4.110863433333e-10
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -4.07e-15 | z_eq: dR -4.21e-12 dReff -4.21e-12 M +2.22e-16 Mre +2.22e-16 dlnM -1.20e-14 | z=0.1: dR -1.37e-11 dReff -1.37e-11 M +2.22e-16 Mre +2.22e-16 dlnM -2.78e-12
+LambdaCDM k=9.5585e+07 G n=5: z_j=2.985090e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.331e-07 own 2.30e-07 ratio 1.01 | tight worst 2.198e-09 own 2.20e-09 ratio 0.999 | n=123 | vs p18 rep -5.3e-14 | stop a 2.636872229296e+01 dlnM +2.162867e-25
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.318376951817e-11 Reff +3.318376951817e-11 z_eq: R +3.772785700547e-10 Reff +3.772785700547e-10 z=0.1: R +4.110858148672e-10 Reff +4.110858148672e-10
+    32:1e-10:1e-10: check prod worst 2.331e-07 own 2.30e-07 ratio 1.01 | tight worst 2.198e-09 own 2.20e-09 ratio 0.999 | n=123 | vs p18 rep -5.3e-14 | stop a 2.636872229296e+01 dlnM +2.162867e-25
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.318365634604e-11 Reff +3.318365634604e-11 z_eq: R +3.772785544493e-10 Reff +3.772785544493e-10 z=0.1: R +4.110857992618e-10 Reff +4.110857992618e-10
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -8.48e-16 | z_eq: dR -4.21e-12 dReff -4.21e-12 M +2.22e-16 Mre +2.22e-16 dlnM -4.09e-14 | z=0.1: dR -1.37e-11 dReff -1.37e-11 M +2.22e-16 Mre +2.22e-16 dlnM -1.38e-12
+LambdaCDM k=9.5585e+07 G n=6: z_j=1.098153e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.331e-07 own 2.30e-07 ratio 1.01 | tight worst 2.198e-09 own 2.20e-09 ratio 0.999 | n=123 | vs p18 rep -5.3e-14 | stop a 2.636872229296e+01 dlnM +2.160848e-25
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.239274949859e-11 Reff +5.239274949859e-11 z_eq: R +3.772784517896e-10 Reff +3.772784517896e-10 z=0.1: R +4.110856966021e-10 Reff +4.110856966021e-10
+    32:1e-10:1e-10: check prod worst 2.331e-07 own 2.30e-07 ratio 1.01 | tight worst 2.198e-09 own 2.20e-09 ratio 0.999 | n=123 | vs p18 rep -5.3e-14 | stop a 2.636872229296e+01 dlnM +2.160848e-25
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.239253778981e-11 Reff +5.239253778981e-11 z_eq: R +3.772784808018e-10 Reff +3.772784808018e-10 z=0.1: R +4.110857256143e-10 Reff +4.110857256143e-10
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -1.19e-15 | z_eq: dR -4.21e-12 dReff -4.21e-12 M +2.22e-16 Mre +2.22e-16 dlnM +1.81e-14 | z=0.1: dR -1.37e-11 dReff -1.37e-11 M +2.22e-16 Mre +2.22e-16 dlnM +1.33e-12
+LambdaCDM k=2.1637e+08 T n=4: z_j=1.836793e+12 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.205e-08 own 2.19e-08 ratio 1.01 | tight worst 2.627e-10 own 2.33e-10 ratio 1.13 | n=117 | vs p18 rep -2.8e-14 | stop a 1.545039525966e+01 dlnM +5.370196e-13
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346257616e-02 Reff +3.265346257616e-02 z_eq: R +6.436644442308e-02 Reff +6.436644442308e-02 z=0.1: R +6.436644483658e-02 Reff +6.436644483658e-02
+    32:1e-10:1e-10: check prod worst 2.205e-08 own 2.19e-08 ratio 1.01 | tight worst 2.628e-10 own 2.33e-10 ratio 1.13 | n=117 | vs p18 rep +6.7e-17 | stop a 1.545039525967e+01 dlnM +5.370196e-13
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.265346257620e-02 Reff +3.265346257620e-02 z_eq: R +6.436644442312e-02 Reff +6.436644442312e-02 z=0.1: R +6.436644483662e-02 Reff +6.436644483662e-02
+    repair (24:1e-11): stop: dR -4.23e-17 dReff -4.23e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -5.68e-16 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -3.99e-13
+LambdaCDM k=2.1637e+08 T n=5: z_j=6.757184e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.205e-08 own 2.19e-08 ratio 1.01 | tight worst 2.627e-10 own 2.33e-10 ratio 1.13 | n=117 | vs p18 rep +6.7e-17 | stop a 1.545039525966e+01 dlnM +5.370196e-13
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650716194e-02 Reff +5.269650716194e-02 z_eq: R +6.436644442307e-02 Reff +6.436644442307e-02 z=0.1: R +6.436644483657e-02 Reff +6.436644483657e-02
+    32:1e-10:1e-10: check prod worst 2.205e-08 own 2.19e-08 ratio 1.01 | tight worst 2.626e-10 own 2.33e-10 ratio 1.13 | n=117 | vs p18 rep +1.1e-16 | stop a 1.545039525966e+01 dlnM +5.370196e-13
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.269650716193e-02 Reff +5.269650716193e-02 z_eq: R +6.436644442307e-02 Reff +6.436644442307e-02 z=0.1: R +6.436644483657e-02 Reff +6.436644483657e-02
+    repair (24:1e-11): stop: dR -4.23e-17 dReff -4.23e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -1.14e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -4.20e-13
+LambdaCDM k=2.1637e+08 T n=6: z_j=2.485829e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.205e-08 own 2.19e-08 ratio 1.01 | tight worst 2.627e-10 own 2.33e-10 ratio 1.13 | n=117 | vs p18 rep +9.4e-17 | stop a 1.545039525966e+01 dlnM +5.370196e-13
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314563700e-02 Reff +6.007314563700e-02 z_eq: R +6.436644442308e-02 Reff +6.436644442308e-02 z=0.1: R +6.436644483659e-02 Reff +6.436644483659e-02
+    32:1e-10:1e-10: check prod worst 2.205e-08 own 2.19e-08 ratio 1.01 | tight worst 2.627e-10 own 2.33e-10 ratio 1.13 | n=117 | vs p18 rep +2.8e-14 | stop a 1.545039525966e+01 dlnM +5.370196e-13
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.007314563699e-02 Reff +6.007314563699e-02 z_eq: R +6.436644442307e-02 Reff +6.436644442307e-02 z=0.1: R +6.436644483658e-02 Reff +6.436644483658e-02
+    repair (24:1e-11): stop: dR -4.23e-17 dReff -4.23e-17 M -8.59e-07 Mre -8.59e-07 dlnM -2.59e-05 | z_eq: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM +4.43e-15 | z=0.1: dR +1.34e-04 dReff +1.34e-04 M +1.21e-05 Mre +1.21e-05 dlnM -6.11e-14
+LambdaCDM k=2.1637e+08 G n=4: z_j=1.836793e+12 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.417e-07 own 2.39e-07 ratio 1.01 | tight worst 2.290e-09 own 2.29e-09 ratio 0.998 | n=121 | vs p18 rep +5.2e-16 | stop a 2.636872225802e+01 dlnM +4.230819e-26
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.174001705121e-12 Reff +6.174001705121e-12 z_eq: R +1.736014864647e-10 Reff +1.736014864647e-10 z=0.1: R +1.885363578600e-10 Reff +1.885363578600e-10
+    32:1e-10:1e-10: check prod worst 2.417e-07 own 2.39e-07 ratio 1.01 | tight worst 2.290e-09 own 2.29e-09 ratio 0.998 | n=121 | vs p18 rep +5.2e-16 | stop a 2.636872225802e+01 dlnM +4.331793e-26
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.174040374560e-12 Reff +6.174040374560e-12 z_eq: R +1.736014562792e-10 Reff +1.736014562792e-10 z=0.1: R +1.885363276746e-10 Reff +1.885363276746e-10
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM +0.00e+00 | z_eq: dR -1.86e-12 dReff -1.86e-12 M +2.22e-16 Mre +2.22e-16 dlnM +1.35e-14 | z=0.1: dR -6.06e-12 dReff -6.06e-12 M +2.22e-16 Mre +2.22e-16 dlnM +2.50e-12
+LambdaCDM k=2.1637e+08 G n=5: z_j=6.757184e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.417e-07 own 2.39e-07 ratio 1.01 | tight worst 2.290e-09 own 2.29e-09 ratio 0.998 | n=121 | vs p18 rep +4.4e-16 | stop a 2.636872225802e+01 dlnM +4.200527e-26
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.465944895427e-11 Reff +1.465944895427e-11 z_eq: R +1.736015683455e-10 Reff +1.736015683455e-10 z=0.1: R +1.885364397408e-10 Reff +1.885364397408e-10
+    32:1e-10:1e-10: check prod worst 2.417e-07 own 2.39e-07 ratio 1.01 | tight worst 2.290e-09 own 2.29e-09 ratio 0.998 | n=121 | vs p18 rep +4.4e-16 | stop a 2.636872225802e+01 dlnM +4.200527e-26
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.465936634782e-11 Reff +1.465936634782e-11 z_eq: R +1.736015771318e-10 Reff +1.736015771318e-10 z=0.1: R +1.885364485272e-10 Reff +1.885364485272e-10
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -1.15e-15 | z_eq: dR -1.86e-12 dReff -1.86e-12 M +0.00e+00 Mre +0.00e+00 dlnM -1.41e-14 | z=0.1: dR -6.06e-12 dReff -6.06e-12 M +0.00e+00 Mre +0.00e+00 dlnM +4.59e-13
+LambdaCDM k=2.1637e+08 G n=6: z_j=2.485829e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 8 of 8 lines identical (p18 8) holds True
+    24:1e-11:1e-11: check prod worst 2.417e-07 own 2.39e-07 ratio 1.01 | tight worst 2.290e-09 own 2.29e-09 ratio 0.998 | n=121 | vs p18 rep +4.4e-16 | stop a 2.636872225802e+01 dlnM +4.200527e-26
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.314528054700e-11 Reff +2.314528054700e-11 z_eq: R +1.736014560219e-10 Reff +1.736014560219e-10 z=0.1: R +1.885363274172e-10 Reff +1.885363274172e-10
+    32:1e-10:1e-10: check prod worst 2.417e-07 own 2.39e-07 ratio 1.01 | tight worst 2.290e-09 own 2.29e-09 ratio 0.998 | n=121 | vs p18 rep +4.4e-16 | stop a 2.636872225802e+01 dlnM +4.200527e-26
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.314528789472e-11 Reff +2.314528789472e-11 z_eq: R +1.736014653011e-10 Reff +1.736014653011e-10 z=0.1: R +1.885363366964e-10 Reff +1.885363366964e-10
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -1.15e-15 | z_eq: dR -1.86e-12 dReff -1.86e-12 M +0.00e+00 Mre +0.00e+00 dlnM +1.92e-14 | z=0.1: dR -6.06e-12 dReff -6.06e-12 M +0.00e+00 Mre +0.00e+00 dlnM +6.83e-13
+QCD k=1.3865e+05 T n=4: z_j=1.244302e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.621e-08 own 2.35e-08 ratio 1.11 | tight worst 1.191e-09 own 5.61e-10 ratio 2.12 | n=122 | vs p18 rep +2.3e-14 | stop a 1.533009576163e+01 dlnM +7.684269e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.419989729133e-02 Reff +3.419989729133e-02 bp0: R +6.581922385051e-02 Reff +6.581922385051e-02 z_eq: R +6.696516103499e-02 Reff +6.696516103499e-02 z=0.1: R +6.696580650863e-02 Reff +6.696580650863e-02
+    32:1e-10:1e-10: check prod worst 2.621e-08 own 2.35e-08 ratio 1.11 | tight worst 1.192e-09 own 5.61e-10 ratio 2.12 | n=122 | vs p18 rep +2.3e-14 | stop a 1.533009576168e+01 dlnM +7.684269e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.419989729312e-02 Reff +3.419989729312e-02 bp0: R +6.581922385460e-02 Reff +6.581922385460e-02 z_eq: R +6.696516103906e-02 Reff +6.696516103906e-02 z=0.1: R +6.696580651269e-02 Reff +6.696580651269e-02
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.09e-06 Mre -1.09e-06 dlnM -3.08e-05 | bp0: dR -2.00e-04 dReff -2.00e-04 M +1.59e-05 Mre +1.59e-05 dlnM +6.40e-10 | z_eq: dR -2.00e-04 dReff -2.00e-04 M +1.59e-05 Mre +1.59e-05 dlnM -3.81e-12 | z=0.1: dR -2.00e-04 dReff -2.00e-04 M +1.59e-05 Mre +1.59e-05 dlnM +3.29e-12
+QCD k=1.3865e+05 T n=5: z_j=4.365244e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.622e-08 own 2.35e-08 ratio 1.11 | tight worst 1.200e-09 own 5.61e-10 ratio 2.14 | n=122 | vs p18 rep -2.0e-16 | stop a 1.533009576190e+01 dlnM +7.684269e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.520856346925e-02 Reff +5.520856346925e-02 bp0: R +6.581922384014e-02 Reff +6.581922384014e-02 z_eq: R +6.696516102462e-02 Reff +6.696516102462e-02 z=0.1: R +6.696580649826e-02 Reff +6.696580649826e-02
+    32:1e-10:1e-10: check prod worst 2.622e-08 own 2.35e-08 ratio 1.11 | tight worst 1.200e-09 own 5.61e-10 ratio 2.14 | n=122 | vs p18 rep -2.0e-16 | stop a 1.533009576190e+01 dlnM +7.684269e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.520856346850e-02 Reff +5.520856346850e-02 bp0: R +6.581922383197e-02 Reff +6.581922383197e-02 z_eq: R +6.696516101643e-02 Reff +6.696516101643e-02 z=0.1: R +6.696580649006e-02 Reff +6.696580649006e-02
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.09e-06 Mre -1.09e-06 dlnM -3.08e-05 | bp0: dR -2.00e-04 dReff -2.00e-04 M +1.59e-05 Mre +1.59e-05 dlnM +6.40e-10 | z_eq: dR -2.00e-04 dReff -2.00e-04 M +1.59e-05 Mre +1.59e-05 dlnM -3.81e-12 | z=0.1: dR -2.00e-04 dReff -2.00e-04 M +1.59e-05 Mre +1.59e-05 dlnM +3.29e-12
+QCD k=1.3865e+05 T n=6: z_j=1.590627e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.627e-08 own 2.35e-08 ratio 1.12 | tight worst 1.217e-09 own 5.61e-10 ratio 2.17 | n=122 | vs p18 rep +2.3e-14 | stop a 1.533009576286e+01 dlnM +7.684269e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.267448031095e-02 Reff +6.267448031095e-02 bp0: R +6.581922388419e-02 Reff +6.581922388419e-02 z_eq: R +6.696516106867e-02 Reff +6.696516106867e-02 z=0.1: R +6.696580654231e-02 Reff +6.696580654231e-02
+    32:1e-10:1e-10: check prod worst 2.626e-08 own 2.35e-08 ratio 1.12 | tight worst 1.213e-09 own 5.61e-10 ratio 2.16 | n=122 | vs p18 rep -3.4e-16 | stop a 1.533009576272e+01 dlnM +7.684269e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.267448030922e-02 Reff +6.267448030922e-02 bp0: R +6.581922388093e-02 Reff +6.581922388093e-02 z_eq: R +6.696516106539e-02 Reff +6.696516106539e-02 z=0.1: R +6.696580653902e-02 Reff +6.696580653902e-02
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.09e-06 Mre -1.09e-06 dlnM -3.08e-05 | bp0: dR -2.00e-04 dReff -2.00e-04 M +1.59e-05 Mre +1.59e-05 dlnM +6.40e-10 | z_eq: dR -2.00e-04 dReff -2.00e-04 M +1.59e-05 Mre +1.59e-05 dlnM -3.81e-12 | z=0.1: dR -2.00e-04 dReff -2.00e-04 M +1.59e-05 Mre +1.59e-05 dlnM +3.29e-12
+QCD k=1.3865e+05 G n=4: z_j=1.244302e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.370e-07 own 2.32e-07 ratio 1.02 | tight worst 2.567e-09 own 2.27e-09 ratio 1.13 | n=126 | vs p18 rep -2.2e-16 | stop a 2.626586240872e+01 dlnM +1.566814e-15
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.019013703079e-04 Reff +3.019013703079e-04 bp0: R +6.075594018220e-04 Reff +6.075594018220e-04 z_eq: R +6.076793880887e-04 Reff +6.076793880887e-04 z=0.1: R +6.077027067520e-04 Reff +6.077027067520e-04
+    32:1e-10:1e-10: check prod worst 2.370e-07 own 2.32e-07 ratio 1.02 | tight worst 2.568e-09 own 2.27e-09 ratio 1.13 | n=126 | vs p18 rep +5.6e-14 | stop a 2.626586240871e+01 dlnM +1.566844e-15
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.019013682913e-04 Reff +3.019013682913e-04 bp0: R +6.075594013747e-04 Reff +6.075594013747e-04 z_eq: R +6.076793874587e-04 Reff +6.076793874587e-04 z=0.1: R +6.077027061175e-04 Reff +6.077027061175e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -2.79e-14 Mre -2.79e-14 dlnM -3.35e-06 | bp0: dR -1.92e-04 dReff -1.92e-04 M +1.36e-06 Mre +1.36e-06 dlnM +1.29e-09 | z_eq: dR -1.92e-04 dReff -1.92e-04 M +1.36e-06 Mre +1.36e-06 dlnM -5.36e-12 | z=0.1: dR -1.92e-04 dReff -1.92e-04 M +1.36e-06 Mre +1.36e-06 dlnM +5.22e-12
+QCD k=1.3865e+05 G n=5: z_j=4.365244e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.370e-07 own 2.32e-07 ratio 1.02 | tight worst 2.572e-09 own 2.27e-09 ratio 1.13 | n=126 | vs p18 rep +5.6e-14 | stop a 2.626586240915e+01 dlnM +1.566922e-15
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.813898591491e-04 Reff +5.813898591491e-04 bp0: R +6.075593909701e-04 Reff +6.075593909701e-04 z_eq: R +6.076793772369e-04 Reff +6.076793772369e-04 z=0.1: R +6.077026959002e-04 Reff +6.077026959002e-04
+    32:1e-10:1e-10: check prod worst 2.370e-07 own 2.32e-07 ratio 1.02 | tight worst 2.573e-09 own 2.27e-09 ratio 1.13 | n=126 | vs p18 rep -2.2e-16 | stop a 2.626586240911e+01 dlnM +1.566913e-15
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.813898596244e-04 Reff +5.813898596244e-04 bp0: R +6.075593862932e-04 Reff +6.075593862932e-04 z_eq: R +6.076793723771e-04 Reff +6.076793723771e-04 z=0.1: R +6.077026910360e-04 Reff +6.077026910360e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -2.79e-14 Mre -2.79e-14 dlnM -3.35e-06 | bp0: dR -1.92e-04 dReff -1.92e-04 M +1.36e-06 Mre +1.36e-06 dlnM +1.29e-09 | z_eq: dR -1.92e-04 dReff -1.92e-04 M +1.36e-06 Mre +1.36e-06 dlnM -5.36e-12 | z=0.1: dR -1.92e-04 dReff -1.92e-04 M +1.36e-06 Mre +1.36e-06 dlnM +5.22e-12
+QCD k=1.3865e+05 G n=6: z_j=1.590627e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.370e-07 own 2.32e-07 ratio 1.02 | tight worst 2.573e-09 own 2.27e-09 ratio 1.13 | n=126 | vs p18 rep -2.5e-16 | stop a 2.626586240915e+01 dlnM +1.566947e-15
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.075314439692e-04 Reff +6.075314439692e-04 bp0: R +6.075593915816e-04 Reff +6.075593915816e-04 z_eq: R +6.076793778484e-04 Reff +6.076793778484e-04 z=0.1: R +6.077026965117e-04 Reff +6.077026965117e-04
+    32:1e-10:1e-10: check prod worst 2.370e-07 own 2.32e-07 ratio 1.02 | tight worst 2.571e-09 own 2.27e-09 ratio 1.13 | n=126 | vs p18 rep -1.9e-16 | stop a 2.626586240912e+01 dlnM +1.566911e-15
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.075314458148e-04 Reff +6.075314458148e-04 bp0: R +6.075593924190e-04 Reff +6.075593924190e-04 z_eq: R +6.076793785030e-04 Reff +6.076793785030e-04 z=0.1: R +6.077026971618e-04 Reff +6.077026971618e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -2.79e-14 Mre -2.79e-14 dlnM -3.35e-06 | bp0: dR -1.92e-04 dReff -1.92e-04 M +1.36e-06 Mre +1.36e-06 dlnM +1.29e-09 | z_eq: dR -1.92e-04 dReff -1.92e-04 M +1.36e-06 Mre +1.36e-06 dlnM -5.36e-12 | z=0.1: dR -1.92e-04 dReff -1.92e-04 M +1.36e-06 Mre +1.36e-06 dlnM +5.22e-12
+QCD k=3.1386e+05 T n=4: z_j=2.888223e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 3 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.385e-08 own 2.84e-08 ratio 0.839 | tight worst 1.031e-09 own 2.71e-10 ratio 3.81 | n=121 | vs p18 rep +1.7e-14 | stop a 1.542220596502e+01 dlnM +3.383058e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.311006087069e-02 Reff +3.311006087069e-02 bp0: R +6.528912169101e-02 Reff +6.528912169101e-02 bp1: R -6.411412666020e-02 Reff -6.411412666020e-02 z_eq: R +6.579535728027e-02 Reff +6.579535728027e-02 z=0.1: R +6.579564242819e-02 Reff +6.579564242819e-02
+    32:1e-10:1e-10: check prod worst 2.386e-08 own 2.84e-08 ratio 0.839 | tight worst 1.032e-09 own 2.71e-10 ratio 3.81 | n=121 | vs p18 rep -1.1e-14 | stop a 1.542220596506e+01 dlnM +3.383058e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.311006087067e-02 Reff +3.311006087067e-02 bp0: R +6.528912169177e-02 Reff +6.528912169177e-02 bp1: R -6.411412665377e-02 Reff -6.411412665377e-02 z_eq: R +6.579535728102e-02 Reff +6.579535728102e-02 z=0.1: R +6.579564242894e-02 Reff +6.579564242894e-02
+    repair (24:1e-11): stop: dR -6.25e-17 dReff -6.25e-17 M -9.46e-07 Mre -9.46e-07 dlnM -2.66e-05 | bp0: dR +4.25e-05 dReff +4.25e-05 M +1.42e-05 Mre +1.42e-05 dlnM +6.44e-10 | bp1: dR -9.77e-04 dReff -9.77e-04 M -1.99e-04 Mre -1.99e-04 dlnM -4.20e-04 | z_eq: dR +4.25e-05 dReff +4.25e-05 M +1.42e-05 Mre +1.42e-05 dlnM -3.81e-12 | z=0.1: dR +4.25e-05 dReff +4.25e-05 M +1.42e-05 Mre +1.42e-05 dlnM +3.28e-12
+QCD k=3.1386e+05 T n=5: z_j=1.027214e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 3 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.386e-08 own 2.84e-08 ratio 0.839 | tight worst 1.037e-09 own 2.71e-10 ratio 3.83 | n=121 | vs p18 rep +2.6e-15 | stop a 1.542220596523e+01 dlnM +3.383058e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.377174980532e-02 Reff +5.377174980532e-02 bp0: R +6.528912169368e-02 Reff +6.528912169368e-02 bp1: R -6.411412665520e-02 Reff -6.411412665520e-02 z_eq: R +6.579535728294e-02 Reff +6.579535728294e-02 z=0.1: R +6.579564243087e-02 Reff +6.579564243087e-02
+    32:1e-10:1e-10: check prod worst 2.386e-08 own 2.84e-08 ratio 0.839 | tight worst 1.037e-09 own 2.71e-10 ratio 3.83 | n=121 | vs p18 rep +2.8e-15 | stop a 1.542220596521e+01 dlnM +3.383058e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.377174980551e-02 Reff +5.377174980551e-02 bp0: R +6.528912169148e-02 Reff +6.528912169148e-02 bp1: R -6.411412665595e-02 Reff -6.411412665595e-02 z_eq: R +6.579535728073e-02 Reff +6.579535728073e-02 z=0.1: R +6.579564242866e-02 Reff +6.579564242866e-02
+    repair (24:1e-11): stop: dR -6.25e-17 dReff -6.25e-17 M -9.46e-07 Mre -9.46e-07 dlnM -2.66e-05 | bp0: dR +4.25e-05 dReff +4.25e-05 M +1.42e-05 Mre +1.42e-05 dlnM +6.44e-10 | bp1: dR -9.77e-04 dReff -9.77e-04 M -1.99e-04 Mre -1.99e-04 dlnM -4.20e-04 | z_eq: dR +4.25e-05 dReff +4.25e-05 M +1.42e-05 Mre +1.42e-05 dlnM -3.81e-12 | z=0.1: dR +4.25e-05 dReff +4.25e-05 M +1.42e-05 Mre +1.42e-05 dlnM +3.28e-12
+QCD k=3.1386e+05 T n=6: z_j=3.617558e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 3 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.384e-08 own 2.84e-08 ratio 0.838 | tight worst 1.006e-09 own 2.71e-10 ratio 3.72 | n=121 | vs p18 rep +2.3e-15 | stop a 1.542220596440e+01 dlnM +3.383058e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.148664369322e-02 Reff +6.148664369322e-02 bp0: R +6.528912170677e-02 Reff +6.528912170677e-02 bp1: R -6.411412663125e-02 Reff -6.411412663125e-02 z_eq: R +6.579535729603e-02 Reff +6.579535729603e-02 z=0.1: R +6.579564244396e-02 Reff +6.579564244396e-02
+    32:1e-10:1e-10: check prod worst 2.384e-08 own 2.84e-08 ratio 0.838 | tight worst 1.008e-09 own 2.71e-10 ratio 3.72 | n=121 | vs p18 rep +2.8e-15 | stop a 1.542220596441e+01 dlnM +3.383058e-10
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.148664368877e-02 Reff +6.148664368877e-02 bp0: R +6.528912170657e-02 Reff +6.528912170657e-02 bp1: R -6.411412663955e-02 Reff -6.411412663955e-02 z_eq: R +6.579535729582e-02 Reff +6.579535729582e-02 z=0.1: R +6.579564244375e-02 Reff +6.579564244375e-02
+    repair (24:1e-11): stop: dR -6.25e-17 dReff -6.25e-17 M -9.46e-07 Mre -9.46e-07 dlnM -2.66e-05 | bp0: dR +4.25e-05 dReff +4.25e-05 M +1.42e-05 Mre +1.42e-05 dlnM +6.44e-10 | bp1: dR -9.77e-04 dReff -9.77e-04 M -1.99e-04 Mre -1.99e-04 dlnM -4.20e-04 | z_eq: dR +4.25e-05 dReff +4.25e-05 M +1.42e-05 Mre +1.42e-05 dlnM -3.81e-12 | z=0.1: dR +4.25e-05 dReff +4.25e-05 M +1.42e-05 Mre +1.42e-05 dlnM +3.28e-12
+QCD k=3.1386e+05 G n=4: z_j=2.888223e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.537e-07 own 2.50e-07 ratio 1.01 | tight worst 2.663e-09 own 2.37e-09 ratio 1.12 | n=127 | vs p18 rep +0.0e+00 | stop a 2.634258444917e+01 dlnM +6.305604e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +9.479879041073e-05 Reff +9.479879041073e-05 bp0: R +3.772412721849e-04 Reff +3.772412721849e-04 bp1: R -5.082571827032e-05 Reff -5.082571827032e-05 z_eq: R +3.772942779679e-04 Reff +3.772942779679e-04 z=0.1: R +3.773045793468e-04 Reff +3.773045793468e-04
+    32:1e-10:1e-10: check prod worst 2.537e-07 own 2.50e-07 ratio 1.01 | tight worst 2.664e-09 own 2.37e-09 ratio 1.12 | n=127 | vs p18 rep +4.7e-17 | stop a 2.634258444918e+01 dlnM +6.305320e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +9.479879040125e-05 Reff +9.479879040125e-05 bp0: R +3.772412711293e-04 Reff +3.772412711293e-04 bp1: R -5.082572304986e-05 Reff -5.082572304986e-05 z_eq: R +3.772942768316e-04 Reff +3.772942768316e-04 z=0.1: R +3.773045782085e-04 Reff +3.773045782085e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -6.66e-16 Mre -6.66e-16 dlnM -4.33e-07 | bp0: dR -5.21e-05 dReff -5.21e-05 M +7.38e-07 Mre +7.38e-07 dlnM +1.29e-09 | bp1: dR -2.19e-05 dReff -2.19e-05 M -2.08e-07 Mre -2.08e-07 dlnM -1.89e-07 | z_eq: dR -5.21e-05 dReff -5.21e-05 M +7.38e-07 Mre +7.38e-07 dlnM -5.36e-12 | z=0.1: dR -5.21e-05 dReff -5.21e-05 M +7.38e-07 Mre +7.38e-07 dlnM +5.35e-12
+QCD k=3.1386e+05 G n=5: z_j=1.027214e+09 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.537e-07 own 2.50e-07 ratio 1.01 | tight worst 2.647e-09 own 2.37e-09 ratio 1.12 | n=127 | vs p18 rep +5.5e-14 | stop a 2.634258444786e+01 dlnM +6.279097e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.743104067070e-04 Reff +2.743104067070e-04 bp0: R +3.772413034980e-04 Reff +3.772413034980e-04 bp1: R -5.082572568014e-05 Reff -5.082572568014e-05 z_eq: R +3.772943092809e-04 Reff +3.772943092809e-04 z=0.1: R +3.773046106598e-04 Reff +3.773046106598e-04
+    32:1e-10:1e-10: check prod worst 2.537e-07 own 2.50e-07 ratio 1.01 | tight worst 2.651e-09 own 2.37e-09 ratio 1.12 | n=127 | vs p18 rep -5.5e-14 | stop a 2.634258444788e+01 dlnM +6.282493e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.743104028672e-04 Reff +2.743104028672e-04 bp0: R +3.772412984022e-04 Reff +3.772412984022e-04 bp1: R -5.082572864414e-05 Reff -5.082572864414e-05 z_eq: R +3.772943041045e-04 Reff +3.772943041045e-04 z=0.1: R +3.773046054814e-04 Reff +3.773046054814e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -2.22e-16 Mre -2.22e-16 dlnM -4.34e-07 | bp0: dR -5.21e-05 dReff -5.21e-05 M +7.38e-07 Mre +7.38e-07 dlnM +1.29e-09 | bp1: dR -2.19e-05 dReff -2.19e-05 M -2.08e-07 Mre -2.08e-07 dlnM -1.90e-07 | z_eq: dR -5.21e-05 dReff -5.21e-05 M +7.38e-07 Mre +7.38e-07 dlnM -5.36e-12 | z=0.1: dR -5.21e-05 dReff -5.21e-05 M +7.38e-07 Mre +7.38e-07 dlnM +5.35e-12
+QCD k=3.1386e+05 G n=6: z_j=3.617558e+08 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.537e-07 own 2.50e-07 ratio 1.01 | tight worst 2.638e-09 own 2.37e-09 ratio 1.11 | n=127 | vs p18 rep +9.5e-17 | stop a 2.634258444827e+01 dlnM +6.273471e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.723214286636e-04 Reff +3.723214286636e-04 bp0: R +3.772413077022e-04 Reff +3.772413077022e-04 bp1: R -5.082572011728e-05 Reff -5.082572011728e-05 z_eq: R +3.772943134851e-04 Reff +3.772943134851e-04 z=0.1: R +3.773046148640e-04 Reff +3.773046148640e-04
+    32:1e-10:1e-10: check prod worst 2.537e-07 own 2.50e-07 ratio 1.01 | tight worst 2.642e-09 own 2.37e-09 ratio 1.12 | n=127 | vs p18 rep +4.7e-17 | stop a 2.634258444819e+01 dlnM +6.276593e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.723214250466e-04 Reff +3.723214250466e-04 bp0: R +3.772413068916e-04 Reff +3.772413068916e-04 bp1: R -5.082572029301e-05 Reff -5.082572029301e-05 z_eq: R +3.772943125939e-04 Reff +3.772943125939e-04 z=0.1: R +3.773046139708e-04 Reff +3.773046139708e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -4.44e-16 Mre -4.44e-16 dlnM -4.35e-07 | bp0: dR -5.21e-05 dReff -5.21e-05 M +7.38e-07 Mre +7.38e-07 dlnM +1.29e-09 | bp1: dR -2.19e-05 dReff -2.19e-05 M -2.08e-07 Mre -2.08e-07 dlnM -1.90e-07 | z_eq: dR -5.21e-05 dReff -5.21e-05 M +7.38e-07 Mre +7.38e-07 dlnM -5.36e-12 | z=0.1: dR -5.21e-05 dReff -5.21e-05 M +7.38e-07 Mre +7.38e-07 dlnM +5.35e-12
+QCD k=7.1046e+05 T n=4: z_j=6.590360e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 3 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.217e-08 own 2.47e-08 ratio 1.3 | tight worst 9.293e-10 own 3.11e-10 ratio 2.99 | n=152 | vs p18 rep -1.6e-12 | stop a 1.545963314709e+01 dlnM +1.494706e-10
+        rematches (z=1.1872e+10 Bratio -1.979e-12 ddelta +5.11e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.270806574449e-02 Reff +3.270806574450e-02 bp0: R +6.478167687198e-02 Reff +6.478167687198e-02 bp1: R +7.364686042221e-03 Reff +7.364686042226e-03 z_eq: R +6.500531426042e-02 Reff +6.500531426043e-02 z=0.1: R +6.500544022892e-02 Reff +6.500544022892e-02
+    32:1e-10:1e-10: check prod worst 3.218e-08 own 2.47e-08 ratio 1.3 | tight worst 9.354e-10 own 3.11e-10 ratio 3.01 | n=152 | vs p18 rep -1.6e-12 | stop a 1.545963314722e+01 dlnM +1.494706e-10
+        rematches (z=1.1872e+10 Bratio -1.979e-12 ddelta +5.22e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.270806574190e-02 Reff +3.270806574190e-02 bp0: R +6.478167686198e-02 Reff +6.478167686198e-02 bp1: R +7.364686045673e-03 Reff +7.364686045678e-03 z_eq: R +6.500531425042e-02 Reff +6.500531425042e-02 z=0.1: R +6.500544021891e-02 Reff +6.500544021892e-02
+    repair (24:1e-11): stop: dR -6.41e-17 dReff -6.41e-17 M -9.75e-07 Mre -9.75e-07 dlnM -3.09e-05 | bp0: dR +1.12e-04 dReff +1.12e-04 M +1.31e-05 Mre +1.31e-05 dlnM +6.44e-10 | bp1: dR +4.25e-05 dReff +4.25e-05 M +4.56e-06 Mre +4.56e-06 dlnM -1.59e-05 | z_eq: dR +1.12e-04 dReff +1.12e-04 M +1.31e-05 Mre +1.31e-05 dlnM -3.81e-12 | z=0.1: dR +1.12e-04 dReff +1.12e-04 M +1.31e-05 Mre +1.31e-05 dlnM +3.34e-12
+QCD k=7.1046e+05 T n=5: z_j=2.396313e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 3 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.217e-08 own 2.47e-08 ratio 1.3 | tight worst 9.248e-10 own 3.11e-10 ratio 2.98 | n=152 | vs p18 rep -1.6e-12 | stop a 1.545963314699e+01 dlnM +1.494706e-10
+        rematches (z=1.1872e+10 Bratio -1.979e-12 ddelta +5.16e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.295261088786e-02 Reff +5.295261088787e-02 bp0: R +6.478167687483e-02 Reff +6.478167687483e-02 bp1: R +7.364686034031e-03 Reff +7.364686034037e-03 z_eq: R +6.500531426328e-02 Reff +6.500531426328e-02 z=0.1: R +6.500544023177e-02 Reff +6.500544023177e-02
+    32:1e-10:1e-10: check prod worst 3.217e-08 own 2.47e-08 ratio 1.3 | tight worst 9.250e-10 own 3.11e-10 ratio 2.98 | n=152 | vs p18 rep -1.5e-12 | stop a 1.545963314697e+01 dlnM +1.494706e-10
+        rematches (z=1.1872e+10 Bratio -1.979e-12 ddelta +5.16e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.295261088735e-02 Reff +5.295261088736e-02 bp0: R +6.478167687205e-02 Reff +6.478167687206e-02 bp1: R +7.364686033114e-03 Reff +7.364686033120e-03 z_eq: R +6.500531426050e-02 Reff +6.500531426050e-02 z=0.1: R +6.500544022899e-02 Reff +6.500544022899e-02
+    repair (24:1e-11): stop: dR -6.41e-17 dReff -6.41e-17 M -9.75e-07 Mre -9.75e-07 dlnM -3.09e-05 | bp0: dR +1.12e-04 dReff +1.12e-04 M +1.31e-05 Mre +1.31e-05 dlnM +6.44e-10 | bp1: dR +4.25e-05 dReff +4.25e-05 M +4.56e-06 Mre +4.56e-06 dlnM -1.59e-05 | z_eq: dR +1.12e-04 dReff +1.12e-04 M +1.31e-05 Mre +1.31e-05 dlnM -3.81e-12 | z=0.1: dR +1.12e-04 dReff +1.12e-04 M +1.31e-05 Mre +1.31e-05 dlnM +3.34e-12
+QCD k=7.1046e+05 T n=6: z_j=8.473937e+08 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 3 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.220e-08 own 2.47e-08 ratio 1.3 | tight worst 9.587e-10 own 3.11e-10 ratio 3.09 | n=152 | vs p18 rep -1.6e-12 | stop a 1.545963314795e+01 dlnM +1.494706e-10
+        rematches (z=1.1872e+10 Bratio -1.979e-12 ddelta +5.05e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.059997140054e-02 Reff +6.059997140054e-02 bp0: R +6.478167687468e-02 Reff +6.478167687469e-02 bp1: R +7.364686064613e-03 Reff +7.364686064618e-03 z_eq: R +6.500531426313e-02 Reff +6.500531426314e-02 z=0.1: R +6.500544023162e-02 Reff +6.500544023163e-02
+    32:1e-10:1e-10: check prod worst 3.220e-08 own 2.47e-08 ratio 1.3 | tight worst 9.505e-10 own 3.11e-10 ratio 3.06 | n=152 | vs p18 rep -1.5e-12 | stop a 1.545963314772e+01 dlnM +1.494706e-10
+        rematches (z=1.1872e+10 Bratio -1.979e-12 ddelta +5.11e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.059997140428e-02 Reff +6.059997140428e-02 bp0: R +6.478167687829e-02 Reff +6.478167687830e-02 bp1: R +7.364686064934e-03 Reff +7.364686064939e-03 z_eq: R +6.500531426673e-02 Reff +6.500531426674e-02 z=0.1: R +6.500544023522e-02 Reff +6.500544023523e-02
+    repair (24:1e-11): stop: dR -6.41e-17 dReff -6.41e-17 M -9.75e-07 Mre -9.75e-07 dlnM -3.09e-05 | bp0: dR +1.12e-04 dReff +1.12e-04 M +1.31e-05 Mre +1.31e-05 dlnM +6.44e-10 | bp1: dR +4.25e-05 dReff +4.25e-05 M +4.56e-06 Mre +4.56e-06 dlnM -1.59e-05 | z_eq: dR +1.12e-04 dReff +1.12e-04 M +1.31e-05 Mre +1.31e-05 dlnM -3.81e-12 | z=0.1: dR +1.12e-04 dReff +1.12e-04 M +1.31e-05 Mre +1.31e-05 dlnM +3.34e-12
+QCD k=7.1046e+05 G n=4: z_j=6.590360e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.578e-07 own 2.54e-07 ratio 1.01 | tight worst 2.679e-09 own 2.47e-09 ratio 1.09 | n=163 | vs p18 rep -6.2e-13 | stop a 2.636319555376e+01 dlnM +1.617714e-18
+        rematches (z=1.1872e+10 Bratio -2.007e-12 ddelta -2.75e-14 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.192600412565e-05 Reff +2.192600409812e-05 bp0: R +1.923037631370e-04 Reff +1.923037631095e-04 bp1: R +3.196798930947e-06 Reff +3.196798903413e-06 z_eq: R +1.923271792585e-04 Reff +1.923271792310e-04 z=0.1: R +1.923317300514e-04 Reff +1.923317300239e-04
+    32:1e-10:1e-10: check prod worst 2.578e-07 own 2.54e-07 ratio 1.01 | tight worst 2.684e-09 own 2.47e-09 ratio 1.09 | n=163 | vs p18 rep -4.6e-13 | stop a 2.636319555373e+01 dlnM +1.617084e-18
+        rematches (z=1.1872e+10 Bratio -2.007e-12 ddelta -2.75e-14 1/2dH/H -1.995e-12 da -1.11e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.192600467418e-05 Reff +2.192600464665e-05 bp0: R +1.923037566865e-04 Reff +1.923037566590e-04 bp1: R +3.196799689919e-06 Reff +3.196799662385e-06 z_eq: R +1.923271727724e-04 Reff +1.923271727449e-04 z=0.1: R +1.923317235644e-04 Reff +1.923317235369e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -3.21e-08 | bp0: dR -1.19e-05 dReff -1.19e-05 M +1.90e-07 Mre +1.90e-07 dlnM +1.29e-09 | bp1: dR +1.50e-06 dReff +1.50e-06 M +5.00e-09 Mre +4.99e-09 dlnM -3.73e-08 | z_eq: dR -1.19e-05 dReff -1.19e-05 M +1.90e-07 Mre +1.90e-07 dlnM -5.36e-12 | z=0.1: dR -1.19e-05 dReff -1.19e-05 M +1.90e-07 Mre +1.90e-07 dlnM +6.01e-12
+QCD k=7.1046e+05 G n=5: z_j=2.396313e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.577e-07 own 2.54e-07 ratio 1.01 | tight worst 2.656e-09 own 2.47e-09 ratio 1.08 | n=163 | vs p18 rep -5.7e-13 | stop a 2.636319555250e+01 dlnM +1.513045e-18
+        rematches (z=1.1872e+10 Bratio -2.007e-12 ddelta -2.75e-14 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +8.110305862351e-05 Reff +8.110305859597e-05 bp0: R +1.923037944921e-04 Reff +1.923037944646e-04 bp1: R +3.196853643716e-06 Reff +3.196853616182e-06 z_eq: R +1.923272106137e-04 Reff +1.923272105861e-04 z=0.1: R +1.923317614065e-04 Reff +1.923317613790e-04
+    32:1e-10:1e-10: check prod worst 2.577e-07 own 2.54e-07 ratio 1.01 | tight worst 2.659e-09 own 2.47e-09 ratio 1.08 | n=163 | vs p18 rep -4.6e-13 | stop a 2.636319555259e+01 dlnM +1.523143e-18
+        rematches (z=1.1872e+10 Bratio -2.007e-12 ddelta -2.75e-14 1/2dH/H -1.995e-12 da -1.11e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +8.110305599310e-05 Reff +8.110305596557e-05 bp0: R +1.923037902611e-04 Reff +1.923037902335e-04 bp1: R +3.196848945914e-06 Reff +3.196848918380e-06 z_eq: R +1.923272063470e-04 Reff +1.923272063194e-04 z=0.1: R +1.923317571390e-04 Reff +1.923317571114e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM -3.35e-08 | bp0: dR -1.19e-05 dReff -1.19e-05 M +1.90e-07 Mre +1.90e-07 dlnM +1.29e-09 | bp1: dR +1.50e-06 dReff +1.50e-06 M +4.99e-09 Mre +4.99e-09 dlnM -3.56e-08 | z_eq: dR -1.19e-05 dReff -1.19e-05 M +1.90e-07 Mre +1.90e-07 dlnM -5.36e-12 | z=0.1: dR -1.19e-05 dReff -1.19e-05 M +1.90e-07 Mre +1.90e-07 dlnM +6.01e-12
+QCD k=7.1046e+05 G n=6: z_j=8.473937e+08 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.577e-07 own 2.54e-07 ratio 1.01 | tight worst 2.653e-09 own 2.47e-09 ratio 1.08 | n=163 | vs p18 rep -5.7e-13 | stop a 2.636319555286e+01 dlnM +1.499514e-18
+        rematches (z=1.1872e+10 Bratio -2.007e-12 ddelta -2.75e-14 1/2dH/H -1.995e-12 da -1.11e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.596283567643e-04 Reff +1.596283567367e-04 bp0: R +1.923037951016e-04 Reff +1.923037950740e-04 bp1: R +3.196850969018e-06 Reff +3.196850941485e-06 z_eq: R +1.923272112231e-04 Reff +1.923272111956e-04 z=0.1: R +1.923317620160e-04 Reff +1.923317619884e-04
+    32:1e-10:1e-10: check prod worst 2.577e-07 own 2.54e-07 ratio 1.01 | tight worst 2.657e-09 own 2.47e-09 ratio 1.08 | n=163 | vs p18 rep -5.7e-13 | stop a 2.636319555286e+01 dlnM +1.512829e-18
+        rematches (z=1.1872e+10 Bratio -2.007e-12 ddelta -2.75e-14 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.596283532991e-04 Reff +1.596283532715e-04 bp0: R +1.923037915582e-04 Reff +1.923037915307e-04 bp1: R +3.196846869166e-06 Reff +3.196846841632e-06 z_eq: R +1.923272076441e-04 Reff +1.923272076166e-04 z=0.1: R +1.923317584361e-04 Reff +1.923317584086e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM -3.37e-08 | bp0: dR -1.19e-05 dReff -1.19e-05 M +1.90e-07 Mre +1.90e-07 dlnM +1.29e-09 | bp1: dR +1.50e-06 dReff +1.50e-06 M +5.01e-09 Mre +5.00e-09 dlnM -3.60e-08 | z_eq: dR -1.19e-05 dReff -1.19e-05 M +1.90e-07 Mre +1.90e-07 dlnM -5.36e-12 | z=0.1: dR -1.19e-05 dReff -1.19e-05 M +1.90e-07 Mre +1.90e-07 dlnM +6.01e-12
+QCD k=1.6082e+06 T n=4: z_j=1.187214e+10 moved True | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.316e-08 own 2.84e-08 ratio 0.815 | tight worst 5.833e-10 own 2.33e-09 ratio 0.25 | n=194 | vs p18 rep -2.5e-13 | stop a 1.551054025352e+01 dlnM +6.621904e-11
+        rematches (z=1.1872e+10 Bratio -1.986e-12 ddelta +3.55e-15 1/2dH/H -1.995e-12 da -1.11e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.895419814063e-02 Reff +3.895419814063e-02 bp0: R +6.434089466533e-02 Reff +6.434089466533e-02 bp1: R +3.895419814063e-02 Reff +3.895419814063e-02 z_eq: R +6.443968992945e-02 Reff +6.443968992945e-02 z=0.1: R +6.443974557797e-02 Reff +6.443974557797e-02
+    32:1e-10:1e-10: check prod worst 2.314e-08 own 2.84e-08 ratio 0.815 | tight worst 5.817e-10 own 2.33e-09 ratio 0.25 | n=194 | vs p18 rep -2.2e-13 | stop a 1.551054025368e+01 dlnM +6.621904e-11
+        rematches (z=1.1872e+10 Bratio -1.986e-12 ddelta +3.55e-15 1/2dH/H -1.995e-12 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.895419813023e-02 Reff +3.895419813024e-02 bp0: R +6.434089466603e-02 Reff +6.434089466603e-02 bp1: R +3.895419813023e-02 Reff +3.895419813024e-02 z_eq: R +6.443968993015e-02 Reff +6.443968993015e-02 z=0.1: R +6.443974557867e-02 Reff +6.443974557867e-02
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -8.81e-07 Mre -8.81e-07 dlnM -2.72e-05 | bp0: dR +1.29e-04 dReff +1.29e-04 M +1.23e-05 Mre +1.23e-05 dlnM +6.44e-10 | bp1: dR +1.32e-04 dReff +1.32e-04 M +1.19e-05 Mre +1.19e-05 dlnM -6.14e-07 | z_eq: dR +1.29e-04 dReff +1.29e-04 M +1.23e-05 Mre +1.23e-05 dlnM -3.82e-12 | z=0.1: dR +1.29e-04 dReff +1.29e-04 M +1.23e-05 Mre +1.23e-05 dlnM +3.28e-12
+QCD k=1.6082e+06 T n=5: z_j=5.482818e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 2 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.315e-08 own 2.84e-08 ratio 0.815 | tight worst 5.883e-10 own 2.33e-09 ratio 0.252 | n=194 | vs p18 rep -2.2e-13 | stop a 1.551054025384e+01 dlnM +6.621904e-11
+        rematches (z=1.1872e+10 Bratio -1.986e-12 ddelta +3.55e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.252356838483e-02 Reff +5.252356838483e-02 bp0: R +6.434089465643e-02 Reff +6.434089465643e-02 bp1: R +3.895419812966e-02 Reff +3.895419812967e-02 z_eq: R +6.443968992055e-02 Reff +6.443968992055e-02 z=0.1: R +6.443974556907e-02 Reff +6.443974556907e-02
+    32:1e-10:1e-10: check prod worst 2.314e-08 own 2.84e-08 ratio 0.815 | tight worst 5.864e-10 own 2.33e-09 ratio 0.252 | n=194 | vs p18 rep -2.2e-13 | stop a 1.551054025383e+01 dlnM +6.621904e-11
+        rematches (z=1.1872e+10 Bratio -1.986e-12 ddelta +3.55e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.252356838343e-02 Reff +5.252356838343e-02 bp0: R +6.434089465643e-02 Reff +6.434089465644e-02 bp1: R +3.895419812837e-02 Reff +3.895419812837e-02 z_eq: R +6.443968992055e-02 Reff +6.443968992056e-02 z=0.1: R +6.443974556907e-02 Reff +6.443974556908e-02
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -8.81e-07 Mre -8.81e-07 dlnM -2.72e-05 | bp0: dR +1.29e-04 dReff +1.29e-04 M +1.23e-05 Mre +1.23e-05 dlnM +6.44e-10 | bp1: dR +1.32e-04 dReff +1.32e-04 M +1.19e-05 Mre +1.19e-05 dlnM -6.14e-07 | z_eq: dR +1.29e-04 dReff +1.29e-04 M +1.23e-05 Mre +1.23e-05 dlnM -3.82e-12 | z=0.1: dR +1.29e-04 dReff +1.29e-04 M +1.23e-05 Mre +1.23e-05 dlnM +3.28e-12
+QCD k=1.6082e+06 T n=6: z_j=1.986121e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.317e-08 own 2.84e-08 ratio 0.816 | tight worst 6.008e-10 own 2.33e-09 ratio 0.258 | n=194 | vs p18 rep -2.2e-13 | stop a 1.551054025405e+01 dlnM +6.621904e-11
+        rematches (z=1.1872e+10 Bratio -1.986e-12 ddelta +3.55e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.999933032503e-02 Reff +5.999933032503e-02 bp0: R +6.434089467545e-02 Reff +6.434089467545e-02 bp1: R +3.895419816661e-02 Reff +3.895419816661e-02 z_eq: R +6.443968993957e-02 Reff +6.443968993957e-02 z=0.1: R +6.443974558809e-02 Reff +6.443974558810e-02
+    32:1e-10:1e-10: check prod worst 2.317e-08 own 2.84e-08 ratio 0.816 | tight worst 5.988e-10 own 2.33e-09 ratio 0.257 | n=194 | vs p18 rep -2.2e-13 | stop a 1.551054025399e+01 dlnM +6.621904e-11
+        rematches (z=1.1872e+10 Bratio -1.986e-12 ddelta +3.55e-15 1/2dH/H -1.995e-12 da -1.11e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.999933032526e-02 Reff +5.999933032526e-02 bp0: R +6.434089467681e-02 Reff +6.434089467681e-02 bp1: R +3.895419816554e-02 Reff +3.895419816554e-02 z_eq: R +6.443968994092e-02 Reff +6.443968994093e-02 z=0.1: R +6.443974558945e-02 Reff +6.443974558945e-02
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -8.81e-07 Mre -8.81e-07 dlnM -2.72e-05 | bp0: dR +1.29e-04 dReff +1.29e-04 M +1.23e-05 Mre +1.23e-05 dlnM +6.44e-10 | bp1: dR +1.32e-04 dReff +1.32e-04 M +1.19e-05 Mre +1.19e-05 dlnM -6.13e-07 | z_eq: dR +1.29e-04 dReff +1.29e-04 M +1.23e-05 Mre +1.23e-05 dlnM -3.82e-12 | z=0.1: dR +1.29e-04 dReff +1.29e-04 M +1.23e-05 Mre +1.23e-05 dlnM +3.28e-12
+QCD k=1.6082e+06 G n=4: z_j=1.187214e+10 moved True | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.360e-07 own 2.35e-07 ratio 1 | tight worst 2.395e-09 own 2.21e-09 ratio 1.08 | n=202 | vs p18 rep -1.0e-12 | stop a 2.636761958176e+01 dlnM -2.614197e-20
+        rematches (z=1.1872e+10 Bratio -1.990e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.693876178186e-06 Reff +6.693876171081e-06 bp0: R +9.023492923331e-05 Reff +9.023492922620e-05 bp1: R +6.693876178186e-06 Reff +6.693876171081e-06 z_eq: R +9.024527366586e-05 Reff +9.024527365875e-05 z=0.1: R +9.024728404874e-05 Reff +9.024728404164e-05
+    32:1e-10:1e-10: check prod worst 2.360e-07 own 2.35e-07 ratio 1 | tight worst 2.393e-09 own 2.21e-09 ratio 1.08 | n=202 | vs p18 rep -9.6e-13 | stop a 2.636761958175e+01 dlnM -2.174243e-20
+        rematches (z=1.1872e+10 Bratio -1.990e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.693871083401e-06 Reff +6.693871076296e-06 bp0: R +9.023493387486e-05 Reff +9.023493386776e-05 bp1: R +6.693871083401e-06 Reff +6.693871076296e-06 z_eq: R +9.024527829167e-05 Reff +9.024527828456e-05 z=0.1: R +9.024728867416e-05 Reff +9.024728866706e-05
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM +6.81e-09 | bp0: dR -2.67e-06 dReff -2.67e-06 M +3.96e-08 Mre +3.96e-08 dlnM +1.29e-09 | bp1: dR +3.24e-06 dReff +3.24e-06 M +3.57e-09 Mre +3.57e-09 dlnM -5.65e-09 | z_eq: dR -2.67e-06 dReff -2.67e-06 M +3.96e-08 Mre +3.96e-08 dlnM -5.38e-12 | z=0.1: dR -2.67e-06 dReff -2.67e-06 M +3.96e-08 Mre +3.96e-08 dlnM +5.36e-12
+QCD k=1.6082e+06 G n=5: z_j=5.482818e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.360e-07 own 2.35e-07 ratio 1 | tight worst 2.424e-09 own 2.21e-09 ratio 1.1 | n=202 | vs p18 rep -9.6e-13 | stop a 2.636761958267e+01 dlnM +1.584169e-20
+        rematches (z=1.1872e+10 Bratio -1.989e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.851724980031e-05 Reff +1.851724979320e-05 bp0: R +9.023490740198e-05 Reff +9.023490739487e-05 bp1: R +6.693825771293e-06 Reff +6.693825764188e-06 z_eq: R +9.024525183453e-05 Reff +9.024525182742e-05 z=0.1: R +9.024726221741e-05 Reff +9.024726221031e-05
+    32:1e-10:1e-10: check prod worst 2.360e-07 own 2.35e-07 ratio 1 | tight worst 2.421e-09 own 2.21e-09 ratio 1.1 | n=202 | vs p18 rep -9.6e-13 | stop a 2.636761958264e+01 dlnM +1.361530e-20
+        rematches (z=1.1872e+10 Bratio -1.990e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.851725106797e-05 Reff +1.851725106087e-05 bp0: R +9.023490936305e-05 Reff +9.023490935595e-05 bp1: R +6.693828497639e-06 Reff +6.693828490534e-06 z_eq: R +9.024525377986e-05 Reff +9.024525377275e-05 z=0.1: R +9.024726416235e-05 Reff +9.024726415525e-05
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -1.11e-16 Mre -1.11e-16 dlnM +8.11e-09 | bp0: dR -2.67e-06 dReff -2.67e-06 M +3.96e-08 Mre +3.96e-08 dlnM +1.29e-09 | bp1: dR +3.24e-06 dReff +3.24e-06 M +3.60e-09 Mre +3.60e-09 dlnM -9.19e-09 | z_eq: dR -2.67e-06 dReff -2.67e-06 M +3.96e-08 Mre +3.96e-08 dlnM -5.38e-12 | z=0.1: dR -2.67e-06 dReff -2.67e-06 M +3.96e-08 Mre +3.96e-08 dlnM +5.36e-12
+QCD k=1.6082e+06 G n=6: z_j=1.986121e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.360e-07 own 2.35e-07 ratio 1 | tight worst 2.420e-09 own 2.21e-09 ratio 1.1 | n=202 | vs p18 rep -9.6e-13 | stop a 2.636761958231e+01 dlnM +1.196495e-20
+        rematches (z=1.1872e+10 Bratio -1.989e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.751178488711e-05 Reff +4.751178488001e-05 bp0: R +9.023490856297e-05 Reff +9.023490855587e-05 bp1: R +6.693830756274e-06 Reff +6.693830749169e-06 z_eq: R +9.024525299552e-05 Reff +9.024525298842e-05 z=0.1: R +9.024726337841e-05 Reff +9.024726337130e-05
+    32:1e-10:1e-10: check prod worst 2.360e-07 own 2.35e-07 ratio 1 | tight worst 2.418e-09 own 2.21e-09 ratio 1.09 | n=202 | vs p18 rep -9.1e-13 | stop a 2.636761958241e+01 dlnM +9.041427e-21
+        rematches (z=1.1872e+10 Bratio -1.990e-12 ddelta -7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.751178660080e-05 Reff +4.751178659370e-05 bp0: R +9.023491104415e-05 Reff +9.023491103704e-05 bp1: R +6.693834148161e-06 Reff +6.693834141056e-06 z_eq: R +9.024525546095e-05 Reff +9.024525545385e-05 z=0.1: R +9.024726584345e-05 Reff +9.024726583634e-05
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +0.00e+00 Mre +0.00e+00 dlnM +7.99e-09 | bp0: dR -2.67e-06 dReff -2.67e-06 M +3.96e-08 Mre +3.96e-08 dlnM +1.29e-09 | bp1: dR +3.24e-06 dReff +3.24e-06 M +3.59e-09 Mre +3.59e-09 dlnM -8.82e-09 | z_eq: dR -2.67e-06 dReff -2.67e-06 M +3.96e-08 Mre +3.96e-08 dlnM -5.38e-12 | z=0.1: dR -2.67e-06 dReff -2.67e-06 M +3.96e-08 Mre +3.96e-08 dlnM +5.36e-12
+QCD k=3.6405e+06 T n=4: z_j=1.187214e+10 moved True | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.476e-08 own 2.90e-08 ratio 0.854 | tight worst 4.353e-10 own 7.51e-10 ratio 0.58 | n=218 | vs p18 rep -8.9e-13 | stop a 1.550156677814e+01 dlnM +2.929421e-11
+        rematches (z=1.1872e+10 Bratio -1.992e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.291130869097e-02 Reff +5.291130869097e-02 bp0: R +6.412816091024e-02 Reff +6.412816091024e-02 bp1: R +5.291130869097e-02 Reff +5.291130869097e-02 z_eq: R +6.417180524081e-02 Reff +6.417180524081e-02 z=0.1: R +6.417182982440e-02 Reff +6.417182982440e-02
+    32:1e-10:1e-10: check prod worst 2.476e-08 own 2.90e-08 ratio 0.854 | tight worst 4.300e-10 own 7.51e-10 ratio 0.573 | n=218 | vs p18 rep -8.9e-13 | stop a 1.550156677807e+01 dlnM +2.929421e-11
+        rematches (z=1.1872e+10 Bratio -1.992e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.291130868947e-02 Reff +5.291130868947e-02 bp0: R +6.412816091438e-02 Reff +6.412816091438e-02 bp1: R +5.291130868947e-02 Reff +5.291130868947e-02 z_eq: R +6.417180524494e-02 Reff +6.417180524494e-02 z=0.1: R +6.417182982853e-02 Reff +6.417182982853e-02
+    repair (24:1e-11): stop: dR +1.44e-17 dReff +1.44e-17 M -2.52e-06 Mre -2.52e-06 dlnM -8.75e-05 | bp0: dR +2.25e-04 dReff +2.25e-04 M +3.03e-05 Mre +3.03e-05 dlnM +6.44e-10 | bp1: dR +2.29e-04 dReff +2.29e-04 M +3.03e-05 Mre +3.03e-05 dlnM -2.44e-08 | z_eq: dR +2.25e-04 dReff +2.25e-04 M +3.03e-05 Mre +3.03e-05 dlnM -3.81e-12 | z=0.1: dR +2.25e-04 dReff +2.25e-04 M +3.03e-05 Mre +3.03e-05 dlnM +3.27e-12
+QCD k=3.6405e+06 T n=5: z_j=1.187214e+10 moved True | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.476e-08 own 2.90e-08 ratio 0.854 | tight worst 4.353e-10 own 7.51e-10 ratio 0.58 | n=218 | vs p18 rep -8.9e-13 | stop a 1.550156677814e+01 dlnM +2.929421e-11
+        rematches (z=1.1872e+10 Bratio -1.992e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.291130869097e-02 Reff +5.291130869097e-02 bp0: R +6.412816091024e-02 Reff +6.412816091024e-02 bp1: R +5.291130869097e-02 Reff +5.291130869097e-02 z_eq: R +6.417180524081e-02 Reff +6.417180524081e-02 z=0.1: R +6.417182982440e-02 Reff +6.417182982440e-02
+    32:1e-10:1e-10: check prod worst 2.476e-08 own 2.90e-08 ratio 0.854 | tight worst 4.300e-10 own 7.51e-10 ratio 0.573 | n=218 | vs p18 rep -8.9e-13 | stop a 1.550156677807e+01 dlnM +2.929421e-11
+        rematches (z=1.1872e+10 Bratio -1.992e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.291130868947e-02 Reff +5.291130868947e-02 bp0: R +6.412816091438e-02 Reff +6.412816091438e-02 bp1: R +5.291130868947e-02 Reff +5.291130868947e-02 z_eq: R +6.417180524494e-02 Reff +6.417180524494e-02 z=0.1: R +6.417182982853e-02 Reff +6.417182982853e-02
+    repair (24:1e-11): stop: dR +1.44e-17 dReff +1.44e-17 M -2.52e-06 Mre -2.52e-06 dlnM -8.75e-05 | bp0: dR +2.25e-04 dReff +2.25e-04 M +3.03e-05 Mre +3.03e-05 dlnM +6.44e-10 | bp1: dR +2.29e-04 dReff +2.29e-04 M +3.03e-05 Mre +3.03e-05 dlnM -2.44e-08 | z_eq: dR +2.25e-04 dReff +2.25e-04 M +3.03e-05 Mre +3.03e-05 dlnM -3.81e-12 | z=0.1: dR +2.25e-04 dReff +2.25e-04 M +3.03e-05 Mre +3.03e-05 dlnM +3.27e-12
+QCD k=3.6405e+06 T n=6: z_j=4.559715e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.476e-08 own 2.90e-08 ratio 0.854 | tight worst 4.301e-10 own 7.51e-10 ratio 0.573 | n=218 | vs p18 rep -8.9e-13 | stop a 1.550156677823e+01 dlnM +2.929421e-11
+        rematches (z=1.1872e+10 Bratio -1.992e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.977585997295e-02 Reff +5.977585997295e-02 bp0: R +6.412816090509e-02 Reff +6.412816090509e-02 bp1: R +5.291130868104e-02 Reff +5.291130868104e-02 z_eq: R +6.417180523565e-02 Reff +6.417180523565e-02 z=0.1: R +6.417182981924e-02 Reff +6.417182981924e-02
+    32:1e-10:1e-10: check prod worst 2.476e-08 own 2.90e-08 ratio 0.854 | tight worst 4.298e-10 own 7.51e-10 ratio 0.572 | n=218 | vs p18 rep -8.9e-13 | stop a 1.550156677827e+01 dlnM +2.929421e-11
+        rematches (z=1.1872e+10 Bratio -1.992e-12 ddelta +0.00e+00 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.977585997165e-02 Reff +5.977585997165e-02 bp0: R +6.412816090487e-02 Reff +6.412816090487e-02 bp1: R +5.291130868115e-02 Reff +5.291130868115e-02 z_eq: R +6.417180523543e-02 Reff +6.417180523543e-02 z=0.1: R +6.417182981902e-02 Reff +6.417182981902e-02
+    repair (24:1e-11): stop: dR +1.44e-17 dReff +1.44e-17 M -2.52e-06 Mre -2.52e-06 dlnM -8.75e-05 | bp0: dR +2.25e-04 dReff +2.25e-04 M +3.03e-05 Mre +3.03e-05 dlnM +6.44e-10 | bp1: dR +2.29e-04 dReff +2.29e-04 M +3.03e-05 Mre +3.03e-05 dlnM -2.46e-08 | z_eq: dR +2.25e-04 dReff +2.25e-04 M +3.03e-05 Mre +3.03e-05 dlnM -3.81e-12 | z=0.1: dR +2.25e-04 dReff +2.25e-04 M +3.03e-05 Mre +3.03e-05 dlnM +3.27e-12
+QCD k=3.6405e+06 G n=4: z_j=3.384529e+10 moved False | K's band — (treatment —) | K_c's window 1 point(s), kink 1 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.421e-07 own 2.39e-07 ratio 1.01 | tight worst 2.354e-09 own 2.28e-09 ratio 1.03 | n=228 | vs p18 rep -5.9e-12 | stop a 2.634932374484e+01 dlnM +5.569508e-17
+        rematches (z=1.1872e+10 Bratio -8.171e-13 ddelta +6.35e-12 1/2dH/H -1.995e-12 da -2.22e-13)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.737337032261e-06 Reff +3.737337032261e-06 bp0: R +4.375837890584e-05 Reff +4.375838525099e-05 bp1: R +6.852816959945e-06 Reff +6.852823305092e-06 z_eq: R +4.376294871834e-05 Reff +4.376295506349e-05 z=0.1: R +4.376383683596e-05 Reff +4.376384318111e-05
+    32:1e-10:1e-10: check prod worst 2.421e-07 own 2.39e-07 ratio 1.01 | tight worst 2.355e-09 own 2.28e-09 ratio 1.03 | n=228 | vs p18 rep -5.9e-12 | stop a 2.634932374483e+01 dlnM +5.569539e-17
+        rematches (z=1.1872e+10 Bratio -6.343e-13 ddelta +6.40e-12 1/2dH/H -1.995e-12 da +1.27e-13)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.737336828655e-06 Reff +3.737336828655e-06 bp0: R +4.375837740182e-05 Reff +4.375838380381e-05 bp1: R +6.852812294805e-06 Reff +6.852818696795e-06 z_eq: R +4.376294720736e-05 Reff +4.376295360935e-05 z=0.1: R +4.376383532481e-05 Reff +4.376384172680e-05
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -4.85e-14 Mre -4.85e-14 dlnM +1.30e-05 | bp0: dR -1.30e-05 dReff -1.30e-05 M -1.75e-06 Mre -1.75e-06 dlnM +1.29e-09 | bp1: dR -1.04e-05 dReff -1.04e-05 M -1.76e-06 Mre -1.76e-06 dlnM -2.06e-10 | z_eq: dR -1.30e-05 dReff -1.30e-05 M -1.75e-06 Mre -1.75e-06 dlnM -5.36e-12 | z=0.1: dR -1.30e-05 dReff -1.30e-05 M -1.75e-06 Mre -1.75e-06 dlnM +5.35e-12
+QCD k=3.6405e+06 G n=5: z_j=1.187214e+10 moved True | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.421e-07 own 2.39e-07 ratio 1.01 | tight worst 2.350e-09 own 2.28e-09 ratio 1.03 | n=228 | vs p18 rep -1.0e-12 | stop a 2.634932374402e+01 dlnM +5.570654e-17
+        rematches (z=1.1872e+10 Bratio -1.997e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.852799925552e-06 Reff +6.852799932658e-06 bp0: R +4.375836187145e-05 Reff +4.375836187856e-05 bp1: R +6.852799925552e-06 Reff +6.852799932658e-06 z_eq: R +4.376293168395e-05 Reff +4.376293169105e-05 z=0.1: R +4.376381980157e-05 Reff +4.376381980867e-05
+    32:1e-10:1e-10: check prod worst 2.421e-07 own 2.39e-07 ratio 1.01 | tight worst 2.348e-09 own 2.28e-09 ratio 1.03 | n=228 | vs p18 rep -9.5e-13 | stop a 2.634932374404e+01 dlnM +5.570652e-17
+        rematches (z=1.1872e+10 Bratio -1.996e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.852799979140e-06 Reff +6.852799986246e-06 bp0: R +4.375836508616e-05 Reff +4.375836509326e-05 bp1: R +6.852799979140e-06 Reff +6.852799986246e-06 z_eq: R +4.376293489170e-05 Reff +4.376293489880e-05 z=0.1: R +4.376382300915e-05 Reff +4.376382301625e-05
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -4.83e-14 Mre -4.83e-14 dlnM +1.30e-05 | bp0: dR -1.30e-05 dReff -1.30e-05 M -1.75e-06 Mre -1.75e-06 dlnM +1.29e-09 | bp1: dR -1.04e-05 dReff -1.04e-05 M -1.76e-06 Mre -1.76e-06 dlnM -2.06e-10 | z_eq: dR -1.30e-05 dReff -1.30e-05 M -1.75e-06 Mre -1.75e-06 dlnM -5.36e-12 | z=0.1: dR -1.30e-05 dReff -1.30e-05 M -1.75e-06 Mre -1.75e-06 dlnM +5.35e-12
+QCD k=3.6405e+06 G n=6: z_j=4.559715e+09 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.421e-07 own 2.39e-07 ratio 1.01 | tight worst 2.347e-09 own 2.28e-09 ratio 1.03 | n=228 | vs p18 rep -9.7e-13 | stop a 2.634932374390e+01 dlnM +5.570440e-17
+        rematches (z=1.1872e+10 Bratio -1.996e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.388320701655e-05 Reff +1.388320702365e-05 bp0: R +4.375836604452e-05 Reff +4.375836605162e-05 bp1: R +6.852802865114e-06 Reff +6.852802872219e-06 z_eq: R +4.376293585701e-05 Reff +4.376293586412e-05 z=0.1: R +4.376382397463e-05 Reff +4.376382398174e-05
+    32:1e-10:1e-10: check prod worst 2.421e-07 own 2.39e-07 ratio 1.01 | tight worst 2.348e-09 own 2.28e-09 ratio 1.03 | n=228 | vs p18 rep -1.0e-12 | stop a 2.634932374399e+01 dlnM +5.570545e-17
+        rematches (z=1.1872e+10 Bratio -1.996e-12 ddelta +7.11e-15 1/2dH/H -1.995e-12 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.388320562163e-05 Reff +1.388320562874e-05 bp0: R +4.375836540046e-05 Reff +4.375836540756e-05 bp1: R +6.852801360002e-06 Reff +6.852801367107e-06 z_eq: R +4.376293520600e-05 Reff +4.376293521311e-05 z=0.1: R +4.376382332345e-05 Reff +4.376382333056e-05
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M -4.82e-14 Mre -4.82e-14 dlnM +1.30e-05 | bp0: dR -1.30e-05 dReff -1.30e-05 M -1.75e-06 Mre -1.75e-06 dlnM +1.29e-09 | bp1: dR -1.04e-05 dReff -1.04e-05 M -1.76e-06 Mre -1.76e-06 dlnM -1.75e-10 | z_eq: dR -1.30e-05 dReff -1.30e-05 M -1.75e-06 Mre -1.75e-06 dlnM -5.36e-12 | z=0.1: dR -1.30e-05 dReff -1.30e-05 M -1.75e-06 Mre -1.75e-06 dlnM +5.35e-12
+QCD k=8.2407e+06 T n=4: z_j=7.664456e+10 moved False | K's band — (treatment —) | K_c's window 1 point(s), kink 1 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.567e-08 own 2.87e-08 ratio 0.895 | tight worst 5.626e-10 own 6.63e-10 ratio 0.848 | n=216 | vs p18 rep -4.5e-08 | stop a 1.519038073344e+01 dlnM +1.287370e-11
+        rematches (z=1.1872e+10 Bratio +4.253e-08 ddelta +3.35e-08 1/2dH/H -1.995e-12 da -7.24e-10)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.259784892651e-02 Reff +3.259784892651e-02 bp0: R +6.429247503111e-02 Reff +6.429250855294e-02 bp1: R +5.933709488768e-02 Reff +5.933712840951e-02 z_eq: R +6.431175558675e-02 Reff +6.431178910858e-02 z=0.1: R +6.431176644693e-02 Reff +6.431179996876e-02
+    32:1e-10:1e-10: check prod worst 2.568e-08 own 2.87e-08 ratio 0.895 | tight worst 5.751e-10 own 6.63e-10 ratio 0.867 | n=216 | vs p18 rep -4.5e-08 | stop a 1.519038073365e+01 dlnM +1.287370e-11
+        rematches (z=1.1872e+10 Bratio +4.253e-08 ddelta +3.35e-08 1/2dH/H -1.995e-12 da -7.23e-10)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.259784892503e-02 Reff +3.259784892503e-02 bp0: R +6.429247502464e-02 Reff +6.429250854633e-02 bp1: R +5.933709487907e-02 Reff +5.933712840076e-02 z_eq: R +6.431175558027e-02 Reff +6.431178910196e-02 z=0.1: R +6.431176644045e-02 Reff +6.431179996214e-02
+    repair (24:1e-11): stop: dR -1.28e-17 dReff -1.28e-17 M +1.98e-06 Mre +1.98e-06 dlnM +9.04e-05 | bp0: dR +4.81e-04 dReff +4.81e-04 M -1.08e-05 Mre -1.08e-05 dlnM +6.44e-10 | bp1: dR +4.83e-04 dReff +4.83e-04 M -1.08e-05 Mre -1.08e-05 dlnM -7.26e-10 | z_eq: dR +4.81e-04 dReff +4.81e-04 M -1.08e-05 Mre -1.08e-05 dlnM -3.81e-12 | z=0.1: dR +4.81e-04 dReff +4.81e-04 M -1.08e-05 Mre -1.08e-05 dlnM +3.29e-12
+QCD k=8.2407e+06 T n=5: z_j=2.818346e+10 moved False | K's band — (treatment —) | K_c's window 1 point(s), kink 1 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.570e-08 own 2.87e-08 ratio 0.896 | tight worst 5.971e-10 own 6.63e-10 ratio 0.9 | n=216 | vs p18 rep -4.5e-08 | stop a 1.519038073443e+01 dlnM +1.287370e-11
+        rematches (z=1.1872e+10 Bratio +4.253e-08 ddelta +3.35e-08 1/2dH/H -1.995e-12 da -7.24e-10)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.258336664443e-02 Reff +5.258336664443e-02 bp0: R +6.429247503004e-02 Reff +6.429250855176e-02 bp1: R +5.933709488660e-02 Reff +5.933712840832e-02 z_eq: R +6.431175558567e-02 Reff +6.431178910739e-02 z=0.1: R +6.431176644585e-02 Reff +6.431179996757e-02
+    32:1e-10:1e-10: check prod worst 2.570e-08 own 2.87e-08 ratio 0.896 | tight worst 5.949e-10 own 6.63e-10 ratio 0.897 | n=216 | vs p18 rep -4.5e-08 | stop a 1.519038073440e+01 dlnM +1.287370e-11
+        rematches (z=1.1872e+10 Bratio +4.253e-08 ddelta +3.35e-08 1/2dH/H -1.995e-12 da -7.23e-10)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.258336664487e-02 Reff +5.258336664487e-02 bp0: R +6.429247503465e-02 Reff +6.429250855633e-02 bp1: R +5.933709488908e-02 Reff +5.933712841077e-02 z_eq: R +6.431175559028e-02 Reff +6.431178911197e-02 z=0.1: R +6.431176645046e-02 Reff +6.431179997215e-02
+    repair (24:1e-11): stop: dR -1.28e-17 dReff -1.28e-17 M +1.98e-06 Mre +1.98e-06 dlnM +9.04e-05 | bp0: dR +4.81e-04 dReff +4.81e-04 M -1.08e-05 Mre -1.08e-05 dlnM +6.44e-10 | bp1: dR +4.83e-04 dReff +4.83e-04 M -1.08e-05 Mre -1.08e-05 dlnM -7.26e-10 | z_eq: dR +4.81e-04 dReff +4.81e-04 M -1.08e-05 Mre -1.08e-05 dlnM -3.81e-12 | z=0.1: dR +4.81e-04 dReff +4.81e-04 M -1.08e-05 Mre -1.08e-05 dlnM +3.29e-12
+QCD k=8.2407e+06 T n=6: z_j=1.035940e+10 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.570e-08 own 2.87e-08 ratio 0.896 | tight worst 5.931e-10 own 6.63e-10 ratio 0.894 | n=216 | vs p18 rep -1.7e-12 | stop a 1.519038206272e+01 dlnM +1.287370e-11
+        rematches (z=1.1872e+10 Bratio -1.993e-12 ddelta +1.42e-14 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.996387337152e-02 Reff +5.996387337154e-02 bp0: R +6.429251760487e-02 Reff +6.429251760489e-02 bp1: R +5.933713745894e-02 Reff +5.933713745896e-02 z_eq: R +6.431179816051e-02 Reff +6.431179816052e-02 z=0.1: R +6.431180902069e-02 Reff +6.431180902070e-02
+    32:1e-10:1e-10: check prod worst 2.570e-08 own 2.87e-08 ratio 0.896 | tight worst 5.912e-10 own 6.63e-10 ratio 0.891 | n=216 | vs p18 rep -1.7e-12 | stop a 1.519038206266e+01 dlnM +1.287370e-11
+        rematches (z=1.1872e+10 Bratio -1.993e-12 ddelta +1.42e-14 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.996387337184e-02 Reff +5.996387337185e-02 bp0: R +6.429251760342e-02 Reff +6.429251760343e-02 bp1: R +5.933713745936e-02 Reff +5.933713745938e-02 z_eq: R +6.431179815905e-02 Reff +6.431179815906e-02 z=0.1: R +6.431180901923e-02 Reff +6.431180901925e-02
+    repair (24:1e-11): stop: dR -1.28e-17 dReff -1.28e-17 M +1.98e-06 Mre +1.98e-06 dlnM +9.05e-05 | bp0: dR +4.81e-04 dReff +4.81e-04 M -1.08e-05 Mre -1.08e-05 dlnM +6.44e-10 | bp1: dR +4.83e-04 dReff +4.83e-04 M -1.08e-05 Mre -1.08e-05 dlnM -9.19e-10 | z_eq: dR +4.81e-04 dReff +4.81e-04 M -1.08e-05 Mre -1.08e-05 dlnM -3.81e-12 | z=0.1: dR +4.81e-04 dReff +4.81e-04 M -1.08e-05 Mre -1.08e-05 dlnM +3.29e-12
+QCD k=8.2407e+06 G n=4: z_j=7.664456e+10 moved False | K's band — (treatment —) | K_c's window 1 point(s), kink 1 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.419e-07 own 2.39e-07 ratio 1.01 | tight worst 2.396e-09 own 1.92e-09 ratio 1.25 | n=224 | vs p18 rep -1.8e-12 | stop a 2.615622671410e+01 dlnM +2.237257e-16
+        rematches (z=1.1872e+10 Bratio -5.154e-13 ddelta +1.73e-12 1/2dH/H -1.995e-12 da +1.35e-12)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.504164404603e-04 Reff +1.504164404603e-04 bp0: R +1.711615018297e-04 Reff +1.711615035634e-04 bp1: R +1.548578997409e-04 Reff +1.548579014746e-04 z_eq: R +1.711635206148e-04 Reff +1.711635223485e-04 z=0.1: R +1.711639129544e-04 Reff +1.711639146882e-04
+    32:1e-10:1e-10: check prod worst 2.419e-07 own 2.39e-07 ratio 1.01 | tight worst 2.399e-09 own 1.92e-09 ratio 1.25 | n=224 | vs p18 rep -1.8e-12 | stop a 2.615622671407e+01 dlnM +2.237263e-16
+        rematches (z=1.1872e+10 Bratio -5.091e-13 ddelta +1.73e-12 1/2dH/H -1.995e-12 da +1.39e-12)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.504164402988e-04 Reff +1.504164402988e-04 bp0: R +1.711614951184e-04 Reff +1.711614968522e-04 bp1: R +1.548578916296e-04 Reff +1.548578933633e-04 z_eq: R +1.711635139005e-04 Reff +1.711635156342e-04 z=0.1: R +1.711639062400e-04 Reff +1.711639079738e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +8.76e-13 Mre +8.76e-13 dlnM +2.61e-05 | bp0: dR -2.74e-04 dReff -2.74e-04 M -1.31e-05 Mre -1.31e-05 dlnM +1.29e-09 | bp1: dR -2.73e-04 dReff -2.73e-04 M -1.31e-05 Mre -1.31e-05 dlnM +7.73e-10 | z_eq: dR -2.74e-04 dReff -2.74e-04 M -1.31e-05 Mre -1.31e-05 dlnM -5.36e-12 | z=0.1: dR -2.74e-04 dReff -2.74e-04 M -1.31e-05 Mre -1.31e-05 dlnM +5.25e-12
+QCD k=8.2407e+06 G n=5: z_j=2.818346e+10 moved False | K's band — (treatment —) | K_c's window 1 point(s), kink 1 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.419e-07 own 2.39e-07 ratio 1.01 | tight worst 2.409e-09 own 1.92e-09 ratio 1.26 | n=224 | vs p18 rep -1.8e-12 | stop a 2.615622671433e+01 dlnM +2.237199e-16
+        rematches (z=1.1872e+10 Bratio -5.196e-13 ddelta +1.68e-12 1/2dH/H -1.995e-12 da +1.38e-12)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.536323211245e-04 Reff +1.536323211245e-04 bp0: R +1.711615175825e-04 Reff +1.711615192594e-04 bp1: R +1.548579154936e-04 Reff +1.548579171705e-04 z_eq: R +1.711635363676e-04 Reff +1.711635380445e-04 z=0.1: R +1.711639287072e-04 Reff +1.711639303841e-04
+    32:1e-10:1e-10: check prod worst 2.419e-07 own 2.39e-07 ratio 1.01 | tight worst 2.409e-09 own 1.92e-09 ratio 1.26 | n=224 | vs p18 rep -1.7e-12 | stop a 2.615622671439e+01 dlnM +2.237201e-16
+        rematches (z=1.1872e+10 Bratio -5.110e-13 ddelta +1.73e-12 1/2dH/H -1.995e-12 da +1.38e-12)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.536323204451e-04 Reff +1.536323204451e-04 bp0: R +1.711615195198e-04 Reff +1.711615212535e-04 bp1: R +1.548579160309e-04 Reff +1.548579177646e-04 z_eq: R +1.711635383018e-04 Reff +1.711635400356e-04 z=0.1: R +1.711639306414e-04 Reff +1.711639323751e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +8.75e-13 Mre +8.75e-13 dlnM +2.61e-05 | bp0: dR -2.74e-04 dReff -2.74e-04 M -1.31e-05 Mre -1.31e-05 dlnM +1.29e-09 | bp1: dR -2.73e-04 dReff -2.73e-04 M -1.31e-05 Mre -1.31e-05 dlnM +7.73e-10 | z_eq: dR -2.74e-04 dReff -2.74e-04 M -1.31e-05 Mre -1.31e-05 dlnM -5.36e-12 | z=0.1: dR -2.74e-04 dReff -2.74e-04 M -1.31e-05 Mre -1.31e-05 dlnM +5.25e-12
+QCD k=8.2407e+06 G n=6: z_j=1.035940e+10 moved False | K's band [z=1.1872e+10 kink] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.419e-07 own 2.39e-07 ratio 1.01 | tight worst 2.407e-09 own 1.92e-09 ratio 1.25 | n=224 | vs p18 rep -8.4e-13 | stop a 2.615622671430e+01 dlnM +2.237193e-16
+        rematches (z=1.1872e+10 Bratio -1.996e-12 ddelta +2.84e-14 1/2dH/H -1.995e-12 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.551604741467e-04 Reff +1.551604741751e-04 bp0: R +1.711615227177e-04 Reff +1.711615227462e-04 bp1: R +1.548579185276e-04 Reff +1.548579185560e-04 z_eq: R +1.711635415028e-04 Reff +1.711635415313e-04 z=0.1: R +1.711639338425e-04 Reff +1.711639338709e-04
+    32:1e-10:1e-10: check prod worst 2.419e-07 own 2.39e-07 ratio 1.01 | tight worst 2.408e-09 own 1.92e-09 ratio 1.26 | n=224 | vs p18 rep -8.2e-13 | stop a 2.615622671439e+01 dlnM +2.237199e-16
+        rematches (z=1.1872e+10 Bratio -1.996e-12 ddelta +2.84e-14 1/2dH/H -1.995e-12 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.551604725474e-04 Reff +1.551604725758e-04 bp0: R +1.711615199679e-04 Reff +1.711615199963e-04 bp1: R +1.548579169300e-04 Reff +1.548579169584e-04 z_eq: R +1.711635387499e-04 Reff +1.711635387784e-04 z=0.1: R +1.711639310895e-04 Reff +1.711639311179e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +8.76e-13 Mre +8.76e-13 dlnM +2.61e-05 | bp0: dR -2.74e-04 dReff -2.74e-04 M -1.31e-05 Mre -1.31e-05 dlnM +1.29e-09 | bp1: dR -2.73e-04 dReff -2.73e-04 M -1.31e-05 Mre -1.31e-05 dlnM -2.86e-11 | z_eq: dR -2.74e-04 dReff -2.74e-04 M -1.31e-05 Mre -1.31e-05 dlnM -5.36e-12 | z=0.1: dR -2.74e-04 dReff -2.74e-04 M -1.31e-05 Mre -1.31e-05 dlnM +5.25e-12
+QCD k=1.8654e+07 T n=4: z_j=1.756664e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.412e-08 own 3.26e-08 ratio 1.05 | tight worst 6.688e-10 own 9.08e-10 ratio 0.737 | n=199 | vs p18 rep -1.8e-14 | stop a 1.486463647079e+01 dlnM +5.350725e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.517146156386e-02 Reff +3.517146156386e-02 bp0: R +6.738867238502e-02 Reff +6.738867238502e-02 bp1: R +6.519954280209e-02 Reff +6.519954280209e-02 bp2: R -8.265097318346e-02 Reff -8.265097318346e-02 z_eq: R +6.739718986760e-02 Reff +6.739718986760e-02 z=0.1: R +6.739719466525e-02 Reff +6.739719466525e-02
+    32:1e-10:1e-10: check prod worst 3.412e-08 own 3.26e-08 ratio 1.05 | tight worst 6.690e-10 own 9.08e-10 ratio 0.737 | n=199 | vs p18 rep +1.5e-14 | stop a 1.486463647079e+01 dlnM +5.350725e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.517146156336e-02 Reff +3.517146156336e-02 bp0: R +6.738867237901e-02 Reff +6.738867237901e-02 bp1: R +6.519954279513e-02 Reff +6.519954279513e-02 bp2: R -8.265097318743e-02 Reff -8.265097318743e-02 z_eq: R +6.739718986159e-02 Reff +6.739718986159e-02 z=0.1: R +6.739719465924e-02 Reff +6.739719465924e-02
+    repair (24:1e-11): stop: dR +8.67e-17 dReff +8.67e-17 M -5.98e-07 Mre -5.98e-07 dlnM -7.93e-05 | bp0: dR -7.30e-04 dReff -7.30e-04 M -2.27e-05 Mre -2.27e-05 dlnM +6.44e-10 | bp1: dR -7.29e-04 dReff -7.29e-04 M -2.27e-05 Mre -2.27e-05 dlnM +4.01e-10 | bp2: dR -6.19e-03 dReff -6.19e-03 M -2.63e-03 Mre -2.63e-03 dlnM -9.43e-03 | z_eq: dR -7.30e-04 dReff -7.30e-04 M -2.27e-05 Mre -2.27e-05 dlnM -3.81e-12 | z=0.1: dR -7.30e-04 dReff -7.30e-04 M -2.27e-05 Mre -2.27e-05 dlnM +3.24e-12
+QCD k=1.8654e+07 T n=5: z_j=6.380938e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.415e-08 own 3.26e-08 ratio 1.05 | tight worst 7.035e-10 own 9.08e-10 ratio 0.775 | n=199 | vs p18 rep -1.9e-14 | stop a 1.486463647216e+01 dlnM +5.350725e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.571024318497e-02 Reff +5.571024318497e-02 bp0: R +6.738867232340e-02 Reff +6.738867232340e-02 bp1: R +6.519954274047e-02 Reff +6.519954274047e-02 bp2: R -8.265097328802e-02 Reff -8.265097328802e-02 z_eq: R +6.739718980598e-02 Reff +6.739718980598e-02 z=0.1: R +6.739719460364e-02 Reff +6.739719460364e-02
+    32:1e-10:1e-10: check prod worst 3.415e-08 own 3.26e-08 ratio 1.05 | tight worst 7.017e-10 own 9.08e-10 ratio 0.773 | n=199 | vs p18 rep -1.5e-15 | stop a 1.486463647216e+01 dlnM +5.350725e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.571024318496e-02 Reff +5.571024318496e-02 bp0: R +6.738867232777e-02 Reff +6.738867232777e-02 bp1: R +6.519954274389e-02 Reff +6.519954274389e-02 bp2: R -8.265097328755e-02 Reff -8.265097328755e-02 z_eq: R +6.739718981036e-02 Reff +6.739718981036e-02 z=0.1: R +6.739719460801e-02 Reff +6.739719460801e-02
+    repair (24:1e-11): stop: dR +8.67e-17 dReff +8.67e-17 M -5.98e-07 Mre -5.98e-07 dlnM -7.93e-05 | bp0: dR -7.30e-04 dReff -7.30e-04 M -2.27e-05 Mre -2.27e-05 dlnM +6.44e-10 | bp1: dR -7.29e-04 dReff -7.29e-04 M -2.27e-05 Mre -2.27e-05 dlnM +4.01e-10 | bp2: dR -6.19e-03 dReff -6.19e-03 M -2.63e-03 Mre -2.63e-03 dlnM -9.43e-03 | z_eq: dR -7.30e-04 dReff -7.30e-04 M -2.27e-05 Mre -2.27e-05 dlnM -3.81e-12 | z=0.1: dR -7.30e-04 dReff -7.30e-04 M -2.27e-05 Mre -2.27e-05 dlnM +3.24e-12
+QCD k=1.8654e+07 T n=6: z_j=2.346834e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.414e-08 own 3.26e-08 ratio 1.05 | tight worst 7.031e-10 own 9.08e-10 ratio 0.774 | n=199 | vs p18 rep +1.5e-14 | stop a 1.486463647231e+01 dlnM +5.350725e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.307820642686e-02 Reff +6.307820642686e-02 bp0: R +6.738867230517e-02 Reff +6.738867230517e-02 bp1: R +6.519954272225e-02 Reff +6.519954272225e-02 bp2: R -8.265097331324e-02 Reff -8.265097331324e-02 z_eq: R +6.739718978776e-02 Reff +6.739718978776e-02 z=0.1: R +6.739719458541e-02 Reff +6.739719458541e-02
+    32:1e-10:1e-10: check prod worst 3.415e-08 own 3.26e-08 ratio 1.05 | tight worst 7.044e-10 own 9.08e-10 ratio 0.776 | n=199 | vs p18 rep -1.8e-15 | stop a 1.486463647234e+01 dlnM +5.350725e-12
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.307820642853e-02 Reff +6.307820642853e-02 bp0: R +6.738867230807e-02 Reff +6.738867230807e-02 bp1: R +6.519954272419e-02 Reff +6.519954272419e-02 bp2: R -8.265097331236e-02 Reff -8.265097331236e-02 z_eq: R +6.739718979065e-02 Reff +6.739718979065e-02 z=0.1: R +6.739719458830e-02 Reff +6.739719458830e-02
+    repair (24:1e-11): stop: dR +8.67e-17 dReff +8.67e-17 M -5.98e-07 Mre -5.98e-07 dlnM -7.93e-05 | bp0: dR -7.30e-04 dReff -7.30e-04 M -2.27e-05 Mre -2.27e-05 dlnM +6.44e-10 | bp1: dR -7.29e-04 dReff -7.29e-04 M -2.27e-05 Mre -2.27e-05 dlnM +4.01e-10 | bp2: dR -6.19e-03 dReff -6.19e-03 M -2.63e-03 Mre -2.63e-03 dlnM -9.43e-03 | z_eq: dR -7.30e-04 dReff -7.30e-04 M -2.27e-05 Mre -2.27e-05 dlnM -3.81e-12 | z=0.1: dR -7.30e-04 dReff -7.30e-04 M -2.27e-05 Mre -2.27e-05 dlnM +3.24e-12
+QCD k=1.8654e+07 G n=4: z_j=1.756664e+11 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.396e-07 own 2.37e-07 ratio 1.01 | tight worst 2.494e-09 own 2.33e-09 ratio 1.07 | n=209 | vs p18 rep +4.9e-14 | stop a 2.612152791613e+01 dlnM +6.425744e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.189735863900e-04 Reff +4.189735863900e-04 bp0: R +5.172274031499e-04 Reff +5.172274031499e-04 bp1: R +5.100250355551e-04 Reff +5.100250355551e-04 bp2: R -1.050608107444e-03 Reff -1.050608107444e-03 z_eq: R +5.172282949793e-04 Reff +5.172282949793e-04 z=0.1: R +5.172284683014e-04 Reff +5.172284683014e-04
+    32:1e-10:1e-10: check prod worst 2.397e-07 own 2.37e-07 ratio 1.01 | tight worst 2.495e-09 own 2.33e-09 ratio 1.07 | n=209 | vs p18 rep -4.6e-14 | stop a 2.612152791616e+01 dlnM +6.425764e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.189735833521e-04 Reff +4.189735833521e-04 bp0: R +5.172273990758e-04 Reff +5.172273990758e-04 bp1: R +5.100250308581e-04 Reff +5.100250308581e-04 bp2: R -1.050608110213e-03 Reff -1.050608110213e-03 z_eq: R +5.172282909039e-04 Reff +5.172282909039e-04 z=0.1: R +5.172284642259e-04 Reff +5.172284642259e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +1.92e-13 Mre +1.92e-13 dlnM +6.29e-06 | bp0: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM +1.29e-09 | bp1: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM +9.60e-10 | bp2: dR +7.94e-04 dReff +7.94e-04 M +7.04e-05 Mre +7.04e-05 dlnM -9.75e-05 | z_eq: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM -5.36e-12 | z=0.1: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM +5.91e-12
+QCD k=1.8654e+07 G n=5: z_j=6.380938e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.397e-07 own 2.37e-07 ratio 1.01 | tight worst 2.513e-09 own 2.33e-09 ratio 1.08 | n=209 | vs p18 rep +1.4e-15 | stop a 2.612152791475e+01 dlnM +6.425533e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.090147428115e-04 Reff +5.090147428115e-04 bp0: R +5.172274158033e-04 Reff +5.172274158033e-04 bp1: R +5.100250482086e-04 Reff +5.100250482086e-04 bp2: R -1.050608064836e-03 Reff -1.050608064836e-03 z_eq: R +5.172283076328e-04 Reff +5.172283076328e-04 z=0.1: R +5.172284809548e-04 Reff +5.172284809548e-04
+    32:1e-10:1e-10: check prod worst 2.397e-07 own 2.37e-07 ratio 1.01 | tight worst 2.510e-09 own 2.33e-09 ratio 1.08 | n=209 | vs p18 rep +1.5e-15 | stop a 2.612152791484e+01 dlnM +6.425551e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.090147414888e-04 Reff +5.090147414888e-04 bp0: R +5.172274170308e-04 Reff +5.172274170308e-04 bp1: R +5.100250488130e-04 Reff +5.100250488130e-04 bp2: R -1.050608068725e-03 Reff -1.050608068725e-03 z_eq: R +5.172283088589e-04 Reff +5.172283088589e-04 z=0.1: R +5.172284821809e-04 Reff +5.172284821809e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +1.92e-13 Mre +1.92e-13 dlnM +6.29e-06 | bp0: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM +1.29e-09 | bp1: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM +9.60e-10 | bp2: dR +7.94e-04 dReff +7.94e-04 M +7.04e-05 Mre +7.04e-05 dlnM -9.75e-05 | z_eq: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM -5.36e-12 | z=0.1: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM +5.91e-12
+QCD k=1.8654e+07 G n=6: z_j=2.346834e+10 moved False | K's band — (treatment —) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.397e-07 own 2.37e-07 ratio 1.01 | tight worst 2.511e-09 own 2.33e-09 ratio 1.08 | n=209 | vs p18 rep +1.5e-15 | stop a 2.612152791475e+01 dlnM +6.425550e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.095635428200e-04 Reff +5.095635428200e-04 bp0: R +5.172274156949e-04 Reff +5.172274156949e-04 bp1: R +5.100250481002e-04 Reff +5.100250481002e-04 bp2: R -1.050608066177e-03 Reff -1.050608066177e-03 z_eq: R +5.172283075243e-04 Reff +5.172283075243e-04 z=0.1: R +5.172284808464e-04 Reff +5.172284808464e-04
+    32:1e-10:1e-10: check prod worst 2.397e-07 own 2.37e-07 ratio 1.01 | tight worst 2.510e-09 own 2.33e-09 ratio 1.08 | n=209 | vs p18 rep +1.6e-15 | stop a 2.612152791487e+01 dlnM +6.425558e-17
+        rematches —
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.095635422324e-04 Reff +5.095635422324e-04 bp0: R +5.172274159093e-04 Reff +5.172274159093e-04 bp1: R +5.100250476915e-04 Reff +5.100250476915e-04 bp2: R -1.050608069739e-03 Reff -1.050608069739e-03 z_eq: R +5.172283077373e-04 Reff +5.172283077373e-04 z=0.1: R +5.172284810594e-04 Reff +5.172284810594e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +1.92e-13 Mre +1.92e-13 dlnM +6.29e-06 | bp0: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM +1.29e-09 | bp1: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM +9.60e-10 | bp2: dR +7.94e-04 dReff +7.94e-04 M +7.04e-05 Mre +7.04e-05 dlnM -9.75e-05 | z_eq: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM -5.36e-12 | z=0.1: dR -3.92e-04 dReff -3.92e-04 M -5.22e-06 Mre -5.22e-06 dlnM +5.91e-12
+QCD k=4.2226e+07 T n=4: z_j=4.113744e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.442e-08 own 2.70e-08 ratio 0.905 | tight worst 3.463e-09 own 5.02e-10 ratio 6.9 | n=185 | vs p18 rep -6.9e-05 | stop a 1.422064525754e+01 dlnM +2.318138e-12
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +6.68e-14 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.354128687012e-02 Reff +3.354128687018e-02 bp0: R +6.692057375813e-02 Reff +6.692057375819e-02 bp1: R +6.595349081819e-02 Reff +6.595349081826e-02 bp2: R +4.148590352833e-04 Reff +4.148590353501e-04 z_eq: R +6.692433648732e-02 Reff +6.692433648739e-02 z=0.1: R +6.692433860676e-02 Reff +6.692433860682e-02
+    32:1e-10:1e-10: check prod worst 2.445e-08 own 2.70e-08 ratio 0.906 | tight worst 3.446e-09 own 5.02e-10 ratio 6.86 | n=185 | vs p18 rep -6.9e-05 | stop a 1.422064525761e+01 dlnM +2.318138e-12
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +6.68e-14 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +3.354128686799e-02 Reff +3.354128686806e-02 bp0: R +6.692057372688e-02 Reff +6.692057372694e-02 bp1: R +6.595349078652e-02 Reff +6.595349078658e-02 bp2: R +4.148590346284e-04 Reff +4.148590346952e-04 z_eq: R +6.692433645607e-02 Reff +6.692433645614e-02 z=0.1: R +6.692433857551e-02 Reff +6.692433857557e-02
+    repair (24:1e-11): stop: dR -5.15e-17 dReff -5.15e-17 M +1.62e-04 Mre +1.62e-04 dlnM +8.88e-03 | bp0: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM +6.44e-10 | bp1: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM +4.88e-10 | bp2: dR +8.26e-05 dReff +8.26e-05 M -4.79e-05 Mre -1.17e-04 dlnM -1.99e-03 | z_eq: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM -3.82e-12 | z=0.1: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM +2.95e-12
+QCD k=4.2226e+07 T n=5: z_j=1.455123e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.442e-08 own 2.70e-08 ratio 0.905 | tight worst 3.455e-09 own 5.02e-10 ratio 6.88 | n=185 | vs p18 rep -6.9e-05 | stop a 1.422064525823e+01 dlnM +2.318138e-12
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +6.68e-14 1/2dH/H -6.885e-05 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.517744611551e-02 Reff +5.517744611558e-02 bp0: R +6.692057374829e-02 Reff +6.692057374836e-02 bp1: R +6.595349080835e-02 Reff +6.595349080842e-02 bp2: R +4.148590295820e-04 Reff +4.148590296488e-04 z_eq: R +6.692433647748e-02 Reff +6.692433647755e-02 z=0.1: R +6.692433859692e-02 Reff +6.692433859699e-02
+    32:1e-10:1e-10: check prod worst 2.442e-08 own 2.70e-08 ratio 0.905 | tight worst 3.455e-09 own 5.02e-10 ratio 6.88 | n=185 | vs p18 rep -6.9e-05 | stop a 1.422064525822e+01 dlnM +2.318138e-12
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +6.68e-14 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +5.517744611559e-02 Reff +5.517744611566e-02 bp0: R +6.692057375593e-02 Reff +6.692057375600e-02 bp1: R +6.595349081557e-02 Reff +6.595349081564e-02 bp2: R +4.148590296527e-04 Reff +4.148590297195e-04 z_eq: R +6.692433648513e-02 Reff +6.692433648519e-02 z=0.1: R +6.692433860456e-02 Reff +6.692433860463e-02
+    repair (24:1e-11): stop: dR -5.15e-17 dReff -5.15e-17 M +1.62e-04 Mre +1.62e-04 dlnM +8.88e-03 | bp0: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM +6.44e-10 | bp1: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM +4.88e-10 | bp2: dR +8.26e-05 dReff +8.26e-05 M -4.79e-05 Mre -1.17e-04 dlnM -1.99e-03 | z_eq: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM -3.82e-12 | z=0.1: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM +2.95e-12
+QCD k=4.2226e+07 T n=6: z_j=5.313302e+10 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.440e-08 own 2.70e-08 ratio 0.905 | tight worst 3.500e-09 own 5.02e-10 ratio 6.97 | n=185 | vs p18 rep -6.9e-05 | stop a 1.422064525644e+01 dlnM +2.318138e-12
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +6.68e-14 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.262047041965e-02 Reff +6.262047041972e-02 bp0: R +6.692057372929e-02 Reff +6.692057372936e-02 bp1: R +6.595349078936e-02 Reff +6.595349078942e-02 bp2: R +4.148590435892e-04 Reff +4.148590436561e-04 z_eq: R +6.692433645849e-02 Reff +6.692433645855e-02 z=0.1: R +6.692433857792e-02 Reff +6.692433857799e-02
+    32:1e-10:1e-10: check prod worst 2.440e-08 own 2.70e-08 ratio 0.905 | tight worst 3.499e-09 own 5.02e-10 ratio 6.97 | n=185 | vs p18 rep -6.9e-05 | stop a 1.422064525657e+01 dlnM +2.318138e-12
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +6.68e-14 1/2dH/H -6.885e-05 da -2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.262047042122e-02 Reff +6.262047042129e-02 bp0: R +6.692057373097e-02 Reff +6.692057373104e-02 bp1: R +6.595349079061e-02 Reff +6.595349079068e-02 bp2: R +4.148590425616e-04 Reff +4.148590426284e-04 z_eq: R +6.692433646016e-02 Reff +6.692433646023e-02 z=0.1: R +6.692433857960e-02 Reff +6.692433857966e-02
+    repair (24:1e-11): stop: dR -5.15e-17 dReff -5.15e-17 M +1.62e-04 Mre +1.62e-04 dlnM +8.88e-03 | bp0: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM +6.44e-10 | bp1: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM +4.88e-10 | bp2: dR +8.26e-05 dReff +8.26e-05 M -4.79e-05 Mre -1.17e-04 dlnM -1.99e-03 | z_eq: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM -3.82e-12 | z=0.1: dR +2.05e-03 dReff +2.05e-03 M +4.50e-04 Mre +3.81e-04 dlnM +2.95e-12
+QCD k=4.2226e+07 G n=4: z_j=4.113744e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.523e-07 own 2.50e-07 ratio 1.01 | tight worst 2.693e-09 own 2.37e-09 ratio 1.14 | n=205 | vs p18 rep -6.9e-05 | stop a 2.555679299939e+01 dlnM +2.004139e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta -8.88e-15 1/2dH/H -6.885e-05 da -2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.822614004026e-04 Reff +4.822614003937e-04 bp0: R +7.401995829247e-04 Reff +7.401995829158e-04 bp1: R +7.370178260346e-04 Reff +7.370178260257e-04 bp2: R +4.378854545625e-05 Reff +4.378854544737e-05 z_eq: R +7.401999769041e-04 Reff +7.401999768952e-04 z=0.1: R +7.402000534718e-04 Reff +7.402000534629e-04
+    32:1e-10:1e-10: check prod worst 2.523e-07 own 2.50e-07 ratio 1.01 | tight worst 2.706e-09 own 2.37e-09 ratio 1.14 | n=205 | vs p18 rep -6.9e-05 | stop a 2.555679299945e+01 dlnM +2.004139e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta -8.88e-15 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.822614041236e-04 Reff +4.822614041147e-04 bp0: R +7.401995664196e-04 Reff +7.401995664107e-04 bp1: R +7.370178092537e-04 Reff +7.370178092449e-04 bp2: R +4.378854853990e-05 Reff +4.378854853102e-05 z_eq: R +7.401999603984e-04 Reff +7.401999603895e-04 z=0.1: R +7.402000369661e-04 Reff +7.402000369572e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +2.47e-09 Mre +2.47e-09 dlnM +1.57e-03 | bp0: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM +1.29e-09 | bp1: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM +9.96e-10 | bp2: dR -2.47e-04 dReff -2.47e-04 M -1.51e-04 Mre -2.20e-04 dlnM -2.04e-05 | z_eq: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM -5.36e-12 | z=0.1: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM +3.66e-12
+QCD k=4.2226e+07 G n=5: z_j=1.455123e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.522e-07 own 2.50e-07 ratio 1.01 | tight worst 2.674e-09 own 2.37e-09 ratio 1.13 | n=205 | vs p18 rep -6.9e-05 | stop a 2.555679299935e+01 dlnM +2.004140e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta -8.88e-15 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.164571093476e-04 Reff +7.164571093387e-04 bp0: R +7.401995508309e-04 Reff +7.401995508220e-04 bp1: R +7.370177939408e-04 Reff +7.370177939319e-04 bp2: R +4.378849354199e-05 Reff +4.378849353311e-05 z_eq: R +7.401999448103e-04 Reff +7.401999448014e-04 z=0.1: R +7.402000213780e-04 Reff +7.402000213691e-04
+    32:1e-10:1e-10: check prod worst 2.522e-07 own 2.50e-07 ratio 1.01 | tight worst 2.671e-09 own 2.37e-09 ratio 1.13 | n=205 | vs p18 rep -6.9e-05 | stop a 2.555679299944e+01 dlnM +2.004140e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta -8.88e-15 1/2dH/H -6.885e-05 da -4.44e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.164571117227e-04 Reff +7.164571117138e-04 bp0: R +7.401995602978e-04 Reff +7.401995602889e-04 bp1: R +7.370178031319e-04 Reff +7.370178031231e-04 bp2: R +4.378849732210e-05 Reff +4.378849731322e-05 z_eq: R +7.401999542766e-04 Reff +7.401999542677e-04 z=0.1: R +7.402000308443e-04 Reff +7.402000308354e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +2.47e-09 Mre +2.47e-09 dlnM +1.57e-03 | bp0: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM +1.29e-09 | bp1: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM +9.96e-10 | bp2: dR -2.47e-04 dReff -2.47e-04 M -1.51e-04 Mre -2.20e-04 dlnM -2.04e-05 | z_eq: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM -5.36e-12 | z=0.1: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM +3.66e-12
+QCD k=4.2226e+07 G n=6: z_j=5.313302e+10 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.522e-07 own 2.50e-07 ratio 1.01 | tight worst 2.677e-09 own 2.37e-09 ratio 1.13 | n=205 | vs p18 rep -6.9e-05 | stop a 2.555679299918e+01 dlnM +2.004140e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta -8.88e-15 1/2dH/H -6.885e-05 da -4.44e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.366791838733e-04 Reff +7.366791838644e-04 bp0: R +7.401995530521e-04 Reff +7.401995530433e-04 bp1: R +7.370177961620e-04 Reff +7.370177961532e-04 bp2: R +4.378849824434e-05 Reff +4.378849823546e-05 z_eq: R +7.401999470315e-04 Reff +7.401999470227e-04 z=0.1: R +7.402000235992e-04 Reff +7.402000235904e-04
+    32:1e-10:1e-10: check prod worst 2.522e-07 own 2.50e-07 ratio 1.01 | tight worst 2.676e-09 own 2.37e-09 ratio 1.13 | n=205 | vs p18 rep -6.9e-05 | stop a 2.555679299932e+01 dlnM +2.004140e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta -8.88e-15 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.366791847739e-04 Reff +7.366791847650e-04 bp0: R +7.401995540007e-04 Reff +7.401995539918e-04 bp1: R +7.370177968348e-04 Reff +7.370177968259e-04 bp2: R +4.378849894312e-05 Reff +4.378849893424e-05 z_eq: R +7.401999479795e-04 Reff +7.401999479706e-04 z=0.1: R +7.402000245472e-04 Reff +7.402000245383e-04
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +2.47e-09 Mre +2.47e-09 dlnM +1.57e-03 | bp0: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM +1.29e-09 | bp1: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM +9.96e-10 | bp2: dR -2.47e-04 dReff -2.47e-04 M -1.51e-04 Mre -2.20e-04 dlnM -2.04e-05 | z_eq: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM -5.36e-12 | z=0.1: dR -7.74e-04 dReff -7.74e-04 M -1.66e-04 Mre -2.35e-04 dlnM +3.66e-12
+QCD k=9.5585e+07 T n=4: z_j=8.644781e+11 moved True | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.053e-08 own 3.24e-08 ratio 0.942 | tight worst 1.916e-09 own 4.58e-10 ratio 4.18 | n=200 | vs p18 rep -6.9e-05 | stop a 1.353998342078e+01 dlnM +8.337094e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +1.07e-14 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.810031546339e-02 Reff +4.810031546340e-02 bp0: R +7.749144317649e-02 Reff +7.749144317650e-02 bp1: R +7.706421927984e-02 Reff +7.706421927985e-02 bp2: R +4.810031546339e-02 Reff +4.810031546340e-02 z_eq: R +7.749310542010e-02 Reff +7.749310542011e-02 z=0.1: R +7.749310635640e-02 Reff +7.749310635641e-02
+    32:1e-10:1e-10: check prod worst 3.029e-08 own 3.24e-08 ratio 0.934 | tight worst 2.121e-09 own 4.58e-10 ratio 4.63 | n=200 | vs p18 rep -6.9e-05 | stop a 1.353998342013e+01 dlnM +8.337094e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +1.07e-14 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +4.810031527108e-02 Reff +4.810031527109e-02 bp0: R +7.749144315086e-02 Reff +7.749144315088e-02 bp1: R +7.706421925402e-02 Reff +7.706421925403e-02 bp2: R +4.810031527108e-02 Reff +4.810031527109e-02 z_eq: R +7.749310539447e-02 Reff +7.749310539448e-02 z=0.1: R +7.749310633077e-02 Reff +7.749310633078e-02
+    repair (24:1e-11): stop: dR -1.46e-17 dReff -1.46e-17 M +5.22e-05 Mre +5.22e-05 dlnM +1.57e-03 | bp0: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM +6.44e-10 | bp1: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM +4.99e-10 | bp2: dR -4.66e-03 dReff -4.66e-03 M -7.01e-04 Mre -7.70e-04 dlnM -3.97e-04 | z_eq: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM -3.81e-12 | z=0.1: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM +3.28e-12
+QCD k=9.5585e+07 T n=5: z_j=3.399261e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.042e-08 own 3.24e-08 ratio 0.938 | tight worst 1.969e-09 own 4.58e-10 ratio 4.3 | n=200 | vs p18 rep -6.9e-05 | stop a 1.353998341818e+01 dlnM +8.337094e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +1.07e-14 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.524140663753e-02 Reff +6.524140663754e-02 bp0: R +7.749144309603e-02 Reff +7.749144309604e-02 bp1: R +7.706421919937e-02 Reff +7.706421919938e-02 bp2: R +4.810031541362e-02 Reff +4.810031541363e-02 z_eq: R +7.749310533963e-02 Reff +7.749310533964e-02 z=0.1: R +7.749310627593e-02 Reff +7.749310627594e-02
+    32:1e-10:1e-10: check prod worst 3.042e-08 own 3.24e-08 ratio 0.938 | tight worst 1.969e-09 own 4.58e-10 ratio 4.3 | n=200 | vs p18 rep -6.9e-05 | stop a 1.353998341820e+01 dlnM +8.337094e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +1.07e-14 1/2dH/H -6.885e-05 da -2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.524140663787e-02 Reff +6.524140663788e-02 bp0: R +7.749144309629e-02 Reff +7.749144309630e-02 bp1: R +7.706421919945e-02 Reff +7.706421919946e-02 bp2: R +4.810031541384e-02 Reff +4.810031541385e-02 z_eq: R +7.749310533990e-02 Reff +7.749310533991e-02 z=0.1: R +7.749310627619e-02 Reff +7.749310627621e-02
+    repair (24:1e-11): stop: dR -1.46e-17 dReff -1.46e-17 M +5.22e-05 Mre +5.22e-05 dlnM +1.57e-03 | bp0: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM +6.44e-10 | bp1: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM +4.99e-10 | bp2: dR -4.66e-03 dReff -4.66e-03 M -7.01e-04 Mre -7.70e-04 dlnM -3.97e-04 | z_eq: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM -3.81e-12 | z=0.1: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM +3.28e-12
+QCD k=9.5585e+07 T n=6: z_j=1.207321e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.041e-08 own 3.24e-08 ratio 0.938 | tight worst 1.969e-09 own 4.58e-10 ratio 4.3 | n=200 | vs p18 rep -6.9e-05 | stop a 1.353998341771e+01 dlnM +8.337094e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +1.07e-14 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.319703383192e-02 Reff +7.319703383193e-02 bp0: R +7.749144310325e-02 Reff +7.749144310327e-02 bp1: R +7.706421920660e-02 Reff +7.706421920661e-02 bp2: R +4.810031543286e-02 Reff +4.810031543287e-02 z_eq: R +7.749310534686e-02 Reff +7.749310534687e-02 z=0.1: R +7.749310628316e-02 Reff +7.749310628317e-02
+    32:1e-10:1e-10: check prod worst 3.040e-08 own 3.24e-08 ratio 0.938 | tight worst 1.969e-09 own 4.58e-10 ratio 4.3 | n=200 | vs p18 rep -6.9e-05 | stop a 1.353998341781e+01 dlnM +8.337094e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +1.07e-14 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.319703382830e-02 Reff +7.319703382831e-02 bp0: R +7.749144310364e-02 Reff +7.749144310365e-02 bp1: R +7.706421920679e-02 Reff +7.706421920680e-02 bp2: R +4.810031542433e-02 Reff +4.810031542435e-02 z_eq: R +7.749310534725e-02 Reff +7.749310534726e-02 z=0.1: R +7.749310628354e-02 Reff +7.749310628355e-02
+    repair (24:1e-11): stop: dR -1.46e-17 dReff -1.46e-17 M +5.22e-05 Mre +5.22e-05 dlnM +1.57e-03 | bp0: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM +6.44e-10 | bp1: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM +4.99e-10 | bp2: dR -4.66e-03 dReff -4.66e-03 M -7.01e-04 Mre -7.70e-04 dlnM -3.97e-04 | z_eq: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM -3.81e-12 | z=0.1: dR -3.82e-03 dReff -3.82e-03 M -6.04e-04 Mre -6.73e-04 dlnM +3.28e-12
+QCD k=9.5585e+07 G n=4: z_j=8.644781e+11 moved True | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.512e-07 own 2.48e-07 ratio 1.01 | tight worst 2.897e-09 own 2.39e-09 ratio 1.21 | n=209 | vs p18 rep -6.9e-05 | stop a 2.572217999262e+01 dlnM -1.481315e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.740882862027e-03 Reff +1.740882862027e-03 bp0: R +2.048849397195e-03 Reff +2.048849397195e-03 bp1: R +2.047443807054e-03 Reff +2.047443807054e-03 bp2: R +1.740882862027e-03 Reff +1.740882862027e-03 z_eq: R +2.048849571241e-03 Reff +2.048849571241e-03 z=0.1: R +2.048849605066e-03 Reff +2.048849605066e-03
+    32:1e-10:1e-10: check prod worst 2.512e-07 own 2.48e-07 ratio 1.01 | tight worst 2.830e-09 own 2.39e-09 ratio 1.18 | n=209 | vs p18 rep -6.9e-05 | stop a 2.572217999246e+01 dlnM -1.481314e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.740882846236e-03 Reff +1.740882846236e-03 bp0: R +2.048849456522e-03 Reff +2.048849456522e-03 bp1: R +2.047443866259e-03 Reff +2.047443866259e-03 bp2: R +1.740882846236e-03 Reff +1.740882846236e-03 z_eq: R +2.048849630568e-03 Reff +2.048849630568e-03 z=0.1: R +2.048849664393e-03 Reff +2.048849664393e-03
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +8.92e-09 Mre +8.92e-09 dlnM -3.72e-03 | bp0: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM +1.29e-09 | bp1: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM +1.00e-09 | bp2: dR -9.58e-04 dReff -9.58e-04 M +1.21e-05 Mre -5.68e-05 dlnM -4.05e-06 | z_eq: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM -5.36e-12 | z=0.1: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM +5.33e-12
+QCD k=9.5585e+07 G n=5: z_j=3.399261e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.512e-07 own 2.48e-07 ratio 1.01 | tight worst 2.891e-09 own 2.39e-09 ratio 1.21 | n=209 | vs p18 rep -6.9e-05 | stop a 2.572217999268e+01 dlnM -1.481314e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.963516852125e-03 Reff +1.963516852125e-03 bp0: R +2.048849395654e-03 Reff +2.048849395654e-03 bp1: R +2.047443805513e-03 Reff +2.047443805513e-03 bp2: R +1.740882857974e-03 Reff +1.740882857974e-03 z_eq: R +2.048849569701e-03 Reff +2.048849569701e-03 z=0.1: R +2.048849603526e-03 Reff +2.048849603526e-03
+    32:1e-10:1e-10: check prod worst 2.512e-07 own 2.48e-07 ratio 1.01 | tight worst 2.893e-09 own 2.39e-09 ratio 1.21 | n=209 | vs p18 rep -6.9e-05 | stop a 2.572217999274e+01 dlnM -1.481314e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.963516852910e-03 Reff +1.963516852910e-03 bp0: R +2.048849396276e-03 Reff +2.048849396276e-03 bp1: R +2.047443806014e-03 Reff +2.047443806014e-03 bp2: R +1.740882859794e-03 Reff +1.740882859794e-03 z_eq: R +2.048849570323e-03 Reff +2.048849570323e-03 z=0.1: R +2.048849604147e-03 Reff +2.048849604147e-03
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +8.92e-09 Mre +8.92e-09 dlnM -3.72e-03 | bp0: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM +1.29e-09 | bp1: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM +1.00e-09 | bp2: dR -9.58e-04 dReff -9.58e-04 M +1.21e-05 Mre -5.68e-05 dlnM -4.05e-06 | z_eq: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM -5.36e-12 | z=0.1: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM +5.33e-12
+QCD k=9.5585e+07 G n=6: z_j=1.207321e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.512e-07 own 2.48e-07 ratio 1.01 | tight worst 2.882e-09 own 2.39e-09 ratio 1.21 | n=209 | vs p18 rep -6.9e-05 | stop a 2.572217999224e+01 dlnM -1.481315e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.043374538757e-03 Reff +2.043374538757e-03 bp0: R +2.048849405720e-03 Reff +2.048849405720e-03 bp1: R +2.047443815580e-03 Reff +2.047443815580e-03 bp2: R +1.740882855131e-03 Reff +1.740882855131e-03 z_eq: R +2.048849579767e-03 Reff +2.048849579767e-03 z=0.1: R +2.048849613592e-03 Reff +2.048849613592e-03
+    32:1e-10:1e-10: check prod worst 2.512e-07 own 2.48e-07 ratio 1.01 | tight worst 2.883e-09 own 2.39e-09 ratio 1.21 | n=209 | vs p18 rep -6.9e-05 | stop a 2.572217999226e+01 dlnM -1.481315e-15
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +2.043374538048e-03 Reff +2.043374538048e-03 bp0: R +2.048849406061e-03 Reff +2.048849406061e-03 bp1: R +2.047443815799e-03 Reff +2.047443815799e-03 bp2: R +1.740882855060e-03 Reff +1.740882855060e-03 z_eq: R +2.048849580108e-03 Reff +2.048849580108e-03 z=0.1: R +2.048849613933e-03 Reff +2.048849613933e-03
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +8.92e-09 Mre +8.92e-09 dlnM -3.72e-03 | bp0: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM +1.29e-09 | bp1: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM +1.00e-09 | bp2: dR -9.58e-04 dReff -9.58e-04 M +1.21e-05 Mre -5.68e-05 dlnM -4.05e-06 | z_eq: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM -5.36e-12 | z=0.1: dR -1.19e-03 dReff -1.19e-03 M +9.18e-06 Mre -5.97e-05 dlnM +5.33e-12
+QCD k=2.1637e+08 T n=4: z_j=8.644781e+11 moved True | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.072e-08 own 2.86e-08 ratio 1.07 | tight worst 1.834e-09 own 8.07e-10 ratio 2.27 | n=191 | vs p18 rep -6.9e-05 | stop a 1.467545758796e+01 dlnM +3.577527e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.072154052168e-02 Reff +6.072154052168e-02 bp0: R +7.370633727872e-02 Reff +7.370633727872e-02 bp1: R +7.351760452948e-02 Reff +7.351760452948e-02 bp2: R +6.072154052168e-02 Reff +6.072154052168e-02 z_eq: R +7.370707160045e-02 Reff +7.370707160045e-02 z=0.1: R +7.370707201408e-02 Reff +7.370707201408e-02
+    32:1e-10:1e-10: check prod worst 3.066e-08 own 2.86e-08 ratio 1.07 | tight worst 1.822e-09 own 8.07e-10 ratio 2.26 | n=191 | vs p18 rep -6.9e-05 | stop a 1.467545758783e+01 dlnM +3.577527e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.072154049145e-02 Reff +6.072154049145e-02 bp0: R +7.370633731037e-02 Reff +7.370633731037e-02 bp1: R +7.351760456105e-02 Reff +7.351760456105e-02 bp2: R +6.072154049145e-02 Reff +6.072154049145e-02 z_eq: R +7.370707163210e-02 Reff +7.370707163210e-02 z=0.1: R +7.370707204572e-02 Reff +7.370707204572e-02
+    repair (24:1e-11): stop: dR -9.42e-17 dReff -9.42e-17 M -7.15e-05 Mre -7.15e-05 dlnM -4.33e-03 | bp0: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM +6.44e-10 | bp1: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM +5.02e-10 | bp2: dR -2.32e-03 dReff -2.32e-03 M -1.59e-04 Mre -2.28e-04 dlnM -7.77e-05 | z_eq: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM -3.81e-12 | z=0.1: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM +3.28e-12
+QCD k=2.1637e+08 T n=5: z_j=7.972369e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.073e-08 own 2.86e-08 ratio 1.07 | tight worst 1.849e-09 own 8.07e-10 ratio 2.29 | n=191 | vs p18 rep -6.9e-05 | stop a 1.467545758848e+01 dlnM +3.577527e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.160433029721e-02 Reff +6.160433029721e-02 bp0: R +7.370633729612e-02 Reff +7.370633729612e-02 bp1: R +7.351760454688e-02 Reff +7.351760454688e-02 bp2: R +6.072154055027e-02 Reff +6.072154055027e-02 z_eq: R +7.370707161785e-02 Reff +7.370707161785e-02 z=0.1: R +7.370707203147e-02 Reff +7.370707203147e-02
+    32:1e-10:1e-10: check prod worst 3.072e-08 own 2.86e-08 ratio 1.07 | tight worst 1.848e-09 own 8.07e-10 ratio 2.29 | n=191 | vs p18 rep -6.9e-05 | stop a 1.467545758849e+01 dlnM +3.577527e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.160433029723e-02 Reff +6.160433029723e-02 bp0: R +7.370633729958e-02 Reff +7.370633729958e-02 bp1: R +7.351760455025e-02 Reff +7.351760455025e-02 bp2: R +6.072154055037e-02 Reff +6.072154055037e-02 z_eq: R +7.370707162131e-02 Reff +7.370707162131e-02 z=0.1: R +7.370707203493e-02 Reff +7.370707203493e-02
+    repair (24:1e-11): stop: dR -9.42e-17 dReff -9.42e-17 M -7.15e-05 Mre -7.15e-05 dlnM -4.33e-03 | bp0: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM +6.44e-10 | bp1: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM +5.02e-10 | bp2: dR -2.32e-03 dReff -2.32e-03 M -1.59e-04 Mre -2.28e-04 dlnM -7.77e-05 | z_eq: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM -3.81e-12 | z=0.1: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM +3.28e-12
+QCD k=2.1637e+08 T n=6: z_j=2.808054e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 3.067e-08 own 2.86e-08 ratio 1.07 | tight worst 1.829e-09 own 8.07e-10 ratio 2.27 | n=191 | vs p18 rep -6.9e-05 | stop a 1.467545758771e+01 dlnM +3.577527e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.922909884036e-02 Reff +6.922909884036e-02 bp0: R +7.370633722927e-02 Reff +7.370633722927e-02 bp1: R +7.351760448003e-02 Reff +7.351760448003e-02 bp2: R +6.072154043199e-02 Reff +6.072154043199e-02 z_eq: R +7.370707155100e-02 Reff +7.370707155100e-02 z=0.1: R +7.370707196462e-02 Reff +7.370707196462e-02
+    32:1e-10:1e-10: check prod worst 3.067e-08 own 2.86e-08 ratio 1.07 | tight worst 1.830e-09 own 8.07e-10 ratio 2.27 | n=191 | vs p18 rep -6.9e-05 | stop a 1.467545758774e+01 dlnM +3.577527e-13
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +6.922909883975e-02 Reff +6.922909883975e-02 bp0: R +7.370633722753e-02 Reff +7.370633722753e-02 bp1: R +7.351760447821e-02 Reff +7.351760447821e-02 bp2: R +6.072154043209e-02 Reff +6.072154043209e-02 z_eq: R +7.370707154926e-02 Reff +7.370707154926e-02 z=0.1: R +7.370707196288e-02 Reff +7.370707196288e-02
+    repair (24:1e-11): stop: dR -9.42e-17 dReff -9.42e-17 M -7.15e-05 Mre -7.15e-05 dlnM -4.33e-03 | bp0: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM +6.44e-10 | bp1: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM +5.02e-10 | bp2: dR -2.32e-03 dReff -2.32e-03 M -1.59e-04 Mre -2.28e-04 dlnM -7.77e-05 | z_eq: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM -3.81e-12 | z=0.1: dR -1.95e-03 dReff -1.95e-03 M -1.40e-04 Mre -2.09e-04 dlnM +3.28e-12
+QCD k=2.1637e+08 G n=4: z_j=2.493802e+12 moved False | K's band — (treatment —) | K_c's window 1 point(s), kink 0 | control vs prompt 18: 7 of 7 lines identical (p18 7) holds True
+    24:1e-11:1e-11: check prod worst 2.352e-07 own 2.32e-07 ratio 1.01 | tight worst 3.397e-09 own 2.25e-09 ratio 1.51 | n=198 | vs p18 rep -7.2e-05 | stop a 2.608111138613e+01 dlnM +3.556697e-18
+        rematches (z=8.6448e+11 Bratio -3.743e-05 ddelta -6.14e-05 1/2dH/H -6.885e-05 da +1.38e-04)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.775330009159e-04 Reff +7.775330009159e-04 bp0: R +1.724249678709e-03 Reff +1.662823170711e-03 bp1: R +1.723628737603e-03 Reff +1.662202229605e-03 bp2: R +1.588173683760e-03 Reff +1.526747175763e-03 z_eq: R +1.724249755597e-03 Reff +1.662823247599e-03 z=0.1: R +1.724249770539e-03 Reff +1.662823262542e-03
+    32:1e-10:1e-10: check prod worst 2.352e-07 own 2.32e-07 ratio 1.01 | tight worst 3.373e-09 own 2.25e-09 ratio 1.5 | n=198 | vs p18 rep -7.2e-05 | stop a 2.608111138571e+01 dlnM +3.556612e-18
+        rematches (z=8.6448e+11 Bratio -3.743e-05 ddelta -6.14e-05 1/2dH/H -6.885e-05 da +1.38e-04)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +7.775329981764e-04 Reff +7.775329981764e-04 bp0: R +1.724249742636e-03 Reff +1.662823132093e-03 bp1: R +1.723628801476e-03 Reff +1.662202190933e-03 bp2: R +1.588173686400e-03 Reff +1.526747075857e-03 z_eq: R +1.724249819523e-03 Reff +1.662823208981e-03 z=0.1: R +1.724249834466e-03 Reff +1.662823223923e-03
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +1.54e-13 Mre +1.54e-13 dlnM +6.50e-06 | bp0: dR -5.09e-04 dReff -4.48e-04 M -1.30e-06 Mre -3.87e-05 dlnM +1.29e-09 | bp1: dR -5.09e-04 dReff -4.48e-04 M -1.30e-06 Mre -3.87e-05 dlnM +1.01e-09 | bp2: dR -4.06e-04 dReff -3.45e-04 M -7.32e-07 Mre -3.82e-05 dlnM -7.90e-07 | z_eq: dR -5.09e-04 dReff -4.48e-04 M -1.30e-06 Mre -3.87e-05 dlnM -5.36e-12 | z=0.1: dR -5.09e-04 dReff -4.48e-04 M -1.30e-06 Mre -3.87e-05 dlnM +5.26e-12
+QCD k=2.1637e+08 G n=5: z_j=7.972369e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.353e-07 own 2.32e-07 ratio 1.01 | tight worst 3.409e-09 own 2.25e-09 ratio 1.52 | n=198 | vs p18 rep -6.9e-05 | stop a 2.608398203766e+01 dlnM +3.947226e-16
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.561992180914e-03 Reff +1.561992180914e-03 bp0: R +1.682640347141e-03 Reff +1.682640347141e-03 bp1: R +1.682019406035e-03 Reff +1.682019406035e-03 bp2: R +1.546564330643e-03 Reff +1.546564330643e-03 z_eq: R +1.682640424029e-03 Reff +1.682640424029e-03 z=0.1: R +1.682640438972e-03 Reff +1.682640438972e-03
+    32:1e-10:1e-10: check prod worst 2.353e-07 own 2.32e-07 ratio 1.01 | tight worst 3.406e-09 own 2.25e-09 ratio 1.52 | n=198 | vs p18 rep -6.9e-05 | stop a 2.608398203766e+01 dlnM +3.947226e-16
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.561992182162e-03 Reff +1.561992182162e-03 bp0: R +1.682640351065e-03 Reff +1.682640351065e-03 bp1: R +1.682019409906e-03 Reff +1.682019409906e-03 bp2: R +1.546564330828e-03 Reff +1.546564330828e-03 z_eq: R +1.682640427953e-03 Reff +1.682640427953e-03 z=0.1: R +1.682640442896e-03 Reff +1.682640442896e-03
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +3.52e-09 Mre +3.52e-09 dlnM +2.23e-03 | bp0: dR -4.68e-04 dReff -4.68e-04 M +5.37e-05 Mre -1.51e-05 dlnM +1.29e-09 | bp1: dR -4.67e-04 dReff -4.67e-04 M +5.37e-05 Mre -1.51e-05 dlnM +1.01e-09 | bp2: dR -3.64e-04 dReff -3.64e-04 M +5.43e-05 Mre -1.45e-05 dlnM -7.92e-07 | z_eq: dR -4.68e-04 dReff -4.68e-04 M +5.37e-05 Mre -1.51e-05 dlnM -5.36e-12 | z=0.1: dR -4.68e-04 dReff -4.68e-04 M +5.37e-05 Mre -1.51e-05 dlnM +5.26e-12
+QCD k=2.1637e+08 G n=6: z_j=2.808054e+11 moved False | K's band [z=8.6448e+11 discontinuity] (treatment R1) | K_c's window 0 point(s), kink 0 | control vs prompt 18: 1 of 7 lines identical (p18 7) holds False
+    24:1e-11:1e-11: check prod worst 2.353e-07 own 2.32e-07 ratio 1.01 | tight worst 3.401e-09 own 2.25e-09 ratio 1.51 | n=198 | vs p18 rep -6.9e-05 | stop a 2.608398203760e+01 dlnM +3.947226e-16
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +2.22e-16)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.655877906016e-03 Reff +1.655877906016e-03 bp0: R +1.682640354173e-03 Reff +1.682640354173e-03 bp1: R +1.682019413067e-03 Reff +1.682019413067e-03 bp2: R +1.546564332606e-03 Reff +1.546564332606e-03 z_eq: R +1.682640431061e-03 Reff +1.682640431061e-03 z=0.1: R +1.682640446004e-03 Reff +1.682640446004e-03
+    32:1e-10:1e-10: check prod worst 2.352e-07 own 2.32e-07 ratio 1.01 | tight worst 3.400e-09 own 2.25e-09 ratio 1.51 | n=198 | vs p18 rep -6.9e-05 | stop a 2.608398203753e+01 dlnM +3.947226e-16
+        rematches (z=8.6448e+11 Bratio -6.885e-05 ddelta +0.00e+00 1/2dH/H -6.885e-05 da +0.00e+00)
+        stop: R +0.000000000000e+00 Reff +0.000000000000e+00 junction: R +1.655877907113e-03 Reff +1.655877907113e-03 bp0: R +1.682640354731e-03 Reff +1.682640354731e-03 bp1: R +1.682019413572e-03 Reff +1.682019413572e-03 bp2: R +1.546564333616e-03 Reff +1.546564333616e-03 z_eq: R +1.682640431619e-03 Reff +1.682640431619e-03 z=0.1: R +1.682640446562e-03 Reff +1.682640446562e-03
+    repair (24:1e-11): stop: dR +0.00e+00 dReff +0.00e+00 M +3.52e-09 Mre +3.52e-09 dlnM +2.23e-03 | bp0: dR -4.68e-04 dReff -4.68e-04 M +5.37e-05 Mre -1.51e-05 dlnM +1.29e-09 | bp1: dR -4.67e-04 dReff -4.67e-04 M +5.37e-05 Mre -1.51e-05 dlnM +1.01e-09 | bp2: dR -3.64e-04 dReff -3.64e-04 M +5.43e-05 Mre -1.45e-05 dlnM -7.93e-07 | z_eq: dR -4.68e-04 dReff -4.68e-04 M +5.37e-05 Mre -1.51e-05 dlnM -5.36e-12 | z=0.1: dR -4.68e-04 dReff -4.68e-04 M +5.37e-05 Mre -1.51e-05 dlnM +5.26e-12
+wall time 413.4 s

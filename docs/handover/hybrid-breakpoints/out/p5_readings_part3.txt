@@ -1,0 +1,94 @@
+# p5_readings_part3.txt
+# script p5_readings.py sha256 7436bf89edbfa6834e6e1b5a52133acdb2c19676647700a671b299fa6214536d
+# imports bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# imports from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+Part 3: 600 cells; treatment in K's band R1
+control 4 LambdaCDM: 300 of 300 cells identical to prompt 18's lines for both settings, to the last printed digit; of the 300 where K crosses no point, 300
+control 4 QCD: 53 of 300 cells identical to prompt 18's lines for both settings, to the last printed digit; of the 53 where K crosses no point, 53
+reading 1 24:1e-11:1e-11 LambdaCDM T n=4: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=4.2867e+06)
+reading 1 24:1e-11:1e-11 LambdaCDM T n=5: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=4.2867e+06)
+reading 1 24:1e-11:1e-11 LambdaCDM T n=6: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=4.2867e+06)
+reading 1 24:1e-11:1e-11 LambdaCDM G n=4: within 10x in 50 of 50 (0 not solved); worst ratio 1.02 (k=3.6957e+05)
+reading 1 24:1e-11:1e-11 LambdaCDM G n=5: within 10x in 50 of 50 (0 not solved); worst ratio 1.02 (k=3.6957e+05)
+reading 1 24:1e-11:1e-11 LambdaCDM G n=6: within 10x in 50 of 50 (0 not solved); worst ratio 1.02 (k=3.6957e+05)
+reading 1 24:1e-11:1e-11 QCD T n=4: within 10x in 50 of 50 (0 not solved); worst ratio 1.3 (k=7.1046e+05)
+reading 1 24:1e-11:1e-11 QCD T n=5: within 10x in 50 of 50 (0 not solved); worst ratio 1.3 (k=7.1046e+05)
+reading 1 24:1e-11:1e-11 QCD T n=6: within 10x in 50 of 50 (0 not solved); worst ratio 1.3 (k=7.1046e+05)
+reading 1 24:1e-11:1e-11 QCD G n=4: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=5.9435e+06)
+reading 1 24:1e-11:1e-11 QCD G n=5: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=5.9435e+06)
+reading 1 24:1e-11:1e-11 QCD G n=6: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=5.9435e+06)
+reading 1 32:1e-10:1e-10 LambdaCDM T n=4: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=4.2867e+06)
+reading 1 32:1e-10:1e-10 LambdaCDM T n=5: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=4.2867e+06)
+reading 1 32:1e-10:1e-10 LambdaCDM T n=6: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=4.2867e+06)
+reading 1 32:1e-10:1e-10 LambdaCDM G n=4: within 10x in 50 of 50 (0 not solved); worst ratio 1.02 (k=3.6957e+05)
+reading 1 32:1e-10:1e-10 LambdaCDM G n=5: within 10x in 50 of 50 (0 not solved); worst ratio 1.02 (k=3.6957e+05)
+reading 1 32:1e-10:1e-10 LambdaCDM G n=6: within 10x in 50 of 50 (0 not solved); worst ratio 1.02 (k=3.6957e+05)
+reading 1 32:1e-10:1e-10 QCD T n=4: within 10x in 50 of 50 (0 not solved); worst ratio 1.3 (k=7.1046e+05)
+reading 1 32:1e-10:1e-10 QCD T n=5: within 10x in 50 of 50 (0 not solved); worst ratio 1.3 (k=7.1046e+05)
+reading 1 32:1e-10:1e-10 QCD T n=6: within 10x in 50 of 50 (0 not solved); worst ratio 1.3 (k=7.1046e+05)
+reading 1 32:1e-10:1e-10 QCD G n=4: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=5.9435e+06)
+reading 1 32:1e-10:1e-10 QCD G n=5: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=5.9435e+06)
+reading 1 32:1e-10:1e-10 QCD G n=6: within 10x in 50 of 50 (0 not solved); worst ratio 1.03 (k=5.9435e+06)
+reading 2 across n LambdaCDM T (24:1e-11:1e-11; 50 k solved at n=4,5,6): alpha at stop 7.19e-14; dlnM/scale at stop 0.00e+00; z=0.1: R 3.67e-14 (k=1.0000e+05) R_eff 3.67e-14; z_eq: R 3.67e-14 (k=1.0000e+05) R_eff 3.67e-14
+reading 2 across n LambdaCDM G (24:1e-11:1e-11; 50 k solved at n=4,5,6): alpha at stop 1.48e-15; dlnM/scale at stop 3.19e-14; z=0.1: R 3.74e-14 (k=2.2636e+05) R_eff 3.74e-14; z_eq: R 3.74e-14 (k=2.2636e+05) R_eff 3.74e-14
+reading 2 across n QCD T (24:1e-11:1e-11; 50 k solved at n=4,5,6): alpha at stop 5.01e-04; dlnM/scale at stop 0.00e+00; bp0: R 2.16e-04 (k=3.0000e+08) R_eff 1.97e-04; bp1: R 2.16e-04 (k=3.0000e+08) R_eff 1.97e-04; bp2: R 2.16e-04 (k=3.0000e+08) R_eff 1.97e-04; z=0.1: R 2.16e-04 (k=3.0000e+08) R_eff 1.97e-04; z_eq: R 2.16e-04 (k=3.0000e+08) R_eff 1.97e-04
+reading 2 across n QCD G (24:1e-11:1e-11; 50 k solved at n=4,5,6): alpha at stop 1.29e-04; dlnM/scale at stop 3.68e-03; bp0: R 6.89e-05 (k=2.5478e+08) R_eff 7.67e-05; bp1: R 6.89e-05 (k=2.5478e+08) R_eff 7.67e-05; bp2: R 6.89e-05 (k=2.5478e+08) R_eff 7.67e-05; z=0.1: R 6.89e-05 (k=2.5478e+08) R_eff 7.67e-05; z_eq: R 6.89e-05 (k=2.5478e+08) R_eff 7.67e-05
+reading 2 split LambdaCDM T, the same points in K's band at n=4,5,6: 50 k; alpha at stop 7.19e-14; R to z=0.1 3.67e-14 (k=1.0000e+05); R_eff 3.67e-14; R_eff + the stop's matched delta 3.73e-14; the stop's matched B 3.61e-14
+reading 2 split LambdaCDM T, a point in K's band at some n only: 0 k; alpha at stop 0.00e+00; R to z=0.1 0.00e+00; R_eff 0.00e+00; R_eff + the stop's matched delta 0.00e+00; the stop's matched B 0.00e+00
+reading 2 split LambdaCDM G, the same points in K's band at n=4,5,6: 50 k; alpha at stop 1.48e-15; R to z=0.1 3.74e-14 (k=2.2636e+05); R_eff 3.74e-14; R_eff + the stop's matched delta 3.73e-14; the stop's matched B 5.82e-16
+reading 2 split LambdaCDM G, a point in K's band at some n only: 0 k; alpha at stop 0.00e+00; R to z=0.1 0.00e+00; R_eff 0.00e+00; R_eff + the stop's matched delta 0.00e+00; the stop's matched B 0.00e+00
+reading 2 split QCD T, the same points in K's band at n=4,5,6: 43 k; alpha at stop 2.92e-10; R to z=0.1 1.29e-10 (k=6.8939e+07); R_eff 1.29e-10; R_eff + the stop's matched delta 1.19e-10; the stop's matched B 1.28e-10
+reading 2 split QCD T, a point in K's band at some n only: 7 k; alpha at stop 5.01e-04; R to z=0.1 2.16e-04 (k=3.0000e+08); R_eff 1.97e-04; R_eff + the stop's matched delta 4.83e-08; the stop's matched B 2.76e-04
+reading 2 split QCD G, the same points in K's band at n=4,5,6: 39 k; alpha at stop 3.80e-10; R to z=0.1 1.41e-10 (k=1.8375e+08); R_eff 1.41e-10; R_eff + the stop's matched delta 2.97e-10; the stop's matched B 1.58e-10
+reading 2 split QCD G, a point in K's band at some n only: 11 k; alpha at stop 1.29e-04; R to z=0.1 6.89e-05 (k=2.5478e+08); R_eff 7.67e-05; R_eff + the stop's matched delta 1.03e-04; the stop's matched B 6.68e-05
+reading 3 re-match below the junction QCD T at a discontinuity (|1/2 dH/H| > 1e-9) (1): B'/B_equiv - 1 - 1/2 dH/H -2.76e-04..-2.76e-04; |delta diff| up to 1.87e-05
+reading 3 re-match below the junction QCD T at a kink (6): B'/B_equiv - 1 - 1/2 dH/H +1.31e-08..+5.61e-08; |delta diff| up to 1.01e-07
+reading 3 re-match below the junction QCD G at a discontinuity (|1/2 dH/H| > 1e-9) (3): B'/B_equiv - 1 - 1/2 dH/H -6.68e-05..+3.14e-05; |delta diff| up to 6.14e-05
+reading 3 re-match below the junction QCD G at a kink (10): B'/B_equiv - 1 - 1/2 dH/H -1.95e-12..+2.69e-12; |delta diff| up to 6.35e-12
+reading 4 repair LambdaCDM T R_eff_delta_minus_rho_delta: 300 readings; material (>=1e-6) 300, negligible (<=1e-8) 0, between 0; largest 1.34e-04
+reading 4 repair LambdaCDM T M_ratio_rematched: 300 readings; material (>=1e-6) 300, negligible (<=1e-8) 0, between 0; largest 1.21e-05
+reading 4 repair LambdaCDM T dlnM_diff: 450 readings; material (>=1e-6) 150, negligible (<=1e-8) 300, between 0; largest 2.59e-05
+reading 4 repair LambdaCDM G R_eff_delta_minus_rho_delta: 300 readings; material (>=1e-6) 0, negligible (<=1e-8) 294, between 6; largest 1.31e-08
+reading 4 repair LambdaCDM G M_ratio_rematched: 300 readings; material (>=1e-6) 0, negligible (<=1e-8) 300, between 0; largest 2.49e-13
+reading 4 repair LambdaCDM G dlnM_diff: 450 readings; material (>=1e-6) 0, negligible (<=1e-8) 450, between 0; largest 3.32e-12
+reading 4 repair QCD T R_eff_delta_minus_rho_delta: 648 readings; material (>=1e-6) 648, negligible (<=1e-8) 0, between 0; largest 9.88e-03
+reading 4 repair QCD T M_ratio_rematched: 648 readings; material (>=1e-6) 648, negligible (<=1e-8) 0, between 0; largest 5.58e-03
+reading 4 repair QCD T dlnM_diff: 798 readings; material (>=1e-6) 249, negligible (<=1e-8) 528, between 21; largest 1.80e-02
+reading 4 repair QCD G R_eff_delta_minus_rho_delta: 648 readings; material (>=1e-6) 645, negligible (<=1e-8) 0, between 3; largest 1.39e-03
+reading 4 repair QCD G M_ratio_rematched: 648 readings; material (>=1e-6) 444, negligible (<=1e-8) 24, between 180; largest 2.35e-04
+reading 4 repair QCD G dlnM_diff: 798 readings; material (>=1e-6) 159, negligible (<=1e-8) 561, between 78; largest 3.81e-03
+reading 5 cells where K_c spans a kink inside the check window: 16
+   QCD k=5.9435e+06 T n=4: prod ratio 0.741 tight worst 4.10e-10 own 5.07e-10 ratio 0.81
+   QCD k=5.9435e+06 G n=4: prod ratio 1.03 tight worst 2.39e-09 own 2.08e-09 ratio 1.15
+   QCD k=5.9435e+06 G n=5: prod ratio 1.03 tight worst 2.38e-09 own 2.08e-09 ratio 1.15
+   QCD k=3.0917e+06 G n=4: prod ratio 1.02 tight worst 2.30e-09 own 2.28e-09 ratio 1.01
+   QCD k=6.9985e+06 T n=4: prod ratio 0.862 tight worst 4.92e-10 own 4.79e-10 ratio 1.03
+   QCD k=6.9985e+06 T n=5: prod ratio 0.863 tight worst 5.16e-10 own 4.79e-10 ratio 1.08
+   QCD k=6.9985e+06 G n=4: prod ratio 0.989 tight worst 2.39e-09 own 2.22e-09 ratio 1.08
+   QCD k=6.9985e+06 G n=5: prod ratio 0.989 tight worst 2.38e-09 own 2.22e-09 ratio 1.08
+   QCD k=3.6405e+06 G n=4: prod ratio 1.01 tight worst 2.35e-09 own 2.28e-09 ratio 1.03
+   QCD k=8.2407e+06 T n=4: prod ratio 0.895 tight worst 5.63e-10 own 6.63e-10 ratio 0.848
+   QCD k=8.2407e+06 T n=5: prod ratio 0.896 tight worst 5.97e-10 own 6.63e-10 ratio 0.9
+   QCD k=8.2407e+06 G n=4: prod ratio 1.01 tight worst 2.40e-09 own 1.92e-09 ratio 1.25
+   QCD k=8.2407e+06 G n=5: prod ratio 1.01 tight worst 2.41e-09 own 1.92e-09 ratio 1.26
+   QCD k=4.2867e+06 G n=4: prod ratio 1.02 tight worst 2.40e-09 own 1.81e-09 ratio 1.33
+   QCD k=5.0475e+06 T n=4: prod ratio 0.932 tight worst 4.70e-10 own 1.49e-09 ratio 0.315
+   QCD k=5.0475e+06 G n=4: prod ratio 0.998 tight worst 2.53e-09 own 2.39e-09 ratio 1.06
+reading 6 cost LambdaCDM T (24:1e-11:1e-11, K_c + K): wall / production 0.738..3.06 (median 1.53); Q / production median 0.67; Q / clean K_c median 13; Q / production's integrand evaluations 0.403..0.965; wall / prompt 18's clean K_c from z_e3 6.62..32.3; Q / clean K_c 7.18..18.4
+reading 6 cost LambdaCDM T n=4 (24:1e-11:1e-11, K_c + K): wall / production 0.738..1.44 (median 1.05); Q / production median 0.47; Q / clean K_c median 9.03; Q / production's integrand evaluations 0.403..0.526; wall / prompt 18's clean K_c from z_e3 6.62..16.3; Q / clean K_c 7.18..10
+reading 6 cost LambdaCDM T n=5 (24:1e-11:1e-11, K_c + K): wall / production 1.09..2.22 (median 1.54); Q / production median 0.67; Q / clean K_c median 13; Q / production's integrand evaluations 0.577..0.755; wall / prompt 18's clean K_c from z_e3 9.58..25.1; Q / clean K_c 10.3..14.5
+reading 6 cost LambdaCDM T n=6 (24:1e-11:1e-11, K_c + K): wall / production 1.4..3.06 (median 2.02); Q / production median 0.856; Q / clean K_c median 16.5; Q / production's integrand evaluations 0.727..0.965; wall / prompt 18's clean K_c from z_e3 12.3..32.3; Q / clean K_c 13..18.4
+reading 6 cost LambdaCDM G (24:1e-11:1e-11, K_c + K): wall / production 0.0397..0.535 (median 0.136); Q / production median 0.0838; Q / clean K_c median 2.02; Q / production's integrand evaluations 0.0456..0.266; wall / prompt 18's clean K_c from z_e3 1.05..12.7; Q / clean K_c 1.09..7.27
+reading 6 cost LambdaCDM G n=4 (24:1e-11:1e-11, K_c + K): wall / production 0.0397..0.142 (median 0.124); Q / production median 0.0802; Q / clean K_c median 1.91; Q / production's integrand evaluations 0.0478..0.0906; wall / prompt 18's clean K_c from z_e3 1.11..3.18; Q / clean K_c 1.09..2.34
+reading 6 cost LambdaCDM G n=5 (24:1e-11:1e-11, K_c + K): wall / production 0.0501..0.281 (median 0.154); Q / production median 0.0971; Q / clean K_c median 2.15; Q / production's integrand evaluations 0.0488..0.15; wall / prompt 18's clean K_c from z_e3 1.05..6.42; Q / clean K_c 1.11..4.1
+reading 6 cost LambdaCDM G n=6 (24:1e-11:1e-11, K_c + K): wall / production 0.0601..0.535 (median 0.158); Q / production median 0.0996; Q / clean K_c median 2.19; Q / production's integrand evaluations 0.0456..0.266; wall / prompt 18's clean K_c from z_e3 1.23..12.7; Q / clean K_c 1.13..7.27
+reading 6 cost QCD T (24:1e-11:1e-11, K_c + K): wall / production 0.56..17.9 (median 2.05); Q / production median 1.23; Q / clean K_c median 18.7; Q / production's integrand evaluations 0.442..12.8; wall / prompt 18's clean K_c from z_e3 0.62..239; Q / clean K_c 0.832..162
+reading 6 cost QCD T n=4 (24:1e-11:1e-11, K_c + K): wall / production 0.56..4.55 (median 0.99); Q / production median 0.563; Q / clean K_c median 10.3; Q / production's integrand evaluations 0.442..2.36; wall / prompt 18's clean K_c from z_e3 0.62..113; Q / clean K_c 0.832..47.8
+reading 6 cost QCD T n=5 (24:1e-11:1e-11, K_c + K): wall / production 1.19..16.9 (median 1.63); Q / production median 0.92; Q / clean K_c median 17.7; Q / production's integrand evaluations 0.756..12.3; wall / prompt 18's clean K_c from z_e3 0.917..187; Q / clean K_c 1.25..156
+reading 6 cost QCD T n=6 (24:1e-11:1e-11, K_c + K): wall / production 1.96..17.9 (median 2.89); Q / production median 1.65; Q / clean K_c median 32.6; Q / production's integrand evaluations 1.18..12.8; wall / prompt 18's clean K_c from z_e3 1.49..239; Q / clean K_c 2.22..162
+reading 6 cost QCD G (24:1e-11:1e-11, K_c + K): wall / production 0.365..23.2 (median 1.09); Q / production median 0.744; Q / clean K_c median 13.4; Q / production's integrand evaluations 0.266..17.5; wall / prompt 18's clean K_c from z_e3 0.241..370; Q / clean K_c 0.468..231
+reading 6 cost QCD G n=4 (24:1e-11:1e-11, K_c + K): wall / production 0.365..1.35 (median 0.471); Q / production median 0.359; Q / clean K_c median 6.44; Q / production's integrand evaluations 0.266..1.17; wall / prompt 18's clean K_c from z_e3 0.241..38.4; Q / clean K_c 0.468..23.4
+reading 6 cost QCD G n=5 (24:1e-11:1e-11, K_c + K): wall / production 0.783..20.5 (median 1.08); Q / production median 0.742; Q / clean K_c median 13.5; Q / production's integrand evaluations 0.609..17.1; wall / prompt 18's clean K_c from z_e3 0.641..327; Q / clean K_c 1.21..225
+reading 6 cost QCD G n=6 (24:1e-11:1e-11, K_c + K): wall / production 1.33..23.2 (median 1.97); Q / production median 1.33; Q / clean K_c median 24.2; Q / production's integrand evaluations 1.03..17.5; wall / prompt 18's clean K_c from z_e3 1.2..370; Q / clean K_c 2.24..231

@@ -1,0 +1,228 @@
+# p5_readings_part1.txt
+# script p5_readings.py sha256 7436bf89edbfa6834e6e1b5a52133acdb2c19676647700a671b299fa6214536d
+# imports bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# imports from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+Part 1: 163 affected cells (QCD, a point in K's band), census of 300 cells
+census T n=4: 24 of 50 k with a point in K's band (points per cell {1: 24}; by kind {'kink': 12, 'discontinuity': 12}); k range 7.1046e+05..2.5478e+08; 5 with a point in K_c's part of the check window (4 a kink); junction moved in 15 of the band cells
+census T n=5: 27 of 50 k with a point in K's band (points per cell {1: 27}; by kind {'kink': 14, 'discontinuity': 13}); k range 7.1046e+05..3.0000e+08; 2 with a point in K_c's part of the check window (2 a kink); junction moved in 6 of the band cells
+census T n=6: 31 of 50 k with a point in K's band (points per cell {1: 31}; by kind {'kink': 18, 'discontinuity': 13}); k range 7.1046e+05..3.0000e+08; 0 with a point in K_c's part of the check window (0 a kink); junction moved in 2 of the band cells
+census G n=4: 21 of 50 k with a point in K's band (points per cell {1: 21}; by kind {'kink': 10, 'discontinuity': 11}); k range 6.0336e+05..1.8375e+08; 10 with a point in K_c's part of the check window (7 a kink); junction moved in 10 of the band cells
+census G n=5: 28 of 50 k with a point in K's band (points per cell {1: 28}; by kind {'kink': 14, 'discontinuity': 14}); k range 6.0336e+05..3.0000e+08; 3 with a point in K_c's part of the check window (3 a kink); junction moved in 5 of the band cells
+census G n=6: 32 of 50 k with a point in K's band (points per cell {1: 32}; by kind {'kink': 18, 'discontinuity': 14}); k range 6.0336e+05..3.0000e+08; 0 with a point in K_c's part of the check window (0 a kink); junction moved in 1 of the band cells
+reading 1 R1 T n=4 (24:1e-11:1e-11): within 10x own error at production level in 24 of 24 cells (0 not read); worst ratio 1.3 (worst |T_rep-T_num|/env 3.217e-08, k=7.1046e+05); tight level within in 24, worst ratio 6.9 (k=4.2226e+07)
+reading 1 R1 T n=5 (24:1e-11:1e-11): within 10x own error at production level in 27 of 27 cells (0 not read); worst ratio 1.3 (worst |T_rep-T_num|/env 3.217e-08, k=7.1046e+05); tight level within in 27, worst ratio 6.88 (k=4.2226e+07)
+reading 1 R1 T n=6 (24:1e-11:1e-11): within 10x own error at production level in 31 of 31 cells (0 not read); worst ratio 1.3 (worst |T_rep-T_num|/env 3.220e-08, k=7.1046e+05); tight level within in 31, worst ratio 6.97 (k=4.2226e+07)
+reading 1 R1 G n=4 (24:1e-11:1e-11): within 10x own error at production level in 21 of 21 cells (0 not read); worst ratio 1.02 (worst |T_rep-T_num|/env 2.456e-07, k=1.3253e+08); tight level within in 21, worst ratio 1.43 (k=1.3253e+08)
+reading 1 R1 G n=5 (24:1e-11:1e-11): within 10x own error at production level in 28 of 28 cells (0 not read); worst ratio 1.02 (worst |T_rep-T_num|/env 2.330e-07, k=3.0917e+06); tight level within in 28, worst ratio 1.52 (k=2.1637e+08)
+reading 1 R1 G n=6 (24:1e-11:1e-11): within 10x own error at production level in 32 of 32 cells (0 not read); worst ratio 1.03 (worst |T_rep-T_num|/env 2.493e-07, k=5.9435e+06); tight level within in 32, worst ratio 1.51 (k=2.1637e+08)
+reading 1 R2 T n=4 (24:1e-11:1e-11): within 10x own error at production level in 8 of 24 cells (15 not read); worst ratio 423 (worst |T_rep-T_num|/env 1.042e-05, k=2.5478e+08); tight level within in 8, worst ratio 1.67e+04 (k=2.5478e+08)
+reading 1 R2 T n=5 (24:1e-11:1e-11): within 10x own error at production level in 11 of 27 cells (15 not read); worst ratio 423 (worst |T_rep-T_num|/env 1.042e-05, k=2.5478e+08); tight level within in 11, worst ratio 1.67e+04 (k=2.5478e+08)
+reading 1 R2 T n=6 (24:1e-11:1e-11): within 10x own error at production level in 14 of 31 cells (16 not read); worst ratio 423 (worst |T_rep-T_num|/env 1.042e-05, k=2.5478e+08); tight level within in 14, worst ratio 1.67e+04 (k=2.5478e+08)
+reading 1 R2 G n=4 (24:1e-11:1e-11): within 10x own error at production level in 12 of 21 cells (9 not read); worst ratio 1.02 (worst |T_rep-T_num|/env 2.564e-07, k=6.0336e+05); tight level within in 12, worst ratio 1.35 (k=1.8375e+08)
+reading 1 R2 G n=5 (24:1e-11:1e-11): within 10x own error at production level in 19 of 28 cells (9 not read); worst ratio 1.02 (worst |T_rep-T_num|/env 2.330e-07, k=3.0917e+06); tight level within in 19, worst ratio 1.52 (k=2.1637e+08)
+reading 1 R2 G n=6 (24:1e-11:1e-11): within 10x own error at production level in 23 of 32 cells (9 not read); worst ratio 1.03 (worst |T_rep-T_num|/env 2.493e-07, k=5.9435e+06); tight level within in 23, worst ratio 1.51 (k=2.1637e+08)
+reading 1 R3 T n=4 (24:1e-11:1e-11): within 10x own error at production level in 24 of 24 cells (0 not read); worst ratio 1.3 (worst |T_rep-T_num|/env 3.209e-08, k=7.1046e+05); tight level within in 24, worst ratio 2.93 (k=7.1046e+05)
+reading 1 R3 T n=5 (24:1e-11:1e-11): within 10x own error at production level in 27 of 27 cells (0 not read); worst ratio 1.3 (worst |T_rep-T_num|/env 3.209e-08, k=7.1046e+05); tight level within in 27, worst ratio 2.92 (k=7.1046e+05)
+reading 1 R3 T n=6 (24:1e-11:1e-11): within 10x own error at production level in 29 of 31 cells (2 not read); worst ratio 1.3 (worst |T_rep-T_num|/env 3.212e-08, k=7.1046e+05); tight level within in 29, worst ratio 3.02 (k=7.1046e+05)
+reading 1 R3 G n=4 (24:1e-11:1e-11): within 10x own error at production level in 21 of 21 cells (0 not read); worst ratio 1.01 (worst |T_rep-T_num|/env 2.544e-07, k=6.0336e+05); tight level within in 21, worst ratio 1.21 (k=4.9721e+07)
+reading 1 R3 G n=5 (24:1e-11:1e-11): within 10x own error at production level in 28 of 28 cells (0 not read); worst ratio 1.01 (worst |T_rep-T_num|/env 2.544e-07, k=6.0336e+05); tight level within in 28, worst ratio 1.22 (k=4.9721e+07)
+reading 1 R3 G n=6 (24:1e-11:1e-11): within 10x own error at production level in 31 of 32 cells (1 not read); worst ratio 1.01 (worst |T_rep-T_num|/env 2.544e-07, k=6.0336e+05); tight level within in 31, worst ratio 1.22 (k=4.9721e+07)
+reading 1 R1, all eight settings: 1304 of 1304 (cell, setting) checks within 10x; worst ratio 1.3
+reading 1 R2, all eight settings: 830 of 878 (cell, setting) checks within 10x; worst ratio 1.31e+03
+reading 1 R3, all eight settings: 1280 of 1280 (cell, setting) checks within 10x; worst ratio 1.3
+Q2 R1 at points of kind discontinuity in K's band (77 re-matches, 24:1e-11:1e-11): B'/B_equiv - 1 - 1/2 dH/H in [-2.37e-09, -2.37e-09]; |1/2 dH/H| up to 6.885e-05; |delta' - phase above| up to 6.68e-14 rad; |alpha jump| up to 4.44e-16; |p/(2 alpha) jump| up to 3.05e-04
+Q2 R1 at points of kind kink in K's band (83 re-matches, 24:1e-11:1e-11): B'/B_equiv - 1 - 1/2 dH/H in [-1.22e-14, +2.07e-14]; |1/2 dH/H| up to 1.995e-12; |delta' - phase above| up to 3.20e-14 rad; |alpha jump| up to 3.33e-16; |p/(2 alpha) jump| up to 5.43e-11
+Q2 R2 at points of kind discontinuity in K's band (17 re-matches, 24:1e-11:1e-11): B'/B_equiv - 1 - 1/2 dH/H in [-2.76e-04, +1.03e-04]; |1/2 dH/H| up to 6.885e-05; |delta' - phase above| up to 3.70e-04 rad; |alpha jump| up to 5.49e-04; |p/(2 alpha) jump| up to 2.41e-04
+Q2 R2 at points of kind kink in K's band (71 re-matches, 24:1e-11:1e-11): B'/B_equiv - 1 - 1/2 dH/H in [-2.19e-07, +3.75e-07]; |1/2 dH/H| up to 1.995e-12; |delta' - phase above| up to 5.43e-07 rad; |alpha jump| up to 7.11e-08; |p/(2 alpha) jump| up to 8.90e-07
+Q2 R1 vs prompt 18's variant c, same cells (163, 24:1e-11:1e-11, production level): p18 variant c worst in [2.238e-08, 6.895e-05]; R1 (re-matched) worst in [2.238e-08, 2.780e-07]
+reading 2 R2 T n=4: available in 0 of 24 cells; every interval accepted at all four K_c settings in 7; spans of the unavailable 22.8..203.1 rad; failed intervals at (24, 1e-11) 0..128; with the top at z_e1, available in 0 of 24
+reading 2 R2 T n=5: available in 0 of 27 cells; every interval accepted at all four K_c settings in 10; spans of the unavailable 22.8..284.9 rad; failed intervals at (24, 1e-11) 0..128; with the top at z_e1, available in 0 of 27
+reading 2 R2 T n=6: available in 0 of 31 cells; every interval accepted at all four K_c settings in 13; spans of the unavailable 22.8..555.6 rad; failed intervals at (24, 1e-11) 0..128; with the top at z_e1, available in 0 of 31
+reading 2 R2 G n=4: available in 3 of 21 cells; every interval accepted at all four K_c settings in 12; spans of the unavailable 35.2..244.6 rad; failed intervals at (24, 1e-11) 0..64; with the top at z_e1, available in 0 of 18
+reading 2 R2 G n=5: available in 3 of 28 cells; every interval accepted at all four K_c settings in 19; spans of the unavailable 35.2..417.9 rad; failed intervals at (24, 1e-11) 0..64; with the top at z_e1, available in 0 of 25
+reading 2 R2 G n=6: available in 6 of 32 cells; every interval accepted at all four K_c settings in 23; spans of the unavailable 35.2..494.8 rad; failed intervals at (24, 1e-11) 0..64; with the top at z_e1, available in 0 of 26
+reading 2 R2 upper K_c at 24:1e-10: every interval accepted in 129 of 163 cells; and strict test held in 59
+reading 2 R2 upper K_c at 24:1e-11: every interval accepted in 90 of 163 cells; and strict test held in 56
+reading 2 R2 upper K_c at 32:1e-10: every interval accepted in 124 of 163 cells; and strict test held in 12
+reading 2 R2 upper K_c at 32:1e-11: every interval accepted in 96 of 163 cells; and strict test held in 12
+reading 3 ripple R1 above a discontinuity (u_low; 24:1e-11:1e-11; windows of >= 0 cycles; 74 cells fitted): y (alpha's relative ripple) 3.65e-05..1.91e+00; M's half of it; dlnM/scale up to 3.76e+02; dlnM/omega up to 4.85e+01; vs R2's alpha 1.38e-04..5.82e-04; predicted from the jump 1.38e-04..5.82e-04; window cycles 0.0177..29.8
+reading 3 ripple R1 above a discontinuity (u_low; 24:1e-11:1e-11; windows of >= 1 cycles; 62 cells fitted): y (alpha's relative ripple) 8.76e-05..9.44e-04; M's half of it; dlnM/scale up to 2.06e-02; dlnM/omega up to 1.15e-03; vs R2's alpha 1.38e-04..5.82e-04; predicted from the jump 1.38e-04..5.82e-04; window cycles 1.6..29.8
+reading 3 ripple R1 above a kink (u_low; 24:1e-11:1e-11; windows of >= 0 cycles; 83 cells fitted): y (alpha's relative ripple) 5.25e-12..5.14e-03; M's half of it; dlnM/scale up to 1.54e-01; dlnM/omega up to 1.87e-02; vs R2's alpha 4.72e-12..8.92e-07; predicted from the jump 4.70e-13..8.92e-07; window cycles 0.196..62.3
+reading 3 ripple R1 above a kink (u_low; 24:1e-11:1e-11; windows of >= 1 cycles; 74 cells fitted): y (alpha's relative ripple) 5.25e-12..7.97e-07; M's half of it; dlnM/scale up to 1.25e-05; dlnM/omega up to 1.24e-06; vs R2's alpha 4.72e-12..7.50e-07; predicted from the jump 4.70e-13..7.50e-07; window cycles 1.39..62.3
+reading 3 ripple R2 above a discontinuity (u_low; 24:1e-11:1e-11; windows of >= 0 cycles; 17 cells fitted): y (alpha's relative ripple) 1.42e-12..2.28e-06; M's half of it; dlnM/scale up to 6.18e-05; dlnM/omega up to 2.35e-06; vs R2's alpha —..—; predicted from the jump —..—; window cycles 12.6..29.8
+reading 3 ripple R2 above a discontinuity (u_low; 24:1e-11:1e-11; windows of >= 1 cycles; 17 cells fitted): y (alpha's relative ripple) 1.42e-12..2.28e-06; M's half of it; dlnM/scale up to 6.18e-05; dlnM/omega up to 2.35e-06; vs R2's alpha —..—; predicted from the jump —..—; window cycles 12.6..29.8
+reading 3 ripple R2 above a kink (u_low; 24:1e-11:1e-11; windows of >= 0 cycles; 73 cells fitted): y (alpha's relative ripple) 4.93e-19..4.56e-07; M's half of it; dlnM/scale up to 1.07e-01; dlnM/omega up to 1.19e-02; vs R2's alpha —..—; predicted from the jump —..—; window cycles 0.204..62.4
+reading 3 ripple R2 above a kink (u_low; 24:1e-11:1e-11; windows of >= 1 cycles; 64 cells fitted): y (alpha's relative ripple) 4.93e-19..3.68e-11; M's half of it; dlnM/scale up to 3.97e-06; dlnM/omega up to 4.00e-07; vs R2's alpha —..—; predicted from the jump —..—; window cycles 1.39..62.4
+reading 4 self-convergence R1 (largest difference from 24:1e-11:1e-11 over the eight settings): check worst 6.74e-10, re-matched B ratio 7.77e-16, delta 7.11e-15 rad, ripple y (windows of >= 1 cycle) 1.88e-06
+reading 4 self-convergence R2 (largest difference from 24:1e-11:1e-11 over the eight settings): check worst 1.04e-05, re-matched B ratio 4.15e-09, delta 2.36e-09 rad, ripple y (windows of >= 1 cycle) 2.28e-06
+reading 4 self-convergence R3 (largest difference from 24:1e-11:1e-11 over the eight settings): check worst 1.71e-10, re-matched B ratio 0.00e+00, delta 0.00e+00 rad, ripple y (windows of >= 1 cycle) 0.00e+00
+reading 5 cost T (24:1e-11:1e-11, ratios to prompt 18's same cell): R1's K Q evaluations 0.965..1.29 (wall 0.738..1.77); R2's K + upper K_c Q 0.0126..1.34; K_c below the junction Q 1..1
+reading 5 cost G (24:1e-11:1e-11, ratios to prompt 18's same cell): R1's K Q evaluations 0.802..1.46 (wall 0.266..1.52); R2's K + upper K_c Q 0.00573..0.903; K_c below the junction Q 1..1
+R3 T: defined in 80 of 82 cells (2 with the point below z_e6, 0 failed); phase per source-grid interval at the moved stop 0.057..1.604 rad (today's 0.067..0.363); extra samples 27..203; moved stop below the junction in 23
+R3 G: defined in 80 of 81 cells (1 with the point below z_e6, 0 failed); phase per source-grid interval at the moved stop 0.107..4.118 rad (today's 0.128..0.559); extra samples 22..213; moved stop below the junction in 17
+per cell (reference setting): k sector n | u_low kind | R1 ratio | R2 ratio | R3 ratio | R2 available | ripple y R1
+  k=6.0336e+05 G n=4 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 1.01 | False | —
+  k=7.1046e+05 G n=4 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 1.01 | False | 2.74e-04
+  k=8.3657e+05 G n=4 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.999 | False | 6.90e-10
+  k=9.8506e+05 G n=4 | z=1.1872e+10 kink (1 in band) | 1 | 1 | 0.979 | False | 8.38e-12
+  k=1.1599e+06 G n=4 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.949 | True | 2.12e-11
+  k=1.3658e+06 G n=4 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.951 | True | 2.69e-11
+  k=1.6082e+06 G n=4 | z=1.1872e+10 kink (1 in band) | 1 | 1 | 0.897 | True | 2.47e-11
+  k=1.8937e+06 G n=4 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.89 | False | 2.93e-11
+  k=2.2298e+06 G n=4 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.86 | False | 2.85e-11
+  k=2.6256e+06 G n=4 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.811 | False | 1.49e-11
+  k=3.5861e+07 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1 | — | 0.991 | False | 3.65e-05
+  k=4.2226e+07 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.992 | False | 4.27e-03
+  k=4.9721e+07 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.984 | False | 8.76e-05
+  k=5.8547e+07 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.977 | False | 1.41e-04
+  k=6.8939e+07 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.973 | False | 1.40e-04
+  k=8.1176e+07 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1 | — | 0.937 | False | 1.39e-04
+  k=9.5585e+07 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.951 | False | 1.39e-04
+  k=1.1255e+08 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1 | — | 0.894 | False | 1.39e-04
+  k=1.3253e+08 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.02 | — | 0.893 | False | 1.38e-04
+  k=1.5605e+08 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.01 | 0.835 | False | 1.38e-04
+  k=1.8375e+08 G n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.02 | 0.804 | False | 1.38e-04
+  k=6.0336e+05 G n=5 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 1.01 | False | —
+  k=7.1046e+05 G n=5 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 1.01 | False | 2.73e-04
+  k=8.3657e+05 G n=5 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.999 | False | 6.55e-10
+  k=9.8506e+05 G n=5 | z=1.1872e+10 kink (1 in band) | 1 | 1 | 0.979 | False | 5.67e-11
+  k=1.1599e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.949 | True | 4.02e-11
+  k=1.3658e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.951 | True | 6.62e-11
+  k=1.6082e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 1 | 1 | 0.897 | True | 3.56e-11
+  k=1.8937e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.891 | False | 1.30e-11
+  k=2.2298e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.86 | False | 8.15e-12
+  k=2.6256e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.811 | False | 2.46e-11
+  k=3.0917e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.75 | False | 2.09e-11
+  k=3.6405e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.688 | False | 2.29e-11
+  k=4.2867e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.584 | False | 1.63e-11
+  k=5.0475e+06 G n=5 | z=1.1872e+10 kink (1 in band) | 0.998 | 0.998 | 0.515 | False | 1.74e-11
+  k=3.5861e+07 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1 | — | 0.991 | False | 3.65e-05
+  k=4.2226e+07 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.992 | False | 4.27e-03
+  k=4.9721e+07 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.985 | False | 8.76e-05
+  k=5.8547e+07 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.977 | False | 1.41e-04
+  k=6.8939e+07 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.973 | False | 1.40e-04
+  k=8.1176e+07 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1 | — | 0.937 | False | 1.39e-04
+  k=9.5585e+07 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.951 | False | 1.39e-04
+  k=1.1255e+08 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1 | — | 0.894 | False | 1.39e-04
+  k=1.3253e+08 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.02 | — | 0.893 | False | 1.38e-04
+  k=1.5605e+08 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.01 | 0.835 | False | 1.38e-04
+  k=1.8375e+08 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.02 | 0.804 | False | 1.38e-04
+  k=2.1637e+08 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.01 | 0.704 | False | 1.38e-04
+  k=2.5478e+08 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.01 | 0.67 | False | 1.38e-04
+  k=3.0000e+08 G n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.01 | 0.594 | False | 1.38e-04
+  k=6.0336e+05 G n=6 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 1.01 | False | —
+  k=7.1046e+05 G n=6 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 1.01 | False | 2.73e-04
+  k=8.3657e+05 G n=6 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.999 | False | 6.65e-10
+  k=9.8506e+05 G n=6 | z=1.1872e+10 kink (1 in band) | 1 | 1 | 0.979 | False | 5.38e-11
+  k=1.1599e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.949 | True | 3.30e-11
+  k=1.3658e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.951 | True | 7.10e-11
+  k=1.6082e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1 | 1 | 0.897 | True | 2.49e-11
+  k=1.8937e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.891 | False | 5.81e-12
+  k=2.2298e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.86 | False | 5.50e-12
+  k=2.6256e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.811 | False | 2.40e-11
+  k=3.0917e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.749 | False | 1.91e-11
+  k=3.6405e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.688 | False | 2.40e-11
+  k=4.2867e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | 0.584 | False | 1.48e-11
+  k=5.0475e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 0.998 | 0.998 | 0.515 | False | 2.00e-11
+  k=5.9435e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.03 | 1.03 | 0.419 | False | 1.96e-11
+  k=6.9985e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 0.989 | 0.989 | 0.284 | True | 1.40e-11
+  k=8.2407e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | 0.124 | True | 5.25e-12
+  k=9.7035e+06 G n=6 | z=1.1872e+10 kink (1 in band) | 1.01 | 1.01 | — | True | 1.46e-11
+  k=3.5861e+07 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1 | — | 0.991 | False | 3.65e-05
+  k=4.2226e+07 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.992 | False | 4.27e-03
+  k=4.9721e+07 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.985 | False | 8.76e-05
+  k=5.8547e+07 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.977 | False | 1.41e-04
+  k=6.8939e+07 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.973 | False | 1.40e-04
+  k=8.1176e+07 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1 | — | 0.937 | False | 1.39e-04
+  k=9.5585e+07 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 0.951 | False | 1.39e-04
+  k=1.1255e+08 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1 | — | 0.894 | False | 1.39e-04
+  k=1.3253e+08 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.02 | — | 0.893 | False | 1.38e-04
+  k=1.5605e+08 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.01 | 0.835 | False | 1.38e-04
+  k=1.8375e+08 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.02 | 0.804 | False | 1.38e-04
+  k=2.1637e+08 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.01 | 0.704 | False | 1.38e-04
+  k=2.5478e+08 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.01 | 0.67 | False | 1.38e-04
+  k=3.0000e+08 G n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | 1.01 | 0.594 | False | 1.38e-04
+  k=7.1046e+05 T n=4 | z=1.1872e+10 kink (1 in band) | 1.3 | — | 1.3 | False | 6.00e-04
+  k=8.3657e+05 T n=4 | z=1.1872e+10 kink (1 in band) | 0.831 | 0.831 | 0.829 | False | 5.14e-03
+  k=9.8506e+05 T n=4 | z=1.1872e+10 kink (1 in band) | 0.985 | 0.984 | 0.979 | False | 7.97e-07
+  k=1.1599e+06 T n=4 | z=1.1872e+10 kink (1 in band) | 0.925 | 0.925 | 0.916 | False | 6.31e-07
+  k=1.3658e+06 T n=4 | z=1.1872e+10 kink (1 in band) | 0.998 | 0.998 | 0.983 | False | 5.34e-07
+  k=1.6082e+06 T n=4 | z=1.1872e+10 kink (1 in band) | 0.815 | 0.815 | 0.799 | False | 4.52e-07
+  k=1.8937e+06 T n=4 | z=1.1872e+10 kink (1 in band) | 1.03 | — | 0.995 | False | 3.83e-07
+  k=2.2298e+06 T n=4 | z=1.1872e+10 kink (1 in band) | 0.725 | 0.724 | 0.697 | False | 3.25e-07
+  k=2.6256e+06 T n=4 | z=1.1872e+10 kink (1 in band) | 0.943 | 0.991 | 0.871 | False | 2.75e-07
+  k=3.0917e+06 T n=4 | z=1.1872e+10 kink (1 in band) | 1.02 | — | 0.95 | False | 2.34e-07
+  k=3.6405e+06 T n=4 | z=1.1872e+10 kink (1 in band) | 0.854 | 0.857 | 0.759 | False | 1.98e-07
+  k=4.2867e+06 T n=4 | z=1.1872e+10 kink (1 in band) | 0.971 | — | 0.821 | False | 1.68e-07
+  k=4.2226e+07 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 0.905 | — | 1.01 | False | —
+  k=4.9721e+07 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 0.951 | — | 1 | False | 1.91e+00
+  k=5.8547e+07 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 0.989 | — | 1.01 | False | 5.30e-04
+  k=6.8939e+07 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 0.901 | — | 0.946 | False | 5.20e-04
+  k=8.1176e+07 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 0.956 | — | 0.947 | False | 9.44e-04
+  k=9.5585e+07 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 0.942 | — | 0.986 | False | 8.44e-04
+  k=1.1255e+08 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 1.03 | False | 7.69e-04
+  k=1.3253e+08 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.12 | — | 1.1 | False | 7.10e-04
+  k=1.5605e+08 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 0.986 | — | 0.942 | False | 6.64e-04
+  k=1.8375e+08 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.05 | — | 0.968 | False | 6.29e-04
+  k=2.1637e+08 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.07 | — | 0.965 | False | 6.02e-04
+  k=2.5478e+08 T n=4 | z=8.6448e+11 discontinuity (1 in band) | 1.12 | 423 | 0.965 | False | 5.82e-04
+  k=7.1046e+05 T n=5 | z=1.1872e+10 kink (1 in band) | 1.3 | — | 1.3 | False | 6.00e-04
+  k=8.3657e+05 T n=5 | z=1.1872e+10 kink (1 in band) | 0.831 | 0.831 | 0.828 | False | 5.14e-03
+  k=9.8506e+05 T n=5 | z=1.1872e+10 kink (1 in band) | 0.984 | 0.984 | 0.978 | False | 7.97e-07
+  k=1.1599e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 0.925 | 0.925 | 0.916 | False | 6.31e-07
+  k=1.3658e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 0.998 | 0.998 | 0.983 | False | 5.34e-07
+  k=1.6082e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 0.815 | 0.815 | 0.799 | False | 4.52e-07
+  k=1.8937e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 1.03 | — | 0.995 | False | 3.83e-07
+  k=2.2298e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 0.725 | 0.724 | 0.696 | False | 3.25e-07
+  k=2.6256e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 0.943 | 0.991 | 0.87 | False | 2.75e-07
+  k=3.0917e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 1.02 | — | 0.95 | False | 2.34e-07
+  k=3.6405e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 0.854 | 0.857 | 0.759 | False | 1.98e-07
+  k=4.2867e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 0.971 | — | 0.821 | False | 1.68e-07
+  k=5.0475e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 0.933 | 0.934 | 0.718 | False | 1.43e-07
+  k=5.9435e+06 T n=5 | z=1.1872e+10 kink (1 in band) | 0.741 | 0.739 | 0.489 | False | 1.21e-07
+  k=4.2226e+07 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 0.905 | — | 1.01 | False | —
+  k=4.9721e+07 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 0.95 | — | 1 | False | 1.91e+00
+  k=5.8547e+07 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 0.989 | — | 1.01 | False | 5.30e-04
+  k=6.8939e+07 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 0.907 | — | 0.951 | False | 5.20e-04
+  k=8.1176e+07 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 0.955 | — | 0.951 | False | 9.44e-04
+  k=9.5585e+07 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 0.938 | — | 0.989 | False | 8.44e-04
+  k=1.1255e+08 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 1.03 | False | 7.69e-04
+  k=1.3253e+08 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.12 | — | 1.1 | False | 7.10e-04
+  k=1.5605e+08 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 0.984 | — | 0.939 | False | 6.64e-04
+  k=1.8375e+08 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.05 | — | 0.972 | False | 6.29e-04
+  k=2.1637e+08 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.07 | — | 0.965 | False | 6.02e-04
+  k=2.5478e+08 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.12 | 423 | 0.965 | False | 5.82e-04
+  k=3.0000e+08 T n=5 | z=8.6448e+11 discontinuity (1 in band) | 1.19 | 1.2 | 1.04 | False | 5.67e-04
+  k=7.1046e+05 T n=6 | z=1.1872e+10 kink (1 in band) | 1.3 | — | 1.3 | False | 6.00e-04
+  k=8.3657e+05 T n=6 | z=1.1872e+10 kink (1 in band) | 0.831 | 0.831 | 0.828 | False | 5.14e-03
+  k=9.8506e+05 T n=6 | z=1.1872e+10 kink (1 in band) | 0.983 | 0.983 | 0.977 | False | 7.97e-07
+  k=1.1599e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.925 | 0.925 | 0.916 | False | 6.31e-07
+  k=1.3658e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.998 | 0.998 | 0.983 | False | 5.34e-07
+  k=1.6082e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.816 | 0.815 | 0.8 | False | 4.52e-07
+  k=1.8937e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 1.03 | — | 0.995 | False | 3.83e-07
+  k=2.2298e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.725 | 0.725 | 0.697 | False | 3.25e-07
+  k=2.6256e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.942 | 0.99 | 0.87 | False | 2.75e-07
+  k=3.0917e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 1.02 | — | 0.95 | False | 2.34e-07
+  k=3.6405e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.854 | 0.857 | 0.759 | False | 1.98e-07
+  k=4.2867e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.971 | — | 0.821 | False | 1.68e-07
+  k=5.0475e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.933 | 0.934 | 0.718 | False | 1.43e-07
+  k=5.9435e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.741 | 0.739 | 0.489 | False | 1.21e-07
+  k=6.9985e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.863 | 0.86 | 0.394 | False | 1.03e-07
+  k=8.2407e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 0.896 | 0.894 | 0.448 | False | 8.75e-08
+  k=9.7035e+06 T n=6 | z=1.1872e+10 kink (1 in band) | 1.02 | 1.02 | — | False | 7.43e-08
+  k=1.1426e+07 T n=6 | z=1.1872e+10 kink (1 in band) | 0.962 | — | — | False | 6.31e-08
+  k=4.2226e+07 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 0.905 | — | 1.01 | False | —
+  k=4.9721e+07 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 0.951 | — | 1 | False | 1.90e+00
+  k=5.8547e+07 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 0.99 | — | 1.01 | False | 5.30e-04
+  k=6.8939e+07 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 0.907 | — | 0.951 | False | 5.20e-04
+  k=8.1176e+07 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 0.954 | — | 0.95 | False | 9.44e-04
+  k=9.5585e+07 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 0.938 | — | 0.989 | False | 8.44e-04
+  k=1.1255e+08 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.01 | — | 1.03 | False | 7.69e-04
+  k=1.3253e+08 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.12 | — | 1.1 | False | 7.10e-04
+  k=1.5605e+08 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 0.984 | — | 0.939 | False | 6.64e-04
+  k=1.8375e+08 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.05 | — | 0.97 | False | 6.29e-04
+  k=2.1637e+08 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.07 | — | 0.963 | False | 6.02e-04
+  k=2.5478e+08 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.12 | 423 | 0.966 | False | 5.82e-04
+  k=3.0000e+08 T n=6 | z=8.6448e+11 discontinuity (1 in band) | 1.19 | 1.2 | 1.04 | False | 5.67e-04

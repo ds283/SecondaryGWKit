@@ -1,6 +1,6 @@
 # Hand-over campaign — implementation state
 
-**Last updated:** 2026-12-14 · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
+**Last updated:** 2026-12-15 · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
 which is outside them.** Prompt
 00 landed the reconnaissance as
 [`docs/handover/DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md); **prompt
@@ -228,6 +228,31 @@ every declared point, and, for the comparison, the off-node error the consumer s
 on with the hand-over at $e^5$. Its document opens with direct answers to eight stated questions. Break points come only from the cosmology's declaration, passed to the
 solvers as a list, never as literals: the user's standing requirement. The count is unchanged.
 
+**Prompt 19 landed on 2026-12-15**, on the laptop in a worktree of its own, Ray-free; its review
+passed nine of nine. At a declared QCD break point in $K$'s band, carrying $\alpha$ continuously and
+re-matching the representation there by production's own formula (R1) reproduces the numerical
+$T$ and $G$ in all 163 affected cells, at worst 1.3 times their own error. Handing over below the
+point (R3) does so in the 160 cells where it is defined. Re-selecting the non-oscillatory phase
+above the point (R2) is available in 12, because $K_c$ cannot solve the segment above it. The
+re-match removes $\tfrac12\Delta H/H$ exactly. R1's $2\theta$ ripple costs Levin no accuracy, and up
+to 79 times its work. Option (d), with R1 and a re-match at every declared point, reproduces the
+numerical solution at 50 of 50 $k$ on both backgrounds; its phase still differs across junction
+depths, by $2.16\times10^{-4}$ rad ($T$), at the $k$ whose break point changes side. In the band
+from $z_{e5}$ to today's stop, (d) hands production's consumer splines at most
+$2.4\times10^{-4}$ of the envelope (QCD, R1's ripple above the discontinuity; $1.2\times10^{-7}$ on
+LambdaCDM). A hand-over at $e^5$ with (b)+(c) hands them up to 0.17 ($T$) and 1.83 ($G$), because
+the numerical solution is then splined at up to 2.1 and 3.5 rad per interval.
+`[18-k-restarted-with-the-same-state-at-a-break-point-is-not-the-continued-solution]` is
+**closed**. `[18-the-representations-amplitude-jumps-with-h-at-qcds-break-points]`,
+`[18-the-exact-phase-is-not-non-oscillatory-across-a-qcd-break-point]`, `[17-kc-…]`, `[14-…]` and
+`[16-…]` are **narrowed**; the finding that $K_c$ cannot solve the segment above a break point goes
+into `[17-kc-…]`. Four issues are **opened**, so §3 holds **twenty-four**. Record:
+[`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md). Between option (d) and the hand-over at $e^5$,
+and the break-point treatment, the choice is the user's; 19 recommends nothing. During the review
+the orchestrator overwrote `out/c00_controls.txt` by running prompt 18's copy of its control
+script, and restored it from the run's JSON and console output, which agree line for line (log,
+"Orchestrator review").
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -258,7 +283,7 @@ solvers as a list, never as literals: the user's standing requirement. The count
 | 16 | [A prototype of the exact non-oscillatory phase](16-exact-phase-prototype.md) | **16** — not a workstream item; measures the two repairs of `[14-the-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]`, Liouville–Green in $x$ and the exact phase of Kummer's equation, against `mpmath` Bessel references at four constant $w$, for $T$ and $G$; laptop, worktree, Ray-free, no production change ([`orchestrator/prompt-16.md`](orchestrator/prompt-16.md)) | Opus | ✍️ 2026-12-14; amended the same day (§6, $K_c$) | ✅ 2026-12-14: reviewed on the laptop, 7/8; check 6 failed on §3's $K_c$ cost table (a copy of $K$'s rows), replaced from `out/s06_tables.md` on committing by the user's ruling | *"Record handover prompt 16, the exact-phase prototype"* | [`logs/16-…`](logs/16-exact-phase-prototype.md) |
 | 17 | [The collocation phase's domain](17-collocation-domain-and-handover-margin.md) | **17** — not a workstream item; on the user's choice of $K_c$ for `[14-…]` and `[16-…]`: where the collocation solve can start (domain top against top-interval $2\omega L$, on the constant-$w$ stand-ins against `mpmath`), and on production's LambdaCDM and QCD at production's $k$, its self-convergence in phase to $z = 0.1$, its break-point jumps, the repair's size against today's $\rho$ and $M$, and its cost; laptop, worktree, Ray-free, no production change ([`orchestrator/prompt-17.md`](orchestrator/prompt-17.md)) | Opus | ✍️ 2026-12-14 | ✅ 2026-12-14: reviewed on the laptop, 8/8; the control, the hand-over points, one Part 1 and one Part 2 cell and the repair's size at $k = 10^5$ recomputed by the orchestrator | *"Record handover prompt 17, the collocation phase's domain"* | [`logs/17-…`](logs/17-collocation-domain-and-handover-margin.md) |
 | 18 | [The hybrid phase from a deep start](18-hybrid-phase-from-a-deep-start.md) | **18** — not a workstream item; option (d) after 17's addendum: $K_c$ from a junction deep inside the horizon (nominally $e^5$, moved below a nearby break point by a per-$k$ rule), carried up past the hand-over to $z_{e2}$ by Kummer's equation as an initial-value problem (16's arm $K$), so the hand-over need not move; on the stand-ins against `mpmath`, and on production's LambdaCDM and QCD at production's $k$, with production's numerical $T$ as an independent check; laptop, worktree, Ray-free, no production change ([`orchestrator/prompt-18.md`](orchestrator/prompt-18.md)) | Opus | ✍️ 2026-12-14 | ✅ 2026-12-14: reviewed on the laptop, 8/8; both controls, the moved and an unmoved junction, one Part 1 and one Part 2 cell, and one sample of the numerical-$T$ check (production's match formula) recomputed by the orchestrator | *"Record handover prompt 18, the hybrid phase from a deep start"* | [`logs/18-…`](logs/18-hybrid-phase-from-a-deep-start.md) |
-| 19 | [The hybrid at the break points](19-the-hybrid-at-the-break-points.md) | **19** — not a workstream item; after 18, on the user's request: at a declared QCD break point in $K$'s band, three treatments against production's numerical $T$ and $G$ — carry $\alpha$ continuously and re-match (R1), re-select by $K_c$ and re-match (R2), hand over below it (R3) — R1's ripple as Levin sees it, and option (d) whole on both backgrounds with re-matching at every declared point; break points from the cosmology's declaration only, never literals; laptop, worktree, Ray-free, no production change ([`orchestrator/prompt-19.md`](orchestrator/prompt-19.md)) | Opus | ✍️ 2026-12-14 | — | — | — |
+| 19 | [The hybrid at the break points](19-the-hybrid-at-the-break-points.md) | **19** — not a workstream item; after 18, on the user's request: at a declared QCD break point in $K$'s band, three treatments against production's numerical $T$ and $G$ — carry $\alpha$ continuously and re-match (R1), re-select by $K_c$ and re-match (R2), hand over below it (R3) — R1's ripple as Levin sees it, and option (d) whole on both backgrounds with re-matching at every declared point; break points from the cosmology's declaration only, never literals; laptop, worktree, Ray-free, no production change ([`orchestrator/prompt-19.md`](orchestrator/prompt-19.md)) | Opus | ✍️ 2026-12-14 | ✅ 2026-12-15: reviewed on the laptop, 9/9; C1, C2 and C3, one re-match by hand (production's formula), the Part 1 cell and two Part 3 cells re-run, and one Part 4 off-node error at two $k$ recomputed by the orchestrator | *"Record handover prompt 19, the hybrid at the break points"* | [`logs/19-…`](logs/19-the-hybrid-at-the-break-points.md) |
 | B3 | Give the seam a contract | **B3** | — | ⬜ no | ⬜ | — | — |
 | B4 | Make `incomplete` unreachable | **B4** | — | ⬜ no | ⬜ | — | — |
 | C1 | The stop point as an identity | **C1** | — | ⬜ no | ⬜ | — | — |
@@ -302,7 +327,7 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 | 16 | **MEASUREMENT** | Measure the two repairs of `[14-the-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]` before one is chosen: $L_x$, first-order Liouville–Green in $x$ written in $z$ ($\omega_z^2 = Q_z - \tfrac12\{x, z\}$), and $K$, the exact non-oscillatory phase of Kummer's equation, started deep and integrated back through the hand-over window. Against `mpmath` Bessel-modulus references at $w = 1/3, 2/9, 1/5, 1/9$, for $T$ and $G$, with production's $L_z$ as the control. Readings: error against $x$ down to $x = 1$, $K$'s admixture, floor and steps per cycle, cost against the present quadrature, and what each repair needs from the real backgrounds. Readings fixed in `terms.md` before any $K$ run. | 16 | ✅ **Done, 2026-12-14**, on the laptop at `fdf0cb70` with its §6 from `812c9695`; Ray-free, no store, no production change. **The control** reproduces `[14-…]`'s $c_2$ to $3\times10^{-6}$ relative at $w$ = 2/9, 1/5, 1/9, in $T$ and in $G$. **$L_x$** removes it: $|c_2| \le 1.1\times10^{-7}$, slope −4.00; at $x = 19$ its $T$ phase error from $10^3$ is $-7.3\times10^{-5}$ to $-1.4\times10^{-4}$ rad, against $L_z$'s $+2.7$ to $+7.9\times10^{-3}$. **$K$** from $x_{\rm prod}$, $10^6$ or $L_x$'s data at $10^3$: $|e_\omega| \le 1.8\times10^{-12}$ and $|E| \le 8.9\times10^{-13}$ rad in the window. It keeps a start error as a $2\theta$ admixture (equal to $\delta_s$ to $2\times10^{-4}$), and its step count explodes in some cells (0.52–1.66 M steps at 1e-11; mechanism not established). **$K_c$** is at rounding in the window; it fails on $T$ below $x = 9.415$, where its condition number reaches $10^{13}$–$10^{16}$, and solves $G$ to $x = 1$. **Cost** against the residual table: $L_x$ 1.06–2.0×; $K$ from $x_{\rm prod}$ 3.4–11.7×; $K_c$ 0.08–0.19× ($G$) and 7.3–13.2× ($T$). $L_x$'s `dlnM_dz` needs $w'''$, which no model supplies. **On LambdaCDM** the $x^{-2}$ term is second order in the window ($\{1/s, s\} = 0$) and acts near $x_{\rm prod}$ ($\le 8.7\times10^{-8}$ rad); QCD not run. **`terms.md`**, as the readings came out: 1 holds in 52/80 cells, 2 in 7/32 families, 3 only literally (14 cells), 4 everywhere (not written blind), 5 in 8/8, 6 in 16/16. Review 7/8: check 6 failed on §3's $K_c$ cost table, a copy of $K$'s rows, replaced from `out/s06_tables.md` on committing by the user's ruling. Records: [`EXACT-PHASE-PROTOTYPE.md`](../../docs/handover/EXACT-PHASE-PROTOTYPE.md), [`docs/handover/exact-phase/`](../../docs/handover/exact-phase/). *Before it ran:* ✍️ **Written 2026-12-14, not run. Amended the same day, after dispatch** (its §6): a fourth arm, $K_c$, the exact phase by Chebyshev collocation on adaptive intervals with no boundary condition, as a Levin solve selects its smooth solution, with its conditioning floor measured. |
 | 17 | **MEASUREMENT** | Before the production repair by $K_c$, and before any decision on the hand-over window, measure the collocation phase's domain. **Part 1**, on prompt 16's constant-$w$ stand-ins against `mpmath`: the error at the domain top as the top falls from 25 to 2 and the top interval's $2\omega L$ runs from 10 to 1000, for $T$ and $G$; whether prompt 16's $T$ floor at 9.415 belongs to its domain (an interval to $x = 1$, through $T$'s turning point) or to the method; the error at production's hand-over, $x_T \approx 11.6$–18. **Part 2**, on production's LambdaCDM and QCD backgrounds built Ray-free, at production's $k$, from $z = 0.1$ to $z_{e3}$ and $z_{e2}$, split at the cosmology's break points. It reads the hand-over facts, the self-convergence of $\alpha$, `dlnM_dz` and $R$ in radians, an independent $L_x$ check on LambdaCDM, the repair's size against today's $\rho$ and $M$, $\alpha$'s jumps at break points, an a-priori phase budget, and the cost. Readings are fixed in `terms.md` before any run. | 17 | ✅ **Done, 2026-12-14**, on the laptop at `33ec748a`, Ray-free, no store, no production change. **The control** reproduces prompt 16's $K_c$ cell (146/146 lines). **Part 1** (2240 cells): at degree 24 the floor is $x_{\rm top} = 2$, the bottom of the list, in both sectors at every $w$ once the top interval's $2\omega L \ge 30$ (4 for $T$ at 1e-11 at five ($w$, $2\omega L$) pairs with $2\omega L \ge 300$); at $2\omega L = 10$ the top interval is accepted in 1 of 224 cells. No top interval holds a turning point. At production's $T$ and $G$ hand-over, $2\omega L \ge 30$: $e_\alpha \le 1.4\times10^{-13}$, `dlnM_dz` $\le 2.3\times10^{-12}$, phase at $x_{\rm prod}$ $\le 7\times10^{-14}$ rad. Degree 32 is worse conditioned and needs $2\omega L \ge 100$. **Part 2** (production's 50 $k$; LambdaCDM on 1778 nodes, QCD on `main.py`'s 2034; $T$'s stop from `numeric_with_phase_cut` run offline, at $x_T \approx 15.5$–15.7): **LambdaCDM** solves all 800 cells, self-converged to $10^{-15}$ rad at $z = 0.1$, $\alpha$ within $1.5\times10^{-12}$ of $L_x$; its $T$ repair is $+1.34\times10^{-4}$ rad at every $k$, `[00-tk-lg-truncation-floor]`'s $0.5/x_T^3$, and $G$'s $\le 1.3\times10^{-8}$. **QCD**: 260 of 800 solves have intervals not accepted (the stop's interval at 7–10 of 50 $k$ in $T$); where solved, $T$'s repair is $3\times10^{-6}$–$3\times10^{-3}$ rad and $G$'s $2\times10^{-6}$–$1.35\times10^{-3}$; self-convergence reaches $1.9\times10^{-5}$ rad, also in cells with no failed interval, and the a-priori phase budget does not bound it. $\alpha$ jumps by $-1.97\times10^{-3}$ at $z = 4.25\times10^7$, where $H$ itself jumps by 0.197%; 535 of 880 jumps exceed the band. **Cost** 0.04–0.09× the residual table. **`terms.md`**, as the readings came out: 1 holds at $2\omega L \ge 30$ (degree 24); 2 holds, $\Lambda^* = 30$; 3 holds on LambdaCDM, not on QCD (26–40 of 50 $k$); 4 does not hold; 5: material on LambdaCDM $T$ and on QCD in both sectors, negligible on LambdaCDM $G$. Records: [`COLLOCATION-DOMAIN.md`](../../docs/handover/COLLOCATION-DOMAIN.md), [`docs/handover/collocation-domain/`](../../docs/handover/collocation-domain/). **Addendum 1 (2026-12-14, after the review, on the user's request):** the solve started at $e^3$–$e^7$ ([`COLLOCATION-DOMAIN.md`](../../docs/handover/COLLOCATION-DOMAIN.md) §10). QCD failures fall from 18 ($T$) and 10 ($G$) of 50 $k$ at $e^3$ to 2 and 1 at $e^5$ and 1 and 1 at $e^7$, and never vanish; accepted solves disagree by up to $3.5\times10^{-4}$ rad where the condition number reaches $10^8$–$10^{10}$. With a 100-rad top-segment threshold at $e^5$, 5 ($T$) and 4 ($G$) $k$ are set aside and the rest solve at every setting to $1.7\times10^{-11}$ rad. Not fixed in advance. *Before it ran:* ✍️ **Written 2026-12-14.** |
 | 18 | **MEASUREMENT** | Before choosing between moving the hand-over and keeping it, measure a hybrid that keeps it: $K_c$ from a junction $z_j$ (nominally $z_{e5}$; a 150-rad per-$k$ rule moves it below a break point that falls close below) down to $z = 0.1$, and above $z_j$ prompt 16's $K$ integrated upward from $K_c$'s $(y, p)$ to $z_{e2}$, crossing break points with $\alpha$ and $\alpha'$ continuous. **Part 1**, on the constant-$w$ stand-ins: the error at production's $T$ and $G$ hand-over against junction depth, the admixture against the junction error, and $K$'s cost. **Part 2**, on LambdaCDM and QCD at production's 50 $k$, junctions $e^4$–$e^6$: whether every $k$ solves, self-convergence of $R$ to $z = 0.1$, checks against prompt 17's clean $K_c$ and against production's own numerical $T$ from the stop to $z_{e6}$, the admixture above the junction and above each break point crossed, the repair's size and cost. Readings fixed in `terms.md` before any run. | 18 | ✅ **Done, 2026-12-14**, on the laptop at `adbe0322`, Ray-free, no store, no production change; 24 min of wall time in 8 parallel shards. **The copies** of 16's and 17's scripts are byte-identical; **the controls** reproduce 16's $K$ cell (8/8 lines) and 17's QCD $e^5$ cell (6/6). **Part 1** (stand-ins, $x_j = x(e^4), x(e^5), x(e^6), 10^3$): at production's $T$ and $G$ hand-over the worst error is $1.95\times10^{-2}$ of the band $B$, set by $K$'s tolerance ($|e_\alpha| \approx 2\times10^{-14}$ at 1e-11), independent of $x_j$; phase $\le 5.5\times10^{-13}$ rad; $K_c$'s junction error $\le 1.6\times10^{-15}$, $K$'s $2\theta$ admixture $\le 6.0\times10^{-13}$. **Part 2** (600 cells, 50 $k$ × two sectors × two models × $n$ = 4, 5, 6, eight settings): every $K_c$ interval accepted and every $K$ run complete; the stricter test holds at $n$ = 5 and 6, fails in one QCD cell per sector at $n = 4$. The 150-rad rule moves 6 ($T$) and 5 ($G$) QCD $k$ at $n = 5$ (5 and 4 at 100 rad), none on LambdaCDM. Self-convergence of $R$ at $z = 0.1$ $\le 1.3\times10^{-12}$ (LambdaCDM) and $8.5\times10^{-11}$ rad (QCD); across $n$ $4\times10^{-14}$ and $2.1\times10^{-4}$ ($T$). **Against production's numerical $T$ and $G$**, stop to $z_{e6}$, bar 10× their measured own error ($\le 3.9\times10^{-8}$, $2.8\times10^{-7}$): LambdaCDM 50/50, worst 1.03× own error; QCD 37/50 ($T$) and 36/50 ($G$), failing exactly where $z = 8.64\times10^{11}$ is in the window, at $1.7$–$4.1\times10^{-4}$ ($T$), because the prompt's same-state restart makes $\alpha$ jump with $\alpha_{\rm lead}$; a continuous restart (variant c) leaves $6.9\times10^{-5}$, $\tfrac12\Delta H/H$. Production's present representation: $1.41\times10^{-4}$ / $2.6\times10^{-7}$ (LambdaCDM $T$/$G$), $4.96\times10^{-3}$ / $1.69\times10^{-3}$ (QCD). **Cost:** no step explosion (1e-11 steps 1.4–3.4× those at 1e-10); hybrid/clean $K_c$ from $z_{e3}$ ×14–67 median wall ($T$), hybrid/residual table ×1.0–3.5 ($T$), ×0.11–2.1 ($G$). **`terms.md`**, as the readings came out: 1 holds; 2 holds in Part 1, in Part 2 on LambdaCDM and in 304/400 ($T$) and 364/400 ($G$) on QCD; 3, 4 and 7 hold; 5 holds on LambdaCDM, partly on QCD; 6 holds on LambdaCDM, 37/50 and 36/50 on QCD; 8 material except LambdaCDM $G$. Records: [`HYBRID-PHASE.md`](../../docs/handover/HYBRID-PHASE.md), [`docs/handover/hybrid-phase/`](../../docs/handover/hybrid-phase/). *Before it ran:* ✍️ **Written 2026-12-14.** |
-| 19 | **MEASUREMENT** | Before choosing between option (d) and the hand-over at $e^5$ with (b)+(c), measure what the hybrid does at a declared break point in $K$'s band. **Part 1**, QCD, both sectors, $n$ = 4–6, every $k$ with a declared point between the numerical stop and the junction: R1 (carry $\alpha$ continuously, re-match $B$ and $\delta\theta$ by production's formula), R2 (re-select the non-oscillatory $\alpha$ above the point by $K_c$ up to $z_{e2}$, re-match), R3 (numerical solution carried below the point for that $k$; its phase per source-grid interval); against the numerical $T$ and $G$ at 10× their own error, with the re-matched constants, the $2\theta$ ripple and the cost. **Part 2**: R1's ripple as `AdaptiveLevin` sees it, on a model integral against dense quadrature. **Part 3**: option (d) whole, re-matched at every declared point, LambdaCDM and QCD, all 50 $k$, $n$ = 4–6: the numerical check, the across-depth difference, the repair's size and cost. **Part 4**, the other side: the off-node error production's consumer splines would hand on with the hand-over at $e^5$ (numerical $T$, $dT/dz$ and $G$ splined as `TkSourceFunctions` and `GkSourcePolicyData` spline them), against option (d)'s smooth parts splined the same way, against the same tight-tolerance reference; and the numerical-side cost. The document opens with direct answers to eight stated questions and a side-by-side table of the two designs. Controls: 18's two cells, and a null declared point on a stand-in. Break points only from `_cosmology_break_points`, passed as a list. Readings fixed in `terms.md` before any run. | 19 | ✍️ **Written 2026-12-14, not run.** |
+| 19 | **MEASUREMENT** | Before choosing between option (d) and the hand-over at $e^5$ with (b)+(c), measure what the hybrid does at a declared break point in $K$'s band. **Part 1**, QCD, both sectors, $n$ = 4–6, every $k$ with a declared point between the numerical stop and the junction: R1 (carry $\alpha$ continuously, re-match $B$ and $\delta\theta$ by production's formula), R2 (re-select the non-oscillatory $\alpha$ above the point by $K_c$ up to $z_{e2}$, re-match), R3 (numerical solution carried below the point for that $k$; its phase per source-grid interval); against the numerical $T$ and $G$ at 10× their own error, with the re-matched constants, the $2\theta$ ripple and the cost. **Part 2**: R1's ripple as `AdaptiveLevin` sees it, on a model integral against dense quadrature. **Part 3**: option (d) whole, re-matched at every declared point, LambdaCDM and QCD, all 50 $k$, $n$ = 4–6: the numerical check, the across-depth difference, the repair's size and cost. **Part 4**, the other side: the off-node error production's consumer splines would hand on with the hand-over at $e^5$ (numerical $T$, $dT/dz$ and $G$ splined as `TkSourceFunctions` and `GkSourcePolicyData` spline them), against option (d)'s smooth parts splined the same way, against the same tight-tolerance reference; and the numerical-side cost. The document opens with direct answers to eight stated questions and a side-by-side table of the two designs. Controls: 18's two cells, and a null declared point on a stand-in. Break points only from `_cosmology_break_points`, passed as a list. Readings fixed in `terms.md` before any run. | 19 | ✅ **Done, 2026-12-15** (run 2026-12-14), on the laptop at `0e3d296f`, Ray-free, no store, no production change; the runs of record took about 37 min in at most 8 processes. **The copies** of 18's scripts are byte-identical (14 files). **The controls:** C1 and C2 reproduce 18's cells (37/37 lines each); C3, a null declared point on the stand-in, agrees within $B$ in 24/24 and leaves $B$ and $\delta$ unchanged to $10^{-13}$; LambdaCDM's 300 Part 3 cells reproduce 18's lines. **Part 1** (163 QCD cells, $n$ = 4–6, bar 10× the numerical error): R1 82/82 ($T$) and 81/81 ($G$), worst 1.3×; R2 33/82 and 54/81, available in 12/163, and at 423× at $T$, $k = 2.5478\times10^8$ where readable; R3 80/82 and 80/81, undefined in 3. The re-match moves $B$ by $\sqrt{H_-/H_+}$ to $2.4\times10^{-9}$, and the worst error falls from $6.895\times10^{-5}$ to $2.78\times10^{-7}$. **Part 2:** `AdaptiveLevin` within tolerance in every integral (R1 worst $2.3\times10^{-9}$); work within 2× of a window below the point in 102/163, up to 78.9×. **Part 3** (600 cells, two settings): 50/50 everywhere, worst 1.3 ($T$) and 1.03 ($G$); on QCD $R$ differs across $n$ by $2.16\times10^{-4}$ ($T$) and $6.89\times10^{-5}$ ($G$), at the 7 and 11 $k$ whose point changes side; repair material in 648/648 ($T$) and 645/648 ($G$) QCD readings. **Part 4**, worst off-node error over the envelope in the band, (d) / hand-over at $e^5$ / today's hand-over: LambdaCDM $T$ $1.2\times10^{-7}$ / 0.171 / $4.6\times10^{-5}$, $G$ $1.1\times10^{-7}$ / 1.83 / $5.6\times10^{-2}$; QCD $T$ $1.46\times10^{-4}$ / 0.162 / $6.7\times10^{-5}$, $dT/dz$ $2.40\times10^{-4}$ / 0.136 / $4.5\times10^{-5}$, $G$ $1.41\times10^{-4}$ / 1.82 / $5.2\times10^{-2}$; the $e^5$ hand-over costs +76–186 $T$ samples and +43–100 $G$ solves per $k$. **`terms.md`**, as the readings came out: 1 R1 yes, R2 no, R3 in 160/163; 2 no (12/163); 3 accuracy yes, work no; 4 no; 5 yes; 6 up to 1.60 ($T$) and 4.12 ($G$) rad per interval; 7, 8 and 9 yes. Records: [`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md), [`docs/handover/hybrid-breakpoints/`](../../docs/handover/hybrid-breakpoints/). *Before it ran:* ✍️ **Written 2026-12-14.** |
 | B3 | **REMEDY** | Make `quality = "incomplete"` and `type = "fail"` load-bearing; add the missing `_classify_crossover` tests; fix the ungated dump at `main.py:2929`. No prerequisites. | — | ⬜ **Grouping only.** |
 | B4 | **REMEDY** | Size the $G$ overlap by construction with L1/L2 so that `_classify_crossover` cannot fail on the grid that ships. Needs A3 (the unit is grid intervals) and README §7 **D7**. | — | ⬜ **Grouping only.** |
 | C1 | **REMEDY** | Tighten `find_phase_extremum`'s `root_scalar` to a floor justified by the method; key the two WKB row types on the numeric row rather than on an absolute-`1e-7` match of a $z\sim10^{12}$ float; filter the stored initial values. | — | ⬜ **Grouping only.** |
@@ -499,6 +524,19 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   `[18-the-representations-amplitude-jumps-with-h-at-qcds-break-points]`). **Next step:** the user
   decides between the hybrid, a deeper hand-over and neither; the repair's prompts follow.
 
+  **Narrowed 2026-12-15 by prompt 19** ([`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) §7, [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md)). With $K$ carried continuously across
+  every declared point in its band and the representation re-matched at every declared point,
+  option (d) reproduces production's numerical $T$ within 10× its own error at 50 of 50 $k$ on QCD
+  too (every $n$ and setting, worst 1.3×), against 37 of 50 in prompt 18. The repair from
+  production's present phase is material at all 648 QCD readings, largest $9.88\times10^{-3}$. In
+  the band from $z_{e5}$ to today's stop, (d) hands production's consumer splines at most
+  $1.46\times10^{-4}$ ($T$) and $2.40\times10^{-4}$ ($dT/dz$) of the envelope on QCD, all above the
+  discontinuity (`[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]`),
+  and $1.2\times10^{-7}$ on LambdaCDM. A hand-over at $e^5$ with (b)+(c) hands them up to 0.17
+  (`[19-a-hand-over-at-e5-hands-the-consumers-errors-of-order-one]`). **Next step:** the user
+  decides between option (d) and a hand-over at $e^5$, and the break-point treatment; the repair's
+  prompts follow.
+
 - **[16-the-gk-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]** *(opened 2026-12-14 by
   prompt 16, its `issues.md` item 2)* — Production's Liouville–Green frequency for $G_k$,
   $\sqrt{Q_z}$ from `WKB_Gk.Gk_omegaEff_sq`, is off by $(1-m^2)/(8m^2x^2)$ with $x = k\tau$,
@@ -532,6 +570,12 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   $1.69\times10^{-3}$ on QCD, from the stop to $z_{e6}$; the hybrid is within the numerical error
   at all 50 $k$ on LambdaCDM and at 36 of 50 on QCD (the rest are the two `[18-…]` break-point
   issues). **Next step:** as `[14-…]`.
+
+  **Narrowed 2026-12-15 by prompt 19** ([`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) §7, [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md)). Option (d), as in `[14-…]`,
+  reproduces production's numerical $G$ at 50 of 50 $k$ on QCD (worst 1.03×), against 36 of 50 in
+  prompt 18; the repair is material at 645 of 648 QCD readings, largest $1.39\times10^{-3}$. Off the
+  nodes in the band it hands the consumers $1.41\times10^{-4}$ on QCD and $1.1\times10^{-7}$ on
+  LambdaCDM; a hand-over at $e^5$ hands them up to 1.83. **Next step:** as `[14-…]`.
 
 - **[17-kc-with-no-boundary-condition-does-not-solve-every-segment-of-qcds-domain]** *(opened
   2026-12-14 by prompt 17, its `issues.md` item 3)* — On production's QCD background, 260 of 800
@@ -577,25 +621,16 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   three `[18-…]` issues. **Next step:** the user's choice between the hybrid, a deeper hand-over
   and neither, and with it the break-point treatment.
 
-- **[18-k-restarted-with-the-same-state-at-a-break-point-is-not-the-continued-solution]** *(opened
-  2026-12-14 by prompt 18, its `issues.md`)* — Prompt 18 restarts $K$ across a break point with
-  the state $(y, p, R)$ unchanged. Because $y = \ln(\alpha/\alpha_{\rm lead})$, $\alpha$ then jumps
-  with $\alpha_{\rm lead}$, while the numerical $T$ and $G$ carry the function and its derivative
-  across, so that $\alpha$ is continuous and $p$ jumps by $-\Delta a_t$ (the friction coefficient
-  in $t$). At $z = 8.64\times10^{11}$ $\alpha_{\rm lead}$ jumps by $-5.27\times10^{-4}$ ($T$) and
-  $-1.38\times10^{-4}$ ($G$); at $1.19\times10^{10}$ by $\sim10^{-12}$–$10^{-9}$, harmless. Measured
-  on QCD at every $n$, at the 13 ($T$, $k \ge 4.22\times10^7$) and 14 ($G$, $k \ge 3.59\times10^7$)
-  $k$ where $8.64\times10^{11}$ lies between the stop and $z_{e6}$: the hybrid's error against the
-  numerical solution is $1.7$–$4.1\times10^{-4}$ ($T$) and $0.56$–$2.1\times10^{-4}$ ($G$) of the
-  envelope, 210–14,000 times the numerical error; the eight settings agree to $10^{-10}$, so
-  self-convergence cannot see it. A continuous restart (18's variant c) brings every such cell to
-  $6.88$–$6.89\times10^{-5}$, the next issue. **Impact:** the hybrid's rule at a break point, not
-  $K_c$. **Next step:** the user's. Records: [`hybrid-phase/issues.md`](../../docs/handover/hybrid-phase/issues.md), `out/p3_readings.txt`. Assigned to this
-  campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-  **Next step (2026-12-14):** prompt 19 measures carry-and-re-match (R1), re-select-and-re-match
-  (R2) and hand-over-below (R3) at every declared break point in $K$'s band, against the numerical
-  $T$ and $G$, and R1's ripple as Levin sees it.
+  **Narrowed 2026-12-15 by prompt 19** ([`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) §5.3 and §7, [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md)). Below the junction,
+  with a re-match at every declared point, $K_c$ accepted every interval in all 600 Part 3 cells at
+  both settings. Above a declared point in $K$'s band, on $[u_b + 10^{-12}, t(z_{e2})]$ (R2), it
+  does not: it is available (every interval accepted and the stricter test held, at all four
+  settings) in 12 of 163 cells, none for $T$. The unavailable segments span 22.8–555.6 rad ($T$)
+  and 35.2–494.8 rad ($G$); with the top at $z_{e1}$, none of the 151 is available. Where every
+  interval was accepted it can still be wrong: $T$, $k = 2.5478\times10^8$, at 423 times the
+  numerical error, with condition numbers up to $1.78\times10^9$. `issues.md` proposed this as
+  `[19-kc-cannot-solve-the-segment-above-a-qcd-break-point-at-most-k]`; it is recorded here
+  instead, because it is this issue on a new segment. **Next step:** unchanged, the user's.
 
 - **[18-the-representations-amplitude-jumps-with-h-at-qcds-break-points]** *(opened 2026-12-14 by
   prompt 18, its `issues.md`)* — QCD's $H$ is discontinuous at its break points ($+1.97\times10^{-3}$
@@ -615,6 +650,16 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   (R2) and hand-over-below (R3) at every declared break point in $K$'s band, against the numerical
   $T$ and $G$, and R1's ripple as Levin sees it.
 
+  **Narrowed 2026-12-15 by prompt 19** ([`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) §5.2, [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md)). A re-match at the point, by
+  production's own matching formula from $T$ and $T'$ on the side above, removes it. At all 77
+  re-matches at $8.64\times10^{11}$, $B'/B_{\rm equiv} - 1 - \tfrac12\Delta H/H = -2.37\times10^{-9}$,
+  the square root's second-order term, and $\delta$ moves by at most $6.7\times10^{-14}$ rad; the
+  orchestrator re-derived one re-match by hand to $2\times10^{-16}$. At the 163 affected cells the
+  worst error against the numerical solution falls from up to $6.895\times10^{-5}$ to at most
+  $2.78\times10^{-7}$. **What remains:** production's representation has no re-match, and carries
+  the factor wherever it is matched on one side of a discontinuity and used on the other.
+  **Next step:** the user's, with the choice of design.
+
 - **[18-the-exact-phase-is-not-non-oscillatory-across-a-qcd-break-point]** *(opened 2026-12-14 by
   prompt 18, its `issues.md`)* — Where $\alpha$ is continued across a QCD break point, as the
   numerical solution is, the result above it carries a $2\theta$ admixture: $K_c$ with no boundary
@@ -632,6 +677,77 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   **Next step (2026-12-14):** prompt 19 measures carry-and-re-match (R1), re-select-and-re-match
   (R2) and hand-over-below (R3) at every declared break point in $K$'s band, against the numerical
   $T$ and $G$, and R1's ripple as Levin sees it.
+
+  **Narrowed 2026-12-15 by prompt 19** ([`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) §5.4, §6 and §7.5, [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md)). R1's ripple
+  above a point equals $\sqrt{\Delta y^2 + (\Delta p/2\alpha)^2}$ at the point: $1.38$–$5.82\times10^{-4}$
+  above $8.64\times10^{11}$, up to $7.5\times10^{-7}$ above $1.19\times10^{10}$. It costs
+  `AdaptiveLevin`, called as production calls it, no accuracy: all 163 integrals are within
+  tolerance, worst $2.3\times10^{-9}$. Where $K_c$ spans the kink at $1.19\times10^{10}$ inside the
+  check window, a re-match there brings the tight-level error from $1.0\times10^{-7}$ and
+  $5.4\times10^{-8}$ to $5.16$ and $5.97\times10^{-10}$; all 16 such cells are within 1.33 times the
+  own error. What remains is in `[19-the-ripple-…]`, `[19-the-phase-differs-…]` and
+  `[19-levins-work-…]`; the re-selection that would remove the ripple is `[17-kc-…]`'s. **Next
+  step:** the user's.
+
+- **[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]** *(opened
+  2026-12-15 by prompt 19, its `issues.md`)* — Under option (d) with R1, $\alpha$ and the amplitude
+  carry the $2\theta$ ripple above $z = 8.64\times10^{11}$. Production's consumers spline the phase,
+  the amplitude and $d\ln M/dz$ through source-grid samples, and at 0.2–1.4 rad per interval a
+  cubic spline cannot follow a ripple at $2\theta$. Measured in Part 4 on QCD, off the nodes, over
+  the envelope: $T$ up to $1.46\times10^{-4}$, $dT/dz$ $2.40\times10^{-4}$, $G$ $1.41\times10^{-4}$
+  (all at $k = 3\times10^8$), with 293, 571 and 115 intervals above $10^{-6}$; below every
+  discontinuity at most $1.48\times10^{-7}$. Read directly at the same points the representation is
+  within $1.55\times10^{-8}$ ($T$) and $1.91\times10^{-9}$ ($G$); on LambdaCDM the consumer's worst
+  is $1.16\times10^{-7}$. The error grows with $k$, from $1.07\times10^{-6}$ at $6.89\times10^7$; it
+  is above today's hand-over baseline at 3 of 50 $k$ for $T$ and 7 for $dT/dz$, below it at all
+  6 $G$ $k$. **Impact:** what option (d) with R1 hands production's consumers above QCD's
+  discontinuity; still $10^2$–$10^3$ times below a hand-over at $e^5$. **Next step:** the user's.
+  Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md), `out/p5_readings_part4.txt`. Assigned to
+  this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[19-the-phase-differs-across-junction-depths-where-a-break-point-changes-side]** *(opened
+  2026-12-15 by prompt 19, its `issues.md`)* — Under option (d) with R1, $R$ from the stop down
+  depends on the junction depth $n$ where a declared point lies in $K$'s band at some $n$ and below
+  the junction at others: above the point, $K$'s rippled $\alpha$ is used at one depth and $K_c$'s
+  non-oscillatory one at the other. Both are exact phases, and the numerical check holds at every
+  $n$. Measured on QCD (reference setting): at the 7 $T$ $k$ concerned, $R$ to $z = 0.1$ differs
+  across $n$ by up to $2.16\times10^{-4}$ rad and $\alpha$ at the stop by $5.0\times10^{-4}$, while
+  $R_{\rm eff}$ plus the stop's matched $\delta$ agrees to $4.8\times10^{-8}$; at the 11 $G$ $k$, $R$
+  differs by $6.89\times10^{-5}$ and that sum does not close ($1.03\times10^{-4}$), which is not
+  explained (formed after the runs; log deviation 12). At the other 43 and 39 $k$, $R$ agrees to
+  $1.3$–$1.4\times10^{-10}$, though $\alpha$ at the stop only to $2.9$–$3.8\times10^{-10}$, above
+  $B$. Prompt 18 had $2.08\times10^{-4}$ and $1.40\times10^{-5}$. **Impact:** the phase handed on
+  below the stop is not unique at those $k$. **Next step:** the user's: whether the phase must be
+  depth-independent as a function, or only the representation. Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md),
+  `out/p5_readings_part3.txt`. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[19-levins-work-on-a-window-above-a-qcd-break-point-is-up-to-79-times-a-window-below]**
+  *(opened 2026-12-15 by prompt 19, its `issues.md`)* — `AdaptiveLevin`, called as production calls
+  it for a `QuadSourceIntegral`, integrating the representation over the window from the lowest
+  point in $K$'s band to the stop, stays within tolerance, but its work is within a factor 2 of a
+  window of the same length just below the point in only 102 of 163 cells (42 of 77 above
+  $8.64\times10^{11}$, 60 of 86 above $1.19\times10^{10}$). R1 against that baseline in $f$
+  evaluations: 0.23–78.9. Above the discontinuity, in the 17 cells where R2 was read, the medians
+  are 5.40 (R1) and 1.65 (R2); above the kink both are 1.00; R2, with no ripple, reaches 31.7, so
+  not all of the excess is the ripple. The baseline can hold up to $1.1\times10^3$ cycles against
+  R1's 62.4 (log, observation 3). **Impact:** a cost, not an accuracy loss. **Next step:** the
+  user's. Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md), `out/p5_readings_part2.txt`. Assigned to this campaign.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[19-a-hand-over-at-e5-hands-the-consumers-errors-of-order-one]** *(opened 2026-12-15 by prompt
+  19, its `issues.md`)* — With the hand-over moved to $e^5$ under prompt 17's rules (b)+(c), the
+  consumers read the numerical solution through their splines in the band between that stop and
+  today's (`TkSourceFunctions._build_numeric`'s $T$ and $dT/dz$, `GkSourcePolicyData`'s $G$), at up
+  to 2.1 rad ($T$) and 3.5 rad ($G$) per source-grid interval. Measured in Part 4, off the nodes,
+  over the envelope: LambdaCDM $T$ $0.171$, $dT/dz$ $0.143$, $G$ $1.83$; QCD $0.162$, $0.136$,
+  $1.82$. The node values' own error is at most $1.6\times10^{-8}$ ($T$) and $1.1\times10^{-7}$
+  ($G$), so the splines, not the solution, set the error; the orchestrator recomputed two
+  intervals from its own spline and reference (0.1648 against 0.1652; 0.0194 against 0.0192).
+  Today's hand-over, read the same way over its last intervals, is $4.6$–$6.7\times10^{-5}$ ($T$)
+  and $5.2$–$5.6\times10^{-2}$ ($G$), which item D1 and `[06-source-spline-residual-vs-handover]`
+  describe. **Impact:** under that design the error handed on in the band is of order one for
+  $G$. **Next step:** the user's. Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md), `out/p5_readings_part4.txt`.
+  Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
   15, its `issues.md` item 2)* — The oracle `analytic_rad` reports itself unconverged on 605 of
@@ -862,6 +978,37 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by prompt 19, 2026-12-15 (records in [`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) and [`docs/handover/hybrid-breakpoints/`](../../docs/handover/hybrid-breakpoints/)):
+
+- **[18-k-restarted-with-the-same-state-at-a-break-point-is-not-the-continued-solution]** *(opened
+  2026-12-14 by prompt 18, its `issues.md`)* — Prompt 18 restarts $K$ across a break point with
+  the state $(y, p, R)$ unchanged. Because $y = \ln(\alpha/\alpha_{\rm lead})$, $\alpha$ then jumps
+  with $\alpha_{\rm lead}$, while the numerical $T$ and $G$ carry the function and its derivative
+  across, so that $\alpha$ is continuous and $p$ jumps by $-\Delta a_t$ (the friction coefficient
+  in $t$). At $z = 8.64\times10^{11}$ $\alpha_{\rm lead}$ jumps by $-5.27\times10^{-4}$ ($T$) and
+  $-1.38\times10^{-4}$ ($G$); at $1.19\times10^{10}$ by $\sim10^{-12}$–$10^{-9}$, harmless. Measured
+  on QCD at every $n$, at the 13 ($T$, $k \ge 4.22\times10^7$) and 14 ($G$, $k \ge 3.59\times10^7$)
+  $k$ where $8.64\times10^{11}$ lies between the stop and $z_{e6}$: the hybrid's error against the
+  numerical solution is $1.7$–$4.1\times10^{-4}$ ($T$) and $0.56$–$2.1\times10^{-4}$ ($G$) of the
+  envelope, 210–14,000 times the numerical error; the eight settings agree to $10^{-10}$, so
+  self-convergence cannot see it. A continuous restart (18's variant c) brings every such cell to
+  $6.88$–$6.89\times10^{-5}$, the next issue. **Impact:** the hybrid's rule at a break point, not
+  $K_c$. **Next step:** the user's. Records: [`hybrid-phase/issues.md`](../../docs/handover/hybrid-phase/issues.md), `out/p3_readings.txt`. Assigned to this
+  campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Next step (2026-12-14):** prompt 19 measures carry-and-re-match (R1), re-select-and-re-match
+  (R2) and hand-over-below (R3) at every declared break point in $K$'s band, against the numerical
+  $T$ and $G$, and R1's ripple as Levin sees it.
+
+  **Closed 2026-12-15 by prompt 19** ([`HYBRID-BREAKPOINTS.md`](../../docs/handover/HYBRID-BREAKPOINTS.md) §5.1 and §7.1, [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md)). The same-state restart is
+  not used. $K$ restarted continuously at every point it crosses (18's variant c: $\alpha$
+  continuous, $p$ moved by $-\Delta a_t$), with the representation re-matched there (R1), is within
+  10 times the numerical solution's own error in all 163 QCD cells with a declared point in $K$'s
+  band (1,304 of 1,304 cell-settings, worst 1.3×). Option (d) built that way is within it at 50 of
+  50 $k$ on both models, both sectors, $n$ = 4–6 and both settings. What the continuous restart
+  left, $\tfrac12\Delta H/H$, is `[18-the-representations-amplitude-jumps-with-h-at-qcds-break-points]`,
+  narrowed the same day.
 
 Closed at `levin-phase-floor`'s close, 2026-12-12, on the user's word (that board's Decisions, **Campaign close**). Each was assigned to that campaign on 2026-10-25 and stayed here:
 

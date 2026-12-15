@@ -1,0 +1,121 @@
+# p2_levin_shard1of7.txt
+# script p2_levin.py sha256 f87307164a88951f63ccbcc1b409f0613a2c2f50c1fea7af60ff0a9d695fe38f
+# imports bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# imports from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# imports p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# imports bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# imports from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# imports from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# imports from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# imports from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# imports from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# imports from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# imports from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# imports from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+QCD k=7.1046e+05 G n=4: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.00; costs nothing True; R2 upper {'intervals': 1, 'failed': 0, 'span_rad': 45.96397046247863, 'available': True, 'strict': True}
+    R1: ref -2.160836236129e+10 (err 8.5e-04, 0.93 cycles) | Levin -2.160836236129e+10 |L-ref| 2.63e-04 rel 1.22e-14 abserr 6.5e-03 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    R2: ref -2.160836236071e+10 (err 1.9e-04, 0.93 cycles) | Levin -2.160836236072e+10 |L-ref| 1.21e-02 rel 5.59e-13 abserr 6.5e-03 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    baseline: ref +4.856068784065e+10 (err 6.7e-04, 1.16 cycles) | Levin +4.856068784065e+10 |L-ref| 3.05e-04 rel 6.28e-15 abserr 8.4e-03 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=7.1046e+05 G n=5: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.00; costs nothing True; R2 upper {'intervals': 1, 'failed': 0, 'span_rad': 45.96397046247863, 'available': True, 'strict': True}
+    R1: ref -2.160836236114e+10 (err 8.6e-04, 0.93 cycles) | Levin -2.160836236115e+10 |L-ref| 1.20e-02 rel 5.57e-13 abserr 6.3e-03 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    R2: ref -2.160836236071e+10 (err 1.9e-04, 0.93 cycles) | Levin -2.160836236072e+10 |L-ref| 1.21e-02 rel 5.59e-13 abserr 6.5e-03 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    baseline: ref +4.856068784059e+10 (err 1.5e-03, 1.16 cycles) | Levin +4.856068784059e+10 |L-ref| 7.17e-04 rel 1.48e-14 abserr 1.3e-02 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=7.1046e+05 G n=6: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.00; costs nothing True; R2 upper {'intervals': 1, 'failed': 0, 'span_rad': 45.96397046247863, 'available': True, 'strict': True}
+    R1: ref -2.160836236118e+10 (err 3.7e-04, 0.93 cycles) | Levin -2.160836236117e+10 |L-ref| 1.26e-02 rel 5.83e-13 abserr 6.6e-03 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    R2: ref -2.160836236071e+10 (err 1.9e-04, 0.93 cycles) | Levin -2.160836236072e+10 |L-ref| 1.21e-02 rel 5.59e-13 abserr 6.5e-03 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    baseline: ref +4.856068784066e+10 (err 1.3e-03, 1.16 cycles) | Levin +4.856068784067e+10 |L-ref| 7.03e-03 rel 1.45e-13 abserr 9.9e-03 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=7.1046e+05 T n=4: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.00; costs nothing True; R2 upper {'intervals': 64, 'failed': 64, 'span_rad': 26.546227821232034, 'available': False, 'strict': False}
+    R1: ref +6.395052548920e-03 (err 4.9e-17, 0.32 cycles) | Levin +6.395052548920e-03 |L-ref| 6.07e-18 rel 9.49e-16 abserr 2.3e-16 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    R2: —
+    baseline: ref -6.740987587335e-03 (err 6.1e-18, 0.36 cycles) | Levin -6.740987587335e-03 |L-ref| 2.52e-17 rel 3.73e-15 abserr 1.8e-16 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=7.1046e+05 T n=5: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.00; costs nothing True; R2 upper {'intervals': 64, 'failed': 64, 'span_rad': 26.546227821232034, 'available': False, 'strict': False}
+    R1: ref +6.395052548920e-03 (err 5.1e-17, 0.32 cycles) | Levin +6.395052548920e-03 |L-ref| 6.94e-18 rel 1.09e-15 abserr 2.3e-16 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    R2: —
+    baseline: ref -6.740987587335e-03 (err 6.9e-18, 0.36 cycles) | Levin -6.740987587335e-03 |L-ref| 2.52e-17 rel 3.73e-15 abserr 1.8e-16 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=7.1046e+05 T n=6: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.00; costs nothing True; R2 upper {'intervals': 64, 'failed': 64, 'span_rad': 26.546227821232034, 'available': False, 'strict': False}
+    R1: ref +6.395052548920e-03 (err 5.0e-17, 0.32 cycles) | Levin +6.395052548920e-03 |L-ref| 6.94e-18 rel 1.09e-15 abserr 2.3e-16 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    R2: —
+    baseline: ref -6.740987587335e-03 (err 5.2e-18, 0.36 cycles) | Levin -6.740987587335e-03 |L-ref| 2.52e-17 rel 3.73e-15 abserr 1.8e-16 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=2.2298e+06 G n=4: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 5.71; costs nothing False; R2 upper {'intervals': 2, 'failed': 0, 'span_rad': 176.03985825006825, 'available': False, 'strict': False}
+    R1: ref +1.053320013484e+10 (err 2.5e-03, 11.32 cycles) | Levin +1.053320013484e+10 |L-ref| 1.98e-03 rel 1.88e-13 abserr 1.3e+01 within True | regions 1 (simple 0) solves 7 f-evals 1952
+    R2: ref +1.053320013596e+10 (err 1.2e-02, 11.32 cycles) | Levin +1.053320013595e+10 |L-ref| 8.64e-03 rel 8.20e-13 abserr 1.2e-01 within True | regions 4 (simple 4) solves 31 f-evals 10832
+    baseline: ref -1.144379750840e+10 (err 7.5e-03, 44.41 cycles) | Levin -1.144379750839e+10 |L-ref| 3.06e-03 rel 2.68e-13 abserr 8.8e-04 within True | regions 1 (simple 0) solves 7 f-evals 342
+QCD k=2.2298e+06 G n=5: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 0.25 solves 0.23 f-evals 0.25; costs nothing True; R2 upper {'intervals': 2, 'failed': 0, 'span_rad': 176.03985825006825, 'available': False, 'strict': False}
+    R1: ref +1.053320013483e+10 (err 2.9e-03, 11.32 cycles) | Levin +1.053320013482e+10 |L-ref| 6.92e-03 rel 6.57e-13 abserr 8.7e+00 within True | regions 1 (simple 0) solves 7 f-evals 1952
+    R2: ref +1.053320013596e+10 (err 1.2e-02, 11.32 cycles) | Levin +1.053320013595e+10 |L-ref| 8.64e-03 rel 8.20e-13 abserr 1.2e-01 within True | regions 4 (simple 4) solves 31 f-evals 10832
+    baseline: ref -1.144379750839e+10 (err 9.9e-03, 44.41 cycles) | Levin -1.144379750839e+10 |L-ref| 1.98e-03 rel 1.73e-13 abserr 8.7e-01 within True | regions 4 (simple 2) solves 31 f-evals 7934
+QCD k=2.2298e+06 G n=6: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 0.33 solves 0.30 f-evals 0.39; costs nothing True; R2 upper {'intervals': 2, 'failed': 0, 'span_rad': 176.03985825006825, 'available': False, 'strict': False}
+    R1: ref +1.053320013486e+10 (err 2.2e-03, 11.32 cycles) | Levin +1.053320013486e+10 |L-ref| 3.35e-03 rel 3.18e-13 abserr 7.3e+00 within True | regions 1 (simple 0) solves 7 f-evals 1952
+    R2: ref +1.053320013596e+10 (err 1.2e-02, 11.32 cycles) | Levin +1.053320013595e+10 |L-ref| 8.64e-03 rel 8.20e-13 abserr 1.2e-01 within True | regions 4 (simple 4) solves 31 f-evals 10832
+    baseline: ref -1.144379750845e+10 (err 7.8e-03, 44.41 cycles) | Levin -1.144379750842e+10 |L-ref| 2.98e-02 rel 2.60e-12 abserr 1.1e+00 within True | regions 3 (simple 0) solves 23 f-evals 4974
+QCD k=2.2298e+06 T n=4: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 2.00 solves 2.14 f-evals 5.31; costs nothing False; R2 upper {'intervals': 2, 'failed': 0, 'span_rad': 101.57130021313648, 'available': False, 'strict': False}
+    R1: ref +1.954791367256e-04 (err 1.2e-17, 6.27 cycles) | Levin +1.954791367257e-04 |L-ref| 4.94e-17 rel 2.52e-13 abserr 4.7e-15 within True | regions 2 (simple 2) solves 15 f-evals 5234
+    R2: ref +1.954791367292e-04 (err 5.1e-18, 6.27 cycles) | Levin +1.954791367292e-04 |L-ref| 4.85e-17 rel 2.48e-13 abserr 3.5e-16 within True | regions 1 (simple 0) solves 7 f-evals 2274
+    baseline: ref -1.335917492680e-05 (err 2.6e-18, 22.12 cycles) | Levin -1.335917492680e-05 |L-ref| 2.31e-18 rel 1.73e-13 abserr 1.0e-18 within True | regions 1 (simple 0) solves 7 f-evals 986
+QCD k=2.2298e+06 T n=5: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.33; costs nothing True; R2 upper {'intervals': 2, 'failed': 0, 'span_rad': 101.57130021313648, 'available': False, 'strict': False}
+    R1: ref +1.954791367257e-04 (err 1.2e-17, 6.27 cycles) | Levin +1.954791367257e-04 |L-ref| 6.26e-18 rel 3.20e-14 abserr 4.8e-15 within True | regions 2 (simple 2) solves 15 f-evals 5234
+    R2: ref +1.954791367292e-04 (err 5.1e-18, 6.27 cycles) | Levin +1.954791367292e-04 |L-ref| 4.85e-17 rel 2.48e-13 abserr 3.5e-16 within True | regions 1 (simple 0) solves 7 f-evals 2274
+    baseline: ref -1.335917492692e-05 (err 1.0e-18, 22.12 cycles) | Levin -1.335917492691e-05 |L-ref| 1.74e-18 rel 1.30e-13 abserr 5.4e-16 within True | regions 2 (simple 0) solves 15 f-evals 3946
+QCD k=2.2298e+06 T n=6: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 0.67 solves 0.65 f-evals 0.76; costs nothing True; R2 upper {'intervals': 2, 'failed': 0, 'span_rad': 101.57130021313648, 'available': False, 'strict': False}
+    R1: ref +1.954791367256e-04 (err 1.9e-17, 6.27 cycles) | Levin +1.954791367257e-04 |L-ref| 1.97e-17 rel 1.01e-13 abserr 4.7e-15 within True | regions 2 (simple 2) solves 15 f-evals 5234
+    R2: ref +1.954791367292e-04 (err 5.1e-18, 6.27 cycles) | Levin +1.954791367292e-04 |L-ref| 4.85e-17 rel 2.48e-13 abserr 3.5e-16 within True | regions 1 (simple 0) solves 7 f-evals 2274
+    baseline: ref -1.335917492692e-05 (err 6.1e-19, 22.12 cycles) | Levin -1.335917492692e-05 |L-ref| 4.47e-18 rel 3.35e-13 abserr 6.1e-15 within True | regions 3 (simple 0) solves 23 f-evals 6906
+QCD k=6.9985e+06 G n=6: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.25 solves 1.26 f-evals 4.30; costs nothing False; R2 upper {'intervals': 2, 'failed': 0, 'span_rad': 585.3533534000059, 'available': True, 'strict': True}
+    R1: ref +6.805808731479e+08 (err 2.6e-03, 43.93 cycles) | Levin +6.805808726350e+08 |L-ref| 5.13e-01 rel 7.54e-10 abserr 9.0e+00 within True | regions 5 (simple 2) solves 39 f-evals 10572
+    R2: ref +6.805808706471e+08 (err 3.1e-03, 43.93 cycles) | Levin +6.805808706652e+08 |L-ref| 1.80e-02 rel 2.65e-11 abserr 7.0e-02 within True | regions 2 (simple 0) solves 15 f-evals 2658
+    baseline: ref +2.604060009465e+09 (err 9.1e-02, 553.51 cycles) | Levin +2.604060009316e+09 |L-ref| 1.49e-01 rel 5.71e-11 abserr 1.0e-02 within True | regions 4 (simple 0) solves 31 f-evals 2460
+QCD k=6.9985e+06 T n=6: u_low z=1.1872e+10 (kink), points inside the window []; R1/baseline regions 1.20 solves 1.21 f-evals 2.06; costs nothing False; R2 upper {'intervals': 2, 'failed': 0, 'span_rad': 337.027345207919, 'available': False, 'strict': False}
+    R1: ref +9.625413613888e-05 (err 1.9e-17, 25.00 cycles) | Levin +9.625413613889e-05 |L-ref| 6.87e-18 rel 7.14e-14 abserr 3.2e-12 within True | regions 6 (simple 3) solves 47 f-evals 15142
+    R2: ref +9.625413616337e-05 (err 1.9e-17, 25.00 cycles) | Levin +9.625413616336e-05 |L-ref| 1.52e-17 rel 1.58e-13 abserr 4.2e-16 within True | regions 2 (simple 0) solves 15 f-evals 3302
+    baseline: ref +3.366520359168e-08 (err 3.8e-20, 272.42 cycles) | Levin +3.366520359109e-08 |L-ref| 5.90e-19 rel 1.75e-11 abserr 5.8e-19 within True | regions 5 (simple 1) solves 39 f-evals 7352
+QCD k=5.8547e+07 G n=4: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 2.00 solves 2.14 f-evals 2.14; costs nothing False; R2 upper {'intervals': 64, 'failed': 64, 'span_rad': 67.48272611123213, 'available': False, 'strict': False}
+    R1: ref -1.473647118535e+12 (err 3.7e-01, 2.67 cycles) | Levin -1.473647118535e+12 |L-ref| 2.75e-01 rel 1.87e-13 abserr 9.6e+01 within True | regions 2 (simple 2) solves 15 f-evals 5556
+    R2: —
+    baseline: ref +2.574622247575e+12 (err 2.8e-01, 4.52 cycles) | Levin +2.574622247575e+12 |L-ref| 3.15e-01 rel 1.23e-13 abserr 1.9e+02 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=5.8547e+07 G n=5: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 2.00 solves 2.14 f-evals 2.14; costs nothing False; R2 upper {'intervals': 64, 'failed': 64, 'span_rad': 67.48272611123213, 'available': False, 'strict': False}
+    R1: ref -1.473647118535e+12 (err 2.2e-01, 2.67 cycles) | Levin -1.473647118535e+12 |L-ref| 2.76e-02 rel 1.87e-14 abserr 9.5e+01 within True | regions 2 (simple 2) solves 15 f-evals 5556
+    R2: —
+    baseline: ref +2.574622247609e+12 (err 1.3e-01, 4.52 cycles) | Levin +2.574622247608e+12 |L-ref| 6.40e-01 rel 2.49e-13 abserr 4.6e+01 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=5.8547e+07 G n=6: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 2.00 solves 2.14 f-evals 2.14; costs nothing False; R2 upper {'intervals': 64, 'failed': 64, 'span_rad': 67.48272611123213, 'available': False, 'strict': False}
+    R1: ref -1.473647118535e+12 (err 3.6e-01, 2.67 cycles) | Levin -1.473647118535e+12 |L-ref| 1.89e-01 rel 1.29e-13 abserr 9.5e+01 within True | regions 2 (simple 2) solves 15 f-evals 5556
+    R2: —
+    baseline: ref +2.574622247608e+12 (err 1.8e-01, 4.52 cycles) | Levin +2.574622247608e+12 |L-ref| 2.73e-01 rel 1.06e-13 abserr 4.6e+01 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=5.8547e+07 T n=4: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.00; costs nothing True; R2 upper {'intervals': 64, 'failed': 64, 'span_rad': 34.965278017294416, 'available': False, 'strict': False}
+    R1: ref +4.379604242745e-04 (err 1.1e-15, 0.98 cycles) | Levin +4.379604242737e-04 |L-ref| 7.32e-16 rel 1.67e-12 abserr 9.2e-15 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    R2: —
+    baseline: ref +3.979465021751e-04 (err 3.0e-16, 1.45 cycles) | Levin +3.979465021750e-04 |L-ref| 6.83e-17 rel 1.72e-13 abserr 4.2e-14 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=5.8547e+07 T n=5: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 0.25 solves 0.23 f-evals 0.23; costs nothing True; R2 upper {'intervals': 64, 'failed': 64, 'span_rad': 34.965278017294416, 'available': False, 'strict': False}
+    R1: ref +4.379604242744e-04 (err 1.1e-15, 0.98 cycles) | Levin +4.379604242737e-04 |L-ref| 6.19e-16 rel 1.41e-12 abserr 9.1e-15 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    R2: —
+    baseline: ref +3.979465021751e-04 (err 3.0e-16, 1.45 cycles) | Levin +3.979465021750e-04 |L-ref| 9.94e-17 rel 2.50e-13 abserr 2.1e-16 within True | regions 4 (simple 4) solves 31 f-evals 11476
+QCD k=5.8547e+07 T n=6: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.00; costs nothing True; R2 upper {'intervals': 64, 'failed': 64, 'span_rad': 34.965278017294416, 'available': False, 'strict': False}
+    R1: ref +4.379604242744e-04 (err 1.1e-15, 0.98 cycles) | Levin +4.379604242737e-04 |L-ref| 6.14e-16 rel 1.40e-12 abserr 9.0e-15 within True | regions 1 (simple 1) solves 7 f-evals 2596
+    R2: —
+    baseline: ref +3.979465021750e-04 (err 2.9e-16, 1.45 cycles) | Levin +3.979465021750e-04 |L-ref| 5.20e-18 rel 1.31e-14 abserr 4.8e-14 within True | regions 1 (simple 1) solves 7 f-evals 2596
+QCD k=1.8375e+08 G n=4: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 2.00 solves 2.04 f-evals 4.02; costs nothing False; R2 upper {'intervals': 4, 'failed': 0, 'span_rad': 244.64906296829167, 'available': True, 'strict': True}
+    R1: ref -4.880166507989e+11 (err 3.4e-02, 16.75 cycles) | Levin -4.880166507982e+11 |L-ref| 7.16e-01 rel 1.47e-12 abserr 1.9e+02 within True | regions 6 (simple 6) solves 47 f-evals 16108
+    R2: ref -4.880166506103e+11 (err 9.1e-01, 16.75 cycles) | Levin -4.880166507831e+11 |L-ref| 1.73e+02 rel 3.54e-10 abserr 8.3e+03 within True | regions 1 (simple 0) solves 7 f-evals 1308
+    baseline: ref +7.082240668440e+11 (err 1.3e+00, 87.45 cycles) | Levin +7.082240668450e+11 |L-ref| 1.01e+00 rel 1.43e-12 abserr 1.4e+01 within True | regions 3 (simple 0) solves 23 f-evals 4008
+QCD k=1.8375e+08 G n=5: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 2.00 solves 2.04 f-evals 4.02; costs nothing False; R2 upper {'intervals': 4, 'failed': 0, 'span_rad': 244.64906296829167, 'available': True, 'strict': True}
+    R1: ref -4.880166507986e+11 (err 1.6e-01, 16.75 cycles) | Levin -4.880166507980e+11 |L-ref| 5.90e-01 rel 1.21e-12 abserr 2.1e+02 within True | regions 6 (simple 6) solves 47 f-evals 16108
+    R2: ref -4.880166506103e+11 (err 9.1e-01, 16.75 cycles) | Levin -4.880166507831e+11 |L-ref| 1.73e+02 rel 3.54e-10 abserr 8.3e+03 within True | regions 1 (simple 0) solves 7 f-evals 1308
+    baseline: ref +7.082240668482e+11 (err 1.8e+00, 87.45 cycles) | Levin +7.082240668488e+11 |L-ref| 6.55e-01 rel 9.25e-13 abserr 1.5e+02 within True | regions 3 (simple 0) solves 23 f-evals 4008
+QCD k=1.8375e+08 G n=6: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 0.60 solves 0.59 f-evals 0.73; costs nothing True; R2 upper {'intervals': 4, 'failed': 0, 'span_rad': 244.64906296829167, 'available': True, 'strict': True}
+    R1: ref -4.880166507992e+11 (err 1.6e-01, 16.75 cycles) | Levin -4.880166507980e+11 |L-ref| 1.17e+00 rel 2.39e-12 abserr 2.6e+02 within True | regions 6 (simple 6) solves 47 f-evals 16108
+    R2: ref -4.880166506103e+11 (err 9.1e-01, 16.75 cycles) | Levin -4.880166507831e+11 |L-ref| 1.73e+02 rel 3.54e-10 abserr 8.3e+03 within True | regions 1 (simple 0) solves 7 f-evals 1308
+    baseline: ref +7.082240668413e+11 (err 5.7e-01, 87.45 cycles) | Levin +7.082240668406e+11 |L-ref| 7.64e-01 rel 1.08e-12 abserr 2.6e+02 within True | regions 10 (simple 4) solves 79 f-evals 22152
+QCD k=1.8375e+08 T n=4: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 1.00 solves 1.00 f-evals 1.24; costs nothing True; R2 upper {'intervals': 75, 'failed': 72, 'span_rad': 128.0462467268225, 'available': False, 'strict': False}
+    R1: ref +1.537059947007e-04 (err 1.8e-16, 8.39 cycles) | Levin +1.537059947008e-04 |L-ref| 1.14e-16 rel 7.39e-13 abserr 2.9e-14 within True | regions 6 (simple 6) solves 47 f-evals 16752
+    R2: —
+    baseline: ref -3.788074247745e-06 (err 1.2e-18, 41.74 cycles) | Levin -3.788074247746e-06 |L-ref| 2.30e-19 rel 6.08e-14 abserr 2.1e-16 within True | regions 6 (simple 4) solves 47 f-evals 13532
+QCD k=1.8375e+08 T n=5: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 1.50 solves 1.52 f-evals 2.11; costs nothing False; R2 upper {'intervals': 75, 'failed': 72, 'span_rad': 128.0462467268225, 'available': False, 'strict': False}
+    R1: ref +1.537059947008e-04 (err 1.8e-16, 8.39 cycles) | Levin +1.537059947008e-04 |L-ref| 5.26e-17 rel 3.42e-13 abserr 2.9e-14 within True | regions 6 (simple 6) solves 47 f-evals 16752
+    R2: —
+    baseline: ref -3.788074247436e-06 (err 3.1e-19, 41.74 cycles) | Levin -3.788074247433e-06 |L-ref| 3.09e-18 rel 8.16e-13 abserr 1.2e-15 within True | regions 4 (simple 2) solves 31 f-evals 7934
+QCD k=1.8375e+08 T n=6: u_low z=8.6448e+11 (discontinuity), points inside the window []; R1/baseline regions 0.67 solves 0.66 f-evals 0.75; costs nothing True; R2 upper {'intervals': 75, 'failed': 72, 'span_rad': 128.0462467268225, 'available': False, 'strict': False}
+    R1: ref +1.537059947008e-04 (err 1.8e-16, 8.39 cycles) | Levin +1.537059947008e-04 |L-ref| 2.32e-17 rel 1.51e-13 abserr 2.9e-14 within True | regions 6 (simple 6) solves 47 f-evals 16752
+    R2: —
+    baseline: ref -3.788074247393e-06 (err 7.0e-19, 41.74 cycles) | Levin -3.788074247391e-06 |L-ref| 2.82e-18 rel 7.45e-13 abserr 1.7e-15 within True | regions 9 (simple 5) solves 71 f-evals 22412
+wall time 228.3 s

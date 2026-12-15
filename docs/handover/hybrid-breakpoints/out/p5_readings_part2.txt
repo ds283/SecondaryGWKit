@@ -1,0 +1,181 @@
+# p5_readings_part2.txt
+# script p5_readings.py sha256 7436bf89edbfa6834e6e1b5a52133acdb2c19676647700a671b299fa6214536d
+# imports bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# imports from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 mpmath 1.3.0
+
+Part 2: 163 cells
+reading 3 (ripple costs Levin nothing): 102 of 163 cells
+R1: 163 integrals; Levin within ref error + rtol|I| in 163; |Levin-ref|/|ref| up to 2.27e-09; ref's own error up to 6.1e-12 relative; regions 1..14; f-evals 1952..39144; cycles 0.0185..62.4
+R2: 90 integrals; Levin within ref error + rtol|I| in 90; |Levin-ref|/|ref| up to 2.21e-08; ref's own error up to 4.0e-08 relative; regions 1..6; f-evals 986..16430; cycles 0.204..62.4
+baseline: 163 integrals; Levin within ref error + rtol|I| in 163; |Levin-ref|/|ref| up to 5.31e-10; ref's own error up to 3.5e-11 relative; regions 1..11; f-evals 342..26400; cycles 0.0186..1.1e+03
+R1 / baseline: regions 0.25..10.00, subregion solves 0.23..11.29, f-evals 0.23..78.89
+R1 / R2 f-evals where R2's upper K_c has no failed interval (90 cells): 0.18..27.37
+by kind of u_low, discontinuity: costs nothing in 42 of 77; R1/baseline f-evals 0.23..78.89 (median 1.72)
+   where R2 was read (17 cells): R2/baseline f-evals 0.06..15.68 (median 1.65); R1/baseline in the same cells 0.73..78.89 (median 5.40); within factor 2: R2 9, R1 6
+by kind of u_low, kink: costs nothing in 60 of 86; R1/baseline f-evals 0.23..36.56 (median 1.00)
+   where R2 was read (73 cells): R2/baseline f-evals 0.06..31.67 (median 1.00); R1/baseline in the same cells 0.23..36.56 (median 1.00); within factor 2: R2 55, R1 52
+cells whose window holds a declared point inside: 0
+  k=6.0336e+05 G n=4 u_low z=1.1872e+10 (kink) cycles 0.204: R1 rel err 1.02e-15 regions 1 f 2596 | baseline rel err 1.11e-15 regions 1 f 2596 | R2 1.02e-15 regions 1 f 2596 | costs nothing True
+  k=7.1046e+05 G n=4 u_low z=1.1872e+10 (kink) cycles 0.934: R1 rel err 1.22e-14 regions 1 f 2596 | baseline rel err 6.28e-15 regions 1 f 2596 | R2 5.59e-13 regions 1 f 2596 | costs nothing True
+  k=8.3657e+05 G n=4 u_low z=1.1872e+10 (kink) cycles 1.8: R1 rel err 2.78e-14 regions 1 f 2596 | baseline rel err 1.67e-13 regions 1 f 2596 | R2 8.26e-14 regions 1 f 2596 | costs nothing True
+  k=9.8506e+05 G n=4 u_low z=1.1872e+10 (kink) cycles 2.81: R1 rel err 2.51e-13 regions 1 f 2596 | baseline rel err 1.60e-13 regions 1 f 2596 | R2 1.79e-13 regions 1 f 2596 | costs nothing True
+  k=1.1599e+06 G n=4 u_low z=1.1872e+10 (kink) cycles 4.01: R1 rel err 3.56e-12 regions 1 f 2596 | baseline rel err 4.53e-13 regions 1 f 2274 | R2 4.46e-13 regions 1 f 2596 | costs nothing True
+  k=1.3658e+06 G n=4 u_low z=1.1872e+10 (kink) cycles 5.41: R1 rel err 9.19e-13 regions 1 f 2274 | baseline rel err 2.27e-12 regions 1 f 1630 | R2 9.25e-13 regions 1 f 2274 | costs nothing True
+  k=1.6082e+06 G n=4 u_low z=1.1872e+10 (kink) cycles 7.07: R1 rel err 1.24e-13 regions 1 f 2274 | baseline rel err 7.08e-13 regions 1 f 986 | R2 2.28e-12 regions 1 f 2274 | costs nothing False
+  k=1.8937e+06 G n=4 u_low z=1.1872e+10 (kink) cycles 9.02: R1 rel err 2.98e-13 regions 2 f 4912 | baseline rel err 1.54e-12 regions 1 f 664 | R2 6.11e-13 regions 1 f 1952 | costs nothing False
+  k=2.2298e+06 G n=4 u_low z=1.1872e+10 (kink) cycles 11.3: R1 rel err 1.88e-13 regions 1 f 1952 | baseline rel err 2.68e-13 regions 1 f 342 | R2 8.20e-13 regions 4 f 10832 | costs nothing False
+  k=2.6256e+06 G n=4 u_low z=1.1872e+10 (kink) cycles 14: R1 rel err 1.07e-11 regions 2 f 4590 | baseline rel err 1.50e-11 regions 1 f 342 | R2 1.76e-12 regions 1 f 1630 | costs nothing False
+  k=3.5861e+07 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 0.117: R1 rel err 4.82e-15 regions 2 f 5556 | baseline rel err 6.47e-14 regions 1 f 2596 | R2 — | costs nothing False
+  k=4.2226e+07 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 0.832: R1 rel err 1.68e-14 regions 1 f 2596 | baseline rel err 5.65e-14 regions 2 f 5556 | R2 — | costs nothing True
+  k=4.9721e+07 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 1.68: R1 rel err 4.98e-13 regions 2 f 5556 | baseline rel err 2.99e-14 regions 3 f 8516 | R2 — | costs nothing True
+  k=5.8547e+07 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 2.67: R1 rel err 1.87e-13 regions 2 f 5556 | baseline rel err 1.23e-13 regions 1 f 2596 | R2 — | costs nothing False
+  k=6.8939e+07 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 3.84: R1 rel err 4.78e-13 regions 1 f 2596 | baseline rel err 1.26e-13 regions 1 f 2274 | R2 — | costs nothing True
+  k=8.1176e+07 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 5.21: R1 rel err 2.89e-14 regions 2 f 5234 | baseline rel err 1.09e-12 regions 1 f 1952 | R2 — | costs nothing False
+  k=9.5585e+07 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 6.83: R1 rel err 1.60e-13 regions 2 f 5234 | baseline rel err 5.82e-13 regions 1 f 986 | R2 — | costs nothing False
+  k=1.1255e+08 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 8.74: R1 rel err 8.16e-13 regions 4 f 10832 | baseline rel err 8.32e-13 regions 1 f 664 | R2 — | costs nothing False
+  k=1.3253e+08 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 11: R1 rel err 4.20e-12 regions 5 f 13792 | baseline rel err 2.51e-11 regions 3 f 4974 | R2 — | costs nothing False
+  k=1.5605e+08 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 13.6: R1 rel err 1.13e-12 regions 6 f 16430 | baseline rel err 1.89e-12 regions 1 f 342 | R2 3.53e-13 regions 2 f 4590 | costs nothing False
+  k=1.8375e+08 G n=4 u_low z=8.6448e+11 (discontinuity) cycles 16.7: R1 rel err 1.47e-12 regions 6 f 16108 | baseline rel err 1.43e-12 regions 3 f 4008 | R2 3.54e-10 regions 1 f 1308 | costs nothing False
+  k=6.0336e+05 G n=5 u_low z=1.1872e+10 (kink) cycles 0.204: R1 rel err 1.02e-15 regions 1 f 2596 | baseline rel err 1.11e-15 regions 1 f 2596 | R2 1.02e-15 regions 1 f 2596 | costs nothing True
+  k=7.1046e+05 G n=5 u_low z=1.1872e+10 (kink) cycles 0.934: R1 rel err 5.57e-13 regions 1 f 2596 | baseline rel err 1.48e-14 regions 1 f 2596 | R2 5.59e-13 regions 1 f 2596 | costs nothing True
+  k=8.3657e+05 G n=5 u_low z=1.1872e+10 (kink) cycles 1.8: R1 rel err 2.58e-13 regions 1 f 2596 | baseline rel err 1.30e-13 regions 1 f 2596 | R2 8.26e-14 regions 1 f 2596 | costs nothing True
+  k=9.8506e+05 G n=5 u_low z=1.1872e+10 (kink) cycles 2.81: R1 rel err 4.86e-13 regions 1 f 2596 | baseline rel err 5.18e-13 regions 1 f 2596 | R2 1.79e-13 regions 1 f 2596 | costs nothing True
+  k=1.1599e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 4.01: R1 rel err 1.24e-12 regions 1 f 2596 | baseline rel err 1.70e-12 regions 1 f 2274 | R2 4.46e-13 regions 1 f 2596 | costs nothing True
+  k=1.3658e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 5.41: R1 rel err 9.43e-13 regions 1 f 2274 | baseline rel err 5.02e-12 regions 2 f 4590 | R2 9.25e-13 regions 1 f 2274 | costs nothing True
+  k=1.6082e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 7.07: R1 rel err 7.43e-13 regions 1 f 2274 | baseline rel err 2.27e-12 regions 4 f 9866 | R2 2.28e-12 regions 1 f 2274 | costs nothing True
+  k=1.8937e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 9.02: R1 rel err 2.29e-12 regions 3 f 7872 | baseline rel err 6.08e-12 regions 4 f 8900 | R2 6.11e-13 regions 1 f 1952 | costs nothing True
+  k=2.2298e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 11.3: R1 rel err 6.57e-13 regions 1 f 1952 | baseline rel err 1.73e-13 regions 4 f 7934 | R2 8.20e-13 regions 4 f 10832 | costs nothing True
+  k=2.6256e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 14: R1 rel err 1.29e-12 regions 2 f 4590 | baseline rel err 1.48e-11 regions 3 f 4330 | R2 1.76e-12 regions 1 f 1630 | costs nothing True
+  k=3.0917e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 17.2: R1 rel err 2.02e-13 regions 2 f 4268 | baseline rel err 1.76e-12 regions 2 f 1048 | R2 1.97e-12 regions 1 f 1308 | costs nothing False
+  k=3.6405e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 21: R1 rel err 8.89e-12 regions 4 f 9544 | baseline rel err 2.46e-11 regions 1 f 342 | R2 1.39e-13 regions 2 f 3624 | costs nothing False
+  k=4.2867e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 25.4: R1 rel err 3.37e-12 regions 4 f 9222 | baseline rel err 8.27e-12 regions 1 f 342 | R2 3.19e-12 regions 2 f 3302 | costs nothing False
+  k=5.0475e+06 G n=5 u_low z=1.1872e+10 (kink) cycles 30.6: R1 rel err 5.39e-12 regions 4 f 9222 | baseline rel err 1.07e-11 regions 1 f 342 | R2 2.51e-11 regions 2 f 3302 | costs nothing False
+  k=3.5861e+07 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 0.117: R1 rel err 4.65e-15 regions 2 f 5556 | baseline rel err 6.51e-14 regions 1 f 2596 | R2 — | costs nothing False
+  k=4.2226e+07 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 0.832: R1 rel err 2.09e-13 regions 1 f 2596 | baseline rel err 1.05e-13 regions 2 f 5556 | R2 — | costs nothing True
+  k=4.9721e+07 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 1.68: R1 rel err 2.73e-13 regions 2 f 5556 | baseline rel err 3.89e-14 regions 3 f 8516 | R2 — | costs nothing True
+  k=5.8547e+07 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 2.67: R1 rel err 1.87e-14 regions 2 f 5556 | baseline rel err 2.49e-13 regions 1 f 2596 | R2 — | costs nothing False
+  k=6.8939e+07 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 3.84: R1 rel err 2.11e-13 regions 1 f 2596 | baseline rel err 1.43e-13 regions 1 f 2274 | R2 — | costs nothing True
+  k=8.1176e+07 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 5.21: R1 rel err 4.00e-14 regions 2 f 5234 | baseline rel err 1.02e-12 regions 2 f 4912 | R2 — | costs nothing True
+  k=9.5585e+07 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 6.83: R1 rel err 6.51e-13 regions 2 f 5234 | baseline rel err 5.31e-10 regions 1 f 986 | R2 — | costs nothing False
+  k=1.1255e+08 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 8.74: R1 rel err 5.48e-13 regions 4 f 10832 | baseline rel err 1.59e-10 regions 1 f 664 | R2 — | costs nothing False
+  k=1.3253e+08 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 11: R1 rel err 4.37e-12 regions 5 f 13792 | baseline rel err 5.94e-12 regions 3 f 4974 | R2 — | costs nothing False
+  k=1.5605e+08 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 13.6: R1 rel err 1.19e-12 regions 6 f 16430 | baseline rel err 5.50e-12 regions 2 f 1370 | R2 3.53e-13 regions 2 f 4590 | costs nothing False
+  k=1.8375e+08 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 16.7: R1 rel err 1.21e-12 regions 6 f 16108 | baseline rel err 9.25e-13 regions 3 f 4008 | R2 3.54e-10 regions 1 f 1308 | costs nothing False
+  k=2.1637e+08 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 20.4: R1 rel err 1.05e-12 regions 7 f 18746 | baseline rel err 3.20e-11 regions 1 f 342 | R2 6.44e-10 regions 1 f 986 | costs nothing False
+  k=2.5478e+08 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 24.7: R1 rel err 3.79e-12 regions 14 f 39144 | baseline rel err 6.32e-12 regions 3 f 2076 | R2 6.02e-13 regions 3 f 6584 | costs nothing False
+  k=3.0000e+08 G n=5 u_low z=8.6448e+11 (discontinuity) cycles 29.8: R1 rel err 8.53e-12 regions 10 f 26982 | baseline rel err 3.81e-11 regions 1 f 342 | R2 4.27e-10 regions 1 f 986 | costs nothing False
+  k=6.0336e+05 G n=6 u_low z=1.1872e+10 (kink) cycles 0.204: R1 rel err 1.41e-15 regions 1 f 2596 | baseline rel err 1.38e-15 regions 1 f 2596 | R2 1.02e-15 regions 1 f 2596 | costs nothing True
+  k=7.1046e+05 G n=6 u_low z=1.1872e+10 (kink) cycles 0.934: R1 rel err 5.83e-13 regions 1 f 2596 | baseline rel err 1.45e-13 regions 1 f 2596 | R2 5.59e-13 regions 1 f 2596 | costs nothing True
+  k=8.3657e+05 G n=6 u_low z=1.1872e+10 (kink) cycles 1.8: R1 rel err 1.51e-13 regions 1 f 2596 | baseline rel err 1.13e-13 regions 1 f 2596 | R2 8.26e-14 regions 1 f 2596 | costs nothing True
+  k=9.8506e+05 G n=6 u_low z=1.1872e+10 (kink) cycles 2.81: R1 rel err 4.38e-13 regions 1 f 2596 | baseline rel err 1.47e-13 regions 1 f 2596 | R2 1.79e-13 regions 1 f 2596 | costs nothing True
+  k=1.1599e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 4.01: R1 rel err 2.21e-12 regions 1 f 2596 | baseline rel err 2.15e-12 regions 1 f 2274 | R2 4.46e-13 regions 1 f 2596 | costs nothing True
+  k=1.3658e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 5.41: R1 rel err 3.33e-13 regions 1 f 2274 | baseline rel err 1.16e-12 regions 2 f 4590 | R2 9.25e-13 regions 1 f 2274 | costs nothing True
+  k=1.6082e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 7.07: R1 rel err 1.70e-13 regions 1 f 2274 | baseline rel err 3.76e-12 regions 3 f 6906 | R2 2.28e-12 regions 1 f 2274 | costs nothing True
+  k=1.8937e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 9.02: R1 rel err 5.10e-13 regions 2 f 4912 | baseline rel err 1.81e-11 regions 5 f 11860 | R2 6.11e-13 regions 1 f 1952 | costs nothing True
+  k=2.2298e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 11.3: R1 rel err 3.18e-13 regions 1 f 1952 | baseline rel err 2.60e-12 regions 3 f 4974 | R2 8.20e-13 regions 4 f 10832 | costs nothing True
+  k=2.6256e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 14: R1 rel err 2.14e-12 regions 3 f 7550 | baseline rel err 2.10e-11 regions 11 f 26400 | R2 1.76e-12 regions 1 f 1630 | costs nothing True
+  k=3.0917e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 17.2: R1 rel err 1.20e-13 regions 2 f 4268 | baseline rel err 5.41e-12 regions 1 f 342 | R2 1.97e-12 regions 1 f 1308 | costs nothing False
+  k=3.6405e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 21: R1 rel err 6.97e-12 regions 4 f 9544 | baseline rel err 2.32e-11 regions 11 f 22858 | R2 1.39e-13 regions 2 f 3624 | costs nothing True
+  k=4.2867e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 25.4: R1 rel err 9.63e-13 regions 4 f 9222 | baseline rel err 3.40e-12 regions 9 f 19514 | R2 3.19e-12 regions 2 f 3302 | costs nothing True
+  k=5.0475e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 30.6: R1 rel err 5.30e-12 regions 4 f 9222 | baseline rel err 2.65e-11 regions 8 f 14300 | R2 2.51e-11 regions 2 f 3302 | costs nothing True
+  k=5.9435e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 36.7: R1 rel err 1.20e-11 regions 7 f 17136 | baseline rel err 4.50e-12 regions 11 f 24468 | R2 4.36e-12 regions 2 f 2658 | costs nothing True
+  k=6.9985e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 43.9: R1 rel err 7.54e-10 regions 5 f 10572 | baseline rel err 5.71e-11 regions 4 f 2460 | R2 2.65e-11 regions 2 f 2658 | costs nothing False
+  k=8.2407e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 52.4: R1 rel err 4.16e-12 regions 9 f 21768 | baseline rel err 4.21e-11 regions 2 f 726 | R2 1.67e-11 regions 2 f 2336 | costs nothing False
+  k=9.7035e+06 G n=6 u_low z=1.1872e+10 (kink) cycles 62.4: R1 rel err 1.71e-11 regions 9 f 20802 | baseline rel err 9.90e-11 regions 2 f 726 | R2 3.36e-12 regions 3 f 5296 | costs nothing False
+  k=3.5861e+07 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 0.117: R1 rel err 4.82e-15 regions 2 f 5556 | baseline rel err 6.52e-14 regions 1 f 2596 | R2 — | costs nothing False
+  k=4.2226e+07 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 0.832: R1 rel err 1.94e-13 regions 1 f 2596 | baseline rel err 4.81e-13 regions 2 f 5556 | R2 — | costs nothing True
+  k=4.9721e+07 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 1.68: R1 rel err 3.14e-13 regions 2 f 5556 | baseline rel err 4.06e-14 regions 3 f 8516 | R2 — | costs nothing True
+  k=5.8547e+07 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 2.67: R1 rel err 1.29e-13 regions 2 f 5556 | baseline rel err 1.06e-13 regions 1 f 2596 | R2 — | costs nothing False
+  k=6.8939e+07 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 3.84: R1 rel err 2.56e-13 regions 1 f 2596 | baseline rel err 4.07e-13 regions 1 f 2274 | R2 — | costs nothing True
+  k=8.1176e+07 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 5.21: R1 rel err 2.48e-14 regions 2 f 5234 | baseline rel err 3.14e-13 regions 2 f 4912 | R2 — | costs nothing True
+  k=9.5585e+07 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 6.83: R1 rel err 7.64e-13 regions 2 f 5234 | baseline rel err 4.72e-10 regions 1 f 986 | R2 — | costs nothing False
+  k=1.1255e+08 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 8.74: R1 rel err 2.94e-13 regions 4 f 10832 | baseline rel err 1.95e-10 regions 1 f 664 | R2 — | costs nothing False
+  k=1.3253e+08 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 11: R1 rel err 1.76e-11 regions 5 f 13792 | baseline rel err 4.32e-10 regions 1 f 342 | R2 — | costs nothing False
+  k=1.5605e+08 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 13.6: R1 rel err 1.91e-12 regions 6 f 16430 | baseline rel err 5.53e-12 regions 6 f 11922 | R2 3.53e-13 regions 2 f 4590 | costs nothing True
+  k=1.8375e+08 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 16.7: R1 rel err 2.39e-12 regions 6 f 16108 | baseline rel err 1.08e-12 regions 10 f 22152 | R2 3.54e-10 regions 1 f 1308 | costs nothing True
+  k=2.1637e+08 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 20.4: R1 rel err 4.85e-13 regions 7 f 18746 | baseline rel err 6.81e-12 regions 7 f 11984 | R2 6.44e-10 regions 1 f 986 | costs nothing True
+  k=2.5478e+08 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 24.7: R1 rel err 6.11e-12 regions 14 f 39144 | baseline rel err 8.70e-13 regions 10 f 22796 | R2 6.02e-13 regions 3 f 6584 | costs nothing True
+  k=3.0000e+08 G n=6 u_low z=8.6448e+11 (discontinuity) cycles 29.8: R1 rel err 1.27e-12 regions 10 f 26982 | baseline rel err 9.08e-11 regions 1 f 342 | R2 4.27e-10 regions 1 f 986 | costs nothing False
+  k=7.1046e+05 T n=4 u_low z=1.1872e+10 (kink) cycles 0.319: R1 rel err 9.49e-16 regions 1 f 2596 | baseline rel err 3.73e-15 regions 1 f 2596 | R2 — | costs nothing True
+  k=8.3657e+05 T n=4 u_low z=1.1872e+10 (kink) cycles 0.812: R1 rel err 1.23e-13 regions 1 f 2596 | baseline rel err 9.12e-14 regions 1 f 2596 | R2 2.25e-13 regions 1 f 2596 | costs nothing True
+  k=9.8506e+05 T n=4 u_low z=1.1872e+10 (kink) cycles 1.39: R1 rel err 1.09e-13 regions 1 f 2596 | baseline rel err 1.28e-13 regions 2 f 5556 | R2 1.08e-13 regions 1 f 2596 | costs nothing True
+  k=1.1599e+06 T n=4 u_low z=1.1872e+10 (kink) cycles 2.08: R1 rel err 1.50e-14 regions 1 f 2596 | baseline rel err 1.02e-13 regions 1 f 2596 | R2 2.07e-14 regions 1 f 2596 | costs nothing True
+  k=1.3658e+06 T n=4 u_low z=1.1872e+10 (kink) cycles 2.88: R1 rel err 2.70e-13 regions 1 f 2596 | baseline rel err 4.63e-14 regions 1 f 2274 | R2 3.64e-13 regions 1 f 2596 | costs nothing True
+  k=1.6082e+06 T n=4 u_low z=1.1872e+10 (kink) cycles 3.83: R1 rel err 1.33e-13 regions 1 f 2596 | baseline rel err 1.07e-13 regions 1 f 1952 | R2 8.67e-14 regions 1 f 2596 | costs nothing True
+  k=1.8937e+06 T n=4 u_low z=1.1872e+10 (kink) cycles 4.95: R1 rel err 2.90e-13 regions 1 f 2596 | baseline rel err 1.15e-12 regions 1 f 1308 | R2 — | costs nothing True
+  k=2.2298e+06 T n=4 u_low z=1.1872e+10 (kink) cycles 6.27: R1 rel err 2.52e-13 regions 2 f 5234 | baseline rel err 1.73e-13 regions 1 f 986 | R2 2.48e-13 regions 1 f 2274 | costs nothing False
+  k=2.6256e+06 T n=4 u_low z=1.1872e+10 (kink) cycles 7.83: R1 rel err 4.11e-13 regions 4 f 10832 | baseline rel err 1.90e-13 regions 1 f 664 | R2 1.37e-10 regions 1 f 1952 | costs nothing False
+  k=3.0917e+06 T n=4 u_low z=1.1872e+10 (kink) cycles 9.66: R1 rel err 3.34e-13 regions 4 f 10832 | baseline rel err 3.55e-13 regions 1 f 342 | R2 — | costs nothing False
+  k=3.6405e+06 T n=4 u_low z=1.1872e+10 (kink) cycles 11.8: R1 rel err 3.05e-13 regions 3 f 7550 | baseline rel err 4.55e-13 regions 1 f 342 | R2 1.54e-11 regions 1 f 1630 | costs nothing False
+  k=4.2867e+06 T n=4 u_low z=1.1872e+10 (kink) cycles 14.4: R1 rel err 2.79e-14 regions 3 f 7550 | baseline rel err 3.39e-13 regions 1 f 342 | R2 — | costs nothing False
+  k=4.2226e+07 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 0.0185: R1 rel err 1.71e-16 regions 1 f 2596 | baseline rel err 0.00e+00 regions 1 f 2596 | R2 — | costs nothing True
+  k=4.9721e+07 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 0.462: R1 rel err 8.37e-13 regions 1 f 2596 | baseline rel err 3.31e-15 regions 1 f 2596 | R2 — | costs nothing True
+  k=5.8547e+07 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 0.983: R1 rel err 1.67e-12 regions 1 f 2596 | baseline rel err 1.72e-13 regions 1 f 2596 | R2 — | costs nothing True
+  k=6.8939e+07 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 1.6: R1 rel err 1.12e-12 regions 1 f 2596 | baseline rel err 3.97e-14 regions 1 f 2596 | R2 — | costs nothing True
+  k=8.1176e+07 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 2.32: R1 rel err 8.85e-13 regions 1 f 2596 | baseline rel err 2.32e-15 regions 1 f 2596 | R2 — | costs nothing True
+  k=9.5585e+07 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 3.17: R1 rel err 2.43e-12 regions 1 f 2596 | baseline rel err 2.15e-13 regions 1 f 2274 | R2 — | costs nothing True
+  k=1.1255e+08 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 4.18: R1 rel err 4.58e-13 regions 4 f 11476 | baseline rel err 4.63e-13 regions 1 f 1952 | R2 — | costs nothing False
+  k=1.3253e+08 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 5.36: R1 rel err 1.14e-12 regions 2 f 5234 | baseline rel err 7.22e-14 regions 1 f 986 | R2 — | costs nothing False
+  k=1.5605e+08 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 6.75: R1 rel err 3.51e-13 regions 2 f 5234 | baseline rel err 3.94e-13 regions 2 f 2980 | R2 — | costs nothing True
+  k=1.8375e+08 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 8.39: R1 rel err 7.39e-13 regions 6 f 16752 | baseline rel err 6.08e-14 regions 6 f 13532 | R2 — | costs nothing True
+  k=2.1637e+08 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 10.3: R1 rel err 1.18e-13 regions 3 f 7872 | baseline rel err 1.04e-14 regions 2 f 1692 | R2 — | costs nothing False
+  k=2.5478e+08 T n=4 u_low z=8.6448e+11 (discontinuity) cycles 12.6: R1 rel err 7.26e-15 regions 4 f 10510 | baseline rel err 2.70e-12 regions 2 f 1048 | R2 2.21e-08 regions 6 f 16430 | costs nothing False
+  k=7.1046e+05 T n=5 u_low z=1.1872e+10 (kink) cycles 0.319: R1 rel err 1.09e-15 regions 1 f 2596 | baseline rel err 3.73e-15 regions 1 f 2596 | R2 — | costs nothing True
+  k=8.3657e+05 T n=5 u_low z=1.1872e+10 (kink) cycles 0.812: R1 rel err 7.27e-13 regions 1 f 2596 | baseline rel err 1.32e-13 regions 1 f 2596 | R2 2.25e-13 regions 1 f 2596 | costs nothing True
+  k=9.8506e+05 T n=5 u_low z=1.1872e+10 (kink) cycles 1.39: R1 rel err 5.35e-14 regions 1 f 2596 | baseline rel err 1.07e-13 regions 2 f 5556 | R2 1.08e-13 regions 1 f 2596 | costs nothing True
+  k=1.1599e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 2.08: R1 rel err 4.50e-14 regions 1 f 2596 | baseline rel err 1.10e-13 regions 1 f 2596 | R2 2.07e-14 regions 1 f 2596 | costs nothing True
+  k=1.3658e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 2.88: R1 rel err 1.33e-13 regions 1 f 2596 | baseline rel err 1.01e-13 regions 1 f 2274 | R2 3.64e-13 regions 1 f 2596 | costs nothing True
+  k=1.6082e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 3.83: R1 rel err 3.08e-13 regions 1 f 2596 | baseline rel err 4.28e-14 regions 1 f 1952 | R2 8.67e-14 regions 1 f 2596 | costs nothing True
+  k=1.8937e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 4.95: R1 rel err 2.33e-13 regions 1 f 2596 | baseline rel err 7.72e-13 regions 2 f 4268 | R2 — | costs nothing True
+  k=2.2298e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 6.27: R1 rel err 3.20e-14 regions 2 f 5234 | baseline rel err 1.30e-13 regions 2 f 3946 | R2 2.48e-13 regions 1 f 2274 | costs nothing True
+  k=2.6256e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 7.83: R1 rel err 1.27e-13 regions 4 f 10832 | baseline rel err 1.19e-14 regions 2 f 2980 | R2 1.37e-10 regions 1 f 1952 | costs nothing False
+  k=3.0917e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 9.66: R1 rel err 1.27e-13 regions 4 f 10832 | baseline rel err 1.43e-12 regions 2 f 2014 | R2 — | costs nothing False
+  k=3.6405e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 11.8: R1 rel err 3.05e-13 regions 3 f 7550 | baseline rel err 4.55e-13 regions 1 f 342 | R2 1.54e-11 regions 1 f 1630 | costs nothing False
+  k=4.2867e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 14.4: R1 rel err 2.79e-14 regions 3 f 7550 | baseline rel err 3.39e-13 regions 1 f 342 | R2 — | costs nothing False
+  k=5.0475e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 17.3: R1 rel err 5.05e-14 regions 3 f 7550 | baseline rel err 3.61e-13 regions 1 f 342 | R2 3.13e-12 regions 1 f 1630 | costs nothing False
+  k=5.9435e+06 T n=5 u_low z=1.1872e+10 (kink) cycles 20.9: R1 rel err 2.25e-13 regions 5 f 12504 | baseline rel err 3.97e-13 regions 1 f 342 | R2 3.69e-14 regions 2 f 3624 | costs nothing False
+  k=4.2226e+07 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 0.0185: R1 rel err 3.43e-16 regions 1 f 2596 | baseline rel err 3.47e-16 regions 1 f 2596 | R2 — | costs nothing True
+  k=4.9721e+07 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 0.462: R1 rel err 8.37e-13 regions 1 f 2596 | baseline rel err 2.32e-15 regions 1 f 2596 | R2 — | costs nothing True
+  k=5.8547e+07 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 0.983: R1 rel err 1.41e-12 regions 1 f 2596 | baseline rel err 2.50e-13 regions 4 f 11476 | R2 — | costs nothing True
+  k=6.8939e+07 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 1.6: R1 rel err 9.13e-13 regions 1 f 2596 | baseline rel err 1.43e-13 regions 1 f 2596 | R2 — | costs nothing True
+  k=8.1176e+07 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 2.32: R1 rel err 6.03e-13 regions 1 f 2596 | baseline rel err 6.23e-15 regions 2 f 5556 | R2 — | costs nothing True
+  k=9.5585e+07 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 3.17: R1 rel err 2.53e-12 regions 1 f 2596 | baseline rel err 1.08e-13 regions 1 f 2274 | R2 — | costs nothing True
+  k=1.1255e+08 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 4.18: R1 rel err 2.11e-13 regions 4 f 11476 | baseline rel err 3.39e-13 regions 1 f 1952 | R2 — | costs nothing False
+  k=1.3253e+08 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 5.36: R1 rel err 1.05e-12 regions 2 f 5234 | baseline rel err 1.93e-15 regions 2 f 3946 | R2 — | costs nothing True
+  k=1.5605e+08 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 6.75: R1 rel err 1.61e-14 regions 2 f 5234 | baseline rel err 3.36e-13 regions 2 f 2980 | R2 — | costs nothing True
+  k=1.8375e+08 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 8.39: R1 rel err 3.42e-13 regions 6 f 16752 | baseline rel err 8.16e-13 regions 4 f 7934 | R2 — | costs nothing False
+  k=2.1637e+08 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 10.3: R1 rel err 3.24e-14 regions 3 f 7872 | baseline rel err 2.29e-13 regions 2 f 1692 | R2 — | costs nothing False
+  k=2.5478e+08 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 12.6: R1 rel err 7.26e-15 regions 4 f 10510 | baseline rel err 2.70e-12 regions 2 f 1048 | R2 2.21e-08 regions 6 f 16430 | costs nothing False
+  k=3.0000e+08 T n=5 u_low z=8.6448e+11 (discontinuity) cycles 15.3: R1 rel err 2.15e-13 regions 6 f 16430 | baseline rel err 6.97e-13 regions 3 f 3042 | R2 8.11e-12 regions 1 f 1630 | costs nothing False
+  k=7.1046e+05 T n=6 u_low z=1.1872e+10 (kink) cycles 0.319: R1 rel err 1.09e-15 regions 1 f 2596 | baseline rel err 3.73e-15 regions 1 f 2596 | R2 — | costs nothing True
+  k=8.3657e+05 T n=6 u_low z=1.1872e+10 (kink) cycles 0.812: R1 rel err 1.86e-13 regions 1 f 2596 | baseline rel err 3.50e-14 regions 1 f 2596 | R2 2.25e-13 regions 1 f 2596 | costs nothing True
+  k=9.8506e+05 T n=6 u_low z=1.1872e+10 (kink) cycles 1.39: R1 rel err 8.54e-14 regions 1 f 2596 | baseline rel err 6.67e-14 regions 2 f 5556 | R2 1.08e-13 regions 1 f 2596 | costs nothing True
+  k=1.1599e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 2.08: R1 rel err 7.02e-14 regions 1 f 2596 | baseline rel err 4.12e-13 regions 1 f 2596 | R2 2.07e-14 regions 1 f 2596 | costs nothing True
+  k=1.3658e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 2.88: R1 rel err 2.51e-13 regions 1 f 2596 | baseline rel err 2.20e-14 regions 1 f 2274 | R2 3.64e-13 regions 1 f 2596 | costs nothing True
+  k=1.6082e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 3.83: R1 rel err 5.23e-14 regions 1 f 2596 | baseline rel err 1.46e-13 regions 2 f 4912 | R2 8.67e-14 regions 1 f 2596 | costs nothing True
+  k=1.8937e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 4.95: R1 rel err 1.12e-13 regions 1 f 2596 | baseline rel err 1.09e-13 regions 4 f 10188 | R2 — | costs nothing True
+  k=2.2298e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 6.27: R1 rel err 1.01e-13 regions 2 f 5234 | baseline rel err 3.35e-13 regions 3 f 6906 | R2 2.48e-13 regions 1 f 2274 | costs nothing True
+  k=2.6256e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 7.83: R1 rel err 4.23e-13 regions 4 f 10832 | baseline rel err 3.65e-13 regions 6 f 14820 | R2 1.37e-10 regions 1 f 1952 | costs nothing True
+  k=3.0917e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 9.66: R1 rel err 1.71e-13 regions 4 f 10832 | baseline rel err 2.14e-13 regions 5 f 10250 | R2 — | costs nothing True
+  k=3.6405e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 11.8: R1 rel err 2.18e-13 regions 3 f 7550 | baseline rel err 2.51e-13 regions 8 f 17520 | R2 1.54e-11 regions 1 f 1630 | costs nothing True
+  k=4.2867e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 14.4: R1 rel err 4.06e-14 regions 3 f 7550 | baseline rel err 7.32e-13 regions 3 f 4008 | R2 — | costs nothing True
+  k=5.0475e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 17.3: R1 rel err 2.66e-13 regions 3 f 7550 | baseline rel err 1.81e-12 regions 7 f 14560 | R2 3.13e-12 regions 1 f 1630 | costs nothing True
+  k=5.9435e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 20.9: R1 rel err 8.40e-15 regions 5 f 12504 | baseline rel err 6.72e-13 regions 5 f 7996 | R2 3.69e-14 regions 2 f 3624 | costs nothing True
+  k=6.9985e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 25: R1 rel err 7.14e-14 regions 6 f 15142 | baseline rel err 1.75e-11 regions 5 f 7352 | R2 1.58e-13 regions 2 f 3302 | costs nothing False
+  k=8.2407e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 29.9: R1 rel err 9.79e-10 regions 3 f 6262 | baseline rel err 2.36e-12 regions 7 f 10374 | R2 1.71e-13 regions 2 f 3302 | costs nothing True
+  k=9.7035e+06 T n=6 u_low z=1.1872e+10 (kink) cycles 35.6: R1 rel err 2.27e-09 regions 3 f 5296 | baseline rel err 4.05e-12 regions 3 f 1110 | R2 2.08e-13 regions 2 f 2980 | costs nothing False
+  k=1.1426e+07 T n=6 u_low z=1.1872e+10 (kink) cycles 42.4: R1 rel err 2.00e-13 regions 9 f 22412 | baseline rel err 1.44e-12 regions 2 f 726 | R2 — | costs nothing False
+  k=4.2226e+07 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 0.0185: R1 rel err 3.43e-16 regions 1 f 2596 | baseline rel err 1.74e-16 regions 1 f 2596 | R2 — | costs nothing True
+  k=4.9721e+07 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 0.462: R1 rel err 8.37e-13 regions 1 f 2596 | baseline rel err 1.60e-14 regions 1 f 2596 | R2 — | costs nothing True
+  k=5.8547e+07 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 0.983: R1 rel err 1.40e-12 regions 1 f 2596 | baseline rel err 1.31e-14 regions 1 f 2596 | R2 — | costs nothing True
+  k=6.8939e+07 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 1.6: R1 rel err 9.96e-13 regions 1 f 2596 | baseline rel err 5.54e-15 regions 1 f 2596 | R2 — | costs nothing True
+  k=8.1176e+07 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 2.32: R1 rel err 5.58e-13 regions 1 f 2596 | baseline rel err 1.03e-14 regions 2 f 5556 | R2 — | costs nothing True
+  k=9.5585e+07 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 3.17: R1 rel err 2.31e-12 regions 1 f 2596 | baseline rel err 2.33e-13 regions 1 f 2274 | R2 — | costs nothing True
+  k=1.1255e+08 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 4.18: R1 rel err 4.24e-13 regions 4 f 11476 | baseline rel err 2.13e-13 regions 1 f 1952 | R2 — | costs nothing False
+  k=1.3253e+08 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 5.36: R1 rel err 1.21e-12 regions 2 f 5234 | baseline rel err 1.29e-13 regions 3 f 6906 | R2 — | costs nothing True
+  k=1.5605e+08 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 6.75: R1 rel err 4.13e-13 regions 2 f 5234 | baseline rel err 2.36e-13 regions 4 f 8900 | R2 — | costs nothing True
+  k=1.8375e+08 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 8.39: R1 rel err 1.51e-13 regions 6 f 16752 | baseline rel err 7.45e-13 regions 9 f 22412 | R2 — | costs nothing True
+  k=2.1637e+08 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 10.3: R1 rel err 2.39e-14 regions 3 f 7872 | baseline rel err 8.97e-11 regions 1 f 342 | R2 — | costs nothing False
+  k=2.5478e+08 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 12.6: R1 rel err 2.61e-13 regions 4 f 10510 | baseline rel err 9.42e-13 regions 5 f 9928 | R2 2.21e-08 regions 6 f 16430 | costs nothing True
+  k=3.0000e+08 T n=6 u_low z=8.6448e+11 (discontinuity) cycles 15.3: R1 rel err 2.82e-14 regions 6 f 16430 | baseline rel err 1.42e-14 regions 5 f 8962 | R2 8.11e-12 regions 1 f 1630 | costs nothing True
