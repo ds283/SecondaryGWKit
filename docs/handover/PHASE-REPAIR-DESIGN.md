@@ -204,7 +204,11 @@ written on 2026-12-15:** [`prompts/handover/20-the-collocation-package.md`](../.
 **Prompt 21 was written the same day, after 20 landed:**
 [`prompts/handover/21-the-exact-phase-adapter.md`](../../prompts/handover/21-the-exact-phase-adapter.md). Writing it found
 that a moved junction gives $K$ a zero-length first segment, which prompt 19's `run_K` accepted and prompt 20's
-`segments_between` refuses; the adapter makes that first crossing itself (prompt 21 §0.1).
+`segments_between` refuses; the adapter makes that first crossing itself (prompt 21 §0.1). **Prompt 22 was written the
+same day, after 21 landed:** [`prompts/handover/22-the-transfer-function-on-the-exact-phase.md`](../../prompts/handover/22-the-transfer-function-on-the-exact-phase.md).
+Writing it found that $\varphi$ on a piece holds the large constant $k\,x.{\rm delta}(z_{\rm init}, z_{a_j})$, which prompt 19's
+harness summed in floats; the table's `delta` is exactly additive, so production forms $\varphi$ from small terms with that
+constant reduced exactly (prompt 22 §0.1).
 
 | # | Prompt | Lands | Depends on |
 |---|---|---|---|
