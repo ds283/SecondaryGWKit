@@ -82,6 +82,9 @@ result put to the user.
 5. **$\varphi$ and the literals.**
    - Read how $\varphi$ is formed: the per-piece constant $c_j$ reduced exactly, the small terms summed, and never a
      float difference of two numbers of size $k\,x$. Rebuild $\Theta$ at a few samples in exact arithmetic yourself.
+   - Read the re-match: the piece above's phase at $u$ is formed the same exact way and reduced modulo $2\pi$ before
+     its sine and cosine, never as `k * float(delta)`. At one QCD point at the largest $k$, compare the stored
+     $\delta_j$ with one formed from the float phase, and record the difference.
    - Grep the changed production files for float literals, break points and the standoff. Every point comes from
      the declaration, the standoff from `BREAK_POINT_STANDOFF`, the key's settings from `exact_phase_settings()`.
 6. **The mutations.** In scratch copies, and see each fail its test:

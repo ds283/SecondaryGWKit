@@ -64,6 +64,14 @@ that nothing outside $T$ moves (Q6).
      $x.{\rm delta}(z_{\rm init}, z) = x.{\rm delta}(z_{\rm init}, z_{a_j}) + x.{\rm delta}(z_{a_j}, z)$.
    - Then $\varphi_j(z) = c_j + \delta_j - R_{a_j} + R(z)$, with $c_j = k\,x.{\rm delta}(z_{\rm init}, z_{a_j})$, a
      constant per piece, reduced modulo $2\pi$ exactly (`exact_leading_phase`, `reduce_exactly_mod_2pi`).
+   - **$c_j$ is not a new kind of quantity.** It is the leading phase $k\tau_s$ at the break point, read from the
+     same $k$-independent double-double table that every sample's leading term comes from, so it is exactly as
+     accurate as today's leading term. $R$ stays the small correction ($R' = \alpha_{\rm lead}\,{\rm expm1}(y)$,
+     `Collocation/kummer_ivp.py`), as $\rho$ was. The form "$k\tau_s$ plus a small correction" is kept on every piece.
+   - **The re-match is the one other place the phase is evaluated**, and the harness did it in floats too
+     (`bp_rep.py:82-83`, `k * float(xs.delta(z_a, z))`). At a QCD point that costs about an ulp of $k\,x$ in
+     $\delta_j$, ~$10^{-12}$ rad at $k = 3\times10^8$, and it grows with $k$. Production forms the piece above's
+     phase at $u$ exactly and reduces it modulo $2\pi$ before taking its sine and cosine (§2.2).
    - Changing $c_j$ by whole turns changes no value of $T$; $\varphi$ jumps between pieces anyway, which is why the
      splines are split. §2.2 requires this form and a test shows it is exact (§2.9).
 2. **Which samples end a piece is measured first.** Design §3 leaves open whether the source grid's straddling pair
@@ -202,7 +210,9 @@ drive through `._function`, as `WKB_phase_function`'s tests do. Where the new ta
 - **At every declared point $u$ below the anchor** and above the lowest sample (from
   `_cosmology_break_points(…, kind=BREAK_POINT_ALL)`, as the adapter takes them; never a literal):
   - $T$ and $T'$ from the piece above: its state read at $u + \sigma$ (`side="hi"`), its phase, friction integral
-    and $1 + z$ at $u$ (`Rep`'s `z_phase`);
+    and $1 + z$ at $u$ (`Rep`'s `z_phase`). **Its phase at $u$ is formed exactly** (`exact_leading_phase` over the
+    piece above's span, with its small terms) and reduced by `reduce_exactly_mod_2pi` before any sine or cosine:
+    never `k * float(delta)` as the harness formed it (§0.1 item 1);
   - matched with the lower side's $\omega$, $d\ln\omega/dz$, $\epsilon$ and $c_s^2$ at $u - \sigma$ (`side="lo"`);
   - the new piece anchored at $z(u)$, with $R_a = R(u - \sigma)$ and $H_a = H(u - \sigma)$.
 - **On piece $j$:** $T = B_j\sqrt{H_{a_j}/H}\,\omega^{-1/2}e^{F(z_{a_j}, z)}\sin(\Theta_j)$.
