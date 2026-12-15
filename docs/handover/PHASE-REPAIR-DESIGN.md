@@ -201,6 +201,10 @@ Each item is settled inside the prompt that owns it, which states the alternativ
 
 These are written in batches, each after the previous one lands. Numbering continues from 19. **Prompt 20 was
 written on 2026-12-15:** [`prompts/handover/20-the-collocation-package.md`](../../prompts/handover/20-the-collocation-package.md).
+**Prompt 21 was written the same day, after 20 landed:**
+[`prompts/handover/21-the-exact-phase-adapter.md`](../../prompts/handover/21-the-exact-phase-adapter.md). Writing it found
+that a moved junction gives $K$ a zero-length first segment, which prompt 19's `run_K` accepted and prompt 20's
+`segments_between` refuses; the adapter makes that first crossing itself (prompt 21 §0.1).
 
 | # | Prompt | Lands | Depends on |
 |---|---|---|---|
