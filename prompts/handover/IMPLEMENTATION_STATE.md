@@ -256,8 +256,8 @@ script, and restored it from the run's JSON and console output, which agree line
 **The user chose option (d) with R1 on 2026-12-15** (README §7 **D8**), and accepted R1's
 ripple above QCD's discontinuity. The reasons are to be recorded as comments in the repair's code.
 `[19-a-hand-over-at-e5-hands-the-consumers-errors-of-order-one]` is **closed**, because it describes
-a design not taken, so §3 holds **twenty-three**. The production repair's design is drafted next,
-in `docs/handover/PHASE-REPAIR-DESIGN.md`.
+a design not taken, so §3 holds **twenty-three**. The production repair's design is drafted
+in [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md).
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -544,7 +544,7 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   prompts follow.
 
   **Decided 2026-12-15** (README §7 **D8**): option (d) with R1. **Next step:** the production repair,
-  designed in `docs/handover/PHASE-REPAIR-DESIGN.md`; its prompts follow the design's review.
+  designed in [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md); its prompts follow the design's review.
 
 - **[16-the-gk-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]** *(opened 2026-12-14 by
   prompt 16, its `issues.md` item 2)* — Production's Liouville–Green frequency for $G_k$,
