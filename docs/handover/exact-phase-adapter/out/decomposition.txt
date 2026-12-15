@@ -1,0 +1,67 @@
+# decomposition.txt
+# script docs/handover/exact-phase-adapter/scripts/decomposition.py sha256 752533227767165bcd60a93ac9f282d599a7620977df1468b46ab008be604501
+# ea_common.py sha256 ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# state/rules.md sha256 73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014
+# git HEAD ded999fe9799fcb7afee7a953f4d0b39124558ee (tree dirty: True)
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# Collocation/__init__.py sha256 b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9
+# Collocation/chebyshev.py sha256 f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4
+# Collocation/kummer_collocation.py sha256 b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382
+# Collocation/kummer_ivp.py sha256 a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22
+# Collocation/problem.py sha256 f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+the sample (rules.md §2):
+  QCD T k=3.6405e+06 (index 22) n=5: moved True, crossed 1 point(s) — C1; moved, smallest k
+  QCD T k=2.1637e+08 (index 47) n=5: moved False, crossed 1 point(s) — C2
+  QCD G k=3.6405e+06 (index 22) n=5: moved True, crossed 1 point(s) — G at C1's k; moved, smallest k
+  QCD G k=2.1637e+08 (index 47) n=5: moved False, crossed 1 point(s) — G at C2's k
+  LambdaCDM T k=3.6405e+06 (index 22) n=5: moved False, crossed 0 point(s)
+  LambdaCDM T k=2.1637e+08 (index 47) n=5: moved False, crossed 0 point(s)
+  LambdaCDM G k=3.6405e+06 (index 22) n=5: moved False, crossed 0 point(s)
+  LambdaCDM G k=2.1637e+08 (index 47) n=5: moved False, crossed 0 point(s)
+  QCD T k=3.0000e+08 (index 49) n=5: moved True, crossed 1 point(s) — moved, largest k
+  QCD G k=3.0000e+08 (index 49) n=5: moved True, crossed 1 point(s) — moved, largest k
+QCD T k=3.6405e+06 moved True: control 100 of 100 fields identical | decomposition bit for bit: 80 reading fields, 156 K states, 2 segments, 9 intervals (10 attempts), K 1476 steps
+    own operators, harness stops: alpha 3.33e-16 (junction) p 1.78e-14 (z=0.1) R 1.67e-16 (e2) dlnM 7.23e-15 (z=0.1)
+    own operators, own stop set (242 stops against 155): alpha 1.13e-13 (e3) p 1.96e-12 (e3) R 1.96e-14 (e2) dlnM 4.86e-13 (e3)
+QCD T k=2.1637e+08 moved False: control 110 of 110 fields identical | decomposition bit for bit: 88 reading fields, 136 K states, 3 segments, 12 intervals (14 attempts), K 7737 steps
+    own operators, harness stops: alpha 2.22e-16 (stop) p 1.04e-14 (z=0.1) R 1.80e-16 (stop) dlnM 4.30e-15 (z=0.1)
+    own operators, own stop set (210 stops against 135): alpha 1.11e-15 (e2) p 1.73e-14 (e2) R 8.05e-16 (e2) dlnM 4.30e-15 (z=0.1)
+QCD G k=3.6405e+06 moved True: control 100 of 100 fields identical | decomposition bit for bit: 80 reading fields, 167 K states, 2 segments, 11 intervals (12 attempts), K 557 steps
+    own operators, harness stops: alpha 3.33e-15 (e2) p 1.07e-13 (e2) R 5.98e-15 (e2) dlnM 5.45e-14 (e2)
+    own operators, own stop set (242 stops against 166): alpha 1.47e-13 (e3) p 3.62e-12 (e3) R 6.72e-14 (e3) dlnM 1.81e-12 (e3)
+QCD G k=2.1637e+08 moved False: control 110 of 110 fields identical | decomposition bit for bit: 88 reading fields, 144 K states, 3 segments, 13 intervals (14 attempts), K 11892 steps
+    own operators, harness stops: alpha 8.88e-16 (e3) p 1.70e-13 (junction) R 2.85e-16 (junction) dlnM 8.73e-14 (junction)
+    own operators, own stop set (210 stops against 143): alpha 1.55e-15 (e2) p 1.70e-13 (junction) R 7.49e-16 (e2) dlnM 8.73e-14 (junction)
+LambdaCDM T k=3.6405e+06 moved False: control 80 of 80 fields identical | decomposition bit for bit: 64 reading fields, 116 K states, 1 segments, 9 intervals (10 attempts), K 414 steps
+    own operators, harness stops: alpha 0.00e+00 (None) p 1.42e-14 (z=0.1) R 9.93e-24 (z_eq) dlnM 5.67e-15 (z=0.1)
+    own operators, own stop set (178 stops against 116): alpha 5.78e-14 (e3) p 8.14e-13 (e2) R 4.96e-14 (e2) dlnM 1.98e-13 (e2)
+LambdaCDM T k=2.1637e+08 moved False: control 80 of 80 fields identical | decomposition bit for bit: 64 reading fields, 78 K states, 1 segments, 11 intervals (12 attempts), K 390 steps
+    own operators, harness stops: alpha 6.66e-16 (e3) p 1.34e-12 (z=0.1) R 4.44e-16 (e2) dlnM 5.37e-13 (z=0.1)
+    own operators, own stop set (132 stops against 78): alpha 4.74e-14 (e3) p 1.34e-12 (z=0.1) R 4.52e-14 (e2) dlnM 5.37e-13 (z=0.1)
+LambdaCDM G k=3.6405e+06 moved False: control 80 of 80 fields identical | decomposition bit for bit: 64 reading fields, 122 K states, 1 segments, 10 intervals (11 attempts), K 129 steps
+    own operators, harness stops: alpha 0.00e+00 (None) p 1.23e-14 (z_eq) R 1.40e-16 (e2) dlnM 6.96e-15 (z_eq)
+    own operators, own stop set (178 stops against 122): alpha 2.66e-15 (e3) p 1.10e-13 (e3) R 4.12e-15 (e2) dlnM 5.50e-14 (e3)
+LambdaCDM G k=2.1637e+08 moved False: control 80 of 80 fields identical | decomposition bit for bit: 64 reading fields, 83 K states, 1 segments, 12 intervals (13 attempts), K 86 steps
+    own operators, harness stops: alpha 0.00e+00 (None) p 4.22e-15 (z_eq) R 7.82e-17 (e2) dlnM 2.32e-15 (z_eq)
+    own operators, own stop set (132 stops against 83): alpha 7.64e-14 (e2) p 4.61e-13 (e2) R 4.72e-14 (e2) dlnM 2.31e-13 (e2)
+QCD T k=3.0000e+08 moved True: control 110 of 110 fields identical | decomposition bit for bit: 88 reading fields, 140 K states, 3 segments, 12 intervals (14 attempts), K 11413 steps
+    own operators, harness stops: alpha 1.55e-15 (num_stop_tight) p 2.45e-13 (junction) R 8.88e-16 (stop) dlnM 6.08e-14 (junction)
+    own operators, own stop set (217 stops against 139): alpha 2.44e-15 (e2) p 2.45e-13 (junction) R 9.30e-16 (num_stop_tight) dlnM 6.08e-14 (junction)
+QCD G k=3.0000e+08 moved True: control 110 of 110 fields identical | decomposition bit for bit: 88 reading fields, 148 K states, 3 segments, 13 intervals (14 attempts), K 17904 steps
+    own operators, harness stops: alpha 4.44e-16 (stop) p 1.80e-13 (junction) R 2.65e-16 (e2) dlnM 9.25e-14 (junction)
+    own operators, own stop set (217 stops against 147): alpha 6.66e-16 (num_stop) p 1.80e-13 (junction) R 8.03e-16 (e2) dlnM 9.25e-14 (junction)
+
+summary: live control 10 of 10 cells; decomposition bit for bit 10 of 10 cells, 768 of 768 reading fields identical in float.hex; moved junctions in the sample: QCD T k=3.6405e+06, QCD G k=3.6405e+06, QCD T k=3.0000e+08, QCD G k=3.0000e+08
+wall 78.8 s

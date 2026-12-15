@@ -1,0 +1,38 @@
+# cost_summary.txt
+# script docs/handover/exact-phase-adapter/scripts/cost.py sha256 95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c
+# ea_common.py sha256 ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# state/rules.md sha256 73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014
+# git HEAD ded999fe9799fcb7afee7a953f4d0b39124558ee (tree dirty: True)
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# Collocation/__init__.py sha256 b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9
+# Collocation/chebyshev.py sha256 f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4
+# Collocation/kummer_collocation.py sha256 b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382
+# Collocation/kummer_ivp.py sha256 a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22
+# Collocation/problem.py sha256 f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+200 cells, best of 3 each side. Ratios are adapter over production's residual. Prompt 19 counted one 'Q evaluation' per rates call (one per K right-hand side or Jacobian, one per K_c node and centre); the package counts every method call (alpha_lead, dln_alpha_lead, q_rest, y_guess, friction), so the call counts are not the same unit as prompt 19's. q_rest calls alone are given as well.
+
+model sector | calls ratio median [min, max] | q_rest ratio median | wall ratio median [min, max] | prompt 19 calls, wall | adapter wall median, total | residual wall median, total
+LambdaCDM T | 3.189 [2.724, 3.685] | 1.044 | 2.857 [2.062, 3.701] | 0.67, 1.54 | 0.080 s, 4.1 s | 0.029 s, 1.4 s
+LambdaCDM G | 0.723 [0.646, 0.820] | 0.233 | 0.570 [0.448, 0.711] | 0.097, 0.154 | 0.025 s, 1.2 s | 0.043 s, 2.2 s
+QCD T       | 5.201 [3.612, 36.582] | 1.709 | 3.038 [2.090, 18.228] | 0.92, 1.63 | 0.905 s, 64.1 s | 0.271 s, 13.0 s
+QCD G       | 3.205 [2.729, 52.189] | 1.052 | 1.763 [1.301, 21.437] | 0.74, 1.08 | 0.224 s, 26.9 s | 0.139 s, 6.9 s
+
+against prompt 19's own figures for the same cells (its JSON at 24:1e-11): its Q evaluations and wall over this run's residual (median), then the adapter's q_rest calls, wall and K steps over prompt 19's (median [min, max]; prompt 19's K steps are its run without the reading stops):
+  LambdaCDM T: prompt 19 over residual Q 0.642, wall 1.548 | adapter over prompt 19: q_rest 1.581 [1.540, 1.752], wall 1.814 [1.214, 2.121], K steps 1.579 [1.551, 1.761] (over its run with its reading stops 1.218 [1.206, 1.362])
+  LambdaCDM G: prompt 19 over residual Q 0.086, wall 0.143 | adapter over prompt 19: q_rest 2.587 [1.739, 5.409], wall 3.896 [2.217, 10.449], K steps 8.284 [2.970, 43.667] (over its run with its reading stops 1.472 [1.256, 1.767])
+  QCD       T: prompt 19 over residual Q 1.223, wall 2.383 | adapter over prompt 19: q_rest 1.373 [0.987, 1.690], wall 1.492 [0.976, 2.738], K steps 1.350 [1.021, 1.715] (over its run with its reading stops 1.125 [1.008, 1.349])
+  QCD       G: prompt 19 over residual Q 0.799, wall 1.144 | adapter over prompt 19: q_rest 1.326 [1.004, 1.584], wall 1.408 [1.021, 1.801], K steps 1.451 [1.030, 1.668] (over its run with its reading stops 1.162 [1.004, 1.298])
+
+all 200 cells: adapter 96.4 s, residual 23.5 s, ratio of totals 4.107

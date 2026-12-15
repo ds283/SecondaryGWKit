@@ -1,0 +1,448 @@
+{
+ "provenance": {
+  "script": "docs/handover/exact-phase-adapter/scripts/cost.py",
+  "script_sha256": "95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c",
+  "ea_common_sha256": "ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336",
+  "exact_phase_sha256": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+  "collocation_sha256": {
+   "Collocation/__init__.py": "b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9",
+   "Collocation/chebyshev.py": "f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4",
+   "Collocation/kummer_collocation.py": "b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382",
+   "Collocation/kummer_ivp.py": "a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22",
+   "Collocation/problem.py": "f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9"
+  },
+  "harness_copies_sha256": {
+   "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+   "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+   "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+   "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+   "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+   "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+   "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+   "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+   "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+   "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+  },
+  "rules_md_sha256": "73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014",
+  "git_head": "ded999fe9799fcb7afee7a953f4d0b39124558ee",
+  "tree_dirty": true,
+  "python": "3.13.16",
+  "numpy": "2.2.4",
+  "scipy": "1.16.3",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+ },
+ "shards": {
+  "0": {
+   "script": "docs/handover/exact-phase-adapter/scripts/cost.py",
+   "script_sha256": "95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c",
+   "ea_common_sha256": "ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336",
+   "exact_phase_sha256": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+   "collocation_sha256": {
+    "Collocation/__init__.py": "b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9",
+    "Collocation/chebyshev.py": "f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4",
+    "Collocation/kummer_collocation.py": "b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382",
+    "Collocation/kummer_ivp.py": "a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22",
+    "Collocation/problem.py": "f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9"
+   },
+   "harness_copies_sha256": {
+    "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+    "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+    "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+    "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+    "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+    "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+    "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+    "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+    "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+    "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+   },
+   "rules_md_sha256": "73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014",
+   "git_head": "ded999fe9799fcb7afee7a953f4d0b39124558ee",
+   "tree_dirty": true,
+   "python": "3.13.16",
+   "numpy": "2.2.4",
+   "scipy": "1.16.3",
+   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "1": {
+   "script": "docs/handover/exact-phase-adapter/scripts/cost.py",
+   "script_sha256": "95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c",
+   "ea_common_sha256": "ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336",
+   "exact_phase_sha256": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+   "collocation_sha256": {
+    "Collocation/__init__.py": "b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9",
+    "Collocation/chebyshev.py": "f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4",
+    "Collocation/kummer_collocation.py": "b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382",
+    "Collocation/kummer_ivp.py": "a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22",
+    "Collocation/problem.py": "f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9"
+   },
+   "harness_copies_sha256": {
+    "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+    "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+    "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+    "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+    "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+    "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+    "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+    "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+    "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+    "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+   },
+   "rules_md_sha256": "73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014",
+   "git_head": "ded999fe9799fcb7afee7a953f4d0b39124558ee",
+   "tree_dirty": true,
+   "python": "3.13.16",
+   "numpy": "2.2.4",
+   "scipy": "1.16.3",
+   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "2": {
+   "script": "docs/handover/exact-phase-adapter/scripts/cost.py",
+   "script_sha256": "95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c",
+   "ea_common_sha256": "ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336",
+   "exact_phase_sha256": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+   "collocation_sha256": {
+    "Collocation/__init__.py": "b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9",
+    "Collocation/chebyshev.py": "f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4",
+    "Collocation/kummer_collocation.py": "b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382",
+    "Collocation/kummer_ivp.py": "a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22",
+    "Collocation/problem.py": "f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9"
+   },
+   "harness_copies_sha256": {
+    "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+    "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+    "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+    "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+    "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+    "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+    "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+    "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+    "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+    "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+   },
+   "rules_md_sha256": "73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014",
+   "git_head": "ded999fe9799fcb7afee7a953f4d0b39124558ee",
+   "tree_dirty": true,
+   "python": "3.13.16",
+   "numpy": "2.2.4",
+   "scipy": "1.16.3",
+   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "3": {
+   "script": "docs/handover/exact-phase-adapter/scripts/cost.py",
+   "script_sha256": "95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c",
+   "ea_common_sha256": "ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336",
+   "exact_phase_sha256": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+   "collocation_sha256": {
+    "Collocation/__init__.py": "b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9",
+    "Collocation/chebyshev.py": "f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4",
+    "Collocation/kummer_collocation.py": "b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382",
+    "Collocation/kummer_ivp.py": "a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22",
+    "Collocation/problem.py": "f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9"
+   },
+   "harness_copies_sha256": {
+    "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+    "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+    "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+    "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+    "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+    "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+    "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+    "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+    "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+    "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+   },
+   "rules_md_sha256": "73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014",
+   "git_head": "ded999fe9799fcb7afee7a953f4d0b39124558ee",
+   "tree_dirty": true,
+   "python": "3.13.16",
+   "numpy": "2.2.4",
+   "scipy": "1.16.3",
+   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "4": {
+   "script": "docs/handover/exact-phase-adapter/scripts/cost.py",
+   "script_sha256": "95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c",
+   "ea_common_sha256": "ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336",
+   "exact_phase_sha256": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+   "collocation_sha256": {
+    "Collocation/__init__.py": "b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9",
+    "Collocation/chebyshev.py": "f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4",
+    "Collocation/kummer_collocation.py": "b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382",
+    "Collocation/kummer_ivp.py": "a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22",
+    "Collocation/problem.py": "f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9"
+   },
+   "harness_copies_sha256": {
+    "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+    "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+    "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+    "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+    "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+    "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+    "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+    "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+    "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+    "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+   },
+   "rules_md_sha256": "73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014",
+   "git_head": "ded999fe9799fcb7afee7a953f4d0b39124558ee",
+   "tree_dirty": true,
+   "python": "3.13.16",
+   "numpy": "2.2.4",
+   "scipy": "1.16.3",
+   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  }
+ },
+ "table": {
+  "LambdaCDM T": {
+   "cells": 50,
+   "calls": [
+    3.189432166869726,
+    2.7235880398671095,
+    3.685418359057677
+   ],
+   "q_rest": [
+    1.0441486451423674,
+    0.8920265780730897,
+    1.2057270511779041
+   ],
+   "wall": [
+    2.856804123755033,
+    2.061732239710411,
+    3.700780262028533
+   ],
+   "adapter_wall": [
+    0.0803207295248285,
+    4.111173247219995
+   ],
+   "residual_wall": [
+    0.02905218699015677,
+    1.4486713306978345
+   ],
+   "p19": [
+    0.67,
+    1.54
+   ]
+  },
+  "LambdaCDM G": {
+   "cells": 50,
+   "calls": [
+    0.7228474957794035,
+    0.6460326392796849,
+    0.8203432751828925
+   ],
+   "q_rest": [
+    0.23297692740574,
+    0.20807540799099605,
+    0.2640686550365785
+   ],
+   "wall": [
+    0.5697757951904303,
+    0.44800358491567416,
+    0.7107252169570821
+   ],
+   "adapter_wall": [
+    0.024954166961833835,
+    1.2327130048070103
+   ],
+   "residual_wall": [
+    0.04318433301523328,
+    2.168920246185735
+   ],
+   "p19": [
+    0.097,
+    0.154
+   ]
+  },
+  "QCD T": {
+   "cells": 50,
+   "calls": [
+    5.201309502214703,
+    3.612489486963835,
+    36.5819339895773
+   ],
+   "q_rest": [
+    1.7086434503834314,
+    1.1839781328847772,
+    12.172119281991893
+   ],
+   "wall": [
+    3.0375160117738393,
+    2.0904368972533396,
+    18.227956810615485
+   ],
+   "adapter_wall": [
+    0.904524666373618,
+    64.11828782572411
+   ],
+   "residual_wall": [
+    0.2713441461091861,
+    12.978542253607884
+   ],
+   "p19": [
+    0.92,
+    1.63
+   ]
+  },
+  "QCD G": {
+   "cells": 50,
+   "calls": [
+    3.204672858099063,
+    2.72875,
+    52.188626723223756
+   ],
+   "q_rest": [
+    1.0521681899185735,
+    0.8942857142857142,
+    17.37645811240721
+   ],
+   "wall": [
+    1.7629755811094836,
+    1.3006614318175658,
+    21.437080749893134
+   ],
+   "adapter_wall": [
+    0.2244941460667178,
+    26.910619369708
+   ],
+   "residual_wall": [
+    0.13888439547736198,
+    6.872065289411694
+   ],
+   "p19": [
+    0.74,
+    1.08
+   ]
+  }
+ },
+ "against_p19": {
+  "LambdaCDM T": {
+   "p19_q": [
+    0.6419496102387077,
+    0.576578073089701,
+    0.7549327354260089
+   ],
+   "p19_wall": [
+    1.5482797834081499,
+    1.2228696926975655,
+    2.2622303837117537
+   ],
+   "q": [
+    1.5811350073034518,
+    1.540478248343417,
+    1.7515473032714413
+   ],
+   "wall": [
+    1.8138481203884345,
+    1.2141732013713875,
+    2.121415371617779
+   ],
+   "steps": [
+    1.5786885245901638,
+    1.5508196721311476,
+    1.7606557377049181
+   ],
+   "steps_rr": [
+    1.2176700111482721,
+    1.2058823529411764,
+    1.3615384615384616
+   ]
+  },
+  "LambdaCDM G": {
+   "p19_q": [
+    0.08602982554867755,
+    0.04825548677546426,
+    0.15011254924029263
+   ],
+   "p19_wall": [
+    0.14295132077355782,
+    0.06164719949508192,
+    0.28242482969443194
+   ],
+   "q": [
+    2.5871770399587826,
+    1.7392959086584205,
+    5.409221902017291
+   ],
+   "wall": [
+    3.896043297099724,
+    2.2168767269975707,
+    10.448884594190895
+   ],
+   "steps": [
+    8.28422619047619,
+    2.9696969696969697,
+    43.666666666666664
+   ],
+   "steps_rr": [
+    1.4719101123595506,
+    1.2564102564102564,
+    1.7666666666666666
+   ]
+  },
+  "QCD T": {
+   "p19_q": [
+    1.2231969799517928,
+    0.756380120886501,
+    12.322524609148813
+   ],
+   "p19_wall": [
+    2.383121645720142,
+    1.2595253091371437,
+    17.954140466875014
+   ],
+   "q": [
+    1.3733166627858713,
+    0.9869852814844511,
+    1.6896551724137931
+   ],
+   "wall": [
+    1.4924035114232925,
+    0.9764914984821589,
+    2.7375284366114228
+   ],
+   "steps": [
+    1.3499899673453273,
+    1.0207180822214992,
+    1.7150837988826815
+   ],
+   "steps_rr": [
+    1.1251452748904311,
+    1.0081486024708666,
+    1.3491379310344827
+   ]
+  },
+  "QCD G": {
+   "p19_q": [
+    0.7992483627670612,
+    0.609484404837683,
+    17.08032873806999
+   ],
+   "p19_wall": [
+    1.1439932147410334,
+    0.8071373265317725,
+    20.99299118931608
+   ],
+   "q": [
+    1.3264025429545556,
+    1.0044195996125282,
+    1.5835499881824628
+   ],
+   "wall": [
+    1.408071529942231,
+    1.02115418220168,
+    1.8008021690425338
+   ],
+   "steps": [
+    1.450902623536681,
+    1.0297789485740465,
+    1.6675675675675676
+   ],
+   "steps_rr": [
+    1.1619538167025605,
+    1.0043565683646112,
+    1.297951582867784
+   ]
+  }
+ }
+}

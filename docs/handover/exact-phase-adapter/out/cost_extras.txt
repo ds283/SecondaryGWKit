@@ -1,0 +1,33 @@
+# cost_extras.txt
+# script docs/handover/exact-phase-adapter/scripts/cost.py sha256 95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c
+# ea_common.py sha256 ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# state/rules.md sha256 73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014
+# git HEAD ded999fe9799fcb7afee7a953f4d0b39124558ee (tree dirty: True)
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# Collocation/__init__.py sha256 b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9
+# Collocation/chebyshev.py sha256 f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4
+# Collocation/kummer_collocation.py sha256 b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382
+# Collocation/kummer_ivp.py sha256 a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22
+# Collocation/problem.py sha256 f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+short integration LambdaCDM T k=3.6405e+06: 0.31 ms, 58 calls, 2 steps (the build: 17472 calls)
+short integration LambdaCDM G k=3.6405e+06: 0.16 ms, 28 calls, 1 steps (the build: 5803 calls)
+short integration LambdaCDM T k=2.1637e+08: 0.38 ms, 67 calls, 2 steps (the build: 16326 calls)
+short integration LambdaCDM G k=2.1637e+08: 0.16 ms, 28 calls, 1 steps (the build: 4669 calls)
+short integration QCD       T k=3.6405e+06: 2.61 ms, 98 calls, 3 steps (the build: 44215 calls)
+short integration QCD       G k=3.6405e+06: 0.51 ms, 49 calls, 2 steps (the build: 19295 calls)
+short integration QCD       T k=2.1637e+08: 14.60 ms, 656 calls, 30 steps (the build: 172474 calls)
+short integration QCD       G k=2.1637e+08: 9.18 ms, 1034 calls, 48 steps (the build: 263447 calls)
+
+cache footprint: 40 entries (both models, 10 k, both sectors) hold 9.05 MB, 0.226 MB per entry; clearing the cache releases 0.225 MB per entry

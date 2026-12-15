@@ -1,0 +1,117 @@
+{
+ "provenance": {
+  "script": "docs/handover/exact-phase-adapter/scripts/test_thresholds.py",
+  "script_sha256": "c94cf665312c3c404b8d3b6dc73b28bf694094eb23613501a1bb4efb230e0c9a",
+  "ea_common_sha256": "ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336",
+  "exact_phase_sha256": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+  "collocation_sha256": {
+   "Collocation/__init__.py": "b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9",
+   "Collocation/chebyshev.py": "f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4",
+   "Collocation/kummer_collocation.py": "b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382",
+   "Collocation/kummer_ivp.py": "a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22",
+   "Collocation/problem.py": "f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9"
+  },
+  "harness_copies_sha256": {
+   "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+   "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+   "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+   "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+   "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+   "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+   "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+   "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+   "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+   "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+  },
+  "rules_md_sha256": "73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014",
+  "git_head": "ded999fe9799fcb7afee7a953f4d0b39124558ee",
+  "tree_dirty": true,
+  "python": "3.13.16",
+  "numpy": "2.2.4",
+  "scipy": "1.16.3",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+ },
+ "end_to_end": {
+  "T": {
+   "Kc": {
+    "y_sp": 6.723916941894087e-16,
+    "R_sp": 9.12278065590133e-14,
+    "y_mp": 7.615392875788741e-17,
+    "R_mp": 3.397802976410613e-16,
+    "sp_y": 6.676163307082264e-16,
+    "sp_R": 9.130323920518251e-14,
+    "thr_over_worst": [
+     29.744567300330335,
+     21.923140273094727
+    ],
+    "thr_over_scipy_own": [
+     29.95732590720696,
+     21.905027876453225
+    ]
+   },
+   "K": {
+    "y_sp": 7.20578111068626e-14,
+    "R_sp": 1.054017984003508e-13,
+    "y_mp": 2.147984965260551e-14,
+    "R_mp": 2.562224702248782e-14,
+    "sp_y": 6.035911355336493e-14,
+    "sp_R": 8.254778890631093e-14,
+    "thr_over_worst": [
+     13.877746001984267,
+     18.975008304918482
+    ],
+    "thr_over_scipy_own": [
+     16.56750639844762,
+     24.22838971822656
+    ]
+   }
+  },
+  "G": {
+   "Kc": {
+    "y_sp": 1.0532081781542855e-15,
+    "R_sp": 1.2800519108221997e-13,
+    "y_mp": 2.450287472831207e-16,
+    "R_mp": 2.615077422607843e-16,
+    "sp_y": 1.0529594321739539e-15,
+    "sp_R": 1.2800486904586166e-13,
+    "thr_over_worst": [
+     18.98959808216584,
+     15.624366348669133
+    ],
+    "thr_over_scipy_own": [
+     18.994084091832235,
+     15.624405656658567
+    ]
+   },
+   "K": {
+    "y_sp": 5.336621986332113e-14,
+    "R_sp": 3.351735122086863e-14,
+    "y_mp": 2.3291807690088803e-14,
+    "R_mp": 3.882718608360888e-14,
+    "sp_y": 5.600063015983714e-14,
+    "sp_R": 3.11479920446093e-14,
+    "thr_over_worst": [
+     18.738445454093423,
+     59.67058634259728
+    ],
+    "thr_over_scipy_own": [
+     17.856941915578403,
+     64.20959646887205
+    ]
+   }
+  }
+ },
+ "null_points": {
+  "T": {
+   "y": 1.6684119363841177e-12,
+   "R": 9.250517019054882e-13,
+   "alpha": 1.6684431614066852e-12
+  },
+  "G": {
+   "y": 1.6320136160454662e-12,
+   "R": 8.114429267402912e-13,
+   "alpha": 1.6320278461989801e-12
+  }
+ },
+ "all_hold": true
+}

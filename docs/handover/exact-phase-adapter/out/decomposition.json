@@ -1,0 +1,795 @@
+{
+ "provenance": {
+  "script": "docs/handover/exact-phase-adapter/scripts/decomposition.py",
+  "script_sha256": "752533227767165bcd60a93ac9f282d599a7620977df1468b46ab008be604501",
+  "ea_common_sha256": "ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336",
+  "exact_phase_sha256": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+  "collocation_sha256": {
+   "Collocation/__init__.py": "b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9",
+   "Collocation/chebyshev.py": "f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4",
+   "Collocation/kummer_collocation.py": "b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382",
+   "Collocation/kummer_ivp.py": "a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22",
+   "Collocation/problem.py": "f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9"
+  },
+  "harness_copies_sha256": {
+   "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+   "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+   "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+   "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+   "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+   "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+   "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+   "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+   "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+   "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+  },
+  "rules_md_sha256": "73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014",
+  "git_head": "ded999fe9799fcb7afee7a953f4d0b39124558ee",
+  "tree_dirty": true,
+  "python": "3.13.16",
+  "numpy": "2.2.4",
+  "scipy": "1.16.3",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+ },
+ "n": 5,
+ "cells": [
+  {
+   "model": "QCD",
+   "sector": "T",
+   "k_inv_Mpc": 3640461.82872687,
+   "k_index": 22,
+   "why": "C1; moved, smallest k",
+   "moved": true,
+   "t_j": "0x1.7328cc6589b30p+4",
+   "crossed": [
+    23.197460552819653
+   ],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "bp0",
+    "bp1",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 100,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 80,
+    "K_states_compared": 156,
+    "kc_segments": 2,
+    "kc_intervals": 9,
+    "kc_attempts": 10,
+    "K_steps": 1476,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     3.3306690738754696e-16,
+     "junction"
+    ],
+    "p": [
+     1.7763568394002505e-14,
+     "z=0.1"
+    ],
+    "R": [
+     1.6653345369377348e-16,
+     "e2"
+    ],
+    "dlnM": [
+     7.228372120997987e-15,
+     "z=0.1"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     1.1313172620930345e-13,
+     "e3"
+    ],
+    "p": [
+     1.958877504648626e-12,
+     "e3"
+    ],
+    "R": [
+     1.9595436384634013e-14,
+     "e2"
+    ],
+    "dlnM": [
+     4.860648899770736e-13,
+     "e3"
+    ]
+   },
+   "own_stop_set": 242,
+   "harness_stops": 155
+  },
+  {
+   "model": "QCD",
+   "sector": "T",
+   "k_inv_Mpc": 216370444.9635334,
+   "k_index": 47,
+   "why": "C2",
+   "moved": false,
+   "t_j": "0x1.b6787eb1711b0p+4",
+   "crossed": [
+    27.485391822044257
+   ],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "bp0",
+    "bp1",
+    "bp2",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 110,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 88,
+    "K_states_compared": 136,
+    "kc_segments": 3,
+    "kc_intervals": 12,
+    "kc_attempts": 14,
+    "K_steps": 7737,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     2.220446049250313e-16,
+     "stop"
+    ],
+    "p": [
+     1.0436096431476471e-14,
+     "z=0.1"
+    ],
+    "R": [
+     1.8041124150158794e-16,
+     "stop"
+    ],
+    "dlnM": [
+     4.29795099086365e-15,
+     "z=0.1"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     1.1102230246251565e-15,
+     "e2"
+    ],
+    "p": [
+     1.7319479184152442e-14,
+     "e2"
+    ],
+    "R": [
+     8.049116928532385e-16,
+     "e2"
+    ],
+    "dlnM": [
+     4.29795099086365e-15,
+     "z=0.1"
+    ]
+   },
+   "own_stop_set": 210,
+   "harness_stops": 135
+  },
+  {
+   "model": "QCD",
+   "sector": "G",
+   "k_inv_Mpc": 3640461.82872687,
+   "k_index": 22,
+   "why": "G at C1's k; moved, smallest k",
+   "moved": true,
+   "t_j": "0x1.7328cc6589b30p+4",
+   "crossed": [
+    23.197460552819653
+   ],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "bp0",
+    "bp1",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 100,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 80,
+    "K_states_compared": 167,
+    "kc_segments": 2,
+    "kc_intervals": 11,
+    "kc_attempts": 12,
+    "K_steps": 557,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     3.3306690738754696e-15,
+     "e2"
+    ],
+    "p": [
+     1.0691447727140257e-13,
+     "e2"
+    ],
+    "R": [
+     5.977206576912586e-15,
+     "e2"
+    ],
+    "dlnM": [
+     5.448943055104548e-14,
+     "e2"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     1.4721557306529576e-13,
+     "e3"
+    ],
+    "p": [
+     3.6165515027164474e-12,
+     "e3"
+    ],
+    "R": [
+     6.721539828630912e-14,
+     "e3"
+    ],
+    "dlnM": [
+     1.8134933440252877e-12,
+     "e3"
+    ]
+   },
+   "own_stop_set": 242,
+   "harness_stops": 166
+  },
+  {
+   "model": "QCD",
+   "sector": "G",
+   "k_inv_Mpc": 216370444.9635334,
+   "k_index": 47,
+   "why": "G at C2's k",
+   "moved": false,
+   "t_j": "0x1.b6787eb1711b0p+4",
+   "crossed": [
+    27.485391822044257
+   ],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "bp0",
+    "bp1",
+    "bp2",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 110,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 88,
+    "K_states_compared": 144,
+    "kc_segments": 3,
+    "kc_intervals": 13,
+    "kc_attempts": 14,
+    "K_steps": 11892,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     8.881784197001252e-16,
+     "e3"
+    ],
+    "p": [
+     1.701971896750365e-13,
+     "junction"
+    ],
+    "R": [
+     2.8519938147231194e-16,
+     "junction"
+    ],
+    "dlnM": [
+     8.730487906244476e-14,
+     "junction"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     1.5543122344752192e-15,
+     "e2"
+    ],
+    "p": [
+     1.701971896750365e-13,
+     "junction"
+    ],
+    "R": [
+     7.489668607529865e-16,
+     "e2"
+    ],
+    "dlnM": [
+     8.730487906244476e-14,
+     "junction"
+    ]
+   },
+   "own_stop_set": 210,
+   "harness_stops": 143
+  },
+  {
+   "model": "LambdaCDM",
+   "sector": "T",
+   "k_inv_Mpc": 3640461.82872687,
+   "k_index": 22,
+   "why": "",
+   "moved": false,
+   "t_j": "0x1.7277712362e04p+4",
+   "crossed": [],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 80,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 64,
+    "K_states_compared": 116,
+    "kc_segments": 1,
+    "kc_intervals": 9,
+    "kc_attempts": 10,
+    "K_steps": 414,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     0.0,
+     null
+    ],
+    "p": [
+     1.4210854715202004e-14,
+     "z=0.1"
+    ],
+    "R": [
+     9.926167350636332e-24,
+     "z_eq"
+    ],
+    "dlnM": [
+     5.6654802293504944e-15,
+     "z=0.1"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     5.784261958297066e-14,
+     "e3"
+    ],
+    "p": [
+     8.140155216551648e-13,
+     "e2"
+    ],
+    "R": [
+     4.957145804951324e-14,
+     "e2"
+    ],
+    "dlnM": [
+     1.9847774512906837e-13,
+     "e2"
+    ]
+   },
+   "own_stop_set": 178,
+   "harness_stops": 116
+  },
+  {
+   "model": "LambdaCDM",
+   "sector": "T",
+   "k_inv_Mpc": 216370444.9635334,
+   "k_index": 47,
+   "why": "",
+   "moved": false,
+   "t_j": "0x1.b3d31de825127p+4",
+   "crossed": [],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 80,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 64,
+    "K_states_compared": 78,
+    "kc_segments": 1,
+    "kc_intervals": 11,
+    "kc_attempts": 12,
+    "K_steps": 390,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     6.661338147750939e-16,
+     "e3"
+    ],
+    "p": [
+     1.3430367928890519e-12,
+     "z=0.1"
+    ],
+    "R": [
+     4.440892098500626e-16,
+     "e2"
+    ],
+    "dlnM": [
+     5.370484534652149e-13,
+     "z=0.1"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     4.7406523151494184e-14,
+     "e3"
+    ],
+    "p": [
+     1.3430367928890519e-12,
+     "z=0.1"
+    ],
+    "R": [
+     4.52138326778595e-14,
+     "e2"
+    ],
+    "dlnM": [
+     5.370484534652149e-13,
+     "z=0.1"
+    ]
+   },
+   "own_stop_set": 132,
+   "harness_stops": 78
+  },
+  {
+   "model": "LambdaCDM",
+   "sector": "G",
+   "k_inv_Mpc": 3640461.82872687,
+   "k_index": 22,
+   "why": "",
+   "moved": false,
+   "t_j": "0x1.7277712362e04p+4",
+   "crossed": [],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 80,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 64,
+    "K_states_compared": 122,
+    "kc_segments": 1,
+    "kc_intervals": 10,
+    "kc_attempts": 11,
+    "K_steps": 129,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     0.0,
+     null
+    ],
+    "p": [
+     1.2323475573339238e-14,
+     "z_eq"
+    ],
+    "R": [
+     1.3966359164520307e-16,
+     "e2"
+    ],
+    "dlnM": [
+     6.959679410746948e-15,
+     "z_eq"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     2.6645352591003757e-15,
+     "e3"
+    ],
+    "p": [
+     1.0980105713542798e-13,
+     "e3"
+    ],
+    "R": [
+     4.117336964137884e-15,
+     "e2"
+    ],
+    "dlnM": [
+     5.496656895032491e-14,
+     "e3"
+    ]
+   },
+   "own_stop_set": 178,
+   "harness_stops": 122
+  },
+  {
+   "model": "LambdaCDM",
+   "sector": "G",
+   "k_inv_Mpc": 216370444.9635334,
+   "k_index": 47,
+   "why": "",
+   "moved": false,
+   "t_j": "0x1.b3d31de825127p+4",
+   "crossed": [],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 80,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 64,
+    "K_states_compared": 83,
+    "kc_segments": 1,
+    "kc_intervals": 12,
+    "kc_attempts": 13,
+    "K_steps": 86,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     0.0,
+     null
+    ],
+    "p": [
+     4.218847493575595e-15,
+     "z_eq"
+    ],
+    "R": [
+     7.817629969854301e-17,
+     "e2"
+    ],
+    "dlnM": [
+     2.3198931369156495e-15,
+     "z_eq"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     7.638334409421077e-14,
+     "e2"
+    ],
+    "p": [
+     4.614086890342151e-13,
+     "e2"
+    ],
+    "R": [
+     4.7198377059852504e-14,
+     "e2"
+    ],
+    "dlnM": [
+     2.3074759023061743e-13,
+     "e2"
+    ]
+   },
+   "own_stop_set": 132,
+   "harness_stops": 83
+  },
+  {
+   "model": "QCD",
+   "sector": "T",
+   "k_inv_Mpc": 300000000.0000001,
+   "k_index": 49,
+   "why": "moved, largest k",
+   "moved": true,
+   "t_j": "0x1.b7c42a3716bf1p+4",
+   "crossed": [
+    27.485391822044257
+   ],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "bp0",
+    "bp1",
+    "bp2",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 110,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 88,
+    "K_states_compared": 140,
+    "kc_segments": 3,
+    "kc_intervals": 12,
+    "kc_attempts": 14,
+    "K_steps": 11413,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     1.5543122344752192e-15,
+     "num_stop_tight"
+    ],
+    "p": [
+     2.4513724383723456e-13,
+     "junction"
+    ],
+    "R": [
+     8.881784197001252e-16,
+     "stop"
+    ],
+    "dlnM": [
+     6.081913556351766e-14,
+     "junction"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     2.4424906541753444e-15,
+     "e2"
+    ],
+    "p": [
+     2.4513724383723456e-13,
+     "junction"
+    ],
+    "R": [
+     9.298117831235686e-16,
+     "num_stop_tight"
+    ],
+    "dlnM": [
+     6.081913556351766e-14,
+     "junction"
+    ]
+   },
+   "own_stop_set": 217,
+   "harness_stops": 139
+  },
+  {
+   "model": "QCD",
+   "sector": "G",
+   "k_inv_Mpc": 300000000.0000001,
+   "k_index": 49,
+   "why": "moved, largest k",
+   "moved": true,
+   "t_j": "0x1.b7c42a3716bf1p+4",
+   "crossed": [
+    27.485391822044257
+   ],
+   "points": [
+    "stop",
+    "num_stop",
+    "num_stop_tight",
+    "junction",
+    "e3",
+    "e2",
+    "bp0",
+    "bp1",
+    "bp2",
+    "z_eq",
+    "z=0.1"
+   ],
+   "control": {
+    "holds": true,
+    "fields_compared": 110,
+    "differences": []
+   },
+   "decomposition": {
+    "holds": true,
+    "readings_compared": 88,
+    "K_states_compared": 148,
+    "kc_segments": 3,
+    "kc_intervals": 13,
+    "kc_attempts": 14,
+    "K_steps": 17904,
+    "differences": []
+   },
+   "operators_share": {
+    "alpha": [
+     4.440892098500626e-16,
+     "stop"
+    ],
+    "p": [
+     1.7996715229173788e-13,
+     "junction"
+    ],
+    "R": [
+     2.645453300864631e-16,
+     "e2"
+    ],
+    "dlnM": [
+     9.249624695977053e-14,
+     "junction"
+    ]
+   },
+   "both_shares": {
+    "alpha": [
+     6.661338147750939e-16,
+     "num_stop"
+    ],
+    "p": [
+     1.7996715229173788e-13,
+     "junction"
+    ],
+    "R": [
+     8.027432885082675e-16,
+     "e2"
+    ],
+    "dlnM": [
+     9.249624695977053e-14,
+     "junction"
+    ]
+   },
+   "own_stop_set": 217,
+   "harness_stops": 147
+  }
+ ]
+}

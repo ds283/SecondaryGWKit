@@ -1,0 +1,65 @@
+# production_comparison_shard1of5.txt
+# script docs/handover/exact-phase-adapter/scripts/production_comparison.py sha256 8acf94b2167cf03bd002200172c7c1ee472acd5debe379e0ae41d70974afa7ea
+# ea_common.py sha256 ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# state/rules.md sha256 73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014
+# git HEAD ded999fe9799fcb7afee7a953f4d0b39124558ee (tree dirty: True)
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# Collocation/__init__.py sha256 b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9
+# Collocation/chebyshev.py sha256 f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4
+# Collocation/kummer_collocation.py sha256 b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382
+# Collocation/kummer_ivp.py sha256 a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22
+# Collocation/problem.py sha256 f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+LambdaCDM T k=1.1775e+05 moved False segs 1 ivs   7 stops  132 K    475 wall   0.09s | alpha 5.12e-14 (e3) p 7.36e-13 (e2) R 4.50e-14 (e2) dlnM 1.79e-13 (e2)
+LambdaCDM G k=1.1775e+05 moved False segs 1 ivs   9 stops  132 K    188 wall   0.03s | alpha 6.48e-14 (e2) p 2.33e-13 (e3) R 3.85e-15 (e3) dlnM 1.16e-13 (e3)
+LambdaCDM T k=2.6654e+05 moved False segs 1 ivs   8 stops  141 K    491 wall   0.11s | alpha 4.66e-14 (e3) p 7.05e-13 (e2) R 4.09e-14 (e2) dlnM 1.74e-13 (e3)
+LambdaCDM G k=2.6654e+05 moved False segs 1 ivs   9 stops  141 K    162 wall   0.03s | alpha 1.29e-14 (e2) p 4.15e-13 (e3) R 5.24e-15 (e3) dlnM 2.07e-13 (e3)
+LambdaCDM T k=6.0336e+05 moved False segs 1 ivs   8 stops  160 K    531 wall   0.09s | alpha 4.82e-14 (e3) p 7.11e-13 (e2) R 4.36e-14 (e2) dlnM 1.73e-13 (e2)
+LambdaCDM G k=6.0336e+05 moved False segs 1 ivs   9 stops  160 K    159 wall   0.08s | alpha 2.89e-15 (e2) p 1.24e-12 (z=0.1) R 2.39e-15 (e2) dlnM 2.20e-12 (z=0.1)
+LambdaCDM T k=1.3658e+06 moved False segs 1 ivs   8 stops  174 K    534 wall   0.10s | alpha 7.55e-14 (e3) p 1.02e-12 (e2) R 6.21e-14 (e2) dlnM 2.49e-13 (e2)
+LambdaCDM G k=1.3658e+06 moved False segs 1 ivs  10 stops  174 K    173 wall   0.03s | alpha 3.33e-15 (e2) p 1.51e-13 (junction) R 2.50e-15 (e2) dlnM 1.07e-13 (z=0.1)
+LambdaCDM T k=3.0917e+06 moved False segs 1 ivs   9 stops  178 K    517 wall   0.09s | alpha 5.55e-14 (e3) p 1.14e-12 (z=0.1) R 4.96e-14 (e2) dlnM 4.55e-13 (z=0.1)
+LambdaCDM G k=3.0917e+06 moved False segs 1 ivs  10 stops  178 K    177 wall   0.03s | alpha 2.22e-15 (e3) p 1.06e-13 (e3) R 4.62e-15 (e2) dlnM 5.31e-14 (e3)
+LambdaCDM T k=6.9985e+06 moved False segs 1 ivs   9 stops  162 K    491 wall   0.11s | alpha 4.77e-14 (e3) p 7.46e-13 (e2) R 4.51e-14 (e2) dlnM 1.82e-13 (e2)
+LambdaCDM G k=6.9985e+06 moved False segs 1 ivs  10 stops  162 K    161 wall   0.03s | alpha 4.00e-15 (e3) p 1.19e-13 (e3) R 3.80e-15 (e2) dlnM 5.95e-14 (e3)
+LambdaCDM T k=1.5842e+07 moved False segs 1 ivs  10 stops  143 K    480 wall   0.10s | alpha 4.77e-14 (e3) p 7.45e-13 (e2) R 4.72e-14 (e2) dlnM 1.81e-13 (e2)
+LambdaCDM G k=1.5842e+07 moved False segs 1 ivs  11 stops  143 K    142 wall   0.02s | alpha 1.87e-13 (e2) p 8.93e-14 (e3) R 1.47e-13 (e2) dlnM 4.46e-14 (e3)
+LambdaCDM T k=3.5861e+07 moved False segs 1 ivs  10 stops  132 K    474 wall   0.08s | alpha 5.15e-14 (e3) p 7.47e-13 (e2) R 4.54e-14 (e2) dlnM 1.82e-13 (e2)
+LambdaCDM G k=3.5861e+07 moved False segs 1 ivs  11 stops  132 K    131 wall   0.02s | alpha 1.13e-13 (e2) p 2.67e-12 (e2) R 2.76e-13 (e2) dlnM 1.34e-12 (e2)
+LambdaCDM T k=8.1176e+07 moved False segs 1 ivs  10 stops  132 K    475 wall   0.08s | alpha 4.04e-14 (e3) p 6.53e-13 (e2) R 4.06e-14 (e2) dlnM 1.59e-13 (e2)
+LambdaCDM G k=8.1176e+07 moved False segs 1 ivs  11 stops  132 K    131 wall   0.02s | alpha 4.00e-15 (e3) p 1.96e-13 (e3) R 5.15e-15 (e3) dlnM 9.76e-14 (e3)
+LambdaCDM T k=1.8375e+08 moved False segs 1 ivs  11 stops  132 K    474 wall   0.09s | alpha 5.37e-14 (e3) p 7.42e-13 (e2) R 4.52e-14 (e2) dlnM 1.81e-13 (e2)
+LambdaCDM G k=1.8375e+08 moved False segs 1 ivs  12 stops  132 K    131 wall   0.02s | alpha 2.33e-15 (e3) p 1.94e-13 (e3) R 5.06e-15 (e3) dlnM 9.68e-14 (e3)
+QCD       T k=1.1775e+05 moved False segs 2 ivs   7 stops  145 K    547 wall   0.39s | alpha 4.13e-13 (e2) p 7.36e-12 (e3) R 2.13e-13 (e2) dlnM 1.83e-12 (e3)
+QCD       G k=1.1775e+05 moved False segs 2 ivs   9 stops  145 K    536 wall   0.16s | alpha 4.86e-13 (e3) p 3.74e-11 (e2) R 9.83e-13 (e2) dlnM 1.87e-11 (e2)
+QCD       T k=2.6654e+05 moved False segs 2 ivs   8 stops  190 K    626 wall   0.46s | alpha 3.79e-13 (e2) p 2.60e-12 (e3) R 1.15e-13 (bp1) dlnM 6.47e-13 (e3)
+QCD       G k=2.6654e+05 moved False segs 2 ivs  10 stops  190 K    690 wall   0.21s | alpha 2.50e-12 (e2) p 1.08e-10 (e2) R 3.18e-12 (e2) dlnM 5.39e-11 (e2)
+QCD       T k=6.0336e+05 moved False segs 2 ivs   8 stops  223 K    689 wall   0.56s | alpha 4.13e-14 (e3) p 1.17e-12 (e2) R 1.16e-13 (e2) dlnM 2.85e-13 (e2)
+QCD       G k=6.0336e+05 moved False segs 2 ivs  10 stops  223 K    683 wall   0.19s | alpha 5.25e-13 (e3) p 7.65e-11 (e3) R 2.89e-12 (e2) dlnM 3.83e-11 (e3)
+QCD       T k=1.3658e+06 moved False segs 2 ivs   9 stops  245 K    916 wall   0.76s | alpha 4.33e-14 (e2) p 3.76e-13 (e3) R 2.39e-14 (e2) dlnM 9.35e-14 (e3)
+QCD       G k=1.3658e+06 moved False segs 2 ivs  11 stops  245 K    694 wall   0.20s | alpha 1.24e-12 (e2) p 5.51e-11 (e3) R 1.03e-12 (e2) dlnM 2.75e-11 (e3)
+QCD       T k=3.0917e+06 moved False segs 2 ivs   9 stops  239 K   1432 wall   1.14s | alpha 2.13e-14 (e2) p 8.42e-13 (e3) R 3.95e-14 (e3) dlnM 2.09e-13 (e3)
+QCD       G k=3.0917e+06 moved False segs 2 ivs  11 stops  239 K    630 wall   0.19s | alpha 2.62e-13 (e2) p 1.20e-11 (e3) R 1.82e-13 (e3) dlnM 6.02e-12 (e3)
+QCD       T k=6.9985e+06 moved False segs 3 ivs  10 stops  216 K    741 wall   0.70s | alpha 1.20e-14 (e2) p 2.85e-13 (e3) R 3.33e-14 (e2) dlnM 7.14e-14 (e3)
+QCD       G k=6.9985e+06 moved False segs 3 ivs  12 stops  216 K    689 wall   0.22s | alpha 8.75e-14 (e2) p 9.26e-13 (e2) R 1.85e-13 (e2) dlnM 4.72e-13 (e2)
+QCD       T k=1.5842e+07 moved False segs 3 ivs  10 stops  224 K    951 wall   0.78s | alpha 2.53e-14 (e2) p 9.45e-13 (bp2) R 6.91e-14 (bp2) dlnM 2.32e-13 (bp2)
+QCD       G k=1.5842e+07 moved False segs 3 ivs  12 stops  224 K    942 wall   0.27s | alpha 4.75e-13 (bp2) p 3.22e-12 (e2) R 4.65e-14 (bp2) dlnM 1.74e-12 (e2)
+QCD       T k=3.5861e+07 moved False segs 3 ivs  11 stops  223 K   1515 wall   1.01s | alpha 1.72e-14 (e2) p 2.58e-13 (bp2) R 7.83e-15 (e2) dlnM 6.38e-14 (bp2)
+QCD       G k=3.5861e+07 moved False segs 3 ivs  12 stops  223 K   1682 wall   0.48s | alpha 2.44e-15 (e2) p 4.13e-14 (junction) R 1.70e-15 (e2) dlnM 2.09e-14 (junction)
+QCD       T k=8.1176e+07 moved False segs 3 ivs  11 stops  211 K   2860 wall   1.88s | alpha 2.00e-15 (junction) p 1.07e-13 (bp2) R 1.03e-15 (bp2) dlnM 2.63e-14 (bp2)
+QCD       G k=8.1176e+07 moved False segs 3 ivs  13 stops  211 K   3865 wall   0.99s | alpha 4.88e-15 (e2) p 4.80e-14 (e2) R 1.68e-15 (e2) dlnM 2.45e-14 (e2)
+QCD       T k=1.8375e+08 moved False segs 3 ivs  11 stops  210 K   6558 wall   3.48s | alpha 4.22e-15 (e2) p 1.31e-13 (junction) R 1.08e-15 (e2) dlnM 3.32e-14 (junction)
+QCD       G k=1.8375e+08 moved False segs 3 ivs  13 stops  210 K   9871 wall   1.98s | alpha 6.44e-15 (e2) p 1.34e-12 (z=0.1) R 3.83e-16 (e2) dlnM 2.38e-12 (z=0.1)
+
+40 cells; structural differences in 0; readings over a bar in 0; wall 22 s

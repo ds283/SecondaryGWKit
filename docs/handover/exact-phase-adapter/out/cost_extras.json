@@ -1,0 +1,170 @@
+{
+ "provenance": {
+  "script": "docs/handover/exact-phase-adapter/scripts/cost.py",
+  "script_sha256": "95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c",
+  "ea_common_sha256": "ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336",
+  "exact_phase_sha256": "4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8",
+  "collocation_sha256": {
+   "Collocation/__init__.py": "b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9",
+   "Collocation/chebyshev.py": "f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4",
+   "Collocation/kummer_collocation.py": "b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382",
+   "Collocation/kummer_ivp.py": "a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22",
+   "Collocation/problem.py": "f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9"
+  },
+  "harness_copies_sha256": {
+   "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+   "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+   "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+   "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+   "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+   "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+   "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+   "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+   "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+   "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05"
+  },
+  "rules_md_sha256": "73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014",
+  "git_head": "ded999fe9799fcb7afee7a953f4d0b39124558ee",
+  "tree_dirty": true,
+  "python": "3.13.16",
+  "numpy": "2.2.4",
+  "scipy": "1.16.3",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+ },
+ "short": [
+  {
+   "t": 24.477890236862123,
+   "wall": 0.00030533294193446636,
+   "calls": {
+    "alpha_lead": 20,
+    "dln_alpha_lead": 19,
+    "q_rest": 19,
+    "y_guess": 0,
+    "friction": 0
+   },
+   "steps": 2,
+   "build_calls_total": 17472,
+   "model": "LambdaCDM",
+   "k_inv_Mpc": 3640461.82872687,
+   "sector": "T"
+  },
+  {
+   "t": 24.477890236862123,
+   "wall": 0.00015774997882544994,
+   "calls": {
+    "alpha_lead": 10,
+    "dln_alpha_lead": 9,
+    "q_rest": 9,
+    "y_guess": 0,
+    "friction": 0
+   },
+   "steps": 1,
+   "build_calls_total": 5803,
+   "model": "LambdaCDM",
+   "k_inv_Mpc": 3640461.82872687,
+   "sector": "G"
+  },
+  {
+   "t": 28.75608700529007,
+   "wall": 0.0003820001147687435,
+   "calls": {
+    "alpha_lead": 23,
+    "dln_alpha_lead": 22,
+    "q_rest": 22,
+    "y_guess": 0,
+    "friction": 0
+   },
+   "steps": 2,
+   "build_calls_total": 16326,
+   "model": "LambdaCDM",
+   "k_inv_Mpc": 216370444.9635334,
+   "sector": "T"
+  },
+  {
+   "t": 28.75608700529007,
+   "wall": 0.00015587499365210533,
+   "calls": {
+    "alpha_lead": 10,
+    "dln_alpha_lead": 9,
+    "q_rest": 9,
+    "y_guess": 0,
+    "friction": 0
+   },
+   "steps": 1,
+   "build_calls_total": 4669,
+   "model": "LambdaCDM",
+   "k_inv_Mpc": 216370444.9635334,
+   "sector": "G"
+  },
+  {
+   "t": 24.506845542452076,
+   "wall": 0.0026147919707000256,
+   "calls": {
+    "alpha_lead": 34,
+    "dln_alpha_lead": 32,
+    "q_rest": 32,
+    "y_guess": 0,
+    "friction": 0
+   },
+   "steps": 3,
+   "build_calls_total": 44215,
+   "model": "QCD",
+   "k_inv_Mpc": 3640461.82872687,
+   "sector": "T"
+  },
+  {
+   "t": 24.506845542452076,
+   "wall": 0.0005129589699208736,
+   "calls": {
+    "alpha_lead": 17,
+    "dln_alpha_lead": 16,
+    "q_rest": 16,
+    "y_guess": 0,
+    "friction": 0
+   },
+   "steps": 2,
+   "build_calls_total": 19295,
+   "model": "QCD",
+   "k_inv_Mpc": 3640461.82872687,
+   "sector": "G"
+  },
+  {
+   "t": 28.739913537496516,
+   "wall": 0.014603374991565943,
+   "calls": {
+    "alpha_lead": 220,
+    "dln_alpha_lead": 218,
+    "q_rest": 218,
+    "y_guess": 0,
+    "friction": 0
+   },
+   "steps": 30,
+   "build_calls_total": 172474,
+   "model": "QCD",
+   "k_inv_Mpc": 216370444.9635334,
+   "sector": "T"
+  },
+  {
+   "t": 28.739913537496516,
+   "wall": 0.009176959050819278,
+   "calls": {
+    "alpha_lead": 346,
+    "dln_alpha_lead": 344,
+    "q_rest": 344,
+    "y_guess": 0,
+    "friction": 0
+   },
+   "steps": 48,
+   "build_calls_total": 263447,
+   "model": "QCD",
+   "k_inv_Mpc": 216370444.9635334,
+   "sector": "G"
+  }
+ ],
+ "footprint": {
+  "entries": 40,
+  "bytes_held": 9046797,
+  "bytes_per_entry": 226169.925,
+  "bytes_released_per_entry": 224876.675
+ }
+}

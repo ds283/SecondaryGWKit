@@ -1,0 +1,64 @@
+# cost_shard4of5.txt
+# script docs/handover/exact-phase-adapter/scripts/cost.py sha256 95dd4d3853111bd967f55fbcc6c1e24be79d6347f03eb5078c7d5ee2b5a17a8c
+# ea_common.py sha256 ca69acdd4bc0974e882ee0ab1eb7fb3223c750f7098bc2adb495e7a7188ed336
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# state/rules.md sha256 73883abdf2b943b73ebc82b2367e1b294223bcb17c60a718bf1623a079a41014
+# git HEAD ded999fe9799fcb7afee7a953f4d0b39124558ee (tree dirty: True)
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# Collocation/__init__.py sha256 b654adbe30ba10cc084bee2f360531d26719c7176204fd3c21c69d01500687b9
+# Collocation/chebyshev.py sha256 f5fafba2a89c1402e7f97bf520fcda69d89b085e422d6f4fc038a8fcf38194d4
+# Collocation/kummer_collocation.py sha256 b89387f2874b8894f038ed577afd7925cb64e738463b7af5c2a130a5e83bb382
+# Collocation/kummer_ivp.py sha256 a93ebaa2a3c24404f1870a02336d5b9a15dfd32d108d9acddd8af4b38c4f6d22
+# Collocation/problem.py sha256 f80eacaddd3d7944b194cb72d2b60072dd8b6b0649486714c68fcfeea09570f9
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+LambdaCDM T k=1.9224e+05: adapter 0.079 s, 16105 calls (5275 q_rest) | residual 0.024 s, 4640 evaluations | ratios calls 3.471 wall 3.333
+LambdaCDM G k=1.9224e+05: adapter 0.025 s, 5194 calls (1681 q_rest) | residual 0.043 s, 7108 evaluations | ratios calls 0.731 wall 0.586
+LambdaCDM T k=4.3517e+05: adapter 0.087 s, 17521 calls (5734 q_rest) | residual 0.025 s, 4852 evaluations | ratios calls 3.611 wall 3.458
+LambdaCDM G k=4.3517e+05: adapter 0.024 s, 4998 calls (1609 q_rest) | residual 0.041 s, 7108 evaluations | ratios calls 0.703 wall 0.573
+LambdaCDM T k=9.8506e+05: adapter 0.092 s, 18140 calls (5936 q_rest) | residual 0.027 s, 5028 evaluations | ratios calls 3.608 wall 3.391
+LambdaCDM G k=9.8506e+05: adapter 0.025 s, 5502 calls (1771 q_rest) | residual 0.045 s, 7108 evaluations | ratios calls 0.774 wall 0.562
+LambdaCDM T k=2.2298e+06: adapter 0.089 s, 17785 calls (5825 q_rest) | residual 0.028 s, 5172 evaluations | ratios calls 3.439 wall 3.119
+LambdaCDM G k=2.2298e+06: adapter 0.028 s, 5831 calls (1877 q_rest) | residual 0.043 s, 7108 evaluations | ratios calls 0.820 wall 0.654
+LambdaCDM T k=5.0475e+06: adapter 0.080 s, 17100 calls (5598 q_rest) | residual 0.028 s, 5312 evaluations | ratios calls 3.219 wall 2.879
+LambdaCDM G k=5.0475e+06: adapter 0.027 s, 5607 calls (1805 q_rest) | residual 0.043 s, 7108 evaluations | ratios calls 0.789 wall 0.628
+LambdaCDM T k=1.1426e+07: adapter 0.076 s, 16639 calls (5447 q_rest) | residual 0.031 s, 5456 evaluations | ratios calls 3.050 wall 2.454
+LambdaCDM G k=1.1426e+07: adapter 0.025 s, 5124 calls (1650 q_rest) | residual 0.042 s, 7108 evaluations | ratios calls 0.721 wall 0.599
+LambdaCDM T k=2.5864e+07: adapter 0.081 s, 16408 calls (5372 q_rest) | residual 0.030 s, 5596 evaluations | ratios calls 2.932 wall 2.694
+LambdaCDM G k=2.5864e+07: adapter 0.022 s, 4732 calls (1524 q_rest) | residual 0.046 s, 7108 evaluations | ratios calls 0.666 wall 0.485
+LambdaCDM T k=5.8547e+07: adapter 0.079 s, 16343 calls (5353 q_rest) | residual 0.031 s, 5740 evaluations | ratios calls 2.847 wall 2.524
+LambdaCDM G k=5.8547e+07: adapter 0.022 s, 4620 calls (1488 q_rest) | residual 0.046 s, 7108 evaluations | ratios calls 0.650 wall 0.492
+LambdaCDM T k=1.3253e+08: adapter 0.079 s, 16267 calls (5328 q_rest) | residual 0.032 s, 5880 evaluations | ratios calls 2.766 wall 2.448
+LambdaCDM G k=1.3253e+08: adapter 0.023 s, 4669 calls (1504 q_rest) | residual 0.041 s, 7108 evaluations | ratios calls 0.657 wall 0.577
+LambdaCDM T k=3.0000e+08: adapter 0.075 s, 16396 calls (5370 q_rest) | residual 0.036 s, 6020 evaluations | ratios calls 2.724 wall 2.062
+LambdaCDM G k=3.0000e+08: adapter 0.023 s, 4697 calls (1513 q_rest) | residual 0.045 s, 7108 evaluations | ratios calls 0.661 wall 0.502
+QCD       T k=1.9224e+05: adapter 0.451 s, 20327 calls (6664 q_rest) | residual 0.193 s, 4944 evaluations | ratios calls 4.111 wall 2.336
+QCD       G k=1.9224e+05: adapter 0.190 s, 18340 calls (6025 q_rest) | residual 0.109 s, 5844 evaluations | ratios calls 3.138 wall 1.738
+QCD       T k=4.3517e+05: adapter 0.497 s, 20989 calls (6878 q_rest) | residual 0.216 s, 5188 evaluations | ratios calls 4.046 wall 2.301
+QCD       G k=4.3517e+05: adapter 0.204 s, 19279 calls (6326 q_rest) | residual 0.118 s, 5988 evaluations | ratios calls 3.220 wall 1.733
+QCD       T k=9.8506e+05: adapter 0.682 s, 25328 calls (8298 q_rest) | residual 0.226 s, 5388 evaluations | ratios calls 4.701 wall 3.018
+QCD       G k=9.8506e+05: adapter 0.225 s, 18972 calls (6217 q_rest) | residual 0.143 s, 6044 evaluations | ratios calls 3.139 wall 1.572
+QCD       T k=2.2298e+06: adapter 1.089 s, 33872 calls (11136 q_rest) | residual 0.244 s, 5640 evaluations | ratios calls 6.006 wall 4.461
+QCD       G k=2.2298e+06: adapter 0.187 s, 17540 calls (5725 q_rest) | residual 0.128 s, 6284 evaluations | ratios calls 2.791 wall 1.460
+QCD       T k=5.0475e+06: adapter 1.816 s, 57495 calls (18995 q_rest) | residual 0.271 s, 5808 evaluations | ratios calls 9.899 wall 6.702
+QCD       G k=5.0475e+06: adapter 0.241 s, 23770 calls (7769 q_rest) | residual 0.135 s, 6620 evaluations | ratios calls 3.591 wall 1.787
+QCD       T k=1.1426e+07: adapter 0.697 s, 23946 calls (7850 q_rest) | residual 0.278 s, 6116 evaluations | ratios calls 3.915 wall 2.510
+QCD       G k=1.1426e+07: adapter 0.221 s, 21835 calls (7154 q_rest) | residual 0.139 s, 6900 evaluations | ratios calls 3.164 wall 1.591
+QCD       T k=2.5864e+07: adapter 0.866 s, 33479 calls (11015 q_rest) | residual 0.283 s, 6328 evaluations | ratios calls 5.291 wall 3.057
+QCD       G k=2.5864e+07: adapter 0.333 s, 34560 calls (11377 q_rest) | residual 0.154 s, 7288 evaluations | ratios calls 4.742 wall 2.161
+QCD       T k=5.8547e+07: adapter 1.260 s, 52358 calls (17308 q_rest) | residual 0.295 s, 6512 evaluations | ratios calls 8.040 wall 4.275
+QCD       G k=5.8547e+07: adapter 0.631 s, 64640 calls (21401 q_rest) | residual 0.158 s, 7308 evaluations | ratios calls 8.845 wall 3.989
+QCD       T k=1.3253e+08: adapter 2.415 s, 105360 calls (34981 q_rest) | residual 0.305 s, 6704 evaluations | ratios calls 15.716 wall 7.923
+QCD       G k=1.3253e+08: adapter 1.324 s, 149734 calls (49771 q_rest) | residual 0.155 s, 7372 evaluations | ratios calls 20.311 wall 8.535
+QCD       T k=3.0000e+08: adapter 5.678 s, 252708 calls (84085 q_rest) | residual 0.312 s, 6908 evaluations | ratios calls 36.582 wall 18.228
+QCD       G k=3.0000e+08: adapter 3.352 s, 393711 calls (131088 q_rest) | residual 0.156 s, 7544 evaluations | ratios calls 52.189 wall 21.437
+wall 100 s
