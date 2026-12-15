@@ -1,7 +1,8 @@
-# The phase repair in production: option (d) with R1 — design (draft)
+# The phase repair in production: option (d) with R1 — design
 
-**Status:** draft for the user's review, 2026-12-15. Nothing here is decided until the user says so; §2 lists what
-needs a decision, with a recommendation for each. **Decision:** `handover` README §7 **D8** (option (d) with R1,
+**Status:** drafted 2026-12-15 (`91da67649`), and **§2's four decisions taken by the user the same day**. One
+question stays open: whether `AdaptiveLevin`'s optional `mpmath` and `seaborn`/`matplotlib` imports go (§2, P1).
+**Decision:** `handover` README §7 **D8** (option (d) with R1,
 the ripple accepted, the reasons recorded as comments in the code). **Evidence:**
 [`HYBRID-BREAKPOINTS.md`](HYBRID-BREAKPOINTS.md) (prompt 19), [`HYBRID-PHASE.md`](HYBRID-PHASE.md) (prompt 18),
 [`COLLOCATION-DOMAIN.md`](COLLOCATION-DOMAIN.md) (prompt 17), [`EXACT-PHASE-PROTOTYPE.md`](EXACT-PHASE-PROTOTYPE.md)
@@ -85,11 +86,13 @@ discontinuity.
   $\varphi_G = \Theta_R + k\tau.{\rm delta}(z_s, z_R)$, split at every declared point in $z_s$, with side samples
   the same way.
 
-## 2. What needs the user's decision
+## 2. The user's decisions
 
-**P1 — the package.**
-- **Recommended.** One in-repository package, provisionally `Collocation/`, importing only stdlib, numpy and scipy,
-  holding:
+Each item below was put to the user with a recommendation, and is recorded with what was decided and when. The
+options not taken are kept, because they are the reasons.
+
+**P1 — the package. DECIDED 2026-12-15: `Collocation/`, as recommended.**
+- One in-repository package, `Collocation/`, importing only stdlib, numpy and scipy, holding:
   - `chebyshev.py`: Lobatto nodes, the first-derivative matrix, Clenshaw–Curtis weights, Chebyshev coefficients,
     interpolant evaluation and antiderivative. The first three **move** from `AdaptiveLevin/levin_quadrature.py`
     (`_chebyshev_base` :2278, `chebyshev_matrices` :2338, `_cc_weights_base` :2378). `AdaptiveLevin` then imports
@@ -105,14 +108,17 @@ discontinuity.
 - **Two facts bear on this:**
   - `AdaptiveLevin` imports `utilities.format_time` (:241), the one project coupling, which goes. It also imports
     `mpmath` lazily on its Clenshaw–Curtis fallback path (:2450), and `seaborn`/`matplotlib` for diagnostics only
-    (:6536). **Do those two stay, as optional third-party imports, or must they go too?**
+    (:6536). **Do those two stay, as optional third-party imports, or must they go too? Still open.** Prompt 20 is
+    written to leave them where they are and to make its boundary test name them as the only third-party
+    imports `AdaptiveLevin` keeps besides numpy and scipy; its orchestrator asks the user before dispatch.
   - Moving the derivative matrix changes $K_c$'s arithmetic by up to $8.5\times10^{-13}$ against the harness's
     Trefethen `cheb_D` (degree 24). So production's $K_c$ is checked against prompt 19's records to a stated
     tolerance, not bit for bit.
-- **The name is yours.**
+- **The name** was the user's to choose; they kept `Collocation/`.
 
-**P2 — where the solve runs.**
-- **Recommended: inside the WKB Ray task, through a per-worker cache**, as `cached_phase_residual` does today
+**P2 — where the solve runs. DECIDED 2026-12-15: a per-worker cache, as recommended.** The user: *"a per-worker
+cache seems fine for now. We can consider a stored pipeline stage later."*
+- **Inside the WKB Ray task, through a per-worker cache**, as `cached_phase_residual` does today
   (`ComputeTargets/phase_residual.py:380-463`). It would be keyed (store id, $k$, sector, settings), with the same
   LRU cap and weakref guard.
   - The solve is deterministic, so every worker computes the same solution.
@@ -127,16 +133,18 @@ discontinuity.
 - **The alternative** is a stored target, `ExactPhase` per (model, $k$, sector), computed in a new stage after the
   background. It buys a stored, auditable phase, and an end to `[14-rhs-evaluations-depend-on-build-order]`. It
   costs a table, a stage, and a read in every WKB task. Nothing measured separates the two on correctness.
+  **Deferred, not rejected:** the user may take it up later. The adapter (prompt 21) keeps the solve behind one
+  function, so a stored stage would replace the cache without touching the WKB tasks' callers.
 
-**P3 — what happens when a solve does not pass.**
-- **Recommended: the object fails loudly.** A $K_c$ interval kept at maximum depth, a stricter test that does not
+**P3 — what happens when a solve does not pass. DECIDED 2026-12-15: the object fails loudly, as recommended.**
+- **The object fails loudly.** A $K_c$ interval kept at maximum depth, a stricter test that does not
   hold, or $K$ reaching its step cap raises in the WKB task. No row is stored.
 - None of these happened in 600 cells (HYBRID-BREAKPOINTS §7.1; HYBRID-PHASE §5.1). Prompt 17's addendum found
   accepted solves wrong by $3.5\times10^{-4}$ rad where conditioning was bad, and that is the case the stricter
   test exists to refuse.
 
-**P4 — the settings.**
-- **Recommended:** the reference setting, $n = 5$ and $\Lambda_j = 150$, as measured, as module constants of
+**P4 — the settings. DECIDED 2026-12-15: as recommended.**
+- The reference setting, $n = 5$ and $\Lambda_j = 150$, as measured, as module constants of
   `ComputeTargets/exact_phase.py`. Each goes into the WKB objects' lookup key.
 - The cheaper (32, $10^{-10}$, $10^{-10}$) also passed everywhere in Part 3. Choosing it would be a cost decision,
   which §0.4 of the campaign README puts after correctness.

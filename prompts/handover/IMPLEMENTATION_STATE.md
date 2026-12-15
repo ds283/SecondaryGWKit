@@ -256,8 +256,11 @@ script, and restored it from the run's JSON and console output, which agree line
 **The user chose option (d) with R1 on 2026-12-15** (README §7 **D8**), and accepted R1's
 ripple above QCD's discontinuity. The reasons are to be recorded as comments in the repair's code.
 `[19-a-hand-over-at-e5-hands-the-consumers-errors-of-order-one]` is **closed**, because it describes
-a design not taken, so §3 holds **twenty-three**. The production repair's design is drafted
-in [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md).
+a design not taken, so §3 holds **twenty-three**. The production repair's design is
+[`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md). The user took
+its four decisions the same day: the package is `Collocation/`; the solve runs in the WKB task through a
+per-worker cache, a stored stage left for later; a solve that does not pass fails the object loudly; and
+the measured reference setting, at $n = 5$ and $\Lambda_j = 150$.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·

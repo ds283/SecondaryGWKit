@@ -749,8 +749,9 @@ board. The repair's prompts require them and their reviews check them. The comme
 - that the phase depends on junction depth where a point changes side.
 
 Break points come only from the cosmology's declaration, passed to the solvers as a list (§2). The
-design of the production repair is drafted in [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md); the
-repair lands before B2a resumes and before E1.
+design of the production repair is [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md), whose four
+decisions (§2 there: the package `Collocation/`, a per-worker cache, a refusal on a failed solve, the reference
+setting) the user took on 2026-12-15. The repair lands before B2a resumes and before E1.
 
 ---
 
