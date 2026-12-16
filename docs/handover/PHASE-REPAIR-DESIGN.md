@@ -208,7 +208,11 @@ that a moved junction gives $K$ a zero-length first segment, which prompt 19's `
 same day, after 21 landed:** [`prompts/handover/22-the-transfer-function-on-the-exact-phase.md`](../../prompts/handover/22-the-transfer-function-on-the-exact-phase.md).
 Writing it found that $\varphi$ on a piece holds the large constant $k\,x.{\rm delta}(z_{\rm init}, z_{a_j})$, which prompt 19's
 harness summed in floats; the table's `delta` is exactly additive, so production forms $\varphi$ from small terms with that
-constant reduced exactly (prompt 22 §0.1).
+constant reduced exactly (prompt 22 §0.1). **Prompt 23 was written on 2026-12-16, after 22 landed:**
+[`prompts/handover/23-the-greens-function-on-the-exact-phase.md`](../../prompts/handover/23-the-greens-function-on-the-exact-phase.md).
+Writing it found that §3's side samples are, for $G$, objects at sources that cannot be `redshift` rows, needing a
+numerical run where the source is seeded; so prompt 23 measures one spline, the straddling pair and the side samples
+first, and stops if only the side samples will do (prompt 23 §0.1).
 
 | # | Prompt | Lands | Depends on |
 |---|---|---|---|
