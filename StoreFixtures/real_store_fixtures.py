@@ -48,7 +48,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Tuple
 import sqlalchemy as sqla
 
 from config.datastore import factories as _factories
-from ObjectFactories.TkWKBIntegration import exact_phase_key_row
+from ObjectFactories.exact_phase_key import exact_phase_key_row
 from ObjectFactories.GkSource import GkSource_parents_digest
 from datastorekit.SQL.schema import build_schema
 from datastorekit.shard_paths import shard_file_name

@@ -33,7 +33,7 @@ from typing import Dict, List
 
 import ray
 
-from ObjectFactories.TkWKBIntegration import exact_phase_key_row
+from ObjectFactories.exact_phase_key import exact_phase_key_row
 from StoreFixtures import real_store_fixtures as rsf
 
 ADDED_TK_WKB = 10

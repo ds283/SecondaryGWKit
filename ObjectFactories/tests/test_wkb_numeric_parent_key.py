@@ -74,10 +74,8 @@ from ObjectFactories.GkWKBIntegration import (
 from ObjectFactories.TkNumericIntegration import (
     sqla_TkNumericIntegration_factory,
 )
-from ObjectFactories.TkWKBIntegration import (
-    exact_phase_key_row,
-    sqla_TkWKBIntegration_factory,
-)
+from ObjectFactories.exact_phase_key import exact_phase_key_row
+from ObjectFactories.TkWKBIntegration import sqla_TkWKBIntegration_factory
 from ComputeTargets.GkWKBIntegration import GkWKBPiece
 from ComputeTargets.TkWKBIntegration import TkWKBPiece
 from ComputeTargets.exact_phase import exact_phase_settings

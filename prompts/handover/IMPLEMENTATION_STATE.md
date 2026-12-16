@@ -352,6 +352,10 @@ and `[22-the-consumers-cubic-spline-…]` are **closed** (§4); `[19-the-ripple-
 rehearsal pair: design §4 gives it to prompt 24, which is written after the user has seen the result.
 Record: [`G-ON-THE-EXACT-PHASE.md`](../../docs/handover/G-ON-THE-EXACT-PHASE.md).
 
+**Follow-ups to prompt 23, 2026-12-16:** the `wavenumber` format defect in both WKB objects' re-entry
+refusal is fixed (its `issues.md` item 4), and on the user's word the exact phase's key helpers are
+shared by both factories, closing `[23-gs-factory-…]`, so §3 holds **twenty-seven**.
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -818,14 +822,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   `var/handover-23-scratch/review/orc_rect.py`. Assigned to this campaign. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
 
-- **[23-gs-factory-imports-ts-private-key-helpers]** *(opened 2026-12-16 by prompt 23; its
-  `issues.md` item 6)* — `ObjectFactories/GkWKBIntegration.py` builds its six `ep_*` key columns with
-  `_exact_phase_key_filter` and `_exact_phase_key_schema`, private helpers of
-  `ObjectFactories/TkWKBIntegration.py`. Sharing one definition is right. **Impact:** none on a value;
-  a dependence on another module's private names. **Next step:** a public home for the helpers,
-  beside both factories or in `config/`. Records: [`g-exact-phase/issues.md`](../../docs/handover/g-exact-phase/issues.md). Assigned to this campaign. Indexed at
-  `docs/OPEN_ISSUES.md` §1.1.
-
 - **[23-an-objectfactories-test-imports-a-stand-in-from-computetargets-tests]** *(opened 2026-12-16 by
   prompt 23; its `issues.md` item 9)* — `ObjectFactories/tests/test_gk_wkb_exact_phase_store.py`
   imports `ComputeTargets.tests.gk_exact_phase_standin`. CLAUDE.md lets any root import
@@ -1064,6 +1060,22 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by follow-up commits to prompt 23, 2026-12-16:
+
+- **[23-gs-factory-imports-ts-private-key-helpers]** *(opened 2026-12-16 by prompt 23; its
+  `issues.md` item 6)* — `ObjectFactories/GkWKBIntegration.py` builds its six `ep_*` key columns with
+  `_exact_phase_key_filter` and `_exact_phase_key_schema`, private helpers of
+  `ObjectFactories/TkWKBIntegration.py`. Sharing one definition is right. **Impact:** none on a value;
+  a dependence on another module's private names. **Next step:** a public home for the helpers,
+  beside both factories or in `config/`. Records: [`g-exact-phase/issues.md`](../../docs/handover/g-exact-phase/issues.md). Assigned to this campaign. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+  **Closed 2026-12-16 by a follow-up commit to prompt 23**, on the user's word ("Can we make them
+  shared, rather than private to `T`?"). The helpers live in `ObjectFactories/exact_phase_key.py`,
+  public, and both factories, `StoreFixtures/real_store_fixtures.py` and the tests import them from
+  there; the one refusal message names its owner by an argument. No column, key or value changes:
+  `ObjectFactories/tests` 295 OK, the fingerprint golden among them.
 
 Closed by prompt 23, 2026-12-16:
 

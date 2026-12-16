@@ -68,8 +68,8 @@ from ObjectFactories.GkWKBIntegration import (
 from ObjectFactories.QuadSourceIntegral import (
     sqla_QuadSourceIntegral_factory,
 )
+from ObjectFactories.exact_phase_key import exact_phase_key_columns
 from ObjectFactories.TkWKBIntegration import (
-    exact_phase_key_columns,
     sqla_TkWKBIntegration_factory,
     sqla_TkWKBValue_factory,
 )

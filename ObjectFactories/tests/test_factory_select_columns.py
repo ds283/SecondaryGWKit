@@ -874,10 +874,11 @@ KNOWN_UNRESOLVED_TABLES: Dict[UnresolvedTableSite, str] = {
         "query.subquery()",
     ): "query.subquery().c.numeric_serial; _table_of does not follow .subquery()",
     # handover prompt 22: the module-level filter on the exact phase's key columns takes the table
-    # it filters as its parameter (TkWKBIntegration, or the value reads' wkb_table), and names its
-    # columns from exact_phase_settings() at call time
+    # it filters as its parameter (TkWKBIntegration or GkWKBIntegration, or the value reads'
+    # wkb_table), and names its columns from exact_phase_settings() at call time. Since prompt
+    # 23's follow-up it lives in exact_phase_key.py, shared by both factories
     (
-        "TkWKBIntegration.py:<module-level>._exact_phase_key_filter",
+        "exact_phase_key.py:<module-level>.exact_phase_key_filter",
         "table",
     ): "table is the parameter of a module-level helper; its columns are named at call time",
 }

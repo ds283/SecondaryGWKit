@@ -53,10 +53,8 @@ from ObjectFactories.GkWKBIntegration import sqla_GkWKBValue_factory
 from ObjectFactories.TkNumericIntegration import (
     sqla_TkNumericValue_factory,
 )
-from ObjectFactories.TkWKBIntegration import (
-    exact_phase_key_row,
-    sqla_TkWKBValue_factory,
-)
+from ObjectFactories.exact_phase_key import exact_phase_key_row
+from ObjectFactories.TkWKBIntegration import sqla_TkWKBValue_factory
 from datastorekit.SQL.schema import build_schema
 from ObjectFactories.tests.test_factory_select_columns import (
     FACTORY_DIR,

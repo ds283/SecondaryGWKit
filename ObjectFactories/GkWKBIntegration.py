@@ -62,7 +62,6 @@ from ComputeTargets import (
 )
 from ComputeTargets.BackgroundModel import ModelProxy
 from ComputeTargets.GkWKBIntegration import GK_PIECE_FIELDS, GkWKBPiece
-from ComputeTargets.exact_phase import exact_phase_settings
 from CosmologyConcepts import wavenumber_exit_time, redshift_array, redshift
 from datastorekit.SQL.factory_base import SQLAFactoryBase
 from MetadataConcepts import store_tag
@@ -70,13 +69,15 @@ from Quadrature.integration_metadata import IntegrationData, IntegrationSolver
 from config.defaults import DEFAULT_STRING_LENGTH, DEFAULT_FLOAT_PRECISION
 
 # The exact phase's settings are the accuracy half of the key (handover prompt 23 §2.3), as they are
-# T's since prompt 22: the column names, their schema and the filter are T's factory's own helpers,
-# read from exact_phase_settings() at call time, so that the two sectors' keys cannot drift apart
-from ObjectFactories.TkWKBIntegration import (
+# T's since prompt 22: the column names, their schema, the filter and the values are
+# ObjectFactories/exact_phase_key.py's, shared with TkWKBIntegration's factory, so that the two
+# sectors' keys cannot drift apart
+from ObjectFactories.exact_phase_key import (
     EXACT_PHASE_KEY_PREFIX,
     exact_phase_key_columns,
-    _exact_phase_key_filter,
-    _exact_phase_key_schema,
+    exact_phase_key_filter,
+    exact_phase_key_schema,
+    exact_phase_key_values,
 )
 
 
@@ -104,21 +105,6 @@ def _numeric_parent_filter(column, numeric_serial):
 
 def _parent_name(numeric_serial) -> str:
     return "pure WKB" if numeric_serial is None else str(numeric_serial)
-
-
-def _exact_phase_key_values(settings: dict) -> dict:
-    """A GkWKBIntegration's own exact-phase settings as the key columns' values. Refuses settings
-    that are not the adapter's set: a row must record every one of them, and nothing else.
-    """
-    if set(settings) != set(exact_phase_settings()):
-        raise RuntimeError(
-            f"GkWKBIntegration: the object's exact-phase settings {sorted(settings)} are not the "
-            f"adapter's {sorted(exact_phase_settings())}"
-        )
-    return {
-        f"{EXACT_PHASE_KEY_PREFIX}{name}": settings[name]
-        for name in exact_phase_settings()
-    }
 
 
 class sqla_GkWKBTagAssociation_factory(SQLAFactoryBase):
@@ -218,7 +204,7 @@ class sqla_GkWKBIntegration_factory(SQLAFactoryBase):
                 ),
                 # the exact phase's settings (handover prompt 23 §2.3; module docstring), the
                 # accuracy half of the key, one column each
-                *_exact_phase_key_schema(),
+                *exact_phase_key_schema(),
                 sqla.Column(
                     "solver_serial",
                     sqla.Integer,
@@ -360,7 +346,7 @@ class sqla_GkWKBIntegration_factory(SQLAFactoryBase):
                 table.c.model_serial == model_proxy.store_id,
                 # the accuracy half of the key: the exact phase's settings, read from
                 # exact_phase_settings() at call time, never inlined as literals
-                _exact_phase_key_filter(table),
+                exact_phase_key_filter(table),
             )
         )
 
@@ -641,7 +627,7 @@ class sqla_GkWKBIntegration_factory(SQLAFactoryBase):
                 # on the compute path and read off the row on the rehydration path. build()
                 # filters on the adapter's current settings, so a row solved at others is
                 # simply a different row
-                **_exact_phase_key_values(obj.exact_phase_settings),
+                **exact_phase_key_values(obj.exact_phase_settings, "GkWKBIntegration"),
                 "solver_serial": obj.solver.store_id,
                 "z_source_serial": obj.z_source.store_id,
                 "z_min_serial": obj.z_sample.min.store_id,
@@ -1458,7 +1444,7 @@ class sqla_GkWKBValue_factory(SQLAFactoryBase):
                 wkb_table.c.validated == True,
             )
 
-            wkb_query = wkb_query.filter(_exact_phase_key_filter(wkb_table))
+            wkb_query = wkb_query.filter(exact_phase_key_filter(wkb_table))
 
             # the numeric parent (or the pure-WKB marker) is in the parent's key when it is given
             # (prompt 07, in place of 05c's z_init). With none, the read spans every parent
@@ -1599,7 +1585,7 @@ class sqla_GkWKBValue_factory(SQLAFactoryBase):
                 wkb_table.c.z_source_serial == z_source.store_id
             )
 
-        wkb_query = wkb_query.filter(_exact_phase_key_filter(wkb_table))
+        wkb_query = wkb_query.filter(exact_phase_key_filter(wkb_table))
 
         # the numeric parent (or the pure-WKB marker) is in the parent's key when it is given
         # (prompt 07, in place of 05c's z_init). With none, the read spans every parent, and a

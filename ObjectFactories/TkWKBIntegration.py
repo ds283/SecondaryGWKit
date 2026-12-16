@@ -70,7 +70,6 @@ from ComputeTargets.TkWKBIntegration import (
     TK_PIECE_END_SIDES,
     TkWKBPiece,
 )
-from ComputeTargets.exact_phase import exact_phase_settings
 from CosmologyConcepts import wavenumber_exit_time, redshift_array, redshift
 from datastorekit.SQL.factory_base import SQLAFactoryBase
 from MetadataConcepts import store_tag
@@ -99,59 +98,16 @@ def _numeric_parent_filter(column, numeric_serial):
     return column == numeric_serial
 
 
-# The exact phase's settings are the accuracy half of the key (handover prompt 22 §2.3), one
-# column each, named from exact_phase_settings() and read from it at call time: the work item, the
-# lookup and the inventory all see the same values, and none is a literal here.
-EXACT_PHASE_KEY_PREFIX = "ep_"
-
-
-def exact_phase_key_columns() -> List[str]:
-    """The key columns of the adapter's settings, in exact_phase_settings()' order."""
-    return [f"{EXACT_PHASE_KEY_PREFIX}{name}" for name in exact_phase_settings()]
-
-
-def _exact_phase_key_schema() -> List[sqla.Column]:
-    columns = []
-    for name, value in exact_phase_settings().items():
-        kind = (
-            sqla.Integer
-            if isinstance(value, int) and not isinstance(value, bool)
-            else sqla.Float(64)
-        )
-        columns.append(
-            sqla.Column(
-                f"{EXACT_PHASE_KEY_PREFIX}{name}", kind, index=True, nullable=False
-            )
-        )
-    return columns
-
-
-def exact_phase_key_row() -> dict:
-    """The key columns' values at the settings a run reads now: what a row written now holds."""
-    return _exact_phase_key_values(exact_phase_settings())
-
-
-def _exact_phase_key_filter(table):
-    """The settings this run is configured at, read now: a row solved at others is another row."""
-    return and_(
-        *(
-            table.c[f"{EXACT_PHASE_KEY_PREFIX}{name}"] == value
-            for name, value in exact_phase_settings().items()
-        )
-    )
-
-
-def _exact_phase_key_values(settings: dict) -> dict:
-    """An object's own settings as the key columns' values."""
-    if set(settings) != set(exact_phase_settings()):
-        raise RuntimeError(
-            f"TkWKBIntegration: the object's exact-phase settings {sorted(settings)} are not the "
-            f"adapter's {sorted(exact_phase_settings())}"
-        )
-    return {
-        f"{EXACT_PHASE_KEY_PREFIX}{name}": settings[name]
-        for name in exact_phase_settings()
-    }
+# The exact phase's settings are the accuracy half of the key (handover prompt 22 §2.3): the
+# column names, their schema, the filter and the values are ObjectFactories/exact_phase_key.py's,
+# shared with GkWKBIntegration's factory
+from ObjectFactories.exact_phase_key import (
+    EXACT_PHASE_KEY_PREFIX,
+    exact_phase_key_columns,
+    exact_phase_key_filter,
+    exact_phase_key_schema,
+    exact_phase_key_values,
+)
 
 
 class sqla_TkWKBTagAssociation_factory(SQLAFactoryBase):
@@ -250,7 +206,7 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                 ),
                 # the exact phase's settings (handover prompt 22 §2.3; module docstring), the
                 # accuracy half of the key
-                *_exact_phase_key_schema(),
+                *exact_phase_key_schema(),
                 sqla.Column(
                     "phase_solver_serial",
                     sqla.Integer,
@@ -402,7 +358,7 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                 table.c.model_serial == model_proxy.store_id,
                 # the accuracy half of the key: the exact phase's settings, read from
                 # exact_phase_settings() at call time, never inlined as literals
-                _exact_phase_key_filter(table),
+                exact_phase_key_filter(table),
             )
         )
 
@@ -680,7 +636,7 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                 # on the compute path and read off the row on the rehydration path. build()
                 # filters on the adapter's current settings, so a row solved at others is
                 # simply a different row
-                **_exact_phase_key_values(obj.exact_phase_settings),
+                **exact_phase_key_values(obj.exact_phase_settings, "TkWKBIntegration"),
                 "phase_solver_serial": obj.phase_solver.store_id,
                 "friction_solver_serial": obj.friction_solver.store_id,
                 "z_min_serial": obj.z_sample.min.store_id,
@@ -1513,7 +1469,7 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
                 wkb_table.c.validated == True,
             )
 
-            wkb_query = wkb_query.filter(_exact_phase_key_filter(wkb_table))
+            wkb_query = wkb_query.filter(exact_phase_key_filter(wkb_table))
 
             # the numeric parent is in the parent's key when it is given (prompt 07, in place of
             # 05c's z_init). With none, the read spans every parent, and a second one is refused
@@ -1634,7 +1590,7 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
             wkb_table.c.validated == True,
         )
 
-        wkb_query = wkb_query.filter(_exact_phase_key_filter(wkb_table))
+        wkb_query = wkb_query.filter(exact_phase_key_filter(wkb_table))
 
         # the numeric parent is in the parent's key when it is given (prompt 07, in place of 05c's
         # z_init). With none, the read spans every parent, and a second one is refused below

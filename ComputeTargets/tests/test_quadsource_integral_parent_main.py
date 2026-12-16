@@ -40,7 +40,7 @@ from ComputeTargets import QuadSourceIntegral
 from ComputeTargets.tests.test_main_plumbing import MAIN_PY
 from config.datastore import factories as _factories
 from ObjectFactories.GkSource import GkSource_parents_digest
-from ObjectFactories.TkWKBIntegration import exact_phase_key_row
+from ObjectFactories.exact_phase_key import exact_phase_key_row
 from ObjectFactories.tests.test_quadsource_integral_parent_key import (
     OTHER,
     PARENTS,

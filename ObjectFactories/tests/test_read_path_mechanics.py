@@ -51,10 +51,8 @@ from ObjectFactories.QuadSource import sqla_QuadSourceValue_factory
 from ObjectFactories.TkNumericIntegration import (
     sqla_TkNumericValue_factory,
 )
-from ObjectFactories.TkWKBIntegration import (
-    exact_phase_key_row,
-    sqla_TkWKBValue_factory,
-)
+from ObjectFactories.exact_phase_key import exact_phase_key_row
+from ObjectFactories.TkWKBIntegration import sqla_TkWKBValue_factory
 from datastorekit.SQL.schema import build_schema
 from Units import Mpc_units
 

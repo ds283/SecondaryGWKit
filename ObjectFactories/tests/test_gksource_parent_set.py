@@ -70,7 +70,7 @@ from ObjectFactories.tests.test_wkb_numeric_parent_key import (
     _Ref,
 )
 from ComputeTargets import GkNumericIntegration
-from ObjectFactories.TkWKBIntegration import exact_phase_key_row
+from ObjectFactories.exact_phase_key import exact_phase_key_row
 from MetadataConcepts import tolerance
 from config.datastore import factories as _factories
 
