@@ -816,12 +816,17 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   $z_s$ and re-blocks it to remove wraps; prompt 23 kept it (log deviation 9). On a piece $\ge 1$,
   $\Theta$ is anchored at $z(u)$ and $c_j$ is reduced modulo $2\pi$, so its cycle count is not
   comparable with a neighbour's, and the rectifier rewrites it: at 162 of 165 sources at QCD $k$ index
-  22, 57 of 152 at 40, 145 of 147 at 49; 0 of 124 at LambdaCDM $k$ index 22. **Impact:** none on a
+  22, 57 of 152 at 40, 145 of 147 at 49; 0 of 124 at LambdaCDM $k$ index 22. Every value it changes
+  is on piece 1; at QCD $k$ index 40 its 88 piece-0 values are untouched (re-checked before the
+  scratch was deleted, the first value's shift being 0 in all four cells). **Impact:** none on a
   value: $G_{\rm WKB}$ depends on $\Theta$ modulo $2\pi$, `GkSourcePolicyData` reads $\varphi$ and
-  compares with the rectifier only on piece 0, and only `extract_GkSource_data.py` writes the count
-  out, where it no longer equals the producer's. **Next step:** the user's: confine the rectifier to
-  piece 0, or remove it now that $\varphi$ carries the phase. Records: the log's orchestrator review,
-  `var/handover-23-scratch/review/orc_rect.py`. Assigned to this campaign. Indexed at
+  compares with the rectifier only on piece 0, and only `extract_GkSource_data.py` and
+  `extract_QuadSourceIntegral_data.py` write the count out, where it no longer equals the
+  producer's. **Next step:** the user's: confine the rectifier to piece 0, or remove it now that
+  $\varphi$ carries the phase. Records: the log's orchestrator review. The script that counted (an
+  orchestrator review script) went with the deleted `var/handover-23-scratch/`; every `GkSource`
+  value stores both counts, so the figure is `raw_theta_div_2pi - theta_div_2pi` counted over a
+  `GkSource`'s values with `piece_index` $\ge 1$. Assigned to this campaign. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
 
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
