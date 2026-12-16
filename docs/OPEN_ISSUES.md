@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-15 · **153 open** across twenty-two campaigns.
+**Last updated:** 2026-12-16 · **152 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -141,7 +141,6 @@ with two of its own. Workstream **C2** owns `[03-gksource-policy-accepts-a-value
 | `[20-a-null-point-shifts-ks-states-above-it-by-the-standoff]` | handover | `Collocation`'s $K$, like prompts 18–19's, carries $\alpha$ unchanged across $2\sigma$ at a point, so its states above a null point move by $2\sigma m$ ($\approx 2\times10^{-12}$ at $\sigma = 10^{-12}$), below tolerance. The user's only if a bar reaches $10^{-12}$; prompt 21's do not (all $10^{-9}$). |
 | `[20-adaptivelevins-parent-comparison-tests-need-this-repositorys-history]` | handover | Five `AdaptiveLevin` tests run an earlier `levin_quadrature.py` fetched with `git show`, and each of those sources imports `utilities`. Blocks extracting `AdaptiveLevin` with its tests. |
 | `[20-the-collocation-tests-cannot-see-a-kc-regression-below-1e-13]` | handover | The `Collocation` tests measure $K_c$ against `scipy.special`, whose own error ($\sim10^{-13}$) is most of the figure; $K_c$ is within $5\times10^{-15}$ of a 40-digit reference. |
-| `[21-the-fixed-stop-set-makes-the-exact-phase-cost-four-times-the-residual-table]` | handover | The adapter's fixed stop set (every grid node in $K$'s band) makes a solve cost 4.1× the residual table over 200 cells, about twice design P2's estimate; cost only. Prompt 22 measures the sparse set for $T$; the choice is the user's. **Narrowed 2026-12-15** by prompt 22, for $T$: a $T$ object costs 0.211 s / 2.04 s (today 0.105 / 1.16); the sparse set costs 6.7× / 10.3× more, up to 482 s, changing no $T$ beyond $7.3\times10^{-13}$. The user's. |
 | `[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]` | handover | `TkSourceFunctions` splines $M \sim e^{pu}$ itself: wrong by $h^4p^4/384$ at mid-interval, up to $1.2\times10^{-7}$ in end intervals; probably sets LambdaCDM's $T$ error against the tight reference. A spline of $\ln M$: $2\times10^{-10}$. The user's. |
 | `[22-the-scaled-dlnm-dz-spline-is-worse-in-the-top-end-interval]` | handover | Option (b)'s $(1+z)\,d\ln M/dz$ spline is far better inside, but in the top end interval reads $1.95\times10^{-9}$ against $2.0\times10^{-10}$ per $\omega$ (QCD $k$ index 23). Below every tight-reference figure. |
 | `[22-the-exact-phase-cache-shares-a-solve-between-models-given-one-store-id]` | handover | `cached_exact_phase` keys a model by `store_id`; two models with one id in a process share a solve. Not in production; it bit prompt 22's own round trip. |

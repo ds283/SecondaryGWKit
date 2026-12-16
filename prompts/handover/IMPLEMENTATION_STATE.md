@@ -324,6 +324,9 @@ A $T$ object costs about twice today's; the sparse stop set would cost 7–10× 
 pair: design §4 gives it to prompt 24. Record: [`T-ON-THE-EXACT-PHASE.md`](../../docs/handover/T-ON-THE-EXACT-PHASE.md). Prompt 23,
 $G$ end to end, is written after the user has seen the result.
 
+**On 2026-12-16 the user closed `[21-the-fixed-stop-set-…]`** on prompt 22's Q10: production keeps
+the fixed stop set (§4). §3 holds **twenty-nine**.
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -586,6 +589,13 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   $(1+z)\,d\ln M/dz$ (the user's choice); prompt 19's harness `G_part` still splines $d\ln M/dz$.
   **Next step:** prompt 23, $G$ end to end, with the same control.
 
+  **Corrected 2026-12-16** (the orchestrator): the line above is wrong about `G_part`. Neither it
+  nor `GkSourcePolicyData` splines $d\ln M/dz$: $G$'s consumer splines the amplitude and
+  $\varphi_G$ in $\log(1+z_s)$, and its frequency is the phase's rate, $\varphi_G'$ beside the
+  leading term. So $G$ does not meet $T$'s $d\ln M/dz$ question. It meets the amplitude's, which is
+  `[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]`. Prompt 22's `issues.md` §5
+  says the same as the line above, and is left as written.
+
 - **[17-kc-with-no-boundary-condition-does-not-solve-every-segment-of-qcds-domain]** *(opened
   2026-12-14 by prompt 17, its `issues.md` item 3)* — On production's QCD background, 260 of 800
   $K_c$ solves (50 $k$ × two sectors × $z_{\rm top} \in \{z_{e3}, z_{e2}\}$ × degrees 24, 32 × two
@@ -841,34 +851,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   reference in the tests (`mpmath`, which tests may import and the package may not). Records:
   [`collocation-package/issues.md`](../../docs/handover/collocation-package/issues.md),
   `out/harness_equivalence.txt` §4. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[21-the-fixed-stop-set-makes-the-exact-phase-cost-four-times-the-residual-table]** *(opened
-  2026-12-15 by prompt 21, its `issues.md` item 1)* — Prompt 21 §2.4 makes every model-grid node
-  in $K$'s band a stop, with each declared point's $u\pm\sigma$ and $u\pm2\sigma$: 132–280 stops a
-  cell, each restarting $K$'s stepper. Over the 200 cells at $n = 5$, `build_exact_phase` takes
-  96.4 s against 23.5 s for `cached_phase_residual` on the same cells (4.1×); the median wall
-  ratios are 2.86 (LambdaCDM $T$), 0.57 ($G$), 3.04 (QCD $T$) and 1.76 ($G$), against the 1.54,
-  0.154, 1.63 and 1.08 design §2 P2 took from prompt 19. $K$ takes 1.35–8.3× the steps of prompt
-  19's run without reading stops (medians per model and sector). A sparser stop set ($t_j$,
-  $t_{\rm top}$ and the side stops, with grid nodes read by short integrations of 0.16–14.6 ms
-  each) would cost less, and values would still depend on the stop set alone. **Impact:** cost
-  only; every reading is within its bar. A change of stop set moves every value of $K$ in its last
-  bits, which costs nothing: schema and stored-value changes are free here, and prompt 24's
-  rehearsal pair certifies whatever is stored then. **Next step:** prompt 22 measures the sparse
-  set for $T$ (its Q10), where the consumers read at grid nodes; the choice is then the user's
-  (design §2, P4). Records:
-  [`exact-phase-adapter/issues.md`](../../docs/handover/exact-phase-adapter/issues.md),
-  `out/cost_summary.txt`. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-  **Narrowed 2026-12-15 by prompt 22** ([`T-ON-THE-EXACT-PHASE.md`](../../docs/handover/T-ON-THE-EXACT-PHASE.md) §1, Q10, §6), for $T$. On
-  11 cells a model, best of three, one arm after the other on the laptop: a $T$ object (compute,
-  store, then `TkSourceFunctions`) costs a median 0.211 s on LambdaCDM against 0.105 s today, and
-  2.04 s on QCD against 1.16 s (per cell 1.95× and 1.61×; up to 7.3 s at $k = 3\times10^8$). The
-  sparse stop set ($t_j$, $t_{\rm top}$ and the side stops) costs **more**: medians 1.41 s and
-  17.7 s, 6.7× and 10.3× the fixed set, up to 482 s, because every stored sample is then read by
-  a short integration; its solve alone is cheap (0.06 s, 0.75 s). It changes no stored $T$ by more
-  than $7.3\times10^{-13}$ of the envelope. Production keeps the fixed set. **Next step:** the
-  user's, for $T$; $G$ is prompt 23's.
 
 - **[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]** *(opened 2026-12-15 by
   prompt 22, its `issues.md` §1)* — `TkSourceFunctions` splines the amplitude $M \sim e^{pu}$
@@ -1146,6 +1128,44 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by the user's decision, 2026-12-16:
+
+- **[21-the-fixed-stop-set-makes-the-exact-phase-cost-four-times-the-residual-table]** *(opened
+  2026-12-15 by prompt 21, its `issues.md` item 1)* — Prompt 21 §2.4 makes every model-grid node
+  in $K$'s band a stop, with each declared point's $u\pm\sigma$ and $u\pm2\sigma$: 132–280 stops a
+  cell, each restarting $K$'s stepper. Over the 200 cells at $n = 5$, `build_exact_phase` takes
+  96.4 s against 23.5 s for `cached_phase_residual` on the same cells (4.1×); the median wall
+  ratios are 2.86 (LambdaCDM $T$), 0.57 ($G$), 3.04 (QCD $T$) and 1.76 ($G$), against the 1.54,
+  0.154, 1.63 and 1.08 design §2 P2 took from prompt 19. $K$ takes 1.35–8.3× the steps of prompt
+  19's run without reading stops (medians per model and sector). A sparser stop set ($t_j$,
+  $t_{\rm top}$ and the side stops, with grid nodes read by short integrations of 0.16–14.6 ms
+  each) would cost less, and values would still depend on the stop set alone. **Impact:** cost
+  only; every reading is within its bar. A change of stop set moves every value of $K$ in its last
+  bits, which costs nothing: schema and stored-value changes are free here, and prompt 24's
+  rehearsal pair certifies whatever is stored then. **Next step:** prompt 22 measures the sparse
+  set for $T$ (its Q10), where the consumers read at grid nodes; the choice is then the user's
+  (design §2, P4). Records:
+  [`exact-phase-adapter/issues.md`](../../docs/handover/exact-phase-adapter/issues.md),
+  `out/cost_summary.txt`. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Narrowed 2026-12-15 by prompt 22** ([`T-ON-THE-EXACT-PHASE.md`](../../docs/handover/T-ON-THE-EXACT-PHASE.md) §1, Q10, §6), for $T$. On
+  11 cells a model, best of three, one arm after the other on the laptop: a $T$ object (compute,
+  store, then `TkSourceFunctions`) costs a median 0.211 s on LambdaCDM against 0.105 s today, and
+  2.04 s on QCD against 1.16 s (per cell 1.95× and 1.61×; up to 7.3 s at $k = 3\times10^8$). The
+  sparse stop set ($t_j$, $t_{\rm top}$ and the side stops) costs **more**: medians 1.41 s and
+  17.7 s, 6.7× and 10.3× the fixed set, up to 482 s, because every stored sample is then read by
+  a short integration; its solve alone is cheap (0.06 s, 0.75 s). It changes no stored $T$ by more
+  than $7.3\times10^{-13}$ of the envelope. Production keeps the fixed set. **Next step:** the
+  user's, for $T$; $G$ is prompt 23's.
+
+  **Closed 2026-12-16 by the user's decision**, on prompt 22's Q10. The user: *"In which case it seems
+  we should stick with the fixed stop set, and that closes issue 21."* The sparse set's solve is
+  cheaper, but its reads are not: every stored sample is then a short integration, so a $T$ object
+  costs 6.7× (LambdaCDM) and 10.3× (QCD) the fixed set's, and the values differ by at most
+  $7.3\times10^{-13}$ of the envelope. Production keeps the fixed stop set for both sectors.
+  Prompt 23 measures $G$'s cost on it (its Q10) and does not measure a sparse arm.
+
 
 Closed by prompt 22, 2026-12-15:
 
