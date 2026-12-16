@@ -1,0 +1,45 @@
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+LambdaCDM k=1.1775e+05 (index 1): 231 points, 1 pieces; Q6b prod vs consumer_d T 1.16e-13 dT 1.24e-13; vs tight prod 1.143e-07/4.060e-08 (ends 1.143e-07/4.060e-08) d 1.143e-07/4.060e-08 rep 1.052e-09/1.059e-09; T = M sin exact True; M spline worst 1.168e-07 median 1.005e-08 (ln M beside 2.183e-10); 2.9 s
+LambdaCDM k=2.6654e+05 (index 6): 228 points, 1 pieces; Q6b prod vs consumer_d T 1.40e-13 dT 6.93e-14; vs tight prod 1.094e-07/5.821e-08 (ends 1.094e-07/5.821e-08) d 1.094e-07/5.821e-08 rep 1.440e-09/1.449e-09; T = M sin exact False; M spline worst 1.167e-07 median 1.053e-08 (ln M beside 2.138e-10); 3.3 s
+LambdaCDM k=6.0336e+05 (index 11): 231 points, 1 pieces; Q6b prod vs consumer_d T 1.33e-13 dT 9.96e-14; vs tight prod 1.152e-07/3.866e-08 (ends 1.152e-07/3.866e-08) d 1.152e-07/3.866e-08 rep 3.978e-10/4.182e-10; T = M sin exact False; M spline worst 1.168e-07 median 1.090e-08 (ln M beside 2.189e-10); 2.9 s
+LambdaCDM k=1.3658e+06 (index 16): 276 points, 1 pieces; Q6b prod vs consumer_d T 1.35e-13 dT 8.32e-14; vs tight prod 1.122e-07/5.722e-08 (ends 1.122e-07/5.722e-08) d 1.122e-07/5.722e-08 rep 2.728e-10/2.739e-10; T = M sin exact True; M spline worst 1.178e-07 median 1.072e-08 (ln M beside 2.165e-10); 2.9 s
+LambdaCDM k=3.0917e+06 (index 21): 339 points, 1 pieces; Q6b prod vs consumer_d T 1.25e-13 dT 8.91e-14; vs tight prod 1.166e-07/3.664e-08 (ends 1.166e-07/3.664e-08) d 1.166e-07/3.664e-08 rep 3.134e-10/3.155e-10; T = M sin exact False; M spline worst 1.179e-07 median 1.037e-08 (ln M beside 2.216e-10); 3.0 s
+LambdaCDM k=6.9985e+06 (index 26): 327 points, 1 pieces; Q6b prod vs consumer_d T 5.61e-14 dT 6.42e-14; vs tight prod 1.126e-07/5.504e-08 (ends 1.126e-07/5.504e-08) d 1.126e-07/5.504e-08 rep 4.767e-10/4.796e-10; T = M sin exact False; M spline worst 1.178e-07 median 1.044e-08 (ln M beside 2.170e-10); 2.0 s
+LambdaCDM k=1.5842e+07 (index 31): 273 points, 1 pieces; Q6b prod vs consumer_d T 5.91e-14 dT 2.97e-14; vs tight prod 1.151e-07/3.385e-08 (ends 1.151e-07/3.385e-08) d 1.151e-07/3.385e-08 rep 1.049e-09/1.055e-09; T = M sin exact False; M spline worst 1.168e-07 median 1.061e-08 (ln M beside 2.200e-10); 1.2 s
+LambdaCDM k=3.5861e+07 (index 36): 237 points, 1 pieces; Q6b prod vs consumer_d T 6.63e-14 dT 1.36e-13; vs tight prod 1.115e-07/5.198e-08 (ends 1.115e-07/5.198e-08) d 1.115e-07/5.198e-08 rep 1.353e-09/1.361e-09; T = M sin exact True; M spline worst 1.167e-07 median 1.089e-08 (ln M beside 2.154e-10); 2.1 s
+LambdaCDM k=8.1176e+07 (index 41): 231 points, 1 pieces; Q6b prod vs consumer_d T 1.56e-13 dT 8.21e-14; vs tight prod 1.160e-07/3.179e-08 (ends 1.160e-07/3.179e-08) d 1.160e-07/3.179e-08 rep 2.867e-10/2.884e-10; T = M sin exact True; M spline worst 1.168e-07 median 1.114e-08 (ln M beside 2.206e-10); 3.6 s
+LambdaCDM k=1.8375e+08 (index 46): 231 points, 1 pieces; Q6b prod vs consumer_d T 7.32e-14 dT 1.52e-13; vs tight prod 1.130e-07/5.025e-08 (ends 1.130e-07/5.025e-08) d 1.130e-07/5.025e-08 rep 4.054e-10/4.099e-10; T = M sin exact True; M spline worst 1.167e-07 median 1.132e-08 (ln M beside 2.160e-10); 3.6 s
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD k=1.1775e+05 (index 1): 234 points, 2 pieces; Q6b prod vs consumer_d T 1.56e-13 dT 8.65e-14; vs tight prod 1.202e-07/6.348e-08 (ends 1.202e-07/6.348e-08) d 1.202e-07/6.348e-08 rep 1.030e-08/1.030e-08; T = M sin exact True; M spline worst 1.168e-07 median 9.478e-09 (ln M beside 2.121e-10); 12.7 s
+QCD k=2.6654e+05 (index 6): 234 points, 2 pieces; Q6b prod vs consumer_d T 3.25e-13 dT 3.56e-13; vs tight prod 1.162e-07/4.699e-08 (ends 1.162e-07/4.699e-08) d 1.162e-07/4.699e-08 rep 2.522e-09/2.511e-09; T = M sin exact False; M spline worst 1.169e-07 median 1.011e-08 (ln M beside 2.168e-10); 10.2 s
+QCD k=6.0336e+05 (index 11): 300 points, 2 pieces; Q6b prod vs consumer_d T 1.85e-13 dT 1.75e-13; vs tight prod 1.489e-08/7.722e-09 (ends 1.489e-08/3.132e-09) d 1.489e-08/7.722e-09 rep 7.901e-09/7.913e-09; T = M sin exact False; M spline worst 2.006e-08 median 9.576e-09 (ln M beside 7.072e-11); 14.5 s
+QCD k=1.3658e+06 (index 16): 438 points, 3 pieces; Q6b prod vs consumer_d T 1.72e-13 dT 2.00e-13; vs tight prod 2.714e-08/2.477e-08 (ends 1.897e-08/1.223e-08) d 2.714e-08/2.477e-08 rep 8.855e-09/8.908e-09; T = M sin exact False; M spline worst 1.972e-08 median 7.734e-09 (ln M beside 5.811e-10); 18.5 s
+QCD k=3.0917e+06 (index 21): 468 points, 3 pieces; Q6b prod vs consumer_d T 6.75e-14 dT 1.17e-13; vs tight prod 1.172e-07/6.153e-08 (ends 1.172e-07/6.153e-08) d 1.172e-07/6.153e-08 rep 9.864e-10/9.866e-10; T = M sin exact False; M spline worst 1.219e-07 median 6.476e-09 (ln M beside 5.211e-09); 22.2 s
+QCD k=6.9985e+06 (index 26): 399 points, 3 pieces; Q6b prod vs consumer_d T 6.44e-14 dT 7.66e-14; vs tight prod 8.837e-08/3.447e-08 (ends 8.837e-08/3.258e-08) d 8.837e-08/3.447e-08 rep 1.548e-08/1.554e-08; T = M sin exact True; M spline worst 1.045e-07 median 5.836e-09 (ln M beside 5.339e-10); 13.2 s
+QCD k=1.5842e+07 (index 31): 372 points, 3 pieces; Q6b prod vs consumer_d T 6.02e-14 dT 5.48e-14; vs tight prod 1.833e-08/1.813e-08 (ends 6.769e-09/8.055e-10) d 1.833e-08/1.813e-08 rep 8.705e-10/8.812e-10; T = M sin exact True; M spline worst 1.967e-08 median 5.225e-09 (ln M beside 6.202e-10); 11.4 s
+QCD k=3.5861e+07 (index 36): 339 points, 3 pieces; Q6b prod vs consumer_d T 3.85e-14 dT 3.88e-14; vs tight prod 1.479e-07/7.330e-08 (ends 1.479e-07/7.330e-08) d 1.479e-07/7.330e-08 rep 2.296e-09/2.156e-09; T = M sin exact False; M spline worst 1.514e-07 median 5.460e-09 (ln M beside 1.452e-08); 17.4 s
+QCD k=8.1176e+07 (index 41): 414 points, 4 pieces; Q6b prod vs consumer_d T 5.70e-14 dT 7.79e-14; vs tight prod 5.176e-07/2.597e-06 (ends 7.205e-08/2.117e-07) d 5.176e-07/2.597e-06 rep 6.448e-09/6.044e-09; T = M sin exact False; M spline worst 6.616e-07 median 6.168e-09 (ln M beside 6.674e-07); 24.0 s
+QCD k=1.8375e+08 (index 46): 402 points, 4 pieces; Q6b prod vs consumer_d T 1.57e-13 dT 1.25e-13; vs tight prod 1.602e-05/4.043e-05 (ends 9.403e-07/4.938e-06) d 1.602e-05/4.043e-05 rep 2.194e-09/2.315e-09; T = M sin exact False; M spline worst 1.281e-05 median 8.028e-09 (ln M beside 1.173e-05); 34.5 s

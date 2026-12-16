@@ -1,0 +1,23 @@
+today (git 8492f61b0): load at the start 10:38  up 22 days,  4:10, 4 users, load averages: 13.73 48.85 49.15; at the end 10:39  up 22 days,  4:11, 4 users, load averages: 10.42 42.55 46.80; wall 52.6 s
+new (git 8492f61b0, tree dirty True): load at the start 10:39  up 22 days,  4:11, 4 users, load averages: 10.39 42.01 46.58; at the end 10:40  up 22 days,  4:13, 4 users, load averages: 8.19 33.48 42.87; wall 85.0 s
+
+LambdaCDM: wall per object (compute and store), best of three
+  first_of_k today median 0.0942 s (0.0826..0.0975), new median 0.0973 s (0.0876..0.1052); new/today 1.033
+  rest       today median 0.0449 s (0.0348..0.0490), new median 0.0665 s (0.0535..0.0771); new/today 1.479
+  seeded     today median 0.0942 s (0.0826..0.0975), new median 0.0973 s (0.0876..0.1052); new/today 1.033
+  pure_wkb   today median 0.0449 s (0.0348..0.0490), new median 0.0665 s (0.0535..0.0771); new/today 1.479
+  build      today median 0.0003 s (0.0002..0.0003), new median 0.0003 s (0.0002..0.0003); new/today 0.997
+  per-object new/today, first object of a k: median 1.059, range 1.009..1.086 (n = 11)
+  per-object new/today, the rest: median 1.506, range 1.387..1.574 (n = 44)
+  per-build new/today: median 1.003, range 0.935..1.069 (n = 11)
+
+QCD: wall per object (compute and store), best of three
+  first_of_k today median 0.3351 s (0.2491..0.3774), new median 0.4175 s (0.3273..3.6182); new/today 1.246
+  rest       today median 0.1536 s (0.1078..0.1855), new median 0.1939 s (0.1376..0.2425); new/today 1.263
+  seeded     today median 0.3351 s (0.2491..0.3774), new median 0.4175 s (0.3273..3.6182); new/today 1.246
+  pure_wkb   today median 0.1536 s (0.1078..0.1855), new median 0.1939 s (0.1376..0.2425); new/today 1.263
+  build      today median 0.0003 s (0.0002..0.0004), new median 0.0003 s (0.0002..0.0003); new/today 1.007
+  per-object new/today, first object of a k: median 1.314, range 1.228..9.588 (n = 11)
+  per-object new/today, the rest: median 1.264, range 1.198..1.354 (n = 44)
+  per-build new/today: median 0.989, range 0.892..1.102 (n = 11)
+

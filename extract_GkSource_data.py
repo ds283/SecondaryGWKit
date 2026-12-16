@@ -2,7 +2,7 @@ import argparse
 import sys
 from datetime import datetime
 from itertools import product
-from math import pi, sqrt
+from math import pi
 from pathlib import Path
 from random import sample
 from typing import List
@@ -325,23 +325,11 @@ def plot_Gk(
         for value in WKB_points
     ]
 
-    abs_amplitude_sin_points = [
-        (
-            value.z_source.z,
-            safe_fabs(
-                value.WKB.sin_coeff * sqrt(value.WKB.H_ratio / sqrt(value.omega_WKB_sq))
-            ),
-        )
-        for value in WKB_points
-    ]
-    abs_amplitude_cos_points = [
-        (
-            value.z_source.z,
-            safe_fabs(
-                value.WKB.cos_coeff * sqrt(value.WKB.H_ratio / sqrt(value.omega_WKB_sq))
-            ),
-        )
-        for value in WKB_points
+    # the stored amplitude B_j sqrt(H_a/H) omega^-1/2 on the source object's piece (handover
+    # prompt 23): G = amplitude sin(theta), so there is no cos amplitude, and the amplitude is not
+    # sin_coeff sqrt(H_ratio/omega) on any piece but the first
+    abs_amplitude_points = [
+        (value.z_source.z, safe_fabs(value.WKB.amplitude)) for value in WKB_points
     ]
 
     abs_G_x, abs_G_y = zip(*abs_G_points)
@@ -384,15 +372,8 @@ def plot_Gk(
         else ([], [])
     )
 
-    abs_amplitude_sin_x, abs_amplitude_sin_y = (
-        zip(*abs_amplitude_sin_points)
-        if len(abs_amplitude_sin_points) > 0
-        else ([], [])
-    )
-    abs_amplitude_cos_x, abs_amplitude_cos_y = (
-        zip(*abs_amplitude_cos_points)
-        if len(abs_amplitude_cos_points) > 0
-        else ([], [])
+    abs_amplitude_x, abs_amplitude_y = (
+        zip(*abs_amplitude_points) if len(abs_amplitude_points) > 0 else ([], [])
     )
 
     k_exit = Gk._k_exit
@@ -700,15 +681,13 @@ def plot_Gk(
         fig.savefig(fig_path.with_suffix(".png"))
         plt.close()
 
-    if len(abs_amplitude_sin_x) > 0 and (
-        any(y is not None and y > 0 for y in abs_amplitude_sin_y)
-        or any(y is not None and y > 0 for y in abs_amplitude_cos_y)
+    if len(abs_amplitude_x) > 0 and (
+        any(y is not None and y > 0 for y in abs_amplitude_y)
     ):
         fig = plt.figure()
         ax = plt.gca()
 
-        ax.plot(abs_amplitude_sin_x, abs_amplitude_sin_y, label="$\\sin$ amplitude")
-        ax.plot(abs_amplitude_cos_x, abs_amplitude_cos_y, label="$\\cos$ amplitude")
+        ax.plot(abs_amplitude_x, abs_amplitude_y, label="WKB amplitude")
 
         add_GkSource_plot_labels(ax, Gk, GkPolicy, model_label)
 
@@ -740,6 +719,9 @@ def plot_Gk(
     cos_coeff_column = [value.WKB.cos_coeff for value in values]
     omega_WKB_sq_column = [value.omega_WKB_sq for value in values]
     WKB_criterion_column = [value.WKB_criterion for value in values]
+    amplitude_column = [value.WKB.amplitude for value in values]
+    omega_column = [value.WKB.omega for value in values]
+    piece_index_column = [value.WKB.piece_index for value in values]
     analytic_G_column = [value.analytic_G_rad for value in values]
     analytic_Gprime_column = [value.analytic_Gprime_rad for value in values]
 
@@ -764,6 +746,9 @@ def plot_Gk(
             "cos_coeff": cos_coeff_column,
             "omega_WKB_sq": omega_WKB_sq_column,
             "WKB_criterion": WKB_criterion_column,
+            "amplitude": amplitude_column,
+            "omega": omega_column,
+            "piece_index": piece_index_column,
             "analytic_G_rad": analytic_G_column,
             "analytic_Gprime_rad": analytic_Gprime_column,
         }

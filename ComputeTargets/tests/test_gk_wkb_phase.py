@@ -1,56 +1,63 @@
 """
-Tests for the Green's-function WKB phase evaluated from the conformal-time table
-(``prompts/GkTk-remedial``, prompt 06 §4): ``Quadrature/integrators/WKB_phase_function.py``,
-``LiouvilleGreen.WKBtools.apply_phase_offset`` and the ``(B, delta)`` store algebra of
-``GkWKBIntegration.store()``.
+Tests for the Green's function on the exact phase (``handover`` prompt 23 §2.9):
+``GkWKBIntegration``'s task body ``Gk_WKB_payload``, its shipped ``store()``, and
+``GkSourcePolicyData``'s functions on what it stores.
 
-The producer being tested computes, for every sample ``z`` of a ``GkWKBIntegration`` object,
+**What changed, and why these tests were rewritten.** Until handover prompt 23 this module tested
+the residual path of ``prompts/GkTk-remedial`` prompt 06: ``theta = -[k tau.delta + rho.delta]``
+from ``WKB_phase_function`` and the per-k residual table ``rho``. Prompt 23 builds G on the exact
+non-oscillatory phase instead (``ComputeTargets/exact_phase.py``;
+``docs/handover/PHASE-REPAIR-DESIGN.md`` §1.2), as prompt 22 built T: piece 0 matched to
+``(G_init, G'_init)`` with production's formula and the exact omega, and a re-match at every
+declared point below the anchor. The old classes went as follows:
 
-    theta(z; z_init) = -[ k tau.delta(z_init, z) + rho.delta(z_init, z) ]
+- ``TestRadiationControl`` (``rho_G = 0`` and the table's phase at 1e7 and 1e9 rad): the table is
+  gone; ``TestRadiationAgainstZero`` replaces it, against the exact G.
+- ``TestRealBackground`` (the residual phase against prompt 01's references): its subject, rho, is
+  gone. G on the real backgrounds is the prompt's reproduction of Part 4
+  (``docs/handover/g-exact-phase``), a record.
+- ``TestOffGridAnchor``: an off-node anchor is every seeded case here (``z_init`` is the numeric
+  stop, never a node); its ``residual_node_range`` half moved with that function to
+  ``test_source_grid_density``.
+- ``TestStoreAlgebra``: rewritten on ``_match``, with the exact omega.
+- ``TestCrossObjectConsistency`` (cycle counts of the rho phase across sources): rewritten as
+  ``TestTheConsumerInZSource``, which scores the consumer built across sources by production's
+  own assembly and ``GkSourcePolicyData``, and its unwrap against the rectifier.
+- ``TestPayloadContract``: rewritten on the exact phase (the ``Tk`` refusal and the
+  ``initial_data_only`` case belonged to ``WKB_phase_function``).
+- ``TestCost``: removed. A wall-clock assertion with a margin near one; the cost is the prompt's
+  Q10 record.
+- ``TestApplyPhaseOffset``: removed here; ``apply_phase_offset`` is no longer called by a
+  producer, and ``test_gk_source_primitive_phase`` still exercises it.
+- ``TestSourceHygiene``: rewritten, with ``TestRhoIsGone`` (Q11).
 
-from the background model's double-double ``tau`` table (prompt 03) and a per-``k`` residual
-table (prompt 05), and splits it as ``(theta_div_2pi, theta_mod_2pi)`` in the negative-remainder
-convention. It replaces a two-stage phase ODE whose stored phase was wrong by 13.9 rad
-(``k = 1e5/Mpc``) and 7366 rad (``k = 3e8/Mpc``) at ``z = 0.1`` and cost 63.7 s per object
-(review §2-§4).
+**The stand-ins** are ``gk_exact_phase_standin``'s: prompt 21's constant-w background in the G
+sector, prompt 22's discontinuous ``JumpModel`` with G's wavenumber and a tight numerical
+reference (``reference_G``: DOP853 at ``rtol`` 1e-13, split at each point with G and G'
+continuous), and ``run_G``/``g_functions``, which drive the shipped ``store()`` and production's
+consumer. No Ray, no store.
 
-The seven items of prompt 06 §4, in order:
-
-1. exact-radiation control at production span (``k = 1e7``: 1e7 rad, error ``<= 1e-8``;
-   ``k = 1e9``: 1e9 rad, ``<= 1e-6``), the table built from ``1/H`` on the production grid;
-2. the real background against prompt 01's references at the JSON checkpoints (LambdaCDM
-   ``k = 1e5``: ``<= 1e-5`` rad; ``k = 3e8``: ``<= 5e-3``; QCD ``k = 3e8``: ``<= 5e-3``);
-3. an off-grid anchor 37 % of the way through a grid interval, as a numeric hand-over is;
-4. the ``(B, delta)`` algebra reproduces the initial data and ``sin_coeff = B > 0`` always,
-   including ``G_init = 0`` and ``G_init < 0`` -- the removed sign fix was a no-op;
-5. cross-object cycle consistency in the numeric-initialised band (review §8.3's ``t6_sweep``
-   without the rebase): the stored unwrapped phase is the exact phase plus an integer number of
-   cycles, that integer changes only where the stop point moves to the next extremum, and it
-   changes there by exactly one cycle; no object carries a rebase offset;
-6. the payload contract, including the ``initial_data_only`` case, and the refusal of the ``Tk``
-   sector, whose path (with its ``friction=True`` case) handover prompt 22 retired;
-7. the cost per object on LambdaCDM at ``k = 3e8`` over the full production response grid.
-
-Plus the §5 greps as a source-inspection test, and the ``main.py`` solver registration.
-
-**Stand-ins.** The reference harness's models (``wkb_reference.RadiationModel``,
-``LambdaCDMModel``, ``QCDModel``) carry ``functions.tau = None``; here each is given the three
-``TablePrimitive`` accessors exactly as ``BackgroundModel._build_*_primitive`` builds them --
-from the integrands on LambdaCDM and radiation, from the persisted limbs of the
-``compute_background`` payload on QCD (zero quadrature). ``WKB_phase_function`` is called
-through its undecorated ``_function`` with a ``ModelProxy`` stand-in exposing ``.get()`` and
-``.units`` and a ``wavenumber_exit_time`` stand-in exposing ``.k.k``, ``.k.k_inv_Mpc``,
-``.k.store_id``, ``.k.units``. No Ray, no datastore.
+**Thresholds** are the measured worst with a margin, at least ten times the reference's own
+error; each one's basis is in a comment at the constant.
 """
 
-import re
-import time
+import ast
+import contextlib
+import io
 import unittest
-from math import atan2, ceil, cos, exp, expm1, fabs, log1p, pi, sin, sqrt
+from math import cos, fabs, log1p, sin, sqrt
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
+import mpmath
 import numpy as np
+from scipy.interpolate import make_interp_spline
 
+from Collocation import kummer_collocation as kcol
+from Collocation import kummer_ivp as kivp
+from Collocation.problem import KummerSolveError
+from ComputeTargets import exact_phase as xp
 from ComputeTargets.BackgroundModel import (
     CS_TAU_GAUSS_ORDER,
     FRICTION_F_GAUSS_ORDER,
@@ -60,108 +67,111 @@ from ComputeTargets.BackgroundModel import (
     _cs_over_Hubble,
     _friction_integrand,
 )
-from ComputeTargets.WKB_Gk import Gk_d_ln_omegaEff_dz, Gk_omegaEff_sq
-from ComputeTargets.WKB_Tk import (
-    Tk_d_ln_omegaEff_dz,
-    Tk_omegaEff_sq,
-    Tk_omegaEff_sq_leading,
-)
+from ComputeTargets.TkSourceFunctions import TkSourceFunctions
 from ComputeTargets.cumulative_table import CumulativeTable
-from ComputeTargets.phase_residual import (
-    RESIDUAL_WKB_REGION_MARGIN,
-    RHO_GAUSS_ORDER,
-    residual_node_range,
-)
+from ComputeTargets.analytic_Tk import compute_analytic_T, compute_analytic_Tprime
+from ComputeTargets.exact_phase_solver import EXACT_PHASE_SOLVER_LABEL
+from ComputeTargets.primitive_phase import exact_leading_phase, reduce_exactly_mod_2pi
+from ComputeTargets.tests import gk_exact_phase_standin as gs
+from ComputeTargets.tests import tk_exact_phase_standin as ts
 from ComputeTargets.tests.wkb_reference import (
-    PRODUCTION_Z_END,
     LambdaCDMModel,
     QCDModel,
     RadiationModel,
-    load_references,
-    phase_error,
-    production_response_grid,
-    production_source_grid,
-    production_source_z_values,
-    to_redshift_array,
 )
-from LiouvilleGreen.WKBtools import (
-    WKB_mod_2pi,
-    apply_phase_offset,
-    shift_theta_sample,
-    wrap_theta,
+from ComputeTargets.tests.test_tk_source_functions import (
+    FakeTkNumeric,
+    FakeWavenumber,
 )
+from CosmologyConcepts import redshift
 from LiouvilleGreen.constants import TWO_PI
 from Quadrature.integration_metadata import IntegrationData
-from Quadrature.integrators.WKB_phase_function import (
-    PHASE_SOLVER_LABEL,
-    PHASE_SOLVER_LABEL_BASE,
-    PHASE_SOLVER_STEPPING,
-    WKB_phase_function,
-)
-from Units import Mpc_units
 
+GK = gs.GK_MODULE
+TK = ts.TK_MODULE
 REPO_ROOT = Path(__file__).parents[2]
 
-# the undecorated function (the pattern of wkb_reference.QCDModel's compute_background call)
-_phase = WKB_phase_function._function
+#: pure-WKB sources start where main.py starts them, below sqrt(z_e3 z_e4): x >= 25 is below it
+#: on every stand-in here (x(e3) is 20 at w = 1/3, 24 at w = 2/9); seeded objects start at the
+#: numeric stop, just below z_e3, from a source above it at X_SEEDED_SOURCE
+X_PURE = 40.0
+X_SEEDED_SOURCE = 10.0
+X_SEEDED_INIT = 26.0
+X_MAX = 1000.0
 
-# prompt 06 §4 item 1 / README §6: the exact-radiation control
+#: radiation and constant w: stored G against the exact constant-w G (analytic_Gk, scipy's
+#: Bessel functions), per unit amplitude, above and below the junction, seeded and pure WKB.
+#: Measured 2.5e-14 above and 2.3e-13 below at w = 1/3 (pure WKB; seeded 3.3e-14 and 2.5e-13),
+#: and 3.2e-13 (pure WKB) and 2.9e-13 (seeded) at w = 2/9. The closed form's own error is that of scipy's jv/yv products, ~1e-13 at these x
+#: (prompt 22 measured 8.7e-14 for T's); the bar is ten times that.
+CLOSED_FORM_TOL = 1.0e-12
+
+#: the consumer's phase rate in z_source against the exact one, weighted by x_s^2: at fixed
+#: z_response the exact G is M(x_R) M(x_s) sin(phi(x_R) - phi(x_s)) up to smooth factors, so its
+#: phase rate is the Bessel modulus's, |d phi/dz_s| = 2/(pi x_s (J^2 + Y^2)) |dx_s/dz_s|
+#: (mpmath, 40 digits, exact to far below this). The Liouville-Green closed form misses by
+#: c_2/x^2 at leading order, O(0.1) here; the exact phase's consumer carries only its phi
+#: spline's h^4 error: measured 2.9e-9 (at x_s = 562); the bar is ten times that.
+RATE_X2_TOL = 3.0e-8
+
+#: the jump model: stored G per unit amplitude against the tight reference at every sample.
+#: Measured 4.3e-12. The reference's own error is ~1.5e-12 (rtol 1e-13 against 1e-14, prompt 22's
+#: measurement on the same model), so the bar is twenty times that.
+JUMP_TOL = 3.0e-11
+
+#: G and G' on the two sides of a re-match, each formed by its own piece at the point: the same
+#: numbers up to two exactly reduced phases and the matching formula's square roots (T: 3.7e-16
+#: and 1.4e-14 relative, prompt 22). Measured for G: 2.3e-16 and 1.9e-14.
+CONTINUITY_TOL = 1.0e-13
+
+#: a declared point where nothing jumps: the re-match gives back B and delta, and G is unchanged
+#: (prompt 22's bars for T, whose measured worst was 1.6e-12, 5.1e-13 rad and 4.8e-12). Measured
+#: for G: 9.6e-13, 8.3e-13 rad and 3.2e-12.
+NULL_POINT_TOL = 1.0e-11
+NULL_POINT_G_TOL = 3.0e-11
+
+#: Theta rebuilt from the stored phi and the exact leading term against the stored Theta_j, in
+#: ulp(2pi): one rounding of phi, one of c_j, one of the stored remainder. A phi formed as the
+#: float difference of two numbers of size k tau is wrong by ~ulp(k tau), ~1e-13 rad at
+#: x = 1000, a hundred ulp(2pi). Measured 1.00 on one piece and on three.
+PHI_EXACT_ULPS = 4.0
+
+#: the consumer in z_source on the jump model, per unit amplitude, at the log-midpoints between
+#: sources. Where no declared point lies between z_response and the source, the consumer's splines
+#: of ln A and phi are smooth, and carry their h^4 error. Where one does, each source's amplitude
+#: and phase at z_response carry the 2 Theta(u) ripple of the re-match, which splines in z_source
+#: alias ([19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]); the
+#: stand-in's lower point jumps H by 2e-2, ten times QCD's largest (1/2) dH/H, so its ripple is
+#: ten times QCD's. The splines are not split at the points (Q4), so the ripple also reaches the
+#: one-piece sources beside a point, decaying by 2 - sqrt(3) per interval in z_source: it falls
+#: below the splines' own error CONSUMER_FAR_INTERVALS intervals away. Measured on the scored
+#: intervals: 1.95e-11 far from a point (bar ten times that), 1.81e-2 at or near one (bar 2.8
+#: times: the ripple is the jump's, accepted by the design).
+CONSUMER_SMOOTH_TOL = 2.0e-10
+CONSUMER_RIPPLE_TOL = 5.0e-2
+CONSUMER_FAR_INTERVALS = 15
+
+#: the logarithm's spline (Q12 in miniature): on ConstWModel at w = 2/9 each amplitude is near a
+#: power of 1 + z, and the consumer splines its logarithm. G's amplitude in z_source and T's M in
+#: z, read by their consumers at the samples' log-midpoints, against the producer's own exact
+#: amplitude there; the amplitude's own spline is scored beside it and must fail the bar (it
+#: carries h^4 p^4/384 relative). Measured: G 5.8e-13 with ln A, 1.0e-8 with A; T 1.7e-11 with
+#: ln M, 1.05e-8 with M. The bar is 58 times the worst logarithm's and ten times below each
+#: amplitude's own.
+LOG_SPLINE_TOL = 1.0e-9
+
+ULP_TWO_PI = float(np.spacing(TWO_PI))
+
+
+# --------------------------------------------------------------------------------------------
+# background stand-ins with tables, which modules outside this one import
+# --------------------------------------------------------------------------------------------
+
+#: Carried over unchanged from the residual path's tests (handover prompt 23 rewrote the rest of
+#: this module). The harness copies of prompts 16-19 import ``_attach_tables_from_integrands``
+#: (``docs/handover/*/ep_common.py``), and ``docs/qcd-background-audit`` imports the two real
+#: models; none of them depends on the retired residual path.
 RADIATION_H0 = 1.0
-RADIATION_CASES = ((1.0e7, 1.0e-8), (1.0e9, 1.0e-6))  # (k, max phase error in rad)
-
-# item 2 / README §6: the real background against prompt 01's references
-LAMBDACDM_TOL = {"1.000000e+05": 1.0e-5, "3.000000e+08": 5.0e-3}
-QCD_TOL = {"3.000000e+08": 5.0e-3}
-
-# item 3: the off-grid anchor sits this far through a grid interval, in u = log(1+z)
-OFF_GRID_FRACTION = 0.37
-
-# item 4: the store algebra reproduces the initial data to this relative accuracy
-STORE_ALGEBRA_REL_TOL = 1.0e-12
-STORE_ALGEBRA_SAMPLES = 200
-
-# item 5: the review's sweep geometry (t6_sweep.py): 15 k values, three response points
-SWEEP_K_VALUES = np.geomspace(1.0e6, 1.0e8, 15)
-SWEEP_X_R_VALUES = (1.0e2, 1.0e3, 1.0e4)
-SWEEP_SAMPLES_PER_DECADE = 100
-SWEEP_RESPONSE_SPARSENESS = 12
-SWEEP_CYCLE_TOL = 1.0e-9
-
-# item 7 / README §6: wall time per GkWKBIntegration object at k = 3e8 on LambdaCDM
-COST_WALL_TIME_LIMIT = 0.05
-COST_REPEATS = 3
-
-# --------------------------------------------------------------------------------------------
-# stand-ins
-# --------------------------------------------------------------------------------------------
-
-
-class _Wavenumber:
-    def __init__(self, k: float, store_id: int, units):
-        self.k = float(k)
-        self.k_inv_Mpc = float(k)
-        self.store_id = store_id
-        self.units = units
-
-
-class _KExit:
-    """A ``wavenumber_exit_time`` stand-in: ``.k`` and, where a test needs them, the e-fold
-    redshifts."""
-
-    def __init__(self, k: float, units, store_id: int = 1, z_exit_subh_e3=None):
-        self.k = _Wavenumber(k, store_id, units)
-        self.z_exit_subh_e3 = z_exit_subh_e3
-
-
-class _Proxy:
-    """A ``ModelProxy`` stand-in: ``.get()`` and ``.units`` (for ``check_units``)."""
-
-    def __init__(self, model, units):
-        self._model = model
-        self.units = units
-
-    def get(self):
-        return self._model
 
 
 def _attach_tables_from_integrands(model, z_nodes, inverse_Hubble, cs_over_H, friction):
@@ -270,864 +280,811 @@ def qcd_model_with_tables(grid) -> QCDModel:
     return model
 
 
-def _radiation_z_e3(k: float, H0: float = RADIATION_H0) -> float:
-    """``k(1+z)/H = e^3`` with ``H = H0 (1+z)^2``: ``1+z = k/(H0 e^3)``."""
-    return k / (H0 * exp(3.0)) - 1.0
+def _cyclic(a: float, b: float) -> float:
+    d = (a - b) % TWO_PI
+    return min(d, TWO_PI - d)
 
 
-def _unwrapped(payload) -> np.ndarray:
-    return np.array(
-        [
-            d * TWO_PI + m
-            for d, m in zip(
-                payload["theta_div_2pi_sample"], payload["theta_mod_2pi_sample"]
-            )
-        ],
-        dtype=float,
+def _nodes(m, x_lo, x_hi):
+    return [float(z) for z in m.z_nodes if x_lo <= gs.x_of(m, float(z)) <= x_hi]
+
+
+def _below(m, z_top, x_max=X_MAX):
+    return [z for z in _nodes(m, 0.0, x_max) if z < z_top]
+
+
+def pure_case(m, x_source=X_PURE, x_max=X_MAX):
+    z_s = m.z_of_x(x_source)
+    zs = _below(m, z_s, x_max)
+    obj, kx = gs.run_G(m, z_s, zs)
+    return SimpleNamespace(model=m, obj=obj, kx=kx, z_source=z_s, z_init=z_s, zs=zs)
+
+
+def seeded_case(m, x_source=X_SEEDED_SOURCE, x_init=X_SEEDED_INIT, x_max=X_MAX):
+    """Seeded from the exact G at the stop (constant-w models only)."""
+    z_s = m.z_of_x(x_source)
+    z_init = m.z_of_x(x_init)
+    G0, Gp0 = gs.exact_G(m, z_init, z_s)
+    zs = _below(m, z_init, x_max)
+    obj, kx = gs.run_G(m, z_s, zs, z_init=z_init, G_init=G0, Gprime_init=Gp0)
+    return SimpleNamespace(
+        model=m, obj=obj, kx=kx, z_source=z_s, z_init=z_init, zs=zs, G0=G0, Gp0=Gp0
     )
 
 
-def _run_Gk(model, units, k: float, z_init: float, z_sample) -> dict:
-    return _phase(
-        _Proxy(model, units),
-        _KExit(k, units),
-        z_init,
-        z_sample,
-        sector="Gk",
-        omega_sq=Gk_omegaEff_sq,
-        d_ln_omega_dz=Gk_d_ln_omegaEff_dz,
-        task_label="test_gk_wkb_phase",
-        object_label="test",
+def exact_phase_of(case):
+    phase, _ = xp.cached_exact_phase(case.model, case.kx, "Gk", case.model.z_sample)
+    return phase
+
+
+def piece_builder(p):
+    return GK._GkPieceBuilder(
+        p.index,
+        p.t_anchor,
+        p.z_anchor,
+        p.t_top,
+        p.z_top,
+        p.B,
+        p.delta,
+        p.c,
+        p.R_anchor,
+        p.H_anchor,
     )
 
 
-def store_algebra(
-    omega_sq_init: float,
-    d_ln_omega_init: float,
-    eps_init: float,
-    z_init: float,
-    G_init: float,
-    Gprime_init: float,
-):
+def _closed_form_scores(w):
+    out = {}
+    for label, case in (
+        ("pure", pure_case(gs.const_w_model(w))),
+        ("seeded", seeded_case(gs.const_w_model(w))),
+    ):
+        t_j = exact_phase_of(case).junction.t_j
+        above, below = 0.0, 0.0
+        for v in case.obj.values:
+            G, _ = gs.exact_G(case.model, v.z.z, case.z_source)
+            e = fabs(v.G_WKB - G) / v.amplitude
+            if log1p(v.z.z) > t_j:
+                above = max(above, e)
+            else:
+                below = max(below, e)
+        out[label] = (above, below)
+        xp.clear_exact_phase_cache()
+    return out
+
+
+class _ClearsCache(unittest.TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        xp.clear_exact_phase_cache()
+
+
+# --------------------------------------------------------------------------------------------
+# radiation, against zero; constant w, against the exact G
+# --------------------------------------------------------------------------------------------
+
+
+class TestRadiationAgainstZero(_ClearsCache):
     """
-    A verbatim replica of the ``(B, deltaTheta)`` algebra of ``GkWKBIntegration.store()``
-    (README §2 (f)), which cannot be exercised directly without Ray. Returns
-    ``(B, deltaTheta, raw_cos, raw_sin)``.
+    At w = 1/3 the exact G is the closed form, and the exact phase has no floor: the stored G, pure
+    WKB and seeded, is the closed form to the rounding, above the junction (K) and below it (K_c).
     """
-    one_plus_z_init = 1.0 + z_init
-    omega_init = sqrt(omega_sq_init)
-    sqrt_omega_init = sqrt(omega_init)
 
-    raw_cos_coeff = sqrt_omega_init * G_init
-    raw_sin_coeff = (
-        Gprime_init + (G_init / 2.0) * (d_ln_omega_init + eps_init / one_plus_z_init)
-    ) / sqrt_omega_init
-
-    deltaTheta = atan2(raw_cos_coeff, raw_sin_coeff)
-    B = sqrt(raw_cos_coeff * raw_cos_coeff + raw_sin_coeff * raw_sin_coeff)
-    return B, deltaTheta, raw_cos_coeff, raw_sin_coeff
-
-
-def removed_sign_fix(deltaTheta: float, G_init: float) -> int:
-    """The factor ``sgn(sin deltaTheta) * sgn(G_init)`` that ``store()`` used to multiply ``B``
-    by, with its ``>= 0`` conventions (review §8.1)."""
-    sgn_sin = +1 if sin(deltaTheta) >= 0.0 else -1
-    sgn_G = +1 if G_init >= 0.0 else -1
-    return sgn_sin * sgn_G
-
-
-# --------------------------------------------------------------------------------------------
-# shared fixtures
-# --------------------------------------------------------------------------------------------
-
-
-class _Shared:
-    """The references, the production grid and both production models with tables, built
-    once for the module."""
-
-    references = None
-    grid = None
-    z_nodes = None
-    lambdacdm = None
-    qcd = None
-
-    @classmethod
-    def build(cls):
-        if cls.references is not None:
-            return
-        cls.references = load_references()
-        cls.grid = production_source_grid(
-            cls.references["models"]["LambdaCDMModel"]["grid"]["z_init"]
-        )
-        cls.z_nodes = np.array(cls.grid.as_float_list(), dtype=float)
-        cls.lambdacdm = lambdacdm_model_with_tables(cls.z_nodes)
-
-    @classmethod
-    def build_qcd(cls):
-        cls.build()
-        if cls.qcd is None:
-            cls.qcd = qcd_model_with_tables(cls.grid)
-
-    @classmethod
-    def reference_theta(cls, model_key: str, k_key: str):
-        """
-        ``[(z, theta_ref)]`` at the JSON checkpoints below the ``rho`` anchor of ``k``:
-        ``theta_ref = -k [tau_minus_top(z) - tau_minus_top(anchor)] - rho_G``, in the README §2
-        convention (the JSON's own ``"schema"`` block).
-        """
-        block = cls.references["models"][model_key]
-        k = float(k_key)
-        anchor_tau = block["primitives_at_rho_anchor"][k_key]["tau_minus_top"]
-        checkpoint_position = {
-            cp["index"]: i for i, cp in enumerate(block["checkpoints"])
-        }
-        out = []
-        for entry in block["rho_G"][k_key]:
-            tau_minus_top = block["tau_minus_top"][checkpoint_position[entry["index"]]]
-            theta_ref = -k * (tau_minus_top - anchor_tau) - float(entry["value"])
-            out.append((float(entry["z"]), theta_ref))
-        return out
-
-
-# --------------------------------------------------------------------------------------------
-# 1. exact-radiation control at production span
-# --------------------------------------------------------------------------------------------
-
-
-class TestRadiationControl(unittest.TestCase):
-    """Prompt 06 §4 item 1."""
-
-    def _run(self, k: float, tol: float):
-        z_e3 = _radiation_z_e3(k)
-        source_z = production_source_z_values(z_e3, PRODUCTION_Z_END)
-        model = radiation_model_with_tables(source_z)
-        units = Mpc_units()
-        response = production_response_grid(to_redshift_array(source_z))
-        z_init = float(source_z[0])
-
-        payload = _run_Gk(model, units, k, z_init, response)
-        theta = _unwrapped(payload)
-
-        worst, worst_z = 0.0, None
-        for z, got in zip(response.as_float_list(), theta):
-            ref = -k * model.tau_delta(z_init, z)
-            err = phase_error(got, ref)
-            if err > worst:
-                worst, worst_z = err, z
-        span = fabs(theta[-1])
-        floor = np.finfo(float).eps * span
+    def test_stored_G_is_the_closed_form(self):
+        s = _closed_form_scores(1.0 / 3.0)
         print(
-            f"\n[radiation] k = {k:.3e}: span {span:.4e} rad over {len(response)} response "
-            f"samples; max phase error {worst:.4e} rad at z = {worst_z:.6g} "
-            f"(eps*theta floor {floor:.2e}; threshold {tol:g}); {payload['metadata']}"
+            f"\n[radiation] stored G against the closed form, per amplitude: pure WKB "
+            f"{s['pure'][0]:.2e} above the junction, {s['pure'][1]:.2e} below; seeded "
+            f"{s['seeded'][0]:.2e}, {s['seeded'][1]:.2e} (bar {CLOSED_FORM_TOL:g})"
         )
-        self.assertLessEqual(worst, tol)
-        # the mod-2pi remainders are in the negative-remainder convention
-        for m in payload["theta_mod_2pi_sample"]:
-            self.assertGreater(m, -TWO_PI)
-            self.assertLessEqual(m, 0.0)
-        return span, worst
+        for above, below in s.values():
+            self.assertGreater(above, 0.0)
+            self.assertGreater(below, 0.0)
+            self.assertLess(above, CLOSED_FORM_TOL)
+            self.assertLess(below, CLOSED_FORM_TOL)
 
-    def test_span_1e7_rad(self):
-        """The ODE gave 9.7e-3 rad here (review §2); the floor is ~2e-9."""
-        k, tol = RADIATION_CASES[0]
-        span, worst = self._run(k, tol)
-        self.assertGreater(span, 5.0e6)
 
-    def test_span_1e9_rad(self):
-        """The ODE gave 0.98 rad here (review §2)."""
-        k, tol = RADIATION_CASES[1]
-        span, worst = self._run(k, tol)
-        self.assertGreater(span, 5.0e8)
+class TestConstantW(_ClearsCache):
+    W = 2.0 / 9.0
 
-    def test_residual_is_exactly_zero_in_radiation(self):
-        """``C == 0`` in exact radiation, so the residual table contributes nothing and
-        ``theta`` is ``k Delta tau`` and nothing else; the metadata records ``rho_end == 0``.
-        """
-        k, _ = RADIATION_CASES[0]
-        z_e3 = _radiation_z_e3(k)
-        source_z = production_source_z_values(z_e3, PRODUCTION_Z_END)
-        model = radiation_model_with_tables(source_z)
-        response = production_response_grid(to_redshift_array(source_z))
-        payload = _run_Gk(model, Mpc_units(), k, float(source_z[0]), response)
-        self.assertEqual(payload["metadata"]["rho_end"], 0.0)
+    def test_stored_G_is_the_exact_solution(self):
+        s = _closed_form_scores(self.W)
+        print(
+            f"\n[constant w = 2/9] stored G against the exact G, per amplitude: pure WKB "
+            f"{max(s['pure']):.2e}, seeded {max(s['seeded']):.2e} (bar {CLOSED_FORM_TOL:g})"
+        )
+        for pair in s.values():
+            self.assertLess(max(pair), CLOSED_FORM_TOL)
+
+    def test_the_consumers_phase_rate_is_the_exact_rate(self):
+        """Q5 in miniature: the consumer's d theta/dz_source against the Bessel modulus's rate,
+        weighted by x_s^2, with no c_2/x^2 term."""
+        m = gs.const_w_model(self.W)
+        nodes = _nodes(m, 25.0, X_MAX)
+        z_R = nodes[-1]
+        sources = [z for z in nodes if gs.x_of(m, z) <= 600.0]
+        objs = [gs.run_G(m, z_s, [z_R])[0] for z_s in sources]
+        fns, _ = gs.g_functions(m, objs, z_R)
+        nu = 0.5 + (1.0 - 3.0 * self.W) / (1.0 + 3.0 * self.W)
+        mpmath.mp.dps = 40
+        worst, at = 0.0, None
+        srt = sorted(sources)
+        points = srt[3:-3] + [gs.log_mid(a, b) for a, b in zip(srt[3:-4], srt[4:-3])]
+        for z in points:
+            x = m.k * m.tau_exact(z)
+            J = mpmath.besselj(nu, x)
+            Y = mpmath.bessely(nu, x)
+            rate = float(2.0 / (mpmath.pi * x * (J * J + Y * Y))) * m.k / m.Hubble(z)
+            e = fabs(fabs(fns.phase.theta_deriv(z)) / rate - 1.0) * x * x
+            if e > worst:
+                worst, at = e, x
+        print(
+            f"\n[phase rate in z_source, w = 2/9] |theta_deriv/exact - 1| x_s^2 worst "
+            f"{worst:.2e} at x_s = {at:.4g} (bar {RATE_X2_TOL:g})"
+        )
+        self.assertLess(worst, RATE_X2_TOL)
+        xp.clear_exact_phase_cache()
 
 
 # --------------------------------------------------------------------------------------------
-# 2. the real background at production spans
+# the re-match, on the jump model and at null points
 # --------------------------------------------------------------------------------------------
 
 
-class TestRealBackground(unittest.TestCase):
-    """Prompt 06 §4 item 2: LambdaCDM at k = 1e5 and 3e8, QCD at 3e8, against prompt 01's
-    references at the JSON checkpoints."""
+class TestReMatchOnTheJumpModel(_ClearsCache):
+    """
+    ``JumpModel`` with G's wavenumber: w, epsilon and H jump at two declared points, one below
+    G's junction (H by 2e-2) and one in K's band (QCD's own dH/H). G is re-matched at each.
+    """
 
     @classmethod
     def setUpClass(cls):
-        _Shared.build()
-        cls.s = _Shared
+        cls.case = pure_case(gs.jump_model(), x_source=30.0, x_max=400.0)
 
-    def _score(self, model, model_key: str, k_key: str, tol: float):
-        block = self.s.references["models"][model_key]
-        k = float(k_key)
-        z_anchor = float(block["rho_anchor_z"][k_key])
-        reference = self.s.reference_theta(model_key, k_key)
-        samples = to_redshift_array([z for z, _ in reference])
-
-        payload = _run_Gk(model, model.cosmology.units, k, z_anchor, samples)
-        theta = dict(zip(samples.as_float_list(), _unwrapped(payload)))
-
-        worst, worst_z, span = 0.0, None, 0.0
-        for z, theta_ref in reference:
-            err = phase_error(theta[z], theta_ref)
-            span = max(span, fabs(theta_ref))
-            if err > worst:
-                worst, worst_z = err, z
-        floor = np.finfo(float).eps * span
-        print(
-            f"\n[{model_key}] k = {k:.3e}: {len(reference)} checkpoints from the anchor "
-            f"z = {z_anchor:.6g} to z = {min(theta):.3g}, span {span:.4e} rad; max phase "
-            f"error {worst:.4e} rad at z = {worst_z:.6g} (eps*k*tau floor {floor:.2e}; "
-            f"threshold {tol:g}); {payload['metadata']}"
-        )
-        self.assertTrue(payload["metadata"]["offgrid_init"])
-        self.assertLessEqual(worst, tol)
-        return worst, worst_z
-
-    def test_lambdacdm_k_1e5(self):
-        """Review §4: the ODE was 13.9 rad off at z = 0.1."""
-        self._score(
-            self.s.lambdacdm,
-            "LambdaCDMModel",
-            "1.000000e+05",
-            LAMBDACDM_TOL["1.000000e+05"],
-        )
-
-    def test_lambdacdm_k_3e8(self):
-        """Review §4: the ODE was 7366 rad off at z = 0.1. The reference and the reconstructed
-        ``div*2pi + mod`` each carry the eps*k*tau floor of ~5e-4 rad here (README §2 (d)).
-        """
-        self._score(
-            self.s.lambdacdm,
-            "LambdaCDMModel",
-            "3.000000e+08",
-            LAMBDACDM_TOL["3.000000e+08"],
-        )
-
-    def test_qcd_k_3e8(self):
-        """The LG truncation floor on QCD is ~1e-3 rad (README §2 (d)); the table's own error
-        is far below it, but the reference is the same LG integral so this scores the
-        quadrature, not the physics."""
-        _Shared.build_qcd()
-        self._score(self.s.qcd, "QCDModel", "3.000000e+08", QCD_TOL["3.000000e+08"])
-
-
-# --------------------------------------------------------------------------------------------
-# 3. off-grid anchor
-# --------------------------------------------------------------------------------------------
-
-
-class TestOffGridAnchor(unittest.TestCase):
-    """Prompt 06 §4 item 3: a numeric hand-over's z_init is a root, not a node."""
-
-    def test_anchor_37_percent_through_a_grid_interval(self):
-        k, tol = RADIATION_CASES[0]
-        z_e3 = _radiation_z_e3(k)
-        source_z = production_source_z_values(z_e3, PRODUCTION_Z_END)
-        model = radiation_model_with_tables(source_z)
-        units = Mpc_units()
-
-        z_hi, z_lo = float(source_z[0]), float(source_z[1])
-        width = log1p((z_hi - z_lo) / (1.0 + z_lo))
-        z_init = z_lo + (1.0 + z_lo) * expm1(OFF_GRID_FRACTION * width)
-        self.assertIsNone(model.functions.tau.table.node_index(z_init))
-
-        response = production_response_grid(to_redshift_array(source_z))
-        samples = to_redshift_array(
-            [z for z in response.as_float_list() if z <= z_init]
-        )
-
-        payload = _run_Gk(model, units, k, z_init, samples)
-        theta = _unwrapped(payload)
-
-        worst, worst_z = 0.0, None
-        for z, got in zip(samples.as_float_list(), theta):
-            err = phase_error(got, -k * model.tau_delta(z_init, z))
-            if err > worst:
-                worst, worst_z = err, z
-        print(
-            f"\n[off-grid anchor] k = {k:.3e}, z_init = {z_init:.10g} ({OFF_GRID_FRACTION:.0%} "
-            f"through [{z_lo:.6g}, {z_hi:.6g}] in u): max phase error {worst:.4e} rad at "
-            f"z = {worst_z:.6g}; {payload['metadata']}"
-        )
-        self.assertLessEqual(worst, tol)
-        self.assertTrue(payload["metadata"]["offgrid_init"])
-        # one leading-table partial per sample, none for the residual (z_init is its top node)
-        self.assertEqual(payload["metadata"]["lead_partials"], len(samples))
+    def test_a_piece_per_declared_point(self):
+        c = self.case
+        self.assertEqual(len(c.obj.pieces), 3)
         self.assertEqual(
-            payload["metadata"]["lead_evals"], TAU_GAUSS_ORDER * len(samples)
+            [p.z_anchor for p in c.obj.pieces[1:]],
+            [z for z in c.model.z_points if z < c.z_init],
         )
+        self.assertEqual(sorted({v.piece_index for v in c.obj.values}), [0, 1, 2])
 
-    def test_residual_node_range_is_the_grid_cut_at_the_wkb_region(self):
-        """Prompt 14 §2 item 1 replaces prompt 06's per-object ``residual_nodes(grid, z_sample,
-        z_init)`` by a range that depends only on ``(model, k, sector)``: the whole grid, cut at
-        the top where the Liouville-Green frequency stops keeping the fraction
-        ``RESIDUAL_WKB_REGION_MARGIN`` of its leading term. In exact radiation ``C = 0`` for the
-        Green's function, so ``omega^2 = (k/H)^2`` keeps all of it at every node and nothing is
-        cut; for the transfer function ``C_T = -2/s^2``, so
-        ``omega_T^2/omega_{T,0}^2 = 1 - 6 H0^2 s^2/k^2`` falls through one half at
-        ``s = k/(2 sqrt(3) H0)``, which the grid used here straddles."""
-        k = 1.0e7
-        grid = production_source_z_values(1.0e8, PRODUCTION_Z_END)
-        model = RadiationModel(RADIATION_H0)
-
-        nodes = residual_node_range(model, k, grid, "Gk")
-        self.assertEqual(nodes.tolist(), grid.tolist())
-
-        nodes = residual_node_range(model, k, grid, "Tk")
-        self.assertLess(nodes[0], grid[0])
-        self.assertEqual(nodes[-1], grid[-1])
-
-        def kept(z: float) -> float:
-            leading = Tk_omegaEff_sq_leading(model, k, z)
-            return Tk_omegaEff_sq(model, k, z) / leading
-
-        # the top is the highest node that keeps the margin, and every node below keeps it
-        j = int(np.argmax(grid == nodes[0]))
-        self.assertEqual(nodes.tolist(), grid[j:].tolist())
-        self.assertGreaterEqual(kept(float(grid[j])), RESIDUAL_WKB_REGION_MARGIN)
-        self.assertLess(kept(float(grid[j - 1])), RESIDUAL_WKB_REGION_MARGIN)
-        self.assertTrue(
-            all(kept(float(z)) >= RESIDUAL_WKB_REGION_MARGIN for z in nodes)
+    def test_G_and_Gprime_are_continuous_at_each_point(self):
+        c = self.case
+        m = c.model
+        phase = exact_phase_of(c)
+        worst_G, worst_Gp = 0.0, 0.0
+        for above, below in zip(c.obj.pieces[:-1], c.obj.pieces[1:]):
+            z_b = below.z_anchor
+            # the producer reads the piece above's state at u + sigma and the lower side's at
+            # u - sigma, both converted at the point
+            r_hi = phase.read_t(below.t_anchor + phase.standoff, "hi")
+            r_lo = phase.read_t(below.t_anchor - phase.standoff, "lo")
+            om_hi, _, dlnM_hi = GK._converted(m, r_hi, z_b)
+            om_lo, _, dlnM_lo = GK._converted(m, r_lo, z_b)
+            pa, pb = piece_builder(above), piece_builder(below)
+            _, th_a = reduce_exactly_mod_2pi(
+                pa.theta_exact(m.k, m.functions.tau, z_b, r_hi.R)
+            )
+            _, th_b = reduce_exactly_mod_2pi(
+                pb.theta_exact(m.k, m.functions.tau, z_b, r_lo.R)
+            )
+            A_a = pa.amplitude(m, z_b, om_hi, m.Hubble(r_hi.z))
+            A_b = pb.amplitude(m, z_b, om_lo, m.Hubble(r_lo.z))
+            G_a, G_b = A_a * sin(th_a), A_b * sin(th_b)
+            Gp_a = A_a * (dlnM_hi * sin(th_a) + om_hi * cos(th_a))
+            Gp_b = A_b * (dlnM_lo * sin(th_b) + om_lo * cos(th_b))
+            worst_G = max(worst_G, fabs(G_a - G_b) / A_a)
+            worst_Gp = max(worst_Gp, fabs(Gp_a - Gp_b) / (A_a * om_hi))
+        print(
+            f"\n[re-match, G] |G_above - G_below|/A {worst_G:.2e}, |G'_above - G'_below|/(A "
+            f"omega) {worst_Gp:.2e} (bar {CONTINUITY_TOL:g})"
         )
-        # and it sits at the analytic crossing s = k/(2 sqrt(3) H0)
-        self.assertLess(
-            fabs(nodes[0] + 1.0 - k / (2.0 * sqrt(3.0) * RADIATION_H0)) / nodes[0], 0.05
+        self.assertLess(worst_G, CONTINUITY_TOL)
+        self.assertLess(worst_Gp, CONTINUITY_TOL)
+
+    def test_stored_G_against_the_reference(self):
+        c = self.case
+        ref = gs.reference_G(c.model, c.model.k, c.z_init, 0.0, 1.0, c.zs)
+        worst = max(fabs(v.G_WKB - ref[v.z.z][0]) / v.amplitude for v in c.obj.values)
+        print(
+            f"\n[jump model, G] stored G against the tight reference, per amplitude "
+            f"{worst:.2e} (bar {JUMP_TOL:g})"
         )
+        self.assertLess(worst, JUMP_TOL)
+
+
+class TestNullPoints(_ClearsCache):
+    """A declared point where the background is continuous: the re-match gives back the piece
+    above's B and delta, carried to the point, to the rounding; and G is unchanged."""
+
+    W = 2.0 / 9.0
+
+    def test_B_and_delta_are_unchanged(self):
+        base = gs.const_w_model(self.W)
+        z_points = [base.z_of_x(60.0), base.z_of_x(300.0)]
+        plain = pure_case(gs.const_w_model(self.W))
+        xp.clear_exact_phase_cache()
+        c = pure_case(gs.const_w_model(self.W, z_points=z_points))
+        m = c.model
+        phase = exact_phase_of(c)
+        self.assertEqual(len(c.obj.pieces), 3)
+        worst_B, worst_d = 0.0, 0.0
+        for a, b in zip(c.obj.pieces[:-1], c.obj.pieces[1:]):
+            z_b = b.z_anchor
+            B_equiv = a.B * sqrt(a.H_anchor / m.Hubble(z_b))
+            R = phase.read_t(b.t_anchor - phase.standoff, "lo").R
+            _, theta_above = reduce_exactly_mod_2pi(
+                piece_builder(a).theta_exact(m.k, m.functions.tau, z_b, R)
+            )
+            worst_B = max(worst_B, fabs(b.B / B_equiv - 1.0))
+            worst_d = max(worst_d, _cyclic(b.delta, theta_above))
+        worst_G = max(
+            fabs(v.G_WKB - w.G_WKB) / w.amplitude
+            for v, w in zip(c.obj.values, plain.obj.values)
+        )
+        print(
+            f"\n[null points, G] |B_j/B_equiv - 1| {worst_B:.2e}, |wrap(delta_j - "
+            f"Theta_above)| {worst_d:.2e} rad (bar {NULL_POINT_TOL:g}); G against the same "
+            f"model with no point declared {worst_G:.2e} (bar {NULL_POINT_G_TOL:g})"
+        )
+        self.assertLess(worst_B, NULL_POINT_TOL)
+        self.assertLess(worst_d, NULL_POINT_TOL)
+        self.assertLess(worst_G, NULL_POINT_G_TOL)
 
 
 # --------------------------------------------------------------------------------------------
-# 4. the (B, delta) store algebra
+# phi is formed exactly
 # --------------------------------------------------------------------------------------------
 
 
-class TestStoreAlgebra(unittest.TestCase):
-    """Prompt 06 §4 item 4."""
+class TestPhiIsExact(_ClearsCache):
+    """
+    ``Theta`` rebuilt from the stored ``phi`` and the exact leading term,
+    ``-k tau.delta(z_init, z) + phi``, reduced exactly, is the stored ``Theta_j`` to three
+    roundings: ``phi = c_j + delta_j - R_a + R`` is formed from small terms, never as the float
+    difference of two numbers of size ``k tau`` ([02-consumer-phi-below-the-storage-granularity]).
+    """
+
+    def _worst(self, case):
+        m = case.model
+        worst = 0.0
+        for v in case.obj.values:
+            theta = exact_leading_phase(
+                m.k,
+                m.functions.tau,
+                case.z_init,
+                v.z.z,
+                sign=-1,
+                small_terms=(v.theta_residual,),
+            )
+            _, rebuilt = reduce_exactly_mod_2pi(theta)
+            worst = max(worst, _cyclic(rebuilt, v.theta_mod_2pi) / ULP_TWO_PI)
+        return worst
+
+    def test_on_one_piece_and_on_three(self):
+        one = self._worst(seeded_case(gs.const_w_model(2.0 / 9.0)))
+        three = self._worst(pure_case(gs.jump_model(), x_source=30.0, x_max=400.0))
+        print(
+            f"\n[phi exact, G] Theta from phi and the exact leading term against the stored "
+            f"Theta_j: one piece {one:.2f}, three pieces {three:.2f} ulp(2pi) (bar "
+            f"{PHI_EXACT_ULPS:g})"
+        )
+        self.assertLessEqual(one, PHI_EXACT_ULPS)
+        self.assertLessEqual(three, PHI_EXACT_ULPS)
+
+
+# --------------------------------------------------------------------------------------------
+# the consumer in z_source (Q4: unsplit)
+# --------------------------------------------------------------------------------------------
+
+
+class TestTheConsumerInZSource(_ClearsCache):
+    """
+    ``GkSourcePolicyData``'s functions built across pure-WKB sources at one response redshift on
+    the jump model, by production's own assembly (its rectifier included): one spline of ln A and
+    one phase across the whole WKB region, as Q4 decided. Scored at the log-midpoints between
+    sources against the tight reference for a source there; the unwrap of phi_G, checked against
+    the rectifier where both values lie on piece 0, is silent.
+    """
 
     @classmethod
     def setUpClass(cls):
-        _Shared.build()
-        cls.s = _Shared
+        m = gs.jump_model()
+        nodes = _nodes(m, 25.0, 700.0)
+        z_R = nodes[-1]
+        sources = [z for z in nodes if gs.x_of(m, z) <= 450.0]
+        objs = [gs.run_G(m, z_s, [z_R])[0] for z_s in sources]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            fns, source = gs.g_functions(m, objs, z_R)
+        cls.m, cls.z_R, cls.sources, cls.fns, cls.source = m, z_R, sources, fns, source
+        cls.warnings = buf.getvalue()
 
-    def test_initial_data_reproduced_and_sin_coeff_positive(self):
-        model = self.s.lambdacdm
-        block = self.s.references["models"]["LambdaCDMModel"]
-        k = 1.0e5
-        z_init = float(block["rho_anchor_z"]["1.000000e+05"])
+    def test_the_break_points_are_the_declared_points_in_the_wkb_region(self):
+        self.assertEqual(
+            self.fns.break_points, tuple(sorted(log1p(z) for z in self.m.z_points))
+        )
 
-        omega_sq_init = Gk_omegaEff_sq(model, k, z_init)
-        d_ln_omega_init = Gk_d_ln_omegaEff_dz(model, k, z_init)
-        eps_init = model.functions.epsilon(z_init)
-        omega_init = sqrt(omega_sq_init)
-        one_plus_z = 1.0 + z_init
+    def test_the_unwrap_is_silent(self):
+        self.assertNotIn("WARNING", self.warnings)
+        pieces = sorted({v.WKB.piece_index for v in self.source.values})
+        self.assertEqual(pieces, [0, 1, 2])
 
-        rng = np.random.default_rng(20260911)
-        cases = []
-        for _ in range(STORE_ALGEBRA_SAMPLES):
-            scale = 10.0 ** rng.uniform(-6.0, 6.0)
-            cases.append((scale * rng.normal(), scale * omega_init * rng.normal()))
-        # the special cases the removed sign fix was written for
-        cases += [
-            (0.0, 1.0),
-            (0.0, -1.0),
-            (-1.0, 0.0),
-            (-1.0, 0.5),
-            (-2.5, -0.5),
-            (1.0, 0.0),
+    def test_against_the_reference_between_sources(self):
+        m, z_R = self.m, self.z_R
+        srt = sorted(self.sources)
+        intervals = list(zip(srt[:-1], srt[1:]))
+        # the intervals in z_source that hold a declared point
+        holding = [
+            i
+            for i, (a, b) in enumerate(intervals)
+            if any(a < u < b for u in m.z_points)
         ]
+        smooth, ripple = 0.0, 0.0
+        for i, (a, b) in enumerate(intervals):
+            near = min(abs(i - j) for j in holding)
+            # every interval within CONSUMER_FAR_INTERVALS of a point, every fourth beyond (a
+            # reference is one tight solve per source: this keeps the module inside its budget)
+            if near > CONSUMER_FAR_INTERVALS and i % 4 != 0:
+                continue
+            z = gs.log_mid(a, b)
+            G = gs.reference_G(m, m.k, z, 0.0, 1.0, [z_R])[z_R][0]
+            e = fabs(self.fns.WKB_Gk(z) - G) / self.fns.sin_amplitude(z)
+            # smooth: no declared point between z_R and the source (its object is one piece),
+            # and far enough from every point in z_source that the unsplit splines' response
+            # to the re-matched sources' ripple, which decays by 2 - sqrt(3) per interval, has
+            # fallen below the splines' own h^4 error
+            far = near >= CONSUMER_FAR_INTERVALS
+            if far and not any(z_R < u < z for u in m.z_points):
+                smooth = max(smooth, e)
+            else:
+                ripple = max(ripple, e)
+        print(
+            f"\n[consumer in z_source, jump model] per amplitude at the log-midpoints: one-piece "
+            f"sources {CONSUMER_FAR_INTERVALS} or more intervals from a point {smooth:.2e} (bar "
+            f"{CONSUMER_SMOOTH_TOL:g}); re-matched sources and their neighbours {ripple:.2e} "
+            f"(bar {CONSUMER_RIPPLE_TOL:g}, the aliased 2 Theta ripple of a jump ten times QCD's)"
+        )
+        self.assertLess(smooth, CONSUMER_SMOOTH_TOL)
+        self.assertLess(ripple, CONSUMER_RIPPLE_TOL)
 
-        worst_G, worst_Gprime = 0.0, 0.0
-        for G_init, Gprime_init in cases:
-            B, delta, raw_cos, raw_sin = store_algebra(
-                omega_sq_init, d_ln_omega_init, eps_init, z_init, G_init, Gprime_init
+
+# --------------------------------------------------------------------------------------------
+# the logarithm's spline (Q12 in miniature)
+# --------------------------------------------------------------------------------------------
+
+
+class TestTheLogarithmsSpline(_ClearsCache):
+    """
+    Each amplitude is near ``e^{pu}``: its own cubic spline is wrong by ``h^4 p^4/384`` relative at
+    mid-interval and its logarithm's is not
+    ([22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]). On ConstWModel at w = 2/9,
+    G's amplitude from ``GkSourcePolicyData`` in z_source and T's M from ``TkSourceFunctions`` in z,
+    at the samples' log-midpoints, against the producer's exact amplitude there; the amplitude's
+    own spline, scored the same way, fails the bar.
+    """
+
+    W = 2.0 / 9.0
+
+    def test_G_amplitude(self):
+        m = gs.const_w_model(self.W)
+        nodes = _nodes(m, 25.0, X_MAX)
+        z_R = nodes[-1]
+        sources = sorted(z for z in nodes if gs.x_of(m, z) <= 600.0)
+        objs = [gs.run_G(m, z_s, [z_R])[0] for z_s in sources]
+        fns, _ = gs.g_functions(m, objs, z_R)
+        amp = [o.values[0].amplitude for o in sorted(objs, key=lambda o: o.z_source.z)]
+        own = make_interp_spline([log1p(z) for z in sources], amp)
+        worst_log, worst_own = 0.0, 0.0
+        for a, b in list(zip(sources[:-1], sources[1:]))[2:-2]:
+            z = gs.log_mid(a, b)
+            exact = gs.run_G(m, z, [z_R])[0].values[0].amplitude
+            worst_log = max(worst_log, fabs(fns.sin_amplitude(z) / exact - 1.0))
+            worst_own = max(worst_own, fabs(float(own(log1p(z))) / exact - 1.0))
+        print(
+            f"\n[log spline, G amplitude in z_source] ln A spline {worst_log:.2e}, A's own "
+            f"spline {worst_own:.2e} (bar {LOG_SPLINE_TOL:g})"
+        )
+        self.assertLess(worst_log, LOG_SPLINE_TOL)
+        self.assertGreater(worst_own, LOG_SPLINE_TOL)
+        xp.clear_exact_phase_cache()
+
+    def test_T_amplitude(self):
+        m = ts.const_w_model(self.W)
+        z_init = m.z_of_x(15.0)
+        tau = m.tau_exact
+        T0 = compute_analytic_T(m.k, self.W, tau(z_init))
+        Tp0 = compute_analytic_Tprime(m.k, self.W, tau(z_init), m.Hubble(z_init))
+        zs = ts.samples_below(m, z_init, X_MAX)
+        obj, kx = ts.run_T(m, z_init, T0, Tp0, zs)
+
+        class _Num:
+            def __init__(self, z, T, Tp):
+                self.z, self.T, self.Tprime = z, T, Tp
+
+        by_z = {z.z: z for z in obj.z_sample}
+        above = [
+            float(z) for z in m.z_nodes if z > z_init and ts.x_of(m, float(z)) > 2.0
+        ]
+        values = []
+        for i, z in enumerate(above + zs[:6]):
+            zz = by_z.get(z) or redshift(store_id=100000 + i, z=z)
+            values.append(
+                _Num(
+                    zz,
+                    compute_analytic_T(m.k, self.W, tau(z)),
+                    compute_analytic_Tprime(m.k, self.W, tau(z), m.Hubble(z)),
+                )
             )
-            # sin_coeff = B, and it is positive
+        numeric = FakeTkNumeric(values, kx.z_exit, kx.z_exit - z_init)
+        fns = TkSourceFunctions(m, FakeWavenumber(m.k, kx.z_exit), numeric, obj)
+        phase, _ = xp.cached_exact_phase(m, kx, "Tk", m.z_sample)
+        p0 = obj.pieces[0]
+        pb = TK._PieceBuilder(
+            p0.index,
+            p0.t_anchor,
+            p0.z_anchor,
+            p0.t_top,
+            p0.z_top,
+            p0.B,
+            p0.delta,
+            p0.c,
+            p0.R_anchor,
+            p0.H_anchor,
+        )
+        M_of = {v.z.z: v.M for v in obj.values}
+        wkb = sorted(z for z in zs if z <= fns.crossover_z)
+        own = make_interp_spline([log1p(z) for z in wkb], [M_of[z] for z in wkb])
+        worst_log, worst_own = 0.0, 0.0
+        for a, b in list(zip(wkb[:-1], wkb[1:]))[2:-2]:
+            z = ts.log_mid(a, b)
+            r = phase.read(z)
+            exact = pb.amplitude(m, z, r.omega, m.Hubble(z))
+            worst_log = max(worst_log, fabs(fns.M(z) / exact - 1.0))
+            worst_own = max(worst_own, fabs(float(own(log1p(z))) / exact - 1.0))
+        print(
+            f"\n[log spline, T's M in z] ln M spline {worst_log:.2e}, M's own spline "
+            f"{worst_own:.2e} (bar {LOG_SPLINE_TOL:g})"
+        )
+        self.assertLess(worst_log, LOG_SPLINE_TOL)
+        self.assertGreater(worst_own, LOG_SPLINE_TOL)
+        xp.clear_exact_phase_cache()
+
+
+# --------------------------------------------------------------------------------------------
+# the matching formula and what store() records
+# --------------------------------------------------------------------------------------------
+
+
+class TestStoreAlgebra(_ClearsCache):
+    """
+    Piece 0's ``(B, delta)`` is production's matching formula with the exact omega:
+    ``delta = atan2(raw_cos, raw_sin)`` makes ``sgn(B sin delta) = sgn(G_init)``, so ``B > 0``
+    reproduces the initial data (review §8.1), including ``G_init = 0`` (pure WKB) and
+    ``G_init < 0``. ``store()`` records piece 0's B as ``sin_coeff`` and ``cos_coeff = 0``.
+    """
+
+    W = 2.0 / 9.0
+
+    @classmethod
+    def setUpClass(cls):
+        cls.case = seeded_case(gs.const_w_model(cls.W))
+
+    def test_the_initial_data_are_reproduced(self):
+        c = self.case
+        m = c.model
+        r = exact_phase_of(c).read(c.z_init)
+        rng = np.random.default_rng(20261216)
+        cases = [(c.G0, c.Gp0), (-c.G0, -c.Gp0), (0.0, 1.0), (c.G0, 0.0)] + [
+            (c.G0 * float(rng.uniform(-10, 10)), c.Gp0 * float(rng.uniform(-10, 10)))
+            for _ in range(40)
+        ]
+        s = 1.0 + c.z_init
+        dlnM = -m.functions.epsilon(c.z_init) / (2.0 * s) - 0.5 * r.dln_omega_dz
+        worst = 0.0
+        for G, Gp in cases:
+            B, delta = GK._match(m, c.z_init, r.omega, r.dln_omega_dz, G, Gp)
             self.assertGreater(B, 0.0)
-            # the removed factor sgn(sin delta) sgn(G_init) was +1 in every case
-            self.assertEqual(removed_sign_fix(delta, G_init), +1)
+            A = B / sqrt(r.omega)
+            G_back = A * sin(delta)
+            Gp_back = A * (dlnM * sin(delta) + r.omega * cos(delta))
+            worst = max(worst, fabs(G_back - G) / A, fabs(Gp_back - Gp) / (A * r.omega))
+        print(f"\n[store algebra, G] (G, G') reproduced at z_init to {worst:.2e}")
+        self.assertLess(worst, 1.0e-14)
 
-            # the LG solution norm(z) B sin(theta + delta) with norm = sqrt(H_i/(H omega)),
-            # theta(z_init) = 0 and dtheta/dz = omega, matched at z_init:
-            #   G(z_i)  = B sin(delta)/sqrt(omega_i)
-            #   G'(z_i) = -(G_i/2)(d ln omega + eps/(1+z)) + sqrt(omega_i) B cos(delta)
-            amplitude = B / sqrt(omega_init)
-            G_recon = B * sin(delta) / sqrt(omega_init)
-            Gprime_recon = -(G_recon / 2.0) * (
-                d_ln_omega_init + eps_init / one_plus_z
-            ) + sqrt(omega_init) * B * cos(delta)
-            worst_G = max(worst_G, fabs(G_recon - G_init) / amplitude)
-            worst_Gprime = max(
-                worst_Gprime,
-                fabs(Gprime_recon - Gprime_init) / (amplitude * omega_init),
-            )
-
-        print(
-            f"\n[store algebra] {len(cases)} (G, G') pairs at k = {k:.1e}, z_init = {z_init:.6g}: "
-            f"G reproduced to {worst_G:.3e}, G' to {worst_Gprime:.3e} of the LG amplitude; "
-            f"sin_coeff = B > 0 and the removed sign factor was +1 in every case"
-        )
-        self.assertLessEqual(worst_G, STORE_ALGEBRA_REL_TOL)
-        self.assertLessEqual(worst_Gprime, STORE_ALGEBRA_REL_TOL)
+    def test_store_records_sin_coeff_and_the_pieces(self):
+        c = self.case
+        p0 = c.obj.pieces[0]
+        self.assertEqual(c.obj.cos_coeff, 0.0)
+        self.assertEqual(c.obj.sin_coeff, p0.B)
+        self.assertGreater(c.obj.sin_coeff, 0.0)
+        for v in c.obj.values:
+            self.assertEqual(v.sin_coeff, p0.B)
+            self.assertEqual(v.cos_coeff, 0.0)
+            self.assertEqual(v.piece_index, 0)
+            self.assertGreater(v.amplitude, 0.0)
+            self.assertEqual(v.G_WKB, v.amplitude * sin(v.theta_mod_2pi))
 
 
-# --------------------------------------------------------------------------------------------
-# 5. cross-object cycle consistency (review §8.3's t6 sweep, without the rebase)
-# --------------------------------------------------------------------------------------------
-
-
-def _sweep(k: float, x_r: float, stop: str):
-    """
-    Review §8.3's simulation in exact radiation (``H0 = 1``, ``s = 1+z``), for one ``k`` and one
-    response point: for every source ``s_s`` in the numeric-initialised band
-    ``[sqrt(s_e3 s_e4), s_e3]`` at 100 per decade, the stop point is the first extremum of
-    ``G(s; s_s) ~ sin(theta(s_s, s))`` past the 4-e-fold point -- a *maximum* for
-    ``stop="maximum"`` (the production geometry: README §2 (h), ``G_stop/env = +1.000000`` in
-    every run), alternating maxima and minima for ``stop="extremum"`` (the review's
-    ``t6_sweep``). The object is built from the exact initial data at the stop, the store
-    algebra and ``apply_phase_offset`` are applied, and the record for the response point is
-    returned along with the exact phase ``theta(s_s, s_r)`` and the stop index.
-
-    Phases are formed with the exact radiation primitive rather than ``WKB_phase_function`` (the
-    table is exact in radiation and its accuracy is items 1 and 3); this isolates the
-    cycle-bookkeeping question.
-    """
-    e3, e4 = exp(3.0), exp(4.0)
-    s_e3, s_e4 = k / e3, k / e4
-    s_lim = sqrt(s_e3 * s_e4)
-    sources = np.geomspace(
-        s_lim, s_e3, int(np.log10(s_e3 / s_lim) * SWEEP_SAMPLES_PER_DECADE) + 1
-    )
-    full = np.geomspace(1.0, s_e3, int(np.log10(s_e3) * SWEEP_SAMPLES_PER_DECADE) + 1)
-    response = full[::-1][::SWEEP_RESPONSE_SPARSENESS][::-1]
-    s_r = response[np.argmin(np.abs(response - k / x_r))]
-
-    def theta(s_a: float, s_b: float) -> float:
-        # k(1/s_a - 1/s_b), factored: negative for s_b < s_a
-        return -k * (s_a - s_b) / (s_a * s_b)
-
-    records = []
-    for s_s in sources:
-        x_s = k / s_s
-        p4 = x_s - e4  # theta(s_s, s_e4): the phase accumulated to the 4-e-fold point
-        if stop == "maximum":
-            # theta_i = -(3pi/2 + 2 pi n): maxima of sin(theta) on the negative axis
-            n = max(0, ceil((-p4 - 1.5 * pi) / TWO_PI))
-            theta_i = -(1.5 * pi + TWO_PI * n)
-        else:
-            # theta_i = -(pi/2 + pi n): every extremum
-            n = max(0, ceil((-p4 - 0.5 * pi) / pi))
-            theta_i = -(0.5 * pi + pi * n)
-        s_i = 1.0 / (1.0 / s_s - theta_i / k)
-
-        # exact initial data at the stop: G ~ (s_s^2/k) sin(theta), dG/dz = cos(theta) s_s^2/s_i^2
-        G_i = (s_s * s_s / k) * sin(theta_i)
-        Gprime_i = cos(theta_i) * s_s * s_s / (s_i * s_i)
-        omega_sq_i = (k / (s_i * s_i)) ** 2
-        # in exact radiation d ln omega/dz = -2/s and eps/(1+z) = 2/s
-        B, delta, _, _ = store_algebra(
-            omega_sq_i, -2.0 / s_i, 2.0, s_i - 1.0, G_i, Gprime_i
-        )
-        assert B > 0.0
-
-        rs = response[response <= min(s_e3, s_i)][
-            ::-1
-        ]  # descending, as a redshift_array is
-        div, mod = map(list, zip(*[WKB_mod_2pi(theta(s_i, s)) for s in rs]))
-        div2, mod2 = apply_phase_offset(div, mod, delta)
-
-        j = int(np.argmin(np.abs(rs - s_r)))
-        records.append(
-            {
-                "s_s": float(s_s),
-                "z_s": float(s_s - 1.0),
-                "n": int(n),
-                "delta": float(delta),
-                "stored": div2[j] * TWO_PI + mod2[j],
-                "exact": theta(s_s, s_r),
-                # the invariant of apply_phase_offset: no cross-sample rebase
-                # (formed from the small per-sample shift, not from the ~1e8 rad totals,
-                # whose ulp is 1e-8)
-                "offset_defect": max(
-                    fabs((d2 - d) * TWO_PI + m2 - (m + delta))
-                    for d, m, d2, m2 in zip(div, mod, div2, mod2)
-                ),
-                # what shift_theta_sample would have subtracted from every div of this object
-                "rebase_base": wrap_theta(mod[0] + delta)[0],
-                "would_rebase": shift_theta_sample(div, mod, delta)[0][j] != div2[j],
-            }
-        )
-    return records
-
-
-class TestCrossObjectConsistency(unittest.TestCase):
-    """Prompt 06 §4 item 5."""
-
-    def _analyse(self, stop: str, assert_count: bool):
-        totals = {"objects": 0, "jumps": 0, "transitions": 0, "would_rebase": 0}
-        worst_integer_defect = 0.0
-        worst_offset_defect = 0.0
-        example = None
-        for k in SWEEP_K_VALUES:
-            for x_r in SWEEP_X_R_VALUES:
-                recs = _sweep(float(k), x_r, stop)
-                D = np.array([r["stored"] - r["exact"] for r in recs])
-                cycles = D / TWO_PI
-                worst_integer_defect = max(
-                    worst_integer_defect,
-                    float(np.max(np.abs(cycles - np.round(cycles)))),
-                )
-                worst_offset_defect = max(
-                    worst_offset_defect, max(r["offset_defect"] for r in recs)
-                )
-                rounded = np.round(cycles).astype(int)
-                jumps = np.diff(rounded)
-                # every jump between neighbours is exactly one cycle
-                self.assertTrue(np.all(np.abs(jumps) <= 1), msg=f"k={k}, x_r={x_r}")
-                n = np.array([r["n"] for r in recs])
-                transitions = np.diff(n) != 0
-                totals["objects"] += len(recs)
-                totals["jumps"] += int(np.sum(jumps != 0))
-                totals["transitions"] += int(np.sum(transitions))
-                totals["would_rebase"] += sum(1 for r in recs if r["would_rebase"])
-                if assert_count:
-                    # the stored cycle count changes exactly where the stop point moves to
-                    # the next extremum (RECONCILIATION.md §2 item 6), and nowhere else
-                    self.assertTrue(
-                        np.array_equal(jumps != 0, transitions), msg=f"k={k}, x_r={x_r}"
-                    )
-                if (
-                    example is None
-                    and fabs(k - 1.0e7) / 1.0e7 < 1.0e-9
-                    and x_r == 1.0e3
-                ):
-                    example = (
-                        float(k),
-                        x_r,
-                        [
-                            (recs[i]["z_s"], recs[i + 1]["z_s"], int(jumps[i]))
-                            for i in range(len(jumps))
-                            if jumps[i] != 0
-                        ],
-                        len(recs),
-                    )
-        print(
-            f"\n[sweep, stop at {stop}] {totals['objects']} objects over {len(SWEEP_K_VALUES)} k "
-            f"x {len(SWEEP_X_R_VALUES)} response points: stored - exact is an integer number "
-            f"of cycles to {worst_integer_defect * TWO_PI:.2e} rad; apply_phase_offset "
-            f"defect {worst_offset_defect:.2e} rad; {totals['jumps']} one-cycle jumps between "
-            f"neighbours against {totals['transitions']} stop-point transitions; "
-            f"shift_theta_sample would have rebased {totals['would_rebase']} of them"
-        )
-        if example is not None:
-            k, x_r, wraps, count = example
-            print(
-                f"[sweep, stop at {stop}] k = {k:.3e}, x_r = {x_r:.0e}: {count} objects, "
-                f"{len(wraps)} cycle jumps, between neighbouring z_s = "
-                + ", ".join(f"({a:.6g} -> {b:.6g}: {j:+d})" for a, b, j in wraps)
-            )
-        self.assertLessEqual(worst_integer_defect * TWO_PI, SWEEP_CYCLE_TOL)
-        self.assertLessEqual(worst_offset_defect, SWEEP_CYCLE_TOL)
-        return totals
-
-    def test_production_geometry_stop_at_maxima(self):
-        """The stop is a maximum of G (README §2 (h)); delta = +pi/2 for every object, and
-        the stored cycle count steps by one exactly where the stop moves to the next
-        maximum -- the delta-wrap mechanism of RECONCILIATION.md §2 item 6 that the GkSource
-        rectifier repairs and prompt 09 must build phi from the rectified div."""
-        totals = self._analyse("maximum", assert_count=True)
-        self.assertGreater(totals["jumps"], 0)
-        self.assertEqual(totals["jumps"], totals["transitions"])
-
-    def test_review_geometry_alternating_extrema(self):
-        """The review's t6 geometry (alternating maxima and minima, delta = +-pi/2). The cycle
-        count steps at every second transition -- where delta goes from -pi/2 to +pi/2 -- so
-        the jumps are a strict subset of the transitions; reported, and the invariants
-        asserted."""
-        totals = self._analyse("extremum", assert_count=False)
-        self.assertGreater(totals["jumps"], 0)
-        self.assertLessEqual(totals["jumps"], totals["transitions"])
-
-
-# --------------------------------------------------------------------------------------------
-# 6. payload contract
-# --------------------------------------------------------------------------------------------
-
-
-class TestPayloadContract(unittest.TestCase):
-    """Prompt 06 §4 item 6."""
-
-    REQUIRED_KEYS = {
-        "stage_1_data",
-        "stage_2_data",
-        "theta_div_2pi_sample",
-        "theta_mod_2pi_sample",
-        "phase_solver_label",
-        "has_WKB_violation",
-        "WKB_violation_z",
-        "WKB_violation_efolds_subh",
-        # the order the residual table was built at, which the producer records as its own
-        # (prompts/tolerance-convergence, prompt 05b)
-        "rho_gauss_order",
-        "metadata",
-        # the exact phase and the residual's interval, from which the producer forms its exact
-        # remainder and its stored residual (prompts/levin-phase-floor prompt 06 §1.1)
-        "theta_exact_sample",
-        "rho_delta_sample",
-    }
-
+class TestPayloadAndAttributeContract(_ClearsCache):
     @classmethod
     def setUpClass(cls):
-        k = RADIATION_CASES[0][0]
-        cls.k = k
-        cls.source_z = production_source_z_values(_radiation_z_e3(k), PRODUCTION_Z_END)
-        cls.model = radiation_model_with_tables(cls.source_z)
-        cls.units = Mpc_units()
-        cls.response = production_response_grid(to_redshift_array(cls.source_z))
-        cls.z_init = float(cls.source_z[0])
+        cls.case = pure_case(gs.jump_model(), x_source=30.0, x_max=400.0)
 
-    def _assert_empty(self, data):
-        self.assertIsInstance(data, IntegrationData)
-        for field in data._fields:
-            self.assertIsNone(getattr(data, field), msg=field)
+    def test_the_settings_are_the_adapters(self):
+        self.assertEqual(self.case.obj.exact_phase_settings, xp.exact_phase_settings())
 
-    def test_keys_and_stage_data(self):
-        payload = _run_Gk(self.model, self.units, self.k, self.z_init, self.response)
-        self.assertEqual(set(payload.keys()), self.REQUIRED_KEYS)
-        self.assertEqual(payload["phase_solver_label"], PHASE_SOLVER_LABEL)
-        self.assertEqual(
-            PHASE_SOLVER_LABEL,
-            f"{PHASE_SOLVER_LABEL_BASE}-stepping{PHASE_SOLVER_STEPPING}",
-        )
-        self.assertEqual(PHASE_SOLVER_STEPPING, RHO_GAUSS_ORDER)
+    def test_stage_data_and_the_solver_label(self):
+        obj = self.case.obj
+        self.assertIsInstance(obj.stage_1_data, IntegrationData)
+        self.assertEqual(obj.stage_2_data.compute_steps, len(self.case.zs))
+        self.assertGreater(obj.stage_1_data.compute_steps, 0)
+        self.assertEqual(obj._solver.label, EXACT_PHASE_SOLVER_LABEL)
 
-        self._assert_empty(payload["stage_2_data"])
-        stage_1 = payload["stage_1_data"]
-        self.assertIsInstance(stage_1, IntegrationData)
-        self.assertGreater(stage_1.compute_time, 0.0)
-        self.assertEqual(stage_1.compute_steps, len(self.response))
-        self.assertEqual(
-            stage_1.RHS_evaluations,
-            payload["metadata"]["rho_evals"] + payload["metadata"]["lead_evals"],
+    def test_the_remainder_is_in_range_and_the_values_are_complete(self):
+        for v in self.case.obj.values:
+            self.assertGreater(v.theta_mod_2pi, -TWO_PI)
+            self.assertLessEqual(v.theta_mod_2pi, 0.0)
+            for name in ("amplitude", "omega", "theta_residual", "piece_index"):
+                self.assertIsNotNone(getattr(v, name), name)
+            self.assertGreater(v.omega, 0.0)
+            self.assertGreater(v.amplitude, 0.0)
+
+    def test_the_pieces_tile_the_samples(self):
+        pieces = self.case.obj.pieces
+        self.assertEqual([p.index for p in pieces], list(range(len(pieces))))
+        for above, below in zip(pieces[:-1], pieces[1:]):
+            self.assertEqual(above.t_bottom, below.t_top)
+            self.assertEqual(below.t_anchor, below.t_top)
+        self.assertEqual(pieces[0].c, 0.0)
+        for v in self.case.obj.values:
+            p = pieces[v.piece_index]
+            self.assertTrue(p.t_bottom <= log1p(v.z.z) <= p.t_top)
+
+
+# --------------------------------------------------------------------------------------------
+# refusals (Q8)
+# --------------------------------------------------------------------------------------------
+
+
+class TestRefusals(unittest.TestCase):
+    """Each of the adapter's refusals reaches the caller through ``store()`` -- for a seeded and
+    for a pure-WKB object -- with the note naming the store id, k and the sector, and nothing is
+    stored or cached (design §2, P3)."""
+
+    def setUp(self):
+        xp.clear_exact_phase_cache()
+        self.model = gs.const_w_model(2.0 / 9.0)
+
+    def tearDown(self):
+        xp.clear_exact_phase_cache()
+
+    def _objects(self):
+        m = self.model
+        z_s = m.z_of_x(X_PURE)
+        pure = gs.prepare_G(m, z_s, _below(m, z_s, 100.0), store_id=11)
+        z_src = m.z_of_x(X_SEEDED_SOURCE)
+        z_init = m.z_of_x(X_SEEDED_INIT)
+        G0, Gp0 = gs.exact_G(m, z_init, z_src)
+        seeded = gs.prepare_G(
+            m,
+            z_src,
+            _below(m, z_init, 100.0),
+            z_init=z_init,
+            G_init=G0,
+            Gprime_init=Gp0,
+            store_id=11,
         )
-        self.assertEqual(len(payload["theta_div_2pi_sample"]), len(self.response))
-        self.assertTrue(
-            all(isinstance(d, int) for d in payload["theta_div_2pi_sample"])
+        return (("pure WKB", pure), ("seeded", seeded))
+
+    def refuses(self, reason):
+        for label, (obj, kx) in self._objects():
+            with self.subTest(label):
+                xp.clear_exact_phase_cache()
+                with mock.patch.object(GK, "ray", gs.FakeRay):
+                    with self.assertRaises(KummerSolveError) as cm:
+                        obj.store()
+                e = cm.exception
+                self.assertEqual(e.reason, reason)
+                notes = " ".join(getattr(e, "__notes__", []))
+                self.assertIn(f"k = {kx.k.k_inv_Mpc:.8g}/Mpc", notes)
+                self.assertIn("sector Gk", notes)
+                self.assertIn("store id 11", notes)
+                self.assertEqual(xp.exact_phase_cache_size(), 0)
+                for name in ("values", "pieces", "exact_phase_settings"):
+                    with self.assertRaises(RuntimeError, msg=name):
+                        getattr(obj, name)
+
+    def test_max_depth(self):
+        with mock.patch.object(xp, "KC_TOL", 1.0e-30):
+            self.refuses(KummerSolveError.MAX_DEPTH)
+
+    def test_strict_test(self):
+        with mock.patch.object(kcol, "STRICT_COND", 1.0):
+            self.refuses(KummerSolveError.STRICT_TEST)
+
+    def test_step_cap(self):
+        with mock.patch.dict(kivp.integrate_kummer.__kwdefaults__, {"step_cap": 3}):
+            self.refuses(KummerSolveError.STEP_CAP)
+
+    def test_radau_failed(self):
+        kx = gs.Exit(self.model)
+        t_j = log1p(kx.z_exit_subh_e5)
+        t_bad = t_j + 0.25 * (log1p(kx.z_exit_subh_e2) - t_j)
+        original = xp.SectorProblem.q_rest
+
+        def q_rest(problem, t):
+            return float("nan") if t > t_bad else original(problem, t)
+
+        with mock.patch.object(xp.SectorProblem, "q_rest", q_rest):
+            self.refuses(KummerSolveError.RADAU_FAILED)
+
+
+# --------------------------------------------------------------------------------------------
+# the pieces follow the cosmology's declaration
+# --------------------------------------------------------------------------------------------
+
+
+class TestDeclarationDriven(_ClearsCache):
+    W = 2.0 / 9.0
+
+    def test_no_declaration_gives_one_piece(self):
+        base = gs.const_w_model(self.W)
+        c = pure_case(
+            gs.const_w_model(self.W, z_points=[base.z_of_x(60.0)], declare=False)
         )
-        self.assertFalse(payload["has_WKB_violation"])
-        self.assertIsNone(payload["WKB_violation_z"])
-        for key in (
-            "solver",
-            "sector",
-            "N_rho",
-            "N_lead",
-            "rho_nodes",
-            "rho_evals",
-            "rho_reused",
-            "lead_partials",
-            "lead_evals",
-            "offgrid_init",
-            "rho_end",
+        self.assertEqual(len(c.obj.pieces), 1)
+        self.assertTrue(all(v.piece_index == 0 for v in c.obj.values))
+
+    def test_changing_the_declaration_changes_the_pieces(self):
+        base = gs.const_w_model(self.W)
+        one = [base.z_of_x(60.0)]
+        two = [base.z_of_x(60.0), base.z_of_x(300.0)]
+        for z_points in (one, two):
+            xp.clear_exact_phase_cache()
+            c = pure_case(gs.const_w_model(self.W, z_points=z_points))
+            self.assertEqual(
+                [p.t_anchor for p in c.obj.pieces[1:]],
+                sorted((log1p(z) for z in z_points), reverse=True),
+            )
+        # a point above the anchor or below the lowest sample makes no piece
+        xp.clear_exact_phase_cache()
+        outside = [base.z_of_x(20.0), base.z_of_x(5000.0)]
+        c = pure_case(gs.const_w_model(self.W, z_points=outside))
+        self.assertEqual(len(c.obj.pieces), 1)
+
+
+# --------------------------------------------------------------------------------------------
+# rho is gone (Q11), and the producer's source
+# --------------------------------------------------------------------------------------------
+
+#: the retired modules, and names that only they defined
+RETIRED_MODULES = (
+    "ComputeTargets.phase_residual",
+    "Quadrature.integrators.WKB_phase_function",
+)
+RETIRED_NAMES = (
+    "cached_phase_residual",
+    "clear_phase_residual_cache",
+    "build_phase_residual",
+    "RHO_GAUSS_ORDER",
+    "RHO_ADAPTIVE_FALLBACK_REQUIRED",
+    "WKB_phase_function",
+    "rho_gauss_order",
+)
+
+
+def _retired_uses(tree, rel):
+    found = []
+    for node in ast.walk(tree):
+        hit = []
+        if isinstance(node, ast.Import):
+            hit = [a.name for a in node.names if a.name in RETIRED_MODULES]
+        elif isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            if mod in RETIRED_MODULES:
+                hit.append(mod)
+            hit += [
+                a.name
+                for a in node.names
+                if a.name in RETIRED_NAMES or f"{mod}.{a.name}" in RETIRED_MODULES
+            ]
+        elif isinstance(node, ast.Attribute) and node.attr in RETIRED_NAMES:
+            hit = [node.attr]
+        elif isinstance(node, ast.Name) and node.id in RETIRED_NAMES:
+            hit = [node.id]
+        elif (
+            isinstance(node, ast.Call)
+            and getattr(node.func, "attr", getattr(node.func, "id", None))
+            == "import_module"
+            and node.args
+            and isinstance(node.args[0], ast.Constant)
+            and node.args[0].value in RETIRED_MODULES
         ):
-            self.assertIn(key, payload["metadata"])
-        self.assertNotIn("initial_data_only", payload["metadata"])
-        # on-grid anchor and on-grid samples: no leading-table partials at all
-        self.assertFalse(payload["metadata"]["offgrid_init"])
-        self.assertEqual(payload["metadata"]["lead_partials"], 0)
-        self.assertEqual(payload["metadata"]["lead_evals"], 0)
-
-    def test_initial_data_only(self):
-        payload = _run_Gk(
-            self.model,
-            self.units,
-            self.k,
-            self.z_init,
-            to_redshift_array([self.z_init]),
-        )
-        self.assertTrue(payload["metadata"]["initial_data_only"])
-        self.assertEqual(payload["theta_div_2pi_sample"], [0])
-        self.assertEqual(payload["theta_mod_2pi_sample"], [0.0])
-        self._assert_empty(payload["stage_1_data"])
-        self._assert_empty(payload["stage_2_data"])
-        self.assertEqual(payload["phase_solver_label"], PHASE_SOLVER_LABEL)
-
-    def test_the_transfer_function_sector_is_refused(self):
-        """Handover prompt 22 retired the ``Tk`` sector and its ``friction=True`` case: ``T`` is
-        built on the exact phase (``ComputeTargets/TkWKBIntegration.py``). The test this replaces,
-        ``test_friction_and_the_transfer_function_sector``, scored that path's friction and
-        ``theta_T`` against the radiation closed forms; its subject is gone. The sector is now
-        refused before any work, and the keyword with it."""
-        with self.assertRaisesRegex(ValueError, "handover prompt 22"):
-            _phase(
-                _Proxy(self.model, self.units),
-                _KExit(self.k, self.units),
-                self.z_init,
-                self.response,
-                sector="Tk",
-                omega_sq=Tk_omegaEff_sq,
-                d_ln_omega_dz=Tk_d_ln_omegaEff_dz,
-            )
-        with self.assertRaises(TypeError):
-            _phase(
-                _Proxy(self.model, self.units),
-                _KExit(self.k, self.units),
-                self.z_init,
-                self.response,
-                sector="Gk",
-                omega_sq=Gk_omegaEff_sq,
-                d_ln_omega_dz=Gk_d_ln_omegaEff_dz,
-                friction=True,
-            )
-
-    def test_guards(self):
-        with self.assertRaises(ValueError):
-            _phase(
-                _Proxy(self.model, self.units),
-                _KExit(self.k, self.units),
-                self.z_init,
-                self.response,
-                sector="Qk",
-                omega_sq=Gk_omegaEff_sq,
-                d_ln_omega_dz=Gk_d_ln_omegaEff_dz,
-            )
-        # a model without the table accessor is refused with a message naming the regeneration
-        bare = RadiationModel(RADIATION_H0)
-        with self.assertRaises(RuntimeError):
-            _run_Gk(bare, self.units, self.k, self.z_init, self.response)
+            # importlib.import_module("ComputeTargets.phase_residual")
+            hit = [node.args[0].value]
+        if hit:
+            found.append(f"{rel}:{node.lineno} {hit}")
+    return found
 
 
-# --------------------------------------------------------------------------------------------
-# 7. cost
-# --------------------------------------------------------------------------------------------
+class TestRhoIsGone(unittest.TestCase):
+    """
+    Q11. No module outside ``docs/``, ``prompts/`` and ``var/`` imports the retired modules or uses
+    a name only they defined, as code (an import, an attribute, a name, or a module path handed to
+    ``importlib``; prose in docstrings and comments is not code); the two modules are gone; and
+    both sectors record the exact phase's solver label.
+    """
 
-
-class TestCost(unittest.TestCase):
-    """Prompt 06 §4 item 7 / README §6: <= 0.05 s per object at k = 3e8 on LambdaCDM over the
-    full production response grid (the ODE: 63.7 s, 2.5e6 RHS evaluations)."""
-
-    @classmethod
-    def setUpClass(cls):
-        _Shared.build()
-        cls.s = _Shared
-
-    def test_wall_time_per_object(self):
-        block = self.s.references["models"]["LambdaCDMModel"]
-        k_key = "3.000000e+08"
-        k = float(k_key)
-        z_anchor = float(block["rho_anchor_z"][k_key])
-        response = production_response_grid(self.s.grid)
-        samples = to_redshift_array(
-            [z for z in response.as_float_list() if z <= z_anchor]
-        )
-        model = self.s.lambdacdm
-
-        best, payload = None, None
-        for _ in range(COST_REPEATS):
-            start = time.perf_counter()
-            payload = _run_Gk(model, model.cosmology.units, k, z_anchor, samples)
-            elapsed = time.perf_counter() - start
-            best = elapsed if best is None else min(best, elapsed)
-
-        meta = payload["metadata"]
-        stage_1 = payload["stage_1_data"]
+    def test_no_module_imports_or_names_the_retired_path(self):
+        offenders = []
+        scanned = 0
+        for path in sorted(REPO_ROOT.rglob("*.py")):
+            rel = path.relative_to(REPO_ROOT)
+            if rel.parts[0] in ("docs", "prompts", "var", "venv"):
+                continue
+            scanned += 1
+            offenders += _retired_uses(ast.parse(path.read_text()), rel)
         print(
-            f"\n[cost] LambdaCDM k = {k:.1e}, {len(samples)} response samples from z = "
-            f"{z_anchor:.4g} to {samples.min.z:.3g}: best of {COST_REPEATS} {best:.4f} s "
-            f"(in-call {stage_1.compute_time:.4f} s); {stage_1.RHS_evaluations} integrand "
-            f"evaluations = {meta['rho_evals']} residual (order {meta['N_rho']}, "
-            f"{meta['rho_nodes']} nodes) + {meta['lead_evals']} leading-table partials; "
-            f"threshold {COST_WALL_TIME_LIMIT} s"
+            f"\n[Q11] {scanned} modules scanned, {len(offenders)} use the retired path"
         )
-        self.assertLessEqual(best, COST_WALL_TIME_LIMIT)
-        self.assertGreater(len(samples), 100)
+        self.assertGreater(scanned, 100)
+        self.assertEqual(offenders, [])
 
+    def test_the_scan_sees_a_use(self):
+        # the scan itself, on code that does use the retired path
+        tree = ast.parse(
+            "from ComputeTargets.phase_residual import cached_phase_residual\n"
+            "import Quadrature.integrators.WKB_phase_function\n"
+            "x = obj.rho_gauss_order\n"
+            "importlib.import_module('ComputeTargets.phase_residual')\n"
+        )
+        self.assertEqual(len(_retired_uses(tree, "probe")), 4)
 
-# --------------------------------------------------------------------------------------------
-# apply_phase_offset, the §5 greps and the main.py registration
-# --------------------------------------------------------------------------------------------
+    def test_the_modules_are_gone(self):
+        self.assertFalse((REPO_ROOT / "ComputeTargets/phase_residual.py").exists())
+        self.assertFalse(
+            (REPO_ROOT / "Quadrature/integrators/WKB_phase_function.py").exists()
+        )
 
+    def test_both_sectors_record_the_exact_phase_label(self):
+        self.assertEqual(
+            GK.GkWKBIntegration.PHASE_SOLVER_LABEL, EXACT_PHASE_SOLVER_LABEL
+        )
+        self.assertEqual(TK.TK_PHASE_SOLVER_LABEL, EXACT_PHASE_SOLVER_LABEL)
+        self.assertIn("EXACT_PHASE_SOLVER_LABEL", GK.Gk_WKB_payload.__code__.co_names)
 
-class TestApplyPhaseOffset(unittest.TestCase):
-    def test_per_sample_wrap_without_rebase(self):
-        div = [-3, -4, -5, 0]
-        mod = [-0.5, -6.0, -TWO_PI + 1.0e-12, 0.0]
-        for delta in (1.0, -1.0, 0.0, 7.0, -7.5, pi / 2):
-            new_div, new_mod = apply_phase_offset(div, mod, delta)
-            self.assertEqual(len(new_div), len(div))
-            for d, m, d2, m2 in zip(div, mod, new_div, new_mod):
-                self.assertIsInstance(d2, int)
-                self.assertGreater(m2, -TWO_PI)
-                self.assertLessEqual(m2, 0.0)
-                self.assertAlmostEqual(
-                    d2 * TWO_PI + m2, d * TWO_PI + m + delta, delta=1.0e-12
-                )
-        # and against the rebased helper it replaces: identical remainders, and divs that differ
-        # by the constant shift_theta_sample subtracts (its first sample's wrap shift)
-        delta = 1.0
-        new_div, new_mod = apply_phase_offset(div, mod, delta)
-        old_div, old_mod = shift_theta_sample(div, mod, delta)
-        self.assertEqual(list(old_mod), new_mod)
-        base = wrap_theta(mod[0] + delta)[0]
-        self.assertEqual([d - base for d in new_div], list(old_div))
-        self.assertNotEqual(base, 0)
-
-
-class TestSourceHygiene(unittest.TestCase):
-    """Prompt 06 §2 item 6 and §5: the ODE and the dead store logic are gone, and main.py
-    registers the new solver label."""
-
-    def _source(self, relative: str) -> str:
-        return (REPO_ROOT / relative).read_text()
-
-    def test_phase_function_has_no_ode(self):
-        source = self._source("Quadrature/integrators/WKB_phase_function.py")
-        for pattern in (
-            "solve_ivp",
-            "Q_INDEX",
-            "DEFAULT_PHASE_RUN_LENGTH",
-            "THETA_INDEX",
-            "FRICTION_INDEX",
-            "stage_1_evolution",
-            "stage_2_evolution",
-            "ThetaSupervisor",
-            "QSupervisor",
-            "WKB_product_mod_2pi",
-        ):
-            self.assertNotIn(pattern, source, msg=pattern)
-        self.assertFalse((REPO_ROOT / "Quadrature/supervisors/WKB.py").exists())
-
-    def test_gk_store_has_no_sign_fix_or_rebase(self):
-        source = self._source("ComputeTargets/GkWKBIntegration.py")
-        for pattern in ("sgn_sin_deltaTheta", "shift_theta_sample", "atol=self._atol"):
-            self.assertNotIn(pattern, source, msg=pattern)
-        self.assertIn("reduce_exactly_mod_2pi", source)
-
-    def test_tk_compute_uses_the_exact_phase(self):
-        """Rewritten by handover prompt 22: ``T``'s task reads the exact phase, not this
-        function (it used to assert ``sector="Tk"`` and ``friction=True`` here)."""
-        source = self._source("ComputeTargets/TkWKBIntegration.py")
-        self.assertIn("cached_exact_phase(", source)
-        self.assertNotIn("WKB_phase_function(", source)
-        self.assertNotIn("friction=True", source)
-        self.assertNotIn("friction=friction_RHS", source)
-        self.assertNotIn("atol=self._atol.tol", source)
-
-    def test_main_registers_the_solver_label(self):
-        source = self._source("main.py")
+    def test_main_registers_the_exact_phase_label(self):
+        """Carried over from the residual path's ``TestSourceHygiene``: ``main.py`` registers the
+        label G's objects record, now the exact phase's."""
+        source = (REPO_ROOT / "main.py").read_text()
         self.assertIn("GkWKBIntegration.PHASE_SOLVER_LABEL_BASE", source)
         self.assertIn("GkWKBIntegration.PHASE_SOLVER_STEPPING", source)
-        self.assertRegex(
-            source, re.compile(r"GkWKBIntegration\.PHASE_SOLVER_LABEL\s*:")
+        self.assertRegex(source, r"GkWKBIntegration\.PHASE_SOLVER_LABEL\s*:")
+        self.assertEqual(
+            GK.GkWKBIntegration.PHASE_SOLVER_LABEL_BASE,
+            EXACT_PHASE_SOLVER_LABEL.rsplit("-stepping", 1)[0],
         )
+
+    def test_the_transfer_functions_task_reads_the_exact_phase(self):
+        """Carried over from ``TestSourceHygiene`` (prompt 22's rewrite)."""
+        source = (REPO_ROOT / "ComputeTargets/TkWKBIntegration.py").read_text()
+        self.assertIn("cached_exact_phase(", source)
+        self.assertNotIn("WKB_phase_function", source)
+        self.assertNotIn("friction=True", source)
+
+    def test_the_producer_reads_the_exact_phase(self):
+        source = (REPO_ROOT / "ComputeTargets/GkWKBIntegration.py").read_text()
+        for pattern in (
+            "sgn_sin_deltaTheta",
+            "shift_theta_sample",
+            "apply_phase_offset",
+        ):
+            self.assertNotIn(pattern, source, msg=pattern)
+        self.assertIn("cached_exact_phase(", source)
+        self.assertIn("reduce_exactly_mod_2pi", source)
+        self.assertIn("exact_leading_phase", source)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 from collections import namedtuple
-from math import fabs, sqrt, cos, sin
+from math import fabs, sin
 from typing import Iterable, List, Optional, Tuple
 
 import pandas as pd
@@ -29,7 +29,8 @@ _WKBData = namedtuple(
         "raw_theta_div_2pi",
         "raw_theta",
         # the small part of the phase the producer stored, theta + k tau.delta(z_init, z_response)
-        # = deltaTheta - rho.delta (prompts/levin-phase-floor prompt 06): what
+        # (prompts/levin-phase-floor prompt 06; since handover prompt 23 c_j + delta_j - R_a + R
+        # on the source object's piece j): what
         # GkSourcePolicyData._build_phase forms phi from. None for a store written before it
         "theta_residual",
         "H_ratio",
@@ -40,6 +41,13 @@ _WKBData = namedtuple(
         "new_G_WKB",
         "abs_G_WKB_err",
         "rel_G_WKB_err",
+        # the exact phase's per-sample readings (handover prompt 23): the amplitude
+        # B_j sqrt(H_a/H) omega^-1/2 at z_response of the source's object, the exact omega there,
+        # and which piece of that object the response redshift is on. The consumer splines the
+        # amplitude's logarithm across sources (GkSourcePolicyData._create_functions)
+        "amplitude",
+        "omega",
+        "piece_index",
     ],
 )
 
@@ -388,10 +396,17 @@ def assemble_GkSource_values(
             ):
                 primary_WKB_largest_z = z_source
 
-            # check that we are able to build the WKB solution from the data available
-            if WKB.omega_WKB_sq is None or WKB.omega_WKB_sq < 0.0:
+            # check that we are able to build the WKB solution from the data available. The
+            # amplitude is positive by construction (GkWKBIntegration: B is a square root), and
+            # the consumer splines its logarithm, so one that is not is refused here, loudly
+            if WKB.amplitude is None or not WKB.amplitude > 0.0:
                 raise RuntimeError(
-                    f"assemble_GkSource_values: cannot process WKB phase because omega_WKB_sq is negative or missing at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id})"
+                    f"assemble_GkSource_values: cannot process WKB phase because the amplitude is not positive or missing (amplitude={WKB.amplitude!r}) at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id})"
+                )
+
+            if WKB.omega is None or not WKB.omega > 0.0:
+                raise RuntimeError(
+                    f"assemble_GkSource_values: cannot process WKB phase because the exact omega is not positive or missing (omega={WKB.omega!r}) at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id})"
                 )
 
             if WKB.H_ratio is None or WKB.H_ratio < 0.0:
@@ -405,13 +420,10 @@ def assemble_GkSource_values(
                 )
 
             # defensively, test whether this has significantly changed the result
-            # it should not, but this way we should catch any inadvertent errors
-            omega_WKB = sqrt(WKB.omega_WKB_sq)
-            norm_factor = sqrt(WKB.H_ratio / omega_WKB)
-
-            new_G_WKB = norm_factor * (
-                WKB.cos_coeff * cos(theta_mod_2pi) + WKB.sin_coeff * sin(theta_mod_2pi)
-            )
+            # it should not, but this way we should catch any inadvertent errors. Since handover
+            # prompt 23 G = amplitude sin(Theta) on the source object's piece (the amplitude
+            # carries B_j and the exact omega; cos_coeff is zero)
+            new_G_WKB = WKB.amplitude * sin(theta_mod_2pi)
 
             # if the fractional error is too large, treat as an exception, so that we cannot silently
             # write meaningless results into the datastore
@@ -426,12 +438,8 @@ def assemble_GkSource_values(
                         f"|    -- WKB.theta_mod_2pi={WKB.theta_mod_2pi:.5g}, WKB.theta_div_2pi={WKB.theta_div_2pi}"
                     )
                     print(
-                        f"|    -- WKB.H_ratio={WKB.H_ratio:.5g}, WKB.omega_WKB_sq={WKB.omega_WKB_sq:.5g}"
+                        f"|    -- WKB.amplitude={WKB.amplitude:.5g}, WKB.omega={WKB.omega:.5g}, WKB.piece_index={WKB.piece_index}"
                     )
-                    print(
-                        f"|    -- WKB.sin_coeff={WKB.sin_coeff:.5g}, WKB.cos_coeff={WKB.cos_coeff:.5g}"
-                    )
-                    print(f"|    -- norm_factor={norm_factor:.5g}")
             else:
                 rel_err = fabs((new_G_WKB - WKB.G_WKB) / WKB.G_WKB)
                 # test rel difference
@@ -443,12 +451,8 @@ def assemble_GkSource_values(
                         f"|    -- WKB.theta_mod_2pi={WKB.theta_mod_2pi:.5g}, WKB.theta_div_2pi={WKB.theta_div_2pi}"
                     )
                     print(
-                        f"|    -- WKB.H_ratio={WKB.H_ratio:.5g}, WKB.omega_WKB_sq={WKB.omega_WKB_sq:.5g}"
+                        f"|    -- WKB.amplitude={WKB.amplitude:.5g}, WKB.omega={WKB.omega:.5g}, WKB.piece_index={WKB.piece_index}"
                     )
-                    print(
-                        f"|    -- WKB.sin_coeff={WKB.sin_coeff:.5g}, WKB.cos_coeff={WKB.cos_coeff:.5g}"
-                    )
-                    print(f"|    -- norm_factor={norm_factor:.5g}")
 
         else:
             # leave last_theta_mod_2pi and current_2pi_block_subtraction alone.
@@ -480,6 +484,9 @@ def assemble_GkSource_values(
                 cos_coeff=WKB.cos_coeff if WKB is not None else None,
                 z_init=WKB.z_init if WKB is not None else None,
                 G_WKB=WKB.G_WKB if WKB is not None else None,
+                amplitude=WKB.amplitude if WKB is not None else None,
+                omega=WKB.omega if WKB is not None else None,
+                piece_index=WKB.piece_index if WKB is not None else None,
                 new_G_WKB=new_G_WKB,
                 abs_G_WKB_err=abs_err,
                 rel_G_WKB_err=rel_err,
@@ -751,6 +758,9 @@ class GkSource(DatastoreObject):
         cos_coeff_col = [value.WKB.cos_coeff for value in self._values]
         z_init_col = [value.WKB.z_init for value in self._values]
         G_WKB_col = [value.WKB.G_WKB for value in self._values]
+        amplitude_col = [value.WKB.amplitude for value in self._values]
+        omega_col = [value.WKB.omega for value in self._values]
+        piece_index_col = [value.WKB.piece_index for value in self._values]
         new_G_WKB_col = [value.WKB.new_G_WKB for value in self._values]
         abs_G_WKB_err_col = [value.WKB.abs_G_WKB_err for value in self._values]
         rel_G_WKB_err_col = [value.WKB.rel_G_WKB_err for value in self._values]
@@ -780,6 +790,9 @@ class GkSource(DatastoreObject):
                 "cos_coeff": cos_coeff_col,
                 "z_init": z_init_col,
                 "G_WKB": G_WKB_col,
+                "amplitude": amplitude_col,
+                "omega": omega_col,
+                "piece_index": piece_index_col,
                 "new_G_WKB": new_G_WKB_col,
                 "abs_G_WKB_err": abs_G_WKB_err_col,
                 "rel_G_WKB_err": rel_G_WKB_err_col,
@@ -896,6 +909,9 @@ class GkSourceValue(DatastoreObject):
         analytic_Gprime_w: Optional[float] = None,
         z_init: Optional[float] = None,
         theta_residual: Optional[float] = None,
+        amplitude: Optional[float] = None,
+        omega: Optional[float] = None,
+        piece_index: Optional[int] = None,
     ):
         DatastoreObject.__init__(self, store_id)
 
@@ -912,6 +928,9 @@ class GkSourceValue(DatastoreObject):
             sin_coeff is not None,
             cos_coeff is not None,
             G_WKB is not None,
+            amplitude is not None,
+            omega is not None,
+            piece_index is not None,
         ]
         has_WKB = any(WKB_flags)
         all_WKB = all(WKB_flags)
@@ -942,7 +961,7 @@ class GkSourceValue(DatastoreObject):
 
         if has_WKB and not all_WKB:
             print(
-                f"!! ERROR (GkSourceValue): only partial WKB data were supplied. Please supply all of theta_mod_2pi, theta_div_2pi, H_ratio, sin_coeff, cos_coeff and G_WKB."
+                f"!! ERROR (GkSourceValue): only partial WKB data were supplied. Please supply all of theta_mod_2pi, theta_div_2pi, H_ratio, sin_coeff, cos_coeff, G_WKB, amplitude, omega and piece_index."
             )
             attrs = {
                 "theta_mod_2pi": theta_mod_2pi,
@@ -951,12 +970,15 @@ class GkSourceValue(DatastoreObject):
                 "sin_coeff": sin_coeff,
                 "cos_coeff": cos_coeff,
                 "G_WKB": G_WKB,
+                "amplitude": amplitude,
+                "omega": omega,
+                "piece_index": piece_index,
             }
             for attr in attrs:
                 emit_value(attrs, attr)
 
             raise ValueError(
-                "GkSourceValue: only partial WKB data were supplied. Please supply all of theta_mod_2pi, theta_div_2pi, H_ratio, sin_coeff, cos_coeff and G_WKB."
+                "GkSourceValue: only partial WKB data were supplied. Please supply all of theta_mod_2pi, theta_div_2pi, H_ratio, sin_coeff, cos_coeff, G_WKB, amplitude, omega and piece_index."
             )
 
         self._has_numeric = has_numeric
@@ -990,6 +1012,9 @@ class GkSourceValue(DatastoreObject):
             abs_G_WKB_err=abs_G_WKB_err,
             rel_G_WKB_err=rel_G_WKB_err,
             z_init=z_init,
+            amplitude=amplitude,
+            omega=omega,
+            piece_index=piece_index,
         )
 
         self._omega_WKB_sq = omega_WKB_sq

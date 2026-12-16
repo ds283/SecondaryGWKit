@@ -28,6 +28,7 @@ sharded_tables = {
     "GkNumericValue": "k",
     "GkWKBIntegration": "k",
     "GkWKBValue": "k",
+    "GkWKBPiece": "k",
     "GkSource": "k",
     "GkSourceValue": "k",
     "GkSourcePolicyData": "k",

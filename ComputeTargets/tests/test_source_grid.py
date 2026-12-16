@@ -44,7 +44,7 @@ import numpy as np
 from numpy import logspace
 
 from ComputeTargets.BackgroundModel import _cosmology_break_points
-from ComputeTargets.phase_residual import (
+from ComputeTargets.source_grid_density import (
     phase_residual_integrand,
     residual_node_range,
 )

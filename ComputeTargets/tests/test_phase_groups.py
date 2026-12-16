@@ -312,7 +312,9 @@ class _StoredGkValue:
     Since prompt 06 of ``prompts/levin-phase-floor`` that includes the producer's stored residual,
     ``theta_residual``, which ``phi`` is built from; the value's ``z_init``, null for the pure-WKB
     values modelled here; and the rectifier's record, ``raw_theta_div_2pi``, equal to
-    ``theta_div_2pi`` because these samples carry no wrap to repair.
+    ``theta_div_2pi`` because these samples carry no wrap to repair. Since handover prompt 23 it
+    also includes ``piece_index``, which piece of its object the response redshift lies on: 0 for
+    the single-piece objects modelled here, where the unwrap is checked against the rectifier.
     """
 
     def __init__(self, z, div, mod, theta_residual=None):
@@ -323,6 +325,7 @@ class _StoredGkValue:
             theta_residual=theta_residual,
             raw_theta_div_2pi=div,
             z_init=None,
+            piece_index=0,
         )
 
 
@@ -1095,6 +1098,13 @@ class TestOracle2Bessel(unittest.TestCase):
         2.314e-08 -> 2.314e-08 (w = 0.2), with the consumer splining (1+z) d ln M/dz (prompt 22's
         option (b)). A consumer that went back to the closed forms would
         have a floor of 1.4e-4 that the replacement halves, and fail both assertions.
+
+        Handover prompt 23 splines ln M in place of M, which was that floor
+        ([22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]): the residual falls a
+        hundredfold, to 4.261e-10 (w = 1/3) and 5.734e-11 (w = 0.2), and what is left is in part
+        the derivative pieces' own spline error, which the replacement removes: 4.261e-10 ->
+        2.866e-10 and 5.734e-11 -> 1.985e-11, at most a factor 2.9. So the bar is a factor 10, not
+        2: still far inside the four orders a consumer on the closed forms would fall by.
         """
         for w in W_VALUES:
             with self.subTest(w=w):
@@ -1128,7 +1138,7 @@ class TestOracle2Bessel(unittest.TestCase):
                     f"\n[derivative-piece attribution, w={w:.5g}] realistic floor {before:.3e} -> "
                     f"{after:.3e} with exact omega, d ln M/dz"
                 )
-                self.assertGreater(after, before / 2.0)
+                self.assertGreater(after, before / 10.0)
                 self.assertLess(before, self.REALISTIC_THRESHOLD)
 
 

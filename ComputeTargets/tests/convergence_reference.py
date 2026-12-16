@@ -212,7 +212,8 @@ class TolerancePair(AccuracyKnob):
 class GaussOrder(AccuracyKnob):
     """
     The order of a fixed-order Gauss-Legendre rule -- ``TAU_GAUSS_ORDER``, ``CS_TAU_GAUSS_ORDER``,
-    ``FRICTION_F_GAUSS_ORDER``, ``RHO_GAUSS_ORDER``, all 4 today. **One step is one order.**
+    ``FRICTION_F_GAUSS_ORDER``, all 4 today, and ``RHO_GAUSS_ORDER`` until handover prompt 23
+    retired it. **One step is one order.**
 
     Four of the eight keyed object types have no tolerance to converge (README §2 (a)); this is
     the knob they do have, and it is an integer, so the step is ``+1`` and not a factor.

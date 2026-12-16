@@ -1,0 +1,62 @@
+# q10_summary.txt
+# script docs/handover/g-exact-phase/scripts/q10_summary.py sha256 6d35d286201fa35420280c8470a9fc6e47fdc71e37953971f4d92a46b2ffec41
+# shared script ge_common.py sha256 7eb012466eca483b86b87e7823a79e47ed3a50fbad304f964158a46fbb29b3d2
+# state/rules.md sha256 baf714c8b8eab66afa8664d4929bca2c80e3c73c1825f3bb0e8cf65e74e5aed6
+# git HEAD 8492f61b091034eb8188280088b65114689662d7 (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 ad4410045f87c7448ff37f0058cdc2736cbcfe0e5bacb7dd24e20f021d86f38f
+# ComputeTargets/GkWKBIntegration.py sha256 cdc331e302fd69918c431623ae6120f74b24e9d01e5193845353faf08dc0117a
+# ComputeTargets/GkSource.py sha256 4c3f9d38de09f14c8852e21df9e6bc3d0c064b635a838f78f30bc7d74947c7cc
+# ComputeTargets/GkSourcePolicyData.py sha256 f6b635b66bd125547c471145083f4dca22fc8da555b8f877636ef17c05b8607f
+# ComputeTargets/spline_wrappers.py sha256 6bf61d67b971cfc4750a4b32067a3056258a2ff1bce6bcfb291d7fc71f1f1d57
+# ComputeTargets/primitive_phase.py sha256 d40fca0bd14bea82dcbef9eba82cf15d06723bef8054a5a8b3bc0076e6607adc
+# ComputeTargets/TkWKBIntegration.py sha256 37cb85fed86972bcbd13913f047fe0930bbce8341c4e37a94b59b624d339b0a3
+# ComputeTargets/TkSourceFunctions.py sha256 3c173aca44aa28484ab0ee5f4e2bcde065c934255357d3d94d213a8cf54cf15c
+# ComputeTargets/QuadSourceIntegral.py sha256 148b876b6aa9f62e0557768ea656193c14d2201dcd3581415e88ad20e3c0e0aa
+# ComputeTargets/source_grid_density.py sha256 082e7000c13ed06a613581d14dbf19214eb3882b8b8303cedc4a04b769aa6ca5
+# ObjectFactories/GkWKBIntegration.py sha256 d55da3c9e8ef3ee72f6f4e8bc78eaa5df09a605359d4b4af62fa2f92fe7de72f
+# ObjectFactories/GkSource.py sha256 30ceda16d57159cff19470fb531e597650f64a1ac409953456c1d1e15af33bc1
+# ObjectFactories/TkWKBIntegration.py sha256 fd878b4aa0c40155f1bfae2776a826d6aa8dfe2290db61cfd42a2da97e4c882f
+# config/datastore.py sha256 4ac7c05e22a1e2a4caa2efb322e56c191e1cef72fad41d7a04f9271413c3f24a
+# config/sharding.py sha256 c9d0e8524b589a3b0f7998bc965909f689c44a788fd5bfb2ba609bef9b230048
+# config/fingerprint.py sha256 510606dfec80afe9d6f8137ca0876e63add0ada3aa98dab98cf798cc6add9084
+# main.py sha256 bd8960b2dd0a86aad285003d780ac4e6df8484edb8a3cb1e8b3f0654eeebae57
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 4c95e1083961dffbeb2bff701c0aa6bea061781e9393d02cf44083c572e35c86
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# harness ../../t-exact-phase/scripts/te_common.py sha256 779abd73227297efc8ff96ec771ce82f40cefe9d857cc67d910f8e8e01d1ebca
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+today (git 8492f61b0): load at the start 10:38  up 22 days,  4:10, 4 users, load averages: 13.73 48.85 49.15; at the end 10:39  up 22 days,  4:11, 4 users, load averages: 10.42 42.55 46.80; wall 52.6 s
+new (git 8492f61b0, tree dirty True): load at the start 10:39  up 22 days,  4:11, 4 users, load averages: 10.39 42.01 46.58; at the end 10:40  up 22 days,  4:13, 4 users, load averages: 8.19 33.48 42.87; wall 85.0 s
+
+LambdaCDM: wall per object (compute and store), best of three
+  first_of_k today median 0.0942 s (0.0826..0.0975), new median 0.0973 s (0.0876..0.1052); new/today 1.033
+  rest       today median 0.0449 s (0.0348..0.0490), new median 0.0665 s (0.0535..0.0771); new/today 1.479
+  seeded     today median 0.0942 s (0.0826..0.0975), new median 0.0973 s (0.0876..0.1052); new/today 1.033
+  pure_wkb   today median 0.0449 s (0.0348..0.0490), new median 0.0665 s (0.0535..0.0771); new/today 1.479
+  build      today median 0.0003 s (0.0002..0.0003), new median 0.0003 s (0.0002..0.0003); new/today 0.997
+  per-object new/today, first object of a k: median 1.059, range 1.009..1.086 (n = 11)
+  per-object new/today, the rest: median 1.506, range 1.387..1.574 (n = 44)
+  per-build new/today: median 1.003, range 0.935..1.069 (n = 11)
+
+QCD: wall per object (compute and store), best of three
+  first_of_k today median 0.3351 s (0.2491..0.3774), new median 0.4175 s (0.3273..3.6182); new/today 1.246
+  rest       today median 0.1536 s (0.1078..0.1855), new median 0.1939 s (0.1376..0.2425); new/today 1.263
+  seeded     today median 0.3351 s (0.2491..0.3774), new median 0.4175 s (0.3273..3.6182); new/today 1.246
+  pure_wkb   today median 0.1536 s (0.1078..0.1855), new median 0.1939 s (0.1376..0.2425); new/today 1.263
+  build      today median 0.0003 s (0.0002..0.0004), new median 0.0003 s (0.0002..0.0003); new/today 1.007
+  per-object new/today, first object of a k: median 1.314, range 1.228..9.588 (n = 11)
+  per-object new/today, the rest: median 1.264, range 1.198..1.354 (n = 44)
+  per-build new/today: median 0.989, range 0.892..1.102 (n = 11)
+

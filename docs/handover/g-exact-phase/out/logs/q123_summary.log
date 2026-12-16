@@ -1,0 +1,35 @@
+== LambdaCDM: 50 cells, 6 of Part 4's G cells
+Q1 (a) seeded, 61567 stored samples, pieces per object {1: 50}: |dG|/env 4.064e-15 (k index 39, z 3.336964e+11, below every one); |dG'|/(env omega) 3.854e-15 (k index 4); from the columns 4.064e-15; stored = A sin Theta True; |B/B_Rep - 1| 2.00e-15; |wrap(delta - delta_Rep)| 2.22e-16 rad; anchors identical True; piece counts equal True; z_init = stop True; harness failed False (bar 1e-09)
+Q1 (b) pure WKB, 569 sources, 27865 stored samples: |dG|/env 2.862e-14 (k index 0, below every one); |dG'|/(env omega) 2.996e-14; |B/B_Rep - 1| 3.11e-15; delta 0.00e+00 rad; anchors identical True; piece counts equal True; stored = A sin Theta True; harness failed False; an unwrap WARNING False
+Q2: production against consumer_d (unsplit, ln A) 3.372e-14 (bar 1e-09); against the tight reference: production 7.1912e-10, consumer_d 7.1911e-10 over the band; in the end intervals 7.1145e-10 and 7.1143e-10; Part 4 1.12e-07 (its shards' worst d 1.1239e-07)
+Q12 (a) G after: production's amplitude at the band's log-midpoints 3.331e-14; a cubic spline of A on the same sources 1.194e-07; of ln A 3.686e-14; h^4 p^4/384 at most 1.17e-08
+  per cell: k index, Q2, tight prod / d (Part 4's d), ends prod / d, Q12 prod / A, pieces at z_R, points
+   0 (1.0000e+05): 3.37e-14; 7.105e-10 / 7.105e-10 (1.121e-07) [below every one]; 7.105e-10 / 7.105e-10; 3.33e-14 / 1.19e-07; [0]; 0
+  10 (5.1241e+05): 3.16e-14; 7.105e-10 / 7.105e-10 (1.124e-07) [below every one]; 7.105e-10 / 7.105e-10; 8.22e-15 / 1.19e-07; [0]; 0
+  22 (3.6405e+06): 3.10e-14; 7.115e-10 / 7.114e-10 (1.099e-07) [below every one]; 7.115e-10 / 7.114e-10; 1.20e-14 / 1.17e-07; [0]; 0
+  30 (1.3454e+07): 2.90e-14; 6.969e-10 / 6.969e-10 (2.648e-08) [below every one]; 6.577e-10 / 6.576e-10; 8.88e-15 / 2.80e-08; [0]; 0
+  40 (6.8939e+07): 2.53e-14; 7.191e-10 / 7.191e-10 (1.116e-07) [below every one]; 4.923e-10 / 4.923e-10; 9.33e-15 / 1.19e-07; [0]; 0
+  49 (3.0000e+08): 3.23e-14; 7.167e-10 / 7.167e-10 (1.109e-07) [below every one]; 2.145e-10 / 2.145e-10; 8.44e-15 / 1.19e-07; [0]; 0
+store round trip: 124 objects (pieces up to 1), 2712 float.hex readings, 0 differ; the relabelled objects' functions equal the run's True
+Q3: no object crossed a declared point
+
+== QCD: 50 cells, 6 of Part 4's G cells
+Q1 (a) seeded, 66495 stored samples, pieces per object {2: 11, 3: 25, 4: 14}: |dG|/env 8.088e-15 (k index 41, z 1.178652e+12, above a discontinuity); |dG'|/(env omega) 8.980e-15 (k index 38); from the columns 8.088e-15; stored = A sin Theta True; |B/B_Rep - 1| 2.33e-15; |wrap(delta - delta_Rep)| 1.11e-14 rad; anchors identical True; piece counts equal True; z_init = stop True; harness failed False (bar 1e-09)
+Q1 (b) pure WKB, 787 sources, 54181 stored samples: |dG|/env 3.107e-13 (k index 0, above a discontinuity); |dG'|/(env omega) 3.103e-13; |B/B_Rep - 1| 3.00e-13; delta 1.98e-13 rad; anchors identical True; piece counts equal True; stored = A sin Theta True; harness failed False; an unwrap WARNING False
+Q2: production against consumer_d (unsplit, ln A) 3.260e-13 (bar 1e-09); against the tight reference: production 1.4226e-04, consumer_d 1.4226e-04 over the band; in the end intervals 2.2578e-05 and 2.2578e-05; Part 4 0.000141 (its shards' worst d 1.4071e-04)
+Q12 (a) G after: production's amplitude at the band's log-midpoints 1.468e-04; a cubic spline of A on the same sources 1.480e-04; of ln A 1.468e-04; h^4 p^4/384 at most 1.17e-08
+  per cell: k index, Q2, tight prod / d (Part 4's d), ends prod / d, Q12 prod / A, pieces at z_R, points
+   0 (1.0000e+05): 3.26e-13; 2.503e-09 / 2.503e-09 (9.907e-08) [above a discontinuity]; 2.503e-09 / 2.503e-09; 2.62e-09 / 1.05e-07; [0]; 0
+  10 (5.1241e+05): 1.12e-13; 1.093e-09 / 1.093e-09 (1.088e-07) [above a discontinuity]; 1.013e-09 / 1.013e-09; 5.97e-10 / 1.17e-07; [0]; 0
+  22 (3.6405e+06): 1.53e-13; 9.057e-10 / 9.057e-10 (1.572e-08) [above a discontinuity]; 6.002e-10 / 6.003e-10; 1.59e-10 / 1.96e-08; [1]; 0
+  30 (1.3454e+07): 1.03e-13; 8.500e-10 / 8.500e-10 (1.760e-08) [above a discontinuity]; 6.483e-10 / 6.482e-10; 2.74e-10 / 1.85e-08; [0]; 0
+  40 (6.8939e+07): 1.18e-13; 2.316e-06 / 2.316e-06 (6.548e-07) [above a discontinuity]; 1.935e-07 / 1.935e-07; 2.27e-06 / 2.29e-06; [0, 1]; 1
+  49 (3.0000e+08): 1.23e-13; 1.423e-04 / 1.423e-04 (1.407e-04) [above a discontinuity]; 2.258e-05 / 2.258e-05; 1.47e-04 / 1.48e-04; [1]; 0
+store round trip: 165 objects (pieces up to 2), 3696 float.hex readings, 0 differ; the relabelled objects' functions equal the run's True
+Q3: 479 re-matches; |G_above - G_below|/env 4.69e-16, |G'_above - G'_below|/(env omega) 3.13e-14
+  z = 1.187214e+10 (K): 179 objects; (1/2) dH/H -1.9951e-12; B_j/B_equiv - 1 - (1/2) dH/H in [-1.216e-14, 1.038e-14]; Rep's in [-1.193e-14, 1.071e-14] (prompt 19: -2.37e-09 in K's band)
+  z = 1.187214e+10 (Kc): 25 objects; (1/2) dH/H -1.9951e-12; B_j/B_equiv - 1 - (1/2) dH/H in [-1.168e-12, 1.584e-12]; Rep's in [-1.169e-12, 1.584e-12] (prompt 19: -2.37e-09 in K's band)
+  z = 4.253369e+07 (Kc): 50 objects; (1/2) dH/H -9.8304e-04; B_j/B_equiv - 1 - (1/2) dH/H in [-9.830e-04, 9.829e-04]; Rep's in [-9.830e-04, 9.829e-04] (prompt 19: -2.37e-09 in K's band)
+  z = 8.644781e+11 (K): 225 objects; (1/2) dH/H -6.8846e-05; B_j/B_equiv - 1 - (1/2) dH/H in [-2.370e-09, -2.370e-09]; Rep's in [-2.370e-09, -2.370e-09] (prompt 19: -2.37e-09 in K's band)
+
+stops: none

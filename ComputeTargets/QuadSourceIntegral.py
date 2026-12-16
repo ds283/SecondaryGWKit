@@ -417,30 +417,34 @@ def build_partition(
                     "reason": "hand-over within MIN_SUBINTERVAL_LOG_WIDTH of the sub-interval above it",
                 }
             )
-    # --- the transfer functions' declared points inside their oscillatory ranges ----------
+    # --- every factor's declared points inside its oscillatory range -----------------------
     # [19-levins-work-on-a-window-above-a-qcd-break-point-is-up-to-79-times-a-window-below]. Each
     # is an edge because the composed phase jumps there: T is re-matched at every declared point
     # (TkWKBIntegration), so its phi jumps by the change in delta_j, and adaptive_levin_sincos
     # assumes a smooth phase on its span. Prompt 19 measured Levin only on windows above a point,
     # so this is correct by construction, not by measurement; the extra work Levin does on a window
-    # above a QCD discontinuity, up to 79 times a window below, is open. The points come from
-    # each factor's own pieces, which come from the cosmology's declaration; G's are prompt 23's.
-    T_points = []
+    # above a QCD discontinuity, up to 79 times a window below, is open. G's declared points in
+    # z_source are edges too (handover prompt 23): G's phase in z_source is not smooth there --
+    # the leading term's rate k/H jumps with H, and which piece of each source's object z_response
+    # lies on changes. The points come from the cosmology's declaration: T's through each factor's
+    # own pieces, G's through GkSourceFunctions.break_points.
+    declared_points = []
     for label, functions, log_brk in (
+        ("G", Gk_f, G_log_break),
         ("Tq", Tq_f, q_log_break),
         ("Tr", Tr_f, r_log_break),
     ):
         for u in getattr(functions, "break_points", ()):
             u = float(u)
             if log_bottom < u < min(log_top, log_brk):
-                T_points.append((u, label))
-    for u in sorted({u for u, _ in T_points}, reverse=True):
+                declared_points.append((u, label))
+    for u in sorted({u for u, _ in declared_points}, reverse=True):
         nearest = min(abs(u - e) for e in edges + [log_bottom])
         if nearest <= MIN_SUBINTERVAL_LOG_WIDTH:
             # a declared point is never a grid node: the source grid keeps a quarter interval
             # either side of each one, so this cannot happen on the grid main.py builds
             raise RuntimeError(
-                f"compute_QuadSource_integral: the transfer functions' declared point "
+                f"compute_QuadSource_integral: the declared point "
                 f"log(1+z) = {u!r} (z = {exp(u) - 1.0:.10g}) lies within "
                 f"MIN_SUBINTERVAL_LOG_WIDTH = {MIN_SUBINTERVAL_LOG_WIDTH:g} of a partition edge "
                 f"(edges {edges!r}, response log(1+z) = {log_bottom!r}); it cannot be made an "
@@ -595,10 +599,10 @@ def build_partition(
         ),
         "min_subinterval_log_width": MIN_SUBINTERVAL_LOG_WIDTH,
         "skipped": skipped,
-        # the transfer functions' declared points made edges, as z
-        "T_points": [
+        # every factor's declared points made edges, as z (G's since handover prompt 23)
+        "declared_points": [
             {"factor": label, "z": exp(u) - 1.0}
-            for u, label in sorted(T_points, reverse=True)
+            for u, label in sorted(declared_points, reverse=True)
         ],
         "handover": handover,
         "subintervals": records,

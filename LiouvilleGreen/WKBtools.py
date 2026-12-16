@@ -57,7 +57,8 @@ def WKB_mod_2pi(theta: float):
 #
 # NOT USED BY PRODUCTION. Its only production consumer was stage 2 of the two-stage phase ODE
 # (theta = theta_i + omega_i (1+u) Q), which prompts/GkTk-remedial prompt 06 removed from
-# Quadrature/integrators/WKB_phase_function.py (review §3: the Q variable protected the wrong
+# Quadrature/integrators/WKB_phase_function.py (itself retired in handover prompt 23)
+# (review §3: the Q variable protected the wrong
 # quantity and the stored phase was wrong by cycles). It is retained, unchanged, for the
 # reproduction script docs/spec-code-audit/scripts/GK_05_phase_reassembly.py (README §7 D7).
 #
@@ -148,7 +149,8 @@ def apply_phase_offset(
 
     **No production caller since prompt 06 of ``prompts/levin-phase-floor``.** Until then this is
     what ``GkWKBIntegration.store()`` and ``TkWKBIntegration.store()`` used to attach the
-    initial-data offset ``deltaTheta`` to the phase returned by ``WKB_phase_function``. Adding
+    initial-data offset ``deltaTheta`` to the phase returned by ``WKB_phase_function`` (retired in
+    handover prompt 23). Adding
     ``delta`` to a double remainder that had already been reduced against the double ``TWO_PI``
     keeps ``delta`` only to ``ulp(k tau)`` of the phase it belongs to; the producers now add it to
     the exact phase and reduce the sum exactly against 2pi

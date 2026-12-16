@@ -12,23 +12,22 @@ from ComputeTargets.exact_phase import (
     SIDE_SAMPLE_STANDOFFS,
     cached_exact_phase,
 )
+from ComputeTargets.exact_phase_solver import EXACT_PHASE_SOLVER_LABEL
 from ComputeTargets.primitive_phase import exact_leading_phase, reduce_exactly_mod_2pi
 from CosmologyConcepts import redshift, redshift_array, wavenumber, wavenumber_exit_time
 from datastorekit import DatastoreObject
 from LiouvilleGreen.constants import TWO_PI
 from MetadataConcepts import store_tag
 from Quadrature.integration_metadata import IntegrationData, IntegrationSolver
-from Quadrature.integrators.WKB_phase_function import PHASE_SOLVER_LABEL
 from Units import check_units
 from config.defaults import DEFAULT_FLOAT_PRECISION
 
 #: the sector the transfer function's exact phase is solved in (ComputeTargets/exact_phase.py)
 TK_SECTOR = "Tk"
 
-#: the solver label the object records its phase and friction under. main.py registers one
-#: label for the WKB phase, today's; handover prompt 23 replaces it for both sectors
-#: (docs/handover/PHASE-REPAIR-DESIGN.md §4), so until then T records the label main.py has
-TK_PHASE_SOLVER_LABEL = PHASE_SOLVER_LABEL
+#: the solver label the object records its phase and friction under: since handover prompt 23 the
+#: exact phase's, one label for both sectors (ComputeTargets/exact_phase_solver.py)
+TK_PHASE_SOLVER_LABEL = EXACT_PHASE_SOLVER_LABEL
 
 
 def _empty_integration_data() -> IntegrationData:
@@ -384,8 +383,8 @@ class TkWKBIntegration(DatastoreObject):
     the piece index; per piece a ``TkWKBPiece`` holds its constants and its end samples.
 
     The lookup key's accuracy half is the exact phase's settings (``exact_phase_settings()``); the
-    phase residual table ``rho`` and its Gauss order no longer enter ``T`` (they stay for ``G`` until
-    handover prompt 23). A solve that does not pass raises ``KummerSolveError`` out of ``store()``,
+    phase residual table ``rho`` and its Gauss order no longer enter ``T``, and since handover prompt
+    23 they are gone. A solve that does not pass raises ``KummerSolveError`` out of ``store()``,
     with the adapter's note naming the store id, ``k`` and the sector; nothing is stored.
 
     It starts from a ``TkNumericIntegration``'s stop point, and since prompt 07 of

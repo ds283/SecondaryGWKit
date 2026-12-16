@@ -18,6 +18,10 @@ resolved by ``StoreInventory.resolve``. No Ray; nothing under ``var/``.
   the tool never matches by serial;
 - **(t5)** a JSON column with the same content in another key order is identical, and a changed
   value in it is reported by key.
+
+and, since handover prompt 23, **(t2p)**: one ulp in a ``GkWKBPiece`` row, whose rows under one
+``GkWKBIntegration`` name no other row and are told apart by their declared ordinal
+(``VALUE_ORDINAL_COLUMNS``, ``piece_index``), is reported on that piece alone, with its index.
 """
 
 import contextlib
@@ -46,6 +50,10 @@ QSI_SERIAL = 1
 TK_VALUE_SERIAL = 12
 TK_VALUE_PARENT_K = 0.1
 TK_VALUE_Z = 10.0
+# the second of the two GkWKBPiece rows of GkWKBIntegration serial 1 (shard 0); the full store holds
+# a third, of GkWKBIntegration serial 2, on shard 1
+GK_PIECE_SERIAL = 502
+GK_PIECE_INDEX = 1
 
 
 def _run(argv):
@@ -222,6 +230,36 @@ class TestOneUlp(_StoreTest):
         self.assertEqual(exit_time["cosmology"]["class"], "LambdaCDM")
         self.assertEqual(entry["z_serial"]["class"], "redshift")
         self.assertEqual(entry["z_serial"]["z"], TK_VALUE_Z)
+
+
+class TestPieceOrdinal(_StoreTest):
+    def test_t2p_one_ulp_in_a_gk_wkb_piece_row(self):
+        old = 0.75
+        new = math.nextafter(old, math.inf)
+        stores = []
+        for value in (old, new):
+            replicated, sharded, keys = full_rows()
+            vary_row(replicated, sharded, "GkWKBPiece", GK_PIECE_SERIAL, "B", value)
+            stores.append(self.build((replicated, sharded, keys)))
+        a, b = stores
+
+        report = compare_stores(a.primary, b.primary, _factories)
+        self.assert_only_class_differs(report, "GkWKBIntegration")
+        cls = report["classes"]["GkWKBIntegration"]
+        self.assertEqual(cls["rows"]["differ"], 0)
+        pieces = cls["values"]["GkWKBPiece"]
+        self.assertEqual(pieces["unmatched"], [])
+        self.assertEqual(pieces["differ"], 1)
+        self.assertEqual(pieces["identical"], 2)
+        (entry,) = pieces["rows"]
+        self.assertEqual(list(entry["columns"]), ["B"])
+        self.assertEqual(entry["columns"]["B"]["a"], float.hex(old))
+        self.assertEqual(entry["columns"]["B"]["b"], float.hex(new))
+        # the piece is named by its ordinal, which is part of its identity
+        self.assertEqual(entry["piece_index"], GK_PIECE_INDEX)
+        self.assertIn("ordinals", json.loads(entry["identity"]))
+        # and GkWKBValue is compared beside it, unchanged
+        self.assertEqual(cls["values"]["GkWKBValue"]["differ"], 0)
 
 
 class TestOnlyInOne(_StoreTest):

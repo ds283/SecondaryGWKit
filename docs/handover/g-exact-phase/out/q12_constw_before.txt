@@ -1,0 +1,55 @@
+# q12_constw_before.txt
+# script docs/handover/g-exact-phase/scripts/q12_constw.py sha256 d9f8a7142575158e0d8bae78fdd4ed0135ea956e535e7ff49334370a91da62b3
+# shared script ge_common.py sha256 7eb012466eca483b86b87e7823a79e47ed3a50fbad304f964158a46fbb29b3d2
+# state/rules.md sha256 baf714c8b8eab66afa8664d4929bca2c80e3c73c1825f3bb0e8cf65e74e5aed6
+# git HEAD 8492f61b091034eb8188280088b65114689662d7 (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 4039f64098b1058d68a32469f6387b0211e4a85c89cb6a6998bf328be214aff8
+# ComputeTargets/GkWKBIntegration.py sha256 337d39df3e595268b1329a117d3c3036fc2c31d2c347647026eb7a0e451b8547
+# ComputeTargets/GkSource.py sha256 8116c3dccf6346220ad56ff373959a403043b96721cfcd64541e593e3f55c20e
+# ComputeTargets/GkSourcePolicyData.py sha256 8222fc21759b62ae14bd5bf1a305e25c0a988503dc945819686c5c03ce8067c2
+# ComputeTargets/spline_wrappers.py sha256 6bf61d67b971cfc4750a4b32067a3056258a2ff1bce6bcfb291d7fc71f1f1d57
+# ComputeTargets/primitive_phase.py sha256 feeb87127eb6c6861a54fe6f05df3876fd47be18cef6c69e0293e2bc28ba4a6c
+# ComputeTargets/TkWKBIntegration.py sha256 db7a219c20805bc512e7c67538d267320c856f00740c8aeb838d67612b0cb711
+# ComputeTargets/TkSourceFunctions.py sha256 7060cee1b673d5ee90499f3174f99ab017244e9595798bd8d16a7b0b1dff507f
+# ComputeTargets/QuadSourceIntegral.py sha256 fc2b5d65d5ea75433b2dc5aeebf8f85d0485c3f463f886a3dc4bcdb8efdeaad8
+# ComputeTargets/phase_residual.py sha256 646c40447e9bf651dc1bc3b86b51e9002f5544c106fb3ea8b3da8591646bcac7
+# Quadrature/integrators/WKB_phase_function.py sha256 a3008a0fa9966e1b164f90b08fa6fad7e2e78f74e9a6a11255ccb5bc8be61333
+# ObjectFactories/GkWKBIntegration.py sha256 57531189e8c8078015d4c34c03592f29b50f6268d4951feb43a96596c5678d47
+# ObjectFactories/GkSource.py sha256 4b6fd5c4d825c8ca67760ced004d651774688b19f7ae32785d6e77a6eb4ae9f3
+# ObjectFactories/TkWKBIntegration.py sha256 fd878b4aa0c40155f1bfae2776a826d6aa8dfe2290db61cfd42a2da97e4c882f
+# config/datastore.py sha256 095be147bad781471efdc7af67071cfb1a57bb36b897c6f1516748671a4acf07
+# config/sharding.py sha256 3d12707513d84d3fa1aede4877efd424b9ad0906b14ba3c5d52ae8b076f647ba
+# config/fingerprint.py sha256 3a6147a6a069b8b219999a26338a95d518548b1e35fa58f321ee9d845742ace9
+# main.py sha256 a5d47f5f71755b4abf1af5645b679baa1bcf2da25f98f6800df2728c0b85f4d4
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 fdf72a5e7a9c6ab946dca38321383940a708016a528dd8b58d8f7c864f12963a
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# harness ../../t-exact-phase/scripts/te_common.py sha256 8d693a21e4db5e57cab77fc248e5139268586af71f14da860849a4dd6861d5e1
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+Q12 on the constant-w stand-ins (before): the amplitude spline's relative error at the log-midpoints of its samples, against the representation's own amplitude (rules.md §7 (a)); 'inner' leaves out each end interval
+
+T: TkSourceFunctions.M in z, from the switch node down (prompt 22's m_spline_error measure); production, a cubic spline of ln M and one of M on the same samples
+  w =  1/3  182 midpoints: production M 1.193e-07 (inner 4.825e-08, median 1.171e-08); ln M spline 2.339e-10 (inner 9.222e-11); M's own spline 1.193e-07 (inner 4.825e-08); h^4 p^4/384 1.171e-08 at M's own worst, max 1.181e-08; producer formula against stored M 0.0e+00
+  w =  2/9  218 midpoints: production M 8.404e-08 (inner 3.410e-08, median 8.271e-09); ln M spline 1.507e-10 (inner 5.947e-11); M's own spline 8.404e-08 (inner 3.410e-08); h^4 p^4/384 8.270e-09 at M's own worst, max 8.354e-09; producer formula against stored M 0.0e+00
+  w =  1/5  227 midpoints: production M 7.806e-08 (inner 3.170e-08, median 7.686e-09); ln M spline 1.369e-10 (inner 5.402e-11); M's own spline 7.806e-08 (inner 3.170e-08); h^4 p^4/384 7.685e-09 at M's own worst, max 7.766e-09; producer formula against stored M 0.0e+00
+  w =  1/9  273 midpoints: production M 5.728e-08 (inner 2.336e-08, median 5.650e-09); ln M spline 9.287e-11 (inner 3.666e-11); M's own spline 5.728e-08 (inner 2.336e-08); h^4 p^4/384 5.648e-09 at M's own worst, max 5.722e-09; producer formula against stored M 0.0e+00
+
+G: the consumer's amplitude in z_s at z_R (x = 1000), sources max(8, x(z_e2)) <= x < 1000
+  w =  1/3 209 sources x in [8.13, 977.24], 208 midpoints: production (cubic spline of A (as GkSourcePolicyData at the dispatch SHA)) 1.193e-07 at x = 966.05 (inner 4.680e-08, median 1.171e-08); ln A spline 9.326e-15 (inner 9.326e-15, median 1.998e-15); h^4 p^4/384 at production's worst 1.171e-08, max 1.171e-08, inner max 1.171e-08
+  w =  2/9 246 sources x in [8.91, 980.99], 245 midpoints: production (cubic spline of A (as GkSourcePolicyData at the dispatch SHA)) 8.404e-08 at x = 971.63 (inner 3.327e-08, median 8.267e-09); ln A spline 3.212e-11 (inner 1.269e-11, median 4.297e-14); h^4 p^4/384 at production's worst 8.270e-09, max 8.291e-09, inner max 8.291e-09
+  w =  1/5 254 sources x in [9.29, 981.75], 253 midpoints: production (cubic spline of A (as GkSourcePolicyData at the dispatch SHA)) 7.806e-08 at x = 972.75 (inner 3.095e-08, median 7.682e-09); ln A spline 3.348e-11 (inner 1.323e-11, median 4.841e-14); h^4 p^4/384 at production's worst 7.685e-09, max 7.708e-09, inner max 7.707e-09
+  w =  1/9 293 sources x in [11.13, 984.77], 292 midpoints: production (cubic spline of A (as GkSourcePolicyData at the dispatch SHA)) 5.728e-08 at x = 977.24 (inner 2.281e-08, median 5.647e-09); ln A spline 2.952e-11 (inner 1.167e-11, median 4.241e-14); h^4 p^4/384 at production's worst 5.648e-09, max 5.675e-09, inner max 5.674e-09
+
+wall time 2.0 s

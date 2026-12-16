@@ -143,8 +143,10 @@ class JumpModel:
 
     sector = "T"
 
-    def __init__(self, jumps=JUMPS, w_bottom=W_BOTTOM):
-        base = es.ConstWModel("T", w_bottom)
+    def __init__(self, jumps=JUMPS, w_bottom=W_BOTTOM, sector="T"):
+        # sector "G" (handover prompt 23) is the same background with G's wavenumber, x = k tau
+        self.sector = sector
+        base = es.ConstWModel(sector, w_bottom)
         self.H0, self.k, self.x0 = base.H0, base.k, base.x0
         self.m, self.p, self.c, self.w = base.m, base.p, base.c, base.w
         self.z_of_x = base.z_of_x

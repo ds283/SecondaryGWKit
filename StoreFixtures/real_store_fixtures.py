@@ -547,12 +547,15 @@ FULL_REPLICATED_ROWS: RowSet = with_rows(
 
 # a TkWKBIntegration row's key columns for the exact phase's settings, at the values a run reads
 _TK_WKB_KEY = exact_phase_key_row()
+# and a GkWKBIntegration row's: the same columns, since handover prompt 23
+_GK_WKB_KEY = exact_phase_key_row()
 
 
-def _pieces(parent: int, serials) -> RowSet:
-    """TkWKBPiece rows of one TkWKBIntegration, numbered 0..n-1; other columns filled."""
+def _pieces(parent: int, serials, table: str = "TkWKBPiece") -> RowSet:
+    """Piece rows (TkWKBPiece, or GkWKBPiece since handover prompt 23) of one WKB integration,
+    numbered 0..n-1; other columns filled."""
     return {
-        "TkWKBPiece": [
+        table: [
             {"serial": serial, "wkb_serial": parent, "piece_index": i}
             for i, serial in enumerate(serials)
         ]
@@ -727,7 +730,9 @@ def _full_shard0() -> RowSet:
                     "model_serial": 1,
                     # pure WKB: at z_source 2, where this shard holds no GkNumericIntegration
                     "numeric_serial": None,
-                    "rho_gauss_order": 10,
+                    # the exact phase's settings, the accuracy half of the key since handover
+                    # prompt 23
+                    **_GK_WKB_KEY,
                     "solver_serial": 1,
                     "z_source_serial": 2,
                     "z_min_serial": 3,
@@ -741,6 +746,7 @@ def _full_shard0() -> RowSet:
         },
         _tags("GkWKB_tags", "wkb_serial", 1, (1, 2)),
         _values("GkWKBValue", "wkb_serial", 1, ((301, 2), (302, 3))),
+        _pieces(1, (501, 502), "GkWKBPiece"),
         {
             "GkSource": [
                 {
@@ -972,7 +978,9 @@ def _full_shard1() -> RowSet:
                     "model_serial": 1,
                     # pure WKB: at z_source 2, where this shard holds no GkNumericIntegration
                     "numeric_serial": None,
-                    "rho_gauss_order": 10,
+                    # the exact phase's settings, the accuracy half of the key since handover
+                    # prompt 23
+                    **_GK_WKB_KEY,
                     "solver_serial": 1,
                     "z_source_serial": 2,
                     "z_min_serial": 3,
@@ -986,6 +994,7 @@ def _full_shard1() -> RowSet:
         },
         _tags("GkWKB_tags", "wkb_serial", 2, (1,)),
         _values("GkWKBValue", "wkb_serial", 2, ((303, 3),)),
+        _pieces(2, (503,), "GkWKBPiece"),
         {
             "GkSource": [
                 {

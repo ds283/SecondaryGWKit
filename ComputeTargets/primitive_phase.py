@@ -673,8 +673,9 @@ def build_phi_samples(
     the two consumers build ``phi`` from it: ``GkSourcePolicyData._build_phase`` as
     ``r + k tau.delta(z_s, z_init)``, ``TkSourceFunctions`` as ``r`` itself. This function is kept
     for the tests that pin the old construction (``test_primitive_phase``,
-    ``test_gk_source_primitive_phase``) and for measuring what it cost
-    (``test_stored_phase_residual``, prompt 06 test 3). Do not reintroduce it into a consumer.
+    ``test_gk_source_primitive_phase``), and measured what it cost in ``test_stored_phase_residual``
+    (prompt 06 test 3) until handover prompt 23 retired the residual phase that test was built on.
+    Do not reintroduce it into a consumer.
 
     What follows describes it as it was used until prompt 06.
 
@@ -706,7 +707,10 @@ def build_phi_samples(
 # The producers' exact phase (prompts/levin-phase-floor prompt 06)
 # ---------------------------------------------------------------------------------------------
 #
-# ``WKB_phase_function`` and the two WKB producers' ``store()`` form every stored sample's phase
+# ``WKB_phase_function`` and the two WKB producers' ``store()`` formed every stored sample's phase
+# this way until the producers moved to the exact phase (``TkWKBIntegration`` in handover prompt
+# 22, ``GkWKBIntegration`` in 23, which retired ``WKB_phase_function``); they now form it with
+# ``exact_leading_phase`` and reduce it with ``reduce_exactly_mod_2pi``, below:
 #
 #     theta = sign * k * leading.delta(z_a, z_b) + (small terms)
 #

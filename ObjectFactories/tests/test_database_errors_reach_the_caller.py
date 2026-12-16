@@ -102,9 +102,9 @@ VALUE_TABLE_COLUMNS = ("tau_lo_Mpc", "cs_tau_Mpc", "cs_tau_lo_Mpc", "friction_F"
 
 # prompt 02: the columns its deleted handlers looked for
 NUMERIC_SERIAL = "numeric_serial"
-RHO_GAUSS_ORDER = "rho_gauss_order"
-# since handover prompt 22 a TkWKBIntegration is keyed on the exact phase's settings in its place:
-# its statements are recognised by the first of those columns
+# since handover prompt 22 a TkWKBIntegration, and since prompt 23 a GkWKBIntegration, is keyed on
+# the exact phase's settings in place of the residual table's Gauss order, which the deleted
+# handlers looked for: their statements are recognised by the first of those columns
 EXACT_PHASE_KEY = exact_phase_key_columns()[0]
 PARENTS_DIGEST = "parents_digest"
 PARENTS_TABLE = "GkSource_parents"
@@ -378,8 +378,9 @@ class TestBackgroundModel(_PassThroughCase):
 
 class TestTheWKBIntegrations(_PassThroughCase):
     """``TkWKBIntegration.build`` and ``GkWKBIntegration.build``, which looked for
-    ``numeric_serial`` and ``rho_gauss_order`` (the exact phase's settings for ``TkWKBIntegration``
-    since handover prompt 22)."""
+    ``numeric_serial`` and the residual table's Gauss order (the exact phase's settings since
+    handover prompt 22 for ``TkWKBIntegration`` and prompt 23 for ``GkWKBIntegration``).
+    """
 
     def setUp(self):
         self.s = wkb_keys._base_store()
@@ -413,7 +414,7 @@ class TestTheWKBIntegrations(_PassThroughCase):
                 None,
             ),
             conn,
-            (NUMERIC_SERIAL, RHO_GAUSS_ORDER),
+            (NUMERIC_SERIAL, EXACT_PHASE_KEY),
         )
         self.assertEqual(1, conn.executed)
 
@@ -421,9 +422,9 @@ class TestTheWKBIntegrations(_PassThroughCase):
 class TestTheWKBValueReads(_PassThroughCase):
     """The four WKB value reads, which looked for ``numeric_serial``. Since
     prompts/datastore-generic prompt 05 none selects it, and a read that names no parent does not
-    filter on it, so the statement is recognised by ``rho_gauss_order``, which the two G reads filter
-    on, and by the exact phase's first key column, which the two T reads filter on since handover
-    prompt 22.
+    filter on it, so the statement is recognised by the exact phase's first key column, which the
+    two T reads filter on since handover prompt 22 and the two G reads since prompt 23 (in place of
+    the residual table's Gauss order).
     """
 
     def setUp(self):
@@ -477,7 +478,7 @@ class TestTheWKBValueReads(_PassThroughCase):
                         self._payload(z_source=gk_source_keys.Z_SOURCES[23], **extra),
                     ),
                     conn,
-                    (RHO_GAUSS_ORDER,),
+                    (EXACT_PHASE_KEY,),
                 )
                 self.assertEqual(1, conn.executed)
 
@@ -509,7 +510,7 @@ class TestTheWKBValueReads(_PassThroughCase):
                         self._payload(**extra),
                     ),
                     conn,
-                    (RHO_GAUSS_ORDER,),
+                    (EXACT_PHASE_KEY,),
                 )
                 self.assertEqual(1, conn.executed)
 

@@ -57,10 +57,12 @@ hands a sub-interval that lies inside one piece that piece's representation, whi
 `QuadSourceIntegral` integrates (each point is a partition edge).
 
 **Amplitude.** M and d ln M/dz are the per-piece splines of the stored samples: no closed form is
-evaluated. d ln M/dz is splined as (1+z) d ln M/dz, which is nearly constant in log(1+z), and read
-back divided by 1+z: d ln M/dz itself goes like e^-u, and a cubic spline of e^-u in u carries a
-relative error of h^4/384 at mid-interval (7.32e-10 on the constant-w stand-ins' h = ln10/100, zero
-at a node), which a c_2/x^2 fit read as c_2 ~ -6e-5 at w = 1/5 and 1/9 (handover prompt 22's Q5
+evaluated. M is splined as ln M and read back exponentiated (handover prompt 23): M is near
+e^{pu}, so its own cubic spline carries h^4 p^4/384 relative at mid-interval
+([22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]). d ln M/dz is splined as
+(1+z) d ln M/dz, which is nearly constant in log(1+z), and read back divided by 1+z: d ln M/dz
+itself goes like e^-u, and a cubic spline of e^-u in u carries a relative error of h^4/384 at
+mid-interval (7.32e-10 on the constant-w stand-ins' h = ln10/100, zero at a node), which a c_2/x^2 fit read as c_2 ~ -6e-5 at w = 1/5 and 1/9 (handover prompt 22's Q5
 stop; the user's decision of 2026-12-15). omega is sqrt(A) + phi'(u)/(1+z): the leading frequency k c_s/H in closed form plus
 the derivative of the piece's phi spline (prompt 19's consumer_d), which equals the stored exact
 omega to phi's spline accuracy and has no x^-2 error
@@ -246,6 +248,26 @@ def _one_plus_z(z: float, z_is_log: bool) -> Tuple[float, float]:
         return exp(z) - 1.0, z
 
     return z, log(1.0 + z)
+
+
+def _log_amplitude(M, z: float, piece_index: int, k_float: float) -> float:
+    """
+    ``ln M`` for the amplitude spline (handover prompt 23). ``M = B_j sqrt(H_a/H) omega^-1/2
+    e^F`` is positive by construction (``B_j`` is a square root, ``TkWKBIntegration._match``), so
+    the logarithm needs no sign; one that is not positive is refused, loudly, rather than splined.
+    """
+    M = float(M)
+    if not M > 0.0:
+        raise RuntimeError(
+            f"TkSourceFunctions: the amplitude M = {M!r} at z = {z!r} on piece {piece_index}, "
+            f"for k={k_float:.8g}, is not positive; its logarithm cannot be splined"
+        )
+    return log(M)
+
+
+def _segment_M(seg: dict, log_z: float) -> float:
+    """``M`` on a segment: the exponential of its ``ln M`` spline."""
+    return exp(float(seg["lnM"](log_z)))
 
 
 def _segment_dlnM_dz(seg: dict, raw_z: float, log_z: float, z_is_log: bool) -> float:
@@ -591,7 +613,7 @@ class TkSourceFunctions:
                     us.append(u)
                     zs.append(v.z.z)
                     phis.append(float(v.theta_residual))
-                    Ms.append(float(v.M))
+                    Ms.append(_log_amplitude(v.M, v.z.z, piece.index, self._k_float))
                     dlnMs.append((1.0 + float(v.z.z)) * float(v.dlnM_dz))
             for end in (piece.top_end, piece.bottom_end):
                 if end is not None and a < end["t"] < b:
@@ -601,7 +623,9 @@ class TkSourceFunctions:
                     us.append(log1p(z_end))
                     zs.append(z_end)
                     phis.append(float(end["phi"]))
-                    Ms.append(float(end["M"]))
+                    Ms.append(
+                        _log_amplitude(end["M"], z_end, piece.index, self._k_float)
+                    )
                     dlnMs.append(exp(t_end) * float(end["dlnM_dz"]))
             if len(us) < 2:
                 raise RuntimeError(
@@ -628,7 +652,14 @@ class TkSourceFunctions:
                         spline_order=degree,
                         exact_remainder=self._exact_remainder,
                     ),
-                    "M": make_interp_spline(us, [Ms[i] for i in order], k=degree),
+                    # the amplitude's logarithm: M is near e^{pu}, so a cubic spline of M itself is
+                    # wrong by h^4 p^4/384 relative at mid-interval, and one of ln M is not. On
+                    # LambdaCDM's 50 cells the M spline's worst relative error moves from 1.18e-7
+                    # to 2.23e-10, and T's worst against the tight reference from 1.169e-7 to
+                    # 1.45e-9, the representation's own (handover prompt 23, Q12,
+                    # docs/handover/G-ON-THE-EXACT-PHASE.md §6)
+                    # [22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]
+                    "lnM": make_interp_spline(us, [Ms[i] for i in order], k=degree),
                     "dlnM_dz_scaled": make_interp_spline(
                         us, [dlnMs[i] for i in order], k=degree
                     ),
@@ -946,7 +977,7 @@ class TkSourceFunctions:
         """
         raw_z, log_z = _one_plus_z(z, z_is_log)
         self._check_WKB(raw_z, "the T_k amplitude")
-        return float(self._segment(log_z, side)["M"](log_z))
+        return _segment_M(self._segment(log_z, side), log_z)
 
     def dlnM_dz(self, z: float, z_is_log: bool = False, side=None) -> float:
         """d ln M/dz from the exact phase's stored readings, per piece: (1+z) d ln M/dz splined in
@@ -976,7 +1007,7 @@ class TkSourceFunctions:
         raw_z, log_z = _one_plus_z(z, z_is_log)
         self._check_WKB(raw_z, "T_k^WKB")
         seg = self._segment(log_z, side)
-        return float(seg["M"](log_z)) * sin(
+        return _segment_M(seg, log_z) * sin(
             seg["phase"].theta_mod_2pi(log_z, x_is_log=True)
         )
 
@@ -986,7 +1017,7 @@ class TkSourceFunctions:
         self._check_WKB(raw_z, "dT_k^WKB/dz")
         seg = self._segment(log_z, side)
         theta = seg["phase"].theta_mod_2pi(log_z, x_is_log=True)
-        return float(seg["M"](log_z)) * (
+        return _segment_M(seg, log_z) * (
             _segment_dlnM_dz(seg, raw_z, log_z, z_is_log) * sin(theta)
             + self.omega(log_z, z_is_log=True, side=side) * cos(theta)
         )
@@ -1018,7 +1049,7 @@ class TkSourceSegment:
 
     def M(self, z: float, z_is_log: bool = False) -> float:
         raw_z, log_z = self._read(z, z_is_log, "the T_k amplitude")
-        return float(self._seg["M"](log_z))
+        return _segment_M(self._seg, log_z)
 
     def dlnM_dz(self, z: float, z_is_log: bool = False) -> float:
         raw_z, log_z = self._read(z, z_is_log, "the T_k amplitude derivative")

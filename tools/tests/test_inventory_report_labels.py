@@ -259,17 +259,16 @@ class TestDistinctStaysDistinct(_Fixture):
 
     def test_gksource_differing_in_the_gk_row_at_one_z_source(self):
         # the case prompt 09b keys on, with the same member count and z_source range. The two
-        # sets name the same z_source values, and differ in one Gk numeric row, or one Gk WKB row
+        # sets name the same z_source values, and differ in one Gk numeric row, or one Gk WKB row.
+        # The two Gk WKB rows differ in ``ep_kc_degree``, one of the exact phase's key leaves
+        # since handover prompt 23
         for which in ("numeric", "wkb"):
             with self.subTest(differing=which):
                 stand = _Stand(self.base)
                 n = [
                     stand.row("GkNumericIntegration", rtol=stand.tol[i]) for i in (0, 1)
                 ]
-                g = [
-                    stand.row("GkWKBIntegration", rho_gauss_order=10 + i)
-                    for i in (0, 1)
-                ]
+                g = [stand.row("GkWKBIntegration", ep_kc_degree=10 + i) for i in (0, 1)]
                 a = stand.parent_set([(0, n[0], None), (1, None, g[0])])
                 b = stand.parent_set(
                     [(0, n[1], None), (1, None, g[0])]

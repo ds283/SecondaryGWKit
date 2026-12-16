@@ -7,87 +7,92 @@ remainder, formed from one double of size ``k tau`` reduced against the double `
 ``deltaTheta`` added afterwards in double. The small part of the phase -- ``rho``, at most ~1.5e-3
 rad, and ``deltaTheta`` -- survived only to ``ulp(k tau)``, and each consumer rebuilt ``phi`` as
 ``div * TWO_PI + mod - sign k L.delta``, a difference of two numbers of size ``k tau``
-(``[02-consumer-phi-below-the-storage-granularity]``). Now:
+(``[02-consumer-phi-below-the-storage-granularity]``). Prompt 06 made the producers form each
+sample's phase exactly (``primitive_phase.exact_leading_phase``), reduce it exactly against 2pi
+(``reduce_exactly_mod_2pi``) and store its small part, ``theta_residual``, from small terms; the
+consumers build ``phi`` from that: ``TkSourceFunctions`` takes ``phi_T = r``;
+``GkSourcePolicyData._build_phase`` forms ``phi_G = r + k tau.delta(z_s, z_init)``, unwrapped by
+whole cycles and checked against the rectifier's shifts.
 
-- ``WKB_phase_function`` forms each sample's phase exactly (the leading table's limbs and partials,
-  ``k`` exact, ``rho.delta`` added exactly) and reduces it exactly against 2pi
-  (``primitive_phase.exact_leading_phase``, ``reduce_exactly_mod_2pi``);
-- the producers add ``deltaTheta`` to that exact phase, reduce again, and store
-  ``theta_residual = deltaTheta - rho.delta`` from its two small terms;
-- ``TkSourceFunctions`` takes ``phi_T = r``; ``GkSourcePolicyData._build_phase`` forms
-  ``phi_G = r + k tau.delta(z_s, z_init)``, unwrapped by whole cycles and checked against the
-  rectifier's shifts.
+**Handover prompts 22 and 23** moved both producers onto the exact phase (``T`` in 22, ``G`` in
+23): the residual table ``rho``, ``WKB_phase_function`` and ``ComputeTargets/phase_residual.py``
+are gone. What prompt 06 put in place is not: each sample's phase is still formed exactly and
+reduced exactly -- on piece ``j``, ``Theta_j(z) = -[k tau.delta(z_a, z) + R_a - R] + delta_j``
+(``_PieceBuilder.theta_exact``) -- and the stored residual is ``phi_j = c_j + delta_j - R_a + R``
+(``_PieceBuilder.phi``), ``R`` the exact phase's own small reading. The consumers are unchanged.
+So this module now runs on that production construction instead of on the retired producer:
+
+- **The producer's per-sample construction** is ``GkWKBIntegration``'s piece builder itself,
+  ``_GkPieceBuilder``, fed by ``_residual_reading`` below: a smooth function of size ~1e-3 rad
+  standing in for the exact phase's reading ``R``. Nothing the tests score depends on what ``R``
+  is, only on its being a double of that size, so no solve is run.
+- **Stored values** for the consumer tests are ``GkWKBValue`` objects whose phase, residual and
+  ``z_init`` come from that construction, assembled into a ``GkSource`` by
+  ``assemble_GkSource_values``' own body (its rectifier included); single-piece objects, so every
+  value has ``piece_index = 0`` (``_phi_samples`` checks the unwrap against the rectifier only
+  between neighbours both on piece 0).
+- **The background** is the production LambdaCDM model with its ``tau`` table on the production
+  source grid, as ``compute_background`` builds it.
 
 **The tests**, numbered as prompt 06 §3:
 
 1. the stored remainder is exact against 2pi, and the cycle count exact, at four ``k`` with
-   ``z_init`` on a node and off one, in each sector; plus the helper's own normalisation of a
-   remainder that rounds to ``-TWO_PI`` (§9 point 6) and its agreement with ``mpmath``;
+   ``z_init`` on a node and off one; plus the helper's own normalisation of a remainder that rounds
+   to ``-TWO_PI`` (§9 point 6) and its agreement with ``mpmath``;
 2. ``theta_residual`` is the small part, and with the exact large term added back it reproduces
    the stored remainder;
-3. ``phi_G`` and ``phi_T``, as the consumers now form them, are noise-free at ``k = 3e8`` and
-   ``|theta| >= 1e11`` (04's ``window_rms``); the old construction's numbers are printed, unscored;
-4. on a ``GkSource`` assembled by ``assemble_GkSource_values`` from producer values whose
-   ``deltaTheta`` wraps (twice), the unwrap of ``phi_G`` and the rectifier agree at every
-   sample, and ``phi_G`` is continuous across the wraps;
-5. both consumers' ``raw_theta`` reproduces the exact phase at the samples;
+3. ``phi_G``, as ``_build_phase`` forms it, is noise-free at ``k = 3e8`` and ``|theta| >= 1e11``
+   (04's ``window_rms``); the old construction's numbers are printed, unscored;
+4. on a ``GkSource`` assembled by ``assemble_GkSource_values`` from values whose ``deltaTheta``
+   wraps (twice), the unwrap of ``phi_G`` and the rectifier agree at every sample, and ``phi_G`` is
+   continuous across the wraps; a disagreement warns and the build goes on;
+5. ``_build_phase``'s ``raw_theta`` reproduces the exact phase at the samples, and both consumers
+   refuse a value without the residual;
 6. nothing else moves: (a) ``PrimitivePhase`` is bit-identical to its own formulas, and its
-   reducer and the producers' agree to the bit; (b) the background tables, ``rho`` and the numeric
-   producers; (c) ``QuadSource``;
+   reducer and the producers' agree to the bit; (b) the background table's ``delta`` is still its
+   node term and partials; (c) the numeric producers, ``QuadSource`` and the background import
+   nothing prompt 06 changed;
 7. end to end, ``test_phase_groups``' realistic fixture in regime ``G q r`` with both factors on
    stand-ins carrying the residual.
 
-**Handover prompt 22** retired the transfer function's half of this path: ``T`` is built on the
-exact phase (``ComputeTargets/TkWKBIntegration.py``), ``WKB_phase_function`` refuses the ``Tk``
-sector, and ``TkSourceFunctions`` takes ``phi`` from the exact phase's own stored residual. So
-every test here now runs the ``Gk`` sector only; the ``Tk`` subtests, ``phi_T`` in test 3 and the
-``T`` consumer in test 5 are removed with the path. ``T``'s ``phi`` is formed exactly by its own
-producer and checked there (``test_tk_wkb_phase``, ``TestPhiIsExact``). Test 6(a) reads a ``G``
-``PrimitivePhase`` where it read a ``T`` one, and test 5's refusal of a value without the residual
-uses a ``TkSourceFunctions`` fixture.
+Removed by handover prompt 22: the ``Tk`` subtests, ``phi_T`` in test 3 and the ``T`` consumer in
+test 5 (``T``'s ``phi`` is checked by its own producer's tests, ``test_tk_wkb_phase``,
+``TestPhiIsExact``). Removed by handover prompt 23: test 6(b)'s check that the producer's
+``rho.delta`` was the residual table's own, bit for bit -- the table is gone.
 
-**Stand-ins.** The background is ``test_gk_wkb_phase``'s LambdaCDM model with its three
-``TablePrimitive`` tables on the production source grid. The producers run as production runs
-them: ``WKB_phase_function`` through its undecorated ``_function``, then the real ``store()`` with
-``ray`` stood in (``test_tk_wkb_phase``'s ``_FakeRay``). ``assemble_GkSource_values`` runs through
-its own ``_function``. No Ray, no datastore.
+No Ray, no datastore.
 """
 
 import ast
 import contextlib
+import importlib
 import io
-import sys
 import unittest
 from fractions import Fraction
-from math import atan2, cos, expm1, fabs, log1p, sin, sqrt
+from math import atan2, cos, expm1, fabs, log1p, sin
 from pathlib import Path
 from types import SimpleNamespace
-from unittest import mock
 
 import mpmath
 import numpy as np
 
-import ComputeTargets.GkWKBIntegration  # noqa: F401  (for sys.modules, below)
-from ComputeTargets.GkSource import GkSourceValue, assemble_GkSource_values
+from ComputeTargets.BackgroundModel import (
+    TAU_GAUSS_ORDER,
+    TablePrimitive,
+    _cosmology_break_points,
+)
+from ComputeTargets.GkSource import assemble_GkSource_values
 from ComputeTargets.GkSourcePolicyData import GK_PHASE_SIGN, _build_phase
-from ComputeTargets.GkWKBIntegration import GkWKBIntegration
 from ComputeTargets.TkSourceFunctions import TkSourceFunctions
-from ComputeTargets.WKB_Gk import Gk_d_ln_omegaEff_dz, Gk_omegaEff_sq
-from ComputeTargets.phase_residual import cached_phase_residual
+from ComputeTargets.cumulative_table import CumulativeTable
 from ComputeTargets.primitive_phase import (
     PrimitivePhase,
     _remainder_against_two_pi,
     build_phi_samples,
-    exact_leading_phase,
     reduce_exactly_mod_2pi,
 )
+from ComputeTargets.source_grid_density import residual_node_range
 from ComputeTargets.tests import test_phase_groups
-from ComputeTargets.tests.test_gk_wkb_phase import (
-    _KExit,
-    _Proxy,
-    _Shared,
-    _run_Gk,
-)
 from ComputeTargets.tests.test_phase_groups import Case, max_relative_residual
 from ComputeTargets.tests.test_tk_source_functions import (
     Fixture,
@@ -95,21 +100,20 @@ from ComputeTargets.tests.test_tk_source_functions import (
     log_grid,
 )
 from ComputeTargets.tests.test_quadsource_integral import exact_Tk_inputs
-from ComputeTargets.tests.tk_exact_phase_standin import FakeRay as _FakeRay
-from ComputeTargets.tests.tk_exact_phase_standin import Solver as _Solver
+from ComputeTargets.tests.wkb_reference import (
+    LambdaCDMModel,
+    load_references,
+    production_source_grid,
+)
 from CosmologyConcepts import redshift, redshift_array
 from LiouvilleGreen.WKBtools import WKB_mod_2pi
 from LiouvilleGreen.constants import TWO_PI
-from Quadrature.integrators.WKB_phase_function import (
-    PHASE_SOLVER_LABEL,
-    nearest_table_node,
-)
 
 REPO_ROOT = Path(__file__).parents[2]
 
-# the modules, not the classes ComputeTargets re-exports under the same names: store() is run with
-# their ``ray`` stood in
-_GKWKB_MODULE = sys.modules["ComputeTargets.GkWKBIntegration"]
+# the module, not the class ComputeTargets re-exports under the same name: its piece builder is
+# the producer's per-sample construction
+_GKWKB_MODULE = importlib.import_module("ComputeTargets.GkWKBIntegration")
 
 EPS = 2.0**-52
 ULP_TWO_PI = float(np.spacing(TWO_PI))
@@ -117,12 +121,15 @@ ULP_TWO_PI = float(np.spacing(TWO_PI))
 # test 1: the four wavenumbers of 05's and 05a's exactness tests, and the off-node anchor's place
 EXACTNESS_K = (1.0e5, 3.0e6, 1.0e8, 3.0e8)
 OFF_NODE_FRACTION = 0.37
-# the anchor is this many residual-table nodes below the top of the WKB region, taken as the
-# largest node where k L(z) >= ANCHOR_K_L (L = tau or cs_tau): 20 e-folds' worth of phase
+# the anchor is this many nodes below the top of the WKB region, taken as the largest node of
+# residual_node_range where k tau(z) >= ANCHOR_K_L: 20 e-folds' worth of phase
 ANCHOR_NODE = 4
 ANCHOR_K_L = 100.0
-# the object's offset deltaTheta, chosen through its initial data (B = 1)
+# the object's offset deltaTheta
 DELTA_THETA = 2.0
+# the stand-in for the exact phase's small reading R (_residual_reading): its size, that of the
+# retired rho (at most ~1.5e-3 rad); nothing scored depends on its value
+RESIDUAL_SCALE = 1.0e-3
 
 # test 3: 04's phi metric (docs/levin-phase-floor/04/scripts/check_phases.py, window_rms)
 PHI_WINDOW = 9
@@ -207,47 +214,66 @@ def window_rms(u, y):
 
 
 # ------------------------------------------------------------------------------------------------
-# the producers, run as production runs them
+# the producer's construction, as production forms each sample
 # ------------------------------------------------------------------------------------------------
 
 
 class _Model:
-    """The LambdaCDM background with tables on the production source grid, built once."""
+    """The LambdaCDM background with its ``tau`` table on the production source grid, built as
+    ``compute_background`` builds it (order ``TAU_GAUSS_ORDER``, the cosmology's break points --
+    none for LambdaCDM). Built once."""
 
     model = None
-    units = None
     z_nodes = None
 
     @classmethod
     def build(cls):
         if cls.model is None:
-            _Shared.build()
-            cls.model = _Shared.lambdacdm
-            cls.units = cls.model.cosmology.units
-            cls.z_nodes = np.asarray(_Shared.z_nodes, dtype=float)
+            references = load_references()
+            grid = production_source_grid(
+                references["models"]["LambdaCDMModel"]["grid"]["z_init"]
+            )
+            z_nodes = np.array(grid.as_float_list(), dtype=float)
+            model = LambdaCDMModel()
+            c = model.cosmology
+            break_points = _cosmology_break_points(
+                c, float(z_nodes[-1]), float(z_nodes[0])
+            )
+            tau = CumulativeTable(
+                z_nodes,
+                lambda z: 1.0 / c.Hubble(z),
+                TAU_GAUSS_ORDER,
+                break_points=break_points,
+                label="tau",
+            )
+            model.functions = model.functions._replace(tau=TablePrimitive(tau, "tau"))
+            cls.model = model
+            cls.z_nodes = z_nodes
         return cls
 
 
-def _leading(model, sector: str):
-    # "Gk" only since handover prompt 22 (module docstring); the residual table keeps "Tk"
-    return model.functions.tau if sector == "Gk" else model.functions.cs_tau
-
-
-def _wkb_nodes(model, k: float, sector: str):
-    """The nodes of the residual table (descending) at which the object is well inside the WKB
-    region, ``k L(z) >= ANCHOR_K_L``, ``L`` the leading primitive (``tau`` or ``cs_tau``).
+def _residual_reading(z: float) -> float:
     """
-    leading = _leading(model, sector)
-    rho, _ = cached_phase_residual(
-        model, k, leading.table.z_nodes, sector, store_id=None
-    )
-    return [float(z) for z in rho.z_nodes if k * leading(float(z)) >= ANCHOR_K_L]
+    The stand-in for the exact phase's small reading ``R(z)`` (``phase.read(z).R``): smooth, of
+    the retired ``rho``'s size. The construction under test is exact for *any* doubles, so this is
+    not a model of the true ``R``; it is a smooth, nonzero small term for the construction to keep.
+    """
+    return RESIDUAL_SCALE * sin(log1p(z))
 
 
-def _anchor(model, k: float, sector: str, on_node: bool) -> float:
-    """``z_init``: a node of the residual table a few nodes below the top of the WKB region, or
-    37% of the way in ``log(1+z)`` to the next node down."""
-    nodes = _wkb_nodes(model, k, sector)
+def _wkb_nodes(model, k: float):
+    """The grid nodes (descending) well inside the WKB region, ``k tau(z) >= ANCHOR_K_L``, within
+    the band ``residual_node_range`` finds (on LambdaCDM it cuts nothing in the ``Gk`` sector).
+    """
+    tau = model.functions.tau
+    nodes = residual_node_range(model, k, tau.table.z_nodes, "Gk")
+    return [float(z) for z in nodes if k * tau(float(z)) >= ANCHOR_K_L]
+
+
+def _anchor(model, k: float, on_node: bool) -> float:
+    """``z_init``: a node a few nodes below the top of the WKB region, or 37% of the way in
+    ``log(1+z)`` to the next node down."""
+    nodes = _wkb_nodes(model, k)
     z_hi = nodes[ANCHOR_NODE]
     if on_node:
         return z_hi
@@ -256,103 +282,67 @@ def _anchor(model, k: float, sector: str, on_node: bool) -> float:
     return z_lo + (1.0 + z_lo) * expm1((1.0 - OFF_NODE_FRACTION) * width)
 
 
-def _initial_data(model, k: float, sector: str, z_init: float, delta: float):
-    """Initial data for which the store's algebra gives ``deltaTheta = delta`` and ``B = 1``."""
-    assert sector == "Gk", sector
-    omega_sq = Gk_omegaEff_sq(model, k, z_init)
-    dln = Gk_d_ln_omegaEff_dz(model, k, z_init)
-    extra = model.functions.epsilon(z_init) / (1.0 + z_init)
-    sqrt_omega = sqrt(sqrt(omega_sq))
-    value = sin(delta) / sqrt_omega
-    derivative = cos(delta) * sqrt_omega - (value / 2.0) * (dln + extra)
-    return value, derivative
-
-
-def _delta_theta(model, k: float, sector: str, z_init: float, value, derivative):
-    """The store's ``deltaTheta``, by its algebra (``test_gk_wkb_phase.store_algebra`` is the
-    verbatim replica)."""
-    from ComputeTargets.tests.test_gk_wkb_phase import store_algebra
-
-    assert sector == "Gk", sector
-    return store_algebra(
-        Gk_omegaEff_sq(model, k, z_init),
-        Gk_d_ln_omegaEff_dz(model, k, z_init),
-        model.functions.epsilon(z_init),
+def _piece_0(model, z_init: float, delta: float):
+    """
+    Piece 0 of a ``GkWKBIntegration``, anchored at ``z_init`` with offset ``delta``, built by the
+    producer's own ``_GkPieceBuilder``: ``c_0 = 0``, ``R_a = R(z_init)``, ``H_a = H(z_init)``. The
+    amplitude ``B`` is not read by anything here.
+    """
+    t_init = log1p(z_init)
+    return _GKWKB_MODULE._GkPieceBuilder(
+        0,
+        t_init,
         z_init,
-        value,
-        derivative,
-    )[1]
-
-
-_SERIALS = iter(range(1000, 10**9))
-
-
-def _redshifts(z_values, first_id: int):
-    """``redshift`` objects with distinct store ids, in the order given."""
-    return [redshift(store_id=first_id + i, z=float(z)) for i, z in enumerate(z_values)]
-
-
-def build_Gk(model, units, k, z_source, z_init, samples, value=0.0, derivative=1.0):
-    """
-    A stored ``GkWKBIntegration``: ``WKB_phase_function`` then the real ``store()``. Pure WKB
-    when ``z_init`` is ``None`` (anchored at ``z_source``), numerically seeded otherwise. Returns
-    ``(object, payload)``.
-    """
-    anchor = z_source.z if z_init is None else z_init
-    payload = _run_Gk(model, units, k, anchor, samples)
-    obj = GkWKBIntegration(
-        payload=None,
-        solver_labels={PHASE_SOLVER_LABEL: _Solver(PHASE_SOLVER_LABEL)},
-        model=_Proxy(model, units),
-        k=_KExit(k, units, z_exit_subh_e3=1.0e300),
-        z_source=z_source,
-        numeric_serial=None if z_init is None else next(_SERIALS),
-        z_init=z_init,
-        G_init=value,
-        Gprime_init=derivative,
-        z_sample=samples,
+        t_init,
+        z_init,
+        1.0,
+        delta,
+        0.0,
+        _residual_reading(z_init),
+        model.functions.Hubble(z_init),
     )
-    obj._compute_ref = payload
-    with mock.patch.object(_GKWKB_MODULE, "ray", _FakeRay):
-        if obj.store() is not True:
-            raise RuntimeError("build_Gk: store() did not report success")
-    return obj, payload
+
+
+def _sample(piece, k: float, tau, z: float):
+    """What ``Gk_WKB_payload`` stores for one sample on ``piece``: ``(div, mod)`` of
+    ``Theta_j`` formed and reduced exactly, and ``phi_j`` from its small terms."""
+    R = _residual_reading(z)
+    div, mod = reduce_exactly_mod_2pi(piece.theta_exact(k, tau, z, R))
+    return div, mod, piece.phi(R)
 
 
 class _Objects:
     """
-    One stored object per (sector, k, anchor) for tests 1 and 2, sampled at every node of the
-    production grid below its ``z_init``. Built once, lazily. The sector is "Gk" only since
-    handover prompt 22 (module docstring).
+    One object per (k, anchor) for tests 1 and 2: piece 0 at ``z_init`` with offset
+    ``DELTA_THETA``, sampled at every node of the production grid below its ``z_init``. Built once,
+    lazily.
     """
 
     cache = {}
 
     @classmethod
-    def get(cls, sector: str, k: float, on_node: bool):
-        key = (sector, k, on_node)
+    def get(cls, k: float, on_node: bool):
+        key = (k, on_node)
         if key not in cls.cache:
             m = _Model.build()
-            z_init = _anchor(m.model, k, sector, on_node)
+            tau = m.model.functions.tau
+            z_init = _anchor(m.model, k, on_node)
             z_samples = [float(z) for z in m.z_nodes if z < z_init]
-            samples = redshift_array(_redshifts(z_samples, 1))
-            value, derivative = _initial_data(m.model, k, sector, z_init, DELTA_THETA)
-            # a numerically seeded object: its source one node above the anchor
-            above = [float(z) for z in m.z_nodes if z > z_init][-1]
-            z_source = redshift(store_id=0, z=above)
-            obj, payload = build_Gk(
-                m.model, m.units, k, z_source, z_init, samples, value, derivative
-            )
-            delta = _delta_theta(m.model, k, sector, z_init, value, derivative)
+            piece = _piece_0(m.model, z_init, DELTA_THETA)
+            values = [
+                SimpleNamespace(
+                    theta_div_2pi=div, theta_mod_2pi=mod, theta_residual=phi
+                )
+                for div, mod, phi in (_sample(piece, k, tau, z) for z in z_samples)
+            ]
             cls.cache[key] = SimpleNamespace(
-                sector=sector,
                 k=k,
                 on_node=on_node,
                 z_init=z_init,
-                obj=obj,
-                payload=payload,
-                delta=delta,
-                leading=_leading(m.model, sector),
+                values=values,
+                delta=DELTA_THETA,
+                R_a=piece.R_anchor,
+                leading=tau,
                 z=z_samples,
             )
         return cls.cache[key]
@@ -363,12 +353,12 @@ def _anchor_name(on_node: bool) -> str:
 
 
 def _exact_theta(o, i: int):
-    """The true phase of sample ``i`` of object ``o``, in mpmath: ``-k L.delta(z_init, z) -
-    rho.delta(z_init, z) + deltaTheta``, from the same limbs, partials, rho and deltaTheta.
+    """The true phase of sample ``i`` of object ``o``, in mpmath: ``-k tau.delta(z_init, z) -
+    R_a + R(z) + deltaTheta``, from the same limbs, partials, readings and deltaTheta.
     """
     z = o.z[i]
     large = -_MP.mpf(o.k) * _mp_leading_delta(o.leading, o.z_init, z)
-    return large - _MP.mpf(o.payload["rho_delta_sample"][i]) + _MP.mpf(o.delta)
+    return large - _MP.mpf(o.R_a) + _MP.mpf(_residual_reading(z)) + _MP.mpf(o.delta)
 
 
 # ------------------------------------------------------------------------------------------------
@@ -378,16 +368,17 @@ def _exact_theta(o, i: int):
 
 class TestStoredRemainderIsExact(unittest.TestCase):
     def test_remainder_and_cycle_count_against_2pi(self):
+        """On the producer's piece builder (module docstring), since handover prompt 23."""
         lines = []
         for sector in ("Gk",):
             for on_node in (True, False):
                 for k in EXACTNESS_K:
                     with self.subTest(sector=sector, anchor=_anchor_name(on_node), k=k):
-                        o = _Objects.get(sector, k, on_node)
+                        o = _Objects.get(k, on_node)
                         self.assertNotEqual(o.delta, 0.0)
                         worst = 0.0
                         largest = 0.0
-                        for i, value in enumerate(o.obj.values):
+                        for i, value in enumerate(o.values):
                             theta = _exact_theta(o, i)
                             div, rem = _mp_reduce(theta)
                             largest = max(largest, abs(float(theta)))
@@ -403,7 +394,7 @@ class TestStoredRemainderIsExact(unittest.TestCase):
                             worst = max(worst, err)
                         lines.append(
                             f"   {sector} z_init {_anchor_name(on_node)}, k={k:.0e}: "
-                            f"{len(o.obj.values)} samples, max |theta| {largest:.3e} rad, "
+                            f"{len(o.values)} samples, max |theta| {largest:.3e} rad, "
                             f"worst |mod - exact| {worst:.3e} rad = "
                             f"{worst / ULP_TWO_PI:.3f} ulp(2pi)"
                         )
@@ -473,17 +464,20 @@ class TestStoredRemainderIsExact(unittest.TestCase):
 
 class TestResidualIsTheSmallPart(unittest.TestCase):
     def test_residual_and_its_reconstruction(self):
+        """On the producer's piece builder (module docstring), since handover prompt 23: the
+        residual is ``phi_0 = deltaTheta - R_a + R``, where it was ``deltaTheta - rho.delta``.
+        """
         lines = []
         for sector in ("Gk",):
             for on_node in (True, False):
                 for k in EXACTNESS_K:
                     with self.subTest(sector=sector, anchor=_anchor_name(on_node), k=k):
-                        o = _Objects.get(sector, k, on_node)
+                        o = _Objects.get(k, on_node)
                         worst_r, worst_mod = 0.0, 0.0
-                        for i, value in enumerate(o.obj.values):
-                            rho = o.payload["rho_delta_sample"][i]
-                            small = abs(o.delta) + abs(rho)
-                            exact_r = _MP.mpf(o.delta) - _MP.mpf(rho)
+                        for i, value in enumerate(o.values):
+                            R = _residual_reading(o.z[i])
+                            small = abs(o.delta) + abs(o.R_a) + abs(R)
+                            exact_r = _MP.mpf(o.delta) - _MP.mpf(o.R_a) + _MP.mpf(R)
                             err_r = float(abs(_MP.mpf(value.theta_residual) - exact_r))
                             worst_r = max(worst_r, err_r / (4.0 * EPS * small))
 
@@ -498,7 +492,7 @@ class TestResidualIsTheSmallPart(unittest.TestCase):
                             )
                         lines.append(
                             f"   {sector} z_init {_anchor_name(on_node)}, k={k:.0e}: "
-                            f"theta_residual against deltaTheta - rho.delta, worst / bound "
+                            f"theta_residual against deltaTheta - R_a + R, worst / bound "
                             f"{worst_r:.3f}; reconstructed remainder, worst / bound "
                             f"{worst_mod:.3f}"
                         )
@@ -516,8 +510,10 @@ class TestResidualIsTheSmallPart(unittest.TestCase):
 class _NoiseSource:
     """
     Test 3's ``GkSource``: at ``z_R = 0.1`` and ``k = 3e8``, assembled by
-    ``assemble_GkSource_values`` from one pure-WKB ``GkWKBIntegration`` per source redshift, the
+    ``assemble_GkSource_values`` from one pure-WKB object per source redshift, the
     ``NOISE_SOURCES`` grid nodes below the top of the WKB region; its phase from ``_build_phase``.
+    A pure-WKB object is anchored at ``z_s`` with ``deltaTheta = 0``: its initial data ``G = 0``,
+    ``G' > 0`` give ``atan2(0, positive) = 0`` in ``_match``.
     """
 
     built = None
@@ -527,39 +523,67 @@ class _NoiseSource:
         if cls.built is None:
             m = _Model.build()
             k = NOISE_K
-            top = _wkb_nodes(m.model, k, "Gk")[ANCHOR_NODE]
+            top = _wkb_nodes(m.model, k)[ANCHOR_NODE]
             sources = [float(z) for z in m.z_nodes if z <= top][:NOISE_SOURCES]
             cls.built = _assembled_source(
-                m, k, NOISE_Z_RESPONSE, sources, lambda i, z: (None, 0.0, 1.0)
+                m, k, NOISE_Z_RESPONSE, sources, lambda i, z: (None, 0.0)
             )
         return cls.built
+
+
+_SERIALS = iter(range(1000, 10**9))
+
+
+def _redshifts(z_values, first_id: int):
+    """``redshift`` objects with distinct store ids, in the order given."""
+    return [redshift(store_id=first_id + i, z=float(z)) for i, z in enumerate(z_values)]
+
+
+def _stored_value(m, k: float, z_s: float, z_init, delta: float, z_response):
+    """
+    The ``GkWKBValue`` a single-piece ``GkWKBIntegration`` for source ``z_s`` stores at
+    ``z_response``: piece 0 anchored at ``z_init`` (``z_s`` itself when ``z_init`` is ``None``, a
+    pure-WKB object, whose ``z_init`` the store holds as null), ``Theta_0`` and ``phi_0`` from the
+    producer's piece builder, ``G_WKB = amplitude sin Theta`` as ``Gk_WKB_payload`` forms it. The
+    amplitude, omega and H ratio are placeholders: ``assemble_GkSource_values`` only checks them.
+    """
+    tau = m.model.functions.tau
+    anchor = z_s if z_init is None else z_init
+    piece = _piece_0(m.model, anchor, delta)
+    div, mod, phi = _sample(piece, k, tau, z_response.z)
+    amplitude = 1.0
+    return _GKWKB_MODULE.GkWKBValue(
+        None,
+        z_response,
+        H_ratio=1.0,
+        theta_mod_2pi=mod,
+        theta_div_2pi=div,
+        G_WKB=amplitude * sin(mod),
+        sin_coeff=1.0,
+        cos_coeff=0.0,
+        z_init=z_init,
+        theta_residual=phi,
+        amplitude=amplitude,
+        omega=1.0,
+        piece_index=0,
+    )
 
 
 def _assembled_source(m, k, z_response_value, sources, initial):
     """
     A ``GkSource`` stand-in assembled by ``assemble_GkSource_values``' own body from one stored
-    ``GkWKBIntegration`` per source redshift (``sources``, descending), each sampled at the
-    response redshift alone. ``initial(i, z_s)`` gives ``(z_init or None, G_init, G'_init)``.
-    Returns the stand-in source, its values with WKB data (ascending in ``z_s``) and the
-    ``GkWKBValue`` of each source (ascending).
+    value per source redshift (``sources``, descending), each at the response redshift alone.
+    ``initial(i, z_s)`` gives ``(z_init or None, deltaTheta)``. Returns the stand-in source, its
+    values with WKB data (ascending in ``z_s``) and the ``GkWKBValue`` of each source
+    (ascending).
     """
     z_response = redshift(store_id=1, z=float(z_response_value))
     z_sources = _redshifts(sources, 10)
     WKB_data = {}
     wkb_values = []
     for i, z_s in enumerate(z_sources):
-        z_init, value, derivative = initial(i, z_s.z)
-        obj, _ = build_Gk(
-            m.model,
-            m.units,
-            k,
-            z_s,
-            z_init,
-            redshift_array([z_response]),
-            value,
-            derivative,
-        )
-        (wkb,) = obj.values
+        z_init, delta = initial(i, z_s.z)
+        wkb = _stored_value(m, k, z_s.z, z_init, delta, z_response)
         wkb._parent_serial = next(_SERIALS)
         WKB_data[z_s.store_id] = wkb
         wkb_values.append(wkb)
@@ -665,9 +689,11 @@ class _WrapSource:
     """
     Test 4's ``GkSource``: numerically seeded objects at ``k = 3e8`` over the source nodes where
     ``k tau(z_s)`` is 25-80, each anchored two grid nodes below its source, so that the numeric
-    span term ``k tau.delta(z_s, z_init)`` of ``phi_G`` is present and ~3 rad, with initial data whose ``deltaTheta`` falls by 0.35 rad from one source to the next,
-    from 3 rad: it wraps through ``-pi`` to ``+pi`` twice. Assembled by
-    ``assemble_GkSource_values``, so the rectifier repairs the wraps on the cycle counts.
+    span term ``k tau.delta(z_s, z_init)`` of ``phi_G`` is present and ~3 rad, with a
+    ``deltaTheta`` that falls by 0.35 rad from one source to the next, from 3 rad, reduced into
+    ``(-pi, pi]`` as ``_match``'s ``atan2`` returns it: it wraps through ``-pi`` to ``+pi`` twice.
+    Assembled by ``assemble_GkSource_values``, so the rectifier repairs the wraps on the cycle
+    counts.
     """
 
     built = None
@@ -678,10 +704,7 @@ class _WrapSource:
             m = _Model.build()
             k = WRAP_K
             tau = m.model.functions.tau
-            rho, _ = cached_phase_residual(
-                m.model, k, tau.table.z_nodes, "Gk", store_id=None
-            )
-            top = float(rho.z_nodes[0])
+            top = float(residual_node_range(m.model, k, tau.table.z_nodes, "Gk")[0])
             nodes = [float(z) for z in m.z_nodes]
             below = {
                 nodes[j]: nodes[j + WRAP_INIT_NODES_BELOW]
@@ -701,9 +724,7 @@ class _WrapSource:
                 # sources are descending in z; deltaTheta falls with rising z_s
                 target = WRAP_DELTA_START - WRAP_DELTA_STEP * (n - 1 - i)
                 cls.targets[z_s] = target
-                z_init = below[z_s]
-                value, derivative = _initial_data(m.model, k, "Gk", z_init, target)
-                return z_init, value, derivative
+                return below[z_s], atan2(sin(target), cos(target))
 
             cls.built = _assembled_source(m, k, WRAP_Z_RESPONSE, sources, initial)
         return cls.built
@@ -784,7 +805,7 @@ class TestTheConsumers(unittest.TestCase):
         lines = []
         # (T's half went with the transfer function's residual path: module docstring)
 
-        # G: the GkSource of test 3, pure WKB, so the exact phase is -k tau.delta(z_s, z_R) - rho
+        # G: the GkSource of test 3, pure WKB, so the exact phase is -k tau.delta(z_s, z_R) + r
         src = _NoiseSource.get()
         phase, _ = _build_G(src)
         self.assertTrue(phase.exact_remainder)
@@ -792,8 +813,8 @@ class TestTheConsumers(unittest.TestCase):
         worst = 0.0
         for v in src.values:
             z_s = v.z_source.z
-            # the producer's phase at z_R: -(k tau.delta(z_s, z_R) + rho.delta(z_s, z_R)),
-            # deltaTheta = 0 for a pure-WKB object; theta_residual = -rho.delta exactly
+            # the producer's phase at z_R: -(k tau.delta(z_s, z_R) + R(z_s) - R(z_R)),
+            # deltaTheta = 0 for a pure-WKB object; theta_residual = R(z_R) - R(z_s)
             exact = -_MP.mpf(src.k) * _mp_leading_delta(
                 tau, z_s, src.z_response.z
             ) + _MP.mpf(v.WKB.theta_residual)
@@ -910,26 +931,18 @@ class TestNothingElseMoves(unittest.TestCase):
             f"{constants} node constants identical under both reducers"
         )
 
-    def test_rho_and_the_background_tables(self):
-        """(b) The producer's ``rho.delta`` is the residual table's own, bit for bit, and the
-        table's ``delta`` is still ``node_term + (p_b - p_a)`` (05's formula)."""
-        m = _Model.build()
-        for sector in ("Gk",):
-            o = _Objects.get(sector, 1.0e8, False)
-            rho, _ = cached_phase_residual(
-                m.model, o.k, o.leading.table.z_nodes, sector, store_id=None
+    def test_the_background_table(self):
+        """(b) The background table's ``delta`` is still ``node_term + (p_b - p_a)`` (05's
+        formula). Until handover prompt 23 this also checked that the producer's ``rho.delta``
+        was the residual table's own, bit for bit; the table is gone."""
+        o = _Objects.get(1.0e8, False)
+        table = o.leading.table
+        for z in o.z[::13]:
+            j_a, j_b, p_a, p_b = table.delta_parts(o.z_init, z)
+            self.assertEqual(
+                float.hex(table.delta(o.z_init, z)),
+                float.hex(table.node_term(j_a, j_b) + (p_b - p_a)),
             )
-            node = nearest_table_node(rho, o.z_init)
-            anchor = rho.delta(o.z_init, node)
-            for z, got in zip(o.z, o.payload["rho_delta_sample"]):
-                self.assertEqual(float.hex(got), float.hex(anchor + rho.delta(node, z)))
-            table = o.leading.table
-            for z in o.z[::13]:
-                j_a, j_b, p_a, p_b = table.delta_parts(o.z_init, z)
-                self.assertEqual(
-                    float.hex(table.delta(o.z_init, z)),
-                    float.hex(table.node_term(j_a, j_b) + (p_b - p_a)),
-                )
 
     def test_the_numeric_producers_and_QuadSource_import_nothing_this_prompt_changed(
         self,
@@ -937,7 +950,9 @@ class TestNothingElseMoves(unittest.TestCase):
         """
         (b), (c) The numeric producers and ``QuadSource`` run no code this prompt changed: none of
         the modules they import, followed through this repository, is one it changed. (The
-        changed ``LiouvilleGreen/WKBtools.py`` holds docstrings and comments only.)
+        changed ``LiouvilleGreen/WKBtools.py`` holds docstrings and comments only.) Since handover
+        prompt 23 the residual table and ``WKB_phase_function``, which prompt 06 changed and
+        checked respectively, are not in either list: both are deleted.
         """
         changed = {
             "ComputeTargets.primitive_phase",
@@ -946,7 +961,6 @@ class TestNothingElseMoves(unittest.TestCase):
             "ComputeTargets.GkSource",
             "ComputeTargets.GkSourcePolicyData",
             "ComputeTargets.TkSourceFunctions",
-            "Quadrature.integrators.WKB_phase_function",
         }
 
         def imports(module: str):
@@ -971,7 +985,6 @@ class TestNothingElseMoves(unittest.TestCase):
             "ComputeTargets.TkNumericIntegration",
             "ComputeTargets.QuadSource",
             "ComputeTargets.BackgroundModel",
-            "ComputeTargets.phase_residual",
             "ComputeTargets.cumulative_table",
         ):
             seen = set()

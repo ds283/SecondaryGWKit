@@ -13,9 +13,11 @@ names.
 - `TestConfigFingerprint`: `config/fingerprint.py` and the config's naming of it.
 
 The golden files are under `data/`, one per format change and never overwritten. `GOLDEN` is the
-current one, handover prompt 22's, at format 7: `TkWKBIntegration`'s key holds the exact phase's
-settings in place of `rho_gauss_order`, and its pieces (`TkWKBPiece`) are among its value tables.
-`GOLDEN_06`, format 6, is `datastore-integrity-09c`'s with DatastoreKit's `encoding_format` added.
+current one, handover prompt 23's, at format 8: `GkWKBIntegration`'s key holds the exact phase's
+settings in place of the residual table's Gauss order, and its pieces (`GkWKBPiece`) are among its
+value tables. `GOLDEN_07`, format 7, is handover prompt 22's, which did the same for
+`TkWKBIntegration` (`TkWKBPiece`). `GOLDEN_06`, format 6, is `datastore-integrity-09c`'s with
+DatastoreKit's `encoding_format` added.
 
 Stores are built with `StoreFixtures.real_store_fixtures` in temporary directories. No Ray is
 initialised and nothing under `var/` is opened; `TestConfigFingerprint` reads
@@ -45,7 +47,8 @@ from StoreFixtures.real_store_fixtures import build_full_store
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data"
-GOLDEN = DATA / "full_store_fingerprint_handover-22.json"
+GOLDEN = DATA / "full_store_fingerprint_handover-23.json"
+GOLDEN_07 = DATA / "full_store_fingerprint_handover-22.json"
 GOLDEN_06 = DATA / "full_store_fingerprint_runregistry-extraction-06.json"
 GOLDEN_09C = DATA / "full_store_fingerprint_datastore-integrity-09c.json"
 DIGEST_09C = "6576b85d72e8acb547bca59f9fd0214c3e96ef45a3cbc41298a4dff85192e759"
@@ -150,7 +153,7 @@ class TestConfigFingerprint(_FullStores):
         self.assertIs(loaded, config.fingerprint.fingerprinter)
         self.assertIsInstance(loaded, DatastoreKitFingerprinter)
         self.assertEqual(loaded.fingerprint_format, FINGERPRINT_FORMAT)
-        self.assertEqual(FINGERPRINT_FORMAT, 7)
+        self.assertEqual(FINGERPRINT_FORMAT, 8)
         self.assertIs(loaded.factories, config.datastore.factories)
 
     def test_the_fingerprinter_takes_the_golden_fingerprint(self):
@@ -178,7 +181,7 @@ class TestConfigFingerprint(_FullStores):
         """Handover prompt 22 changed TkWKBIntegration's spec; QuadSourceIntegral's key resolves
         its Tq and Tr WKB rows to their own identities, so it moves with them. Nothing else.
         """
-        golden = json.loads(GOLDEN.read_text())
+        golden = json.loads(GOLDEN_07.read_text())
         old = json.loads(GOLDEN_06.read_text())
         self.assertEqual(
             (golden["fingerprint_format"], old["fingerprint_format"]), (7, 6)
@@ -189,6 +192,27 @@ class TestConfigFingerprint(_FullStores):
             if golden["classes"][name] != old["classes"].get(name)
         }
         self.assertEqual(moved, {"TkWKBIntegration", QSI})
+        self.assertEqual(set(golden["classes"]), set(old["classes"]))
+
+    def test_format_8_moved_only_the_classes_keyed_on_gk_wkb(self):
+        """Handover prompt 23 changed GkWKBIntegration's spec (its key leaves, and GkWKBPiece among
+        its value tables). A GkSource's key resolves its parent set's WKB rows to their own
+        identities, a GkSourcePolicyData's key names its GkSource, and a QuadSourceIntegral's names
+        its GkSourcePolicyData, so those three move with it. Nothing else.
+        """
+        golden = json.loads(GOLDEN.read_text())
+        old = json.loads(GOLDEN_07.read_text())
+        self.assertEqual(
+            (golden["fingerprint_format"], old["fingerprint_format"]), (8, 7)
+        )
+        moved = {
+            name
+            for name in golden["classes"]
+            if golden["classes"][name] != old["classes"].get(name)
+        }
+        self.assertEqual(
+            moved, {"GkWKBIntegration", "GkSource", "GkSourcePolicyData", QSI}
+        )
         self.assertEqual(set(golden["classes"]), set(old["classes"]))
 
 

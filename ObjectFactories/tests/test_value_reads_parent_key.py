@@ -38,7 +38,6 @@ from pathlib import Path
 import sqlalchemy as sqla
 from sqlalchemy.exc import MultipleResultsFound
 
-import ComputeTargets.phase_residual as phase_residual
 from ComputeTargets import GkNumericIntegration, TkNumericIntegration
 from CosmologyConcepts import redshift, wavenumber, wavenumber_exit_time
 from CosmologyConcepts.wavenumber import (
@@ -251,7 +250,7 @@ def _gk_wkb(
         wavenumber_exit_serial=K_EXIT.store_id,
         model_serial=MODEL.store_id,
         numeric_serial=numeric_serial,
-        rho_gauss_order=phase_residual.RHO_GAUSS_ORDER,
+        **exact_phase_key_row(),
         solver_serial=1,
         z_source_serial=z_source_serial,
         z_min_serial=2,

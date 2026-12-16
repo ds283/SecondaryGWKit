@@ -1,0 +1,22 @@
+Q5 for G: |c2| <= 5e-06 for the consumer's phase rate and the stored omega at every w (rules.md §4)
+Sources: grid nodes with max(8, x(z_e2)) <= x < 1000 (the adapter's domain stops at z_e2); z_R the lowest node (x = 1000)
+
+    w  reading                n           x range           c2           c4           c6       rms   max|rel|
+  1/3  consumer phase rate   40    10.00-  891.25   1.8106e-12  -1.0104e-09   9.2314e-08  2.52e-01  2.152e-16
+  1/3  stored omega         164    20.42-  870.96  -1.4130e-11   3.6575e-08  -1.5137e-05  2.01e-01  3.559e-15
+  1/3  209 sources, x in [8.128, 977.237] (x(z_e2) = 7.389); stored omega disagreements across objects 0; WARNING in assembly: False; prompt 16's production c2 -; threshold met: True (6.3 s)
+
+  2/9  consumer phase rate   40    10.00-  891.25   1.0559e-10  -2.1037e-08   1.5359e-06  1.29e-01  5.088e-13
+  2/9  stored omega         188    24.17-  874.31  -4.1302e-11   8.0959e-08  -3.5222e-05  1.88e-01  1.718e-14
+  2/9  246 sources, x in [8.913, 980.995] (x(z_e2) = 8.867); stored omega disagreements across objects 0; WARNING in assembly: False; prompt 16's production c2 0.05499996; threshold met: True (5.0 s)
+
+  1/5  consumer phase rate   40    10.00-  891.25   1.5497e-10   3.0153e-09  -1.3721e-05  6.76e-01  4.469e-11
+  1/5  stored omega         194    25.12-  879.02   2.5143e-12  -8.6742e-08   6.9320e-05  1.79e-01  1.408e-14
+  1/5  254 sources, x in [9.290, 981.748] (x(z_e2) = 9.236); stored omega disagreements across objects 0; WARNING in assembly: False; prompt 16's production c2 0.07031245; threshold met: True (11.0 s)
+
+  1/9  consumer phase rate   39    11.22-  891.25  -6.1754e-10   3.4452e-06  -8.2652e-04  7.88e-02  2.661e-10
+  1/9  stored omega         221    30.20-  884.44  -1.7115e-10   7.6987e-07  -6.4916e-04  2.17e-01  1.520e-14
+  1/9  293 sources, x in [11.134, 984.767] (x(z_e2) = 11.084); stored omega disagreements across objects 0; WARNING in assembly: False; prompt 16's production c2 0.15624992; threshold met: True (16.6 s)
+
+VERDICT: every w meets |c2| <= 5e-06 in the consumer's phase rate and the stored omega
+wall time 41.6 s

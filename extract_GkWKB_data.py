@@ -155,6 +155,11 @@ def plot_Gk(
     H_ratio_column = []
     omega_WKB_sq_column = []
     WKB_criterion_column = []
+    # the exact phase's readings on a WKB row (handover prompt 23): the amplitude
+    # B_j sqrt(H_a/H) omega^-1/2, the exact omega and the piece; None on a numeric row
+    amplitude_column = []
+    omega_column = []
+    piece_index_column = []
     type_column = []
 
     analytic_rad_points = []
@@ -204,6 +209,9 @@ def plot_Gk(
         H_ratio_column.extend(None for _ in range(len(values)))
         omega_WKB_sq_column.extend(value.omega_WKB_sq for value in values)
         WKB_criterion_column.extend(value.WKB_criterion for value in values)
+        amplitude_column.extend(None for _ in range(len(values)))
+        omega_column.extend(None for _ in range(len(values)))
+        piece_index_column.extend(None for _ in range(len(values)))
         type_column.extend(0 for _ in range(len(values)))
 
     theta_x = None
@@ -247,6 +255,9 @@ def plot_Gk(
         H_ratio_column.extend(value.H_ratio for value in values)
         omega_WKB_sq_column.extend(value.omega_WKB_sq for value in values)
         WKB_criterion_column.extend(value.WKB_criterion for value in values)
+        amplitude_column.extend(value.amplitude for value in values)
+        omega_column.extend(value.omega for value in values)
+        piece_index_column.extend(value.piece_index for value in values)
         type_column.extend(1 for _ in range(len(values)))
 
     if len(analytic_rad_points) > 0:
@@ -362,6 +373,9 @@ def plot_Gk(
             "H_ratio": H_ratio_column,
             "omega_WKB_sq": omega_WKB_sq_column,
             "WKB_criterion": WKB_criterion_column,
+            "amplitude": amplitude_column,
+            "omega": omega_column,
+            "piece_index": piece_index_column,
             "type": type_column,
         }
     )
@@ -482,9 +496,10 @@ def run_pipeline(model_data):
 
         # query the list of GkNumeric and GkWKB data for this k, z_source combination.
         # GkNumericIntegration keeps its tolerance pair -- it reaches a DOP853 solver -- while
-        # GkWKBIntegration lost it to rho_gauss_order in prompt 05 of
-        # prompts/tolerance-convergence, and that order is read from its single declaration
-        # rather than supplied here. So the two lookups no longer share one payload.
+        # GkWKBIntegration lost it in prompt 05 of prompts/tolerance-convergence, and its accuracy
+        # half of the key -- since handover prompt 23 the exact phase's settings -- is read from
+        # exact_phase_settings() by the factory rather than supplied here. So the two lookups no
+        # longer share one payload.
         query_payload = {
             "solver_labels": [],
             "model": model_proxy,

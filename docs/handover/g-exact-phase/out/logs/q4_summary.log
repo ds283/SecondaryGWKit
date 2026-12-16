@@ -1,0 +1,96 @@
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+Q4: the worst |G_c - G_Rep|/env per model, over the band and over the intervals holding or next to a declared point (rules.md §1)
+
+LambdaCDM (50 cells, 0 with an interval near a point):
+  unsplit  band 3.785e-14 (3 s.f. 3.79e-14), near a point none (3 s.f. None); unrepresented sources 0; on Part 4's 6 cells vs tight 7.191e-10 (end intervals 7.114e-10), (d) exact 7.191e-10
+  pair     band 3.785e-14 (3 s.f. 3.79e-14), near a point none (3 s.f. None); unrepresented sources 0; on Part 4's 6 cells vs tight 7.191e-10 (end intervals 7.114e-10), (d) exact 7.191e-10
+  side     band 3.785e-14 (3 s.f. 3.79e-14), near a point none (3 s.f. None); unrepresented sources 0; on Part 4's 6 cells vs tight 7.191e-10 (end intervals 7.114e-10), (d) exact 7.191e-10
+  Part 4's shards, (d) vs tight: 1.124e-07; side == G_part bit for bit in 6/6 cells
+
+QCD (50 cells, 21 with an interval near a point):
+  unsplit  band 1.423e-04 (3 s.f. 0.000142), near a point 6.168e-06 (3 s.f. 6.17e-06); unrepresented sources 0; on Part 4's 6 cells vs tight 1.423e-04 (end intervals 2.258e-05), (d) exact 1.913e-09
+  pair     band 2.700e-04 (3 s.f. 0.00027), near a point 2.700e-04 (3 s.f. 0.00027); unrepresented sources 0; on Part 4's 6 cells vs tight 1.423e-04 (end intervals 2.258e-05), (d) exact 1.913e-09
+  side     band 1.423e-04 (3 s.f. 0.000142), near a point 1.537e-05 (3 s.f. 1.54e-05); unrepresented sources 0; on Part 4's 6 cells vs tight 1.423e-04 (end intervals 2.258e-05), (d) exact 1.913e-09
+  Part 4's shards, (d) vs tight: 1.407e-04; side == G_part bit for bit in 6/6 cells
+
+RULE: unsplit passes True; pair passes False; VERDICT: unsplit
+
+the ten cells where unsplit/side is largest:
+  QCD k index 37: unsplit 1.234e-06 side 2.489e-08 (ratio 49.6); worst interval 6 z 8.594416e+11..8.636136e+11 (above a discontinuity; near a point True)
+  QCD k index 38: unsplit 2.275e-06 side 5.650e-08 (ratio 40.3); worst interval 27 z 8.594416e+11..8.636136e+11 (above a discontinuity; near a point True)
+  QCD k index 39: unsplit 9.567e-07 side 9.104e-08 (ratio 10.5); worst interval 43 z 8.636136e+11..8.695147e+11 (holding one; near a point True)
+  QCD k index 40: unsplit 2.315e-06 side 6.663e-07 (ratio 3.47); worst interval 54 z 8.594416e+11..8.636136e+11 (above a discontinuity; near a point True)
+  LambdaCDM k index 0: unsplit 3.785e-14 side 3.785e-14 (ratio 1); worst interval 74 z 3.180850e+08..3.254961e+08 (below every one; near a point False)
+  LambdaCDM k index 5: unsplit 1.437e-14 side 1.437e-14 (ratio 1); worst interval 37 z 1.670075e+09..1.708986e+09 (below every one; near a point False)
+  LambdaCDM k index 10: unsplit 1.475e-14 side 1.475e-14 (ratio 1); worst interval 39 z 3.654491e+09..3.739638e+09 (below every one; near a point False)
+  LambdaCDM k index 15: unsplit 1.550e-14 side 1.550e-14 (ratio 1); worst interval 57 z 7.293017e+09..7.462939e+09 (below every one; near a point False)
+  LambdaCDM k index 20: unsplit 1.673e-14 side 1.673e-14 (ratio 1); worst interval 62 z 1.811394e+10..1.832375e+10 (below every one; near a point False)
+  LambdaCDM k index 25: unsplit 1.658e-14 side 1.658e-14 (ratio 1); worst interval 45 z 4.711119e+10..4.765685e+10 (below every one; near a point False)
+
+the ten cells where pair/side is largest:
+  QCD k index 38: pair 1.041e-06 side 5.650e-08 (ratio 18.4); worst interval 26 z 8.636136e+11..8.695147e+11 (holding one; near a point True)
+  QCD k index 37: pair 3.715e-07 side 2.489e-08 (ratio 14.9); worst interval 5 z 8.636136e+11..8.695147e+11 (holding one; near a point True)
+  QCD k index 40: pair 2.415e-06 side 6.663e-07 (ratio 3.62); worst interval 53 z 8.636136e+11..8.695147e+11 (holding one; near a point True)
+  QCD k index 42: pair 1.009e-05 side 3.607e-06 (ratio 2.8); worst interval 75 z 8.636136e+11..8.695147e+11 (holding one; near a point True)
+  QCD k index 45: pair 9.338e-05 side 4.211e-05 (ratio 2.22); worst interval 104 z 8.636136e+11..8.695147e+11 (holding one; near a point True)
+  QCD k index 47: pair 2.700e-04 side 1.292e-04 (ratio 2.09); worst interval 119 z 8.636136e+11..8.695147e+11 (holding one; near a point True)
+  QCD k index 46: pair 1.144e-04 side 6.727e-05 (ratio 1.7); worst interval 112 z 8.636136e+11..8.695147e+11 (holding one; near a point True)
+  QCD k index 39: pair 1.037e-07 side 9.104e-08 (ratio 1.14); worst interval 41 z 8.736187e+11..8.837397e+11 (above a discontinuity; near a point False)
+  QCD k index 41: pair 1.924e-06 side 1.775e-06 (ratio 1.08); worst interval 66 z 8.636136e+11..8.695147e+11 (holding one; near a point True)
+  LambdaCDM k index 0: pair 3.785e-14 side 3.785e-14 (ratio 1); worst interval 74 z 3.180850e+08..3.254961e+08 (below every one; near a point False)
+
+SEEDED: (k, z_R) whose seeded z_s range holds a declared point: 4 of 100 up to Part 4's band top; 39 of 100 up to the grid's top
+  QCD k index 0 (z_R 3.123476e+08, seeded from 1.484224e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 5 (z_R 7.158370e+08, seeded from 3.434356e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 10 (z_R 1.678785e+09, seeded from 7.835622e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 15 (z_R 3.937094e+09, seeded from 1.777180e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 20 (z_R 8.919681e+09, seeded from 4.024787e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 25 (z_R 2.020798e+10, seeded from 9.149571e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 30 (z_R 4.578217e+10, seeded from 2.109415e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 35 (z_R 1.037218e+11, seeded from 4.930652e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 1 (z_R 3.670054e+08, seeded from 1.757746e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 6 (z_R 8.607029e+08, seeded from 4.053830e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 11 (z_R 2.018525e+09, seeded from 9.232484e+09): to band top [('kink', '1.187214e+10')]; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 16 (z_R 4.626047e+09, seeded from 2.092928e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 21 (z_R 1.048054e+10, seeded from 4.739951e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 26 (z_R 2.392721e+10, seeded from 1.080085e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 31 (z_R 5.379359e+10, seeded from 2.496749e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 36 (z_R 1.218720e+11, seeded from 5.872120e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 2 (z_R 4.312277e+08, seeded from 2.080327e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 7 (z_R 1.011317e+09, seeded from 4.782589e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 12 (z_R 2.371747e+09, seeded from 1.087655e+10): to band top [('kink', '1.187214e+10')]; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 17 (z_R 5.435559e+09, seeded from 2.464681e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 22 (z_R 1.180297e+10, seeded from 5.583245e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 27 (z_R 2.789917e+10, seeded from 1.275824e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 32 (z_R 6.320694e+10, seeded from 2.956715e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 37 (z_R 1.431984e+11, seeded from 7.030887e+11): to band top [('discontinuity', '8.644781e+11')]; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 3 (z_R 5.066883e+08, seeded from 2.460380e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 8 (z_R 1.215980e+09, seeded from 5.639939e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 13 (z_R 2.786779e+09, seeded from 1.281177e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 18 (z_R 6.460720e+09, seeded from 2.902390e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 23 (z_R 1.180297e+10, seeded from 6.578849e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 28 (z_R 3.316102e+10, seeded from 1.507879e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 33 (z_R 7.512793e+10, seeded from 3.503466e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 38 (z_R 1.682567e+11, seeded from 8.424681e+11): to band top [('discontinuity', '8.644781e+11')]; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 4 (z_R 6.092281e+08, seeded from 2.907819e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 9 (z_R 1.428765e+09, seeded from 6.648661e+09): to band top []; to grid top [('kink', '1.187214e+10'), ('discontinuity', '8.644781e+11')]
+  QCD k index 14 (z_R 3.274438e+09, seeded from 1.508987e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 19 (z_R 7.591282e+09, seeded from 3.417792e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 24 (z_R 1.180297e+10, seeded from 7.755983e+10): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 29 (z_R 3.896387e+10, seeded from 1.783035e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]
+  QCD k index 34 (z_R 8.827457e+10, seeded from 4.154401e+11): to band top []; to grid top [('discontinuity', '8.644781e+11')]

@@ -40,7 +40,6 @@ from datetime import datetime
 
 import sqlalchemy as sqla
 
-import ComputeTargets.phase_residual as phase_residual
 from CosmologyConcepts import redshift
 from config.datastore import factories as _factories
 from ObjectFactories.GkNumericIntegration import (
@@ -145,7 +144,7 @@ def _gk_wkb_parent(s: Store, serial: int, WKB_criterion: float, tagged: bool) ->
         label=f"gkwkb-{serial}",
         wavenumber_exit_serial=K_EXIT.store_id,
         model_serial=MODEL.store_id,
-        rho_gauss_order=phase_residual.RHO_GAUSS_ORDER,
+        **exact_phase_key_row(),
         solver_serial=1,
         z_source_serial=1,
         z_min_serial=2,

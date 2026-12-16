@@ -113,7 +113,8 @@ class TkNumericIntegration(DatastoreObject):
     # The value, and why it is this one rather than BREAK_POINT_DISCONTINUITY, is argued at the
     # numeric_with_phase_cut call site in compute() below.
     #
-    # This follows GkWKBIntegration.PHASE_SOLVER_LABEL_BASE and BackgroundModel.TAU_SOLVER_LABEL:
+    # This follows GkWKBIntegration.PHASE_SOLVER_LABEL_BASE (since handover prompt 23 the exact
+    # phase's label, ComputeTargets/exact_phase_solver.py) and BackgroundModel.TAU_SOLVER_LABEL:
     # a class constant, so that a caller which has only the class can read it.
     BREAK_POINT_KIND = BREAK_POINT_ALL
 

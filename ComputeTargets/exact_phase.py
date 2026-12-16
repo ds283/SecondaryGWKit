@@ -4,10 +4,10 @@ The exact non-oscillatory phase of the transfer function T_k and the Green's fun
 junction near z_e5, and its K (Kummer's equation as an initial-value problem) above it, up to z_e2
 (`handover` design ``docs/handover/PHASE-REPAIR-DESIGN.md`` §1.1, prompt 21).
 
-**Nothing in production calls this module yet.** Production's WKB objects stay on the residual
-phase rho (``phase_residual``) until `handover` prompt 22 builds T_k's on this, and prompt 23 G_k's.
-They call only ``cached_exact_phase``, so that a stored pipeline stage could later replace the
-cache without touching them (design §2, P2).
+**Both WKB sectors are built on this:** ``TkWKBIntegration`` since `handover` prompt 22 and
+``GkWKBIntegration`` since prompt 23, which retired the residual phase rho (``phase_residual``)
+they had been built from. They call only ``cached_exact_phase``, so that a stored pipeline stage
+could later replace the cache without touching them (design §2, P2).
 
 **This module is the one place where the cosmology meets the solvers.** ``Collocation`` knows
 nothing about a cosmology: its problem is five functions of t, its points a list of floats in t
@@ -106,7 +106,8 @@ DECADES_SLACK = 1.0e-12
 #: (design §1.3: "one extra sample sits 2 sigma either side of each point").
 SIDE_SAMPLE_STANDOFFS = 2
 
-#: production's sector names, as ``phase_residual.SECTORS``
+#: production's sector names, as ``source_grid_density.SECTORS`` (until prompt 23,
+#: ``phase_residual.SECTORS``)
 SECTORS = ("Tk", "Gk")
 
 _LEADING = {"Tk": Tk_omegaEff_sq_leading, "Gk": Gk_omegaEff_sq_leading}
@@ -727,14 +728,14 @@ def build_exact_phase(
 # the cache (design §2, P2)
 # ---------------------------------------------------------------------------------------------
 
-# One entry per (model, k, sector, settings), for the life of the worker process, as
-# phase_residual's cache (Ray runs one task at a time in a worker, so no locking). The settings are
+# One entry per (model, k, sector, settings), for the life of the worker process, as the retired
+# phase_residual's cache was (Ray runs one task at a time in a worker, so no locking). The settings are
 # in the key, read at call time, so a solve at other settings never serves this one.
 # The footprint: 0.226 MB per entry -- K_c's intervals with their operators and interpolants, K's
 # states at the stops -- measured by tracemalloc over 40 entries, both production models at 10 k
 # in both sectors (docs/handover/exact-phase-adapter/out/cost_extras.txt). A production run builds
 # one model over ~50 k in two sectors: 100 keys, ~23 MB per worker; both models in one worker
-# would be 200 keys, ~45 MB. The cap is set above that, as phase_residual's is, so it never binds
+# would be 200 keys, ~45 MB. The cap is set above that, as phase_residual's was, so it never binds
 # in production and reuse cannot silently degrade into rebuilding, while a process that walks many
 # more k is still bounded at ~58 MB. An entry also holds its model, through its problem: a read
 # between stops integrates the model's own functions. So the cache keeps a model alive while an
@@ -744,7 +745,8 @@ EXACT_PHASE_CACHE_MAX_ENTRIES = 256
 
 class _ExactPhaseCacheEntry:
     """One cached solve, with the means to confirm it belongs to the model asking for it
-    (``phase_residual._ResidualCacheEntry``'s guard): a model with a store id is identified by it;
+    (the guard of the retired ``phase_residual._ResidualCacheEntry``): a model with a store id is
+    identified by it;
     one without is identified by the object itself, through a weak reference, so that a different
     object that inherited a dead model's ``id()`` is not served its solve. (The entry's solve holds
     its model through its problem, so while the entry lives its model does too; the guard is kept

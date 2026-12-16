@@ -1,0 +1,2150 @@
+{
+ "provenance": {
+  "script": "docs/handover/g-exact-phase/scripts/q10_cost.py",
+  "script_sha256": "ed7db07a3a76908fc26b63af39efc7d26f9c04538927e719eb115769a53236d9",
+  "shared_scripts_sha256": {
+   "ge_common.py": "7eb012466eca483b86b87e7823a79e47ed3a50fbad304f964158a46fbb29b3d2"
+  },
+  "rules_md_sha256": "baf714c8b8eab66afa8664d4929bca2c80e3c73c1825f3bb0e8cf65e74e5aed6",
+  "production_sha256": {
+   "ComputeTargets/exact_phase.py": "ad4410045f87c7448ff37f0058cdc2736cbcfe0e5bacb7dd24e20f021d86f38f",
+   "ComputeTargets/GkWKBIntegration.py": "cdc331e302fd69918c431623ae6120f74b24e9d01e5193845353faf08dc0117a",
+   "ComputeTargets/GkSource.py": "4c3f9d38de09f14c8852e21df9e6bc3d0c064b635a838f78f30bc7d74947c7cc",
+   "ComputeTargets/GkSourcePolicyData.py": "f6b635b66bd125547c471145083f4dca22fc8da555b8f877636ef17c05b8607f",
+   "ComputeTargets/spline_wrappers.py": "6bf61d67b971cfc4750a4b32067a3056258a2ff1bce6bcfb291d7fc71f1f1d57",
+   "ComputeTargets/primitive_phase.py": "d40fca0bd14bea82dcbef9eba82cf15d06723bef8054a5a8b3bc0076e6607adc",
+   "ComputeTargets/TkWKBIntegration.py": "37cb85fed86972bcbd13913f047fe0930bbce8341c4e37a94b59b624d339b0a3",
+   "ComputeTargets/TkSourceFunctions.py": "3c173aca44aa28484ab0ee5f4e2bcde065c934255357d3d94d213a8cf54cf15c",
+   "ComputeTargets/QuadSourceIntegral.py": "148b876b6aa9f62e0557768ea656193c14d2201dcd3581415e88ad20e3c0e0aa",
+   "ComputeTargets/source_grid_density.py": "082e7000c13ed06a613581d14dbf19214eb3882b8b8303cedc4a04b769aa6ca5",
+   "ObjectFactories/GkWKBIntegration.py": "d55da3c9e8ef3ee72f6f4e8bc78eaa5df09a605359d4b4af62fa2f92fe7de72f",
+   "ObjectFactories/GkSource.py": "30ceda16d57159cff19470fb531e597650f64a1ac409953456c1d1e15af33bc1",
+   "ObjectFactories/TkWKBIntegration.py": "fd878b4aa0c40155f1bfae2776a826d6aa8dfe2290db61cfd42a2da97e4c882f",
+   "config/datastore.py": "4ac7c05e22a1e2a4caa2efb322e56c191e1cef72fad41d7a04f9271413c3f24a",
+   "config/sharding.py": "c9d0e8524b589a3b0f7998bc965909f689c44a788fd5bfb2ba609bef9b230048",
+   "config/fingerprint.py": "510606dfec80afe9d6f8137ca0876e63add0ada3aa98dab98cf798cc6add9084",
+   "main.py": "bd8960b2dd0a86aad285003d780ac4e6df8484edb8a3cb1e8b3f0654eeebae57"
+  },
+  "harness_copies_sha256": {
+   "bp_common.py": "f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d",
+   "bp_rep.py": "b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089",
+   "p1_treatments.py": "e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363",
+   "p3_option_d.py": "2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1",
+   "p4_consumers.py": "4c95e1083961dffbeb2bff701c0aa6bea061781e9393d02cf44083c572e35c86",
+   "from_18/hp_common.py": "df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa",
+   "from_18/hybrid.py": "b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb",
+   "from_18/p2_hybrid.py": "174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee",
+   "from_18/from_17/kc_solver.py": "e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd",
+   "from_18/from_17/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025",
+   "from_18/from_17/cd_common.py": "fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981",
+   "from_18/from_16/ep_common.py": "ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599",
+   "from_18/from_16/s03_K.py": "d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079",
+   "from_18/from_16/s04_Kc.py": "50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05",
+   "../../t-exact-phase/scripts/te_common.py": "779abd73227297efc8ff96ec771ce82f40cefe9d857cc67d910f8e8e01d1ebca"
+  },
+  "git_head": "8492f61b091034eb8188280088b65114689662d7",
+  "tree_dirty": true,
+  "python": "3.13.16",
+  "numpy": "2.2.4",
+  "scipy": "1.16.3",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+ },
+ "arm": "new",
+ "quick": false,
+ "repeats": 3,
+ "load_start": "10:39  up 22 days,  4:11, 4 users, load averages: 10.39 42.01 46.58",
+ "load_end": "10:40  up 22 days,  4:13, 4 users, load averages: 8.19 33.48 42.87",
+ "wall_s": 84.9975042080041,
+ "cells": [
+  {
+   "model": "LambdaCDM",
+   "k_index": 0,
+   "k_inv_Mpc": 100000.0,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 46038520504.302574,
+     "z_init": 1886504456.432808,
+     "samples": 1028,
+     "repeats": [
+      0.11718858289532363,
+      0.08916800003498793,
+      0.09113383293151855
+     ],
+     "best": 0.08916800003498793,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 1389039058.0118802,
+     "z_init": null,
+     "samples": 1015,
+     "repeats": [
+      0.058428334072232246,
+      0.055611500050872564,
+      0.05463695898652077
+     ],
+     "best": 0.05463695898652077,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 1103284934.6185374,
+     "z_init": null,
+     "samples": 1005,
+     "repeats": [
+      0.05479687498882413,
+      0.054383750073611736,
+      0.0565375410951674
+     ],
+     "best": 0.054383750073611736,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 876316356.9341578,
+     "z_init": null,
+     "samples": 995,
+     "repeats": [
+      0.055740667041391134,
+      0.0544428750872612,
+      0.05349883297458291
+     ],
+     "best": 0.05349883297458291,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 696039919.8198674,
+     "z_init": null,
+     "samples": 985,
+     "repeats": [
+      0.05455349991098046,
+      0.05485974997282028,
+      0.053454792127013206
+     ],
+     "best": 0.053454792127013206,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 310842543.5411996,
+    "sources": 86,
+    "WKB_region": [
+     2253049193.515684,
+     318084957.169873
+    ],
+    "WKB_Gk_at_region_log_middle": -1690613.0665053164,
+    "repeats": [
+     0.0005635828711092472,
+     0.0002831248566508293,
+     0.0002505001612007618
+    ],
+    "best": 0.0002505001612007618
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 5,
+   "k_inv_Mpc": 226364.48562296468,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 103089647110.00967,
+     "z_init": 4268467644.9923706,
+     "samples": 1063,
+     "repeats": [
+      0.12034058291465044,
+      0.0889623339753598,
+      0.08758304198272526
+     ],
+     "best": 0.08758304198272526,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 3110342051.480184,
+     "z_init": null,
+     "samples": 1050,
+     "repeats": [
+      0.05972812511026859,
+      0.057569833006709814,
+      0.0600938331335783
+     ],
+     "best": 0.057569833006709814,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 2470480226.6829076,
+     "z_init": null,
+     "samples": 1040,
+     "repeats": [
+      0.05730445799417794,
+      0.056136375060305,
+      0.06050091702491045
+     ],
+     "best": 0.056136375060305,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 1962251240.9934905,
+     "z_init": null,
+     "samples": 1030,
+     "repeats": [
+      0.05689937504939735,
+      0.055739874951541424,
+      0.056238500168547034
+     ],
+     "best": 0.055739874951541424,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 1558575491.1912072,
+     "z_init": null,
+     "samples": 1020,
+     "repeats": [
+      0.0546059578191489,
+      0.05537729198113084,
+      0.05577025003731251
+     ],
+     "best": 0.0546059578191489,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 696039919.8198674,
+    "sources": 86,
+    "WKB_region": [
+     5045037150.125559,
+     712257162.6206003
+    ],
+    "WKB_Gk_at_region_log_middle": -31115229.24394815,
+    "repeats": [
+     0.0003839579876512289,
+     0.00024779210798442364,
+     0.0002362921368330717
+    ],
+    "best": 0.0002362921368330717
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 11,
+   "k_inv_Mpc": 603362.3976290593,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 277542926373.28735,
+     "z_init": 11382065817.250977,
+     "samples": 1106,
+     "repeats": [
+      0.09159254096448421,
+      0.09594687493517995,
+      0.0899237918201834
+     ],
+     "best": 0.0899237918201834,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 8373813076.190898,
+     "z_init": null,
+     "samples": 1093,
+     "repeats": [
+      0.05989404092542827,
+      0.06203579087741673,
+      0.0601589169818908
+     ],
+     "best": 0.05989404092542827,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 6651146171.149717,
+     "z_init": null,
+     "samples": 1083,
+     "repeats": [
+      0.05944204214029014,
+      0.06013229093514383,
+      0.06020687520503998
+     ],
+     "best": 0.05944204214029014,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 5282867552.391381,
+     "z_init": null,
+     "samples": 1073,
+     "repeats": [
+      0.06028974987566471,
+      0.05837220908142626,
+      0.05931050004437566
+     ],
+     "best": 0.05837220908142626,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 4196072204.3919973,
+     "z_init": null,
+     "samples": 1063,
+     "repeats": [
+      0.05949445813894272,
+      0.05792033299803734,
+      0.057979166973382235
+     ],
+     "best": 0.05792033299803734,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 1873912285.4236429,
+    "sources": 86,
+    "WKB_region": [
+     12971019874.733541,
+     1917573129.6577652
+    ],
+    "WKB_Gk_at_region_log_middle": 78716871.06464452,
+    "repeats": [
+     0.0003890830557793379,
+     0.00026279082521796227,
+     0.0002424169797450304
+    ],
+    "best": 0.0002424169797450304
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 16,
+   "k_inv_Mpc": 1365798.1878354067,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 621475278186.3971,
+     "z_init": 25753425338.48108,
+     "samples": 1161,
+     "repeats": [
+      0.09559595794416964,
+      0.09663820802234113,
+      0.09442354110069573
+     ],
+     "best": 0.09442354110069573,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 18750677161.943726,
+     "z_init": null,
+     "samples": 1140,
+     "repeats": [
+      0.06152891693636775,
+      0.06301416689530015,
+      0.06084345793351531
+     ],
+     "best": 0.06084345793351531,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 16330553117.253206,
+     "z_init": null,
+     "samples": 1130,
+     "repeats": [
+      0.06104233302175999,
+      0.06121208402328193,
+      0.0609484170563519
+     ],
+     "best": 0.0609484170563519,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 14222791145.734985,
+     "z_init": null,
+     "samples": 1120,
+     "repeats": [
+      0.05922870896756649,
+      0.06212275009602308,
+      0.060911666136235
+     ],
+     "best": 0.05922870896756649,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 12387075105.342262,
+     "z_init": null,
+     "samples": 1110,
+     "repeats": [
+      0.05886374996043742,
+      0.058779416838660836,
+      0.05879404186271131
+     ],
+     "best": 0.058779416838660836,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 4196072204.3919973,
+    "sources": 103,
+    "WKB_region": [
+     28058458235.619713,
+     4293837748.882093
+    ],
+    "WKB_Gk_at_region_log_middle": 165781454.95997754,
+    "repeats": [
+     0.00043854210525751114,
+     0.0002870000898838043,
+     0.00026750005781650543
+    ],
+    "best": 0.00026750005781650543
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 22,
+   "k_inv_Mpc": 3640461.82872687,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 1673165756328.9722,
+     "z_init": 68672712263.623535,
+     "samples": 1223,
+     "repeats": [
+      0.0989305421244353,
+      0.09854012494906783,
+      0.09687225008383393
+     ],
+     "best": 0.09687225008383393,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 50481478566.448074,
+     "z_init": null,
+     "samples": 1207,
+     "repeats": [
+      0.06576866609975696,
+      0.06511775008402765,
+      0.06420204206369817
+     ],
+     "best": 0.06420204206369817,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 43965903740.268005,
+     "z_init": null,
+     "samples": 1197,
+     "repeats": [
+      0.06511270790360868,
+      0.06219745799899101,
+      0.06587512488476932
+     ],
+     "best": 0.06219745799899101,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 38291285172.12748,
+     "z_init": null,
+     "samples": 1187,
+     "repeats": [
+      0.06591562507674098,
+      0.061995457857847214,
+      0.06454141694121063
+     ],
+     "best": 0.061995457857847214,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 32967236410.086105,
+     "z_init": null,
+     "samples": 1177,
+     "repeats": [
+      0.0638628751039505,
+      0.06180583289824426,
+      0.06467287498526275
+     ],
+     "best": 0.06180583289824426,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 11296868226.135313,
+    "sources": 124,
+    "WKB_region": [
+     78195710345.279,
+     11560077346.322702
+    ],
+    "WKB_Gk_at_region_log_middle": 452885225.3936593,
+    "repeats": [
+     0.00047654216177761555,
+     0.0003221249207854271,
+     0.0003119169268757105
+    ],
+    "best": 0.0003119169268757105
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 27,
+   "k_inv_Mpc": 8240712.692897953,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 3746559739259.786,
+     "z_init": 155381007962.6958,
+     "samples": 1265,
+     "repeats": [
+      0.1024972079321742,
+      0.09824670804664493,
+      0.10189229203388095
+     ],
+     "best": 0.09824670804664493,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 113038337331.45906,
+     "z_init": null,
+     "samples": 1252,
+     "repeats": [
+      0.06942575005814433,
+      0.066320207901299,
+      0.06808716687373817
+     ],
+     "best": 0.066320207901299,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 95105511039.31047,
+     "z_init": null,
+     "samples": 1242,
+     "repeats": [
+      0.07212750008329749,
+      0.06701750005595386,
+      0.07058087503537536
+     ],
+     "best": 0.06701750005595386,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 80017615647.74088,
+     "z_init": null,
+     "samples": 1232,
+     "repeats": [
+      0.06663900008425117,
+      0.0674199580680579,
+      0.06705629196949303
+     ],
+     "best": 0.06663900008425117,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 67323320635.99421,
+     "z_init": null,
+     "samples": 1222,
+     "repeats": [
+      0.06490941694937646,
+      0.06886925012804568,
+      0.06759874988347292
+     ],
+     "best": 0.06490941694937646,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 25588987119.29281,
+    "sources": 112,
+    "WKB_region": [
+     183350448853.1232,
+     25885373403.462234
+    ],
+    "WKB_Gk_at_region_log_middle": 514177440.9302756,
+    "repeats": [
+     0.0004038750194013119,
+     0.00028058397583663464,
+     0.00027645891532301903
+    ],
+    "best": 0.00027645891532301903
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 33,
+   "k_inv_Mpc": 21965177.77457714,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 10086669059569.818,
+     "z_init": 414330852080.6836,
+     "samples": 1308,
+     "repeats": [
+      0.0982102497946471,
+      0.10461370786651969,
+      0.09765058290213346
+     ],
+     "best": 0.09765058290213346,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 304327270631.4063,
+     "z_init": null,
+     "samples": 1295,
+     "repeats": [
+      0.06915570795536041,
+      0.07237074989825487,
+      0.06850637495517731
+     ],
+     "best": 0.06850637495517731,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 241720843589.36432,
+     "z_init": null,
+     "samples": 1285,
+     "repeats": [
+      0.07009733305312693,
+      0.06800400000065565,
+      0.07066045794636011
+     ],
+     "best": 0.06800400000065565,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 191993856167.82812,
+     "z_init": null,
+     "samples": 1275,
+     "repeats": [
+      0.06912729190662503,
+      0.06770787504501641,
+      0.0689990830142051
+     ],
+     "best": 0.06770787504501641,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 152496740698.18088,
+     "z_init": null,
+     "samples": 1265,
+     "repeats": [
+      0.06971620908007026,
+      0.07007433311082423,
+      0.06693766685202718
+     ],
+     "best": 0.06693766685202718,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 68103097840.46999,
+    "sources": 93,
+    "WKB_region": [
+     493624932795.1238,
+     68891906870.51344
+    ],
+    "WKB_Gk_at_region_log_middle": -113708135.7839602,
+    "repeats": [
+     0.0004884158261120319,
+     0.0002603749744594097,
+     0.0002545418683439493
+    ],
+    "best": 0.0002545418683439493
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 38,
+   "k_inv_Mpc": 49721361.6855913,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 22586111423135.92,
+     "z_init": 937477483699.0586,
+     "samples": 1343,
+     "repeats": [
+      0.09784804191440344,
+      0.09787412500008941,
+      0.09732358297333121
+     ],
+     "best": 0.09732358297333121,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 681450893549.2854,
+     "z_init": null,
+     "samples": 1330,
+     "repeats": [
+      0.06980729196220636,
+      0.07033779215998948,
+      0.06997062498703599
+     ],
+     "best": 0.06980729196220636,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 541262321025.9915,
+     "z_init": null,
+     "samples": 1320,
+     "repeats": [
+      0.07240037503652275,
+      0.07018562499433756,
+      0.06930170790292323
+     ],
+     "best": 0.06930170790292323,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 429913443412.71136,
+     "z_init": null,
+     "samples": 1310,
+     "repeats": [
+      0.07072324980981648,
+      0.06884566601365805,
+      0.0706067078281194
+     ],
+     "best": 0.06884566601365805,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 341471337736.2531,
+     "z_init": null,
+     "samples": 1300,
+     "repeats": [
+      0.06976379198022187,
+      0.06889045890420675,
+      0.06908087502233684
+     ],
+     "best": 0.06889045890420675,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 152496740698.18088,
+    "sources": 86,
+    "WKB_region": [
+     1105327008103.916,
+     156049807986.13528
+    ],
+    "WKB_Gk_at_region_log_middle": -7353813788.301401,
+    "repeats": [
+     0.00041237520053982735,
+     0.00025733280926942825,
+     0.00025183288380503654
+    ],
+    "best": 0.00025183288380503654
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 44,
+   "k_inv_Mpc": 132529623.26417387,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 60807419905908.42,
+     "z_init": 2499829159931.9453,
+     "samples": 1386,
+     "repeats": [
+      0.10299416701309383,
+      0.10356270801275969,
+      0.10232850001193583
+     ],
+     "best": 0.10232850001193583,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 1834635004362.1023,
+     "z_init": null,
+     "samples": 1373,
+     "repeats": [
+      0.07624849979765713,
+      0.0738193339202553,
+      0.07331587513908744
+     ],
+     "best": 0.07331587513908744,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 1457212559403.2144,
+     "z_init": null,
+     "samples": 1363,
+     "repeats": [
+      0.12461991677992046,
+      0.0722167082130909,
+      0.074648582842201
+     ],
+     "best": 0.0722167082130909,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 1157433733812.7822,
+     "z_init": null,
+     "samples": 1353,
+     "repeats": [
+      0.07659570896066725,
+      0.07366074994206429,
+      0.07368591707199812
+     ],
+     "best": 0.07366074994206429,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 919325625848.6024,
+     "z_init": null,
+     "samples": 1343,
+     "repeats": [
+      0.07620158395729959,
+      0.07151537504978478,
+      0.0714642908424139
+     ],
+     "best": 0.0714642908424139,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 410559089707.5827,
+    "sources": 86,
+    "WKB_region": [
+     2975814749867.404,
+     420124829045.576
+    ],
+    "WKB_Gk_at_region_log_middle": -8512764947.792622,
+    "repeats": [
+     0.000398874981328845,
+     0.0002524170558899641,
+     0.00024270801804959774
+    ],
+    "best": 0.00024270801804959774
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 47,
+   "k_inv_Mpc": 216370444.9635334,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 98630853890362.5,
+     "z_init": 4080173410119.0938,
+     "samples": 1407,
+     "repeats": [
+      0.10281558404676616,
+      0.10325274989008904,
+      0.1082874161656946
+     ],
+     "best": 0.10281558404676616,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 2975814749867.404,
+     "z_init": null,
+     "samples": 1394,
+     "repeats": [
+      0.07422204199247062,
+      0.07452200003899634,
+      0.07724091596901417
+     ],
+     "best": 0.07422204199247062,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 2363627979218.597,
+     "z_init": null,
+     "samples": 1384,
+     "repeats": [
+      0.07739249989390373,
+      0.0751652498729527,
+      0.0775542501360178
+     ],
+     "best": 0.0751652498729527,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 1877380715447.4067,
+     "z_init": null,
+     "samples": 1374,
+     "repeats": [
+      0.07692091702483594,
+      0.07438691705465317,
+      0.0727364169433713
+     ],
+     "best": 0.0727364169433713,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 1491164591772.6094,
+     "z_init": null,
+     "samples": 1364,
+     "repeats": [
+      0.0763710408937186,
+      0.07536225020885468,
+      0.07191016594879329
+     ],
+     "best": 0.07191016594879329,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 665935072610.6759,
+    "sources": 86,
+    "WKB_region": [
+     4826831170490.734,
+     681450893549.2854
+    ],
+    "WKB_Gk_at_region_log_middle": -28454135374.06519,
+    "repeats": [
+     0.0003873331006616354,
+     0.0002547090407460928,
+     0.00023987493477761745
+    ],
+    "best": 0.00023987493477761745
+   }
+  },
+  {
+   "model": "LambdaCDM",
+   "k_index": 49,
+   "k_inv_Mpc": 300000000.0000001,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 136160228241575.17,
+     "z_init": 5656186784017.547,
+     "samples": 1421,
+     "repeats": [
+      0.10731925000436604,
+      0.10522262495942414,
+      0.10573441605083644
+     ],
+     "best": 0.10522262495942414,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 4108122352838.9595,
+     "z_init": null,
+     "samples": 1408,
+     "repeats": [
+      0.07800312503241003,
+      0.0774320000782609,
+      0.07713054097257555
+     ],
+     "best": 0.07713054097257555,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 3262996440103.0674,
+     "z_init": null,
+     "samples": 1398,
+     "repeats": [
+      0.07370437518693507,
+      0.07485658302903175,
+      0.07361687486991286
+     ],
+     "best": 0.07361687486991286,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 2591730443658.153,
+     "z_init": null,
+     "samples": 1388,
+     "repeats": [
+      0.07313574990257621,
+      0.07466304115951061,
+      0.07385962479747832
+     ],
+     "best": 0.07313574990257621,
+     "pieces": 1
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 2058557775310.4407,
+     "z_init": null,
+     "samples": 1378,
+     "repeats": [
+      0.0733633330091834,
+      0.07316970801912248,
+      0.07313979184255004
+     ],
+     "best": 0.07313979184255004,
+     "pieces": 1
+    }
+   ],
+   "build": {
+    "z_R": 919325625848.6024,
+    "sources": 86,
+    "WKB_region": [
+     6663456798094.16,
+     940745269266.7246
+    ],
+    "WKB_Gk_at_region_log_middle": -44830359663.90539,
+    "repeats": [
+     0.0004053749144077301,
+     0.00026062503457069397,
+     0.0002456249203532934
+    ],
+    "best": 0.0002456249203532934
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 0,
+   "k_inv_Mpc": 100000.0,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 50201407176.51588,
+     "z_init": 2052035210.2387085,
+     "samples": 1046,
+     "repeats": [
+      0.32728224992752075,
+      0.3297710409387946,
+      0.3313043338712305
+     ],
+     "best": 0.32728224992752075,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 1462061580.0797853,
+     "z_init": null,
+     "samples": 1032,
+     "repeats": [
+      0.14312420808710158,
+      0.1441642080899328,
+      0.1442990831565112
+     ],
+     "best": 0.14312420808710158,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 1161226104.4865673,
+     "z_init": null,
+     "samples": 1022,
+     "repeats": [
+      0.14287037518806756,
+      0.1453281668946147,
+      0.14215404097922146
+     ],
+     "best": 0.14215404097922146,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 922290883.0334374,
+     "z_init": null,
+     "samples": 1012,
+     "repeats": [
+      0.14224020880647004,
+      0.1412213749717921,
+      0.13764233398251235
+     ],
+     "best": 0.13764233398251235,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 732519248.0948377,
+     "z_init": null,
+     "samples": 1002,
+     "repeats": [
+      0.15613250015303493,
+      0.14028716692700982,
+      0.1375979578588158
+     ],
+     "best": 0.1375979578588158,
+     "pieces": 2
+    }
+   ],
+   "build": {
+    "z_R": 312347622.61069876,
+    "sources": 89,
+    "WKB_region": [
+     2427019072.181068,
+     319626730.36977583
+    ],
+    "WKB_Gk_at_region_log_middle": -5312641.23656704,
+    "repeats": [
+     0.0004137498326599598,
+     0.00027299998328089714,
+     0.00024633295834064484
+    ],
+    "best": 0.00024633295834064484
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 5,
+   "k_inv_Mpc": 226364.48562296468,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 115051381953.2588,
+     "z_init": 4671546742.036209,
+     "samples": 1082,
+     "repeats": [
+      0.34429191681556404,
+      0.3372289580293,
+      0.33819716586731374
+     ],
+     "best": 0.3372289580293,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 3428834323.6191173,
+     "z_init": null,
+     "samples": 1069,
+     "repeats": [
+      0.14376195799559355,
+      0.1424596249125898,
+      0.14796670782379806
+     ],
+     "best": 0.1424596249125898,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 2723313421.811399,
+     "z_init": null,
+     "samples": 1059,
+     "repeats": [
+      0.14478616695851088,
+      0.1413199999369681,
+      0.14164529205299914
+     ],
+     "best": 0.1413199999369681,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 2162961313.800117,
+     "z_init": null,
+     "samples": 1049,
+     "repeats": [
+      0.14651362504810095,
+      0.14126104186289012,
+      0.13997437502257526
+     ],
+     "best": 0.13997437502257526,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 1717907901.2815545,
+     "z_init": null,
+     "samples": 1039,
+     "repeats": [
+      0.13947720802389085,
+      0.1417800411581993,
+      0.13875583303160965
+     ],
+     "best": 0.13875583303160965,
+     "pieces": 2
+    }
+   ],
+   "build": {
+    "z_R": 715837018.3692111,
+    "sources": 89,
+    "WKB_region": [
+     5562232494.788951,
+     732519248.0948377
+    ],
+    "WKB_Gk_at_region_log_middle": 33218565.948834557,
+    "repeats": [
+     0.0004118329379707575,
+     0.00025575002655386925,
+     0.0002496249508112669
+    ],
+    "best": 0.0002496249508112669
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 11,
+   "k_inv_Mpc": 603362.3976290593,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 317034764962.053,
+     "z_init": 12494862014.45697,
+     "samples": 1154,
+     "repeats": [
+      0.3567003339994699,
+      0.35807779198512435,
+      0.37119341595098376
+     ],
+     "best": 0.3567003339994699,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 9127549952.822823,
+     "z_init": null,
+     "samples": 1126,
+     "repeats": [
+      0.14724299986846745,
+      0.15278095798566937,
+      0.18196079111658037
+     ],
+     "best": 0.14724299986846745,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 8134479726.190167,
+     "z_init": null,
+     "samples": 1116,
+     "repeats": [
+      0.14983704104088247,
+      0.14901920803822577,
+      0.16353241703473032
+     ],
+     "best": 0.14901920803822577,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 7166430608.664438,
+     "z_init": null,
+     "samples": 1106,
+     "repeats": [
+      0.1486589170526713,
+      0.14446220779791474,
+      0.17992349993437529
+     ],
+     "best": 0.14446220779791474,
+     "pieces": 2
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 6313584813.9676695,
+     "z_init": null,
+     "samples": 1096,
+     "repeats": [
+      0.1463477078359574,
+      0.1482117921113968,
+      0.18553912499919534
+     ],
+     "best": 0.1463477078359574,
+     "pieces": 2
+    }
+   ],
+   "build": {
+    "z_R": 2018524799.1569178,
+    "sources": 110,
+    "WKB_region": [
+     12747501937.956734,
+     2065565527.0632915
+    ],
+    "WKB_Gk_at_region_log_middle": -1475894.032878165,
+    "repeats": [
+     0.0005372499581426382,
+     0.00029012514278292656,
+     0.0002894580829888582
+    ],
+    "best": 0.0002894580829888582
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 16,
+   "k_inv_Mpc": 1365798.1878354067,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 734996516204.4606,
+     "z_init": 28420915025.588135,
+     "samples": 1236,
+     "repeats": [
+      0.3833288340829313,
+      0.41633508284576237,
+      0.3840131249744445
+     ],
+     "best": 0.3833288340829313,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 20678913827.439865,
+     "z_init": null,
+     "samples": 1204,
+     "repeats": [
+      0.1798084161709994,
+      0.17859737505204976,
+      0.18251700000837445
+     ],
+     "best": 0.17859737505204976,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 18429064333.62458,
+     "z_init": null,
+     "samples": 1194,
+     "repeats": [
+      0.17943525011651218,
+      0.17541408305987716,
+      0.1788466670550406
+     ],
+     "best": 0.17541408305987716,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 16678184496.688763,
+     "z_init": null,
+     "samples": 1184,
+     "repeats": [
+      0.1855451671872288,
+      0.17002291698008776,
+      0.16626799991354346
+     ],
+     "best": 0.16626799991354346,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 14978188743.337856,
+     "z_init": null,
+     "samples": 1174,
+     "repeats": [
+      0.17307050013914704,
+      0.16719179111532867,
+      0.167291667079553
+     ],
+     "best": 0.16719179111532867,
+     "pieces": 3
+    }
+   ],
+   "build": {
+    "z_R": 4626046971.818077,
+    "sources": 156,
+    "WKB_region": [
+     29214673390.66627,
+     4733854721.801773
+    ],
+    "WKB_Gk_at_region_log_middle": -78662568.58288471,
+    "repeats": [
+     0.0005192498210817575,
+     0.0003629999700933695,
+     0.00033533317036926746
+    ],
+    "best": 0.00033533317036926746
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 22,
+   "k_inv_Mpc": 3640461.82872687,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 2246582246957.432,
+     "z_init": 77391604172.76025,
+     "samples": 1309,
+     "repeats": [
+      0.3838131660595536,
+      0.38303929194808006,
+      0.3943172500003129
+     ],
+     "best": 0.38303929194808006,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 55684956463.93608,
+     "z_init": null,
+     "samples": 1287,
+     "repeats": [
+      0.18566583399660885,
+      0.18012679205276072,
+      0.18580408301204443
+     ],
+     "best": 0.18012679205276072,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 49058131543.491035,
+     "z_init": null,
+     "samples": 1277,
+     "repeats": [
+      0.18323274981230497,
+      0.19257724983617663,
+      0.18331808387301862
+     ],
+     "best": 0.18323274981230497,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 43720645573.885086,
+     "z_init": null,
+     "samples": 1267,
+     "repeats": [
+      0.18701579188928008,
+      0.19762216717936099,
+      0.2079518330283463
+     ],
+     "best": 0.18701579188928008,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 37640449191.066826,
+     "z_init": null,
+     "samples": 1257,
+     "repeats": [
+      0.1836323339957744,
+      0.18787820893339813,
+      0.19119887496344745
+     ],
+     "best": 0.1836323339957744,
+     "pieces": 3
+    }
+   ],
+   "build": {
+    "z_R": 11802974200.821712,
+    "sources": 165,
+    "WKB_region": [
+     82379845167.37305,
+     11896259366.682505
+    ],
+    "WKB_Gk_at_region_log_middle": 61000218.412088156,
+    "repeats": [
+     0.0006609170231968164,
+     0.0003752920310944319,
+     0.00033674994483590126
+    ],
+    "best": 0.00033674994483590126
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 27,
+   "k_inv_Mpc": 8240712.692897953,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 5453941685534.065,
+     "z_init": 182110244607.1162,
+     "samples": 1359,
+     "repeats": [
+      0.4174706251360476,
+      0.45233183284290135,
+      0.4387631667777896
+     ],
+     "best": 0.4174706251360476,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 124712201501.56958,
+     "z_init": null,
+     "samples": 1341,
+     "repeats": [
+      0.19870233396068215,
+      0.20222820807248354,
+      0.21956029091961682
+     ],
+     "best": 0.19870233396068215,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 106138936928.21983,
+     "z_init": null,
+     "samples": 1331,
+     "repeats": [
+      0.19369350001215935,
+      0.20009287516586483,
+      0.21852183295413852
+     ],
+     "best": 0.19369350001215935,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 92436907728.72324,
+     "z_init": null,
+     "samples": 1321,
+     "repeats": [
+      0.18725154199637473,
+      0.21652887505479157,
+      0.2063405830413103
+     ],
+     "best": 0.18725154199637473,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 80503744975.57884,
+     "z_init": null,
+     "samples": 1311,
+     "repeats": [
+      0.19415324996225536,
+      0.22788120806217194,
+      0.19755937508307397
+     ],
+     "best": 0.19415324996225536,
+     "pieces": 3
+    }
+   ],
+   "build": {
+    "z_R": 27899168540.445892,
+    "sources": 130,
+    "WKB_region": [
+     197700011717.456,
+     28222384490.609913
+    ],
+    "WKB_Gk_at_region_log_middle": 408417212.0029943,
+    "repeats": [
+     0.0009428749326616526,
+     0.0004651669878512621,
+     0.0003389168996363878
+    ],
+    "best": 0.0003389168996363878
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 33,
+   "k_inv_Mpc": 21965177.77457714,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 15028842687804.553,
+     "z_init": 520594322679.75195,
+     "samples": 1435,
+     "repeats": [
+      0.5485799999441952,
+      0.528908709064126,
+      0.5179832910653204
+     ],
+     "best": 0.5179832910653204,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 343656050189.93475,
+     "z_init": null,
+     "samples": 1411,
+     "repeats": [
+      0.20880641718395054,
+      0.21099766693077981,
+      0.20409033307805657
+     ],
+     "best": 0.20409033307805657,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 297002227794.0975,
+     "z_init": null,
+     "samples": 1401,
+     "repeats": [
+      0.20772512489929795,
+      0.21023775008507073,
+      0.20580491703003645
+     ],
+     "best": 0.20580491703003645,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 269819091614.19702,
+     "z_init": null,
+     "samples": 1391,
+     "repeats": [
+      0.20464762509800494,
+      0.20573462499305606,
+      0.19854316604323685
+     ],
+     "best": 0.19854316604323685,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 246066859214.0814,
+     "z_init": null,
+     "samples": 1381,
+     "repeats": [
+      0.20831404207274318,
+      0.19760191603563726,
+      0.20258045801892877
+     ],
+     "best": 0.19760191603563726,
+     "pieces": 3
+    }
+   ],
+   "build": {
+    "z_R": 75127929760.66492,
+    "sources": 131,
+    "WKB_region": [
+     570468302734.4678,
+     76878749222.24234
+    ],
+    "WKB_Gk_at_region_log_middle": -3790603114.3209195,
+    "repeats": [
+     0.00073441700078547,
+     0.00031195790506899357,
+     0.000295375008136034
+    ],
+    "best": 0.000295375008136034
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 38,
+   "k_inv_Mpc": 49721361.6855913,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 34842068564447.266,
+     "z_init": 1283975621631.1328,
+     "samples": 1507,
+     "repeats": [
+      0.7599387909285724,
+      0.7200262080878019,
+      0.7182630409952253
+     ],
+     "best": 0.7182630409952253,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 837490024716.8093,
+     "z_init": null,
+     "samples": 1461,
+     "repeats": [
+      0.20932320901192725,
+      0.20669408305548131,
+      0.21187287499196827
+     ],
+     "best": 0.20669408305548131,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 752125248606.1371,
+     "z_init": null,
+     "samples": 1451,
+     "repeats": [
+      0.20623191609047353,
+      0.21072770794853568,
+      0.2051330420654267
+     ],
+     "best": 0.2051330420654267,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 597367090705.7378,
+     "z_init": null,
+     "samples": 1441,
+     "repeats": [
+      0.2111380840651691,
+      0.20449912501499057,
+      0.2018525421153754
+     ],
+     "best": 0.2018525421153754,
+     "pieces": 3
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 474452149717.8294,
+     "z_init": null,
+     "samples": 1431,
+     "repeats": [
+      0.2116712499409914,
+      0.20439875009469688,
+      0.2095286671537906
+     ],
+     "best": 0.20439875009469688,
+     "pieces": 3
+    }
+   ],
+   "build": {
+    "z_R": 168256744903.3709,
+    "sources": 148,
+    "WKB_region": [
+     1234227584672.7817,
+     172177885609.05658
+    ],
+    "WKB_Gk_at_region_log_middle": 3975819765.232975,
+    "repeats": [
+     0.0005582498852163553,
+     0.0003565410152077675,
+     0.00034183310344815254
+    ],
+    "best": 0.00034183310344815254
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 44,
+   "k_inv_Mpc": 132529623.26417387,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 92749515218921.05,
+     "z_init": 3658949773147.25,
+     "samples": 1567,
+     "repeats": [
+      1.4935372080653906,
+      1.553554124897346,
+      1.4990822919644415
+     ],
+     "best": 1.4935372080653906,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 2435226879640.869,
+     "z_init": null,
+     "samples": 1545,
+     "repeats": [
+      0.22783300001174212,
+      0.2316056250128895,
+      0.22587175015360117
+     ],
+     "best": 0.22587175015360117,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 2025351141435.895,
+     "z_init": null,
+     "samples": 1535,
+     "repeats": [
+      0.2256451251450926,
+      0.22777737490832806,
+      0.22563554206863046
+     ],
+     "best": 0.22563554206863046,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 1763887994335.0693,
+     "z_init": null,
+     "samples": 1525,
+     "repeats": [
+      0.22955595795065165,
+      0.23016241705045104,
+      0.22125479113310575
+     ],
+     "best": 0.22125479113310575,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 1400948367920.701,
+     "z_init": null,
+     "samples": 1515,
+     "repeats": [
+      0.23444983316585422,
+      0.22432687506079674,
+      0.22740304190665483
+     ],
+     "best": 0.22432687506079674,
+     "pieces": 4
+    }
+   ],
+   "build": {
+    "z_R": 474452149717.8294,
+    "sources": 140,
+    "WKB_region": [
+     3860443299396.0444,
+     485509023771.9844
+    ],
+    "WKB_Gk_at_region_log_middle": 13133788814.635458,
+    "repeats": [
+     0.0004915001336485147,
+     0.00032654101960361004,
+     0.0003147500101476908
+    ],
+    "best": 0.0003147500101476908
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 47,
+   "k_inv_Mpc": 216370444.9635334,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 150457653749242.4,
+     "z_init": 6072943275785.344,
+     "samples": 1592,
+     "repeats": [
+      2.613941957941279,
+      2.5814512078650296,
+      2.502949957968667
+     ],
+     "best": 2.502949957968667,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 4233082454085.922,
+     "z_init": null,
+     "samples": 1575,
+     "repeats": [
+      0.24807549989782274,
+      0.23971883417107165,
+      0.23922395799309015
+     ],
+     "best": 0.23922395799309015,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 3561394404076.1675,
+     "z_init": null,
+     "samples": 1565,
+     "repeats": [
+      0.24063645885325968,
+      0.23136537498794496,
+      0.2382572921924293
+     ],
+     "best": 0.23136537498794496,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 2928050269407.1265,
+     "z_init": null,
+     "samples": 1555,
+     "repeats": [
+      0.23269320791587234,
+      0.23079125001095235,
+      0.24496754189021885
+     ],
+     "best": 0.23079125001095235,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 2435226879640.869,
+     "z_init": null,
+     "samples": 1545,
+     "repeats": [
+      0.22845000005327165,
+      0.2386034580413252,
+      0.23297012480907142
+     ],
+     "best": 0.22845000005327165,
+     "pieces": 4
+    }
+   ],
+   "build": {
+    "z_R": 796713886227.6548,
+    "sources": 142,
+    "WKB_region": [
+     6710493766427.562,
+     805943933186.6752
+    ],
+    "WKB_Gk_at_region_log_middle": -31924128387.643074,
+    "repeats": [
+     0.0007362090982496738,
+     0.00034683290868997574,
+     0.0003361250273883343
+    ],
+    "best": 0.0003361250273883343
+   }
+  },
+  {
+   "model": "QCD",
+   "k_index": 49,
+   "k_inv_Mpc": 300000000.0000001,
+   "objects": [
+    {
+     "kind": "seeded",
+     "first_of_k": true,
+     "z_source": 212562963900810.47,
+     "z_init": 8495104695553.656,
+     "samples": 1609,
+     "repeats": [
+      3.618208333151415,
+      4.281630791956559,
+      3.7335863339249045
+     ],
+     "best": 3.618208333151415,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 1",
+     "first_of_k": false,
+     "z_source": 5980397344070.289,
+     "z_init": null,
+     "samples": 1592,
+     "repeats": [
+      0.24365141708403826,
+      0.2531156251206994,
+      0.2424844577908516
+     ],
+     "best": 0.2424844577908516,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 11",
+     "first_of_k": false,
+     "z_source": 4973830031327.188,
+     "z_init": null,
+     "samples": 1582,
+     "repeats": [
+      0.24157295911572874,
+      0.2443934171460569,
+      0.2374974589329213
+     ],
+     "best": 0.2374974589329213,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 21",
+     "first_of_k": false,
+     "z_source": 3950409032252.397,
+     "z_init": null,
+     "samples": 1572,
+     "repeats": [
+      0.24596854113042355,
+      0.2449367919471115,
+      0.23939641704782844
+     ],
+     "best": 0.23939641704782844,
+     "pieces": 4
+    },
+    {
+     "kind": "pure WKB 31",
+     "first_of_k": false,
+     "z_source": 3440430117101.915,
+     "z_init": null,
+     "samples": 1562,
+     "repeats": [
+      0.2414004160091281,
+      0.2345551250036806,
+      0.2392147909849882
+     ],
+     "best": 0.2345551250036806,
+     "pieces": 4
+    }
+   ],
+   "build": {
+    "z_R": 863613639675.2592,
+    "sources": 147,
+    "WKB_region": [
+     9480424615732.998,
+     869514670439.8418
+    ],
+    "WKB_Gk_at_region_log_middle": 23666595177.31641,
+    "repeats": [
+     0.0008462921250611544,
+     0.00034166709519922733,
+     0.0003251249436289072
+    ],
+    "best": 0.0003251249436289072
+   }
+  }
+ ],
+ "summary": {
+  "LambdaCDM": {
+   "first_of_k": {
+    "n": 11,
+    "median": 0.09732358297333121,
+    "min": 0.08758304198272526,
+    "max": 0.10522262495942414
+   },
+   "rest": {
+    "n": 44,
+    "median": 0.06647960399277508,
+    "min": 0.053454792127013206,
+    "max": 0.07713054097257555
+   },
+   "seeded": {
+    "n": 11,
+    "median": 0.09732358297333121,
+    "min": 0.08758304198272526,
+    "max": 0.10522262495942414
+   },
+   "pure_wkb": {
+    "n": 44,
+    "median": 0.06647960399277508,
+    "min": 0.053454792127013206,
+    "max": 0.07713054097257555
+   },
+   "build": {
+    "n": 11,
+    "median": 0.0002505001612007618,
+    "min": 0.0002362921368330717,
+    "max": 0.0003119169268757105
+   }
+  },
+  "QCD": {
+   "first_of_k": {
+    "n": 11,
+    "median": 0.4174706251360476,
+    "min": 0.32728224992752075,
+    "max": 3.618208333151415
+   },
+   "rest": {
+    "n": 44,
+    "median": 0.19392337498720735,
+    "min": 0.1375979578588158,
+    "max": 0.2424844577908516
+   },
+   "seeded": {
+    "n": 11,
+    "median": 0.4174706251360476,
+    "min": 0.32728224992752075,
+    "max": 3.618208333151415
+   },
+   "pure_wkb": {
+    "n": 44,
+    "median": 0.19392337498720735,
+    "min": 0.1375979578588158,
+    "max": 0.2424844577908516
+   },
+   "build": {
+    "n": 11,
+    "median": 0.0003251249436289072,
+    "min": 0.00024633295834064484,
+    "max": 0.00034183310344815254
+   }
+  }
+ }
+}

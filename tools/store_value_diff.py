@@ -30,8 +30,8 @@ be kept beside its identity; nothing in ``datastorekit`` is changed or patched.
 - **every row of each value table** of the class (``InventorySpec.values`` and ``extra_values``),
   matched by its parent's identity and by the identity of every other row it names (a value row's
   redshift, for example), and by the columns its factory declares as its ordinals
-  (``VALUE_ORDINAL_COLUMNS``: a ``TkWKBPiece``'s ``piece_index``, since handover prompt 22). Its other
-  columns are compared as a row's are.
+  (``VALUE_ORDINAL_COLUMNS``: a ``TkWKBPiece``'s ``piece_index``, since handover prompt 22, and a
+  ``GkWKBPiece``'s, since prompt 23). Its other columns are compared as a row's are.
 
 A replicated class, and a replicated value table, is compared on its lowest-serial shard, which is
 the shard whose records the inventory reports for it (the inventory names any divergence between
@@ -274,7 +274,7 @@ def read_store(
 
     # a value table whose rows under one parent are told apart by a column of their own (an
     # ordinal) rather than by a row they name declares it on its factory, VALUE_ORDINAL_COLUMNS
-    # (handover prompt 22's TkWKBPiece, by piece_index)
+    # (handover prompt 22's TkWKBPiece and prompt 23's GkWKBPiece, by piece_index)
     ordinals = {
         table: tuple(getattr(f, "VALUE_ORDINAL_COLUMNS", ()))
         for table, f in factories.items()

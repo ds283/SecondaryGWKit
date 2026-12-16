@@ -1,0 +1,30 @@
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+LambdaCDM k=1.0000e+05 (index 0): G_part splines A; worst (d) vs tight 1.121186e-07 (shard 1.121186e-07, equal True, moved 0.00e+00; band rows equal 75/75); end intervals 1.121e-07; (d) exact 7.105e-10 | amplitude at 75 band log-midpoints: A spline worst 1.194e-07 median 1.172e-08 (median h^4p^4/384 1.173e-08); ln A spline worst 3.686e-14; 22.4 s
+LambdaCDM k=5.1241e+05 (index 10): G_part splines A; worst (d) vs tight 1.123902e-07 (shard 1.123902e-07, equal True, moved 0.00e+00; band rows equal 75/75); end intervals 1.124e-07; (d) exact 7.105e-10 | amplitude at 75 band log-midpoints: A spline worst 1.194e-07 median 1.172e-08 (median h^4p^4/384 1.173e-08); ln A spline worst 8.216e-15; 27.6 s
+LambdaCDM k=3.6405e+06 (index 22): G_part splines A; worst (d) vs tight 1.099235e-07 (shard 1.099235e-07, equal True, moved 0.00e+00; band rows equal 113/113); end intervals 1.099e-07; (d) exact 7.114e-10 | amplitude at 113 band log-midpoints: A spline worst 1.174e-07 median 1.344e-09 (median h^4p^4/384 7.328e-10); ln A spline worst 1.199e-14; 34.5 s
+LambdaCDM k=1.3454e+07 (index 30): G_part splines A; worst (d) vs tight 2.648486e-08 (shard 2.648486e-08, equal True, moved 0.00e+00; band rows equal 90/90); end intervals 1.562e-08; (d) exact 6.969e-10 | amplitude at 90 band log-midpoints: A spline worst 2.800e-08 median 1.172e-08 (median h^4p^4/384 1.173e-08); ln A spline worst 1.044e-14; 25.7 s
+LambdaCDM k=6.8939e+07 (index 40): G_part splines A; worst (d) vs tight 1.116292e-07 (shard 1.116292e-07, equal True, moved 0.00e+00; band rows equal 75/75); end intervals 1.116e-07; (d) exact 7.191e-10 | amplitude at 75 band log-midpoints: A spline worst 1.194e-07 median 1.172e-08 (median h^4p^4/384 1.173e-08); ln A spline worst 9.326e-15; 18.8 s
+LambdaCDM k=3.0000e+08 (index 49): G_part splines A; worst (d) vs tight 1.108981e-07 (shard 1.108981e-07, equal True, moved 0.00e+00; band rows equal 75/75); end intervals 1.109e-07; (d) exact 7.167e-10 | amplitude at 75 band log-midpoints: A spline worst 1.194e-07 median 1.172e-08 (median h^4p^4/384 1.173e-08); ln A spline worst 9.548e-15; 16.0 s
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD k=1.0000e+05 (index 0): G_part splines A; worst (d) vs tight 9.907195e-08 (shard 9.907195e-08, equal True, moved 0.00e+00; band rows equal 78/78); end intervals 9.907e-08; (d) exact 1.130e-09 | amplitude at 78 band log-midpoints: A spline worst 1.048e-07 median 1.108e-08 (median h^4p^4/384 1.079e-08); ln A spline worst 2.622e-09; 50.4 s
+QCD k=5.1241e+05 (index 10): G_part splines A; worst (d) vs tight 1.088186e-07 (shard 1.088186e-07, equal True, moved 0.00e+00; band rows equal 93/93); end intervals 1.088e-07; (d) exact 1.092e-09 | amplitude at 93 band log-midpoints: A spline worst 1.170e-07 median 1.157e-08 (median h^4p^4/384 1.119e-08); ln A spline worst 5.966e-10; 56.6 s
+QCD k=3.6405e+06 (index 22): G_part splines A; worst (d) vs tight 1.571556e-08 (shard 1.571556e-08, equal True, moved 0.00e+00; band rows equal 154/154); end intervals 3.357e-10; (d) exact 8.446e-10 | amplitude at 154 band log-midpoints: A spline worst 1.963e-08 median 7.300e-10 (median h^4p^4/384 7.327e-10); ln A spline worst 1.584e-10; 70.5 s
+QCD k=1.3454e+07 (index 30): G_part splines A; worst (d) vs tight 1.760189e-08 (shard 1.760189e-08, equal True, moved 0.00e+00; band rows equal 119/119); end intervals 6.281e-09; (d) exact 8.502e-10 | amplitude at 119 band log-midpoints: A spline worst 1.846e-08 median 1.268e-09 (median h^4p^4/384 7.316e-10); ln A spline worst 2.739e-10; 50.2 s
+QCD k=6.8939e+07 (index 40): G_part splines A; worst (d) vs tight 6.548333e-07 (shard 6.548333e-07, equal True, moved 0.00e+00; band rows equal 141/141); end intervals 1.828e-07; (d) exact 1.148e-09 | amplitude at 140 band log-midpoints: A spline worst 9.023e-07 median 9.389e-09 (median h^4p^4/384 6.586e-10); ln A spline worst 8.641e-07; 60.7 s
+QCD k=3.0000e+08 (index 49): G_part splines A; worst (d) vs tight 1.407057e-04 (shard 1.407057e-04, equal True, moved 0.00e+00; band rows equal 136/136); end intervals 2.268e-05; (d) exact 1.913e-09 | amplitude at 136 band log-midpoints: A spline worst 1.480e-04 median 8.124e-06 (median h^4p^4/384 6.317e-10); ln A spline worst 1.468e-04; 55.0 s
+LambdaCDM: worst (d) vs tight 1.123902e-07 (shards 1.123902e-07); in end intervals 1.124e-07; cells reproducing the shard's worst (d) bit for bit 6/6; amplitude spline worst: A 1.194e-07, ln A 3.686e-14
+QCD: worst (d) vs tight 1.407057e-04 (shards 1.407057e-04); in end intervals 2.268e-05; cells reproducing the shard's worst (d) bit for bit 6/6; amplitude spline worst: A 1.480e-04, ln A 1.468e-04

@@ -214,7 +214,9 @@ class FakeGkPolicy:
     store_id = 5
     quality = "complete"
 
-    def __init__(self, gk, type_: str, crossover_z, numeric_region, WKB_region):
+    def __init__(
+        self, gk, type_: str, crossover_z, numeric_region, WKB_region, break_points=()
+    ):
         self.type = type_
         self.crossover_z = crossover_z
         self.Levin_z = None
@@ -228,6 +230,7 @@ class FakeGkPolicy:
             type=type_,
             quality=self.quality,
             crossover_z=crossover_z,
+            break_points=break_points,
         )
 
 
@@ -2429,7 +2432,7 @@ class TestTransferFunctionPointsAreEdges(unittest.TestCase):
         u_q = log(1.0 + 500.0)
         u_r = log(1.0 + 50.0)
 
-        recorded = partition["metadata"]["T_points"]
+        recorded = partition["metadata"]["declared_points"]
         self.assertEqual([r["factor"] for r in recorded], ["Tq", "Tr"])
 
         # the points are edges: a sub-interval ends at each and the next begins there
@@ -2462,7 +2465,82 @@ class TestTransferFunctionPointsAreEdges(unittest.TestCase):
             len(partition["metadata"]["subintervals"]),
             len(none["metadata"]["subintervals"]) + 2,
         )
-        self.assertEqual(none["metadata"]["T_points"], [])
+        self.assertEqual(none["metadata"]["declared_points"], [])
+
+
+class _OscillatoryGk(_MinimalGk):
+    """A Green's function with a WKB representation; build_partition only checks it exists."""
+
+    phase = "the phase"
+
+    @staticmethod
+    def sin_amplitude(x, z_is_log=False):
+        return 1.0
+
+
+class TestGreensFunctionPointsAreEdges(unittest.TestCase):
+    """
+    Q7 of handover prompt 23. G's phase in z_source is not smooth at a declared point, so every
+    declared point inside G's oscillatory range -- below its crossover -- is a partition edge,
+    beside T's; one above the crossover, or below the response redshift, adds nothing. The
+    points are ``GkSourceFunctions.break_points``, which come from the cosmology's declaration.
+    """
+
+    Z_TOP, Z_BOTTOM = 1.0e5, 10.0
+    CROSSOVER_G = 3.0e3
+    # the transfer functions are smooth over the whole range, so only G can add an edge
+    CROSSOVER_T = Z_BOTTOM
+
+    def _partition(self, points_z):
+        policy = FakeGkPolicy(
+            _OscillatoryGk(),
+            "mixed",
+            self.CROSSOVER_G,
+            (self.Z_TOP, self.CROSSOVER_G),
+            (self.CROSSOVER_G, self.Z_BOTTOM),
+            break_points=tuple(sorted(log(1.0 + z) for z in points_z)),
+        )
+        return build_partition(
+            policy,
+            _SegmentedTk(self.CROSSOVER_T),
+            _SegmentedTk(self.CROSSOVER_T),
+            _MinimalSource(self.Z_TOP, self.Z_BOTTOM),
+            self.Z_BOTTOM,
+            self.Z_TOP,
+        )
+
+    def test_a_point_inside_gs_oscillatory_range_is_an_edge(self):
+        # one point below G's crossover; one above it and one below z_response add nothing
+        partition = self._partition((500.0, 2.0e4, 5.0))
+        u = log(1.0 + 500.0)
+
+        recorded = partition["metadata"]["declared_points"]
+        print(f"\n[Q7, G] declared points made edges: {recorded}")
+        self.assertEqual(recorded, [{"factor": "G", "z": exp(u) - 1.0}])
+
+        # a sub-interval ends at the point and the next begins there; none straddles it
+        spans = [
+            (log(1.0 + r["z_max"]), log(1.0 + r["z_min"]))
+            for r in partition["metadata"]["subintervals"]
+        ]
+        self.assertTrue(any(abs(lo - u) < 1e-12 for _, lo in spans), spans)
+        self.assertTrue(any(abs(hi - u) < 1e-12 for hi, _ in spans), spans)
+        for hi, lo in spans:
+            self.assertFalse(lo + 1e-12 < u < hi - 1e-12, (lo, u, hi))
+
+        # the points outside made no edge: one edge more than with none declared, and the same
+        # partition as with only the one inside
+        none = self._partition(())
+        only_inside = self._partition((500.0,))
+        self.assertEqual(
+            len(partition["metadata"]["subintervals"]),
+            len(none["metadata"]["subintervals"]) + 1,
+        )
+        self.assertEqual(
+            [r["log_width"] for r in partition["subintervals"]],
+            [r["log_width"] for r in only_inside["subintervals"]],
+        )
+        self.assertEqual(none["metadata"]["declared_points"], [])
 
 
 class TestRegionCoverageTolerance(unittest.TestCase):

@@ -9,14 +9,20 @@ Per model and k:
   down to the switch node and HANDOVER_OVERLAP_NODES below it); today's run, splined the same way,
   over the 5 intervals above its own switch node; option (d) at n = 5 and the reference setting,
   consumed by cubic splines in log(1+z) of phi = Theta + k cs_tau.delta(z_stop, z), of the
-  amplitude and of d ln M/dz, split at every declared point (with one sample 2 standoffs either
+  amplitude's logarithm and of (1+z) d ln M/dz, split at every declared point (with one sample 2 standoffs either
   side of each, ``side_samples``), with omega = sqrt(leading) + phi'.
 - G (indices G_K_INDICES): numerical G from each source node of the band down to z_R (the largest
   node at or below the band's bottom), splined in log(1+z_s) as ``GkSourcePolicyData`` splines
   it; today's numerical sources (from z_e4 up) the same way over the 5 intervals above the lowest;
   option (d) matched at each source to (0, 1), re-matched at every declared point down to z_R,
   consumed as ``GkSourcePolicyData`` consumes a WKB G: cubic splines in log(1+z_s) of the
-  amplitude and of phi_G = Theta_R + k tau.delta(z_s, z_R), split at every declared point.
+  amplitude's logarithm and of phi_G = Theta_R + k tau.delta(z_s, z_R), split at every declared
+  point.
+- **Changed after prompt 19 ran, in place** (handover prompts 22 and 23, on the user's decisions):
+  T's d ln M/dz is splined as (1+z) d ln M/dz (2026-12-15), and both amplitudes as their
+  logarithms, exponentiated on reading (2026-12-16), as production's consumers do. The shards in
+  out/ were written before these changes; the logs of prompts 22 and 23 say how far a re-run cell
+  moved.
 - The reference: the same numerical solutions at the tight level, at the midpoint and the two
   quarter points in log(1+z) of every interval read: for T one tight run sampled there (the
   solver's own dense output); for G one tight solve per off-node source.
@@ -36,7 +42,7 @@ import argparse
 import sys
 import time
 from bisect import bisect_left
-from math import expm1, log1p, sqrt
+from math import exp, expm1, log, log1p, sqrt
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -334,12 +340,16 @@ def T_part(M, S, bps):
 
     # d ln M/dz is splined as (1+z) d ln M/dz, nearly constant in u, and divided by 1+z on
     # reading, as production's TkSourceFunctions does (handover prompt 22, the user's decision of
-    # 2026-12-15): a spline of d ln M/dz ~ e^-u itself is wrong by h^4/384 at mid-interval
+    # 2026-12-15): a spline of d ln M/dz ~ e^-u itself is wrong by h^4/384 at mid-interval.
+    # The amplitude is splined as its logarithm and exponentiated on reading, as production does
+    # since handover prompt 23 (the user's decision of 2026-12-16): the amplitude goes like e^{pu},
+    # so a cubic spline of it is wrong by h^4 p^4/384 relative at mid-interval, and a spline of its
+    # logarithm, nearly linear in u, is not. It is positive (|a|), so no sign is carried
     cols = {"phi": [], "A": [], "dlnM": []}
     for z in d_samples:
         T, Tp, env, om, dlnM, ph = exact(z)
         cols["phi"].append(ph + bg.lead_delta(z_stop, z))
-        cols["A"].append(env)
+        cols["A"].append(log(env))
         cols["dlnM"].append((1.0 + z) * dlnM)
     xd = [log1p(z) for z in d_samples]
     pieces = split_splines(
@@ -348,7 +358,8 @@ def T_part(M, S, bps):
 
     def consumer_d(z):
         x = log1p(z)
-        phi, A, dlnM_scaled = eval_split(pieces, x)
+        phi, lnA, dlnM_scaled = eval_split(pieces, x)
+        A = exp(lnA)
         dlnM = dlnM_scaled / (1.0 + z)
         dphi = eval_split(pieces, x, deriv=True)[0]
         th = phi - bg.lead_delta(z_stop, z)
@@ -510,17 +521,22 @@ def G_part(M, S, bps):
         G, Gp, env, om, dlnM, ph = rep.at(z_R)
         return G, env, ph
 
+    # The amplitude is splined as its logarithm and exponentiated on reading, as production's
+    # GkSourcePolicyData does since handover prompt 23 (the user's decision of 2026-12-16): it
+    # goes like e^{p log(1+z_s)}, so a cubic spline of it is wrong by h^4 p^4/384 relative at
+    # mid-interval, and a spline of its logarithm is not. It is positive (|a|), so no sign is
+    # carried
     amp, phi = [], []
     for z_s in d_samples:
         G, env, ph = exact(z_s)
-        amp.append(env)
+        amp.append(log(env))
         phi.append(ph + bg.lead_delta(z_s, z_R))
     xd = [log1p(z) for z in d_samples]
     pieces = split_splines(xd, [amp, unwrapped(xd, phi)], bps)
 
     def consumer_d(z_s):
-        A, ph = eval_split(pieces, log1p(z_s))
-        return A * np.sin(-bg.lead_delta(z_s, z_R) + ph)
+        lnA, ph = eval_split(pieces, log1p(z_s))
+        return exp(lnA) * np.sin(-bg.lead_delta(z_s, z_R) + ph)
 
     def read(intervals, offs, consumers):
         rows = []

@@ -1,10 +1,11 @@
 from collections import namedtuple
-from math import log, fabs, sqrt, floor
+from math import exp, log, fabs, floor, sqrt
 from typing import Optional, Union, List
 
 import ray
 from scipy.interpolate import make_interp_spline
 
+from ComputeTargets.BackgroundModel import BREAK_POINT_ALL, _cosmology_break_points
 from ComputeTargets.GkSource import GkSourceProxy, GkSource
 from ComputeTargets.primitive_phase import PrimitivePhase
 from ComputeTargets.spline_wrappers import ZSplineWrapper, GkWKBSplineWrapper
@@ -29,8 +30,29 @@ GkSourceFunctions = namedtuple(
         "type",
         "quality",
         "crossover_z",
+        # the cosmology's declared points strictly inside the WKB region in z_source, in
+        # log(1+z_source), ascending; empty without a WKB region. QuadSourceIntegral makes each
+        # one inside G's oscillatory range a partition edge (TkSourceFunctions.break_points)
+        "break_points",
     ],
 )
+
+
+class _ExpSplineWrapper:
+    """
+    The amplitude, read as the exponential of its logarithm's spline (handover prompt 23):
+    ``GkSourceFunctions.sin_amplitude`` and the amplitude ``GkWKBSplineWrapper`` multiplies by.
+    Bounds, the soft cushion at the ends and the refusals are ``ZSplineWrapper``'s, which holds
+    the spline of ``ln A``; ``_spline`` is that spline, so ``QuadSourceIntegral``'s knot reader
+    finds the same knots as before.
+    """
+
+    def __init__(self, log_spline, label: str, max_z: float, min_z: float):
+        self._log = ZSplineWrapper(log_spline, label, max_z, min_z, log_z=True)
+        self._spline = log_spline
+
+    def __call__(self, z: float, z_is_log: bool = False) -> float:
+        return exp(self._log(z, z_is_log=z_is_log))
 
 
 @ray.remote
@@ -161,8 +183,9 @@ def _build_phase(source: GkSource, WKB_data, label: str) -> PrimitivePhase:
     value is the producer ``GkWKBIntegration`` for its source redshift ``z_s``, read at the response
     redshift ``z_R``, and anchored at that object's own ``z_init`` (``z_s`` itself for a pure-WKB
     object, whose ``z_init`` the store holds as null; the numeric hand-over, below ``z_s``, for a
-    numerically seeded one). It stores ``r = theta + k tau.delta(z_init, z_R) = deltaTheta -
-    rho.delta(z_init, z_R)``, formed from those two small terms. With ``tau.delta(a, b) = tau(b) -
+    numerically seeded one). It stores ``r = theta + k tau.delta(z_init, z_R)``, formed from small
+    terms: ``c_j + delta_j - R_a + R`` on the piece ``j`` of that object ``z_R`` lies on (handover
+    prompt 23; ``deltaTheta - rho.delta(z_init, z_R)`` until then). With ``tau.delta(a, b) = tau(b) -
     tau(a)`` and the leading term ``-k tau.delta(z_s, z_R)`` (``GK_PHASE_SIGN = -1``),
 
         phi(z_s) = theta - GK_PHASE_SIGN k tau.delta(z_s, z_R) = r + k tau.delta(z_s, z_init).
@@ -241,20 +264,32 @@ def _phi_samples(source: GkSource, WKB_data, k_float: float, leading, label: str
 
     phi = []
     disagree = []
-    first_shift = 0
+    compared = 0
+    last_cycles, last_shift, last_piece = 0, 0, None
     for i, (v, value) in enumerate(zip(WKB_data, raw)):
         # the whole cycles removed from this sample, counted from the first: the multiple of
         # 2pi that brings it nearest the previous unwrapped sample
         cycles = 0 if i == 0 else int(floor((value - phi[-1]) / TWO_PI + 0.5))
         phi.append(value - cycles * TWO_PI)
 
-        # the rectifier's shift at this sample (raw_theta_div_2pi - theta_div_2pi), relative to
-        # the first sample, must be the same number of cycles
+        # the rectifier's shift at this sample (raw_theta_div_2pi - theta_div_2pi). Between two
+        # neighbours it must move by the same number of cycles as the unwrap -- where both
+        # values lie on piece 0 of their objects (handover prompt 23). There theta is anchored at
+        # the object's own z_init, as before, and a 2pi wrap of delta_0 moves theta and phi
+        # together. On a later piece theta is anchored at the declared point z(u), and phi's
+        # c_j = k tau.delta(z_init, z(u)) is reduced exactly modulo 2pi, so from one source to
+        # the next phi moves by whole cycles that theta's count does not, and the rectifier's
+        # heuristic, which expects theta to fall with z_source, has nothing to repair: the
+        # comparison means nothing there, and is not made. The unwrap alone builds phi_G
         shift = int(v.WKB.raw_theta_div_2pi) - int(v.WKB.theta_div_2pi)
-        if i == 0:
-            first_shift = shift
-        if shift - first_shift != cycles:
-            disagree.append((v.z_source.z, cycles, shift - first_shift))
+        piece = v.WKB.piece_index
+        if i > 0 and piece == 0 and last_piece == 0:
+            compared += 1
+            if shift - last_shift != cycles - last_cycles:
+                disagree.append(
+                    (v.z_source.z, cycles - last_cycles, shift - last_shift)
+                )
+        last_cycles, last_shift, last_piece = cycles, shift, piece
 
     if len(disagree) > 0:
         shown = ", ".join(
@@ -262,7 +297,8 @@ def _phi_samples(source: GkSource, WKB_data, k_float: float, leading, label: str
         )
         print(
             f"!! WARNING (GkSourcePolicyData, {label}): the 2pi unwrap of phi_G disagrees with "
-            f"the rectifier's block shifts at {len(disagree)} of {len(WKB_data)} samples for "
+            f"the rectifier's block shifts at {len(disagree)} of {compared} neighbouring pairs "
+            f"on piece 0, of {len(WKB_data)} samples, for "
             f"k={k_float:.8g}/Mpc, z_response={source.z_response.z:.8g}: {shown}; "
             f"phi_G is built from its own unwrap"
         )
@@ -758,6 +794,7 @@ class GkSourcePolicyData(DatastoreObject):
         WKB_Gk = None
         WKB_theta_phase = None
         WKB_sin_amplitude = None
+        WKB_break_points = ()
 
         if source.primary_WKB_largest_z is not None:
             max_z = source.primary_WKB_largest_z
@@ -780,18 +817,34 @@ class GkSourcePolicyData(DatastoreObject):
                         "WKB data", source, WKB_data, max_z, min_z
                     )
 
-                sin_amplitude_data = [
-                    (
-                        log(1.0 + v.z_source.z),
-                        v.WKB.sin_coeff * sqrt(v.WKB.H_ratio / sqrt(v.omega_WKB_sq)),
-                    )
-                    for v in WKB_data
-                ]
-
-                sin_amplitude_x, sin_amplitude_y = zip(*sin_amplitude_data)
-                _sin_amplitude_spline = make_interp_spline(
+                # One spline in z_source of the amplitude's logarithm, and one phase, across
+                # the whole WKB region: not split at the declared points (handover prompt 23,
+                # Q4, docs/handover/G-ON-THE-EXACT-PHASE.md §2). On QCD_Cosmology's 50 cells the
+                # worst error over the band is 1.42e-4 unsplit and split with side samples at
+                # each point, and 2.70e-4 split without them; near a point it is 6.17e-6
+                # unsplit against 1.54e-5 with side samples. The band's worst is set by the
+                # ripple above the discontinuity at k = 3e8/Mpc, which no split removes
+                # [19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines].
+                # The phase splines phi_G, formed from small terms (each value's stored
+                # c_j + delta_j - R_a + R, and k tau.delta(z_s, z_init) reduced exactly; see
+                # _build_phase), never from the float difference of two numbers of size k tau
+                # [02-consumer-phi-below-the-storage-granularity].
+                # The amplitude's logarithm, not the amplitude: the amplitude is near e^{pu}, so
+                # its own cubic spline is wrong by h^4 p^4/384 relative at mid-interval. On
+                # LambdaCDM's six of Part 4's cells the worst error against the tight reference
+                # moves from 1.12e-7 to 7.19e-10, the representation's own (Q12;
+                # TkSourceFunctions' M spline says the same for T)
+                # [22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384].
+                # The amplitude is positive (GkSource.assemble_GkSource_values refuses one
+                # that is not), so the logarithm carries no sign
+                sin_amplitude_x = [log(1.0 + v.z_source.z) for v in WKB_data]
+                sin_amplitude_y = [log(v.WKB.amplitude) for v in WKB_data]
+                _log_amplitude_spline = make_interp_spline(
                     sin_amplitude_x,
                     sin_amplitude_y,
+                )
+                WKB_sin_amplitude = _ExpSplineWrapper(
+                    _log_amplitude_spline, "sin amplitude", max_z.z, min_z.z
                 )
 
                 # The phase is evaluated from the conformal-time table plus a spline of the small
@@ -801,17 +854,25 @@ class GkSourcePolicyData(DatastoreObject):
 
                 WKB_Gk = GkWKBSplineWrapper(
                     WKB_theta_phase,
-                    _sin_amplitude_spline,
+                    lambda log_z: exp(_log_amplitude_spline(log_z)),
                     None,
                     "Gk WKB",
                     max_z.z,
                     min_z.z,
                 )
-                WKB_sin_amplitude = ZSplineWrapper(
-                    _sin_amplitude_spline, "sin amplitude", max_z.z, min_z.z, log_z=True
-                )
 
                 WKB_region = (max_z.z, min_z.z)
+
+                # the declared points inside the WKB region, from the cosmology's declaration
+                WKB_break_points = tuple(
+                    float(u)
+                    for u in _cosmology_break_points(
+                        getattr(source.model_proxy.get(), "cosmology", None),
+                        min_z.z,
+                        max_z.z,
+                        kind=BREAK_POINT_ALL,
+                    )
+                )
 
         self._functions = GkSourceFunctions(
             numeric_region=numeric_region,
@@ -823,6 +884,7 @@ class GkSourcePolicyData(DatastoreObject):
             type=self._type,
             quality=self._quality,
             crossover_z=self._crossover_z,
+            break_points=WKB_break_points,
         )
 
     def _report_missing_data(self, label, source, data, max_z, min_z):

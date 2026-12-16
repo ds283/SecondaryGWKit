@@ -1,0 +1,35 @@
+Q6 (a) QCD k index 22 (3.6405e+06/Mpc): object 32 of 34 identical (2 label); values 28578 of 28578 identical; pieces 61 of 61 identical; solver_labels 0 of 2 identical (2 label)
+    label /object/_friction_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /object/_phase_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /solver_labels/friction: wkb-primitive-stepping4 -> exact-phase-stepping0
+    label /solver_labels/phase: wkb-primitive-stepping4 -> exact-phase-stepping0
+Q6 (a) QCD k index 47 (2.1637e+08/Mpc): object 32 of 34 identical (2 label); values 34870 of 34870 identical; pieces 84 of 84 identical; solver_labels 0 of 2 identical (2 label)
+    label /object/_friction_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /object/_phase_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /solver_labels/friction: wkb-primitive-stepping4 -> exact-phase-stepping0
+    label /solver_labels/phase: wkb-primitive-stepping4 -> exact-phase-stepping0
+Q6 (a) LambdaCDM k index 47 (2.1637e+08/Mpc): object 32 of 34 identical (2 label); values 30866 of 30866 identical; pieces 15 of 15 identical; solver_labels 0 of 2 identical (2 label)
+    label /object/_friction_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /object/_phase_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /solver_labels/friction: wkb-primitive-stepping4 -> exact-phase-stepping0
+    label /solver_labels/phase: wkb-primitive-stepping4 -> exact-phase-stepping0
+Q6 (d) grid: LambdaCDM source_grid 1778/1778; LambdaCDM model_bundle_nodes 1778/1778; QCD source_grid 2034/2034; QCD model_bundle_nodes 2034/2034
+Q6 (e) background: LambdaCDM tau 1778/1778; LambdaCDM tau.delta 1777/1777; LambdaCDM cs_tau 1778/1778; LambdaCDM cs_tau.delta 1777/1777; LambdaCDM friction_F 1778/1778; LambdaCDM friction_F.delta 1777/1777; LambdaCDM Hubble 1778/1778; LambdaCDM epsilon 1778/1778; LambdaCDM wBackground 1778/1778; LambdaCDM wPerturbations 1778/1778; QCD tau 2034/2034; QCD tau.delta 2033/2033; QCD cs_tau 2034/2034; QCD cs_tau.delta 2033/2033; QCD friction_F 2034/2034; QCD friction_F.delta 2033/2033; QCD Hubble 2034/2034; QCD epsilon 2034/2034; QCD wBackground 2034/2034; QCD wPerturbations 2034/2034
+Q6 (b) LambdaCDM: production against the changed T_part_d, worst T 8.79e-14 (k index 18), dT 9.12e-14 (k index 17); bar 1e-09
+Q6 (b) QCD: production against the changed T_part_d, worst T 8.36e-13 (k index 5), dT 9.33e-13 (k index 5); bar 1e-09
+Q6 (c): 31560 of 31560 points with theta_mod_2pi, dlnM_dz and omega identical in float.hex (differing: {'theta_mod_2pi': 0, 'dlnM_dz': 0, 'omega': 0}); T_WKB = M sin(theta) and dT_WKB_dz exact: before False, after False
+    LambdaCDM: |M_after/M_before - 1| worst 1.18e-07 (k index 20); |T_after - T_before|/M worst 1.17e-07
+    QCD: |M_after/M_before - 1| worst 1.67e-05 (k index 37); |T_after - T_before|/M worst 1.67e-05
+Q12 (a) T LambdaCDM: M's spline worst before 1.179e-07 (k index 20; ln M beside 2.230e-10), after 2.230e-10 (k index 49; ln M beside 2.230e-10)
+Q12 (b) T LambdaCDM band: before 1.1694e-07 (k index 20, interval 0, below every one), after 1.4539e-09 (k index 6, interval 7, below every one); prompt 22 1.169e-07
+Q12 (b) T LambdaCDM ends: before 1.1694e-07 (k index 20, interval 0, below every one), after 1.3604e-09 (k index 40, interval 76, below every one)
+Q12 (b) dT/dz LambdaCDM band: before 5.9357e-08 (k index 38, interval 0, below every one), after 1.7967e-09 (k index 6, interval 3, below every one); prompt 22 5.936e-08
+Q12 (b) dT/dz LambdaCDM ends: before 5.9357e-08 (k index 38, interval 0, below every one), after 1.6881e-09 (k index 6, interval 0, below every one)
+    LambdaCDM representation's own error against the tight reference (d_exact): before 1.4399e-09 (k index 6), after 1.4399e-09; T_part_d's: before 1.1694e-07, after 1.4540e-09
+Q12 (a) T QCD: M's spline worst before 1.386e-04 (k index 49; ln M beside 1.364e-04), after 1.364e-04 (k index 49; ln M beside 1.364e-04)
+Q12 (b) T QCD band: before 1.4575e-04 (k index 49, interval 84, above a discontinuity), after 1.3909e-04 (k index 49, interval 84, above a discontinuity); prompt 22 0.0001457
+Q12 (b) T QCD ends: before 1.8429e-05 (k index 37, interval 0, holding one), after 1.8117e-06 (k index 49, interval 0, above a discontinuity)
+Q12 (b) dT/dz QCD band: before 2.3940e-04 (k index 49, interval 86, above a discontinuity), after 2.3420e-04 (k index 49, interval 86, above a discontinuity); prompt 22 0.0002394
+Q12 (b) dT/dz QCD ends: before 4.9377e-06 (k index 46, interval 0, above a discontinuity), after 5.3005e-06 (k index 37, interval 0, holding one)
+    QCD representation's own error against the tight reference (d_exact): before 1.5483e-08 (k index 26), after 1.5483e-08; T_part_d's: before 1.4575e-04, after 1.3909e-04
+stop: False

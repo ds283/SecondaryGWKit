@@ -1,0 +1,45 @@
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+LambdaCDM k=1.9224e+05 (index 4) seeded: 1056 values, 1 pieces; Q1 G 3.36e-15 dG 3.85e-15 B 1.7e-15 delta 2.2e-16 anchors True count True; Q3 G 0.0e+00; 2.0 s
+LambdaCDM k=4.3517e+05 (index 9) seeded: 1092 values, 1 pieces; Q1 G 1.83e-15 dG 2.12e-15 B 2.2e-16 delta 0.0e+00 anchors True count True; Q3 G 0.0e+00; 1.9 s
+LambdaCDM k=9.8506e+05 (index 14) seeded: 1139 values, 1 pieces; Q1 G 2.34e-15 dG 2.69e-15 B 5.6e-16 delta 0.0e+00 anchors True count True; Q3 G 0.0e+00; 1.6 s
+LambdaCDM k=2.2298e+06 (index 19) seeded: 1194 values, 1 pieces; Q1 G 1.90e-15 dG 1.88e-15 B 2.2e-16 delta 0.0e+00 anchors True count True; Q3 G 0.0e+00; 1.9 s
+LambdaCDM k=5.0475e+06 (index 24) seeded: 1242 values, 1 pieces; Q1 G 2.14e-15 dG 2.32e-15 B 4.4e-16 delta 0.0e+00 anchors True count True; Q3 G 0.0e+00; 1.6 s
+LambdaCDM k=1.1426e+07 (index 29) seeded: 1280 values, 1 pieces; Q1 G 2.31e-15 dG 2.08e-15 B 1.1e-16 delta 2.2e-16 anchors True count True; Q3 G 0.0e+00; 1.1 s
+LambdaCDM k=2.5864e+07 (index 34) seeded: 1315 values, 1 pieces; Q1 G 3.33e-15 dG 3.06e-15 B 1.2e-15 delta 0.0e+00 anchors True count True; Q3 G 0.0e+00; 0.8 s
+LambdaCDM k=5.8547e+07 (index 39) seeded: 1350 values, 1 pieces; Q1 G 4.06e-15 dG 3.74e-15 B 2.0e-15 delta 0.0e+00 anchors True count True; Q3 G 0.0e+00; 0.8 s
+LambdaCDM k=1.3253e+08 (index 44) seeded: 1386 values, 1 pieces; Q1 G 2.47e-15 dG 2.51e-15 B 6.7e-16 delta 0.0e+00 anchors True count True; Q3 G 0.0e+00; 0.7 s
+LambdaCDM k=3.0000e+08 (index 49) seeded: 1421 values, 1 pieces; Q1 G 1.99e-15 dG 1.91e-15 B 0.0e+00 delta 0.0e+00 anchors True count True; Q3 G 0.0e+00 | pure: 86 sources, 3741 values, pieces <= 1, at z_R [0]; Q1 G 3.61e-15 dG 3.89e-15 B 1.9e-15 delta 0.0e+00; Q2 3.23e-14 (225 points); tight: prod 7.167e-10 d 7.167e-10 (Part 4 1.109e-07); Q12 prod 8.44e-15 A 1.19e-07; Q3 0.0e+00/0.0e+00; warnings False; 21.6 s
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD k=1.9224e+05 (index 4) seeded: 1075 values, 2 pieces; Q1 G 2.55e-15 dG 2.81e-15 B 6.7e-16 delta 4.4e-16 anchors True count True; Q3 G 0.0e+00; 5.4 s
+QCD k=4.3517e+05 (index 9) seeded: 1124 values, 2 pieces; Q1 G 2.73e-15 dG 3.01e-15 B 7.8e-16 delta 3.3e-16 anchors True count True; Q3 G 6.8e-17; 2.1 s
+QCD k=9.8506e+05 (index 14) seeded: 1202 values, 3 pieces; Q1 G 2.73e-15 dG 2.64e-15 B 7.8e-16 delta 7.5e-16 anchors True count True; Q3 G 1.2e-16; 5.9 s
+QCD k=2.2298e+06 (index 19) seeded: 1272 values, 3 pieces; Q1 G 3.04e-15 dG 3.40e-15 B 1.3e-15 delta 1.1e-16 anchors True count True; Q3 G 0.0e+00; 5.1 s
+QCD k=5.0475e+06 (index 24) seeded: 1332 values, 3 pieces; Q1 G 2.73e-15 dG 2.95e-15 B 7.8e-16 delta 8.9e-16 anchors True count True; Q3 G 2.5e-16; 6.7 s
+QCD k=1.1426e+07 (index 29) seeded: 1386 values, 3 pieces; Q1 G 2.41e-15 dG 2.29e-15 B 6.7e-16 delta 4.4e-16 anchors True count True; Q3 G 3.2e-16; 3.2 s
+QCD k=2.5864e+07 (index 34) seeded: 1442 values, 3 pieces; Q1 G 4.39e-15 dG 4.14e-15 B 2.0e-15 delta 2.2e-16 anchors True count True; Q3 G 2.2e-16; 6.0 s
+QCD k=5.8547e+07 (index 39) seeded: 1518 values, 4 pieces; Q1 G 7.47e-15 dG 5.25e-15 B 0.0e+00 delta 5.3e-16 anchors True count True; Q3 G 2.0e-16; 10.0 s
+QCD k=1.3253e+08 (index 44) seeded: 1567 values, 4 pieces; Q1 G 7.00e-15 dG 6.58e-15 B 2.2e-16 delta 8.9e-16 anchors True count True; Q3 G 1.7e-16; 13.4 s
+QCD k=3.0000e+08 (index 49) seeded: 1609 values, 4 pieces; Q1 G 7.07e-15 dG 6.49e-15 B 1.8e-15 delta 4.4e-16 anchors True count True; Q3 G 1.5e-16 | pure: 147 sources, 10878 values, pieces <= 2, at z_R [1]; Q1 G 1.23e-14 dG 1.47e-14 B 7.8e-15 delta 4.4e-15; Q2 1.23e-13 (408 points); tight: prod 1.423e-04 d 1.423e-04 (Part 4 1.407e-04); Q12 prod 1.47e-04 A 1.48e-04; Q3 4.3e-16/5.4e-15; warnings False; 133.9 s

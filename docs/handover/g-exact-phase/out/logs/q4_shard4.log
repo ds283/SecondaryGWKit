@@ -1,0 +1,36 @@
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+LambdaCDM k=1.9224e+05 (index 4): 75 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 2.098e-14 pair 2.098e-14 side 2.098e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 0.2 s
+LambdaCDM k=4.3517e+05 (index 9): 75 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.586e-14 pair 1.586e-14 side 1.586e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 0.2 s
+LambdaCDM k=9.8506e+05 (index 14): 84 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.482e-14 pair 1.482e-14 side 1.482e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 0.2 s
+LambdaCDM k=2.2298e+06 (index 19): 104 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.475e-14 pair 1.475e-14 side 1.475e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 0.2 s
+LambdaCDM k=5.0475e+06 (index 24): 110 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.669e-14 pair 1.669e-14 side 1.669e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 0.2 s
+LambdaCDM k=1.1426e+07 (index 29): 93 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.563e-14 pair 1.563e-14 side 1.563e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 0.2 s
+LambdaCDM k=2.5864e+07 (index 34): 80 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.709e-14 pair 1.709e-14 side 1.709e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 0.2 s
+LambdaCDM k=5.8547e+07 (index 39): 75 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.510e-14 pair 1.510e-14 side 1.510e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 0.2 s
+LambdaCDM k=1.3253e+08 (index 44): 75 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.544e-14 pair 1.544e-14 side 1.544e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 0.2 s
+LambdaCDM k=3.0000e+08 (index 49): 75 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.655e-14 pair 1.655e-14 side 1.655e-14 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0 | vs tight: unsplit 7.167e-10 pair 7.167e-10 side 7.167e-10 (shard 1.109e-07); side == G_part True; 11.7 s
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD k=1.9224e+05 (index 4): 78 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.052e-10 pair 1.052e-10 side 1.052e-10 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 2; 0.7 s
+QCD k=4.3517e+05 (index 9): 87 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 7.239e-10 pair 7.239e-10 side 7.239e-10 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 2; 0.7 s
+QCD k=9.8506e+05 (index 14): 129 band intervals, 3 near a point, 2 side samples | vs Rep band: unsplit 5.267e-11 pair 5.267e-11 side 5.267e-11 | near: unsplit 2.623e-13 pair 2.043e-13 side 6.910e-14 | pair unrepresented 0 | seeded points to band top 0, to grid top 1; 0.8 s
+QCD k=2.2298e+06 (index 19): 155 band intervals, 3 near a point, 2 side samples | vs Rep band: unsplit 1.983e-11 pair 1.983e-11 side 1.983e-11 | near: unsplit 4.631e-13 pair 2.142e-12 side 5.507e-13 | pair unrepresented 0 | seeded points to band top 0, to grid top 1; 0.8 s
+QCD k=5.0475e+06 (index 24): 176 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.423e-10 pair 1.423e-10 side 1.423e-10 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 1; 0.9 s
+QCD k=1.1426e+07 (index 29): 115 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 2.085e-10 pair 2.085e-10 side 2.085e-10 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 1; 0.9 s
+QCD k=2.5864e+07 (index 34): 116 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 3.089e-10 pair 3.089e-10 side 3.089e-10 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 1; 0.9 s
+QCD k=5.8547e+07 (index 39): 144 band intervals, 3 near a point, 2 side samples | vs Rep band: unsplit 9.567e-07 pair 1.037e-07 side 9.104e-08 | near: unsplit 9.567e-07 pair 7.092e-08 side 2.957e-08 | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 1.3 s
+QCD k=1.3253e+08 (index 44): 129 band intervals, 3 near a point, 2 side samples | vs Rep band: unsplit 2.052e-05 pair 2.052e-05 side 2.052e-05 | near: unsplit 3.108e-06 pair 9.486e-06 side 1.421e-06 | pair unrepresented 0 | seeded points to band top 0, to grid top 0; 2.0 s
+QCD k=3.0000e+08 (index 49): 136 band intervals, 0 near a point, 0 side samples | vs Rep band: unsplit 1.423e-04 pair 1.423e-04 side 1.423e-04 | near: unsplit - pair - side - | pair unrepresented 0 | seeded points to band top 0, to grid top 0 | vs tight: unsplit 1.423e-04 pair 1.423e-04 side 1.423e-04 (shard 1.407e-04); side == G_part True; 67.5 s

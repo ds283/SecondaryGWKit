@@ -97,7 +97,7 @@ def added_rows(tk_parent=ADDED_TK_PARENT, gk_parent=ADDED_GK_PARENT) -> rsf.RowS
                 "wavenumber_exit_serial": 1,
                 "model_serial": 1,
                 "numeric_serial": gk_parent,
-                "rho_gauss_order": 10,
+                **exact_phase_key_row(),
                 "solver_serial": 1,
                 "z_source_serial": ADDED_GK_Z_SOURCE,
                 "z_min_serial": 3,

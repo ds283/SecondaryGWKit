@@ -50,7 +50,6 @@ import ray
 import sqlalchemy as sqla
 from sqlalchemy.exc import IntegrityError, MultipleResultsFound
 
-import ComputeTargets.phase_residual as phase_residual
 from ComputeTargets import (
     GkNumericIntegration,
     GkWKBIntegration,
@@ -79,6 +78,7 @@ from ObjectFactories.TkWKBIntegration import (
     exact_phase_key_row,
     sqla_TkWKBIntegration_factory,
 )
+from ComputeTargets.GkWKBIntegration import GkWKBPiece
 from ComputeTargets.TkWKBIntegration import TkWKBPiece
 from ComputeTargets.exact_phase import exact_phase_settings
 from datastorekit.SQL.schema import build_schema, drop_order
@@ -318,10 +318,25 @@ def _computed(obj, value_cls):
             TkWKBValue(None, z, 1.0, 0.5, 3, -0.25, T_WKB=0.1) for z in Z_RESPONSES
         ]
     else:
-        obj._rho_gauss_order = phase_residual.RHO_GAUSS_ORDER
+        # the exact phase's settings and one piece (handover prompt 23)
+        obj._exact_phase_settings = exact_phase_settings()
+        obj._pieces = [
+            GkWKBPiece(None, 0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0)
+        ]
         obj._solver = SOLVER
         obj._values = [
-            GkWKBValue(None, z, 1.0, 0.5, 3, omega_WKB_sq=2.0, WKB_criterion=0.1)
+            GkWKBValue(
+                None,
+                z,
+                1.0,
+                0.5,
+                3,
+                omega_WKB_sq=2.0,
+                WKB_criterion=0.1,
+                amplitude=0.5,
+                omega=2.0,
+                piece_index=0,
+            )
             for z in Z_RESPONSES
         ]
     return obj

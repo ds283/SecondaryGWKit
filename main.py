@@ -30,7 +30,7 @@ from ComputeTargets import (
 )
 from ComputeTargets.BackgroundModel import _cosmology_break_points
 from ComputeTargets.GkSource import GkSource_parent_set_of_serials
-from ComputeTargets.phase_residual import (
+from ComputeTargets.source_grid_density import (
     phase_residual_integrand,
     residual_node_range,
 )
@@ -701,7 +701,7 @@ def pre_grid_background_proxy(cosmology):
 
     :param cosmology: any object with ``Hubble(z)`` and ``wPerturbations(z)``
     :return: an object with ``.cosmology`` and ``.functions``, duck-typed for
-        ``ComputeTargets.phase_residual``
+        ``ComputeTargets.source_grid_density``
     """
 
     def memoise(f):
@@ -796,7 +796,7 @@ def source_grid_spacing_profile(
 
     with ``w = 1`` in the Green's-function sector and ``w = c_s^2`` in the transfer-function
     sector, ``C`` the non-leading part of the Liouville-Green frequency
-    (``ComputeTargets.phase_residual.phase_residual_integrand``, used here unmodified), and
+    (``ComputeTargets.source_grid_density.phase_residual_integrand``, used here unmodified), and
     ``phi''''`` the third derivative of that closed form by the five-point stencil of
     ``SOURCE_GRID_CURVATURE_STEP_U``. In the transfer-function sector this predicts the realised
     interpolation error to +-2 % over 500-odd production intervals, on both production models, at
@@ -932,7 +932,7 @@ def source_grid_spacing_profile(
                     # declared crossings -- see the block comment above.
                     #
                     # Only ValueError: that is what phase_residual_integrand raises when
-                    # omega^2 <= 0 (ComputeTargets/phase_residual.py). A TypeError or a
+                    # omega^2 <= 0 (ComputeTargets/source_grid_density.py). A TypeError or a
                     # KeyError here is a defect, not a region boundary, and must not be
                     # swallowed.
                     guarded += 1
@@ -2645,8 +2645,9 @@ def run_pipeline(
                     "model": model_proxy,
                     "z": z_response,  # no specification of z_source; means we read all available z_source values
                     # GkNumericIntegration keeps its tolerance pair -- it reaches a DOP853 solver
-                    # -- while GkWKBIntegration lost it to rho_gauss_order in prompt 05 of
-                    # prompts/tolerance-convergence, and that order is not the caller's to supply.
+                    # -- while GkWKBIntegration lost it in prompt 05 of prompts/tolerance-convergence,
+                    # and its accuracy key (the exact phase's settings since handover prompt 23) is
+                    # not the caller's to supply.
                     # One payload serves both classes, so the pair is added only for the one that
                     # still has it.
                     **(
@@ -4279,7 +4280,7 @@ with ShardedPool(
         solve_ivp_BDF,
         solve_icp_LSODA,
         cumulative_GL_tau,
-        wkb_primitive_phase,
+        exact_phase_solver,
     ) = ray.get(
         [
             pool.object_get("IntegrationSolver", label="solve_ivp+RK45", stepping=0),
@@ -4294,10 +4295,11 @@ with ShardedPool(
                 label=BackgroundModel.TAU_SOLVER_LABEL_BASE,
                 stepping=BackgroundModel.TAU_GAUSS_ORDER,
             ),
-            # the WKB phase evaluated from those tables plus a per-k residual table
-            # (prompts/GkTk-remedial, prompt 06); "stepping" carries the residual's Gauss
-            # order. GkWKBIntegration and TkWKBIntegration record their phase (and friction)
-            # under this label.
+            # the exact non-oscillatory phase (ComputeTargets/exact_phase.py), since handover
+            # prompt 23 in place of the residual table's label: GkWKBIntegration and
+            # TkWKBIntegration record their phase (and T its friction) under it. "stepping" is
+            # 0: the adapter's settings are each WKB object's key, not an integer
+            # (ComputeTargets/exact_phase_solver.py)
             pool.object_get(
                 "IntegrationSolver",
                 label=GkWKBIntegration.PHASE_SOLVER_LABEL_BASE,
@@ -4312,7 +4314,7 @@ with ShardedPool(
         "solve_ivp+BDF-stepping0": solve_ivp_BDF,
         "solve_ivp+LSODA-stepping0": solve_icp_LSODA,
         BackgroundModel.TAU_SOLVER_LABEL: cumulative_GL_tau,
-        GkWKBIntegration.PHASE_SOLVER_LABEL: wkb_primitive_phase,
+        GkWKBIntegration.PHASE_SOLVER_LABEL: exact_phase_solver,
     }
 
     # create GkSource policies that we will apply later

@@ -36,6 +36,7 @@ No Ray, nothing under ``var/``: the schema is built in memory with the real fact
 inventory tests write stores in temporary directories with ``build_full_store``.
 """
 
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -69,7 +70,7 @@ from ObjectFactories.tests.test_wkb_numeric_parent_key import (
     _Ref,
 )
 from ComputeTargets import GkNumericIntegration
-import ComputeTargets.phase_residual as phase_residual
+from ObjectFactories.TkWKBIntegration import exact_phase_key_row
 from MetadataConcepts import tolerance
 from config.datastore import factories as _factories
 
@@ -179,7 +180,7 @@ def _gk_store() -> Store:
             wavenumber_exit_serial=K_EXIT.store_id,
             model_serial=MODEL.store_id,
             numeric_serial=numeric,
-            rho_gauss_order=phase_residual.RHO_GAUSS_ORDER,
+            **exact_phase_key_row(),
             solver_serial=1,
             z_source_serial=z_source,
             z_min_serial=OTHER_Z_RESPONSE.store_id,
@@ -197,13 +198,17 @@ def _gk_store() -> Store:
             serial=100 + serial,
             wkb_serial=serial,
             z_serial=Z_RESPONSE.store_id,
-            # sqrt(H_ratio / omega_WKB) (cos_coeff cos theta + sin_coeff sin theta) = G_WKB, so
-            # that assemble_GkSource_values finds the phase consistent
+            # amplitude sin(theta) = G_WKB (handover prompt 23; it was
+            # sqrt(H_ratio / omega_WKB) (cos_coeff cos theta + sin_coeff sin theta)), so that
+            # assemble_GkSource_values finds the phase consistent
             H_ratio=2.0,
-            theta_mod_2pi=0.0,
+            theta_mod_2pi=math.pi / 2.0,
             theta_div_2pi=0,
             omega_WKB_sq=4.0,
             G_WKB=1.0,
+            amplitude=1.0,
+            omega=2.0,
+            piece_index=0,
             analytic_G_rad=0.5,
             analytic_Gprime_rad=0.25,
         )
@@ -474,7 +479,7 @@ class TestTheValueReadsHandBackTheirParent(_WithAStore):
             wavenumber_exit_serial=K_EXIT.store_id,
             model_serial=MODEL.store_id,
             numeric_serial=None,
-            rho_gauss_order=phase_residual.RHO_GAUSS_ORDER,
+            **exact_phase_key_row(),
             solver_serial=1,
             z_source_serial=23,
             z_min_serial=OTHER_Z_RESPONSE.store_id,
@@ -497,6 +502,9 @@ class TestTheValueReadsHandBackTheirParent(_WithAStore):
             theta_div_2pi=0,
             omega_WKB_sq=4.0,
             G_WKB=0.5,
+            amplitude=0.5,
+            omega=2.0,
+            piece_index=0,
         )
         self.s.conn.commit()
         for form in ({}, {"parents_only": True}):

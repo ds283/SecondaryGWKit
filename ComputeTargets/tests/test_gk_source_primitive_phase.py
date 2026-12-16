@@ -29,10 +29,12 @@ the same device the review's own `docs/gk-wkb-review-fable-2026-09-09/t6_sweep.p
 that changes the rectifier must change this copy too -- which is the point: D5 makes its logic a
 stop condition, and this module is what would notice.
 
-Offline: exact radiation, prompt 06's sweep geometry and its `store_algebra` fixture, a real
-`CumulativeTable`. No Ray, no datastore.
+Offline: exact radiation, prompt 06's sweep geometry, production's matching formula
+(`GkWKBIntegration._match`, called through `store_algebra` below) and a real `CumulativeTable`. No
+Ray, no datastore.
 """
 
+import importlib
 import unittest
 from math import ceil, cos, exp, fabs, sin, sqrt, pi
 
@@ -41,12 +43,11 @@ import numpy as np
 from ComputeTargets.BackgroundModel import TablePrimitive
 from ComputeTargets.cumulative_table import CumulativeTable
 from ComputeTargets.primitive_phase import PrimitivePhase, build_phi_samples
-from ComputeTargets.tests.test_gk_wkb_phase import store_algebra
 from LiouvilleGreen.WKBtools import WKB_mod_2pi, apply_phase_offset
 from LiouvilleGreen.constants import TWO_PI
 
-# prompt 06's sweep geometry (test_gk_wkb_phase._sweep), reproduced with the response point and
-# the source samples taken from the background grid, as production does (main.py:476)
+# prompt 06's sweep geometry (its `test_gk_wkb_phase._sweep`), reproduced with the response point
+# and the source samples taken from the background grid, as production does (main.py:476)
 RADIATION_H0 = 1.0
 SAMPLES_PER_DECADE = 100
 RESPONSE_SPARSENESS = 12
@@ -80,6 +81,40 @@ def _theta(s_a: float, s_b: float) -> float:
     """`theta(z_b; z_a) = -k (1/s_b - 1/s_a)` without the `k`, factored so that a short baseline
     keeps its digits: returns `-(s_a - s_b)/(s_a s_b)`, negative for `s_b < s_a`."""
     return -(s_a - s_b) / (s_a * s_b)
+
+
+# ------------------------------------------------------------------------------------------------
+# production's matching formula
+# ------------------------------------------------------------------------------------------------
+
+# the package re-exports the class under the module's name, so the module is reached by importlib
+_GK_WKB_MODULE = importlib.import_module("ComputeTargets.GkWKBIntegration")
+
+
+class _EpsilonFunctions:
+    def __init__(self, eps: float):
+        self._eps = float(eps)
+
+    def epsilon(self, z: float) -> float:
+        return self._eps
+
+
+class _EpsilonModel:
+    """The one attribute `_match` reads from its model: `functions.epsilon(z)`."""
+
+    def __init__(self, eps: float):
+        self.functions = _EpsilonFunctions(eps)
+
+
+def store_algebra(omega_sq, d_ln_omega, eps, z, G, Gprime):
+    """
+    `(B, delta)` from production's `GkWKBIntegration._match` -- the matching formula of the
+    `store()` it replaced, unchanged -- at redshift `z`, with `omega = sqrt(omega_sq)` and a model
+    whose `epsilon` is `eps`.
+    """
+    return _GK_WKB_MODULE._match(
+        _EpsilonModel(eps), z, sqrt(omega_sq), d_ln_omega, G, Gprime
+    )
 
 
 # ------------------------------------------------------------------------------------------------
@@ -150,10 +185,10 @@ def rectify(div_2pi, mod_2pi):
 class Sweep:
     """
     One `GkSource` at fixed response redshift, in exact radiation, built from independent
-    `GkWKBIntegration` stand-ins exactly as prompt 06's `test_gk_wkb_phase._sweep` builds them:
+    `GkWKBIntegration` stand-ins exactly as prompt 06's `test_gk_wkb_phase._sweep` built them:
     the numeric stop point is the first **maximum** of `G` past the 4-e-fold point (the production
-    geometry, README Sec 2 (h)), the exact initial data there go through the real `store()`
-    algebra, and `apply_phase_offset` attaches `delta` per sample with no rebase.
+    geometry, README Sec 2 (h)), the exact initial data there go through production's matching
+    formula `_match`, and `apply_phase_offset` attaches `delta` per sample with no rebase.
 
     The source samples and the response point are taken from the background grid, so every
     `tau.delta` call has both endpoints on a node -- as in production, where the background model
@@ -195,7 +230,7 @@ class Sweep:
     def numeric_initialised(self):
         """
         One record per source in the numeric-initialised band: the stop index `n`, the offset
-        `delta` from the store algebra, the stored `(div, mod)` at the response point, and the
+        `delta` from the matching formula, the stored `(div, mod)` at the response point, and the
         exact phase there.
         """
         k = self.k
@@ -212,7 +247,7 @@ class Sweep:
             G_i = (s_s * s_s / k) * sin(theta_i)
             Gprime_i = cos(theta_i) * s_s * s_s / (s_i * s_i)
             omega_sq_i = (k / (s_i * s_i)) ** 2
-            B, delta, _, _ = store_algebra(
+            B, delta = store_algebra(
                 omega_sq_i, -2.0 / s_i, 2.0, s_i - 1.0, G_i, Gprime_i
             )
             assert B > 0.0
@@ -238,7 +273,7 @@ class Sweep:
         """
         One record per source below `sqrt(z_e3 z_e4)`. These objects take their initial data from
         the analytic Green's function at `z_init = z_source` itself, where the unit-jump condition
-        gives `G = 0` and `G' > 0`; the store algebra then returns `delta = atan2(0, positive) = 0`
+        gives `G = 0` and `G' > 0`; the matching formula then returns `delta = atan2(0, positive) = 0`
         exactly, the same for every object, so the stored phase is the physical one and there is
         nothing for the rectifier to repair.
         """
@@ -247,7 +282,7 @@ class Sweep:
         for s_s in self.wkb_sources:
             s_i = float(s_s)
             omega_sq_i = (k / (s_i * s_i)) ** 2
-            B, delta, _, _ = store_algebra(
+            B, delta = store_algebra(
                 omega_sq_i, -2.0 / s_i, 2.0, s_i - 1.0, 0.0, s_s * s_s / (s_i * s_i)
             )
             assert B > 0.0

@@ -797,6 +797,15 @@ KNOWN_BLIND_COLUMNS: Dict[str, str] = {
         "table.c[name] for name in exact_phase_key_columns(), named from "
         "exact_phase_settings()"
     ),
+    # handover prompt 23: G's key holds the same columns, named by the same helper
+    "GkWKBIntegration.py:sqla_GkWKBIntegration_factory.build": (
+        "table.c[name] for name in exact_phase_key_columns(), named from "
+        "exact_phase_settings()"
+    ),
+    "GkWKBIntegration.py:sqla_GkWKBIntegration_factory.validate_on_startup": (
+        "table.c[name] for name in exact_phase_key_columns(), named from "
+        "exact_phase_settings()"
+    ),
 }
 
 
@@ -890,6 +899,14 @@ KNOWN_UNCHECKED_INSERTS: Dict[InsertSite, str] = {
         "store",
         "piece_inserter",
     ): "piece_inserter(conn, sqla_TkWKBPiece_factory.row(store_id, piece)), a call",
+    # handover prompt 23: each GkWKBPiece row is built by sqla_GkWKBPiece_factory.row(), a dict
+    # literal there (whose keys the piece-table test checks against the table's columns)
+    (
+        "GkWKBIntegration.py",
+        "sqla_GkWKBIntegration_factory",
+        "store",
+        "piece_inserter",
+    ): "piece_inserter(conn, sqla_GkWKBPiece_factory.row(store_id, piece)), a call",
     # x is the function's own `payload` parameter, whose keys are the caller's to choose --
     # nothing here says what they are, so there is no literal set to check.
     (

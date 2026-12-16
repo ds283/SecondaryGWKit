@@ -1,0 +1,15 @@
+Q12 on the constant-w stand-ins (before): the amplitude spline's relative error at the log-midpoints of its samples, against the representation's own amplitude (rules.md §7 (a)); 'inner' leaves out each end interval
+
+T: TkSourceFunctions.M in z, from the switch node down (prompt 22's m_spline_error measure); production, a cubic spline of ln M and one of M on the same samples
+  w =  1/3  182 midpoints: production M 1.193e-07 (inner 4.825e-08, median 1.171e-08); ln M spline 2.339e-10 (inner 9.222e-11); M's own spline 1.193e-07 (inner 4.825e-08); h^4 p^4/384 1.171e-08 at M's own worst, max 1.181e-08; producer formula against stored M 0.0e+00
+  w =  2/9  218 midpoints: production M 8.404e-08 (inner 3.410e-08, median 8.271e-09); ln M spline 1.507e-10 (inner 5.947e-11); M's own spline 8.404e-08 (inner 3.410e-08); h^4 p^4/384 8.270e-09 at M's own worst, max 8.354e-09; producer formula against stored M 0.0e+00
+  w =  1/5  227 midpoints: production M 7.806e-08 (inner 3.170e-08, median 7.686e-09); ln M spline 1.369e-10 (inner 5.402e-11); M's own spline 7.806e-08 (inner 3.170e-08); h^4 p^4/384 7.685e-09 at M's own worst, max 7.766e-09; producer formula against stored M 0.0e+00
+  w =  1/9  273 midpoints: production M 5.728e-08 (inner 2.336e-08, median 5.650e-09); ln M spline 9.287e-11 (inner 3.666e-11); M's own spline 5.728e-08 (inner 2.336e-08); h^4 p^4/384 5.648e-09 at M's own worst, max 5.722e-09; producer formula against stored M 0.0e+00
+
+G: the consumer's amplitude in z_s at z_R (x = 1000), sources max(8, x(z_e2)) <= x < 1000
+  w =  1/3 209 sources x in [8.13, 977.24], 208 midpoints: production (cubic spline of A (as GkSourcePolicyData at the dispatch SHA)) 1.193e-07 at x = 966.05 (inner 4.680e-08, median 1.171e-08); ln A spline 9.326e-15 (inner 9.326e-15, median 1.998e-15); h^4 p^4/384 at production's worst 1.171e-08, max 1.171e-08, inner max 1.171e-08
+  w =  2/9 246 sources x in [8.91, 980.99], 245 midpoints: production (cubic spline of A (as GkSourcePolicyData at the dispatch SHA)) 8.404e-08 at x = 971.63 (inner 3.327e-08, median 8.267e-09); ln A spline 3.212e-11 (inner 1.269e-11, median 4.297e-14); h^4 p^4/384 at production's worst 8.270e-09, max 8.291e-09, inner max 8.291e-09
+  w =  1/5 254 sources x in [9.29, 981.75], 253 midpoints: production (cubic spline of A (as GkSourcePolicyData at the dispatch SHA)) 7.806e-08 at x = 972.75 (inner 3.095e-08, median 7.682e-09); ln A spline 3.348e-11 (inner 1.323e-11, median 4.841e-14); h^4 p^4/384 at production's worst 7.685e-09, max 7.708e-09, inner max 7.707e-09
+  w =  1/9 293 sources x in [11.13, 984.77], 292 midpoints: production (cubic spline of A (as GkSourcePolicyData at the dispatch SHA)) 5.728e-08 at x = 977.24 (inner 2.281e-08, median 5.647e-09); ln A spline 2.952e-11 (inner 1.167e-11, median 4.241e-14); h^4 p^4/384 at production's worst 5.648e-09, max 5.675e-09, inner max 5.674e-09
+
+wall time 2.0 s

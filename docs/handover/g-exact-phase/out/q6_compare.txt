@@ -1,0 +1,74 @@
+# q6_compare.txt
+# script docs/handover/g-exact-phase/scripts/q6_compare.py sha256 7293b151b4f21e5ee051bf935f66d309aa79da9f54db957ab638aff3510df4b5
+# shared script ge_common.py sha256 7eb012466eca483b86b87e7823a79e47ed3a50fbad304f964158a46fbb29b3d2
+# state/rules.md sha256 baf714c8b8eab66afa8664d4929bca2c80e3c73c1825f3bb0e8cf65e74e5aed6
+# git HEAD 8492f61b091034eb8188280088b65114689662d7 (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 ad4410045f87c7448ff37f0058cdc2736cbcfe0e5bacb7dd24e20f021d86f38f
+# ComputeTargets/GkWKBIntegration.py sha256 cdc331e302fd69918c431623ae6120f74b24e9d01e5193845353faf08dc0117a
+# ComputeTargets/GkSource.py sha256 4c3f9d38de09f14c8852e21df9e6bc3d0c064b635a838f78f30bc7d74947c7cc
+# ComputeTargets/GkSourcePolicyData.py sha256 f6b635b66bd125547c471145083f4dca22fc8da555b8f877636ef17c05b8607f
+# ComputeTargets/spline_wrappers.py sha256 6bf61d67b971cfc4750a4b32067a3056258a2ff1bce6bcfb291d7fc71f1f1d57
+# ComputeTargets/primitive_phase.py sha256 d40fca0bd14bea82dcbef9eba82cf15d06723bef8054a5a8b3bc0076e6607adc
+# ComputeTargets/TkWKBIntegration.py sha256 37cb85fed86972bcbd13913f047fe0930bbce8341c4e37a94b59b624d339b0a3
+# ComputeTargets/TkSourceFunctions.py sha256 3c173aca44aa28484ab0ee5f4e2bcde065c934255357d3d94d213a8cf54cf15c
+# ComputeTargets/QuadSourceIntegral.py sha256 148b876b6aa9f62e0557768ea656193c14d2201dcd3581415e88ad20e3c0e0aa
+# ComputeTargets/source_grid_density.py sha256 082e7000c13ed06a613581d14dbf19214eb3882b8b8303cedc4a04b769aa6ca5
+# ObjectFactories/GkWKBIntegration.py sha256 d55da3c9e8ef3ee72f6f4e8bc78eaa5df09a605359d4b4af62fa2f92fe7de72f
+# ObjectFactories/GkSource.py sha256 30ceda16d57159cff19470fb531e597650f64a1ac409953456c1d1e15af33bc1
+# ObjectFactories/TkWKBIntegration.py sha256 fd878b4aa0c40155f1bfae2776a826d6aa8dfe2290db61cfd42a2da97e4c882f
+# config/datastore.py sha256 4ac7c05e22a1e2a4caa2efb322e56c191e1cef72fad41d7a04f9271413c3f24a
+# config/sharding.py sha256 c9d0e8524b589a3b0f7998bc965909f689c44a788fd5bfb2ba609bef9b230048
+# config/fingerprint.py sha256 510606dfec80afe9d6f8137ca0876e63add0ada3aa98dab98cf798cc6add9084
+# main.py sha256 bd8960b2dd0a86aad285003d780ac4e6df8484edb8a3cb1e8b3f0654eeebae57
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 4c95e1083961dffbeb2bff701c0aa6bea061781e9393d02cf44083c572e35c86
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# harness ../../t-exact-phase/scripts/te_common.py sha256 779abd73227297efc8ff96ec771ce82f40cefe9d857cc67d910f8e8e01d1ebca
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+Q6 (a) QCD k index 22 (3.6405e+06/Mpc): object 32 of 34 identical (2 label); values 28578 of 28578 identical; pieces 61 of 61 identical; solver_labels 0 of 2 identical (2 label)
+    label /object/_friction_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /object/_phase_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /solver_labels/friction: wkb-primitive-stepping4 -> exact-phase-stepping0
+    label /solver_labels/phase: wkb-primitive-stepping4 -> exact-phase-stepping0
+Q6 (a) QCD k index 47 (2.1637e+08/Mpc): object 32 of 34 identical (2 label); values 34870 of 34870 identical; pieces 84 of 84 identical; solver_labels 0 of 2 identical (2 label)
+    label /object/_friction_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /object/_phase_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /solver_labels/friction: wkb-primitive-stepping4 -> exact-phase-stepping0
+    label /solver_labels/phase: wkb-primitive-stepping4 -> exact-phase-stepping0
+Q6 (a) LambdaCDM k index 47 (2.1637e+08/Mpc): object 32 of 34 identical (2 label); values 30866 of 30866 identical; pieces 15 of 15 identical; solver_labels 0 of 2 identical (2 label)
+    label /object/_friction_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /object/_phase_solver: solver wkb-primitive-stepping4 -> solver exact-phase-stepping0
+    label /solver_labels/friction: wkb-primitive-stepping4 -> exact-phase-stepping0
+    label /solver_labels/phase: wkb-primitive-stepping4 -> exact-phase-stepping0
+Q6 (d) grid: LambdaCDM source_grid 1778/1778; LambdaCDM model_bundle_nodes 1778/1778; QCD source_grid 2034/2034; QCD model_bundle_nodes 2034/2034
+Q6 (e) background: LambdaCDM tau 1778/1778; LambdaCDM tau.delta 1777/1777; LambdaCDM cs_tau 1778/1778; LambdaCDM cs_tau.delta 1777/1777; LambdaCDM friction_F 1778/1778; LambdaCDM friction_F.delta 1777/1777; LambdaCDM Hubble 1778/1778; LambdaCDM epsilon 1778/1778; LambdaCDM wBackground 1778/1778; LambdaCDM wPerturbations 1778/1778; QCD tau 2034/2034; QCD tau.delta 2033/2033; QCD cs_tau 2034/2034; QCD cs_tau.delta 2033/2033; QCD friction_F 2034/2034; QCD friction_F.delta 2033/2033; QCD Hubble 2034/2034; QCD epsilon 2034/2034; QCD wBackground 2034/2034; QCD wPerturbations 2034/2034
+Q6 (b) LambdaCDM: production against the changed T_part_d, worst T 8.79e-14 (k index 18), dT 9.12e-14 (k index 17); bar 1e-09
+Q6 (b) QCD: production against the changed T_part_d, worst T 8.36e-13 (k index 5), dT 9.33e-13 (k index 5); bar 1e-09
+Q6 (c): 31560 of 31560 points with theta_mod_2pi, dlnM_dz and omega identical in float.hex (differing: {'theta_mod_2pi': 0, 'dlnM_dz': 0, 'omega': 0}); T_WKB = M sin(theta) and dT_WKB_dz exact: before False, after False
+    LambdaCDM: |M_after/M_before - 1| worst 1.18e-07 (k index 20); |T_after - T_before|/M worst 1.17e-07
+    QCD: |M_after/M_before - 1| worst 1.67e-05 (k index 37); |T_after - T_before|/M worst 1.67e-05
+Q12 (a) T LambdaCDM: M's spline worst before 1.179e-07 (k index 20; ln M beside 2.230e-10), after 2.230e-10 (k index 49; ln M beside 2.230e-10)
+Q12 (b) T LambdaCDM band: before 1.1694e-07 (k index 20, interval 0, below every one), after 1.4539e-09 (k index 6, interval 7, below every one); prompt 22 1.169e-07
+Q12 (b) T LambdaCDM ends: before 1.1694e-07 (k index 20, interval 0, below every one), after 1.3604e-09 (k index 40, interval 76, below every one)
+Q12 (b) dT/dz LambdaCDM band: before 5.9357e-08 (k index 38, interval 0, below every one), after 1.7967e-09 (k index 6, interval 3, below every one); prompt 22 5.936e-08
+Q12 (b) dT/dz LambdaCDM ends: before 5.9357e-08 (k index 38, interval 0, below every one), after 1.6881e-09 (k index 6, interval 0, below every one)
+    LambdaCDM representation's own error against the tight reference (d_exact): before 1.4399e-09 (k index 6), after 1.4399e-09; T_part_d's: before 1.1694e-07, after 1.4540e-09
+Q12 (a) T QCD: M's spline worst before 1.386e-04 (k index 49; ln M beside 1.364e-04), after 1.364e-04 (k index 49; ln M beside 1.364e-04)
+Q12 (b) T QCD band: before 1.4575e-04 (k index 49, interval 84, above a discontinuity), after 1.3909e-04 (k index 49, interval 84, above a discontinuity); prompt 22 0.0001457
+Q12 (b) T QCD ends: before 1.8429e-05 (k index 37, interval 0, holding one), after 1.8117e-06 (k index 49, interval 0, above a discontinuity)
+Q12 (b) dT/dz QCD band: before 2.3940e-04 (k index 49, interval 86, above a discontinuity), after 2.3420e-04 (k index 49, interval 86, above a discontinuity); prompt 22 0.0002394
+Q12 (b) dT/dz QCD ends: before 4.9377e-06 (k index 46, interval 0, above a discontinuity), after 5.3005e-06 (k index 37, interval 0, holding one)
+    QCD representation's own error against the tight reference (d_exact): before 1.5483e-08 (k index 26), after 1.5483e-08; T_part_d's: before 1.4575e-04, after 1.3909e-04
+stop: False

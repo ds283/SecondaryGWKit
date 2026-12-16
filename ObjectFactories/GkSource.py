@@ -490,6 +490,9 @@ class sqla_GkSource_factory(SQLAFactoryBase):
                     value_table.c.WKB_criterion,
                     value_table.c.analytic_G_rad,
                     value_table.c.analytic_Gprime_rad,
+                    value_table.c.amplitude,
+                    value_table.c.omega,
+                    value_table.c.piece_index,
                 )
                 .select_from(
                     value_table.join(
@@ -533,6 +536,9 @@ class sqla_GkSource_factory(SQLAFactoryBase):
                         WKB_criterion=row.WKB_criterion,
                         analytic_G_rad=row.analytic_G_rad,
                         analytic_Gprime_rad=row.analytic_Gprime_rad,
+                        amplitude=row.amplitude,
+                        omega=row.omega,
+                        piece_index=row.piece_index,
                     )
                 )
             imported_z_sample = redshift_array(z_points)
@@ -694,6 +700,9 @@ class sqla_GkSource_factory(SQLAFactoryBase):
                     "WKB_criterion": value.WKB_criterion,
                     "analytic_G_rad": value.analytic_G_rad,
                     "analytic_Gprime_rad": value.analytic_Gprime_rad,
+                    "amplitude": value._WKB_data.amplitude,
+                    "omega": value._WKB_data.omega,
+                    "piece_index": value._WKB_data.piece_index,
                 },
             )
 
@@ -917,6 +926,13 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                 sqla.Column("WKB_criterion", sqla.Float(64), nullable=True),
                 sqla.Column("analytic_G_rad", sqla.Float(64), nullable=True),
                 sqla.Column("analytic_Gprime_rad", sqla.Float(64), nullable=True),
+                # the WKB object's exact-phase readings at this z_source (handover prompt 23):
+                # the amplitude B_j sqrt(H_a/H) omega^-1/2, the exact omega, and the piece of
+                # that object z_response is on. NULL where no WKB value was assembled; the
+                # consumer splines the amplitude's logarithm across sources
+                sqla.Column("amplitude", sqla.Float(64), nullable=True),
+                sqla.Column("omega", sqla.Float(64), nullable=True),
+                sqla.Column("piece_index", sqla.Integer, nullable=True),
             ],
         }
 
@@ -980,6 +996,11 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
         analytic_G: Optional[float] = payload.get("analytic_G_rad", None)
         analytic_Gprime: Optional[float] = payload.get("analytic_Gprime_rad", None)
 
+        # the WKB object's exact-phase readings (handover prompt 23)
+        amplitude = payload.get("amplitude", None)
+        omega = payload.get("omega", None)
+        piece_index = payload.get("piece_index", None)
+
         has_numeric = all([G is not None, Gprime is not None])
         has_WKB = all(
             [
@@ -989,6 +1010,9 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                 theta_div_2pi is not None,
                 raw_theta_div_2pi is not None,
                 omega_WKB_sq is not None,
+                amplitude is not None,
+                omega is not None,
+                piece_index is not None,
             ]
         )
 
@@ -1014,6 +1038,9 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                     table.c.WKB_criterion,
                     table.c.analytic_G_rad,
                     table.c.analytic_Gprime_rad,
+                    table.c.amplitude,
+                    table.c.omega,
+                    table.c.piece_index,
                 ).filter(
                     table.c.parent_serial == parent_serial,
                     table.c.z_source_serial == z_source.store_id,
@@ -1054,6 +1081,9 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                     "WKB_criterion": WKB_criterion,
                     "analytic_G_rad": analytic_G,
                     "analytic_Gprime_rad": analytic_Gprime,
+                    "amplitude": amplitude,
+                    "omega": omega,
+                    "piece_index": piece_index,
                 },
             )
 
@@ -1084,6 +1114,10 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
             analytic_G = row_data.analytic_G_rad
             analytic_Gprime = row_data.analytic_Gprime_rad
 
+            amplitude = row_data.amplitude
+            omega = row_data.omega
+            piece_index = row_data.piece_index
+
             attribute_set = {"_deserialized": True}
 
         obj = GkSourceValue(
@@ -1107,6 +1141,9 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
             WKB_criterion=WKB_criterion,
             analytic_G_rad=analytic_G,
             analytic_Gprime_rad=analytic_Gprime,
+            amplitude=amplitude,
+            omega=omega,
+            piece_index=piece_index,
         )
         for key, value in attribute_set.items():
             setattr(obj, key, value)
@@ -1190,6 +1227,9 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                     table.c.WKB_criterion,
                     table.c.analytic_G_rad,
                     table.c.analytic_Gprime_rad,
+                    table.c.amplitude,
+                    table.c.omega,
+                    table.c.piece_index,
                 )
                 .select_from(
                     subquery.join(table, table.c.parent_serial == subquery.c.serial)
@@ -1232,6 +1272,9 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
             WKB_criterion=row_data.WKB_criterion,
             analytic_G_rad=row_data.analytic_G_rad,
             analytic_Gprime_rad=row_data.analytic_Gprime_rad,
+            amplitude=row_data.amplitude,
+            omega=row_data.omega,
+            piece_index=row_data.piece_index,
         )
         obj._deserialized = True
         obj._k_exit = k

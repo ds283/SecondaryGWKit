@@ -16,7 +16,7 @@ import json
 import platform
 import subprocess
 import sys
-from math import expm1, log1p, sqrt
+from math import exp, expm1, log, log1p, sqrt
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -329,12 +329,15 @@ def T_part_d(M, S, bps, inp, arrangement, t_bottom=None, lead_delta=None):
         rep_full = br.Rep(bg_x, src, z_stop, today["v"], today["vp"], bps, so, t_bottom)
 
     # (1+z) d ln M/dz, as p4_consumers.T_part splines it since the user's decision after prompt
-    # 22's Q2 stop (2026-12-15), and as production does
+    # 22's Q2 stop (2026-12-15), and as production does. The amplitude as its logarithm,
+    # exponentiated on reading, as T_part and production's TkSourceFunctions do since handover
+    # prompt 23 (the user's decision of 2026-12-16): M goes like e^{pu}, so a cubic spline of M
+    # is wrong by h^4 p^4/384 relative at mid-interval, and one of ln M is not
     cols = {"phi": [], "A": [], "dlnM": []}
     for z in d_samples:
         T, Tp, env, om, dlnM, ph = rep.at(z)
         cols["phi"].append(ph + bg.lead_delta(z_stop, z))
-        cols["A"].append(env)
+        cols["A"].append(log(env))
         cols["dlnM"].append((1.0 + z) * dlnM)
     xd = [log1p(z) for z in d_samples]
     pieces = p4.split_splines(
@@ -343,7 +346,8 @@ def T_part_d(M, S, bps, inp, arrangement, t_bottom=None, lead_delta=None):
 
     def consumer_d(z):
         x = log1p(z)
-        phi, A, dlnM_scaled = p4.eval_split(pieces, x)
+        phi, lnA, dlnM_scaled = p4.eval_split(pieces, x)
+        A = exp(lnA)
         dlnM = dlnM_scaled / (1.0 + z)
         dphi = p4.eval_split(pieces, x, deriv=True)[0]
         th = phi - bg.lead_delta(z_stop, z)

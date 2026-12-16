@@ -173,6 +173,8 @@ class FakeGkSource:
             )
             value.WKB.raw_theta_div_2pi = value.WKB.theta_div_2pi
             value.WKB.z_init = None
+            # single-piece objects (handover prompt 23): the unwrap is checked on piece 0
+            value.WKB.piece_index = 0
 
 
 class FakePolicy:

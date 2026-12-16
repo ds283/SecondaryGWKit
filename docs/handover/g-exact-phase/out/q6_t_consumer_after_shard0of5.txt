@@ -1,0 +1,60 @@
+# q6_t_consumer_after_shard0of5.txt
+# script docs/handover/g-exact-phase/scripts/q6_t_consumer.py sha256 890b48ee3babd64b26b4be16aa4014a7f72e9e32bde276bdc0c8ba21f5359fb6
+# shared script ge_common.py sha256 7eb012466eca483b86b87e7823a79e47ed3a50fbad304f964158a46fbb29b3d2
+# state/rules.md sha256 baf714c8b8eab66afa8664d4929bca2c80e3c73c1825f3bb0e8cf65e74e5aed6
+# git HEAD 8492f61b091034eb8188280088b65114689662d7 (tree dirty: True)
+# ComputeTargets/exact_phase.py sha256 ad4410045f87c7448ff37f0058cdc2736cbcfe0e5bacb7dd24e20f021d86f38f
+# ComputeTargets/GkWKBIntegration.py sha256 cdc331e302fd69918c431623ae6120f74b24e9d01e5193845353faf08dc0117a
+# ComputeTargets/GkSource.py sha256 4c3f9d38de09f14c8852e21df9e6bc3d0c064b635a838f78f30bc7d74947c7cc
+# ComputeTargets/GkSourcePolicyData.py sha256 f6b635b66bd125547c471145083f4dca22fc8da555b8f877636ef17c05b8607f
+# ComputeTargets/spline_wrappers.py sha256 6bf61d67b971cfc4750a4b32067a3056258a2ff1bce6bcfb291d7fc71f1f1d57
+# ComputeTargets/primitive_phase.py sha256 d40fca0bd14bea82dcbef9eba82cf15d06723bef8054a5a8b3bc0076e6607adc
+# ComputeTargets/TkWKBIntegration.py sha256 37cb85fed86972bcbd13913f047fe0930bbce8341c4e37a94b59b624d339b0a3
+# ComputeTargets/TkSourceFunctions.py sha256 3c173aca44aa28484ab0ee5f4e2bcde065c934255357d3d94d213a8cf54cf15c
+# ComputeTargets/QuadSourceIntegral.py sha256 148b876b6aa9f62e0557768ea656193c14d2201dcd3581415e88ad20e3c0e0aa
+# ComputeTargets/source_grid_density.py sha256 082e7000c13ed06a613581d14dbf19214eb3882b8b8303cedc4a04b769aa6ca5
+# ObjectFactories/GkWKBIntegration.py sha256 d55da3c9e8ef3ee72f6f4e8bc78eaa5df09a605359d4b4af62fa2f92fe7de72f
+# ObjectFactories/GkSource.py sha256 30ceda16d57159cff19470fb531e597650f64a1ac409953456c1d1e15af33bc1
+# ObjectFactories/TkWKBIntegration.py sha256 fd878b4aa0c40155f1bfae2776a826d6aa8dfe2290db61cfd42a2da97e4c882f
+# config/datastore.py sha256 4ac7c05e22a1e2a4caa2efb322e56c191e1cef72fad41d7a04f9271413c3f24a
+# config/sharding.py sha256 c9d0e8524b589a3b0f7998bc965909f689c44a788fd5bfb2ba609bef9b230048
+# config/fingerprint.py sha256 510606dfec80afe9d6f8137ca0876e63add0ada3aa98dab98cf798cc6add9084
+# main.py sha256 bd8960b2dd0a86aad285003d780ac4e6df8484edb8a3cb1e8b3f0654eeebae57
+# harness bp_common.py sha256 f154479cb78d0465bd4518bf856a7932bfa003e294f1c53fef1d29a3e3b5697d
+# harness bp_rep.py sha256 b7a8bdcce506f0e6425512ec26c99148361632676c7249c7927070b41d680089
+# harness p1_treatments.py sha256 e32ae0978171836cbf55e65b6149ca9283340a6ffa413cd2fc1ceb5aef3a2363
+# harness p3_option_d.py sha256 2e64482171798dc5e87207f20b7117527299a2d300d9a6473d1d6eb60bd831b1
+# harness p4_consumers.py sha256 4c95e1083961dffbeb2bff701c0aa6bea061781e9393d02cf44083c572e35c86
+# harness from_18/hp_common.py sha256 df80a76b54d4b90c8d5f85b225dfddb2f6675251cbdda4072c1508c71ca6f5aa
+# harness from_18/hybrid.py sha256 b31c9465d6a84e907a96907fc4160067cd48fd15ee747ca1080a94b88aa06edb
+# harness from_18/p2_hybrid.py sha256 174ffca51c54a758bdd4dcdcc869292dfe757686cd8be264b53ec81bd048e3ee
+# harness from_18/from_17/kc_solver.py sha256 e443c9256bb96ffe7649cad643f149f15de2d22472c6dc99bffbca6bb008aabd
+# harness from_18/from_17/p2_backgrounds.py sha256 03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025
+# harness from_18/from_17/cd_common.py sha256 fad86c3992abcade0c125effdf98ed8b4897cfec74ea8c5012b536fdfe589981
+# harness from_18/from_16/ep_common.py sha256 ea27df8dd8b6545045485e7db926570dfe70c27d35bed55f5dc21527e7a74599
+# harness from_18/from_16/s03_K.py sha256 d8963cb6febdb6347905fbfaa85c60b2ba10cb2cdc3ce9f536b1814778ecd079
+# harness from_18/from_16/s04_Kc.py sha256 50b47e30e7e07335f79b236563dba3a21cad1d72e0b50909d734be404e165a05
+# harness ../../t-exact-phase/scripts/te_common.py sha256 779abd73227297efc8ff96ec771ce82f40cefe9d857cc67d910f8e8e01d1ebca
+# python 3.13.16 numpy 2.2.4 scipy 1.16.3 macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+LambdaCDM k=1.0000e+05 (index 0): 231 points, 1 pieces; Q6b prod vs consumer_d T 5.82e-14 dT 6.09e-14; vs tight prod 4.761e-10/7.819e-10 (ends 4.705e-10/6.346e-10) d 4.761e-10/7.819e-10 rep 4.731e-10/5.135e-10; T = M sin exact True; M spline worst 2.193e-10 median 2.225e-12 (ln M beside 2.193e-10); 4.0 s
+LambdaCDM k=2.2636e+05 (index 5): 228 points, 1 pieces; Q6b prod vs consumer_d T 5.85e-14 dT 4.80e-14; vs tight prod 4.441e-10/1.052e-09 (ends 3.783e-10/1.052e-09) d 4.441e-10/1.052e-09 rep 4.295e-10/4.309e-10; T = M sin exact False; M spline worst 2.147e-10 median 1.901e-12 (ln M beside 2.147e-10); 3.6 s
+LambdaCDM k=5.1241e+05 (index 10): 231 points, 1 pieces; Q6b prod vs consumer_d T 5.89e-14 dT 4.40e-14; vs tight prod 1.060e-09/1.375e-09 (ends 1.040e-09/8.168e-10) d 1.060e-09/1.375e-09 rep 1.050e-09/1.056e-09; T = M sin exact False; M spline worst 2.198e-10 median 1.614e-12 (ln M beside 2.198e-10); 2.7 s
+LambdaCDM k=1.1599e+06 (index 15): 267 points, 1 pieces; Q6b prod vs consumer_d T 8.00e-14 dT 7.76e-14; vs tight prod 3.663e-10/9.486e-10 (ends 3.372e-10/9.486e-10) d 3.664e-10/9.486e-10 rep 3.539e-10/3.766e-10; T = M sin exact True; M spline worst 2.174e-10 median 1.268e-12 (ln M beside 2.174e-10); 1.7 s
+LambdaCDM k=2.6256e+06 (index 20): 327 points, 1 pieces; Q6b prod vs consumer_d T 7.30e-14 dT 5.30e-14; vs tight prod 3.259e-10/7.554e-10 (ends 2.984e-10/5.021e-10) d 3.259e-10/7.554e-10 rep 3.031e-10/3.043e-10; T = M sin exact False; M spline worst 2.226e-10 median 8.714e-13 (ln M beside 2.226e-10); 2.6 s
+LambdaCDM k=5.9435e+06 (index 25): 336 points, 1 pieces; Q6b prod vs consumer_d T 5.69e-14 dT 6.73e-14; vs tight prod 3.630e-10/8.828e-10 (ends 3.512e-10/8.828e-10) d 3.631e-10/8.828e-10 rep 3.517e-10/3.749e-10; T = M sin exact False; M spline worst 2.179e-10 median 6.687e-13 (ln M beside 2.179e-10); 4.8 s
+LambdaCDM k=1.3454e+07 (index 30): 285 points, 1 pieces; Q6b prod vs consumer_d T 5.84e-14 dT 4.38e-14; vs tight prod 1.105e-09/1.396e-09 (ends 1.091e-09/6.038e-10) d 1.105e-09/1.396e-09 rep 1.099e-09/1.105e-09; T = M sin exact False; M spline worst 2.209e-10 median 5.647e-13 (ln M beside 2.209e-10); 3.1 s
+LambdaCDM k=3.0455e+07 (index 35): 243 points, 1 pieces; Q6b prod vs consumer_d T 5.91e-14 dT 3.80e-14; vs tight prod 1.058e-09/1.392e-09 (ends 1.013e-09/1.225e-09) d 1.058e-09/1.392e-09 rep 1.040e-09/1.047e-09; T = M sin exact True; M spline worst 2.163e-10 median 5.173e-13 (ln M beside 2.163e-10); 3.7 s
+LambdaCDM k=6.8939e+07 (index 40): 231 points, 1 pieces; Q6b prod vs consumer_d T 5.89e-14 dT 5.06e-14; vs tight prod 1.377e-09/1.670e-09 (ends 1.360e-09/1.098e-09) d 1.377e-09/1.670e-09 rep 1.371e-09/1.378e-09; T = M sin exact True; M spline worst 2.215e-10 median 4.508e-13 (ln M beside 2.215e-10); 3.9 s
+LambdaCDM k=1.5605e+08 (index 45): 231 points, 1 pieces; Q6b prod vs consumer_d T 5.94e-14 dT 5.17e-14; vs tight prod 2.725e-10/8.340e-10 (ends 2.271e-10/8.126e-10) d 2.725e-10/8.341e-10 rep 2.458e-10/2.466e-10; T = M sin exact True; M spline worst 2.169e-10 median 3.743e-13 (ln M beside 2.169e-10); 1.2 s
+QCD k=1.0000e+05 (index 0): 237 points, 2 pieces; Q6b prod vs consumer_d T 9.58e-14 dT 1.24e-13; vs tight prod 1.630e-09/2.048e-09 (ends 1.525e-09/1.727e-09) d 1.630e-09/2.048e-09 rep 1.632e-09/1.684e-09; T = M sin exact True; M spline worst 2.131e-10 median 2.352e-12 (ln M beside 2.131e-10); 13.8 s
+QCD k=2.2636e+05 (index 5): 234 points, 2 pieces; Q6b prod vs consumer_d T 8.36e-13 dT 9.33e-13; vs tight prod 6.878e-09/6.904e-09 (ends 6.878e-09/3.623e-09) d 6.878e-09/6.903e-09 rep 6.879e-09/6.891e-09; T = M sin exact False; M spline worst 2.177e-10 median 1.914e-12 (ln M beside 2.177e-10); 16.0 s
+QCD k=5.1241e+05 (index 10): 282 points, 2 pieces; Q6b prod vs consumer_d T 9.94e-14 dT 9.78e-14; vs tight prod 1.160e-09/1.245e-09 (ends 1.062e-09/6.519e-10) d 1.160e-09/1.245e-09 rep 1.158e-09/1.169e-09; T = M sin exact False; M spline worst 9.506e-11 median 1.343e-12 (ln M beside 9.506e-11); 12.8 s
+QCD k=1.1599e+06 (index 15): 405 points, 3 pieces; Q6b prod vs consumer_d T 1.04e-13 dT 1.46e-13; vs tight prod 1.042e-08/1.121e-08 (ends 1.023e-08/6.527e-09) d 1.042e-08/1.121e-08 rep 1.036e-08/1.043e-08; T = M sin exact False; M spline worst 1.808e-10 median 9.943e-13 (ln M beside 1.751e-10); 20.1 s
+QCD k=2.6256e+06 (index 20): 474 points, 3 pieces; Q6b prod vs consumer_d T 5.61e-14 dT 1.23e-13; vs tight prod 6.975e-09/1.431e-08 (ends 6.592e-09/4.251e-09) d 6.975e-09/1.431e-08 rep 6.613e-09/6.649e-09; T = M sin exact False; M spline worst 2.177e-09 median 1.292e-12 (ln M beside 2.145e-09); 19.7 s
+QCD k=5.9435e+06 (index 25): 558 points, 3 pieces; Q6b prod vs consumer_d T 1.24e-13 dT 2.48e-13; vs tight prod 5.540e-08/9.885e-08 (ends 1.449e-08/4.386e-09) d 5.540e-08/9.885e-08 rep 1.161e-08/1.168e-08; T = M sin exact False; M spline worst 5.230e-08 median 1.702e-12 (ln M beside 5.230e-08); 30.5 s
+QCD k=1.3454e+07 (index 30): 363 points, 3 pieces; Q6b prod vs consumer_d T 4.33e-14 dT 5.16e-14; vs tight prod 1.030e-09/1.039e-09 (ends 4.201e-10/8.485e-10) d 1.030e-09/1.039e-09 rep 8.567e-10/8.801e-10; T = M sin exact True; M spline worst 6.249e-10 median 7.193e-13 (ln M beside 6.249e-10); 18.8 s
+QCD k=3.0455e+07 (index 35): 351 points, 3 pieces; Q6b prod vs consumer_d T 2.47e-14 dT 2.60e-14; vs tight prod 1.545e-09/1.389e-09 (ends 1.545e-09/1.389e-09) d 1.545e-09/1.389e-09 rep 1.170e-09/1.168e-09; T = M sin exact False; M spline worst 2.265e-09 median 9.518e-13 (ln M beside 2.265e-09); 22.3 s
+QCD k=6.8939e+07 (index 40): 429 points, 4 pieces; Q6b prod vs consumer_d T 1.35e-13 dT 1.33e-13; vs tight prod 6.070e-07/4.418e-06 (ends 6.070e-07/4.418e-06) d 6.070e-07/4.418e-06 rep 4.083e-09/4.088e-09; T = M sin exact False; M spline worst 7.832e-07 median 1.411e-12 (ln M beside 7.832e-07); 23.9 s
+QCD k=1.5605e+08 (index 45): 402 points, 4 pieces; Q6b prod vs consumer_d T 2.37e-14 dT 9.30e-14; vs tight prod 7.133e-06/1.800e-05 (ends 1.083e-07/2.165e-08) d 7.133e-06/1.800e-05 rep 2.375e-09/2.164e-09; T = M sin exact False; M spline worst 6.453e-06 median 1.825e-12 (ln M beside 6.453e-06); 33.0 s
+wall time 267.4 s

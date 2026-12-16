@@ -263,7 +263,8 @@ def main_py_grid_helpers() -> dict:
     imported -- ``CLAUDE.md``). Cached: the lift parses ``main.py``.
 
     **The imports are deliberately function-local.** This module's header states that it imports
-    nothing from ``ComputeTargets/phase_residual.py``, because a reference built from the object
+    nothing from ``ComputeTargets/phase_residual.py`` (since handover prompt 23 the integrand lives
+    in ``ComputeTargets/source_grid_density.py``), because a reference built from the object
     under test conceals common error. That invariant is about the *reference values*, and it is
     unaffected here: the phase residual enters only as the criterion that sets the source grid's
     **density**, which is a property of the geometry every candidate and every reference share.
@@ -271,7 +272,7 @@ def main_py_grid_helpers() -> dict:
     one place that needs it say why.
     """
     if len(_MAIN_PY_GRID_HELPERS) == 0:
-        from ComputeTargets.phase_residual import (
+        from ComputeTargets.source_grid_density import (
             phase_residual_integrand,
             residual_node_range,
         )

@@ -47,6 +47,7 @@ from ObjectFactories.GkSourcePolicyData import (
 )
 from ObjectFactories.GkWKBIntegration import (
     sqla_GkWKBIntegration_factory,
+    sqla_GkWKBPiece_factory,
     sqla_GkWKBTagAssociation_factory,
     sqla_GkWKBValue_factory,
 )
@@ -116,6 +117,8 @@ factories = {
     "GkWKBIntegration": sqla_GkWKBIntegration_factory,
     "GkWKB_tags": sqla_GkWKBTagAssociation_factory,
     "GkWKBValue": sqla_GkWKBValue_factory,
+    # the pieces of G's representation (handover prompt 23)
+    "GkWKBPiece": sqla_GkWKBPiece_factory,
     "GkSourcePolicy": sqla_GkSourcePolicy_factory,
     "GkSourcePolicyData": sqla_GkSourcePolicyData_factory,
     "GkSource": sqla_GkSource_factory,
@@ -138,7 +141,7 @@ drop_groups = {
     "tk-wkb": ["TkWKBIntegration", "TkWKB_tags", "TkWKBValue", "TkWKBPiece"],
     "quad-source": ["QuadSource", "QuadSource_tags", "QuadSourceValue"],
     "gk-numeric": ["GkNumericIntegration", "GkNumeric_tags", "GkNumericValue"],
-    "gk-wkb": ["GkWKBIntegration", "GkWKB_tags", "GkWKBValue"],
+    "gk-wkb": ["GkWKBIntegration", "GkWKB_tags", "GkWKBValue", "GkWKBPiece"],
     "gk-source": ["GkSource", "GkSource_tags", "GkSourceValue", "GkSource_parents"],
     "gk-source-policy-records": ["GkSourcePolicy"],
     "gk-source-policy": ["GkSourcePolicyData"],
@@ -177,6 +180,8 @@ serial_batch_sizes = {
     "GkWKBIntegration": 200,
     "GkWKB_tags": 1000,
     "GkWKBValue": 7500,
+    # a handful per object: one per declared point below z_init, plus one
+    "GkWKBPiece": 1000,
     "GkSourcePolicy": 5,
     "GkSourcePolicyData": 50,
     "GkSource": 200,

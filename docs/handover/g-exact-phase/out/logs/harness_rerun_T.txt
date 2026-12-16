@@ -1,0 +1,10 @@
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD k=2.1637e+08 T: band z 7.5213e+11..5.3297e+12 (134 intervals, junction moved False); stop today 5.3841e+12 e5 7.5577e+11; +134 T samples; dx/interval at stop today 0.339 e5 1.950 | worst T: e5 6.72e-02 (d) 2.84e-05 [(d) exact 4.35e-09] today 3.41e-05 | worst dT/dz: e5 8.79e-02 (d) 6.49e-05 [(d) exact 4.36e-09] today 3.65e-05 | node own error e5 4.07e-09 | (d) failed False
