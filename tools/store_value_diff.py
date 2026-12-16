@@ -4,6 +4,9 @@ Compare the **values** of two closed stores, row by row, matched by physical ide
 
     PYTHONPATH=. ./venv/bin/python -m tools.store_value_diff A.sqlite B.sqlite [--json]
         [--classes NAME ...] [--max-rows N]
+    PYTHONPATH=. ./venv/bin/python -m tools.store_value_diff --read STORE.sqlite --out READING
+    PYTHONPATH=. ./venv/bin/python -m tools.store_value_diff --compare READING_A READING_B
+        [--pair SPEC ...] [--json] [--classes NAME ...] [--max-rows N]
 
 **Why.** A store fingerprint (``datastorekit.store_fingerprint``) certifies what a store holds --
 identities, tags, value-row counts -- and never a computed value. A change to how values are
@@ -66,11 +69,64 @@ present in one store only. Every other column is compared as before. Any other s
 (a table absent or undeclared, a column the code does not declare) is still a refusal, exit 2. A
 column present in one store only makes the result "not value-identical".
 
+**Two trees whose schemas differ: readings** (handover prompt 24 §0.1 item 2, §1.4). No tree reads
+another's schema, and an old store is read at its own SHA. So ``--read STORE --out READING``, run
+at the tree that wrote the store, writes its *reading*:
+- what the two-store mode reads, as JSON lines: every class's records and their reference digests;
+- the resolved members of each parent set;
+- every row's compared values, and every value row by its parent's digest, the digests of the rows
+  it names and its ordinals.
+
+Its properties:
+- **It is gzip-compressed** if READING ends in ``.gz``.
+- **It is canonical.** Floats are written by ``float.hex``, the lines are sorted, and there are no
+  serials and no gzip timestamp. The same store gives the same bytes, and two stores with the same
+  rows differ only in the header line, which names the store.
+- **It needs nothing beyond what the reading names.** This module imports only ``datastorekit``'s
+  public functions, so it runs unchanged at a tree as old as ``261f53eb0``.
+
+``--compare READING_A READING_B`` compares two readings as the two-store mode compares two stores,
+with the same report, ``--json`` and exit status. A class or value table held by one reading only
+is reported as such (``class_only_in``, ``table_only_in``), and its rows as in one reading only.
+
+**Declared pairings** (``--pair``, with ``--compare`` only). Across a replaced identity leaf every
+row, and every row that names it, is "only in one store". A spec declares an exact substitution,
+applied to reading A:
+- ``key:CLASS:A_LEAVES->B_LEAVES`` replaces key leaves that one reading has and the other has not.
+  Either side may be empty, so a column can be dropped or added. The replaced columns are then
+  compared through the identity, not as columns;
+- ``row:CLASS:A_LEAVES->B_LEAVES`` makes every reference to A's one row with those leaves a
+  reference to B's one row with its leaves, such as a solver row by another. The two rows keep
+  their own identities.
+
+LEAVES is ``column=value,…``. Each value is parsed by its column's kind in its own reading, a float
+by ``float()``.
+
+How a substitution is made:
+- **Bottom-up.** Every reference digest is recomputed in A's class order through the public
+  ``reference_digest`` and ``canonical_json``, so a substitution reaches every descendant: key
+  parents, parent-set members, other reference columns and the rows a value row names.
+- **A check first.** Both readings' digests are recomputed with no substitution, and must equal
+  the stored ones.
+
+What is refused, and what is reported:
+- **Refused, exit 2.** A spec that pairs no row, a row spec that does not name exactly one row on
+  each side, a column that is not a leaf where the spec says it is, or a key spec on a column both
+  readings have.
+- **Collisions.** Records of A that collide on one identity after the substitution are named
+  (``pairings``' ``collisions``), their rows cannot be matched, and the result is not
+  value-identical.
+- **The report.** Each spec is listed with the classes it touched and the rows and value rows it
+  paired. Nothing is ever matched fuzzily.
+
 **Exit status.** 0 when the stores are value-identical in every class compared; 1 otherwise,
-including when anything could not be matched. 2 for a usage error or a store that cannot be opened.
+including when anything could not be matched. 2 for a usage error or a store that cannot be opened,
+and with ``--read`` or ``--compare`` for a reading that exists already or cannot be read, or for a
+``--pair`` refused as above.
 """
 
 import argparse
+import gzip
 import json
 import math
 import sys
@@ -153,6 +209,19 @@ class _StoreRead:
     float_leaves: Dict[str, Dict[str, bool]]
     # table -> the declared columns this store's files do not hold, read without them (prompt 06)
     absent_columns: Dict[str, Tuple[str, ...]] = field(default_factory=dict)
+    # what a reading needs beside the above to recompute identities under a --pair substitution
+    # (handover prompt 24): the inventory's class order; per class, whether it is tagged, its
+    # parent sets' member fields with the class each names, in the spec's order, the resolved
+    # members of each set digest, and each leaf's kind ("float", "integer", "boolean", "string")
+    order: Tuple[str, ...] = ()
+    tagged: Dict[str, bool] = field(default_factory=dict)
+    parent_sets: Dict[str, Dict[str, Tuple[Tuple[str, str], ...]]] = field(
+        default_factory=dict
+    )
+    members: Dict[str, Dict[str, Dict[str, Tuple[Tuple[Optional[str], ...], ...]]]] = (
+        field(default_factory=dict)
+    )
+    leaf_kinds: Dict[str, Dict[str, str]] = field(default_factory=dict)
 
 
 def _reference_columns(
@@ -305,6 +374,12 @@ def read_store(
             ] = {}
             parents_of: Dict[str, Dict[str, Any]] = {}
             float_leaves: Dict[str, Dict[str, bool]] = {}
+            tagged_of: Dict[str, bool] = {}
+            parent_sets_of: Dict[str, Dict[str, Tuple[Tuple[str, str], ...]]] = {}
+            members_of: Dict[
+                str, Dict[str, Dict[str, Tuple[Tuple[Optional[str], ...], ...]]]
+            ] = {}
+            leaf_kinds: Dict[str, Dict[str, str]] = {}
             out: Dict[str, _ClassRead] = {}
 
             # the inventory's reading, in its order (read_inventory's driver, with the serials kept)
@@ -339,6 +414,8 @@ def read_store(
                         d = reference_digest(r.key, r.tags, tagged)
                         by_digest[(name, d)] = (r.key, tuple(r.tags))
                         records_by_identity[r.identity()] = (d, r.key)
+                    for f, sets in read.members.items():
+                        members_of.setdefault(name, {}).setdefault(f, {}).update(sets)
                 merged: Dict[int, str] = {}
                 ambiguous = set()
                 for s in shard_serials:
@@ -358,6 +435,14 @@ def read_store(
                 float_leaves[name] = {
                     leaf: isinstance(table.c[leaf].type, sqla.Float)
                     for leaf in spec.leaves
+                }
+                tagged_of[name] = tagged
+                parent_sets_of[name] = {
+                    f: tuple((m, p.of) for m, p in ps.members.items())
+                    for f, ps in spec.parent_sets.items()
+                }
+                leaf_kinds[name] = {
+                    leaf: _leaf_kind(table.c[leaf].type) for leaf in spec.leaves
                 }
 
                 if name not in wanted:
@@ -389,7 +474,25 @@ def read_store(
             not_compared=not_compared,
             float_leaves=float_leaves,
             absent_columns={t: tuple(sorted(c)) for t, c in absent.items()},
+            order=tuple(names),
+            tagged=tagged_of,
+            parent_sets=parent_sets_of,
+            members=members_of,
+            leaf_kinds=leaf_kinds,
         )
+
+
+def _leaf_kind(kind) -> str:
+    """A leaf column's kind, as a --pair spec's values are parsed for it."""
+    if isinstance(kind, sqla.Boolean):
+        return "boolean"
+    if isinstance(kind, sqla.Integer):
+        return "integer"
+    if isinstance(kind, sqla.Float):
+        return "float"
+    if isinstance(kind, sqla.String):
+        return "string"
+    return "other"
 
 
 def _tables_not_accounted_for(tables: Mapping[str, sqla.Table], specs) -> List[str]:
@@ -912,12 +1015,42 @@ def compare_stores(
 
     a = read_store(primary_a, factories, names)
     b = read_store(primary_b, factories, names)
+    return _compare_reads(a, b, names)
+
+
+def _empty_class(name: str, replicated: bool) -> _ClassRead:
+    """A class one reading does not hold: no rows, no value tables (``--compare`` only)."""
+    return _ClassRead(
+        name=name,
+        replicated=replicated,
+        rows=_TableRead(),
+        values={},
+        unresolvable_columns={},
+        records={},
+    )
+
+
+def _compare_reads(
+    a: _StoreRead, b: _StoreRead, names: Sequence[str]
+) -> Dict[str, Any]:
+    """
+    The comparison of two reads, class by class in ``names``: the two-store mode's, and
+    ``--compare``'s on two loaded readings. Only ``--compare`` can meet a class or a value table
+    that one side does not hold (the two trees' schemas differ there, handover prompt 24 §0.1
+    item 2); its rows are then all in one reading only, and the report says which side holds it
+    (``class_only_in`` / ``table_only_in``), keys the two-store mode never writes.
+    """
     describer = _Describer([a, b])
 
     report_classes: Dict[str, Any] = {}
     for name in names:
-        ca = a.classes[name]
-        cb = b.classes[name]
+        only_in = None
+        if name not in a.classes:
+            only_in = "b"
+        elif name not in b.classes:
+            only_in = "a"
+        ca = a.classes.get(name) or _empty_class(name, b.classes[name].replicated)
+        cb = b.classes.get(name) or _empty_class(name, ca.replicated)
 
         def describe_row(identity, _name=name, _ca=ca, _cb=cb):
             found = _ca.records.get(identity) or _cb.records.get(identity)
@@ -946,10 +1079,17 @@ def compare_stores(
             return out
 
         rows = _compare_tables(ca.rows, cb.rows, describe_row)
-        values = {
-            vt: _compare_tables(ca.values[vt], cb.values[vt], describe_value)
-            for vt in sorted(ca.values)
-        }
+        values = {}
+        for vt in sorted(set(ca.values) | set(cb.values)):
+            values[vt] = _compare_tables(
+                ca.values.get(vt, _TableRead()),
+                cb.values.get(vt, _TableRead()),
+                describe_value,
+            )
+            if vt not in ca.values:
+                values[vt]["table_only_in"] = "b"
+            elif vt not in cb.values:
+                values[vt]["table_only_in"] = "a"
         unresolvable = sorted(
             {
                 f"{table}.{column}"
@@ -971,12 +1111,14 @@ def compare_stores(
             and len(unresolvable) == 0
         )
         report_classes[name] = {
-            "identical": identical,
+            "identical": identical and only_in is None,
             "replicated": ca.replicated,
             "rows": rows,
             "values": values,
             "unresolvable_columns": unresolvable,
         }
+        if only_in is not None:
+            report_classes[name]["class_only_in"] = only_in
 
     not_compared = sorted(set(a.not_compared) | set(b.not_compared))
     return {
@@ -987,6 +1129,840 @@ def compare_stores(
         "identical": all(c["identical"] for c in report_classes.values())
         and len(not_compared) == 0,
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# a reading of one store (--read), and loading one back (--compare)
+# ---------------------------------------------------------------------------------------------
+#
+# Two trees whose schemas differ cannot read each other's stores, and no reader learns an old
+# schema: an old store is read at its own SHA (handover prompt 24 §0.1 item 2). So each store is
+# read, at the tree that wrote it, into a reading: what read_store reads, written out so that a
+# reader needing no factory can compare two of them. The reading holds every class's records
+# (key, tags and reference digest), the resolved members of each parent set, every row's compared
+# values by its record's digest, and every value row by its parent's digest, the digests of the
+# rows it names and its ordinals. Floats are written as float.hex, so nothing is rounded.
+#
+# It is canonical: every section's lines are sorted, so two stores holding the same rows under
+# other serials give the same reading but for the header, which names the store.
+
+READING_FORMAT = "tools.store_value_diff reading"
+READING_VERSION = 1
+
+
+def _encode_value(value: Any) -> Any:
+    """A compared value as JSON, losslessly: a float as its float.hex string, a string as
+    ``["s", text]``, a reference as ``["r", class, digest]``; an int, a bool and None as
+    themselves. Anything else is refused rather than written as something it is not."""
+    if isinstance(value, _Reference):
+        return ["r", value.target, value.digest]
+    if value is None or isinstance(value, (bool, int)):
+        return value
+    if isinstance(value, float):
+        return float.hex(value)
+    if isinstance(value, str):
+        return ["s", value]
+    raise ValueError(
+        f"store_value_diff: a value of type {type(value).__name__} ({value!r}) has no "
+        f"lossless form in a reading"
+    )
+
+
+def _decode_value(value: Any) -> Any:
+    if isinstance(value, str):
+        return float.fromhex(value)
+    if isinstance(value, list):
+        if value[0] == "r":
+            return _Reference(value[1], value[2])
+        return value[1]
+    return value
+
+
+def _line(obj: Mapping[str, Any]) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _identity(key: Mapping[str, Any], tags: Sequence[str]) -> str:
+    """A record's identity as ``Record.identity`` forms it: its key and tag set, canonical."""
+    return canonical_json({"key": key, "tags": list(tags)})
+
+
+def reading_lines(read: _StoreRead) -> List[str]:
+    """The reading of ``read`` (every class read), as its lines, header first."""
+    lines = [
+        _line(
+            {
+                "t": "reading",
+                "format": READING_FORMAT,
+                "version": READING_VERSION,
+                "store": str(read.primary),
+                "order": list(read.order),
+                "not_compared": list(read.not_compared),
+                "absent_columns": {t: list(c) for t, c in read.absent_columns.items()},
+            }
+        )
+    ]
+    records: Dict[str, List[Tuple[str, Mapping[str, Any], Tuple[str, ...]]]] = {}
+    for (name, digest_), (key, tags) in read.by_digest.items():
+        records.setdefault(name, []).append((digest_, key, tags))
+
+    for name in read.order:
+        c = read.classes[name]
+        parents = {
+            f: [of, type_column, None if types is None else sorted(types.items())]
+            for f, (of, type_column, types) in read.parents[name].items()
+        }
+        lines.append(
+            _line(
+                {
+                    "t": "class",
+                    "c": name,
+                    "replicated": c.replicated,
+                    "tagged": read.tagged[name],
+                    "parents": parents,
+                    "parent_sets": {
+                        f: [list(m) for m in members]
+                        for f, members in read.parent_sets[name].items()
+                    },
+                    "leaf_kinds": read.leaf_kinds[name],
+                    "columns": list(c.rows.columns),
+                    "unmatched": list(c.rows.unmatched),
+                    "unresolvable": c.unresolvable_columns,
+                    "values": {
+                        vt: {"columns": list(t.columns), "unmatched": list(t.unmatched)}
+                        for vt, t in c.values.items()
+                    },
+                }
+            )
+        )
+        digest_of = {identity: d for identity, (d, _key) in c.records.items()}
+        section = [
+            _line(
+                {
+                    "t": "rec",
+                    "c": name,
+                    "d": d,
+                    "k": [[f, v] for f, v in key.items()],
+                    "g": list(tags),
+                }
+            )
+            for d, key, tags in records.get(name, [])
+        ]
+        for f, sets in read.members.get(name, {}).items():
+            section.extend(
+                _line(
+                    {"t": "mem", "c": name, "f": f, "d": d, "m": [list(m) for m in ms]}
+                )
+                for d, ms in sets.items()
+            )
+        for identity, rows in c.rows.rows.items():
+            for row in rows:
+                section.append(
+                    _line(
+                        {
+                            "t": "row",
+                            "c": name,
+                            "d": digest_of[identity],
+                            "v": [_encode_value(row.values[k]) for k in c.rows.columns],
+                        }
+                    )
+                )
+        for vt, table in c.values.items():
+            for key, rows in table.rows.items():
+                entry: Dict[str, Any] = {
+                    "t": "val",
+                    "c": name,
+                    "vt": vt,
+                    "p": digest_of[key[0]],
+                    "n": [list(n) for n in key[1]],
+                }
+                if len(key) > 2:
+                    entry["o"] = [[col, _encode_value(v)] for col, v in key[2]]
+                for row in rows:
+                    entry["v"] = [_encode_value(row.values[k]) for k in table.columns]
+                    section.append(_line(entry))
+        lines.extend(sorted(section))
+    return lines
+
+
+def write_reading(primary, out, factories: Mapping[str, Any]) -> Dict[str, int]:
+    """
+    Read the closed store ``primary`` (read-only, no Ray) and write its reading to ``out``: JSON
+    lines, gzip-compressed when ``out`` ends in ``.gz`` (with no name or time in the gzip header,
+    so that one store's reading is the same bytes each time). Refuses an ``out`` that exists.
+    Returns the number of lines of each kind.
+    """
+    out = Path(out)
+    if out.exists():
+        raise ValueError(
+            f"store_value_diff: {out} exists; a reading is never overwritten"
+        )
+    read = read_store(primary, factories)
+    lines = reading_lines(read)
+    payload = ("\n".join(lines) + "\n").encode("utf-8")
+    if out.name.endswith(".gz"):
+        with open(out, "xb") as raw:
+            with gzip.GzipFile(
+                filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=6
+            ) as f:
+                f.write(payload)
+    else:
+        with open(out, "xb") as f:
+            f.write(payload)
+    counts: Dict[str, int] = {}
+    for line in lines:
+        kind = json.loads(line)["t"]
+        counts[kind] = counts.get(kind, 0) + 1
+    return counts
+
+
+def _reading_text(path) -> List[str]:
+    data = Path(path).read_bytes()
+    if data[:2] == b"\x1f\x8b":
+        data = gzip.decompress(data)
+    return data.decode("utf-8").splitlines()
+
+
+def load_reading(path) -> _StoreRead:
+    """A reading written by ``write_reading``, as the read it was written from."""
+    lines = _reading_text(path)
+    if len(lines) == 0:
+        raise ValueError(f"store_value_diff: {path} is empty, not a reading")
+    try:
+        header = json.loads(lines[0])
+    except ValueError:
+        header = None
+    if (
+        not isinstance(header, dict)
+        or header.get("t") != "reading"
+        or header.get("format") != READING_FORMAT
+    ):
+        raise ValueError(f"store_value_diff: {path} is not a store_value_diff reading")
+    if header.get("version") != READING_VERSION:
+        raise ValueError(
+            f"store_value_diff: {path} is a reading of version {header.get('version')}; this "
+            f"tool reads version {READING_VERSION}"
+        )
+
+    read = _StoreRead(
+        primary=Path(header["store"]),
+        classes={},
+        by_digest={},
+        parents={},
+        not_compared=list(header["not_compared"]),
+        float_leaves={},
+        absent_columns={t: tuple(c) for t, c in header["absent_columns"].items()},
+        order=tuple(header["order"]),
+    )
+    # (class, digest) -> identity, for the row and value lines that name a record by its digest
+    identities: Dict[Tuple[str, str], str] = {}
+    for text in lines[1:]:
+        obj = json.loads(text)
+        kind = obj["t"]
+        name = obj["c"]
+        if kind == "class":
+            read.parents[name] = {
+                f: (of, type_column, None if types is None else dict(map(tuple, types)))
+                for f, (of, type_column, types) in obj["parents"].items()
+            }
+            read.tagged[name] = obj["tagged"]
+            read.parent_sets[name] = {
+                f: tuple(tuple(m) for m in members)
+                for f, members in obj["parent_sets"].items()
+            }
+            read.leaf_kinds[name] = dict(obj["leaf_kinds"])
+            read.float_leaves[name] = {
+                leaf: kind_ == "float" for leaf, kind_ in obj["leaf_kinds"].items()
+            }
+            read.classes[name] = _ClassRead(
+                name=name,
+                replicated=obj["replicated"],
+                rows=_TableRead(
+                    columns=tuple(obj["columns"]), unmatched=list(obj["unmatched"])
+                ),
+                values={
+                    vt: _TableRead(
+                        columns=tuple(t["columns"]), unmatched=list(t["unmatched"])
+                    )
+                    for vt, t in obj["values"].items()
+                },
+                unresolvable_columns={
+                    t: list(c) for t, c in obj["unresolvable"].items()
+                },
+                records={},
+            )
+        elif kind == "rec":
+            # in the spec's field order, as read_records gives it: the report describes a key in it
+            key = {f: v for f, v in obj["k"]}
+            tags = tuple(obj["g"])
+            identity = _identity(key, tags)
+            read.by_digest[(name, obj["d"])] = (key, tags)
+            read.classes[name].records[identity] = (obj["d"], key)
+            identities[(name, obj["d"])] = identity
+        elif kind == "mem":
+            read.members.setdefault(name, {}).setdefault(obj["f"], {})[obj["d"]] = (
+                tuple(tuple(m) for m in obj["m"])
+            )
+        elif kind == "row":
+            table = read.classes[name].rows
+            values = dict(zip(table.columns, map(_decode_value, obj["v"])))
+            table.rows.setdefault(identities[(name, obj["d"])], []).append(
+                _Row(-1, -1, values)
+            )
+        elif kind == "val":
+            table = read.classes[name].values[obj["vt"]]
+            parent = identities[(name, obj["p"])]
+            named = tuple(tuple(n) for n in obj["n"])
+            key = (
+                (parent, named)
+                if "o" not in obj
+                else (
+                    parent,
+                    named,
+                    tuple((col, _decode_value(v)) for col, v in obj["o"]),
+                )
+            )
+            values = dict(zip(table.columns, map(_decode_value, obj["v"])))
+            table.rows.setdefault(key, []).append(_Row(-1, -1, values))
+        else:
+            raise ValueError(
+                f"store_value_diff: {path}: a line of unknown kind {kind!r}"
+            )
+    return read
+
+
+# ---------------------------------------------------------------------------------------------
+# declared pairings across a replaced identity leaf (--pair)
+# ---------------------------------------------------------------------------------------------
+#
+# The two trees' WKB rows are keyed on different leaves, and their solver rows are different rows,
+# so without a pairing every WKB row and every row that names one, directly or through its
+# parents, is "only in one store" (handover prompt 24 §0.1 item 3). A --pair spec declares an
+# exact substitution, applied to reading A so that it speaks reading B's identities:
+#
+#   key:CLASS:A_LEAVES->B_LEAVES   every record of CLASS in A whose key holds A_LEAVES exactly has
+#                                  them replaced by B_LEAVES. Each column of A_LEAVES is a leaf of
+#                                  CLASS in A and not in B, and each of B_LEAVES one in B and not
+#                                  in A; either side may be empty (a column dropped or added). The
+#                                  columns are then compared through the identity, as a key's
+#                                  parent columns are, and leave the compared columns.
+#   row:CLASS:A_LEAVES->B_LEAVES   the one record of CLASS in A whose key holds A_LEAVES, and the
+#                                  one in B holding B_LEAVES: every reference to the first, as a
+#                                  key parent, a parent-set member, a non-key reference column or
+#                                  a row a value row names, becomes a reference to the second.
+#                                  The two rows themselves keep their identities.
+#
+# LEAVES is a comma-separated list of column=value, each value parsed by its column's kind in its
+# own reading (a float by float(), exactly). The reference digests are then recomputed bottom-up,
+# in A's class order, through datastorekit's public reference_digest and canonical_json, so the
+# substitution reaches every descendant. Before that, both readings' digests are recomputed with
+# no substitution and must equal the stored ones, or nothing is compared. Nothing is matched
+# fuzzily; a spec that pairs no row is an error; a record whose identity collides with another's
+# after substitution is named, and its rows cannot be matched.
+
+
+@dataclass
+class _PairSpec:
+    text: str
+    kind: str
+    cls: str
+    a: Dict[str, str]
+    b: Dict[str, str]
+    # the specs' leaf values in each reading's canonical form, once resolved
+    a_values: Dict[str, Any] = field(default_factory=dict)
+    b_values: Dict[str, Any] = field(default_factory=dict)
+    # a row spec's two records, by reference digest
+    a_digest: Optional[str] = None
+    b_digest: Optional[str] = None
+
+
+def _parse_leaves(text: str, spec: str) -> Dict[str, str]:
+    out: Dict[str, str] = {}
+    if text.strip() in ("", "-"):
+        return out
+    for item in text.split(","):
+        column, sep, value = item.partition("=")
+        column = column.strip()
+        if sep != "=" or column == "":
+            raise ValueError(
+                f"store_value_diff: --pair {spec!r}: {item!r} is not column=value"
+            )
+        if column in out:
+            raise ValueError(f"store_value_diff: --pair {spec!r}: {column} given twice")
+        out[column] = value
+    return out
+
+
+def parse_pair(text: str) -> _PairSpec:
+    """A --pair spec, ``KIND:CLASS:A_LEAVES->B_LEAVES``, parsed but not yet resolved."""
+    kind, sep1, rest = text.partition(":")
+    cls, sep2, leaves = rest.partition(":")
+    left, arrow, right = leaves.partition("->")
+    if sep1 != ":" or sep2 != ":" or arrow != "->" or kind not in ("key", "row"):
+        raise ValueError(
+            f"store_value_diff: --pair {text!r} is not key:CLASS:A_LEAVES->B_LEAVES or "
+            f"row:CLASS:A_LEAVES->B_LEAVES"
+        )
+    spec = _PairSpec(
+        text=text,
+        kind=kind,
+        cls=cls.strip(),
+        a=_parse_leaves(left, text),
+        b=_parse_leaves(right, text),
+    )
+    if len(spec.a) == 0 and len(spec.b) == 0:
+        raise ValueError(f"store_value_diff: --pair {text!r} substitutes nothing")
+    if kind == "row" and (len(spec.a) == 0 or len(spec.b) == 0):
+        raise ValueError(
+            f"store_value_diff: --pair {text!r}: a row spec names its row on both sides"
+        )
+    return spec
+
+
+def _leaf_value(text: str, kind: str, column: str, spec: str) -> Any:
+    """A spec's value for a leaf of this kind, in a key's canonical form (canonical_json's)."""
+    try:
+        if kind == "float":
+            value: Any = float(text)
+        elif kind == "integer":
+            value = int(text)
+        elif kind == "boolean":
+            if text not in ("true", "false", "True", "False", "1", "0"):
+                raise ValueError(text)
+            value = text in ("true", "True", "1")
+        elif kind == "string":
+            value = text
+        else:
+            raise ValueError(kind)
+    except ValueError:
+        raise ValueError(
+            f"store_value_diff: --pair {spec!r}: {text!r} is not a value of {column}, a leaf of "
+            f"kind {kind}"
+        ) from None
+    return json.loads(canonical_json(value))
+
+
+def _records_of(
+    read: _StoreRead, name: str
+) -> Dict[str, Tuple[Mapping[str, Any], Tuple[str, ...]]]:
+    return {d: kt for (n, d), kt in read.by_digest.items() if n == name}
+
+
+def _resolve_pair(spec: _PairSpec, a: _StoreRead, b: _StoreRead) -> None:
+    for side, read in (("A", a), ("B", b)):
+        if spec.cls not in read.order:
+            raise ValueError(
+                f"store_value_diff: --pair {spec.text!r}: {spec.cls} is not a class of reading "
+                f"{side}"
+            )
+    a_leaves = a.leaf_kinds[spec.cls]
+    b_leaves = b.leaf_kinds[spec.cls]
+    for column in spec.a:
+        if column not in a_leaves:
+            raise ValueError(
+                f"store_value_diff: --pair {spec.text!r}: {column} is not a leaf of {spec.cls} "
+                f"in reading A (its leaves: {', '.join(a_leaves) or 'none'})"
+            )
+    for column in spec.b:
+        if column not in b_leaves:
+            raise ValueError(
+                f"store_value_diff: --pair {spec.text!r}: {column} is not a leaf of {spec.cls} "
+                f"in reading B (its leaves: {', '.join(b_leaves) or 'none'})"
+            )
+    if spec.kind == "key":
+        # a key spec replaces a column one reading has and the other has not; one present in
+        # both is a value of the identity, and is never substituted
+        both = sorted((set(spec.a) & set(b_leaves)) | (set(spec.b) & set(a_leaves)))
+        if len(both) > 0:
+            raise ValueError(
+                f"store_value_diff: --pair {spec.text!r}: {', '.join(both)} "
+                f"{'is a leaf' if len(both) == 1 else 'are leaves'} of {spec.cls} in both "
+                f"readings; a key spec substitutes only a column one reading lacks"
+            )
+    spec.a_values = {
+        c: _leaf_value(v, a_leaves[c], c, spec.text) for c, v in spec.a.items()
+    }
+    spec.b_values = {
+        c: _leaf_value(v, b_leaves[c], c, spec.text) for c, v in spec.b.items()
+    }
+    if spec.kind == "row":
+        for side, read, values in (("A", a, spec.a_values), ("B", b, spec.b_values)):
+            found = [
+                d
+                for d, (key, _tags) in _records_of(read, spec.cls).items()
+                if all(c in key and key[c] == v for c, v in values.items())
+            ]
+            if len(found) != 1:
+                raise ValueError(
+                    f"store_value_diff: --pair {spec.text!r}: {len(found)} records of "
+                    f"{spec.cls} in reading {side} hold those leaves; a row spec names exactly "
+                    f"one"
+                )
+            if side == "A":
+                spec.a_digest = found[0]
+            else:
+                spec.b_digest = found[0]
+
+
+def _set_digest(member_fields: Sequence[str], members) -> Tuple[str, list]:
+    """A parent set's key value from its resolved members, as read_records forms it: the members
+    sorted with None as "", and the digest of the member fields' names and that list. For an
+    untagged mapping reference_digest is the digest of it, which is the digest read_records takes.
+    """
+    ordered = sorted(members, key=lambda m: tuple("" if r is None else r for r in m))
+    return (
+        reference_digest(
+            {"fields": list(member_fields), "members": [list(m) for m in ordered]},
+            (),
+            False,
+        ),
+        ordered,
+    )
+
+
+@dataclass
+class _Recomputed:
+    # class -> old digest -> (new key, tags, new digest), every record
+    records: Dict[str, Dict[str, Tuple[Dict[str, Any], Tuple[str, ...], str]]]
+    # class -> old digest -> the digest a reference to it becomes, only where it changes
+    ref_map: Dict[str, Dict[str, str]]
+    # class -> old digest -> the indices of the specs that changed its own digest / a reference
+    touch_self: Dict[str, Dict[str, frozenset]]
+    touch_ref: Dict[str, Dict[str, frozenset]]
+    # class -> field -> new set digest -> its members
+    members: Dict[str, Dict[str, Dict[str, list]]]
+    # spec index -> the records a key spec substituted
+    substituted: Dict[int, int]
+
+
+def _recompute(read: _StoreRead, specs: Sequence[_PairSpec]) -> _Recomputed:
+    """Every record's key and reference digest, recomputed bottom-up in the reading's class
+    order under ``specs`` (none: what the reading holds, if its digests are sound)."""
+    out = _Recomputed({}, {}, {}, {}, {}, {i: 0 for i in range(len(specs))})
+    for name in read.order:
+        recs = _records_of(read, name)
+        key_specs = [
+            (i, s) for i, s in enumerate(specs) if s.kind == "key" and s.cls == name
+        ]
+        parents = read.parents.get(name, {})
+        parent_sets = read.parent_sets.get(name, {})
+        new_records: Dict[str, Tuple[Dict[str, Any], Tuple[str, ...], str]] = {}
+        ref_map: Dict[str, str] = {}
+        touch_self: Dict[str, frozenset] = {}
+        for old, (key, tags) in recs.items():
+            new = dict(key)
+            touched: Set[int] = set()
+            for i, s in key_specs:
+                if all(c in new and new[c] == v for c, v in s.a_values.items()) and all(
+                    c not in new for c in s.b_values
+                ):
+                    for c in s.a_values:
+                        del new[c]
+                    new.update(s.b_values)
+                    touched.add(i)
+                    out.substituted[i] += 1
+            for f, (of, type_column, types) in parents.items():
+                value = new.get(f)
+                target = of if types is None else types.get(key.get(type_column))
+                if value is None or target is None:
+                    continue
+                mapped = out.ref_map.get(target, {}).get(value)
+                if mapped is not None:
+                    new[f] = mapped
+                    touched |= out.touch_ref[target][value]
+            for f, member_classes in parent_sets.items():
+                members = read.members.get(name, {}).get(f, {}).get(key[f])
+                if members is None:
+                    raise ValueError(
+                        f"store_value_diff: the reading holds no members for {name}.{f} "
+                        f"{key[f]}, so its identity cannot be recomputed"
+                    )
+                resolved = []
+                for member in members:
+                    row = []
+                    for (_mf, mc), d in zip(member_classes, member):
+                        mapped = None if d is None else out.ref_map.get(mc, {}).get(d)
+                        if mapped is not None:
+                            touched |= out.touch_ref[mc][d]
+                            row.append(mapped)
+                        else:
+                            row.append(d)
+                    resolved.append(tuple(row))
+                new[f], ordered = _set_digest([m for m, _ in member_classes], resolved)
+                out.members.setdefault(name, {}).setdefault(f, {})[new[f]] = ordered
+            new_digest = reference_digest(new, tags, read.tagged[name])
+            new_records[old] = (new, tags, new_digest)
+            if new_digest != old:
+                ref_map[old] = new_digest
+                touch_self[old] = frozenset(touched)
+        out.records[name] = new_records
+        out.touch_self[name] = touch_self
+        out.ref_map[name] = ref_map
+        out.touch_ref[name] = dict(touch_self)
+        # a row spec redirects references to its A row, and leaves the row's own identity
+        for i, s in enumerate(specs):
+            if s.kind == "row" and s.cls == name:
+                out.ref_map[name][s.a_digest] = s.b_digest
+                out.touch_ref[name][s.a_digest] = touch_self.get(
+                    s.a_digest, frozenset()
+                ) | {i}
+    return out
+
+
+def _check_digests(read: _StoreRead, side: str) -> None:
+    """Recompute every reference digest with no substitution: each must be the one stored. This
+    shows, on the readings themselves, that the recomputation forms digests as the layer does.
+    """
+    recomputed = _recompute(read, [])
+    for name, recs in recomputed.records.items():
+        for old, (_key, _tags, new) in recs.items():
+            if new != old:
+                raise ValueError(
+                    f"store_value_diff: reading {side}'s {name} record {old[:16]} recomputes to "
+                    f"{new[:16]} through datastorekit's public reference_digest; its identities "
+                    f"cannot be substituted, and nothing is compared"
+                )
+
+
+def _map_value(value: Any, ref_map, touch_ref, touched: Set[int]) -> Any:
+    if isinstance(value, _Reference) and value.digest is not None:
+        mapped = ref_map.get(value.target, {}).get(value.digest)
+        if mapped is not None:
+            touched |= touch_ref[value.target][value.digest]
+            return _Reference(value.target, mapped)
+    return value
+
+
+def substitute(
+    a: _StoreRead, b: _StoreRead, specs: Sequence[_PairSpec]
+) -> Tuple[_StoreRead, _StoreRead, List[Dict[str, Any]]]:
+    """
+    Reading A with ``specs`` applied, reading B with the key specs' columns taken out of its
+    compared columns, and the report of each spec: the classes it touched and the rows it paired,
+    and the collisions it made.
+    """
+    for spec in specs:
+        _resolve_pair(spec, a, b)
+    _check_digests(a, "A")
+    _check_digests(b, "B")
+    r = _recompute(a, specs)
+
+    # each spec's own columns leave the compared columns, on both sides: they are compared
+    # through the substituted identity
+    dropped_a: Dict[str, Set[str]] = {}
+    dropped_b: Dict[str, Set[str]] = {}
+    for spec in specs:
+        if spec.kind == "key":
+            dropped_a.setdefault(spec.cls, set()).update(spec.a)
+            dropped_b.setdefault(spec.cls, set()).update(spec.b)
+
+    stats = [dict() for _ in specs]
+
+    def count(i, name, what, paired):
+        entry = stats[i].setdefault(
+            name, {"rows": 0, "rows_paired": 0, "value_rows": 0, "value_rows_paired": 0}
+        )
+        entry[what] += 1
+        if paired:
+            entry[what + "_paired"] += 1
+
+    collisions: List[Dict[str, Any]] = []
+    new_classes: Dict[str, _ClassRead] = {}
+    by_digest: Dict[Tuple[str, str], Tuple[Mapping[str, Any], Tuple[str, ...]]] = {}
+    for name in a.order:
+        recs = r.records[name]
+        c = a.classes[name]
+        cb = b.classes.get(name)
+        identity_map: Dict[str, str] = {}
+        records: Dict[str, Tuple[str, Mapping[str, Any]]] = {}
+        sources: Dict[str, List[str]] = {}
+        for old, (key, tags, new) in recs.items():
+            old_key, old_tags = a.by_digest[(name, old)]
+            identity = _identity(key, tags)
+            identity_map[_identity(old_key, old_tags)] = identity
+            records[identity] = (new, key)
+            by_digest[(name, new)] = (key, tags)
+            sources.setdefault(new, []).append(old)
+        unmatched = list(c.rows.unmatched)
+        for new, olds in sorted(sources.items()):
+            if len(olds) > 1:
+                collisions.append(
+                    {"class": name, "identity": new, "records_of_a": sorted(olds)}
+                )
+                unmatched.append(
+                    f"after the --pair substitution, {len(olds)} records of A share identity "
+                    f"{new[:16]} (before it {', '.join(o[:16] for o in sorted(olds))}): their "
+                    f"rows cannot be matched"
+                )
+
+        columns = tuple(x for x in c.rows.columns if x not in dropped_a.get(name, ()))
+        rows = _TableRead(columns=columns, unmatched=unmatched)
+        b_rows = cb.rows.rows if cb is not None else {}
+        for identity, row_list in c.rows.rows.items():
+            new_identity = identity_map.get(identity, identity)
+            old_digest = c.records[identity][0]
+            for row in row_list:
+                touched: Set[int] = set(r.touch_self[name].get(old_digest, frozenset()))
+                values = {
+                    k: _map_value(row.values[k], r.ref_map, r.touch_ref, touched)
+                    for k in columns
+                }
+                rows.rows.setdefault(new_identity, []).append(
+                    _Row(row.shard, row.serial, values)
+                )
+                for i in touched:
+                    count(i, name, "rows", new_identity in b_rows)
+
+        values_read: Dict[str, _TableRead] = {}
+        for vt, table in c.values.items():
+            out_table = _TableRead(
+                columns=table.columns, unmatched=list(table.unmatched)
+            )
+            b_table = cb.values[vt].rows if cb is not None and vt in cb.values else {}
+            for key, row_list in table.rows.items():
+                touched = set(r.touch_self[name].get(c.records[key[0]][0], frozenset()))
+                named = []
+                for column, target, d in key[1]:
+                    mapped = None if d is None else r.ref_map.get(target, {}).get(d)
+                    if mapped is not None:
+                        touched |= r.touch_ref[target][d]
+                    named.append((column, target, d if mapped is None else mapped))
+                new_key = (identity_map.get(key[0], key[0]), tuple(named)) + tuple(
+                    key[2:]
+                )
+                for row in row_list:
+                    values = {
+                        k: _map_value(row.values[k], r.ref_map, r.touch_ref, touched)
+                        for k in table.columns
+                    }
+                    out_table.rows.setdefault(new_key, []).append(
+                        _Row(row.shard, row.serial, values)
+                    )
+                for i in touched:
+                    for _ in row_list:
+                        count(i, name, "value_rows", new_key in b_table)
+            values_read[vt] = out_table
+
+        new_classes[name] = _ClassRead(
+            name=name,
+            replicated=c.replicated,
+            rows=rows,
+            values=values_read,
+            unresolvable_columns=c.unresolvable_columns,
+            records=records,
+        )
+
+    new_a = _StoreRead(
+        primary=a.primary,
+        classes=new_classes,
+        by_digest=by_digest,
+        parents=a.parents,
+        not_compared=a.not_compared,
+        float_leaves=a.float_leaves,
+        absent_columns=a.absent_columns,
+        order=a.order,
+        tagged=a.tagged,
+        parent_sets=a.parent_sets,
+        members=r.members,
+        leaf_kinds=a.leaf_kinds,
+    )
+
+    new_b_classes = dict(b.classes)
+    for name, columns in dropped_b.items():
+        cb = b.classes[name]
+        new_b_classes[name] = _ClassRead(
+            name=cb.name,
+            replicated=cb.replicated,
+            rows=_TableRead(
+                rows=cb.rows.rows,
+                unmatched=cb.rows.unmatched,
+                columns=tuple(x for x in cb.rows.columns if x not in columns),
+            ),
+            values=cb.values,
+            unresolvable_columns=cb.unresolvable_columns,
+            records=cb.records,
+        )
+    new_b = _StoreRead(
+        primary=b.primary,
+        classes=new_b_classes,
+        by_digest=b.by_digest,
+        parents=b.parents,
+        not_compared=b.not_compared,
+        float_leaves=b.float_leaves,
+        absent_columns=b.absent_columns,
+        order=b.order,
+        tagged=b.tagged,
+        parent_sets=b.parent_sets,
+        members=b.members,
+        leaf_kinds=b.leaf_kinds,
+    )
+
+    report: List[Dict[str, Any]] = []
+    for i, spec in enumerate(specs):
+        touched_classes = {name: stats[i][name] for name in a.order if name in stats[i]}
+        paired = sum(
+            e["rows_paired"] + e["value_rows_paired"] for e in touched_classes.values()
+        )
+        entry: Dict[str, Any] = {
+            "spec": spec.text,
+            "kind": spec.kind,
+            "class": spec.cls,
+            "a": spec.a_values,
+            "b": spec.b_values,
+            "classes": touched_classes,
+            "rows_paired": paired,
+        }
+        if spec.kind == "key":
+            entry["records_substituted"] = r.substituted[i]
+            entry["columns_compared_through_identity"] = {
+                "a": sorted(spec.a),
+                "b": sorted(spec.b),
+            }
+        else:
+            entry["row_of_a"] = spec.a_digest
+            entry["row_of_b"] = spec.b_digest
+        if paired == 0:
+            raise ValueError(
+                f"store_value_diff: --pair {spec.text!r} pairs no row: nothing it substitutes "
+                f"reaches a row whose identity reading B holds"
+            )
+        report.append(entry)
+    if len(collisions) > 0:
+        report.append({"collisions": collisions})
+    return new_a, new_b, report
+
+
+def compare_readings(
+    reading_a, reading_b, pairs: Sequence[str] = (), classes=None
+) -> Dict[str, Any]:
+    """
+    Compare two readings as ``compare_stores`` compares two stores, with the same report; with
+    ``pairs``, reading A is first substituted by those specs (``substitute``), and the report
+    gains ``pairings``. Raises ``ValueError`` for a bad spec, a spec that pairs nothing, or a
+    reading whose digests cannot be recomputed.
+    """
+    a = load_reading(reading_a)
+    b = load_reading(reading_b)
+    specs = [parse_pair(text) for text in pairs]
+    pairings = None
+    if len(specs) > 0:
+        a, b, pairings = substitute(a, b, specs)
+    all_names = list(a.order) + [n for n in b.order if n not in a.order]
+    if classes is not None:
+        unknown = [c for c in classes if c not in all_names]
+        if len(unknown) > 0:
+            raise ValueError(
+                f"store_value_diff: {', '.join(unknown)} "
+                f"{'is not a class' if len(unknown) == 1 else 'are not classes'} of either "
+                f"reading; the classes are {', '.join(all_names)}"
+            )
+    names = [n for n in all_names if classes is None or n in classes]
+    report = _compare_reads(a, b, names)
+    if pairings is not None:
+        report["pairings"] = pairings
+        if any("collisions" in p for p in pairings):
+            report["identical"] = False
+    return report
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1085,8 +2061,18 @@ def format_report(report: Mapping[str, Any], max_rows: int = DEFAULT_MAX_ROWS) -
         state = "value-identical" if c["identical"] else "NOT value-identical"
         lines.append("")
         lines.append(f"{name}{' (replicated)' if c['replicated'] else ''}: {state}")
+        if "class_only_in" in c:
+            lines.append(
+                f"  class present in reading {c['class_only_in'].upper()} only: every row is "
+                f"in one reading only"
+            )
         _format_table(lines, "rows", c["rows"], max_rows, 2)
         for vt, table in c["values"].items():
+            if "table_only_in" in table:
+                lines.append(
+                    f"  value table {vt}: present in reading "
+                    f"{table['table_only_in'].upper()} only"
+                )
             _format_table(lines, f"value table {vt}", table, max_rows, 2)
         for column in c["unresolvable_columns"]:
             lines.append(
@@ -1099,6 +2085,37 @@ def format_report(report: Mapping[str, Any], max_rows: int = DEFAULT_MAX_ROWS) -
             f"tables not compared (no class of the inventory accounts for them): "
             f"{', '.join(report['not_compared'])}"
         )
+    if "pairings" in report:
+        lines.append("")
+        lines.append(
+            "pairings (--pair), each an exact substitution applied to reading A, its digests "
+            "recomputed bottom-up:"
+        )
+        for p in report["pairings"]:
+            if "collisions" in p:
+                for collision in p["collisions"]:
+                    lines.append(
+                        f"  COLLISION in {collision['class']}: "
+                        f"{len(collision['records_of_a'])} records of A share identity "
+                        f"{collision['identity'][:16]} after substitution (before it "
+                        f"{', '.join(d[:16] for d in collision['records_of_a'])}); their rows "
+                        f"cannot be matched"
+                    )
+                continue
+            head = f"  {p['spec']}: "
+            if p["kind"] == "key":
+                head += f"{p['records_substituted']} record(s) of A substituted"
+            else:
+                head += (
+                    f"references to A's row {p['row_of_a'][:16]} redirected to B's row "
+                    f"{p['row_of_b'][:16]}"
+                )
+            lines.append(f"{head}; {p['rows_paired']} row(s) paired")
+            for name, e in p["classes"].items():
+                lines.append(
+                    f"    {name}: {e['rows']} row(s) touched, {e['rows_paired']} paired; "
+                    f"{e['value_rows']} value row(s) touched, {e['value_rows_paired']} paired"
+                )
     lines.append("")
     lines.append(
         "RESULT: the stores are value-identical"
@@ -1116,10 +2133,37 @@ def format_report(report: Mapping[str, Any], max_rows: int = DEFAULT_MAX_ROWS) -
 def main(argv: Optional[Sequence[str]] = None, factories=None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m tools.store_value_diff",
-        description="Compare the values of two closed stores, matched by physical identity.",
+        description="Compare the values of two closed stores, matched by physical identity; or "
+        "write one store's reading (--read), or compare two readings (--compare).",
     )
-    parser.add_argument("a", help="the first store's primary (.sqlite)")
-    parser.add_argument("b", help="the second store's primary (.sqlite)")
+    parser.add_argument(
+        "stores",
+        nargs="*",
+        metavar="STORE",
+        help="the two stores' primaries (.sqlite), A then B",
+    )
+    parser.add_argument(
+        "--read",
+        metavar="STORE",
+        help="write the reading of this store's primary to --out, at this tree",
+    )
+    parser.add_argument(
+        "--out", metavar="READING", help="the reading --read writes (gzip if .gz)"
+    )
+    parser.add_argument(
+        "--compare",
+        nargs=2,
+        metavar=("READING_A", "READING_B"),
+        help="compare two readings, as two stores are compared",
+    )
+    parser.add_argument(
+        "--pair",
+        action="append",
+        default=[],
+        metavar="SPEC",
+        help="with --compare: an exact substitution applied to reading A, "
+        "key:CLASS:A_LEAVES->B_LEAVES or row:CLASS:A_LEAVES->B_LEAVES (module docstring)",
+    )
     parser.add_argument(
         "--json", action="store_true", help="write the report as JSON instead of text"
     )
@@ -1137,12 +2181,52 @@ def main(argv: Optional[Sequence[str]] = None, factories=None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if factories is None:
+    if args.read is not None:
+        if (
+            args.out is None
+            or len(args.stores) > 0
+            or args.compare is not None
+            or len(args.pair) > 0
+            or args.classes is not None
+            or args.json
+        ):
+            parser.error("--read STORE takes --out READING, and nothing else")
+    elif args.compare is not None:
+        if len(args.stores) > 0 or args.out is not None:
+            parser.error("--compare READING_A READING_B takes no stores and no --out")
+    else:
+        if len(args.stores) != 2 or args.out is not None or len(args.pair) > 0:
+            parser.error(
+                "give two stores, or --read STORE --out READING, or --compare READING_A "
+                "READING_B (--pair only with --compare)"
+            )
+
+    if args.compare is None and factories is None:
         from config.datastore import factories
 
     try:
-        report = compare_stores(args.a, args.b, factories, classes=args.classes)
+        if args.read is not None:
+            counts = write_reading(args.read, args.out, factories)
+            print(
+                f"store_value_diff: wrote the reading of {args.read} to {args.out}: "
+                + ", ".join(f"{n} {kind}" for kind, n in sorted(counts.items()))
+            )
+            return 0
+        if args.compare is not None:
+            report = compare_readings(
+                args.compare[0], args.compare[1], args.pair, classes=args.classes
+            )
+        else:
+            report = compare_stores(
+                args.stores[0], args.stores[1], factories, classes=args.classes
+            )
     except (RuntimeError, ValueError) as e:
+        print(f"store_value_diff: {e}", file=sys.stderr)
+        return 2
+    except OSError as e:
+        # a reading that cannot be written or read; the two-store mode is left as it was
+        if args.read is None and args.compare is None:
+            raise
         print(f"store_value_diff: {e}", file=sys.stderr)
         return 2
 
