@@ -10,8 +10,8 @@ with the user; and after Part B, to put the certificate to the user.
 
 ## 0. Before dispatch
 
-- **The dispatch SHA** is the commit that lands this note and the prompt on `handover-remedial`. It must also hold
-  the rectifier's removal. Part A runs on the laptop and needs no push.
+- **The dispatch SHA** is `handover-remedial`'s head at dispatch. It must hold this note and the prompt
+  (`93fff322e`) and the rectifier's removal (`eba7455b6`). Part A runs on the laptop and needs no push.
 - **Prompt 14 is paused** at its Part A stop, in `../SecondaryGWKit-handover-14` on `handover-14-b2a`, with
   uncommitted Part A edits. **Do not touch that worktree.**
 - **Commit by explicit path. Never push without the user's word.** Part B needs Part A's commit on `origin`, so the
