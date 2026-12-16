@@ -4,7 +4,8 @@
 (README §7 **D8**; [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4) ·
 **Board:** [`IMPLEMENTATION_STATE.md`](IMPLEMENTATION_STATE.md)
 **Written:** 2026-12-16, after prompt 22 landed (`d5810a082`), the user had seen its result, and the user had closed
-`[21-the-fixed-stop-set-makes-the-exact-phase-cost-four-times-the-residual-table]` (`7fb04667d`).
+`[21-the-fixed-stop-set-makes-the-exact-phase-cost-four-times-the-residual-table]` (`7fb04667d`). **Revised**
+2026-12-16, before dispatch, on the user's decision to spline the logarithm of each amplitude (§0.1 item 6).
 
 **Where it runs:** on the laptop, in a worktree of its own at the dispatch SHA. Orchestrated on the laptop
 ([`orchestrator/prompt-23.md`](orchestrator/prompt-23.md)).
@@ -16,7 +17,9 @@ are built Ray-free, as prompts 17–22 built them.
 - a new child table `GkWKBPiece`, new columns on `GkWKBValue` and on `GkSource`'s values, and the factories, the
   lookup key, the sharding and datastore configuration, the inventory and `FINGERPRINT_FORMAT` to match;
 - `GkSourcePolicyData` and `GkSourceFunctions`: splines in $z_s$ split at every declared point, on a
-  `SegmentedPrimitivePhase`;
+  `SegmentedPrimitivePhase`, with the amplitude splined as its logarithm;
+- `TkSourceFunctions`: $T$'s amplitude $M$ splined as its logarithm, per piece, in place of $M$ itself (§0.1 item 6).
+  This is the one change to $T$'s consumer; $T$'s stored values do not move;
 - `QuadSourceIntegral.build_partition`: every declared point inside $G$'s oscillatory range in $z_s$ is a partition
   edge;
 - **the $\rho$ path is retired:** `cached_phase_residual`, `phase_residual.py`, `WKB_phase_function` and every key,
@@ -30,8 +33,9 @@ the board and `docs/OPEN_ISSUES.md`.
 **Closes** (design §6): `[16-the-gk-lg-frequency-in-z-is-off-by-x-minus-2-away-from-radiation]` on Q5;
 `[18-the-representations-amplitude-jumps-with-h-at-qcds-break-points]` on Q3, now that both sectors re-match;
 `[18-the-exact-phase-is-not-non-oscillatory-across-a-qcd-break-point]`, leaving the `[19-…]` issues;
-`[22-phase-residual-integrand-builds-the-source-grid-and-must-outlive-phase-residual]` on Q6. It writes three of the
-code comments D8 requires (§2.7).
+`[22-phase-residual-integrand-builds-the-source-grid-and-must-outlive-phase-residual]` on Q6;
+`[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]` on Q12. It writes three of the code comments D8
+requires, and a fourth for the logarithm's spline (§2.7).
 **Recommended model:** **Opus**.
 
 ---
@@ -47,8 +51,10 @@ What it builds is what prompt 19 measured and the user chose (README §7 D8, opt
 - **the representation** of design §1.2, for $G$: production's matching formula at the anchor with the exact
   $\omega$ and $d\ln\omega/dz$, then a re-match at every declared point below it. The anchor is the numerical stop
   for a seeded object and $z_s$ for a pure-WKB one. $G$ has no $e^F$;
-- **the consumer** of design §1.3, for $G$: at each $z_R$, cubic splines in $\log(1+z_s)$ of the amplitude and of
-  $\varphi_G = \Theta_R + k\tau.{\rm delta}(z_s, z_R)$, split at every declared point in $z_s$.
+- **the consumer** of design §1.3, for $G$: at each $z_R$, cubic splines in $\log(1+z_s)$ of the amplitude's
+  logarithm and of $\varphi_G = \Theta_R + k\tau.{\rm delta}(z_s, z_R)$, split at every declared point in $z_s$.
+  Design §1.3 and prompt 19 spline the amplitude itself; the logarithm is the user's decision of 2026-12-16, for
+  $G$ and for $T$'s $M$ (§0.1 item 6).
 
 **What makes it right is that it reproduces prompt 19**, through the code production will run
 (`GkWKBIntegration.compute` and `.store`, then `GkSourcePolicyData`'s functions):
@@ -112,12 +118,31 @@ nothing outside $G$ moves (Q6).
      (`[22-the-exact-phase-cache-shares-a-solve-between-models-given-one-store-id]`); prompt 22's own round trip fell
      into it.
    - Every script here clears the cache (`clear_exact_phase_cache`) between models and before each timed object.
-6. **$G$'s amplitude spline carries the error of `[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]`.**
-   - `GkSourcePolicyData` splines the amplitude `sin_coeff*sqrt(H_ratio/sqrt(omega_WKB_sq))` itself, in
-     $\log(1+z_s)$ (`GkSourcePolicyData.py:783-795`), and Part 4 did the same.
-   - That amplitude is near a power of $1+z_s$, so a cubic spline of it is wrong by $h^4p^4/384$ at mid-interval.
-   - **This prompt builds the consumer as Part 4 did**, so that Q2 can reproduce it. Beside it, it measures what a
-     spline of the amplitude's logarithm would hand on (Q12). The choice is the user's, with T's in the same issue.
+6. **Both amplitudes are splined as their logarithms: the user's decision.**
+   - **The issue.** `TkSourceFunctions` splines $T$'s amplitude $M$ itself, in $u = \log(1+z)$
+     (`TkSourceFunctions.py:631`). `GkSourcePolicyData` splines $G$'s amplitude
+     `sin_coeff*sqrt(H_ratio/sqrt(omega_WKB_sq))` itself, in $\log(1+z_s)$ (`GkSourcePolicyData.py:783-795`).
+     Prompt 19's harness does the same for both. Each amplitude is near $e^{pu}$, so a cubic spline of it is wrong
+     by $h^4p^4/384$ relative at mid-interval
+     (`[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]`).
+   - **What is already known.** Prompt 22 measured it for $M$ (`t-exact-phase/out/m_spline_error.txt`): the median
+     error at the stored samples' log-midpoints matched $h^4p^4/384$ to four figures ($1.17\times10^{-8}$ at
+     $w = 1/3$). End intervals reach $1.19\times10^{-7}$. A spline of $\ln M$ is $2\times10^{-10}$. $\ln M$ is
+     nearly linear in $u$, so its spline is near exact, and the same holds for $G$'s amplitude in $\log(1+z_s)$.
+   - **The decision.** The user, 2026-12-16, asked whether to switch or measure first: *"If we already know the
+     logarithm is going to be better, then we should use that."* So production splines the logarithm of each
+     amplitude and exponentiates on reading, for $G$ and for $T$'s $M$.
+   - **The sign.** Find out whether a stored amplitude can be negative (for example a negative $B_j$ or
+     `sin_coeff`). If it can, spline $\ln\lvert A\rvert$ and carry the sign per piece: $B_j$ is constant on a piece,
+     so the sign is too. An amplitude that changes sign or reaches zero within a piece is a defect: stop. The log
+     says which case holds, for each sector.
+   - **The harness is changed to match, in place** (item 9): `p4_consumers.py`'s `T_part` and `G_part`, and
+     prompt 22's `te_common.T_part_d`, which mirrors `T_part` line for line. Each splines the logarithm, with the
+     reason in a comment, as prompt 22's change to `T_part` did. No copy splining the amplitude itself is kept.
+   - **What it moves.** $T$'s stored values do not move, but `TkSourceFunctions`' readings of $T$ and $dT/dz$ do
+     (Q6). Q12 measures what each sector's consumer hands on before and after the switch.
+   - $T$'s $d\ln M/dz$ spline stays as prompt 22 left it: $(1+z)\,d\ln M/dz$, the user's option (b). It is not
+     derived from the new spline.
 7. **$G$ has no $d\ln M/dz$ consumer.** Its frequency is the phase's rate: `PrimitivePhase.theta_deriv`, the
    leading term's derivative plus $\varphi_G'$. Prompt 22's option (b) therefore has no counterpart here
    (`[16-…]`, corrected 2026-12-16).
@@ -130,7 +155,8 @@ nothing outside $G$ moves (Q6).
    - The log lists every one, with which and why (§2.9).
 9. **If a decision makes production's consumer differ from Part 4's, the harness is changed to match.** As prompt 22
    changed $T$'s `consumer_d` on the user's word, change `G_part` in place, with the reason in its docstring. Never
-   keep a second copy of it. Changing it is a deviation, and the log records it.
+   keep a second copy of it. Changing it is a deviation, and the log records it. Item 6's decision is one such
+   change, made before Q4 runs (§2.1).
 
 ### 0.2 The questions this prompt must answer
 
@@ -140,17 +166,17 @@ output it comes from.
 | # | Question | Answered by | Form |
 |---|---|---|---|
 | Q1 | Do production's stored $G$ rows reproduce prompt 19's representation (`bp_rep.Rep`)? (a) seeded, Part 3's source per $k$, all 50 $k$ of both models; (b) pure-WKB, every band source of Part 4's 12 $G$ cells | §2.8 | per model and kind, the largest $\lvert\Delta G\rvert/{\rm env}$ and $\lvert\Delta G'\rvert/({\rm env}\,\omega)$ at the stored samples; yes/no within the bar; the pieces' $B_j$, $\delta_j$ and anchors against `Rep`'s |
-| Q2 | Does production's consumer reproduce Part 4's $G$ consumer, and what does it hand on against the tight reference? | §2.8 | per model, the largest difference from `G_part`'s `consumer_d` at Part 4's off-node sources, yes/no within the bar; the worst error against the tight reference, beside Part 4's (LambdaCDM $1.12\times10^{-7}$, QCD $1.41\times10^{-4}$) |
+| Q2 | Does production's consumer reproduce Part 4's $G$ consumer, changed to spline the amplitude's logarithm, and what does it hand on against the tight reference? | §2.8 | per model, the largest difference from `G_part`'s `consumer_d` at Part 4's off-node sources, yes/no within the bar; the worst error against the tight reference, beside Part 4's (LambdaCDM $1.12\times10^{-7}$, QCD $1.41\times10^{-4}$) |
 | Q3 | Is $G$ continuous across every re-match? | §2.8, §2.9 | the largest $\lvert\Delta G\rvert/{\rm env}$ and $\lvert\Delta G'\rvert/({\rm env}\,\omega)$ between the two pieces at a point, per model; at each point $B_j/B_{\rm equiv} - 1 - \tfrac12\Delta H/H$, beside prompt 19's $-2.37\times10^{-9}$ in $K$'s band and its $K_c$–$K_c$ figures below the junction (HYBRID-BREAKPOINTS §5.2, §7.3) |
 | Q4 | Which arrangement ends each piece in $z_s$: one spline across the point, the straddling pair extrapolated, or the side samples? Does a declared point ever lie in a consumer's seeded $z_s$ range? | §2.1 | the verdict by the rule in `rules.md`; the worst consumer error with each, per model, over the band and in the intervals holding or next to a point; the count of ($k$, $z_R$) whose seeded range holds a point |
 | Q5 | Is `[16-the-gk-lg-frequency-…]` gone from $G$? | §2.8, the constant-$w$ controls | the fitted $c_2$ of the stored exact $\omega$ and of the consumer's phase rate, at $w = 1/3, 2/9, 1/5, 1/9$, beside prompt 16's production figures (0.05499996, 0.07031245, 0.15624992 at 2/9, 1/5, 1/9) |
-| Q6 | Does anything outside $G$ change? | §2.8 | yes/no: $n$ of $n$ stored $T$ values and `TkSourceFunctions` readings identical in `float.hex` (the solver reference aside, §0.1 item 3); the source grid identical in `float.hex` on both models; the background's tables identical |
+| Q6 | Does anything outside $G$ change, but $T$'s amplitude spline? | §2.8 | yes/no: $n$ of $n$ stored $T$ values identical in `float.hex` (the solver reference aside, §0.1 item 3); `TkSourceFunctions` against the changed `T_part_d`, within the bar, on prompt 22's Q2 cells; the source grid identical in `float.hex` on both models; the background's tables identical |
 | Q7 | Is every declared point inside $G$'s oscillatory range in $z_s$ a partition edge, beside $T$'s, and does no phase group span one? | §2.9 | yes/no; the test, and the mutation it was seen to fail on |
 | Q8 | Does a failed solve fail the $G$ object loudly, naming its store id, $k$ and sector, with nothing stored? | §2.9 | yes/no for each of the adapter's four refusals, for a seeded and a pure-WKB object |
 | Q9 | Does $G$ survive the store? | §2.9 | yes/no: a `GkWKBIntegration` written through the factory to a `StoreFixtures` store and read back, then assembled into a `GkSource` and read back, builds `GkSourcePolicyData` functions identical in every `float.hex`; the key holds the adapter's settings and not `rho_gauss_order`; `FINGERPRINT_FORMAT` before and after |
 | Q10 | What does a $G$ object cost now, and a `GkSourcePolicyData` build? | §2.8, the cost | per model, medians and ranges of wall time per object (compute and store; the first object of a $k$, which pays the solve, apart from the rest), and per `GkSourcePolicyData` build, against today's |
 | Q11 | Is $\rho$ gone? | §2.6 | yes/no: no import of `phase_residual` (bar the integrand's new home), `cached_phase_residual`, `WKB_phase_function`, `RHO_GAUSS_ORDER` or `rho_gauss_order` outside `docs/` and `prompts/`; the one solver label both sectors record |
-| Q12 | What would a spline of the amplitude's logarithm hand on, beside the amplitude's own? | §2.8 | per model, the amplitude's spline error at the stored samples' log-midpoints with each, on Q2's cells and on prompt 22's constant-$w$ stand-ins, beside $h^4p^4/384$ |
+| Q12 | What did splining the logarithm change, for each sector? | §2.8 | per sector and model, the amplitude's spline error at the stored samples' log-midpoints before and after, on Q2's cells and on the constant-$w$ stand-ins, beside $h^4p^4/384$; the consumer's worst error against the tight reference before and after: $T$ and $dT/dz$ beside prompt 22's (LambdaCDM $1.169\times10^{-7}$ and $5.936\times10^{-8}$; QCD $1.457\times10^{-4}$ and $2.394\times10^{-4}$), $G$ beside Part 4's; whether LambdaCDM's $T$ figure was set by $M$'s spline |
 
 ---
 
@@ -174,7 +200,10 @@ output it comes from.
      transaction, the key's settings from `exact_phase_settings()`;
    - `QuadSourceIntegral.build_partition`: $T$'s declared points as edges (:420-450);
    - `tools/store_value_diff.py`: `VALUE_ORDINAL_COLUMNS`;
-   - the stand-ins in `ComputeTargets/tests/tk_exact_phase_standin.py` (`JumpModel`, `run_T`).
+   - the stand-ins in `ComputeTargets/tests/tk_exact_phase_standin.py` (`JumpModel`, `run_T`);
+   - `ComputeTargets/TkSourceFunctions.py`, its per-piece splines (:600-640), which §0.1 item 6 changes;
+   - prompt 22's records in `docs/handover/t-exact-phase/scripts/`: `te_common.T_part_d` (the $T$ harness Q6
+     re-runs, changed in place), `q123_reproduction.py` and `m_spline_error.py` (which Q12 extends).
 4. [`EXACT-PHASE-ADAPTER.md`](../../docs/handover/EXACT-PHASE-ADAPTER.md), §2 and §6, then
    `ComputeTargets/exact_phase.py`: `cached_exact_phase`, `ExactPhase.read`/`read_t`, the stop set and its `side`
    rules, `exact_phase_settings()`, the refusal, `clear_exact_phase_cache`.
@@ -223,7 +252,7 @@ output it comes from.
 - `git status --short` is empty in the worktree, and `./venv/bin/python -m runregistrykit list`, run in the main
   checkout, shows nothing `running` or stale.
 - The eight test roots' counts are taken at the dispatch SHA (`CLAUDE.md`), and recorded in the log.
-- **The live controls.**
+- **The live controls,** before the harness changes (§2.1).
   - Re-run one QCD $G$ cell of Part 4 (`p4_consumers.py --model QCD --k …`), and check that its printed $G$ line
     equals the shard's.
   - Re-run one QCD $G$ cell of Part 3 at $n = 5$ (`p3_option_d.py --model QCD --k … --sector G --n 5`), and check
@@ -244,12 +273,21 @@ output it comes from.
 1. Write `docs/handover/g-exact-phase/state/rules.md`. It fixes Q4's rule, the bars of §2.8, Q5's threshold, the
    cells and the comparison rules. The log records its mtime and SHA-256. Nothing that reads prompt 19's numbers
    runs before it.
-2. **Q4.** Write a script of this prompt's own. It imports the harness read-only, through `bp_common`, as prompts
-   21 and 22 did; never edit the copies. Run `G_part`'s construction on all 50 $k$ of both models, at Part 4's $z_R$
-   and over Part 4's band, three ways:
+2. **The "before" records of the amplitude splines (Q12),** with the harness as committed at the dispatch SHA:
+   - each sector's amplitude spline error at the stored samples' log-midpoints, on Q2's cells and on `ConstWModel`
+     at the four $w$ of Q5 (prompt 22's `m_spline_error.py` did this for $M$);
+   - `G_part`'s `consumer_d` against the tight reference on Part 4's 12 cells, which should reproduce Part 4's
+     figures.
+3. **The harness change (§0.1 item 6).** Change `p4_consumers.py`'s `T_part` and `G_part`, and
+   `te_common.T_part_d`, in place, to spline the amplitude's logarithm, each with its reason in a comment. Re-run
+   one $T$ cell and one $G$ cell of Part 4, and say how far each moved from its shard's line. Everything from here
+   on uses the changed harness.
+4. **Q4.** Write a script of this prompt's own. It imports the harness read-only, through `bp_common`, as prompts
+   21 and 22 did; it does not edit it beyond step 3. Run `G_part`'s construction on all 50 $k$ of both models, at
+   Part 4's $z_R$ and over Part 4's band, three ways:
    - **unsplit:** one spline across every point, as production splines today;
    - **pair:** `side_samples` removed, each piece's spline extrapolated from its last source-grid node to the point;
-   - **side:** as Part 4 ran it.
+   - **side:** with Part 4's side samples, as Part 4 ran it but for step 3's change.
 
    Read each at Part 4's off-node sources against the representation read directly (`Rep(...).at(z_R)`). Part 4
    found that reading within $1.91\times10^{-9}$ of the tight reference, and it needs no numerical solve. On Part
@@ -265,8 +303,10 @@ output it comes from.
      - stored objects;
      - values the consumer computes from the cached solve;
      - something else.
-3. **The "before" records for Q6 and Q10,** at the dispatch SHA:
+5. **The "before" records for Q6, Q10 and Q12,** at the dispatch SHA:
    - §2.8's $T$ sample stored through today's code, every value in `float.hex`;
+   - `TkSourceFunctions`' $T$ and $dT/dz$ against the tight reference on prompt 22's Q2 cells, which should
+     reproduce prompt 22's figures;
    - both models' source grids and background tables;
    - today's $G$ cost on the cost cells.
 
@@ -336,9 +376,10 @@ naming the store id, $k$ and sector, and nothing is stored. There is no fallback
 
 ### 2.4 The consumer: `GkSourcePolicyData` on a segmented phase
 
-Build design §1.3's $G$ consumer as `G_part` builds it, with Q4's arrangement:
-- at each $z_R$, cubic splines in $\log(1+z_s)$ of the amplitude and of
-  $\varphi_G = \Theta_R + k\tau.{\rm delta}(z_s, z_R)$, **one pair per piece in $z_s$**;
+Build design §1.3's $G$ consumer as the changed `G_part` builds it, with Q4's arrangement:
+- at each $z_R$, cubic splines in $\log(1+z_s)$ of the amplitude's logarithm (exponentiated on reading, with the
+  sign of §0.1 item 6) and of $\varphi_G = \Theta_R + k\tau.{\rm delta}(z_s, z_R)$, **one pair per piece in
+  $z_s$**;
 - $\varphi_G$ from the stored $\varphi$ and $k\tau.{\rm delta}(z_s, z_{\rm init})$, as `_phi_samples` forms it
   today. It is never a difference of two numbers of size $k\tau$;
 - the phase as a `SegmentedPrimitivePhase` with $G$'s sign and anchor;
@@ -357,6 +398,10 @@ Build design §1.3's $G$ consumer as `G_part` builds it, with Q4's arrangement:
 
 A one-segment `SegmentedPrimitivePhase` is today's `PrimitivePhase` in `float.hex` (prompt 22's test). Keep that
 test.
+
+**$T$'s consumer, `TkSourceFunctions`:** its per-piece `"M"` spline becomes a spline of $\ln M$ (or $\ln\lvert M\rvert$
+with the piece's sign), exponentiated wherever $M$ is read. Nothing else in it changes: the phase, the
+$(1+z)\,d\ln M/dz$ spline, the pieces and their bounds stay as prompt 22 left them.
 
 ### 2.5 Partition edges for $G$
 
@@ -413,11 +458,15 @@ Every figure traces to its source, and the log lists each figure with that sourc
    - If Q4 took **unsplit**, the comment says why no split is needed, with Q4's figures, in place of the above.
 3. **`QuadSourceIntegral.build_partition`:** $G$'s declared points are edges too.
    `[19-levins-work-on-a-window-above-a-qcd-break-point-is-up-to-79-times-a-window-below]`.
+4. **The logarithm's spline,** at `TkSourceFunctions`' $M$ spline and at `GkSourcePolicyData`'s amplitude spline (one
+   may point to the other): the amplitude is near $e^{pu}$, so its own cubic spline is wrong by $h^4p^4/384$
+   relative at mid-interval, and its logarithm's is not, with Q12's before and after figures.
+   `[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]`.
 
 ### 2.8 The records: reproduction, controls, nothing else moved, cost
 
 Write `docs/handover/g-exact-phase/scripts/`. Build both backgrounds as `p2_backgrounds.model_bundle` builds them,
-importing the harness's copies read-only.
+importing the harness's copies read-only. The harness changes only as §2.1 step 3 changes it.
 
 **Provenance.** Each output names its script's SHA-256, the SHA-256 of each production file it exercises, and the
 git SHA it ran at.
@@ -439,8 +488,8 @@ git SHA it ran at.
   2. Compare it with `Rep(…, 0, 1, …).at(z_R)` (Q1).
   3. Assemble the values into a `GkSource` at $z_R$, and build `GkSourcePolicyData`'s WKB functions from it, through
      a store round trip on at least one cell per model.
-  4. Compare the consumer with `G_part`'s `consumer_d` at every off-node source, and each with the tight reference,
-     as Part 4 scored it (Q2).
+  4. Compare the consumer with the changed `G_part`'s `consumer_d` at every off-node source, and each with the
+     tight reference, as Part 4 scored it (Q2).
 - **Q3:** at every declared point crossed, the two pieces' $G$ and $G'$ at $u$, and $B_j$ against the constant
   carried across without a re-match (`Rep`'s `B_equiv`).
 - **The bars,** fixed in `rules.md` before the run: production against the harness, $10^{-9}$ of the envelope for
@@ -461,12 +510,16 @@ git SHA it ran at.
 The issue is gone if $\lvert c_2\rvert \le 5\times10^{-6}$, prompt 22's threshold and basis. State it in `rules.md`
 before the run.
 
-**Nothing outside $G$ moves (Q6).**
-- **$T$:** on prompt 22's Q6 sample (QCD $k$ indices 22 and 47, LambdaCDM 47), store $T$ through `TkWKBIntegration`
-  at the dispatch SHA (§2.1) and after.
+**Nothing outside $G$ moves, but $T$'s amplitude spline (Q6).**
+- **$T$'s stored values:** on prompt 22's Q6 sample (QCD $k$ indices 22 and 47, LambdaCDM 47), store $T$ through
+  `TkWKBIntegration` at the dispatch SHA (§2.1) and after.
   - Every value identical in `float.hex`.
-  - `TkSourceFunctions`' readings identical at a stated list of points.
   - The solver reference aside (§0.1 item 3); the log says so.
+- **$T$'s consumer:** re-run prompt 22's Q2 reproduction (`q123_reproduction.py`'s consumer part, on all its
+  cells) against the changed `te_common.T_part_d`. `TkSourceFunctions`' $T$ and $dT/dz$ within the $10^{-9}$ bar
+  at every off-node point; a reading over it is a stop.
+- **$T$'s readings move only through $M$:** at a stated list of points, `TkSourceFunctions`' $T$ before and after
+  differ by the amplitude alone. The phase and $d\ln M/dz$ readings are identical in `float.hex`.
 - **The source grid:** both models, as `main.py` builds it, identical in `float.hex`.
 - **The background:** its tables identical in `float.hex`.
 
@@ -478,12 +531,16 @@ Run in one process each, best of three, on the same machine under the same load,
   - the first object of a $k$ (which pays the solve) reported apart from the rest;
 - a `GkSourcePolicyData` build at one $z_R$ per $k$, today's and the new.
 
-**The amplitude's spline (Q12).** As prompt 22's `m_spline_error.py` did for $M$:
-- the error of a cubic spline of the amplitude in $\log(1+z_s)$, and of a cubic spline of its logarithm,
-  exponentiated;
-- at the stored samples' log-midpoints, on Q2's cells and on `ConstWModel` at the four $w$, beside $h^4p^4/384$.
+**The amplitude's spline (Q12),** for each sector, before (§2.1 step 2) and after:
+- the error of production's amplitude spline at the stored samples' log-midpoints, on Q2's cells and on
+  `ConstWModel` at the four $w$, beside $h^4p^4/384$, as prompt 22's `m_spline_error.py` measured it for $M$;
+- the consumer's worst error against the tight reference: $T$ and $dT/dz$ on prompt 22's Q2 cells, $G$ on Part 4's
+  12 cells, each over the band and in its end intervals;
+- **whether $M$'s spline set LambdaCDM's $T$ figure** ($1.169\times10^{-7}$; the issue says "not established cell by
+  cell"): the cell and interval of the worst before and after, and what sets the worst after.
 
-Production keeps the amplitude's own spline (§0.1 item 6).
+The switch was decided, not conditional on Q12 (§0.1 item 6). If the logarithm's spline is worse anywhere, report
+where and by how much; that is a stop only if it breaks a bar.
 
 **If a run is expected to take more than an hour, stop and ask.** It would then need the run registry. Shard as
 prompt 19 did if that helps.
@@ -510,6 +567,10 @@ No Ray, no store beyond `StoreFixtures/`. The new and rewritten tests together r
 - **$\varphi$ is exact:** on a stand-in with a point, $\Theta$ rebuilt from the stored $\varphi$ in exact arithmetic,
   within a stated number of ulps.
 - **The consumer's pieces in $z_s$**, as Q4 decided, against the reference across a point.
+- **The logarithm's spline:** on `ConstWModel` at $w \ne 1/3$, where each amplitude is a power of $1+z$, $T$'s $M$
+  and $G$'s amplitude from their consumers against the exact amplitude at the samples' log-midpoints, with a
+  threshold that the amplitude's own spline fails. If an amplitude can be negative, a stand-in with a negative piece
+  reads with the right sign.
 - **The partition (Q7):**
   - on a stand-in with a point inside $G$'s oscillatory range in $z_s$, the point is an edge and no phase group
     spans it;
@@ -540,7 +601,8 @@ mutation. At least:
 - the adapter's settings dropped from $G$'s key;
 - $\varphi$ formed as a float difference;
 - a failed solve's object stored;
-- the consumer's split removed, if Q4 kept one.
+- the consumer's split removed, if Q4 kept one;
+- each sector's amplitude splined itself in place of its logarithm.
 
 **Thresholds:** the measured worst with a stated margin, at least ten times the reference's own error, each with its
 basis in a comment.
@@ -582,18 +644,22 @@ removed. `black --check` is clean on every new and changed file.
 3. **The reproduction:** every cell of Q1 (a) and (b); every reading of Q1 and Q2 within its bar; Q3 reported at
    every point.
 4. **Q5:** $\lvert c_2\rvert$ under its threshold at every $w$, so `[16-the-gk-lg-frequency-…]` closes.
-5. **Q6:** $T$'s values and readings, the source grids and the background identical in `float.hex`.
+5. **Q6:** $T$'s stored values, the source grids and the background identical in `float.hex`; `TkSourceFunctions`
+   within its bar of the changed `T_part_d`, and moved only through $M$.
 6. **Q11:** $\rho$ is gone, and its test passes.
 7. **$\varphi$** is formed from small terms, and the test of it passes.
 8. **No break point, standoff or adapter setting is a literal** in the changed production code.
-9. **The three comments of §2.7 are present,** each naming its issue, and every figure in them traces to its source.
+9. **The four comments of §2.7 are present,** each naming its issue, and every figure in them traces to its source.
 10. **The tests:** every new test seen to fail on its mutation; every test of §0.1 item 8 accounted for in the log.
 11. **The suites:** every test passing, every count change explained. `black --check` is clean.
 12. **Nothing outside scope changed.**
     - `git diff --stat <dispatch SHA>` lists only the files §2 names, their tests, `docs/handover/g-exact-phase/`,
-      `docs/handover/G-ON-THE-EXACT-PHASE.md` and the log.
+      `docs/handover/G-ON-THE-EXACT-PHASE.md` and the log, and the two harness files §2.1 step 3 changes
+      (`p4_consumers.py`, `te_common.py`).
     - `Collocation/` is unchanged.
     - `ComputeTargets/exact_phase.py` changes in comments only (§1 item 4).
+13. **Both amplitudes are splined as their logarithms,** with the sign carried as the log records, and Q12 reports
+    each sector before and after.
 
 ---
 
@@ -603,7 +669,9 @@ removed. `black --check` is clean on every new and changed file.
 - the Gate fails, or a live control does not reproduce its shard;
 - **Q4's verdict is side** (§2.1);
 - a reading of Q1 or Q2 exceeds its bar, or Q5's threshold is not met;
-- any $T$ value, the source grid or the background moves (Q6);
+- any stored $T$ value, the source grid or the background moves, or `TkSourceFunctions` exceeds its bar against the
+  changed `T_part_d` (Q6);
+- an amplitude changes sign or reaches zero within a piece (§0.1 item 6);
 - the adapter or `Collocation` needs a change that is not a shown defect;
 - a table cannot be written without a change to `datastorekit`;
 - anything needs Ray, a store outside `StoreFixtures/` or the lock, or a run is expected to take more than an hour;
@@ -617,7 +685,9 @@ removed. `black --check` is clean on every new and changed file.
   - the suite counts before and after, and every count change, test by test;
   - `rules.md`'s mtime and SHA-256;
   - each test's mutation and its failure;
-  - every figure in the three comments, with its source;
+  - every figure in the four comments, with its source;
+  - the harness change of §2.1 step 3, as a deviation, with how far each re-run cell moved;
+  - whether each sector's amplitude can be negative, and how the sign is carried;
   - the worst values of Q1–Q3, Q10 and Q12, and Q4's verdict;
   - which file versions each output names.
 

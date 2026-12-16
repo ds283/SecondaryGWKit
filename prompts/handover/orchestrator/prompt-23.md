@@ -1,13 +1,15 @@
 # Orchestrator note — prompt 23, the Green's function on the exact phase
 
 **Prompt:** [`../23-the-greens-function-on-the-exact-phase.md`](../23-the-greens-function-on-the-exact-phase.md) ·
-**Written:** 2026-12-16 · **Runs:** on the laptop, in a worktree of its own. It is Ray-free, with no store beyond
-`StoreFixtures/` and no lock. **It changes production:**
+**Written:** 2026-12-16, revised the same day for the logarithm's spline · **Runs:** on the laptop, in a worktree
+of its own. It is Ray-free, with no store beyond `StoreFixtures/` and no lock. **It changes production:**
 - $G$'s producer, storage, key, fingerprint and consumer, and `QuadSourceIntegral`'s partition;
-- it retires the $\rho$ path whole and replaces the solver label for both sectors.
+- it retires the $\rho$ path whole and replaces the solver label for both sectors;
+- it splines the logarithm of each sector's amplitude, $G$'s and $T$'s $M$, on the user's decision.
 
-$T$'s values do not move. **One stop is likely early:** Q4's verdict, before any production code changes. Then
-one stop after the review, with the result put to the user.
+$T$'s stored values do not move; `TkSourceFunctions`' readings move through $M$ alone. **One stop is likely
+early:** Q4's verdict, before any production code changes. Then one stop after the review, with the result put to
+the user.
 
 ## 0. Before dispatch
 
@@ -38,6 +40,8 @@ one stop after the review, with the result put to the user.
   - item 2: Q4 decides the consumer, and can stop;
   - item 3: the stale solver label;
   - item 4: `phase_residual_integrand` stays, bit for bit;
+  - item 6: both amplitudes are splined as their logarithms, the user's decision, and the harness is changed to
+    match before Q4 runs;
   - item 9: the harness is changed to match, never copied.
 
 ## 1. Set-up and the Gate
@@ -64,7 +68,8 @@ one stop after the review, with the result put to the user.
   note's §0.
 - **Tell it the order:**
   1. `state/rules.md` first;
-  2. then Q4 and the "before" records at the dispatch SHA (the prompt's §2.1), before any production file changes;
+  2. then the prompt's §2.1 in its order, before any production file changes: the amplitude splines' "before"
+     records, the harness change, Q4, and the other "before" records at the dispatch SHA;
   3. then the code;
   4. then the reproduction;
   5. last, every quoted record re-run at the final tree.
@@ -75,8 +80,9 @@ one stop after the review, with the result put to the user.
 - **Tell it that the reproduction is the proof** (Q1 and Q2): seeded objects against Part 3's `Rep`, pure-WKB
   objects and the consumer against Part 4's `G_part`. A difference over its bar is investigated to its arithmetic
   before anything else is run. It is a stop if it is not a defect in the new code.
-- **Tell it that $T$ must not move** but for its solver label (Q6), and that `phase_residual_integrand` builds the
-  source grid: moved if need be, never changed.
+- **Tell it that $T$'s stored values must not move** but for its solver label, and that its consumer moves only
+  through $M$'s spline, within the bar of the changed `T_part_d` (Q6). `phase_residual_integrand` builds the source
+  grid: moved if need be, never changed.
 - **Tell it that the adapter and `Collocation/` do not change**, beyond `exact_phase.py`'s comments that name the
   retired module. The datastore layer is `datastorekit`'s: the piece table is declared through the factory and
   `config/`.
@@ -86,7 +92,8 @@ one stop after the review, with the result put to the user.
   - Q4's verdict, and how to produce side sources if it is "side";
   - a $\rho$-based test whose subject is half gone;
   - the unwrap and the rectifier, if the re-matched objects change what they repair;
-  - a reading over its bar on a QCD cell above a discontinuity.
+  - a reading over its bar on a QCD cell above a discontinuity;
+  - an amplitude that changes sign within a piece.
 - **The subagent commits nothing.** The commit is yours, after the review.
 
 ## 3. The review: nine checks
@@ -103,7 +110,9 @@ one stop after the review, with the result put to the user.
    - one of Part 4's QCD $G$ cells whose band holds a declared point. Build the pure-WKB objects at its band
      sources, the `GkSource` at $z_R$ and `GkSourcePolicyData`'s functions. Compare with `Rep` and `G_part`'s
      `consumer_d` at every off-node source;
-   - one LambdaCDM cell of each kind.
+   - one LambdaCDM cell of each kind;
+   - one QCD $T$ cell of prompt 22's Q2: `TkSourceFunctions` against the changed `T_part_d`, and against today's
+     reading in your dispatch copy, where the two may differ only in the amplitude.
 
    Compare with your own few lines, not the record's comparison code, and check the worst values against the
    record's.
@@ -131,11 +140,13 @@ one stop after the review, with the result put to the user.
    - Read the factory's write and read of `GkWKBPiece`: in the object's transaction, sharded with it.
    - Re-run Q6's $T$ comparison yourself on one cell, today's stored $T$ in your dispatch copy against the
      worktree's, in `float.hex`.
+   - Read the harness diff (`p4_consumers.py`, `te_common.py`): only the amplitude splines change, each with its
+     reason, and no copy of the old spline is kept.
    - Build one model's source grid in both, and compare in `float.hex`.
    - Grep for every retired name outside `docs/` and `prompts/`, and read the new solver label's registration in
      `main.py`.
 8. **The comments and the tests.**
-   - The three comments of the prompt's §2.7 are at the code named. Each names its issue by its full board slug,
+   - The four comments of the prompt's §2.7 are at the code named. Each names its issue by its full board slug,
      and each figure matches its source document. Check each figure there yourself, not through the log.
    - Every test of the prompt's §0.1 item 8 has a line in the log: kept, rewritten or removed, and why. Read two of
      the rewritten ones against their originals.
@@ -165,9 +176,9 @@ commit holds:
     re-match comment;
   - `[18-the-exact-phase-is-not-non-oscillatory-across-a-qcd-break-point]`, leaving the `[19-…]` issues (design §6);
   - `[22-phase-residual-integrand-builds-the-source-grid-and-must-outlive-phase-residual]`, on Q6's source grids;
+  - `[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]`, on Q12, once both splines are the
+    logarithm's;
 - a dated line on `[19-levins-work-…]` saying its comment is in for $G$; it stays open until prompt 24;
-- a dated line on `[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]` with Q12's figures for $G$; the
-  choice stays the user's;
 - `docs/OPEN_ISSUES.md` to match, counted;
 - this directory's README row for 23.
 
@@ -176,7 +187,7 @@ without the user's word, and ask before deleting `var/handover-23-scratch/`.
 
 **Then put the result to the user, in plain terms:**
 - the answers to Q1–Q12 from the record's §1, in order, each with its number;
-- Q12's figures as a decision for them, with $T$'s from prompt 22.
+- Q12's before and after for both sectors, and what now sets LambdaCDM's $T$ error against the tight reference.
 
 **Prompt 24, the certification, is written after the user has seen the result.**
 

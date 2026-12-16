@@ -212,7 +212,10 @@ constant reduced exactly (prompt 22 §0.1). **Prompt 23 was written on 2026-12-1
 [`prompts/handover/23-the-greens-function-on-the-exact-phase.md`](../../prompts/handover/23-the-greens-function-on-the-exact-phase.md).
 Writing it found that §3's side samples are, for $G$, objects at sources that cannot be `redshift` rows, needing a
 numerical run where the source is seeded; so prompt 23 measures one spline, the straddling pair and the side samples
-first, and stops if only the side samples will do (prompt 23 §0.1).
+first, and stops if only the side samples will do (prompt 23 §0.1). Before dispatch, the user decided that §1.3's amplitude splines, $T$'s $M$
+and $G$'s amplitude, become splines of their logarithms, since a cubic spline of a near-power is wrong by
+$h^4p^4/384$ (`[22-the-consumers-cubic-spline-of-m-is-wrong-by-h4-p4-over-384]`); prompt 23 makes that change for
+both sectors.
 
 | # | Prompt | Lands | Depends on |
 |---|---|---|---|
