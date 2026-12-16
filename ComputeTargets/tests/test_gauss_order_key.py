@@ -66,8 +66,8 @@ them the tests here that drove the residual order through the phase integrator a
 factories stay among the four targets for what is still true of them -- the vestigial pair is
 gone, and the rest of each key is undisturbed -- but their rows of ``ORDER_COLUMNS`` are empty,
 and the schema test asserts they carry *no* Gauss order. The tests of their exact-phase keys are
-``ObjectFactories/tests``' (``test_gk_wkb_exact_phase_store`` for ``G``) and
-``test_tk_wkb_phase``'s.
+``test_gk_wkb_exact_phase_store``'s for ``G`` and ``test_tk_wkb_phase``'s for ``T``, both in
+this root.
 
 Nothing here needs Ray, a datastore or SQLite. The tables are built from the factories' own
 ``register()`` output in the shape ``datastorekit.SQL.Datastore._build_schema`` builds them, and the

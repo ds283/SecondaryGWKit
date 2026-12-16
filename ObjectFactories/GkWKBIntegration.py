@@ -1060,7 +1060,7 @@ class sqla_GkWKBPiece_factory(SQLAFactoryBase):
     @staticmethod
     def register():
         # one column per field of GK_PIECE_FIELDS, its "index" as "piece_index"
-        # (ObjectFactories/tests/test_gk_wkb_exact_phase_store.py checks the correspondence)
+        # (ComputeTargets/tests/test_gk_wkb_exact_phase_store.py checks the correspondence)
         return {
             "version": False,
             "timestamp": False,

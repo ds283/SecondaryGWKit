@@ -35,6 +35,11 @@ through the real factories and read back:
 No Ray (``assemble_GkSource_values`` is called through ``._function``), nothing under ``var/``:
 the schema is ``build_schema`` over ``config.datastore.factories`` in a file in a temporary
 directory, with the stand-in parents of ``test_wkb_numeric_parent_key``.
+
+The module lives in ``ComputeTargets/tests``, beside ``test_tk_wkb_phase.TestStoreRoundTrip``, T's
+store round trip: both drive a producer object through a real store, and the stand-ins are this
+root's. It was ``ObjectFactories/tests/test_gk_wkb_exact_phase_store.py`` until a follow-up to
+prompt 23, which moved it so that no ``ObjectFactories`` test imports this root's stand-ins.
 """
 
 import contextlib

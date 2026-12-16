@@ -354,7 +354,9 @@ Record: [`G-ON-THE-EXACT-PHASE.md`](../../docs/handover/G-ON-THE-EXACT-PHASE.md)
 
 **Follow-ups to prompt 23, 2026-12-16:** the `wavenumber` format defect in both WKB objects' re-entry
 refusal is fixed (its `issues.md` item 4), and on the user's word the exact phase's key helpers are
-shared by both factories, closing `[23-gs-factory-…]`, so §3 holds **twenty-seven**.
+shared by both factories, closing `[23-gs-factory-…]`; $G$'s store round trip moved to
+`ComputeTargets/tests` beside $T$'s, closing `[23-an-objectfactories-test-…]`. §3 holds
+**twenty-six**.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -822,15 +824,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   `var/handover-23-scratch/review/orc_rect.py`. Assigned to this campaign. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
 
-- **[23-an-objectfactories-test-imports-a-stand-in-from-computetargets-tests]** *(opened 2026-12-16 by
-  prompt 23; its `issues.md` item 9)* — `ObjectFactories/tests/test_gk_wkb_exact_phase_store.py`
-  imports `ComputeTargets.tests.gk_exact_phase_standin`. CLAUDE.md lets any root import
-  `StoreFixtures/`; a cross-root import of another root's stand-in is new, and works because every
-  root runs from the repository root. **Impact:** none today. **Next step:** move the $G$ and $T$
-  stand-ins where both roots may import them (record scripts under `docs/` import them too, and are
-  read at their own SHA). Records: [`g-exact-phase/issues.md`](../../docs/handover/g-exact-phase/issues.md). Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md`
-  §1.1.
-
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
   15, its `issues.md` item 2)* — The oracle `analytic_rad` reports itself unconverged on 605 of
   6080 seam-band rows at today's code (938 in A3 v2 as stored), on 307 of the 308 listed rows with
@@ -1062,6 +1055,25 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ## 4. Resolved issues
 
 Closed by follow-up commits to prompt 23, 2026-12-16:
+
+- **[23-an-objectfactories-test-imports-a-stand-in-from-computetargets-tests]** *(opened 2026-12-16 by
+  prompt 23; its `issues.md` item 9)* — `ObjectFactories/tests/test_gk_wkb_exact_phase_store.py`
+  imports `ComputeTargets.tests.gk_exact_phase_standin`. CLAUDE.md lets any root import
+  `StoreFixtures/`; a cross-root import of another root's stand-in is new, and works because every
+  root runs from the repository root. **Impact:** none today. **Next step:** move the $G$ and $T$
+  stand-ins where both roots may import them (record scripts under `docs/` import them too, and are
+  read at their own SHA). Records: [`g-exact-phase/issues.md`](../../docs/handover/g-exact-phase/issues.md). Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md`
+  §1.1.
+
+  **Closed 2026-12-16 by a follow-up commit to prompt 23**, on the user's word ("can you tidy this up
+  too?"). The test module moved to `ComputeTargets/tests/test_gk_wkb_exact_phase_store.py`, beside
+  `test_tk_wkb_phase.TestStoreRoundTrip`, which is $T$'s store round trip and has always lived
+  there; the stand-ins stay where they are. No `ObjectFactories`, `StoreFixtures`, `tools` or
+  `RunDrivers` module now imports from `ComputeTargets.tests`. **Correction:** the entry above
+  calls a cross-root import "new". It is not: six `ComputeTargets` tests already import from other
+  roots' tests (`ObjectFactories.tests` three times, `tools.tests`, `CosmologyModels.tests`,
+  `Collocation.tests`). This was the only import in the other direction. `ObjectFactories/tests`
+  295 → 287, `ComputeTargets/tests` 835 → 843.
 
 - **[23-gs-factory-imports-ts-private-key-helpers]** *(opened 2026-12-16 by prompt 23; its
   `issues.md` item 6)* — `ObjectFactories/GkWKBIntegration.py` builds its six `ep_*` key columns with
