@@ -477,7 +477,6 @@ class sqla_GkSource_factory(SQLAFactoryBase):
                     value_table.c.H_ratio,
                     value_table.c.theta_mod_2pi,
                     value_table.c.theta_div_2pi,
-                    value_table.c.raw_theta_div_2pi,
                     value_table.c.theta_residual,
                     value_table.c.G_WKB,
                     value_table.c.new_G_WKB,
@@ -523,7 +522,6 @@ class sqla_GkSource_factory(SQLAFactoryBase):
                         H_ratio=row.H_ratio,
                         theta_mod_2pi=row.theta_mod_2pi,
                         theta_div_2pi=row.theta_div_2pi,
-                        raw_theta_div_2pi=row.raw_theta_div_2pi,
                         theta_residual=row.theta_residual,
                         sin_coeff=row.sin_coeff,
                         cos_coeff=row.cos_coeff,
@@ -687,7 +685,6 @@ class sqla_GkSource_factory(SQLAFactoryBase):
                     "H_ratio": value._WKB_data.H_ratio,
                     "theta_mod_2pi": value._WKB_data.theta_mod_2pi,
                     "theta_div_2pi": value._WKB_data.theta_div_2pi,
-                    "raw_theta_div_2pi": value._WKB_data.raw_theta_div_2pi,
                     "theta_residual": value._WKB_data.theta_residual,
                     "G_WKB": value._WKB_data.G_WKB,
                     "new_G_WKB": value._WKB_data.new_G_WKB,
@@ -913,7 +910,6 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                 sqla.Column("H_ratio", sqla.Float(64), nullable=True),
                 sqla.Column("theta_mod_2pi", sqla.Float(64), nullable=True),
                 sqla.Column("theta_div_2pi", sqla.Integer, nullable=True),
-                sqla.Column("raw_theta_div_2pi", sqla.Integer, nullable=True),
                 sqla.Column("theta_residual", sqla.Float(64), nullable=True),
                 sqla.Column("G_WKB", sqla.Float(64), nullable=True),
                 sqla.Column("new_G_WKB", sqla.Float(64), nullable=True),
@@ -978,7 +974,6 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
         H_ratio = payload.get("H_ratio", None)
         theta_mod_2pi = payload.get("theta_mod_2pi", None)
         theta_div_2pi = payload.get("theta_div_2pi", None)
-        raw_theta_div_2pi = payload.get("raw_theta_div_2pi", None)
         theta_residual = payload.get("theta_residual", None)
 
         G_WKB = payload.get("G_WKB", None)
@@ -1008,7 +1003,6 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                 H_ratio is not None,
                 theta_mod_2pi is not None,
                 theta_div_2pi is not None,
-                raw_theta_div_2pi is not None,
                 omega_WKB_sq is not None,
                 amplitude is not None,
                 omega is not None,
@@ -1025,7 +1019,6 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                     table.c.H_ratio,
                     table.c.theta_mod_2pi,
                     table.c.theta_div_2pi,
-                    table.c.raw_theta_div_2pi,
                     table.c.theta_residual,
                     table.c.G_WKB,
                     table.c.new_G_WKB,
@@ -1068,7 +1061,6 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                     "H_ratio": H_ratio,
                     "theta_mod_2pi": theta_mod_2pi,
                     "theta_div_2pi": theta_div_2pi,
-                    "raw_theta_div_2pi": raw_theta_div_2pi,
                     "theta_residual": theta_residual,
                     "G_WKB": G_WKB,
                     "new_G_WKB": new_G_WKB,
@@ -1097,7 +1089,6 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
             H_ratio = row_data.H_ratio
             theta_mod_2pi = row_data.theta_mod_2pi
             theta_div_2pi = row_data.theta_div_2pi
-            raw_theta_div_2pi = row_data.raw_theta_div_2pi
             theta_residual = row_data.theta_residual
 
             G_WKB = row_data.G_WKB
@@ -1128,7 +1119,6 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
             H_ratio=H_ratio,
             theta_mod_2pi=theta_mod_2pi,
             theta_div_2pi=theta_div_2pi,
-            raw_theta_div_2pi=raw_theta_div_2pi,
             theta_residual=theta_residual,
             G_WKB=G_WKB,
             new_G_WKB=new_G_WKB,
@@ -1214,7 +1204,6 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
                     table.c.H_ratio,
                     table.c.theta_mod_2pi,
                     table.c.theta_div_2pi,
-                    table.c.raw_theta_div_2pi,
                     table.c.theta_residual,
                     table.c.G_WKB,
                     table.c.new_G_WKB,
@@ -1259,7 +1248,6 @@ class sqla_GkSourceValue_factory(SQLAFactoryBase):
             H_ratio=row_data.H_ratio,
             theta_mod_2pi=row_data.theta_mod_2pi,
             theta_div_2pi=row_data.theta_div_2pi,
-            raw_theta_div_2pi=row_data.raw_theta_div_2pi,
             theta_residual=row_data.theta_residual,
             G_WKB=row_data.G_WKB,
             new_G_WKB=row_data.new_G_WKB,

@@ -22,7 +22,8 @@ declared point below the anchor. The old classes went as follows:
 - ``TestStoreAlgebra``: rewritten on ``_match``, with the exact omega.
 - ``TestCrossObjectConsistency`` (cycle counts of the rho phase across sources): rewritten as
   ``TestTheConsumerInZSource``, which scores the consumer built across sources by production's
-  own assembly and ``GkSourcePolicyData``, and its unwrap against the rectifier.
+  own assembly and ``GkSourcePolicyData`` (and, until the cycle-count rectifier was removed after
+  handover prompt 23, its unwrap against the rectifier).
 - ``TestPayloadContract``: rewritten on the exact phase (the ``Tk`` refusal and the
   ``initial_data_only`` case belonged to ``WKB_phase_function``).
 - ``TestCost``: removed. A wall-clock assertion with a margin near one; the cost is the prompt's
@@ -582,10 +583,9 @@ class TestPhiIsExact(_ClearsCache):
 class TestTheConsumerInZSource(_ClearsCache):
     """
     ``GkSourcePolicyData``'s functions built across pure-WKB sources at one response redshift on
-    the jump model, by production's own assembly (its rectifier included): one spline of ln A and
-    one phase across the whole WKB region, as Q4 decided. Scored at the log-midpoints between
-    sources against the tight reference for a source there; the unwrap of phi_G, checked against
-    the rectifier where both values lie on piece 0, is silent.
+    the jump model, by production's own assembly: one spline of ln A and one phase across the
+    whole WKB region, as Q4 decided. Scored at the log-midpoints between sources against the tight
+    reference for a source there; the build prints no warning.
     """
 
     @classmethod
@@ -606,7 +606,7 @@ class TestTheConsumerInZSource(_ClearsCache):
             self.fns.break_points, tuple(sorted(log1p(z) for z in self.m.z_points))
         )
 
-    def test_the_unwrap_is_silent(self):
+    def test_the_build_is_silent_and_spans_three_pieces(self):
         self.assertNotIn("WARNING", self.warnings)
         pieces = sorted({v.WKB.piece_index for v in self.source.values})
         self.assertEqual(pieces, [0, 1, 2])

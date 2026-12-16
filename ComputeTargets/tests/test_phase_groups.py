@@ -310,11 +310,10 @@ class _StoredGkValue:
     """The fields ``GkSourcePolicyData._build_phase`` reads off a stored ``GkSourceValue``.
 
     Since prompt 06 of ``prompts/levin-phase-floor`` that includes the producer's stored residual,
-    ``theta_residual``, which ``phi`` is built from; the value's ``z_init``, null for the pure-WKB
-    values modelled here; and the rectifier's record, ``raw_theta_div_2pi``, equal to
-    ``theta_div_2pi`` because these samples carry no wrap to repair. Since handover prompt 23 it
-    also includes ``piece_index``, which piece of its object the response redshift lies on: 0 for
-    the single-piece objects modelled here, where the unwrap is checked against the rectifier.
+    ``theta_residual``, which ``phi`` is built from, and the value's ``z_init``, null for the
+    pure-WKB values modelled here. (From handover prompt 23 until the cycle-count rectifier was
+    removed after it, ``_phi_samples`` also read ``raw_theta_div_2pi`` and ``piece_index`` to check
+    its unwrap against the rectifier; it reads neither now.)
     """
 
     def __init__(self, z, div, mod, theta_residual=None):
@@ -323,9 +322,7 @@ class _StoredGkValue:
             theta_div_2pi=div,
             theta_mod_2pi=mod,
             theta_residual=theta_residual,
-            raw_theta_div_2pi=div,
             z_init=None,
-            piece_index=0,
         )
 
 

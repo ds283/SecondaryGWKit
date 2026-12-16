@@ -26,8 +26,6 @@ _WKBData = namedtuple(
         "theta_mod_2pi",
         "theta_div_2pi",
         "theta",
-        "raw_theta_div_2pi",
-        "raw_theta",
         # the small part of the phase the producer stored, theta + k tau.delta(z_init, z_response)
         # (prompts/levin-phase-floor prompt 06; since handover prompt 23 c_j + delta_j - R_a + R
         # on the source object's piece j): what
@@ -189,15 +187,20 @@ def assemble_GkSource_values(
     values = []
 
     # work through the z_sample array, and check whether there is any numeric or WKB data for each sample point.
-    # We do this in reverse order (from low to high redshift). This is done so that we can try to smooth the phase function.
-    # It will have step-like discontinuities due to the way we calculate it.
+    # We do this in reverse order (from low to high redshift), so that the primary WKB region (the
+    # contiguous one that extends to lowest redshift) can be tracked.
+    #
+    # There is no repair of the stored phase's cycle count here. Until handover prompt 23 a
+    # "rectifier" re-blocked theta_div_2pi along the sources so that the stored counts ran smoothly.
+    # It was removed after that prompt (the user's decision, 2026-12-16): the consumer,
+    # GkSourcePolicyData._build_phase, forms phi_G from each value's theta_residual and unwraps it
+    # itself, and G_WKB depends on theta only modulo 2pi. theta_div_2pi is the producer's count,
+    # stored unchanged. On a re-matched piece (piece_index >= 1) the counts of neighbouring sources
+    # are not even comparable, and the rectifier rewrote them meaninglessly
+    # ([23-gksources-rectifier-rewrites-the-cycle-count-of-re-matched-values])
     had_theta_last_step: Optional[float] = None
     last_z_for_theta: Optional[redshift] = None
-    current_2pi_block_subtraction: Optional[int] = None
-    current_2pi_block: Optional[int] = None
-
     last_theta_mod_2pi: Optional[float] = None
-    last_theta_div_2pi: Optional[float] = None
 
     # track whether we have seen a WKB data point
     # generally, we expect that the WKB region should be continuous; we use this as a validation step to test for
@@ -269,27 +272,9 @@ def assemble_GkSource_values(
 
         theta_div_2pi: Optional[int] = WKB.theta_div_2pi if WKB is not None else None
         theta_mod_2pi: Optional[float] = WKB.theta_mod_2pi if WKB is not None else None
-        rectified_theta_div_2pi: Optional[int] = None
         abs_err: Optional[float] = None
         rel_err: Optional[float] = None
         new_G_WKB: Optional[float] = None
-
-        # We need to adjust theta to produce a smooth, monotonic function of redshift.
-        # The Levin quadrature method relies on representing the oscillations of G_k(z, z') using a smooth function.
-        # With our current way of calculating theta, the phase gets increasingly negative as the response time
-        # becomes much later than the source time. For fixed redshift, therefore, the phase is small at low
-        # source redshift, becoming more negative at high source redshift. Hence the phase is a (perhaps monotone)
-        # increasing function of time.
-
-        # The main idea is to keep track of the current value of theta div 2pi and theta mod 2pi.
-        # If the next value of theta mod 2pi is less negative than the current one (bearing in mind that
-        # we work from low redshift to high redshift, and also that we take theta mod 2pi to be negative)
-        # then there is a possibility that we have moved into the next block.
-        # Mathematically this is what should happen, because theta_WKB should be a monotone increasing
-        # function. But in practice, if the current theta is quite close to the last one, then doing so would
-        # entail nearly a 2pi discontinuity. In this case, it is more likely that we are seeing a small "jitter".
-        # We need to set a tolerance to determine where we think there is more likely jitter, and where there is
-        # a genuine progression.
 
         if theta_mod_2pi is not None:
             # warn if the region in which we have WKB data is (seemingly) not contiguous
@@ -310,18 +295,11 @@ def assemble_GkSource_values(
                     print(
                         f"|  -- last theta value seen at redshift z_source={last_z_for_theta.z:.5g} (store_id={last_z_for_theta.store_id}) | z_e3 = {k_exit.z_exit_subh_e3:.5g}"
                     )
-                print(
-                    f"|  -- last_theta_mod_2pi={last_theta_mod_2pi:.5g}, rectified_theta_div_2pi={rectified_theta_div_2pi}"
-                )
+                print(f"|  -- last_theta_mod_2pi={last_theta_mod_2pi:.5g}")
 
             if last_theta_mod_2pi is None:
-                # this is the first time we have seen a theta value. Start in the fundamental block (-2pi, 0].
-
-                current_2pi_block_subtraction = theta_div_2pi
-                current_2pi_block = 0
-                rectified_theta_div_2pi = 0
-
-                # if this is also the lowest source redshift, we can begin counting up the primary WKB region.
+                # this is the first time we have seen a theta value.
+                # If this is also the lowest source redshift, we can begin counting up the primary WKB region.
                 # Otherwise, if the lowest source redshift has no WKB data, there is no WKB primary region.
                 # Instead, we have to rely on the numerical region going all the way down the z_min.
                 # (There will probably always be *some* k-modes/z_source combinations for which WKB data does not
@@ -332,60 +310,8 @@ def assemble_GkSource_values(
                 if z_source.store_id == lowest_z.store_id:
                     in_primary_WKB_region = True
 
-            else:
-                if current_2pi_block_subtraction is None:
-                    raise RuntimeError(
-                        f"assemble_GkSource_values: current_2pi_block_subtraction should not be None at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id})"
-                    )
-                if current_2pi_block is None:
-                    raise RuntimeError(
-                        f"assemble_GkSource_values: current_2pi_block should not be None at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id})"
-                    )
-
-                # if the 2pi block read from the data is less negative than our current one, we interpret this as a discontinuity.
-                # we adjust the current subtraction to bring 2pi block into alignment with our current one.
-
-                # note: in principle, discontinuities could occur in either sense, either with theta_div_2pi jumping suddenly up or down.
-                # But in practice, because of the way we calculate theta, the most significant discontinuities seem to occur with theta_div_2pi
-                # jumping *up*, which helpfully makes them easier to spot
-                last_theta = TWO_PI * last_theta_div_2pi + last_theta_mod_2pi
-                theta = TWO_PI * theta_div_2pi + theta_mod_2pi
-                if theta > last_theta:
-                    # we interpret this condition as a possible discontinuity
-                    # attempt to align the phase blocks to produce as smooth a curve as possible
-                    delta_theta_mod_2pi = theta_mod_2pi - last_theta_mod_2pi
-
-                    # do we produce a closer result by staying in the current 2pi block, or by going up one, or by going down one?
-                    delta_theta_mod_2pi_0 = fabs(delta_theta_mod_2pi)
-                    delta_theta_mod_2pi_p1 = fabs(delta_theta_mod_2pi + TWO_PI)
-                    delta_theta_mod_2pi_m1 = fabs(delta_theta_mod_2pi - TWO_PI)
-
-                    jump_options = [
-                        (delta_theta_mod_2pi_0, 0),
-                        (delta_theta_mod_2pi_p1, +1),
-                        (delta_theta_mod_2pi_m1, -1),
-                    ]
-                    best_option = min(jump_options, key=lambda x: x[0])
-                    best_jump = best_option[1]
-
-                    rectified_theta_div_2pi = current_2pi_block + best_jump
-
-                    # adjust current subtraction to match value our chosen value of theta_div_2pi
-                    current_2pi_block_subtraction = (
-                        theta_div_2pi - rectified_theta_div_2pi
-                    )
-
-                else:
-                    # baseline is that the rectified value of theta div 2pi is the current value minus the current subtraction:
-                    rectified_theta_div_2pi = (
-                        theta_div_2pi - current_2pi_block_subtraction
-                    )
-
-                current_2pi_block = rectified_theta_div_2pi
-
-            # remember our current values of theta div 2pi and theta mod 2pi for the next step in the algorithm
+            # remember theta mod 2pi for the non-contiguity warning above
             last_theta_mod_2pi = theta_mod_2pi
-            last_theta_div_2pi = theta_div_2pi
 
             seen_WKB = True
             had_theta_last_step = True
@@ -419,10 +345,10 @@ def assemble_GkSource_values(
                     f"assemble_GkSource_values: cannot process WKB phase because at least of the sin/cos coefficients are missing at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id})"
                 )
 
-            # defensively, test whether this has significantly changed the result
-            # it should not, but this way we should catch any inadvertent errors. Since handover
-            # prompt 23 G = amplitude sin(Theta) on the source object's piece (the amplitude
-            # carries B_j and the exact omega; cos_coeff is zero)
+            # defensively, reassemble G_WKB from the stored amplitude and phase and test that it
+            # agrees with the producer's value, so that we catch any inadvertent errors. Since
+            # handover prompt 23 G = amplitude sin(Theta) on the source object's piece (the
+            # amplitude carries B_j and the exact omega; cos_coeff is zero)
             new_G_WKB = WKB.amplitude * sin(theta_mod_2pi)
 
             # if the fractional error is too large, treat as an exception, so that we cannot silently
@@ -432,7 +358,7 @@ def assemble_GkSource_values(
                 # test abs difference
                 if abs_err > DEFAULT_G_WKB_DIFF_ABS_TOLERANCE:
                     print(
-                        f"!! WARNING (assemble_GkSource_values): rectified G_WKB differs from original G_WKB by an unexpectedly large amount at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id}) | old G_WKB={WKB.G_WKB:.7g}, new G_WKB={new_G_WKB:.7g}, abserr={abs_err:.3g}"
+                        f"!! WARNING (assemble_GkSource_values): reassembled G_WKB differs from original G_WKB by an unexpectedly large amount at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id}) | old G_WKB={WKB.G_WKB:.7g}, new G_WKB={new_G_WKB:.7g}, abserr={abs_err:.3g}"
                     )
                     print(
                         f"|    -- WKB.theta_mod_2pi={WKB.theta_mod_2pi:.5g}, WKB.theta_div_2pi={WKB.theta_div_2pi}"
@@ -445,7 +371,7 @@ def assemble_GkSource_values(
                 # test rel difference
                 if rel_err > DEFAULT_G_WKB_DIFF_REL_TOLERANCE:
                     print(
-                        f"!! WARNING (assemble_GkSource_values): rectified G_WKB differs from original G_WKB by an unexpectedly large amount at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id}) | old G_WKB={WKB.G_WKB:.7g}, new G_WKB={new_G_WKB:.7g}, relerr={rel_err:.3g}"
+                        f"!! WARNING (assemble_GkSource_values): reassembled G_WKB differs from original G_WKB by an unexpectedly large amount at z_source={z_source.z:.5g} (store_id={z_source.store_id}) for k={k_exit.k.k_inv_Mpc:.5g}/Mpc (store_id={k_exit.store_id}), z_response={z_response.z:.5g} (store_id={z_response.store_id}) | old G_WKB={WKB.G_WKB:.7g}, new G_WKB={new_G_WKB:.7g}, relerr={rel_err:.3g}"
                     )
                     print(
                         f"|    -- WKB.theta_mod_2pi={WKB.theta_mod_2pi:.5g}, WKB.theta_div_2pi={WKB.theta_div_2pi}"
@@ -455,8 +381,7 @@ def assemble_GkSource_values(
                     )
 
         else:
-            # leave last_theta_mod_2pi and current_2pi_block_subtraction alone.
-            # We can re-use their values later if needed.
+            # leave last_theta_mod_2pi alone: the non-contiguity warning reports it
             had_theta_last_step = False
 
             if in_primary_WKB_region:
@@ -473,8 +398,9 @@ def assemble_GkSource_values(
                 G=numeric.G if numeric is not None else None,
                 Gprime=numeric.Gprime if numeric is not None else None,
                 theta_mod_2pi=theta_mod_2pi,
-                theta_div_2pi=rectified_theta_div_2pi,
-                raw_theta_div_2pi=theta_div_2pi,
+                # the producer's cycle count, unchanged: there is no rectifier (see the comment at
+                # the head of this function)
+                theta_div_2pi=theta_div_2pi,
                 # carried through unchanged: phi_G is formed from it, with the 2pi wraps of
                 # deltaTheta unwrapped there, in GkSourcePolicyData._build_phase, which has the tau
                 # table this function does not (prompts/levin-phase-floor prompt 06)
@@ -751,8 +677,6 @@ class GkSource(DatastoreObject):
         theta_mod_2pi_col = [value.WKB.theta_mod_2pi for value in self._values]
         theta_div_2pi_col = [value.WKB.theta_div_2pi for value in self._values]
         theta_col = [value.WKB.theta for value in self._values]
-        raw_theta_div_2pi_col = [value.WKB.raw_theta_div_2pi for value in self._values]
-        raw_theta_col = [value.WKB.raw_theta for value in self._values]
         H_ratio_col = [value.WKB.H_ratio for value in self._values]
         sin_coeff_col = [value.WKB.sin_coeff for value in self._values]
         cos_coeff_col = [value.WKB.cos_coeff for value in self._values]
@@ -783,8 +707,6 @@ class GkSource(DatastoreObject):
                 "theta_mod_2pi": theta_mod_2pi_col,
                 "theta_div_2pi": theta_div_2pi_col,
                 "theta": theta_col,
-                "raw_theta_div_2pi": raw_theta_div_2pi_col,
-                "raw_theta": raw_theta_col,
                 "H_ratio": H_ratio_col,
                 "sin_coeff": sin_coeff_col,
                 "cos_coeff": cos_coeff_col,
@@ -893,7 +815,6 @@ class GkSourceValue(DatastoreObject):
         Gprime: Optional[float] = None,
         theta_mod_2pi: Optional[float] = None,
         theta_div_2pi: Optional[int] = None,
-        raw_theta_div_2pi: Optional[int] = None,
         H_ratio: Optional[float] = None,
         sin_coeff: Optional[float] = None,
         cos_coeff: Optional[float] = None,
@@ -997,13 +918,7 @@ class GkSourceValue(DatastoreObject):
                 if theta_div_2pi is not None and theta_mod_2pi is not None
                 else None
             ),
-            raw_theta_div_2pi=raw_theta_div_2pi,
             theta_residual=theta_residual,
-            raw_theta=(
-                TWO_PI * raw_theta_div_2pi + theta_mod_2pi
-                if raw_theta_div_2pi is not None and theta_mod_2pi is not None
-                else None
-            ),
             H_ratio=H_ratio,
             sin_coeff=sin_coeff,
             cos_coeff=cos_coeff,

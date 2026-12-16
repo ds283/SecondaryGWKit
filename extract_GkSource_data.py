@@ -299,9 +299,6 @@ def plot_Gk(
     abs_theta_points = [
         (value.z_source.z, safe_fabs(value.WKB.theta)) for value in values
     ]
-    abs_raw_theta_points = [
-        (value.z_source.z, safe_fabs(value.WKB.raw_theta)) for value in values
-    ]
     abs_theta_spline_points = [
         (
             value.z_source.z,
@@ -311,7 +308,6 @@ def plot_Gk(
     ]
 
     theta_points = [(value.z_source.z, value.WKB.theta) for value in values]
-    raw_theta_points = [(value.z_source.z, value.WKB.raw_theta) for value in values]
     theta_spline_points = [
         (
             value.z_source.z,
@@ -354,10 +350,8 @@ def plot_Gk(
     )
 
     abs_theta_x, abs_theta_y = zip(*abs_theta_points)
-    abs_raw_theta_x, abs_raw_theta_y = zip(*abs_raw_theta_points)
 
     theta_x, theta_y = zip(*theta_points)
-    raw_theta_x, raw_theta_y = zip(*raw_theta_points)
 
     abs_theta_spline_x, abs_theta_spline_y = (
         zip(*abs_theta_spline_points) if len(abs_theta_spline_points) > 0 else ([], [])
@@ -539,7 +533,6 @@ def plot_Gk(
 
     if len(abs_theta_x) > 0 and (
         any(y is not None and y > 0 for y in abs_theta_y)
-        or any(y is not None and y > 0 for y in abs_raw_theta_y)
         or any(y is not None and y > 0 for y in abs_theta_spline_y)
     ):
         fig = plt.figure()
@@ -551,13 +544,6 @@ def plot_Gk(
             label="WKB phase $\\theta$",
             color="r",
             linestyle="solid",
-        )
-        ax.plot(
-            abs_raw_theta_x,
-            abs_raw_theta_y,
-            label="Raw WKB phase $\\theta$",
-            color="b",
-            linestyle=LOOSE_DASHED,
         )
         ax.plot(
             abs_theta_spline_x,
@@ -586,7 +572,6 @@ def plot_Gk(
 
     if len(theta_x) > 0 and (
         any(y is not None for y in theta_y)
-        or any(y is not None for y in raw_theta_y)
         or any(y is not None for y in theta_spline_y)
     ):
         fig = plt.figure()
@@ -598,13 +583,6 @@ def plot_Gk(
             label="WKB phase $\\theta$",
             color="r",
             linestyle="solid",
-        )
-        ax.plot(
-            raw_theta_x,
-            raw_theta_y,
-            label="Raw WKB phase $\\theta$",
-            color="b",
-            linestyle=LOOSE_DASHED,
         )
         ax.plot(
             theta_spline_x,
@@ -712,8 +690,6 @@ def plot_Gk(
     theta_div_2pi_column = [value.WKB.theta_div_2pi for value in values]
     theta_mod_2pi_column = [value.WKB.theta_mod_2pi for value in values]
     theta_column = [value.WKB.theta for value in values]
-    raw_theta_div_2pi_column = [value.WKB.raw_theta_div_2pi for value in values]
-    raw_theta_column = [value.WKB.raw_theta for value in values]
     H_ratio_column = [value.WKB.H_ratio for value in values]
     sin_coeff_column = [value.WKB.sin_coeff for value in values]
     cos_coeff_column = [value.WKB.cos_coeff for value in values]
@@ -739,8 +715,6 @@ def plot_Gk(
             "theta_div_2pi": theta_div_2pi_column,
             "theta_mod_2pi": theta_mod_2pi_column,
             "theta": theta_column,
-            "raw_theta_div_2pi": raw_theta_div_2pi_column,
-            "raw_theta": raw_theta_column,
             "H_ratio": H_ratio_column,
             "sin_coeff": sin_coeff_column,
             "cos_coeff": cos_coeff_column,

@@ -1,5 +1,6 @@
 """
-The `GkSource` rectifier and `PrimitivePhase` together (GkTk-remedial prompt 09, Sec 4).
+The repair of the stored phase's 2pi wraps and `PrimitivePhase` together (GkTk-remedial prompt 09,
+Sec 4).
 
 `GkSourcePolicyData` builds one phase object from the stored samples of ~1300 *independent*
 `GkWKBIntegration` objects, one per source redshift. Prompt 06 removed the cross-sample rebase that
@@ -12,22 +13,23 @@ smooth (`RECONCILIATION.md` Sec 2 item 6). Prompt 06's log measures 90 such step
 and names the concrete case reproduced below: `k = 1e7`, `x_r = 1e3`, 22 objects, 2 steps, between
 `z_s = 316700 -> 324331` and `401839 -> 411522`.
 
-`GkSource.assemble_GkSource_values` (:166-233) repairs exactly those steps. This module checks that
-the repair is what `phi` needs:
+The repair of those steps is the consumer's unwrap, `GkSourcePolicyData._phi_samples`: each `phi`
+sample is moved by the whole number of 2pi that brings it nearest its predecessor. This module
+checks that the repair is what `phi` needs:
 
-1. `phi` built from the **rectified** cycle counts has no 2pi jumps; built from the raw counts it
-   has one at every stop-point transition and nowhere else.
+1. `phi` built from the producer's cycle counts has a jump of exactly one cycle at every stop-point
+   transition and nowhere else; after the unwrap it has none.
 2. The resulting `PrimitivePhase` reproduces the exact radiation phase between the samples.
 3. On pure-WKB objects -- source redshifts below `sqrt(z_e3 z_e4)`, which carry their own analytic
-   initial data rather than a numeric hand-over -- the rectifier makes no correction at all, so it
-   is inert exactly where it has nothing to repair.
+   initial data rather than a numeric hand-over -- there is nothing to repair, and the unwrap
+   moves no sample.
 
-The rectifier is **copied** here, not imported: `assemble_GkSource_values` is a Ray remote over
-datastore objects (`GkSourceValue`, `redshift_array`, ...) and cannot be called offline. The copy
-below is the phase-bookkeeping half of `ComputeTargets/GkSource.py:166-233`, transcribed, and is
-the same device the review's own `docs/gk-wkb-review-fable-2026-09-09/t6_sweep.py` used. Anything
-that changes the rectifier must change this copy too -- which is the point: D5 makes its logic a
-stop condition, and this module is what would notice.
+Until handover prompt 23 the repair was also made on the stored cycle counts, by
+`GkSource.assemble_GkSource_values`' "rectifier", and this module tested a transcribed copy of it.
+The rectifier was removed after that prompt
+(`[23-gksources-rectifier-rewrites-the-cycle-count-of-re-matched-values]`), with the copy; the
+unwrap is called here as production calls it, on stand-in values whose stored residual is the
+`phi` sample (`z_init` null, so `_phi_samples` adds no span term).
 
 Offline: exact radiation, prompt 06's sweep geometry, production's matching formula
 (`GkWKBIntegration._match`, called through `store_algebra` below) and a real `CumulativeTable`. No
@@ -40,7 +42,10 @@ from math import ceil, cos, exp, fabs, sin, sqrt, pi
 
 import numpy as np
 
+from types import SimpleNamespace
+
 from ComputeTargets.BackgroundModel import TablePrimitive
+from ComputeTargets.GkSourcePolicyData import _phi_samples
 from ComputeTargets.cumulative_table import CumulativeTable
 from ComputeTargets.primitive_phase import PrimitivePhase, build_phi_samples
 from LiouvilleGreen.WKBtools import WKB_mod_2pi, apply_phase_offset
@@ -56,7 +61,7 @@ RESPONSE_SPARSENESS = 12
 CASE_K = 1.0e7
 CASE_X_R = 1.0e3
 
-# prompt 09 Sec 4 test 1: after rectification, neighbouring phi differ by less than this
+# prompt 09 Sec 4 test 1: after the unwrap, neighbouring phi differ by less than this
 PHI_JUMP_TOL = 0.1
 # prompt 09 Sec 4 test 2: raw_theta against the exact radiation phase
 RAW_THETA_TOL = 1.0e-8
@@ -115,66 +120,6 @@ def store_algebra(omega_sq, d_ln_omega, eps, z, G, Gprime):
     return _GK_WKB_MODULE._match(
         _EpsilonModel(eps), z, sqrt(omega_sq), d_ln_omega, G, Gprime
     )
-
-
-# ------------------------------------------------------------------------------------------------
-# a faithful copy of the GkSource rectifier
-# ------------------------------------------------------------------------------------------------
-
-
-def rectify(div_2pi, mod_2pi):
-    """
-    The phase-bookkeeping half of `ComputeTargets/GkSource.py:166-233`, transcribed verbatim in
-    behaviour. The samples must be supplied **from low z to high z**, which is the order
-    `assemble_GkSource_values` iterates in (`for z_source in reversed(list(z_sample))`).
-
-    Returns `(rectified_div_2pi, corrections)` where `corrections` is the number of samples at
-    which the non-monotonicity branch fired, i.e. the number of repairs the rectifier actually
-    made.
-    """
-    current_2pi_block_subtraction = None
-    current_2pi_block = None
-    last_theta_mod_2pi = None
-    last_theta_div_2pi = None
-
-    rectified = []
-    corrections = 0
-
-    for theta_div_2pi, theta_mod_2pi in zip(div_2pi, mod_2pi):
-        if last_theta_mod_2pi is None:
-            current_2pi_block_subtraction = theta_div_2pi
-            current_2pi_block = 0
-            rectified_theta_div_2pi = 0
-        else:
-            last_theta = TWO_PI * last_theta_div_2pi + last_theta_mod_2pi
-            theta = TWO_PI * theta_div_2pi + theta_mod_2pi
-            if theta > last_theta:
-                corrections += 1
-                delta_theta_mod_2pi = theta_mod_2pi - last_theta_mod_2pi
-
-                delta_theta_mod_2pi_0 = fabs(delta_theta_mod_2pi)
-                delta_theta_mod_2pi_p1 = fabs(delta_theta_mod_2pi + TWO_PI)
-                delta_theta_mod_2pi_m1 = fabs(delta_theta_mod_2pi - TWO_PI)
-
-                jump_options = [
-                    (delta_theta_mod_2pi_0, 0),
-                    (delta_theta_mod_2pi_p1, +1),
-                    (delta_theta_mod_2pi_m1, -1),
-                ]
-                best_jump = min(jump_options, key=lambda x: x[0])[1]
-
-                rectified_theta_div_2pi = current_2pi_block + best_jump
-                current_2pi_block_subtraction = theta_div_2pi - rectified_theta_div_2pi
-            else:
-                rectified_theta_div_2pi = theta_div_2pi - current_2pi_block_subtraction
-
-            current_2pi_block = rectified_theta_div_2pi
-
-        last_theta_mod_2pi = theta_mod_2pi
-        last_theta_div_2pi = theta_div_2pi
-        rectified.append(rectified_theta_div_2pi)
-
-    return rectified, corrections
 
 
 # ------------------------------------------------------------------------------------------------
@@ -263,7 +208,6 @@ class Sweep:
                     "delta": float(delta),
                     "div": int(div2[0]),
                     "mod": float(mod2[0]),
-                    "raw_div": int(div2[0]),
                     "exact": k * _theta(s_s, self.s_r),
                 }
             )
@@ -275,7 +219,7 @@ class Sweep:
         the analytic Green's function at `z_init = z_source` itself, where the unit-jump condition
         gives `G = 0` and `G' > 0`; the matching formula then returns `delta = atan2(0, positive) = 0`
         exactly, the same for every object, so the stored phase is the physical one and there is
-        nothing for the rectifier to repair.
+        nothing to repair.
         """
         k = self.k
         out = []
@@ -304,21 +248,39 @@ class Sweep:
 
     # -- the consumer ------------------------------------------------------------------------
 
-    def phi(self, records, divs):
-        """`phi` at the source samples, from the supplied cycle counts (raw or rectified)."""
+    def phi(self, records):
+        """`phi` at the source samples, from the producer's cycle counts."""
         z = [r["z_s"] for r in records]
-        theta = [d * TWO_PI + r["mod"] for d, r in zip(divs, records)]
+        theta = [r["div"] * TWO_PI + r["mod"] for r in records]
         return build_phi_samples(
             self.k, self.leading, self.z_response, z, theta, sign=-1
         )
 
-    def phase(self, records, divs) -> PrimitivePhase:
+    def unwrapped(self, records):
+        """`phi` from the producer's counts, unwrapped by the consumer's own
+        `GkSourcePolicyData._phi_samples`: each sample a stand-in value whose stored residual is
+        that `phi` and whose `z_init` is null, so that the residual is the sample unchanged.
+        """
+        values = [
+            SimpleNamespace(
+                z_source=SimpleNamespace(z=r["z_s"], store_id=i),
+                WKB=SimpleNamespace(theta_residual=float(p), z_init=None),
+            )
+            for i, (r, p) in enumerate(zip(records, self.phi(records)))
+        ]
+        source = SimpleNamespace(z_response=SimpleNamespace(z=self.z_response))
+        return np.array(
+            _phi_samples(source, values, self.k, self.leading, "sweep"), dtype=float
+        )
+
+    def phase(self, records) -> PrimitivePhase:
+        """The consumer's phase over the samples: from the unwrapped `phi`."""
         return PrimitivePhase(
             self.k,
             self.leading,
             self.z_response,
             [r["z_s"] for r in records],
-            self.phi(records, divs),
+            self.unwrapped(records),
             sign=-1,
             model_functions=_Functions,
             label="sweep",
@@ -326,24 +288,29 @@ class Sweep:
 
 
 # ------------------------------------------------------------------------------------------------
-# 1. phi has no 2pi jumps after rectification, and has them before it
+# 1. phi has no 2pi jumps after the unwrap, and has them before it
 # ------------------------------------------------------------------------------------------------
 
 
-class TestRectifierMakesPhiSmooth(unittest.TestCase):
+def _unwrap_steps(phi_raw, phi_unwrapped):
+    """The neighbouring pairs between which the unwrap's whole-cycle shift changes."""
+    shifts = np.rint((phi_raw - phi_unwrapped) / TWO_PI).astype(int)
+    return [i for i in range(len(shifts) - 1) if shifts[i + 1] != shifts[i]]
+
+
+class TestTheUnwrapMakesPhiSmooth(unittest.TestCase):
     """Prompt 09 Sec 4 (`test_gk_source_primitive_phase`) test 1. This documents D5."""
 
     def test_the_named_case_from_prompt_06(self):
         sweep = Sweep(CASE_K, CASE_X_R)
         recs = sweep.numeric_initialised()
-        raw_div = [r["div"] for r in recs]
-        rect_div, corrections = rectify(raw_div, [r["mod"] for r in recs])
 
-        phi_raw = sweep.phi(recs, raw_div)
-        phi_rect = sweep.phi(recs, rect_div)
+        phi_raw = sweep.phi(recs)
+        phi_unwrapped = sweep.unwrapped(recs)
+        steps = _unwrap_steps(phi_raw, phi_unwrapped)
 
         d_raw = np.diff(phi_raw)
-        d_rect = np.diff(phi_rect)
+        d_rect = np.diff(phi_unwrapped)
 
         transitions = [
             i for i in range(len(recs) - 1) if recs[i + 1]["n"] != recs[i]["n"]
@@ -357,7 +324,7 @@ class TestRectifierMakesPhiSmooth(unittest.TestCase):
             f"[{sweep.s_lim - 1.0:.6g}, {sweep.s_e3 - 1.0:.6g}]"
         )
         print(
-            f"  before rectification: {len(jumps)} jumps in phi, at z_s "
+            f"  before the unwrap: {len(jumps)} jumps in phi, at z_s "
             + ", ".join(
                 f"({recs[i]['z_s']:.6g} -> {recs[i + 1]['z_s']:.6g}: "
                 f"{d_raw[i] / TWO_PI:+.4f} cycles)"
@@ -372,19 +339,19 @@ class TestRectifierMakesPhiSmooth(unittest.TestCase):
             )
         )
         print(
-            f"  after rectification ({corrections} corrections applied): "
+            f"  after the unwrap ({len(steps)} whole-cycle steps removed): "
             f"max |d phi| = {np.max(np.abs(d_rect)) if len(d_rect) else 0.0:.3g} rad, "
-            f"phi = {phi_rect[0]:.6g} rad = {phi_rect[0] / TWO_PI:.6g} cycles"
+            f"phi = {phi_unwrapped[0]:.6g} rad = {phi_unwrapped[0] / TWO_PI:.6g} cycles"
         )
 
-        # the jumps before rectification are exactly the stop-point transitions ...
+        # the jumps before the unwrap are exactly the stop-point transitions ...
         self.assertEqual(jumps, transitions)
         self.assertGreater(len(jumps), 0)
-        # ... each of exactly one cycle, in the direction the rectifier is built to catch
+        # ... each of exactly one cycle, upwards
         for i in jumps:
             self.assertAlmostEqual(d_raw[i] / TWO_PI, 1.0, places=9)
-        # ... and the rectifier repairs every one of them
-        self.assertEqual(corrections, len(transitions))
+        # ... and the unwrap removes every one of them, and moves nothing else
+        self.assertEqual(steps, transitions)
         self.assertLessEqual(float(np.max(np.abs(d_rect))), PHI_JUMP_TOL)
 
         # Prompt 06's log for this case: 22 objects, 2 steps, between z_s = 316700 -> 324331 and
@@ -402,17 +369,18 @@ class TestRectifierMakesPhiSmooth(unittest.TestCase):
 
     def test_across_the_sweep(self):
         """The same statement over prompt 06's 15 x 3 grid of wavenumbers and response points."""
-        totals = {"objects": 0, "jumps": 0, "transitions": 0, "corrections": 0}
+        totals = {"objects": 0, "jumps": 0, "transitions": 0, "steps": 0}
         worst_rect = 0.0
         for k in np.geomspace(1.0e6, 1.0e8, 15):
             for x_r in (1.0e2, 1.0e3, 1.0e4):
                 sweep = Sweep(float(k), x_r)
                 recs = sweep.numeric_initialised()
-                raw_div = [r["div"] for r in recs]
-                rect_div, corrections = rectify(raw_div, [r["mod"] for r in recs])
 
-                d_raw = np.diff(sweep.phi(recs, raw_div))
-                d_rect = np.diff(sweep.phi(recs, rect_div))
+                phi_raw = sweep.phi(recs)
+                phi_unwrapped = sweep.unwrapped(recs)
+                steps = _unwrap_steps(phi_raw, phi_unwrapped)
+                d_raw = np.diff(phi_raw)
+                d_rect = np.diff(phi_unwrapped)
 
                 transitions = [
                     i for i in range(len(recs) - 1) if recs[i + 1]["n"] != recs[i]["n"]
@@ -420,22 +388,23 @@ class TestRectifierMakesPhiSmooth(unittest.TestCase):
                 jumps = [i for i in range(len(d_raw)) if fabs(d_raw[i]) > PHI_JUMP_TOL]
 
                 self.assertEqual(jumps, transitions, msg=f"k={k:.4g}, x_r={x_r:g}")
+                self.assertEqual(steps, transitions, msg=f"k={k:.4g}, x_r={x_r:g}")
                 totals["objects"] += len(recs)
                 totals["jumps"] += len(jumps)
                 totals["transitions"] += len(transitions)
-                totals["corrections"] += corrections
+                totals["steps"] += len(steps)
                 if len(d_rect):
                     worst_rect = max(worst_rect, float(np.max(np.abs(d_rect))))
 
         print(
             f"[prompt 09 test 1] sweep: {totals['objects']} objects, {totals['jumps']} phi "
-            f"jumps before rectification = {totals['transitions']} stop-point transitions, "
-            f"{totals['corrections']} rectifier corrections; after rectification "
+            f"jumps before the unwrap = {totals['transitions']} stop-point transitions, "
+            f"{totals['steps']} whole-cycle steps removed by it; after the unwrap "
             f"max |d phi| = {worst_rect:.3g} rad"
         )
         self.assertGreater(totals["jumps"], 0)
         self.assertEqual(totals["jumps"], totals["transitions"])
-        self.assertEqual(totals["corrections"], totals["transitions"])
+        self.assertEqual(totals["steps"], totals["transitions"])
         self.assertLessEqual(worst_rect, PHI_JUMP_TOL)
 
 
@@ -444,14 +413,13 @@ class TestRectifierMakesPhiSmooth(unittest.TestCase):
 # ------------------------------------------------------------------------------------------------
 
 
-class TestPhaseFromRectifiedSamples(unittest.TestCase):
+class TestPhaseFromUnwrappedSamples(unittest.TestCase):
     """Prompt 09 Sec 4 (`test_gk_source_primitive_phase`) test 2."""
 
     def test_raw_theta_against_the_exact_radiation_phase(self):
         sweep = Sweep(CASE_K, CASE_X_R)
         recs = sweep.numeric_initialised()
-        rect_div, _ = rectify([r["div"] for r in recs], [r["mod"] for r in recs])
-        phase = sweep.phase(recs, rect_div)
+        phase = sweep.phase(recs)
 
         # 10 points per interval over the band
         u = np.log1p(np.array([r["z_s"] for r in recs]))
@@ -459,9 +427,8 @@ class TestPhaseFromRectifiedSamples(unittest.TestCase):
             [np.linspace(u[i], u[i + 1], 12)[1:-1] for i in range(len(u) - 1)]
         )
 
-        # the stored phase differs from the exact one by a whole number of cycles, fixed by the
-        # rectifier's rebasing of the first sample into the fundamental block; sin(theta) is
-        # unchanged by it, and so is every consumer
+        # the phase differs from the exact one by a whole number of cycles, fixed by the first
+        # sample's offset delta; sin(theta) is unchanged by it, and so is every consumer
         offsets = []
         for uu in fine:
             z = float(np.expm1(uu))
@@ -487,8 +454,7 @@ class TestPhaseFromRectifiedSamples(unittest.TestCase):
         `GkWKBSplineWrapper` feeds to `sin()`."""
         sweep = Sweep(CASE_K, CASE_X_R)
         recs = sweep.numeric_initialised()
-        rect_div, _ = rectify([r["div"] for r in recs], [r["mod"] for r in recs])
-        phase = sweep.phase(recs, rect_div)
+        phase = sweep.phase(recs)
 
         worst = max(
             fabs(phase.theta_mod_2pi(r["z_s"]) - r["mod"])
@@ -505,41 +471,41 @@ class TestPhaseFromRectifiedSamples(unittest.TestCase):
 
 
 # ------------------------------------------------------------------------------------------------
-# 3. the rectifier is inert on pure-WKB objects
+# 3. there is nothing to repair on pure-WKB objects
 # ------------------------------------------------------------------------------------------------
 
 
-class TestRectifierIsInertOnPureWKB(unittest.TestCase):
+class TestNothingToRepairOnPureWKB(unittest.TestCase):
     """Prompt 09 Sec 4 (`test_gk_source_primitive_phase`) test 3."""
 
-    def test_no_corrections_and_the_cycle_counts_are_untouched(self):
+    def test_the_unwrap_moves_no_sample(self):
         for k, x_r in ((CASE_K, CASE_X_R), (1.0e6, 1.0e2), (1.0e8, 1.0e4)):
             with self.subTest(k=k, x_r=x_r):
                 sweep = Sweep(k, x_r)
                 recs = sweep.pure_WKB()
-                raw_div = [r["div"] for r in recs]
-                rect_div, corrections = rectify(raw_div, [r["mod"] for r in recs])
 
-                phi = sweep.phi(recs, rect_div)
+                phi = sweep.phi(recs)
+                phi_unwrapped = sweep.unwrapped(recs)
                 print(
                     f"\n[prompt 09 test 3] k = {k:.3g}/Mpc, x_r = {x_r:.0e}: "
                     f"{len(recs)} pure-WKB objects (z_s from {recs[0]['z_s']:.6g} to "
-                    f"{recs[-1]['z_s']:.6g}, all delta = 0), {corrections} rectifier "
-                    f"corrections, max |phi| = {np.max(np.abs(phi)):.3g} rad"
+                    f"{recs[-1]['z_s']:.6g}, all delta = 0), max |phi| = "
+                    f"{np.max(np.abs(phi)):.3g} rad"
                 )
-                self.assertEqual(corrections, 0)
-                # the rectifier's only action is the rebase of the first sample, which is the
-                # identity here because theta vanishes at the response point
-                self.assertEqual(raw_div[0], 0)
-                self.assertEqual(list(rect_div), list(raw_div))
+                # theta vanishes at the response point
+                self.assertEqual(recs[0]["div"], 0)
+                # the unwrap moves no sample
+                self.assertEqual(
+                    [float.hex(float(x)) for x in phi_unwrapped],
+                    [float.hex(float(x)) for x in phi],
+                )
                 # and phi is the residual, which is identically zero in radiation
                 self.assertLessEqual(float(np.max(np.abs(phi))), 1.0e-6)
 
     def test_the_phase_is_the_exact_one(self):
         sweep = Sweep(CASE_K, CASE_X_R)
         recs = sweep.pure_WKB()
-        rect_div, _ = rectify([r["div"] for r in recs], [r["mod"] for r in recs])
-        phase = sweep.phase(recs, rect_div)
+        phase = sweep.phase(recs)
 
         u = np.log1p(np.array([r["z_s"] for r in recs]))
         fine = np.concatenate(

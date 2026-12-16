@@ -159,7 +159,8 @@ def apply_phase_offset(
     ``shift_theta_sample`` below, whose subtraction of the first sample's shift from every
     sample's ``div`` was constant within an object but differed between objects, which is what
     manufactured the +-1-cycle offsets between neighbouring objects that ``GkSource``'s
-    rectifier then had to repair (review §8.1, §8.3).
+    rectifier then had to repair (review §8.1, §8.3). That rectifier was removed after handover
+    prompt 23; the consumer unwraps the phase itself.
 
     :param div_2pi_sample: the cycle counts, one per sample
     :param mod_2pi_sample: the remainders, one per sample, each in ``(-2pi, 0]``

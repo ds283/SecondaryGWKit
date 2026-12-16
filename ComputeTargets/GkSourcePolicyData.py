@@ -200,12 +200,12 @@ def _build_phase(source: GkSource, WKB_data, label: str) -> PrimitivePhase:
     stop point moves to the next extremum: ``RECONCILIATION.md`` Sec 2 item 6, campaign decision
     D5) appear in ``r`` as jumps of whole cycles. They are removed here by unwrapping ``phi``: each
     sample is moved by the whole number of 2pi that brings it nearest its predecessor, in
-    ascending ``z_s``, the order ``GkSource.assemble_GkSource_values``' rectifier walks. The
-    rectifier repairs the same wraps on the stored cycle counts, and its shifts are recorded in
-    every value as ``raw_theta_div_2pi - theta_div_2pi``. **The two repairs must agree**, sample for
-    sample, relative to the first sample. Where they do not, one ``!! WARNING`` line names ``k``,
-    ``z_R`` and the samples, and ``phi`` is built from its own unwrap: a build is never stopped by
-    it (prompt 06 §0.2).
+    ascending ``z_s``. This unwrap is the only repair of the wraps. The stored cycle count
+    ``theta_div_2pi`` is the producer's own and is not read here: until handover prompt 23
+    ``GkSource.assemble_GkSource_values`` also re-blocked the counts (its "rectifier"), and the
+    unwrap was checked against its shifts on neighbours on piece 0, but on a re-matched piece the
+    counts are not comparable between sources, and the rectifier was removed after that prompt
+    ([23-gksources-rectifier-rewrites-the-cycle-count-of-re-matched-values]).
 
     A value with no stored residual -- a store written before prompt 06 -- is refused, with no
     fallback to the old construction. Such a store is read at the commit that wrote it.
@@ -242,8 +242,8 @@ def _build_phase(source: GkSource, WKB_data, label: str) -> PrimitivePhase:
 def _phi_samples(source: GkSource, WKB_data, k_float: float, leading, label: str):
     """
     ``phi`` at each value of ``WKB_data`` (ascending in ``z_s``), from the stored residual and
-    unwrapped by whole multiples of 2pi, with the agreement check against the rectifier's shifts
-    (``_build_phase``'s docstring). Returns the list of samples.
+    unwrapped by whole multiples of 2pi (``_build_phase``'s docstring). Returns the list of
+    samples.
     """
     raw = []
     for v in WKB_data:
@@ -263,45 +263,11 @@ def _phi_samples(source: GkSource, WKB_data, k_float: float, leading, label: str
         raw.append(float(r) + span)
 
     phi = []
-    disagree = []
-    compared = 0
-    last_cycles, last_shift, last_piece = 0, 0, None
-    for i, (v, value) in enumerate(zip(WKB_data, raw)):
+    for i, value in enumerate(raw):
         # the whole cycles removed from this sample, counted from the first: the multiple of
         # 2pi that brings it nearest the previous unwrapped sample
         cycles = 0 if i == 0 else int(floor((value - phi[-1]) / TWO_PI + 0.5))
         phi.append(value - cycles * TWO_PI)
-
-        # the rectifier's shift at this sample (raw_theta_div_2pi - theta_div_2pi). Between two
-        # neighbours it must move by the same number of cycles as the unwrap -- where both
-        # values lie on piece 0 of their objects (handover prompt 23). There theta is anchored at
-        # the object's own z_init, as before, and a 2pi wrap of delta_0 moves theta and phi
-        # together. On a later piece theta is anchored at the declared point z(u), and phi's
-        # c_j = k tau.delta(z_init, z(u)) is reduced exactly modulo 2pi, so from one source to
-        # the next phi moves by whole cycles that theta's count does not, and the rectifier's
-        # heuristic, which expects theta to fall with z_source, has nothing to repair: the
-        # comparison means nothing there, and is not made. The unwrap alone builds phi_G
-        shift = int(v.WKB.raw_theta_div_2pi) - int(v.WKB.theta_div_2pi)
-        piece = v.WKB.piece_index
-        if i > 0 and piece == 0 and last_piece == 0:
-            compared += 1
-            if shift - last_shift != cycles - last_cycles:
-                disagree.append(
-                    (v.z_source.z, cycles - last_cycles, shift - last_shift)
-                )
-        last_cycles, last_shift, last_piece = cycles, shift, piece
-
-    if len(disagree) > 0:
-        shown = ", ".join(
-            f"z_s={z:.8g} (unwrap {u:+d}, rectifier {b:+d})" for z, u, b in disagree[:8]
-        )
-        print(
-            f"!! WARNING (GkSourcePolicyData, {label}): the 2pi unwrap of phi_G disagrees with "
-            f"the rectifier's block shifts at {len(disagree)} of {compared} neighbouring pairs "
-            f"on piece 0, of {len(WKB_data)} samples, for "
-            f"k={k_float:.8g}/Mpc, z_response={source.z_response.z:.8g}: {shown}; "
-            f"phi_G is built from its own unwrap"
-        )
 
     return phi
 

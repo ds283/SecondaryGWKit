@@ -12,7 +12,9 @@ sample's phase exactly (``primitive_phase.exact_leading_phase``), reduce it exac
 (``reduce_exactly_mod_2pi``) and store its small part, ``theta_residual``, from small terms; the
 consumers build ``phi`` from that: ``TkSourceFunctions`` takes ``phi_T = r``;
 ``GkSourcePolicyData._build_phase`` forms ``phi_G = r + k tau.delta(z_s, z_init)``, unwrapped by
-whole cycles and checked against the rectifier's shifts.
+whole cycles (until handover prompt 23 it was also checked against the shifts of
+``GkSource``'s cycle-count "rectifier", removed after that prompt:
+``[23-gksources-rectifier-rewrites-the-cycle-count-of-re-matched-values]``).
 
 **Handover prompts 22 and 23** moved both producers onto the exact phase (``T`` in 22, ``G`` in
 23): the residual table ``rho``, ``WKB_phase_function`` and ``ComputeTargets/phase_residual.py``
@@ -28,9 +30,8 @@ So this module now runs on that production construction instead of on the retire
   is, only on its being a double of that size, so no solve is run.
 - **Stored values** for the consumer tests are ``GkWKBValue`` objects whose phase, residual and
   ``z_init`` come from that construction, assembled into a ``GkSource`` by
-  ``assemble_GkSource_values``' own body (its rectifier included); single-piece objects, so every
-  value has ``piece_index = 0`` (``_phi_samples`` checks the unwrap against the rectifier only
-  between neighbours both on piece 0).
+  ``assemble_GkSource_values``' own body; single-piece objects, so every value has
+  ``piece_index = 0``.
 - **The background** is the production LambdaCDM model with its ``tau`` table on the production
   source grid, as ``compute_background`` builds it.
 
@@ -44,8 +45,8 @@ So this module now runs on that production construction instead of on the retire
 3. ``phi_G``, as ``_build_phase`` forms it, is noise-free at ``k = 3e8`` and ``|theta| >= 1e11``
    (04's ``window_rms``); the old construction's numbers are printed, unscored;
 4. on a ``GkSource`` assembled by ``assemble_GkSource_values`` from values whose ``deltaTheta``
-   wraps (twice), the unwrap of ``phi_G`` and the rectifier agree at every sample, and ``phi_G`` is
-   continuous across the wraps; a disagreement warns and the build goes on;
+   wraps (twice), the unwrap of ``phi_G`` removes exactly the wraps of ``deltaTheta``, and ``phi_G``
+   is continuous across them, where the samples before the unwrap are not;
 5. ``_build_phase``'s ``raw_theta`` reproduces the exact phase at the samples, and both consumers
    refuse a value without the residual;
 6. nothing else moves: (a) ``PrimitivePhase`` is bit-identical to its own formulas, and its
@@ -58,7 +59,10 @@ So this module now runs on that production construction instead of on the retire
 Removed by handover prompt 22: the ``Tk`` subtests, ``phi_T`` in test 3 and the ``T`` consumer in
 test 5 (``T``'s ``phi`` is checked by its own producer's tests, ``test_tk_wkb_phase``,
 ``TestPhiIsExact``). Removed by handover prompt 23: test 6(b)'s check that the producer's
-``rho.delta`` was the residual table's own, bit for bit -- the table is gone.
+``rho.delta`` was the residual table's own, bit for bit -- the table is gone. Removed with the
+rectifier, after handover prompt 23: test 4's agreement of the unwrap with the rectifier's shifts,
+and its control that a disagreement warned (the warning went with it); test 4 now checks the unwrap
+against the wraps of ``deltaTheta`` themselves.
 
 No Ray, no datastore.
 """
@@ -143,7 +147,7 @@ NOISE_SOURCES = 160
 
 # test 4: a GkSource whose deltaTheta wraps; k and the band of k tau(z_s) it is drawn from. At
 # k = 3e8 and z_R = 0.1, |theta| ~ 4e12 rad, so test 3's bound (|theta| >= 1e11) applies; the
-# band keeps k Delta tau between neighbouring sources below pi, as the rectifier needs
+# band keeps k Delta tau between neighbouring sources below pi, as the unwrap needs
 WRAP_K = 3.0e8
 WRAP_KTAU = (25.0, 80.0)
 WRAP_DELTA_START = 3.0
@@ -620,11 +624,8 @@ def _build_G(src):
 
 
 def _theta_magnitude(value) -> float:
-    """``|theta|`` of a stored sample, from its own cycle count (for a ``GkSource`` value, the
-    producer's, ``raw_theta_div_2pi``, not the rectified one, whose first block is zero).
-    """
-    div = getattr(value, "raw_theta_div_2pi", value.theta_div_2pi)
-    return fabs(div * TWO_PI + value.theta_mod_2pi)
+    """``|theta|`` of a stored sample, from its own cycle count (the producer's)."""
+    return fabs(value.theta_div_2pi * TWO_PI + value.theta_mod_2pi)
 
 
 # ------------------------------------------------------------------------------------------------
@@ -681,7 +682,7 @@ class TestPhiIsNoiseFree(unittest.TestCase):
 
 
 # ------------------------------------------------------------------------------------------------
-# 4. the two repairs agree
+# 4. the unwrap removes the wraps of deltaTheta
 # ------------------------------------------------------------------------------------------------
 
 
@@ -692,8 +693,7 @@ class _WrapSource:
     span term ``k tau.delta(z_s, z_init)`` of ``phi_G`` is present and ~3 rad, with a
     ``deltaTheta`` that falls by 0.35 rad from one source to the next, from 3 rad, reduced into
     ``(-pi, pi]`` as ``_match``'s ``atan2`` returns it: it wraps through ``-pi`` to ``+pi`` twice.
-    Assembled by ``assemble_GkSource_values``, so the rectifier repairs the wraps on the cycle
-    counts.
+    Assembled by ``assemble_GkSource_values``.
     """
 
     built = None
@@ -730,69 +730,57 @@ class _WrapSource:
         return cls.built
 
 
-class TestTheTwoRepairsAgree(unittest.TestCase):
-    def test_unwrap_matches_the_rectifier_and_phi_is_continuous(self):
+class TestTheUnwrapRemovesTheWraps(unittest.TestCase):
+    def test_the_unwrap_removes_the_wraps_and_phi_is_continuous(self):
         src = _WrapSource.get()
         phase, printed = _build_G(src)
         self.assertNotIn("!! WARNING", printed)
 
         tau = src.source.model_proxy.get().functions.tau
         phi = list(phase.phi_samples)
-        first_shift = None
+        raw_samples = []
+        first_wrap = None
         cycles_seen = []
         for v, phi_i in zip(src.values, phi):
             raw = v.WKB.theta_residual + src.k * tau.delta(v.z_source.z, v.WKB.z_init)
+            raw_samples.append(raw)
             cycles = (raw - phi_i) / TWO_PI
             m = int(round(cycles))
             self.assertLess(abs(cycles - m), 1.0e-9)
-            shift = v.WKB.raw_theta_div_2pi - v.WKB.theta_div_2pi
-            if first_shift is None:
-                first_shift = shift
-            # the unwrap's whole cycles equal the rectifier's block shift, at every sample
-            self.assertEqual(m, shift - first_shift, msg=f"z_s={v.z_source.z:.8g}")
+            # the whole cycles deltaTheta lost to its reduction into (-pi, pi]: the stored
+            # offset minus the unreduced target, counted from the first sample
+            target = _WrapSource.targets[v.z_source.z]
+            wrap = int(round((atan2(sin(target), cos(target)) - target) / TWO_PI))
+            if first_wrap is None:
+                first_wrap = wrap
+            # the unwrap's whole cycles are exactly the wraps of deltaTheta, at every sample
+            self.assertEqual(m, wrap - first_wrap, msg=f"z_s={v.z_source.z:.8g}")
             cycles_seen.append(m)
         wraps = int(np.sum(np.diff(cycles_seen) != 0))
         self.assertGreaterEqual(wraps, 2)
 
-        # phi_G is continuous across them: 04's window RMS, within test 3's bound
+        # phi_G is continuous across them: 04's window RMS, within test 3's bound; the samples
+        # before the unwrap are not (the bound can fail)
         u = list(np.log1p(phase.z_samples))
         theta = [_theta_magnitude(v.WKB) for v in src.values]
-        rms, starts = window_rms(u, phi)
-        worst = max(
-            r / float(np.spacing(theta[i + PHI_WINDOW // 2]))
-            for r, i in zip(rms, starts)
-        )
+
+        def worst_of(y):
+            rms, starts = window_rms(u, y)
+            return max(
+                r / float(np.spacing(theta[i + PHI_WINDOW // 2]))
+                for r, i in zip(rms, starts)
+            )
+
+        worst = worst_of(phi)
+        worst_raw = worst_of(raw_samples)
         print(
             f"\n[06 test 4] {len(src.values)} sources at k = {src.k:.0e}, z_R = "
-            f"{src.z_response.z:g}: {wraps} wraps of deltaTheta, the unwrap equal to the "
-            f"rectifier's shifts at every sample ({sorted(set(cycles_seen))}); window RMS of "
-            f"phi_G / ulp(theta) at most {worst:.3e} (bound {NOISE_BOUND_ULP:g})"
+            f"{src.z_response.z:g}: {wraps} wraps of deltaTheta, the unwrap equal to them at "
+            f"every sample ({sorted(set(cycles_seen))}); window RMS of phi_G / ulp(theta) at "
+            f"most {worst:.3e} (bound {NOISE_BOUND_ULP:g}); before the unwrap {worst_raw:.3e}"
         )
         self.assertLessEqual(worst, NOISE_BOUND_ULP)
-
-    def test_a_disagreement_warns_and_the_build_goes_on(self):
-        """In a build, a disagreement prints one ``!! WARNING`` line naming ``k``, ``z_R`` and the
-        samples, and ``phi_G`` is built from its own unwrap (prompt 06 §0.2)."""
-        src = _WrapSource.get()
-        values = []
-        for v in src.values:
-            # a rectifier record with no shifts: the unwrap's cycles cannot agree with it
-            wkb = v.WKB._replace(raw_theta_div_2pi=v.WKB.theta_div_2pi)
-            clone = SimpleNamespace(z_source=v.z_source, WKB=wkb)
-            values.append(clone)
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            phase = _build_phase(src.source, values, "test 06 G disagree")
-        printed = [line for line in out.getvalue().splitlines() if "!! WARNING" in line]
-        self.assertEqual(len(printed), 1)
-        self.assertIn(f"k={src.k:.8g}/Mpc", printed[0])
-        self.assertIn(f"z_response={src.z_response.z:.8g}", printed[0])
-        self.assertIn("z_s=", printed[0])
-        reference, _ = _build_G(src)
-        self.assertEqual(
-            [float.hex(x) for x in phase.phi_samples],
-            [float.hex(x) for x in reference.phi_samples],
-        )
+        self.assertGreater(worst_raw, NOISE_BOUND_ULP)
 
 
 # ------------------------------------------------------------------------------------------------

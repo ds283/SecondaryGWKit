@@ -355,8 +355,9 @@ Record: [`G-ON-THE-EXACT-PHASE.md`](../../docs/handover/G-ON-THE-EXACT-PHASE.md)
 **Follow-ups to prompt 23, 2026-12-16:** the `wavenumber` format defect in both WKB objects' re-entry
 refusal is fixed (its `issues.md` item 4), and on the user's word the exact phase's key helpers are
 shared by both factories, closing `[23-gs-factory-…]`; $G$'s store round trip moved to
-`ComputeTargets/tests` beside $T$'s, closing `[23-an-objectfactories-test-…]`. §3 holds
-**twenty-six**.
+`ComputeTargets/tests` beside $T$'s, closing `[23-an-objectfactories-test-…]`. Unsplit is kept on the
+user's decision, with the reasoning at the code (`[23-q4s-rule-…]` inert), and `GkSource`'s rectifier is
+removed, closing `[23-gksources-rectifier-…]`. §3 holds **twenty-five**.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -820,24 +821,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   floor falls, unsplit's error beside a point (up to $1.2\times10^{-6}$ of the envelope) becomes the
   floor there. The index row moves to its Inert section.
 
-- **[23-gksources-rectifier-rewrites-the-cycle-count-of-re-matched-values]** *(opened 2026-12-16 by
-  prompt 23's review)* — `GkSource.assemble_GkSource_values` walks `theta_div_2pi` in ascending
-  $z_s$ and re-blocks it to remove wraps; prompt 23 kept it (log deviation 9). On a piece $\ge 1$,
-  $\Theta$ is anchored at $z(u)$ and $c_j$ is reduced modulo $2\pi$, so its cycle count is not
-  comparable with a neighbour's, and the rectifier rewrites it: at 162 of 165 sources at QCD $k$ index
-  22, 57 of 152 at 40, 145 of 147 at 49; 0 of 124 at LambdaCDM $k$ index 22. Every value it changes
-  is on piece 1; at QCD $k$ index 40 its 88 piece-0 values are untouched (re-checked before the
-  scratch was deleted, the first value's shift being 0 in all four cells). **Impact:** none on a
-  value: $G_{\rm WKB}$ depends on $\Theta$ modulo $2\pi$, `GkSourcePolicyData` reads $\varphi$ and
-  compares with the rectifier only on piece 0, and only `extract_GkSource_data.py` and
-  `extract_QuadSourceIntegral_data.py` write the count out, where it no longer equals the
-  producer's. **Next step:** the user's: confine the rectifier to piece 0, or remove it now that
-  $\varphi$ carries the phase. Records: the log's orchestrator review. The script that counted (an
-  orchestrator review script) went with the deleted `var/handover-23-scratch/`; every `GkSource`
-  value stores both counts, so the figure is `raw_theta_div_2pi - theta_div_2pi` counted over a
-  `GkSource`'s values with `piece_index` $\ge 1$. Assigned to this campaign. Indexed at
-  `docs/OPEN_ISSUES.md` §1.1.
-
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
   15, its `issues.md` item 2)* — The oracle `analytic_rad` reports itself unconverged on 605 of
   6080 seam-band rows at today's code (938 in A3 v2 as stored), on 307 of the 308 listed rows with
@@ -1069,6 +1052,33 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ## 4. Resolved issues
 
 Closed by follow-up commits to prompt 23, 2026-12-16:
+
+- **[23-gksources-rectifier-rewrites-the-cycle-count-of-re-matched-values]** *(opened 2026-12-16 by
+  prompt 23's review)* — `GkSource.assemble_GkSource_values` walks `theta_div_2pi` in ascending
+  $z_s$ and re-blocks it to remove wraps; prompt 23 kept it (log deviation 9). On a piece $\ge 1$,
+  $\Theta$ is anchored at $z(u)$ and $c_j$ is reduced modulo $2\pi$, so its cycle count is not
+  comparable with a neighbour's, and the rectifier rewrites it: at 162 of 165 sources at QCD $k$ index
+  22, 57 of 152 at 40, 145 of 147 at 49; 0 of 124 at LambdaCDM $k$ index 22. Every value it changes
+  is on piece 1; at QCD $k$ index 40 its 88 piece-0 values are untouched (re-checked before the
+  scratch was deleted, the first value's shift being 0 in all four cells). **Impact:** none on a
+  value: $G_{\rm WKB}$ depends on $\Theta$ modulo $2\pi$, `GkSourcePolicyData` reads $\varphi$ and
+  compares with the rectifier only on piece 0, and only `extract_GkSource_data.py` and
+  `extract_QuadSourceIntegral_data.py` write the count out, where it no longer equals the
+  producer's. **Next step:** the user's: confine the rectifier to piece 0, or remove it now that
+  $\varphi$ carries the phase. Records: the log's orchestrator review. The script that counted (an
+  orchestrator review script) went with the deleted `var/handover-23-scratch/`; every `GkSource`
+  value stores both counts, so the figure is `raw_theta_div_2pi - theta_div_2pi` counted over a
+  `GkSource`'s values with `piece_index` $\ge 1$. Assigned to this campaign. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-16, on the user's decision ("remove the rectifier"):** `assemble_GkSource_values`
+  stores the producer's count unchanged, the `raw_theta_div_2pi` column and field are gone, and
+  `GkSourcePolicyData._phi_samples` no longer cross-checks its unwrap against the rectifier. A comment
+  at the loop's head says why, citing this slug. 5,773 consumer readings (`WKB_Gk`, the amplitude, the
+  phase and its derivatives, the break points and φ samples, on six stand-in cases with 1–3 pieces,
+  seeded and pure WKB) are bit-identical before and after; the cross-check had been warning wrongly at
+  HEAD on seeded stand-in sources, even on piece 0 (1 of 12 and 10 of 10 pairs). The fingerprint is
+  unchanged: `GkSource`'s inventory spec names no value column. The stored `theta_div_2pi` changes
+  on every WKB value, and prompt 24's rehearsal pair carries it.
 
 - **[23-an-objectfactories-test-imports-a-stand-in-from-computetargets-tests]** *(opened 2026-12-16 by
   prompt 23; its `issues.md` item 9)* — `ObjectFactories/tests/test_gk_wkb_exact_phase_store.py`

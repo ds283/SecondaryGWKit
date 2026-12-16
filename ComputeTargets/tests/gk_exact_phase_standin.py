@@ -13,8 +13,8 @@ Stand-ins for the Green's function on the exact phase (`handover` prompt 23 §2.
   parent, or pure WKB from ``z_source``), ``compute()``'s body (``Gk_WKB_payload``) and the shipped
   ``store()`` through a fake Ray; ``prepare_G`` stops short of ``store()``.
 * ``g_functions``: the consumer, ``GkSourcePolicyData``'s functions, on stored objects read at one
-  response redshift: ``assemble_GkSource_values``' own body (its rectifier included), then
-  ``_create_functions``, as production builds them.
+  response redshift: ``assemble_GkSource_values``' own body, then ``_create_functions``, as
+  production builds them.
 """
 
 import contextlib

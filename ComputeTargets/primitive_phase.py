@@ -673,23 +673,29 @@ def build_phi_samples(
     the two consumers build ``phi`` from it: ``GkSourcePolicyData._build_phase`` as
     ``r + k tau.delta(z_s, z_init)``, ``TkSourceFunctions`` as ``r`` itself. This function is kept
     for the tests that pin the old construction (``test_primitive_phase``,
-    ``test_gk_source_primitive_phase``), and measured what it cost in ``test_stored_phase_residual``
-    (prompt 06 test 3) until handover prompt 23 retired the residual phase that test was built on.
+    ``test_gk_source_primitive_phase``), and in ``test_stored_phase_residual`` (prompt 06 test 3),
+    which scored what it cost until handover prompt 23 and now only prints it beside ``phi_G``.
     Do not reintroduce it into a consumer.
 
     What follows describes it as it was used until prompt 06.
 
-    ``theta_stored`` must be the *unwrapped* phase ``theta_div_2pi * 2pi + theta_mod_2pi`` built
-    from the **rectified** cycle counts (``GkSourceValue.WKB.theta_div_2pi``, not
-    ``raw_theta_div_2pi``): the rectifier repairs the 2pi wraps of the initial-data offset
-    ``delta`` that occur where the numeric stop point moves to the next extremum between
-    neighbouring source redshifts (``RECONCILIATION.md`` Sec 2 item 6; campaign decision D5), and
-    those wraps would otherwise appear in ``phi`` as jumps of a full cycle and be splined through.
+    ``theta_stored`` had to be the *unwrapped* phase ``theta_div_2pi * 2pi + theta_mod_2pi`` built
+    from the **rectified** cycle counts (``GkSourceValue.WKB.theta_div_2pi`` then, beside the
+    producer's ``raw_theta_div_2pi``): ``GkSource``'s rectifier repaired the 2pi wraps of the
+    initial-data offset ``delta`` that occur where the numeric stop point moves to the next
+    extremum between neighbouring source redshifts (``RECONCILIATION.md`` Sec 2 item 6; campaign
+    decision D5), and those wraps would otherwise appear in ``phi`` as jumps of a full cycle and be
+    splined through.
 
     ``phi`` is defined only up to the additive constant the rectifier's rebasing carries (it puts
     the first sample in the fundamental block), which is an exact multiple of 2pi and changes
     nothing: only ``phi``'s smoothness matters to the interpolation, and ``theta_mod_2pi`` is
     unchanged by a whole number of cycles.
+
+    The rectifier was removed after handover prompt 23
+    (``[23-gksources-rectifier-rewrites-the-cycle-count-of-re-matched-values]``): a
+    ``GkSourceValue``'s ``theta_div_2pi`` is now the producer's count, and ``raw_theta_div_2pi`` is
+    gone. The consumer unwraps ``phi`` itself (``GkSourcePolicyData._phi_samples``).
     """
     sign = int(sign)
     k = float(k)

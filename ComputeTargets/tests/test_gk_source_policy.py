@@ -164,17 +164,14 @@ class FakeGkSource:
         # prompts/levin-phase-floor prompt 06: _build_phase builds phi from the producer's stored
         # residual. This closed-form phase has no separate small terms, so the residual is formed
         # in double, theta - GK_PHASE_SIGN k tau.delta(z, z_response) (prompt 06 §2). The values
-        # are pure WKB (z_init null) and carry no wrap for the rectifier to repair
+        # are pure WKB (z_init null) and carry no wrap for the unwrap to repair
         tau = self.model_proxy.get().functions.tau
         for value in self.values:
             theta = rate * log(1.0 + value.z_source.z)
             value.WKB.theta_residual = theta - GK_PHASE_SIGN * FAKE_K * tau.delta(
                 value.z_source.z, self.z_response.z
             )
-            value.WKB.raw_theta_div_2pi = value.WKB.theta_div_2pi
             value.WKB.z_init = None
-            # single-piece objects (handover prompt 23): the unwrap is checked on piece 0
-            value.WKB.piece_index = 0
 
 
 class FakePolicy:
