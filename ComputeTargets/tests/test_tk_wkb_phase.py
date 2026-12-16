@@ -1176,5 +1176,27 @@ class TestSourceHygiene(unittest.TestCase):
         self.assertIn("_FRICTION_INDEX", source)
 
 
+# --------------------------------------------------------------------------------------------
+# the sample checks
+# --------------------------------------------------------------------------------------------
+
+
+class TestASampleNearReEntryIsAValueError(unittest.TestCase):
+    """A sample within three e-folds of re-entry is refused with ``ValueError`` naming k. The
+    message once formatted the ``wavenumber`` object itself, which has no ``__format__``, so the
+    refusal arrived as ``TypeError`` (prompt 23's ``g-exact-phase/issues.md`` item 4).
+    """
+
+    def test_the_refusal(self):
+        m = ts.const_w_model(2.0 / 9.0)
+        kx = ts.Exit(m)
+        z_init = m.z_of_x(X_INIT)
+        T0, Tp0 = _initial(m, 2.0 / 9.0, z_init)
+        z_bad = 2.0 * kx.z_exit_subh_e3 + 1.0
+        with self.assertRaises(ValueError) as cm:
+            ts.prepare_T(m, z_init, T0, Tp0, [z_bad])
+        self.assertIn(f"k={kx.k.k_inv_Mpc:.5g}/Mpc", str(cm.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

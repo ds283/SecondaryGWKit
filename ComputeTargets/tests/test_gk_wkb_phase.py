@@ -1087,5 +1087,25 @@ class TestRhoIsGone(unittest.TestCase):
         self.assertIn("exact_leading_phase", source)
 
 
+# --------------------------------------------------------------------------------------------
+# the sample checks
+# --------------------------------------------------------------------------------------------
+
+
+class TestASampleNearReEntryIsAValueError(unittest.TestCase):
+    """A sample within three e-folds of re-entry is refused with ``ValueError`` naming k. The
+    message once formatted the ``wavenumber`` object itself, which has no ``__format__``, so the
+    refusal arrived as ``TypeError`` (prompt 23's ``g-exact-phase/issues.md`` item 4).
+    """
+
+    def test_the_refusal(self):
+        m = gs.const_w_model(2.0 / 9.0)
+        kx = gs.Exit(m)
+        z_bad = 2.0 * kx.z_exit_subh_e3 + 1.0
+        with self.assertRaises(ValueError) as cm:
+            gs.prepare_G(m, m.z_of_x(X_PURE), [z_bad])
+        self.assertIn(f"k={kx.k.k_inv_Mpc:.5g}/Mpc", str(cm.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

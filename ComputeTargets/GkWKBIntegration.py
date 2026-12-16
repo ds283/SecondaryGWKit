@@ -441,7 +441,7 @@ class GkWKBIntegration(DatastoreObject):
 
                 if z_float > z_limit - DEFAULT_FLOAT_PRECISION:
                     raise ValueError(
-                        f"Specified response redshift z={z_float:.5g} is closer than 3-folds to horizon re-entry for wavenumber k={k_wavenumber:.5g}/Mpc"
+                        f"Specified response redshift z={z_float:.5g} is closer than 3-folds to horizon re-entry for wavenumber k={k_wavenumber.k_inv_Mpc:.5g}/Mpc"
                     )
 
                 # also, check that each response redshift is later than the specified source redshift
