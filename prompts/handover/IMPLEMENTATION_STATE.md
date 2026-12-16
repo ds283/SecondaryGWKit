@@ -811,6 +811,13 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   `docs/handover/g-exact-phase/out/q4_summary.txt`, [`g-exact-phase/issues.md`](../../docs/handover/g-exact-phase/issues.md), the log's orchestrator review. Assigned to
   this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
+  **Inert 2026-12-16, on the user's decision:** unsplit stays. Side samples would lower no
+  worst-case figure while the ripple of `[19-the-ripple-…]` stands, and each costs a $G$ object at a
+  source off the source grid. The reasoning and the per-cell figures are in a code comment at
+  `GkSourcePolicyData`'s spline, which names this slug and says when to revisit it: if the ripple's
+  floor falls, unsplit's error beside a point (up to $1.2\times10^{-6}$ of the envelope) becomes the
+  floor there. The index row moves to its Inert section.
+
 - **[23-gksources-rectifier-rewrites-the-cycle-count-of-re-matched-values]** *(opened 2026-12-16 by
   prompt 23's review)* — `GkSource.assemble_GkSource_values` walks `theta_div_2pi` in ascending
   $z_s$ and re-blocks it to remove wraps; prompt 23 kept it (log deviation 9). On a piece $\ge 1$,

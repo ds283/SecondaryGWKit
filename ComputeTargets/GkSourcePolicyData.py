@@ -825,6 +825,20 @@ class GkSourcePolicyData(DatastoreObject):
                 # unsplit against 1.54e-5 with side samples. The band's worst is set by the
                 # ripple above the discontinuity at k = 3e8/Mpc, which no split removes
                 # [19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines].
+                # What this choice gives away, deliberately: A and phi_G have a kink in z_source
+                # at a declared point (sources above it are re-matched there, sources below are
+                # not), and one spline smooths it over a few intervals. Cell by cell, in the
+                # intervals beside QCD's discontinuity at z = 8.64e11, split splines ended by
+                # side samples at u +/- 2 sigma are better in 18 of 21 cells, by up to 541x
+                # (k index 37: 1.23e-6 unsplit against 2.28e-9). Every such figure is at least
+                # 23 times below the ripple's worst in the same band, so side samples would
+                # lower no worst-case error while the ripple stands, and for G each side sample
+                # is a whole GkWKBIntegration at a source that is not a source-grid redshift
+                # (T's side samples, in z_response, cost nothing: TkSourceFunctions splits). The
+                # user kept unsplit on that ground (2026-12-16). Revisit if the ripple's floor
+                # falls: unsplit's error beside the point, up to ~1.2e-6 of the envelope, is
+                # then the floor here
+                # [23-q4s-rule-chose-unsplit-where-side-samples-are-up-to-541-times-better-near-a-point].
                 # The phase splines phi_G, formed from small terms (each value's stored
                 # c_j + delta_j - R_a + R, and k tau.delta(z_s, z_init) reduced exactly; see
                 # _build_phase), never from the float difference of two numbers of size k tau
