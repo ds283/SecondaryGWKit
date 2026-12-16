@@ -225,6 +225,8 @@ both sectors.
 | 23 | **$G$, end to end.** The same for `GkWKBIntegration`, `GkSource` and `GkSourcePolicyData`. The side-sample measurement (§3). Partition edges for $G$. Retire `cached_phase_residual`, `phase_residual.py` and `WKB_phase_function`'s residual path. Update `main.py`'s solver label and `test_main_plumbing`'s sites. | $G$ on the exact phase; $\rho$ gone | 22 |
 | 24 | **Certification.** A rehearsal pair on the Mac Studio (before and after), compared by `tools/store_value_diff.py`, which first learns to pair rows across a replaced identity leaf. Background, numerical $T$, numerical $G$ and `QuadSource` must be bit-identical. The WKB classes and their descendants are tabulated. | the certificate | 23 |
 
+**Row 24, as written (2026-12-16):** two pairs, not one. The rehearsal scope is LambdaCDM's, which declares no point, so a second pair on QCD at three $k$ over $3.6\times10^6$–$3\times10^8$ exercises the re-match, the pieces and $G$'s partition edges. The two trees' schemas differ, so each store is read at the tree that wrote it and the readings are compared (§7). The pair also carries `GkSource`'s rectifier's removal, made after prompt 23 on the user's decision. Prompt: [`24-certify-the-phase-repair.md`](../../prompts/handover/24-certify-the-phase-repair.md).
+
 After 24: prompt 14 (B2a) resumes, then E1 and E2.
 
 **Why $T$ and $G$ are separate prompts and producer and consumer are not.** A producer that stores pieces its
