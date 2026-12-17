@@ -1,5 +1,12 @@
 # Prompt 14 — B2a: give the realistic $T$ production's Liouville–Green construction
 
+> **SUPERSEDED 2026-12-17 by prompt 25, on the user's word. Do not dispatch.** Part A stopped at a
+> §5 stop on 2026-12-13 ([`logs/14-…`](logs/14-self-consistent-realistic-t.md)). Production's
+> Liouville–Green `omega` was off at $O(x^{-2})$ away from radiation, which led to the phase repair
+> (prompts 16–24). That repair deleted the construction this prompt asks for (`build_and_store`, the
+> $\rho$ path), so the prompt cannot resume as written. Prompt 25 re-takes its question at the
+> repaired code. The prompt is kept as written, as the record of what was asked.
+
 **Campaign:** [`README.md`](README.md) · **Board item:** **B2a**, added 2026-10-29 between B2 and
 E1 (not in the original plan) · **Board:** [`IMPLEMENTATION_STATE.md`](IMPLEMENTATION_STATE.md)
 **Written:** 2026-10-29, on the user's decision of the same day: a small prompt ahead of E1.

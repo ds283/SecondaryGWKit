@@ -1,6 +1,6 @@
 # rrk-v020-adoption campaign — implementation state
 
-**Last updated:** 2026-10-25 (§3 narrowed by `py313-venv` 01) · **Status: CLOSED — 5 of 5 landed and reviewed.** Closed at 04 on
+**Last updated:** 2026-12-17 (§3: returned unowned from `handover`) · **Status: CLOSED — 5 of 5 landed and reviewed.** Closed at 04 on
 2026-10-19 (`34bf4f7`, reviewed), then reopened the same day for one prompt, 05, when the user
 reversed C3 (README §6.1 U5), and closed again at 05 (`96a168e`, reviewed): the drivers print their
 refusals as one `!!` line. U1–U5 ruled by the user. 01 landed and reviewed (the pin moved, the venv
@@ -11,7 +11,7 @@ final measurements, G1 drafted for RunRegistryKit, the index's notes on the two 
 RunRegistryKit closed, what A3 v2 inherits, and `CLAUDE.md` rule 5's GCS step under U4); 05 landed
 and reviewed (`Refusal` in both drivers, `begin`'s refusals included, `ConfigError` excepted). The
 issue assigned here from `handover` is closed (§4); one is open, opened by 03, narrowed by 04 and
-assigned to `handover` by the user after the close (§3). R3's three stores are retired (§5.5).
+assigned to `handover` by the user after the close, then returned unowned on 2026-12-17 (§3). R3's three stores are retired (§5.5).
 
 The plan is [`README.md`](README.md), written on 2026-10-18 at `79434bf` from RunRegistryKit's
 `v0.2.0` release notes and its adoption note for SGK.
@@ -147,6 +147,11 @@ user's.
   watch on the GCS server would go. The user may not take it up at once; until then `CLAUDE.md`
   rule 5's manual step stands. The entry stays here, its text unchanged; the `handover` board's §3
   points at it, and its index row moves to `docs/OPEN_ISSUES.md` §1.1.
+
+  **Returned unowned (2026-12-17), by the user, at `handover`'s re-plan.** It is not seam work, and
+  `handover`'s acceptance needs index §1.1 empty. Its cause and any fix are Ray's or RayPoolKit's,
+  to be reported upstream (`CLAUDE.md`: never patched here). `CLAUDE.md` rule 5's manual step
+  stands. Its index row returns to §1.22.
 
   **Narrowed (2026-10-25, by `py313-venv` prompt 01, R3's hard-kill pair run again under Ray
   2.59.0 and Python 3.13.16).** It is not Ray 2.43.0's alone. `py313-venv-01-hardkill-a`'s driver

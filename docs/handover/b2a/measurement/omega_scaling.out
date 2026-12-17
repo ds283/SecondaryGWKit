@@ -1,0 +1,72 @@
+
+=== w = 1/3 (b = 0): p - 1 = m = 1, nu = 1.5, x_T = 8.5
+  production's C_T (1+z)^2 = -2; the exact equation's -(nu^2 - 1/4) m^2 + (1 - m^2)/4 = -2 (difference 0.00e+00)
+  predicted first-order LG-in-z truncation of omega: (1 - m^2)/(8 m^2 x^2), coefficient 0
+  (a) production: RadiationModel with tables (radiation_model_with_tables)
+    x =      10: omega/omega_exact - 1 = -1.510114e-04 (x^2: -1.510114e-02, x^4: -1.510114e+00);  dlnM_dz/exact - 1 = +1.507992e-04 (x^2: +1.507992e-02, x^4: +1.507992e+00)
+    x =      20: omega/omega_exact - 1 = -9.390669e-06 (x^2: -3.756268e-03, x^4: -1.502507e+00);  dlnM_dz/exact - 1 = +9.386910e-06 (x^2: +3.754764e-03, x^4: +1.501906e+00)
+    x =      50: omega/omega_exact - 1 = -2.400640e-07 (x^2: -6.001601e-04, x^4: -1.500400e+00);  dlnM_dz/exact - 1 = +2.400481e-07 (x^2: +6.001203e-04, x^4: +1.500301e+00)
+    x =     100: omega/omega_exact - 1 = -1.500100e-08 (x^2: -1.500100e-04, x^4: -1.500100e+00);  dlnM_dz/exact - 1 = +1.500075e-08 (x^2: +1.500075e-04, x^4: +1.500075e+00)
+    x =     300: omega/omega_exact - 1 = -1.851867e-10 (x^2: -1.666680e-05, x^4: -1.500012e+00);  dlnM_dz/exact - 1 = +1.851861e-10 (x^2: +1.666675e-05, x^4: +1.500008e+00)
+    x =    1000: omega/omega_exact - 1 = -1.500178e-12 (x^2: -1.500178e-06, x^4: -1.500178e+00);  dlnM_dz/exact - 1 = +1.500064e-12 (x^2: +1.500064e-06, x^4: +1.500064e+00)
+    fit omega: c2 = -1.565129e-07, c4 = -1.499889e+00, c6 = -1.0209e+00; max residual 1.7e-10; local slope d ln|d|/d ln x at x ~ 1000: -4.000
+    fit dlnM_dz: c2 = +6.736658e-07, c4 = +1.499521e+00, c6 = +8.4008e-01; max residual 7.3e-10; local slope d ln|d|/d ln x at x ~ 1000: -4.000
+  (b) fixture: FakeModel + cs_tau table (Part A)
+    x =      10: omega/omega_exact - 1 = -1.510114e-04 (x^2: -1.510114e-02, x^4: -1.510114e+00);  dlnM_dz/exact - 1 = +1.507992e-04 (x^2: +1.507992e-02, x^4: +1.507992e+00)
+    x =      20: omega/omega_exact - 1 = -9.390669e-06 (x^2: -3.756268e-03, x^4: -1.502507e+00);  dlnM_dz/exact - 1 = +9.386910e-06 (x^2: +3.754764e-03, x^4: +1.501906e+00)
+    x =      50: omega/omega_exact - 1 = -2.400640e-07 (x^2: -6.001601e-04, x^4: -1.500400e+00);  dlnM_dz/exact - 1 = +2.400481e-07 (x^2: +6.001203e-04, x^4: +1.500301e+00)
+    x =     100: omega/omega_exact - 1 = -1.500100e-08 (x^2: -1.500100e-04, x^4: -1.500100e+00);  dlnM_dz/exact - 1 = +1.500075e-08 (x^2: +1.500075e-04, x^4: +1.500075e+00)
+    x =     300: omega/omega_exact - 1 = -1.851867e-10 (x^2: -1.666680e-05, x^4: -1.500012e+00);  dlnM_dz/exact - 1 = +1.851861e-10 (x^2: +1.666675e-05, x^4: +1.500008e+00)
+    x =    1000: omega/omega_exact - 1 = -1.500178e-12 (x^2: -1.500178e-06, x^4: -1.500178e+00);  dlnM_dz/exact - 1 = +1.500064e-12 (x^2: +1.500064e-06, x^4: +1.500064e+00)
+    fit omega: c2 = -1.565129e-07, c4 = -1.499889e+00, c6 = -1.0209e+00; max residual 1.7e-10; local slope d ln|d|/d ln x at x ~ 1000: -4.000
+    fit dlnM_dz: c2 = +6.736658e-07, c4 = +1.499521e+00, c6 = +8.4008e-01; max residual 7.3e-10; local slope d ln|d|/d ln x at x ~ 1000: -4.000
+  (a) against (b): largest difference in either relative difference 0.00e+00
+  measurement floor: reference at 40 digits; code in double, ~ a few eps = 8.9e-16 relative
+
+=== w = 2/9 (b = 0.2): p - 1 = m = 0.833333, nu = 1.7, x_T = 8.5
+  production's C_T (1+z)^2 = -1.75694444444445; the exact equation's -(nu^2 - 1/4) m^2 + (1 - m^2)/4 = -1.75694444444444 (difference -2.22e-16)
+  predicted first-order LG-in-z truncation of omega: (1 - m^2)/(8 m^2 x^2), coefficient 0.055
+  (a) production: constant-w model, tau/cs_tau/friction_F tables (_attach_tables_from_integrands)
+    x =      10: omega/omega_exact - 1 = +3.618377e-04 (x^2: +3.618377e-02, x^4: +3.618377e+00);  dlnM_dz/exact - 1 = -7.644268e-05 (x^2: -7.644268e-03, x^4: -7.644268e-01)
+    x =      20: omega/omega_exact - 1 = +1.259510e-04 (x^2: +5.038039e-02, x^4: +2.015216e+01);  dlnM_dz/exact - 1 = -5.188406e-05 (x^2: -2.075362e-02, x^4: -8.301449e+00)
+    x =      50: omega/omega_exact - 1 = +2.170589e-05 (x^2: +5.426473e-02, x^4: +1.356618e+02);  dlnM_dz/exact - 1 = -9.729949e-06 (x^2: -2.432487e-02, x^4: -6.081218e+01)
+    x =     100: omega/omega_exact - 1 = +5.481632e-06 (x^2: +5.481632e-02, x^4: +5.481632e+02);  dlnM_dz/exact - 1 = -2.483137e-06 (x^2: -2.483137e-02, x^4: -2.483137e+02)
+    x =     300: omega/omega_exact - 1 = +6.108844e-07 (x^2: +5.497960e-02, x^4: +4.948164e+03);  dlnM_dz/exact - 1 = -2.775697e-07 (x^2: -2.498127e-02, x^4: -2.248314e+03)
+    x =    1000: omega/omega_exact - 1 = +5.499816e-08 (x^2: +5.499816e-02, x^4: +5.499816e+04);  dlnM_dz/exact - 1 = -2.499831e-08 (x^2: -2.499831e-02, x^4: -2.499831e+04)
+    fit omega: c2 = +5.500130e-02, c4 = -1.837271e+00, c6 = -4.4487e+00; max residual 1.3e-09; local slope d ln|d|/d ln x at x ~ 1000: -2.000
+    fit dlnM_dz: c2 = -2.500211e-02, c4 = +1.687332e+00, c6 = +4.8461e+00; max residual 2.0e-09; local slope d ln|d|/d ln x at x ~ 1000: -2.000
+  (b) fixture: FakeModel + cs_tau table (Part A)
+    x =      10: omega/omega_exact - 1 = +3.618377e-04 (x^2: +3.618377e-02, x^4: +3.618377e+00);  dlnM_dz/exact - 1 = -7.644268e-05 (x^2: -7.644268e-03, x^4: -7.644268e-01)
+    x =      20: omega/omega_exact - 1 = +1.259510e-04 (x^2: +5.038039e-02, x^4: +2.015216e+01);  dlnM_dz/exact - 1 = -5.188406e-05 (x^2: -2.075362e-02, x^4: -8.301449e+00)
+    x =      50: omega/omega_exact - 1 = +2.170589e-05 (x^2: +5.426473e-02, x^4: +1.356618e+02);  dlnM_dz/exact - 1 = -9.729949e-06 (x^2: -2.432487e-02, x^4: -6.081218e+01)
+    x =     100: omega/omega_exact - 1 = +5.481632e-06 (x^2: +5.481632e-02, x^4: +5.481632e+02);  dlnM_dz/exact - 1 = -2.483137e-06 (x^2: -2.483137e-02, x^4: -2.483137e+02)
+    x =     300: omega/omega_exact - 1 = +6.108844e-07 (x^2: +5.497960e-02, x^4: +4.948164e+03);  dlnM_dz/exact - 1 = -2.775697e-07 (x^2: -2.498127e-02, x^4: -2.248314e+03)
+    x =    1000: omega/omega_exact - 1 = +5.499816e-08 (x^2: +5.499816e-02, x^4: +5.499816e+04);  dlnM_dz/exact - 1 = -2.499831e-08 (x^2: -2.499831e-02, x^4: -2.499831e+04)
+    fit omega: c2 = +5.500130e-02, c4 = -1.837271e+00, c6 = -4.4487e+00; max residual 1.3e-09; local slope d ln|d|/d ln x at x ~ 1000: -2.000
+    fit dlnM_dz: c2 = -2.500211e-02, c4 = +1.687332e+00, c6 = +4.8461e+00; max residual 2.0e-09; local slope d ln|d|/d ln x at x ~ 1000: -2.000
+  (a) against (b): largest difference in either relative difference 0.00e+00
+  measurement floor: reference at 40 digits; code in double, ~ a few eps = 8.9e-16 relative
+
+=== w = 0.2: p - 1 = m = 0.8, nu = 1.75, x_T = 8.5
+  production's C_T (1+z)^2 = -1.71; the exact equation's -(nu^2 - 1/4) m^2 + (1 - m^2)/4 = -1.71 (difference -1.33e-15)
+  predicted first-order LG-in-z truncation of omega: (1 - m^2)/(8 m^2 x^2), coefficient 0.0703125
+  (a) production: constant-w model, tau/cs_tau/friction_F tables (_attach_tables_from_integrands)
+    x =      10: omega/omega_exact - 1 = +5.059910e-04 (x^2: +5.059910e-02, x^4: +5.059910e+00);  dlnM_dz/exact - 1 = -1.338767e-04 (x^2: -1.338767e-02, x^4: -1.338767e+00)
+    x =      20: omega/omega_exact - 1 = +1.637271e-04 (x^2: +6.549084e-02, x^4: +2.619634e+01);  dlnM_dz/exact - 1 = -6.725395e-05 (x^2: -2.690158e-02, x^4: -1.076063e+01)
+    x =      50: omega/omega_exact - 1 = +2.781837e-05 (x^2: +6.954592e-02, x^4: +1.738648e+02);  dlnM_dz/exact - 1 = -1.222388e-05 (x^2: -3.055969e-02, x^4: -7.639923e+01)
+    x =     100: omega/omega_exact - 1 = +7.012103e-06 (x^2: +7.012103e-02, x^4: +7.012103e+02);  dlnM_dz/exact - 1 = -3.107762e-06 (x^2: -3.107762e-02, x^4: -3.107762e+02)
+    x =     300: omega/omega_exact - 1 = +7.810137e-07 (x^2: +7.029123e-02, x^4: +6.326211e+03);  dlnM_dz/exact - 1 = -3.470095e-07 (x^2: -3.123085e-02, x^4: -2.810777e+03)
+    x =    1000: omega/omega_exact - 1 = +7.031059e-08 (x^2: +7.031059e-02, x^4: +7.031059e+04);  dlnM_dz/exact - 1 = -3.124828e-08 (x^2: -3.124828e-02, x^4: -3.124828e+04)
+    fit omega: c2 = +7.031415e-02, c4 = -1.915312e+00, c6 = -5.6200e+00; max residual 1.6e-09; local slope d ln|d|/d ln x at x ~ 1000: -2.000
+    fit dlnM_dz: c2 = -3.125279e-02, c4 = +1.725227e+00, c6 = +6.1296e+00; max residual 2.7e-09; local slope d ln|d|/d ln x at x ~ 1000: -2.000
+  (b) fixture: FakeModel + cs_tau table (Part A)
+    x =      10: omega/omega_exact - 1 = +5.059910e-04 (x^2: +5.059910e-02, x^4: +5.059910e+00);  dlnM_dz/exact - 1 = -1.338767e-04 (x^2: -1.338767e-02, x^4: -1.338767e+00)
+    x =      20: omega/omega_exact - 1 = +1.637271e-04 (x^2: +6.549084e-02, x^4: +2.619634e+01);  dlnM_dz/exact - 1 = -6.725395e-05 (x^2: -2.690158e-02, x^4: -1.076063e+01)
+    x =      50: omega/omega_exact - 1 = +2.781837e-05 (x^2: +6.954592e-02, x^4: +1.738648e+02);  dlnM_dz/exact - 1 = -1.222388e-05 (x^2: -3.055969e-02, x^4: -7.639923e+01)
+    x =     100: omega/omega_exact - 1 = +7.012103e-06 (x^2: +7.012103e-02, x^4: +7.012103e+02);  dlnM_dz/exact - 1 = -3.107762e-06 (x^2: -3.107762e-02, x^4: -3.107762e+02)
+    x =     300: omega/omega_exact - 1 = +7.810137e-07 (x^2: +7.029123e-02, x^4: +6.326211e+03);  dlnM_dz/exact - 1 = -3.470095e-07 (x^2: -3.123085e-02, x^4: -2.810777e+03)
+    x =    1000: omega/omega_exact - 1 = +7.031059e-08 (x^2: +7.031059e-02, x^4: +7.031059e+04);  dlnM_dz/exact - 1 = -3.124828e-08 (x^2: -3.124828e-02, x^4: -3.124828e+04)
+    fit omega: c2 = +7.031415e-02, c4 = -1.915312e+00, c6 = -5.6200e+00; max residual 1.6e-09; local slope d ln|d|/d ln x at x ~ 1000: -2.000
+    fit dlnM_dz: c2 = -3.125279e-02, c4 = +1.725227e+00, c6 = +6.1296e+00; max residual 2.7e-09; local slope d ln|d|/d ln x at x ~ 1000: -2.000
+  (a) against (b): largest difference in either relative difference 0.00e+00
+  measurement floor: reference at 40 digits; code in double, ~ a few eps = 8.9e-16 relative

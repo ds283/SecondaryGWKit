@@ -369,6 +369,34 @@ that file says why (until then it read "A4 next, before A3").
 
 **Prompts 20–24 are the phase repair** (§7 **D8**), designed in [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4: the `Collocation` package (20), the adapter that solves per model, $k$ and sector (21), $T$ end to end (22), $G$ end to end (23), and certification by a rehearsal pair on the Mac Studio (24). **Prompt 20 was written on 2026-12-15** ([`20-the-collocation-package.md`](20-the-collocation-package.md)), **prompt 21 the same day, after 20 landed** ([`21-the-exact-phase-adapter.md`](21-the-exact-phase-adapter.md)), and **prompt 22 the same day, after 21 landed** ([`22-the-transfer-function-on-the-exact-phase.md`](22-the-transfer-function-on-the-exact-phase.md)); each later one is written after the one before it lands. B2a resumes after 24.
 
+**Re-planned 2026-12-17, after the phase repair, with the user.** The finding that reshapes the plan:
+the repair removed the Liouville–Green side of the trade E1 and E2 were to make. Prompt 22 Q5: the
+$x^{-2}$ coefficient $c_2$ is gone, $|c_2| \le 8.9\times10^{-8}$ of $\omega$. Prompt 23 Q12: on
+LambdaCDM, $T$ is $1.45\times10^{-9}$ and $G$ $7.19\times10^{-10}$ of the envelope against a tight
+reference. Prompt 24: LambdaCDM's $T$ phase moved $1.40\times10^{-4}$ rad, which is the old floor,
+$0.5/x_T^3$ (prompt 17). The terms left at the seam that depend on depth are on the numerical side:
+the source spline $f$ and the numerical $T$. They shrink as the hand-over moves shallower, and $K$
+carries $\alpha$ up to $z_{e2}$. D8 rejected a deeper hand-over ($e^5$) and never measured a shallower
+one; the same holds for $G$'s levers L1–L3, which is D1. So what is left runs as follows. Prompt
+numbers are provisional, each prompt is written after the ones it depends on land, and each states
+its decision questions and opens its record with direct numeric answers.
+
+| # | What | Where | Decision questions | Certifies | Takes |
+|---|---|---|---|---|---|
+| **25** | **The seam's residue at the repaired code** (B2a rewritten; supersedes prompt 14) | laptop, worktree, Ray-free, no store | Part A: does production's repaired $T$, driven offline on the realistic fixture, reproduce the exact $T$ to the solver's level? Does the test prompt 14 stopped on ($b = 0.2$, `q-smooth`, $x_{\rm resp} = 100$) now pass at its unchanged threshold? Part B, B2's 208 cells: each of the terms $f$, $T_{\rm num}$, $T_{\rm phase}$, $T_{\rm amp}$, $G$ in $N$ per rung, with Filon references; is the Liouville–Green term gone from $N$; are the declared errors honest; are $T_{\rm phase}$ and $G$ flat to $x = 10^8$? | the instrument E is scored on, and the residue E trades | B2a; D2's grouping (D4 moot) |
+| **26** | **Levin at QCD's declared points** | Mac Studio, read-only on prompt 24's QCD and LambdaCDM pairs, Ray-free, no lock | Where do the 65 rows' failing groups sit (which point, which side, width in $\log(1+z)$ and in cycles)? Each group's declared error against the row's request and against a Filon or dense reference: is the total right? Does `total_converged` mean what it says, beside `total_within_request`? Is it R1's ripple? What are the 27 rows that flipped the other way? No production change; a remedy, if one is needed, is a separate prompt (26R) with its own pair | QCD's `QuadSourceIntegral` flags | `[24-qcds-…]`, `[19-levins-work-…]` |
+| **27** | **The $G$ policy's contract and vocabulary** (B3 + C2) | laptop, worktree | C2 first, **decided 2026-12-17 by the user: delete** `maximize-numeric` and its unreachable branch. The user adds that `GkSourcePolicy`, and any $T$ equivalent, may not be needed at all after the repair, so the prompt first asks whether the policy layer still decides anything. If it does: B3's refusal at the point of detection, `_classify_crossover`'s missing tests, the gated dump, warnings that keep the offending value. If it does not: its removal, which subsumes B3 | its tests; a rehearsal pair if a stored value moves | B3, C2 |
+| **28** | **The $T$ hand-over depth after the repair** (E1 + E2) | laptop, Ray-free | As $x_T$ moves from $e^4$ through today's $\approx 15.5$ towards $z_{e2}$: $f$, $T_{\rm num}$, the exact representation and its consumer splines, on production's LambdaCDM and QCD at the 50 $k$; and $D$ end to end on 25's fixture at $b = 0$ and $0.2$, **at large response $x$** (D2, decided). Where is $D$ least, which term bounds it, and is the exact phase sound at the new stop (its margin below $z_{e2}$, $K$'s own error, the match)? Ends in the user's decision on the stop window | the depth's trade-off on the grid that ships | E1, E2 (measurement) |
+| **29** | **The $G$ geometry after the repair** (D1, and B4's measurement) | laptop, Ray-free, with a read-only check against A3 v2's stored classification on the Mac Studio | Where on the grid that ships is numeric $G$ consumed near its cut, at how many rad per interval, and what does it hand on? What do L1–L3 moved shallower hand on against the exact WKB $G$? What is the overlap in grid intervals under each? Ends in the user's choice of $G$'s levers, and in **D7** | $G$'s geometry | D1, B4 (measurement), D7 |
+| **30** | **The hand-over geometry, implemented** (28's and 29's remedies, and C1) | laptop code in a worktree; rehearsal pairs on the Mac Studio under the lock | The stop's root tolerance justified by a perturbation measurement (C1), since the stop is what 28 moves; predictions fixed before the pairs | rule 7 pairs, LambdaCDM and QCD | E2 (remedy), C1, D1 (remedy) |
+| **31** | **B4's invariant**, if 30 does not take it | as 30 | The overlap in grid intervals on 30's geometry; `[03-gksource-wkb-holes-…]` re-measured | a pair if values move | B4 |
+| **32** | **The acceptance build** | Mac Studio, lock, registered and detached | Production scope at the final tree, and the readers; **a QCD component** (§6 item 8), kept small in cost | the store §6 is scored on | — |
+| **33** | **Acceptance scoring** | read-only on the Mac Studio, records on the laptop | §6 items 1–8; the seam-band rows against a converged reference (A3 v2's are three code generations stale) | the campaign | — |
+
+**Order.** 25, 26 and 27 have no dependency among them. 28 needs 25. 29 needs no prompt, but its
+remedy shares the stop with 28's, so 30 takes both. 32 waits on every remedy, and 33 on 32. Each
+issue's prompt is listed in the board's re-plan paragraph.
+
 **A4 was added after A2 landed** and is not in the original plan. A2's realistic fixture builds the
 Green's-function phase as a raw `phase_spline`, the construction `GkSourcePolicyData._build_phase`
 abandoned at `GkTk-remedial` prompt 09, so its representation term and its Levin cost curve are
@@ -513,6 +541,20 @@ A3 ──┬──────► D1, D2 ─────────┘
    nobody has counted. Doing B4 first means choosing a margin without knowing what the current one
    is. **Do B3 now, B4 after A3.**
 
+### 4.2 After the phase repair (re-planned 2026-12-17)
+
+```
+25 ──► 28 ──┐
+29 ─────────┼──► 30 ──► (31) ──► 32 ──► 33
+26 ──► (26R)┘
+27  (independent)
+```
+
+Sequenced by epistemic dependency alone, as before. 25 before 28, because 28's end-to-end figure
+is scored on 25's fixture and against 25's attribution. 28 and 29 before 30, because the stop
+point C1 has to justify is the one they choose. 26 before the acceptance build, because QCD's
+flags are what §6 item 8 reads. Not before E: E's fixtures declare no break point.
+
 ### 4.1 Natural stopping points
 
 After **A1 + A2**: the instruments exist and the seam is characterised, with nothing changed. A
@@ -609,6 +651,18 @@ The campaign is done when:
    fallback. (§2 (p), (q); workstreams B3 and B4.)
 7. `ComputeTargets/tests` and `CosmologyModels/tests` pass at no lower a count than the campaign
    started with, and `docs/OPEN_ISSUES.md` §1.1 is empty.
+8. **QCD is scored too** (added 2026-12-17 by the user; prompts 32 and 33). There is no exact oracle
+   for varying $w$, so QCD is judged by self-consistency:
+   - $T$ and $G$ against the numerical solution at tight tolerance, at sampled $k$, across the
+     break points;
+   - the seam-band totals against an independent quadrature (Filon) of the stored integrand,
+     within their declared errors, and stable between `rtol` $10^{-7}$ and $10^{-8}$;
+   - the convergence flags honest, as prompt 26 leaves them;
+   - rows with a hand-over inside their range no further from the reference than rows without.
+
+   This certifies the machinery on QCD, not the QCD background, which is `qcd-background-audit`'s.
+   **The user asked that its numerical cost be watched.** Sampled $k$ and a subset of rows, not a
+   second full build, unless a measurement says the subset cannot answer.
 
 ---
 
@@ -647,6 +701,10 @@ comfortably at $x \sim 10^7$ where the pipeline costs the same (KT §8 item 1). 
 recommends scoring E2 at large $x$ and treating the low-$x$ fixtures as regression tests only. The
 alternative is to accept $b = 0$ KT scoring at fixture $x$ and take the $b$-dependence on theory.
 
+**DECIDED 2026-12-17 by the user: at large response $x$.** Large $x = k\tau(z_{\rm response})$ means
+a late response: low $z_{\rm response}$, deep inside the horizon at the response, independent of
+$x_T$. The fixtures' $x$ are regression tests only. Prompts 25 and 28 carry it.
+
 **D3 — settled; recorded here for the reader who asks why §2 reads as it does.** The primary
 sources are in the repository with checksums
 ([`docs/handover/sources/`](../../docs/handover/sources/SOURCES.md)), and the reconnaissance pass
@@ -661,6 +719,12 @@ the largest single item here, and it is a *representation* question rather than 
 but it is inseparable from the seam by measurement, which is why §1.1 has carried
 `[12-phase-spline-error-grows-with-x]` alongside the clamp since 2026-09-10. Splitting it out is
 defensible; doing so before A2 has separated the two terms is not.
+
+**Moot 2026-12-17** (the re-plan, §3). The phase repair (D8) replaced the representation this
+asked about: `phase_spline`, $\rho$ and the Liouville–Green phase are gone, and the consumer reads
+the exact phase. What is left of D2's question, whether the carried phase stays flat to
+$x = 10^8$, is a measurement in prompt 25, and `[12-phase-spline-error-grows-with-x]` is answered
+there.
 
 **D5 — the $G_k$ overlap width. ANSWERED 2026-10-25 by A3**, in
 [`POLICY-GEOMETRY.md`](../../docs/handover/POLICY-GEOMETRY.md) §0. On A3 v2, every `mixed` row but the one `minimal` row has
@@ -697,6 +761,9 @@ measured follow-up after A3**, and this entry stays open because which of the th
 state* is a scope call that the measurement has not yet been taken to inform. Nothing is blocked:
 B3 is correct under all three, and is the whole of option 2.
 
+**Deferred 2026-12-17, on the user's word, to prompt 29's measurement** of $G$'s geometry after the
+repair. That prompt ends in this decision.
+
 ---
 
 **D6 — is a resonance-capable general-$b$ oracle worth building?** Recon §10 item 3. At
@@ -710,6 +777,10 @@ around that point and have no campaign of their own, so this is where it would o
 The option is a Levin-type evaluation of (4.11) at large $x$. **Recorded as a decision rather than
 a §3 issue**: nothing in the tree is wrong, no board exists to host it, and the recon calls it a
 campaign decision in terms.
+
+**Reassigned 2026-12-17, on the user's word, out of this campaign** to the radiation oracle
+campaign (`prompts/radiation-oracle`, index §1.9). Nothing here needs the oracle, and `handover`'s
+acceptance needs §1.1 empty. The question is unchanged; the entry stays here as written.
 
 ---
 
@@ -754,6 +825,12 @@ Break points come only from the cosmology's declaration, passed to the solvers a
 design of the production repair is [`docs/handover/PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md), whose four
 decisions (§2 there: the package `Collocation/`, a per-worker cache, a refusal on a failed solve, the reference
 setting) the user took on 2026-12-15. The repair lands before B2a resumes and before E1.
+
+**The depth reopened in the shallower direction, 2026-12-17, on the user's word.** D8 weighed a
+deeper hand-over ($e^5$) against today's and kept today's. It never measured a shallower one, and
+the repair has since removed the Liouville–Green term that made shallower worse. Prompt 28
+measures it for $T$ and prompt 29 for $G$. "The hand-over stays at today's stop" above is the
+decision of 2026-12-15, not a bound on theirs.
 
 ---
 

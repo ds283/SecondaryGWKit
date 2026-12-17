@@ -1,0 +1,595 @@
+diff --git a/ComputeTargets/tests/test_g_phase_reanchor.py b/ComputeTargets/tests/test_g_phase_reanchor.py
+index 45b8a7da6..58add9321 100644
+--- a/ComputeTargets/tests/test_g_phase_reanchor.py
++++ b/ComputeTargets/tests/test_g_phase_reanchor.py
+@@ -62,6 +62,7 @@ from ComputeTargets.tests.test_phase_groups import (
+     max_relative_residual,
+ )
+ from ComputeTargets.tests.test_tk_source_functions import (
++    FakeModel,
+     Fixture,
+     PRODUCTION_SAMPLES_PER_LOG10Z,
+     log_grid,
+@@ -483,16 +484,32 @@ class _TableCsTauFixture(Fixture):
+             )
+         return nodes
+ 
+-    def exact_envelope_model(self):
+-        model = super().exact_envelope_model()
++    def cs_tau_primitive(self, model):
++        """The table ``cs_tau`` of ``model``, a ``FakeModel`` of this fixture's w and H0."""
+         nodes = self.cs_tau_nodes()
+         w = self.w
+         table = CumulativeTable(
+             nodes, lambda z: sqrt(w) / model.Hubble(z), TAU_GAUSS_ORDER, label="cs_tau"
+         ).shifted(model.cs_tau(nodes[0]))
+-        model.functions = model.functions._replace(
+-            cs_tau=TablePrimitive(table, "cs_tau")
+-        )
++        return TablePrimitive(table, "cs_tau")
++
++    def exact_envelope_model(self):
++        model = super().exact_envelope_model()
++        model.functions = model.functions._replace(cs_tau=self.cs_tau_primitive(model))
++        return model
++
++    def production_model(self):
++        """
++        The background production's ``TkWKBIntegration`` producer is run on, and the realistic
++        ``T`` read against (prompts/handover prompt 14, B2a; ``test_quadsource_integral
++        .production_Tk_inputs``): this fixture's ``FakeModel`` itself -- its own closed-form
++        ``friction_F``, the integral of the dF/dz = (3/2)(1 + c_s^2)/(1+z) that
++        ``TkSourceFunctions.dlnM_dz`` has built in -- with ``cs_tau`` the table
++        ``exact_envelope_model()`` carries, because the producer reads its leading primitive's
++        ``CumulativeTable`` and node limbs, which a ``ClosedFormPrimitive`` does not have.
++        """
++        model = FakeModel(self.w, self.model.H0)
++        model.functions = model.functions._replace(cs_tau=self.cs_tau_primitive(model))
+         return model
+ 
+ 
+diff --git a/ComputeTargets/tests/test_quadsource_integral.py b/ComputeTargets/tests/test_quadsource_integral.py
+index 8f60ffaff..8c2703e58 100644
+--- a/ComputeTargets/tests/test_quadsource_integral.py
++++ b/ComputeTargets/tests/test_quadsource_integral.py
+@@ -14,16 +14,23 @@ ComputeTargets/tests/test_tk_source_functions.py, in two flavours:
+   * "realistic" -- every ingredient built by production's own constructor from stand-ins for its
+     stored samples (since prompts/handover prompt 13, which made it so):
+       - the transfer functions are TkSourceFunctions with no keyword (exact_remainder on, as
+-        production since levin-phase-floor 05a), on a table cs_tau, built from prompt 05's exact
+-        fixture (_TableCsTauFixture: stored samples of the exact Bessel amplitude and phase
+-        carrying theta_residual; Liouville-Green closed forms for omega and d ln M/dz);
++        production since levin-phase-floor 05a), on a table cs_tau (_TableCsTauFixture), whose
++        numeric samples are the exact T and whose Liouville-Green samples are computed and stored
++        by production's own producer, TkWKBIntegration, offline from the exact T and dT/dz at
++        z_init (production_Tk_inputs, since prompts/handover prompt 14, B2a): the LG-integrated
++        phase and the LG amplitude of the fixture model's own friction_F, matched at z_init, so
++        that phase, amplitude, omega and d ln M/dz are consistent with one another as in
++        production, and T carries the Liouville-Green truncation error. Until B2a they were
++        stored samples of the exact Bessel amplitude and phase, read against LG omega and
++        d ln M/dz, which disagree with them by construction;
+       - the seam is production's: the Liouville-Green samples begin at the largest grid node
+         below z_init (drop_first_WKB_sample=True) and the numeric samples continue past it;
+       - the Green's function's phase is built by GkSourcePolicyData._build_phase itself, a
+         PrimitivePhase on a CumulativeTable of 1/H anchored at z_resp (BesselPhaseGk);
+       - f is a spline through exact samples on the production grid, as QuadSource stores it.
+     What is still **not** production's: G's amplitude is bessel_phase's modulus and its numeric
+-    branch is compute_analytic_G, not splines of stored solutions; every grid is the uniform
++    branch is compute_analytic_G, not splines of stored solutions; T's friction_F is FakeModel's
++    closed form, not a table; every grid is the uniform
+     100-per-decade grid, not production's curvature-criterion grid; f is splined from exact
+     samples, not from samples of the stored T; and the hand-over sits at the fixture's fixed
+     depth (3.5 e-folds inside the horizon, x_T ~ 19), not where find_phase_extremum puts it.
+@@ -39,10 +46,11 @@ import importlib.util
+ import subprocess
+ import tempfile
+ import unittest
+-from math import log, log1p, exp, sqrt, inf
++from math import cos, expm1, log, log1p, exp, sin, sqrt, inf
+ from pathlib import Path
+ from unittest.mock import patch
+ 
++import mpmath
+ import numpy as np
+ import sqlalchemy as sqla
+ from scipy.integrate import quad
+@@ -74,6 +82,9 @@ from ComputeTargets.phase_groups import (
+ from ComputeTargets.primitive_phase import PrimitivePhase
+ from ComputeTargets.spline_wrappers import ZSplineWrapper
+ from ComputeTargets.TkSourceFunctions import TkSourceFunctions
++from ComputeTargets.TkWKBIntegration import TkWKBIntegration
++from ComputeTargets.WKB_Tk import Tk_omegaEff_sq_correction
++from ComputeTargets.phase_residual import RHO_GAUSS_ORDER
+ from config.defaults import DEFAULT_FLOAT_PRECISION
+ import ComputeTargets.tests.test_tk_source_functions as tk_fixtures
+ from ComputeTargets.tests import kohri_terada as KT
+@@ -86,6 +97,12 @@ from ComputeTargets.tests.test_tk_source_functions import (
+ )
+ from ComputeTargets.tests.test_phase_groups import ExactTk, ExactGk, BesselPhaseGk
+ from ComputeTargets.tests.test_g_phase_reanchor import _TableCsTauFixture
++from ComputeTargets.tests import test_tk_wkb_phase as tk_wkb
++from ComputeTargets.tests.test_tk_wkb_phase import (
++    STORE_ALGEBRA_REL_TOL,
++    build_and_store,
++)
++from ComputeTargets.tests.wkb_reference import to_redshift_array
+ from LiouvilleGreen.bessel_phase import bessel_phase
+ 
+ # the two values of b the prompt asks for; w = (1 - b) / (3 (1 + b))
+@@ -264,6 +281,75 @@ def exact_Tk_inputs(fixture: Fixture):
+     return captured["inputs"]
+ 
+ 
++class ProducedTkWKB:
++    """
++    The realistic flavour's `Tk_WKB` (prompts/handover prompt 14, B2a): what production's
++    `TkWKBIntegration` stores, captured.
++
++    `producer` is a `TkWKBIntegration` whose `compute()` payload (`WKB_phase_function`, run offline
++    through its undecorated function) has been through the shipped `store()`
++    (`test_tk_wkb_phase.build_and_store`). `values` are its stored `TkWKBValue` objects, in a list
++    of this object's own, so that a test may drop samples from it; `sin_coeff`, `cos_coeff` and
++    `z_init` are the producer's. `model` is the background the row was produced on, and the one a
++    `TkSourceFunctions` reads it against, as in production, where a row and its background come
++    from one store.
++    """
++
++    def __init__(self, producer, model):
++        self.producer = producer
++        self.model = model
++        self.values = list(producer.values)
++        self.sin_coeff = producer.sin_coeff
++        self.cos_coeff = producer.cos_coeff
++        self.z_init = producer.z_init
++
++
++def production_Tk_inputs(fixture: _TableCsTauFixture, include_z_init: bool = False):
++    """
++    The (Tk_numeric, Tk_WKB) of the realistic flavour since prompts/handover prompt 14 (B2a). The
++    numeric samples are the fixture's exact ones, unchanged. The Liouville-Green row is computed and
++    stored by production's own producer, offline (`test_tk_wkb_phase.build_and_store`), on
++    `fixture.production_model()` -- the fixture's FakeModel with its cs_tau a table -- from the
++    exact T and dT/dz at the fixture's z_init, as `TkWKBIntegration.store()` takes them from the
++    numeric solution's stop point in production:
++
++      * the phase theta_T = -[k cs_tau.delta(z_init, z) + rho_T.delta(z_init, z)] + deltaTheta,
++        rho_T integrated from the non-leading terms of the omega_eff `TkSourceFunctions.omega`
++        returns;
++      * the friction samples friction_F.delta(z_init, z), from the model's own friction_F, the
++        integral of the dF/dz = (3/2)(1 + c_s^2)/(1+z) `TkSourceFunctions.dlnM_dz` has built in;
++      * sin_coeff, cos_coeff = 0 and deltaTheta matched to T and dT/dz at z_init by `store()`;
++      * theta_residual = deltaTheta - rho_T.delta(z_init, z), as `store()` forms it since
++        levin-phase-floor 06.
++
++    The samples are the fixture's `z_WKB`: production's seam when the fixture drops its first
++    sample. `include_z_init` puts a sample at z_init itself in front of them (test (b) of
++    `TestRealisticTIsProductions`); the producer forms each sample on its own, so the others are
++    unchanged by it. Neither `Fixture.exact_functions` (the exact Bessel amplitude and phase) nor
++    `Fixture.LG_functions` (an arbitrary sin_coeff, a phase starting at 0, nothing matched) is
++    this construction.
++    """
++    model = fixture.production_model()
++    z_init = float(fixture.crossover_z)
++    z_sample = [float(z) for z in fixture.z_WKB]
++    if include_z_init:
++        if not z_sample[0] < z_init:
++            raise ValueError(
++                f"production_Tk_inputs: the fixture's first Liouville-Green sample "
++                f"z={z_sample[0]!r} is not below z_init={z_init!r}"
++            )
++        z_sample = [z_init] + z_sample
++    producer = build_and_store(
++        model,
++        fixture.k,
++        z_init,
++        to_redshift_array(z_sample),
++        fixture.T_exact(z_init),
++        fixture.Tprime_exact(z_init),
++    )
++    return fixture.Tk_numeric, ProducedTkWKB(producer, model)
++
++
+ # =============================================================================================
+ # the (k, q, r) shapes of prompt 08 section 7
+ # =============================================================================================
+@@ -387,24 +473,38 @@ class Case:
+             }
+             self.Tk_builder = lambda model, k, Tn, Tw: exact_functions[float(k)]
+         else:
+-            # Production's construction since levin-phase-floor 05a (prompts/handover prompt 13):
+-            # TkSourceFunctions with no keyword (exact_remainder on), on a table cs_tau, read
+-            # against the fixture's exact_envelope_model() -- whose friction_F is the exact
+-            # Bessel envelope's, the background the stored `friction` samples are backed out
+-            # from (prompts/GkTk-remedial prompt 10; handing it self.model would build the LG
+-            # amplitude instead, and TkSourceFunctions refuses that, naming the ~6e-6
+-            # disagreement) and whose cs_tau is _TableCsTauFixture's table -- on production's
+-            # seam (Case.production_fixture). The envelope models are built once per Case.
++            # Production's construction (prompts/handover prompts 13 and 14): TkSourceFunctions
++            # with no keyword (exact_remainder on), on a table cs_tau, on production's seam
++            # (Case.production_fixture), its Liouville-Green row computed and stored by
++            # production's producer (production_Tk_inputs) and read against the background it
++            # was produced on, the row's `model`, as in production, where a row and its
++            # background come from one store.
++            #
++            # A test may put an exact-envelope row (exact_Tk_inputs) in the realistic row's
++            # place (TestHandOverSeam's tests (f) and (g) do). Its `friction` samples are backed
++            # out from the exact Bessel envelope, so it is read against the fixture's
++            # exact_envelope_model(), the background it was built for (prompts/GkTk-remedial
++            # prompt 10; read against the row's FakeModel it would be refused, TkSourceFunctions
++            # naming the ~6e-6 disagreement), as the realistic flavour read every row from
++            # prompt 13 until prompt 14. Those models are built when first asked for.
+             self.Pq = self.production_fixture(self.Fq)
+             self.Pr = self.production_fixture(self.Fr)
+-            self.Tq_inputs = exact_Tk_inputs(self.Pq)
+-            self.Tr_inputs = exact_Tk_inputs(self.Pr)
+-            envelope_models = {
+-                float(shape.q): self.Pq.exact_envelope_model(),
+-                float(shape.r): self.Pr.exact_envelope_model(),
+-            }
++            self.Tq_inputs = production_Tk_inputs(self.Pq)
++            self.Tr_inputs = production_Tk_inputs(self.Pr)
++            production_fixtures = {float(shape.q): self.Pq, float(shape.r): self.Pr}
++            envelope_models = {}
++
++            def background(k, Tk_WKB):
++                if isinstance(Tk_WKB, ProducedTkWKB):
++                    return Tk_WKB.model
++                if float(k) not in envelope_models:
++                    envelope_models[float(k)] = production_fixtures[
++                        float(k)
++                    ].exact_envelope_model()
++                return envelope_models[float(k)]
++
+             self.Tk_builder = lambda model, k, Tn, Tw: tk_fixtures.TkSourceFunctions(
+-                envelope_models[float(k)], k, Tn, Tw
++                background(k, Tw), k, Tn, Tw
+             )
+ 
+         # source: the exact f, splined on the production grid over the both-numeric region.
+@@ -1095,6 +1195,346 @@ class TestRealisticFlavourIsProductions(unittest.TestCase):
+         )
+ 
+ 
++# =============================================================================================
++# the realistic T is production's Liouville-Green construction (prompts/handover prompt 14, B2a)
++# =============================================================================================
++
++
++def _wkb_abscissae(fixture):
++    """
++    The realistic T's Liouville-Green samples, and the midpoints between them, in u = log(1+z):
++    ``(u_nodes, points)``, both ascending. A spline is exact at its nodes and furthest from its
++    data between them, so the two together sample both.
++    """
++    u_nodes = sorted(log1p(float(z)) for z in fixture.z_WKB)
++    points = []
++    for i, u in enumerate(u_nodes):
++        points.append(u)
++        if i + 1 < len(u_nodes):
++            points.append(0.5 * (u + u_nodes[i + 1]))
++    return u_nodes, points
++
++
++def constant_w_derivative(
++    model, k: float, u: float, quantity: str, order: int
++) -> float:
++    """
++    The ``order``-th derivative in u = log(1+z), at 50 digits, of one of two closed forms on the
++    fixture's constant-w background (``FakeModel``: H = H0 e^{p u}, c_s^2 = w, epsilon = p):
++
++      * ``"phi'"`` -- the rate of T's phase residual, d phi/du = (1+z) C_T / (omega + omega_0):
++        phi = deltaTheta - rho_T.delta(z_init, z), and rho_T is the integral of
++        C_T/(omega + omega_0) (``ComputeTargets/phase_residual.py``);
++      * ``"ln omega"`` -- ln omega_eff, whose third derivative, times -1/2, is that of ln M.
++
++    with omega_0 = sqrt(w) k/H (the leading term ``Tk_omegaEff_sq_leading``), omega^2 = omega_0^2
++    + C_T, and C_T = c0/(1+z)^2, constant w having no other term. ``c0`` is read from production's
++    own ``Tk_omegaEff_sq_correction`` at z = 0, where (1+z)^2 = 1.
++    """
++    c0 = mpmath.mpf(Tk_omegaEff_sq_correction(model, k, 0.0))
++    with mpmath.workdps(50):
++        a = mpmath.mpf(model.w) * (mpmath.mpf(k) / mpmath.mpf(model.H0)) ** 2
++        p = mpmath.mpf(model.p)
++
++        def omega_0(v):
++            return mpmath.sqrt(a) * mpmath.exp(-p * v)
++
++        def omega(v):
++            return mpmath.sqrt(a * mpmath.exp(-2 * p * v) + c0 * mpmath.exp(-2 * v))
++
++        if quantity == "phi'":
++
++            def f(v):
++                return c0 * mpmath.exp(-v) / (omega(v) + omega_0(v))
++
++        elif quantity == "ln omega":
++
++            def f(v):
++                return mpmath.log(omega(v))
++
++        else:
++            raise ValueError(quantity)
++
++        return float(mpmath.diff(f, mpmath.mpf(u), order))
++
++
++class TestRealisticTIsProductions(unittest.TestCase):
++    """
++    prompts/handover prompt 14 (B2a) section 1.2, tests (a)-(c), and (d), the check on the
++    background the producer is run on. Since B2a each realistic T's Liouville-Green row is computed
++    and stored by production's own producer (`production_Tk_inputs`), so its phase, amplitude,
++    `omega` and `dlnM_dz` are consistent by construction, and it carries the Liouville-Green
++    truncation `[00-tk-lg-truncation-floor]` records. Every test reads the T objects the integral
++    reads (build_partition's) of one cheap realistic Case, at b = 0 so that (c) can be scored
++    against the exact-radiation law.
++    """
++
++    @classmethod
++    def setUpClass(cls):
++        cls.case = Case(0.0, SHAPES[0], 100.0, exact=False)
++        partition = cls.case.partition()
++        first = partition["subintervals"][0]
++        cls.factors = {
++            "Tq": (first["Tq"], cls.case.Pq, cls.case.Tq_inputs),
++            "Tr": (first["Tr"], cls.case.Pr, cls.case.Tr_inputs),
++        }
++
++    def test_a_consistency(self):
++        """
++        (a) Over each realistic T's Liouville-Green region (its samples and the midpoints between
++        them), the phase's own derivative against omega, and d ln M/dz against a finite difference
++        of ln M. This is the fixture's measure of production's own mismatch: what the Levin
++        driver is given as T's phase derivative (omega) against the phase it oscillates with.
++
++        **The phase half.** theta = k cs_tau.delta(z, z_init) + phi, and phase.theta_deriv is the
++        closed-form k c_s/H plus the derivative of the cubic spline of phi; omega - k c_s/H is
++        exactly the rate of phi (ComputeTargets/phase_residual.py). So the mismatch is the
++        spline's derivative error and nothing else, to rounding. **Bound:** h^3 max|phi''''|/4
++        over min|omega (1+z)|, with h the grid's largest spacing in u. A complete cubic spline's
++        derivative error is at most h^3 |phi''''|/24 (Hall & Meyer 1976); TkSourceFunctions'
++        spline is not-a-knot, whose end pieces are fixed by the samples alone, and the largest
++        mismatch sits at the end sample, at 4.4 times that complete-spline value (measured on
++        this Case before the test was written; in the interior it is below 1e-2 of it). The bound
++        taken is the derivative error of the cubic through four equispaced samples at its end
++        point, 6 h^3 |phi''''|/24 = h^3 |phi''''|/4, six times the complete spline's: an
++        end-effect estimate of the right order, not a theorem for the not-a-knot spline, so the
++        measured fraction of it is printed. phi'''' is taken at 50 digits from the closed form of
++        phi's rate (`constant_w_derivative`), independently of the spline.
++
++        **The amplitude half.** M is built from the stored friction samples, which are the
++        fixture model's closed-form friction_F, and dlnM_dz is the closed-form derivative with
++        dF/dz = (3/2)(1 + c_s^2)/(1+z) built in, which that friction_F integrates exactly. Neither
++        has a spline, so their mismatch is zero by construction and what
++        is measured is the central difference's own error, at step h_fd = 1e-4 in u. **Bound:**
++        its truncation h_fd^2 max|(ln M)'''|/6 plus its rounding delta/h_fd, with delta =
++        8 eps (1 + |ln|M|| + |F(z)| + |F(z_init)|) the absolute rounding of each computed ln|M|
++        (about eight correctly rounded operations, the log, and the two friction primitives whose
++        difference enters exp), over min|d ln M/du|.
++        """
++        eps = 2.0**-52
++        h_fd = 1.0e-4
++        lines = []
++        for label, (T, F, inputs) in self.factors.items():
++            with self.subTest(factor=label):
++                model = inputs[1].model
++                z_init = F.crossover_z
++                u_nodes, points = _wkb_abscissae(F)
++                h = max(b - a for a, b in zip(u_nodes[:-1], u_nodes[1:]))
++
++                worst_phase, worst_phase_z = 0.0, None
++                sup_phi4, inf_rate = 0.0, inf
++                for u in points:
++                    z = expm1(u)
++                    rate = T.omega(u, z_is_log=True) * (1.0 + z)
++                    derivative = T.phase.theta_deriv(
++                        u, x_is_log=True, log_derivative=True
++                    )
++                    mismatch = abs(derivative - rate) / abs(rate)
++                    if mismatch > worst_phase:
++                        worst_phase, worst_phase_z = mismatch, z
++                    sup_phi4 = max(
++                        sup_phi4, abs(constant_w_derivative(model, F.k, u, "phi'", 3))
++                    )
++                    inf_rate = min(inf_rate, abs(rate))
++                bound_phase = h**3 * sup_phi4 / 4.0 / inf_rate
++
++                worst_amp, worst_amp_z = 0.0, None
++                sup_g3, delta, inf_closed = 0.0, 0.0, inf
++                for u in points:
++                    if u - h_fd < u_nodes[0] or u + h_fd > u_nodes[-1]:
++                        continue
++                    z = expm1(u)
++                    ln_plus = log(abs(T.M(u + h_fd, z_is_log=True)))
++                    ln_minus = log(abs(T.M(u - h_fd, z_is_log=True)))
++                    finite_difference = (ln_plus - ln_minus) / (2.0 * h_fd)
++                    closed = T.dlnM_dz(u, z_is_log=True) * (1.0 + z)
++                    mismatch = abs(finite_difference - closed) / abs(closed)
++                    if mismatch > worst_amp:
++                        worst_amp, worst_amp_z = mismatch, z
++                    sup_g3 = max(
++                        sup_g3,
++                        0.5 * abs(constant_w_derivative(model, F.k, u, "ln omega", 3)),
++                    )
++                    delta = max(
++                        delta,
++                        8.0
++                        * eps
++                        * (
++                            1.0
++                            + max(abs(ln_plus), abs(ln_minus))
++                            + abs(model.friction_F(z))
++                            + abs(model.friction_F(z_init))
++                        ),
++                    )
++                    inf_closed = min(inf_closed, abs(closed))
++                bound_amp = (h_fd**2 * sup_g3 / 6.0 + delta / h_fd) / inf_closed
++
++                lines.append(
++                    f"{label}: phase max|theta' - omega|/omega = {worst_phase:.4e} at z = "
++                    f"{worst_phase_z:.8g} (x = {F.x(worst_phase_z):.5g}), bound {bound_phase:.4e} "
++                    f"({worst_phase / bound_phase:.2f} of it; h = {h:.6f}, max|phi''''| = "
++                    f"{sup_phi4:.4e}); amplitude max|d ln M/dz - "
++                    f"FD|/|d ln M/dz| = {worst_amp:.4e} at z = {worst_amp_z:.8g}, bound "
++                    f"{bound_amp:.4e} ({worst_amp / bound_amp:.2f} of it; h_fd = {h_fd:g}); "
++                    f"{len(points)} abscissae"
++                )
++                self.assertLessEqual(worst_phase, bound_phase)
++                self.assertLessEqual(worst_amp, bound_amp)
++        print("\n[14 test (a)] " + "; ".join(lines))
++
++    def test_b_matching_at_z_init(self):
++        """
++        (b) At z_init the realistic T's Liouville-Green value and derivative are the exact T and
++        T', to the arithmetic of store()'s matching (test_tk_wkb_phase's STORE_ALGEBRA_REL_TOL,
++        the producer's own bound on it), relative to the Liouville-Green envelope there.
++
++        The row the integral reads starts one grid step below z_init (production's seam), and the
++        phase spline is not defined above its samples. So the producer is run once more with a
++        sample at z_init itself in front of the same samples. Every other sample of that row, and
++        sin_coeff and cos_coeff, are asserted bit-identical to the realistic row's -- the producer
++        forms each sample on its own -- and its TkSourceFunctions (whose switch is then z_init)
++        is evaluated there: T = M sin(theta), dT/dz = M (d ln M/dz sin(theta) + omega cos(theta)).
++        """
++        lines = []
++        for label, (T, F, inputs) in self.factors.items():
++            with self.subTest(factor=label):
++                z_init = float(F.crossover_z)
++                Tk_numeric, row = production_Tk_inputs(F, include_z_init=True)
++                realistic = inputs[1]
++                self.assertEqual(row.values[0].z.z, z_init)
++                self.assertEqual(len(row.values), len(realistic.values) + 1)
++                self.assertEqual(row.sin_coeff, realistic.sin_coeff)
++                self.assertEqual(row.cos_coeff, realistic.cos_coeff)
++                fields = ("theta_mod_2pi", "theta_residual", "friction", "H_ratio")
++                for a, b in zip(row.values[1:], realistic.values):
++                    self.assertEqual(a.z.z, b.z.z)
++                    self.assertEqual(a.theta_div_2pi, b.theta_div_2pi)
++                    for name in fields:
++                        self.assertEqual(
++                            float.hex(getattr(a, name)), float.hex(getattr(b, name))
++                        )
++
++                at_init = TkSourceFunctions(row.model, F.k_object, Tk_numeric, row)
++                self.assertEqual(at_init.crossover_z, z_init)
++                theta = at_init.phase.theta_mod_2pi(z_init)
++                M = at_init.M(z_init)
++                omega = at_init.omega(z_init)
++                value = M * sin(theta)
++                derivative = M * (
++                    at_init.dlnM_dz(z_init) * sin(theta) + omega * cos(theta)
++                )
++                envelope = abs(M)
++                T_exact, Tprime_exact = F.T_exact(z_init), F.Tprime_exact(z_init)
++                value_error = abs(value - T_exact) / envelope
++                derivative_error = abs(derivative - Tprime_exact) / (envelope * omega)
++                lines.append(
++                    f"{label}: T {value:+.16e} against {T_exact:+.16e}, {value_error:.2e} of the "
++                    f"envelope; dT/dz {derivative:+.16e} against {Tprime_exact:+.16e}, "
++                    f"{derivative_error:.2e} of envelope x omega; sin_coeff "
++                    f"{row.sin_coeff:.10e}, theta(z_init) {theta:+.16f}"
++                )
++                self.assertLessEqual(value_error, STORE_ALGEBRA_REL_TOL)
++                self.assertLessEqual(derivative_error, STORE_ALGEBRA_REL_TOL)
++        print("\n[14 test (b)] " + "; ".join(lines))
++
++    # (c): the factor either way within which the realistic T's error must sit about the
++    # x_i^-3 law. TestRadiationValue holds that law to within its ratio bounds, 0.65-1.30 of
++    # (400/24)^3, over a factor 16.7 in x_i; here it is carried over a factor 1.26 (x_i = 24 to
++    # x_T = 19.1), on the fixture's grid and to x = 1e3 instead of 1e4. 1.5 is generous for both.
++    TRUNCATION_LAW_FACTOR = 1.5
++
++    def test_c_truncation_is_the_physical_one(self):
++        """
++        (c) Against the exact T, the realistic T's error over its Liouville-Green region (its
++        samples and the midpoints between them), as a fraction of the exact envelope, is what
++        test_tk_wkb_phase.TestRadiationValue's x_i^-3 law gives at the fixture's hand-over x_T:
++        TestRadiationValue's own measurement at x_i = 24, taken here by its own method, times
++        (24/x_T)^3, within TRUNCATION_LAW_FACTOR either way. b = 0 is exact radiation, the
++        background that law is measured on.
++        """
++        reference_x_i = 24.0
++        tk_wkb.TestRadiationValue.setUpClass()
++        reference = tk_wkb.TestRadiationValue("test_review_12_4_table")._run(
++            reference_x_i
++        )
++        lines = [f"TestRadiationValue at x_i = {reference_x_i:g}: {reference:.4e}"]
++        for label, (T, F, inputs) in self.factors.items():
++            with self.subTest(factor=label):
++                x_T = F.x(F.crossover_z)
++                law = reference * (reference_x_i / x_T) ** 3
++                _, points = _wkb_abscissae(F)
++                worst, worst_x = 0.0, None
++                for u in points:
++                    z = expm1(u)
++                    error = abs(T.T_WKB(u, z_is_log=True) - F.T_exact(z)) / F.M_exact(z)
++                    if error > worst:
++                        worst, worst_x = error, F.x(z)
++                lines.append(
++                    f"{label}: x_T = {x_T:.6g}, max |T - T_exact|/envelope = {worst:.4e} at x = "
++                    f"{worst_x:.5g} over x in [{F.x(F.z_WKB[0]):.5g}, {F.x(F.z_WKB[-1]):.5g}]; "
++                    f"law {law:.4e}; ratio {worst / law:.3f}"
++                )
++                self.assertLessEqual(worst, self.TRUNCATION_LAW_FACTOR * law)
++                self.assertGreaterEqual(worst, law / self.TRUNCATION_LAW_FACTOR)
++        print("\n[14 test (c)] " + "; ".join(lines))
++
++    def test_d_the_producer_runs_on_the_fixtures_background(self):
++        """
++        (d) The route's check (prompt 14 section 1.1). The fixture's FakeModel cannot drive the
++        producer as it stands: WKB_phase_function reads its leading primitive's CumulativeTable
++        (`cs_tau.table`) and node limbs, and FakeModel's cs_tau is a closed form. So the producer
++        is run on `_TableCsTauFixture.production_model()`: FakeModel itself with cs_tau the table
++        the realistic flavour has read T against since B2. This asserts that background is the
++        fixture's: a FakeModel of the fixture's w and H0; cs_tau a TablePrimitive agreeing with
++        FakeModel's closed form to 1e-13 relative over the region (the table is at the floor of its
++        Gauss order, CumulativeTable's own tests); friction_F FakeModel's own closed form, the
++        stored friction samples being its delta bit for bit. And that the row is what store()
++        stores: a TkWKBIntegration at RHO_GAUSS_ORDER, cos_coeff 0, every sample carrying
++        theta_residual, read by a TkSourceFunctions against that same model.
++        """
++        lines = []
++        for label, (T, F, inputs) in self.factors.items():
++            with self.subTest(factor=label):
++                row = inputs[1]
++                model = row.model
++                z_init = F.crossover_z
++                self.assertIs(type(model), FakeModel)
++                self.assertEqual((model.w, model.H0), (F.w, F.model.H0))
++                self.assertIs(T._model, model)
++                self.assertIsInstance(row.producer, TkWKBIntegration)
++                self.assertEqual(row.producer.rho_gauss_order, RHO_GAUSS_ORDER)
++                self.assertEqual(row.cos_coeff, 0.0)
++                self.assertEqual(row.z_init, z_init)
++                self.assertEqual([v.z.z for v in row.values], list(F.z_WKB))
++                self.assertTrue(all(v.theta_residual is not None for v in row.values))
++
++                cs_tau = model.functions.cs_tau
++                self.assertIsInstance(cs_tau, TablePrimitive)
++                worst_cs = max(
++                    abs(
++                        cs_tau.delta(z_init, z)
++                        - (model.cs_tau(z) - model.cs_tau(z_init))
++                    )
++                    / abs(model.cs_tau(z) - model.cs_tau(z_init))
++                    for z in F.z_WKB
++                )
++                self.assertLess(worst_cs, 1.0e-13)
++
++                friction_F = model.functions.friction_F
++                self.assertNotIsInstance(friction_F, TablePrimitive)
++                for v in row.values:
++                    self.assertEqual(
++                        float.hex(v.friction),
++                        float.hex(model.friction_F(v.z.z) - model.friction_F(z_init)),
++                    )
++                lines.append(
++                    f"{label}: {len(row.values)} samples from z = {F.z_WKB[0]:.8g} below z_init "
++                    f"= {z_init:.8g}; cs_tau table against FakeModel's closed form "
++                    f"{worst_cs:.2e} relative; rho_gauss_order {row.producer.rho_gauss_order}"
++                )
++        print("\n[14 test (d)] " + "; ".join(lines))
++
++
+ # =============================================================================================
+ # the hand-over seam in production's shape: no gap, no clamp (prompts/handover prompt 12, B1)
+ # =============================================================================================
