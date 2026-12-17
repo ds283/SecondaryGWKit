@@ -4,9 +4,9 @@ exact solution; with a null break point (prompt 19's control C3); the restart ru
 steps at a point; and the refusals on the step cap and on a failed Radau step. No Ray, no store, no
 project module.
 
-Thresholds as in ``test_kummer_collocation.py``: the measured worst with a stated margin, and
-scipy's own error at least ten times below each accuracy threshold
-(``docs/handover/collocation-package/out/harness_equivalence.txt``).
+Thresholds as in ``test_kummer_collocation.py``: the measured worst with a stated margin, scored
+against the 40-digit ``mpmath`` solution (``standin.errors_mp``). K starts from scipy's exact state
+(``standin.exact_state``), whose error is below K's own by two orders.
 """
 
 import math
@@ -22,8 +22,9 @@ from Collocation.tests import standin as si
 STANDOFF = 1.0e-12
 
 #: The accuracy thresholds at the reference setting (tol 1e-11): the measured worst over the four
-#: cells times 10, rounded up, for another platform's rounding (as for K_c). Measured worst:
-#: y 1.36e-13 (T, w = 1/3), R 1.12e-13 rad (G, w = 2/9).
+#: cells times 10, rounded up, for another platform's rounding (as for K_c). Measured worst against
+#: scipy: y 1.36e-13 (T, w = 1/3), R 1.12e-13 rad (G, w = 2/9); against mpmath (2026-12-17):
+#: y 1.31e-13 (T, w = 1/3), R 9.22e-14 rad (G, w = 2/9). K's own error, not the reference's.
 K_Y_THRESHOLD = 2.0e-12
 K_R_THRESHOLD = 2.0e-12
 
@@ -57,7 +58,7 @@ class TestAccuracy(unittest.TestCase):
             P = si.ConstantW(sector, w)
             res = run(P)
             ts = sorted(res.states)
-            ey, eR = si.errors(
+            ey, eR = si.errors_mp(
                 P, ts, [res.states[t][0] for t in ts], [res.states[t][2] for t in ts]
             )
             with self.subTest(sector=sector, w=w):

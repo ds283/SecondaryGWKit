@@ -3,10 +3,10 @@ K_c (``Collocation/kummer_collocation.py``) on prompt 16's constant-w stand-in (
 against its exact solution; with a null break point (prompt 19's control C3); its refusals; and
 ``on_attempt``. No Ray, no store, no project module.
 
-Every threshold is the worst error measured on the dispatch tree with a stated margin. Where an
-error is set against ``scipy.special``'s exact solution, scipy's own error over the same points is
-at least ten times below the threshold: it is measured against prompt 16's 40-digit reference in
-``docs/handover/collocation-package/out/harness_equivalence.txt`` (the reference's own error).
+Every threshold is the worst error measured with a stated margin. The accuracy test scores against
+the 40-digit ``mpmath`` solution (``standin.errors_mp``), not ``scipy.special``'s, whose own error
+over the same points (up to 9e-14 in y, 1.5e-13 rad in R) is above K_c's: against it a regression
+below about 1e-13 passed (`[20-the-collocation-tests-cannot-see-a-kc-regression-below-1e-13]`).
 """
 
 import math
@@ -30,12 +30,13 @@ from Collocation.tests import standin as si
 #: used it (a caller's choice, never the package's)
 STANDOFF = 1.0e-12
 
-#: The accuracy thresholds at the reference setting: the measured worst over the four cells times
-#: 10, rounded up. The errors are at the rounding of the arithmetic and of scipy's Bessel
-#: functions, which another platform's BLAS or libm moves by factors of a few; 10 absorbs that.
-#: Measured worst: y 9.44e-14 (G, w = 2/9), R 1.48e-13 rad (T, w = 1/3).
-KC_Y_THRESHOLD = 1.0e-12
-KC_R_THRESHOLD = 2.0e-12
+#: The accuracy thresholds at the reference setting: the measured worst over the four cells, against
+#: the mpmath solution, times 10, rounded up. The errors are at the rounding of the arithmetic,
+#: which another platform's BLAS or libm moves by factors of a few; 10 absorbs that. Measured worst
+#: (2026-12-17): y 4.69e-15 (T, w = 2/9), R 2.49e-15 rad (T, w = 2/9). Against scipy the same
+#: solutions read y 9.44e-14 and R 1.48e-13 rad, and the thresholds were 1e-12 and 2e-12.
+KC_Y_THRESHOLD = 5.0e-14
+KC_R_THRESHOLD = 3.0e-14
 
 
 def solve(problem, points=(), **kw):
@@ -69,7 +70,7 @@ class TestAccuracy(unittest.TestCase):
             sol = solve(P)
             ts = si.kc_sample_t(P)
             states = [sol.state(float(t)) for t in ts]
-            ey, eR = si.errors(P, ts, [s[0] for s in states], [s[2] for s in states])
+            ey, eR = si.errors_mp(P, ts, [s[0] for s in states], [s[2] for s in states])
             with self.subTest(sector=sector, w=w):
                 self.assertEqual(sol.failed, [])
                 self.assertTrue(sol.strict.holds)

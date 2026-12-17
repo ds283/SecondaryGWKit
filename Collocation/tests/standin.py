@@ -28,10 +28,19 @@ eps = p = (3/2)(1 + w) and m = p - 1 = (1 + 3w)/2, with s = 1 + z = e^t:
 * ``y_guess`` is prompt 16's start, y_0 = log1p(C/A)/2 = log1p(c_0/(m x)^2)/2, or -ln 2 where
   C/A <= -3/4.
 * ``friction``, a_t = (1 + z) a_z - 1: T, eps - 3(1 + w) - 1; G, eps - 1 (``hybrid.friction_t``).
+
+**Two exact solutions.** ``exact_y``, ``exact_p`` and ``exact_rho`` use ``scipy.special``, whose own
+error over the K_c cells is up to 9e-14 in y and 1.5e-13 rad in R: above K_c's. ``errors_mp`` reads
+the same quantities from ``mpmath`` at ``MP_DPS`` digits, with nu, x(t) and the phase formed in
+that precision from the problem's own doubles (c_0, m, x0, t), and is what the accuracy tests
+score against (`[20-the-collocation-tests-cannot-see-a-kc-regression-below-1e-13]`). ``mpmath`` is
+a test-side import only: the package itself imports stdlib, numpy and scipy alone
+(``test_import_boundary``).
 """
 
 from math import exp, log, log1p, pi
 
+import mpmath
 import numpy as np
 from scipy import special
 
@@ -186,6 +195,49 @@ def exact_state(problem, t):
     """(y, p) of the exact solution at t."""
     x = float(problem.x(t))
     return float(exact_y(problem.nu, x)), float(exact_p(problem.nu, problem.m, x))
+
+
+#: the working precision of the mpmath reference, in decimal digits (prompt 16's reference used 40)
+MP_DPS = 40
+
+
+def exact_mp(problem, t):
+    """
+    (y, p, rho) of the exact solution at t, as ``mpmath`` numbers at ``MP_DPS`` digits: the
+    formulas of ``exact_y``, ``exact_p`` and ``exact_rho``, with nu and x(t) formed from the
+    problem's doubles in that precision.
+    """
+    with mpmath.workdps(MP_DPS):
+        m = mpmath.mpf(problem.m)
+        c0 = mpmath.mpf(problem.c0)
+        nu = mpmath.sqrt(mpmath.mpf(1) / 4 - (c0 - (1 - m * m) / 4) / (m * m))
+        x = mpmath.mpf(problem.x0) * mpmath.exp(-m * mpmath.mpf(float(t)))
+        J = mpmath.besselj(nu, x)
+        Y = mpmath.bessely(nu, x)
+        dJ = mpmath.besselj(nu, x, derivative=1)
+        dY = mpmath.bessely(nu, x, derivative=1)
+        M2 = J * J + Y * Y
+        y = mpmath.log(2 / (mpmath.pi * x * M2))
+        p = 2 * m * x * (J * dJ + Y * dY) / M2
+        mu = 4 * nu * nu
+        est = mpmath.pi / 4 - mpmath.pi * nu / 2 + (mu - 1) / (8 * x)
+        est = est + (mu - 1) * (mu - 25) / (384 * x**3)
+        raw = mpmath.atan2(J, -Y) - x
+        rho = raw + 2 * mpmath.pi * mpmath.nint((est - raw) / (2 * mpmath.pi))
+        return y, p, rho
+
+
+def errors_mp(problem, ts, ys, Rs):
+    """``errors`` against ``exact_mp``: the differences taken at ``MP_DPS`` digits."""
+    with mpmath.workdps(MP_DPS):
+        exact = [exact_mp(problem, t) for t in ts]
+        ey = max(abs(mpmath.mpf(float(y)) - e[0]) for y, e in zip(ys, exact))
+        R0 = mpmath.mpf(float(Rs[0]))
+        eR = max(
+            abs((mpmath.mpf(float(R)) - R0) - (exact[0][2] - e[2]))
+            for R, e in zip(Rs, exact)
+        )
+        return float(ey), float(eR)
 
 
 def errors(problem, ts, ys, Rs):

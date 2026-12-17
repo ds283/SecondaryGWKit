@@ -378,7 +378,8 @@ groupings, then acceptance.
 - the two `[01-recon-…]` issues are **closed** by an additive §12 in `DOMENECH-KERNEL-RECON.md`, so §3 holds **twenty-six**;
 - the three reader issues `[09-two-readers-…]`, `[09-extract-gk-data-…]` and `[10-the-readers-draw-…]` are **closed** (readers take `--seed`), so §3 holds **twenty-three**;
 - `[24-store-value-diffs-json-report-…]` is **closed** (`--json-summary`), so §3 holds **twenty-two**, and levin-phase-floor's `[05-store-value-diff-compares-volatile-columns]`, assigned here, is closed on its own board (volatile columns reported apart).
-- `[22-the-exact-phase-cache-shares-a-solve-…]` is **closed** (the cache key carries a model signature), so §3 holds **twenty-one**.
+- `[22-the-exact-phase-cache-shares-a-solve-…]` is **closed** (the cache key carries a model signature), so §3 holds **twenty-one**;
+- `[20-the-collocation-tests-cannot-see-…]` is **closed** (an `mpmath` reference), so §3 holds **twenty**.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -703,18 +704,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   file and drop its `utilities` import, or retire the comparisons whose campaign has closed.
   Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-- **[20-the-collocation-tests-cannot-see-a-kc-regression-below-1e-13]** *(opened 2026-12-15 by
-  prompt 20, its `issues.md` item 4)* — The `Collocation` tests read $K_c$'s error against
-  `scipy.special`'s exact solution. At the reference setting that figure is $4.8\times10^{-15}$ to
-  $9.4\times10^{-14}$ in $y$ and $1.1$–$1.5\times10^{-13}$ rad in $R$, while against prompt 16's
-  40-digit reference the same solutions are within $4.7\times10^{-15}$ and $2.5\times10^{-15}$ rad:
-  the tests mostly measure `scipy.special`. Thresholds are $10^{-12}$ ($y$) and
-  $2\times10^{-12}$ ($R$), at least 11× scipy's own error, as §2.7 required. **Impact:** a
-  regression in $K_c$ smaller than about $10^{-13}$ passes the tests. **Next step:** a sharper
-  reference in the tests (`mpmath`, which tests may import and the package may not). Records:
-  [`collocation-package/issues.md`](../../docs/handover/collocation-package/issues.md),
-  `out/harness_equivalence.txt` §4. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
 - **[22-the-scaled-dlnm-dz-spline-is-worse-in-the-top-end-interval]** *(opened 2026-12-15 by
   prompt 22, its `issues.md` §2)* — The user's option (b) splines $(1+z)\,d\ln M/dz$ and divides
   by $1+z$; in the interior it is far better than a spline of $d\ln M/dz$ (Q5's largest relative
@@ -1009,6 +998,19 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ## 4. Resolved issues
 
 Closed by follow-up commits after prompt 24, 2026-12-17, on the user's word:
+
+- **[20-the-collocation-tests-cannot-see-a-kc-regression-below-1e-13]** *(opened 2026-12-15 by
+  prompt 20, its `issues.md` item 4)* — The `Collocation` tests read $K_c$'s error against
+  `scipy.special`'s exact solution. At the reference setting that figure is $4.8\times10^{-15}$ to
+  $9.4\times10^{-14}$ in $y$ and $1.1$–$1.5\times10^{-13}$ rad in $R$, while against prompt 16's
+  40-digit reference the same solutions are within $4.7\times10^{-15}$ and $2.5\times10^{-15}$ rad:
+  the tests mostly measure `scipy.special`. Thresholds are $10^{-12}$ ($y$) and
+  $2\times10^{-12}$ ($R$), at least 11× scipy's own error, as §2.7 required. **Impact:** a
+  regression in $K_c$ smaller than about $10^{-13}$ passes the tests. **Next step:** a sharper
+  reference in the tests (`mpmath`, which tests may import and the package may not). Records:
+  [`collocation-package/issues.md`](../../docs/handover/collocation-package/issues.md),
+  `out/harness_equivalence.txt` §4. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-17:** the K_c and K accuracy tests score against a 40-digit `mpmath` solution (`Collocation/tests/standin.errors_mp`; test-side only, and the import boundary is unchanged). Measured against it: K_c reads $y$ 4.69e-15 and $R$ 2.49e-15 rad worst over the four cells, so its thresholds are 5e-14 and 3e-14 (were 1e-12 and 2e-12, 20–70× looser). K reads 1.31e-13 and 9.22e-14, its own integration error, and keeps 2e-12. The Collocation root (26 tests) passes in 8 s.
 
 - **[22-the-exact-phase-cache-shares-a-solve-between-models-given-one-store-id]** *(opened
   2026-12-15 by prompt 22, its `issues.md` §3)* — `cached_exact_phase` keys a model by its
