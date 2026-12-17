@@ -1,0 +1,28 @@
+== QuadSourceIntegral flag transitions (A -> B)
+rows A 864 B 864 paired 864
+  numeric_quad_converged: {(True, True): 864}
+  total_converged: {(True, True): 864}
+  total_within_request: {(False, False): 245, (True, True): 548, (False, True): 65, (True, False): 6}
+  total_phase_limited: {(True, True): 475, (False, False): 355, (False, True): 30, (True, False): 4}
+  total differs in 573 rows; three largest relative moves:
+   rel 0.2227 |d| 1.55e-19 key(k,q,r,zresp)=(1000000.0, 316227.7660168379, 1000000.0, 1329131612.3012946) A -6.941e-19 B -5.395e-19 phase_limited A False B False abserr A 8.27e-22 B 7.57e-22
+   rel 0.009544 |d| 1.69e-21 key(k,q,r,zresp)=(1000000.0, 100000.0, 1000000.0, 12074231.376257345) A 1.767e-19 B 1.784e-19 phase_limited A True B True abserr A 4.81e-24 B 5.56e-24
+   rel 0.006078 |d| 2.36e-21 key(k,q,r,zresp)=(1000000.0, 316227.7660168379, 1000000.0, 12074231.376257345) A 3.889e-19 B 3.865e-19 phase_limited A True B True abserr A 8.24e-24 B 8.17e-24
+== T values: A 2209 B 2209 paired 2209
+  three largest wrapped phase moves:
+   0.0001404 rad  key=((100000.0,), (5146946.097949727,)) piece=0
+   0.0001404 rad  key=((100000.0,), (5029690.307296929,)) piece=0
+   0.0001404 rad  key=((100000.0,), (5266935.440690548,)) piece=0
+  three largest envelope-normalised moves:
+   0.0001409  key=((1000000.0,), (1449068.7702313159,)) piece=0
+   0.0001409  key=((100000.0,), (263311.14957448596,)) piece=0
+   0.0001409  key=((316227.7660168379,), (11799160.777186597,)) piece=0
+== G values: A 147642 B 147642 paired 147642
+  three largest wrapped phase moves:
+   1.016e-08 rad  key=((100000.0, 174916585.1906786), (249.99999999999994,)) piece=0
+   1.016e-08 rad  key=((100000.0, 183167214.16600826), (249.99999999999994,)) piece=0
+   1.016e-08 rad  key=((100000.0, 178994367.5672725), (249.99999999999994,)) piece=0
+  three largest envelope-normalised moves:
+   1.016e-08  key=((100000.0, 449960472.2842963), (249.99999999999994,)) piece=0
+   1.016e-08  key=((100000.0, 142152864.50343525), (249.99999999999994,)) piece=0
+   1.016e-08  key=((100000.0, 400989027.66504693), (249.99999999999994,)) piece=0

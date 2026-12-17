@@ -1,0 +1,110 @@
+{
+  "argv": [
+    "RunDrivers/scoped_pipeline_run.py",
+    "--k-min",
+    "3.6405e6",
+    "--k-max",
+    "3e8",
+    "--k-count",
+    "3",
+    "--cpus",
+    "6",
+    "--models",
+    "QCD_Cosmology",
+    "--register",
+    "Q-a",
+    "--purpose",
+    "handover prompt 24 Part B, Q-a on the Mac Studio (mps026298; after tree 3329c5da7 in worktree SecondaryGWKit-cert24-after; Python 3.13.16): QCD_Cosmology rehearsal build at three k (3.6405e6, 3.3047e7, 3e8/Mpc), zend 250, atol 1e-32 rtol 1e-7 by main.py defaults, 6 cpus, straight through to done; the after half of the QCD phase-repair certification pair with Q-b, read at its own tree and compared by tools/store_value_diff.py (CLAUDE.md rule 7)",
+    "--campaign",
+    "handover",
+    "--prompt",
+    "24",
+    "--",
+    "--database",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite",
+    "--job-name",
+    "handover-24-Q-a",
+    "--shards",
+    "4",
+    "--zend",
+    "250",
+    "--source-samples-log10z",
+    "100"
+  ],
+  "campaign": "handover",
+  "checkpoint": null,
+  "created": "2026-12-17T12:26:55+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-cert24-after",
+  "expected_units": null,
+  "git_dirty": false,
+  "git_head": "3329c5da7a8a9357522208b588445d3d9aa7e7c6",
+  "heartbeat_means": "Refreshed when the pipeline writes a line to stdout, at most once per 30 s, and the line it came from is the `stage` in status.json. RayWorkPool prints only after ray.wait has returned completed work, so a fresh heartbeat means work completed recently -- stronger than 'the parent process is alive', and a parent blocked for ever inside ray.get prints nothing and goes stale. It does NOT mean any Ray actor is progressing, and the converse does not hold: a stage that prints nothing for longer than the staleness window (one long work item, a background-model build) is reported stale while it is legitimately working. Stale means go and look.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "24",
+  "purpose": "handover prompt 24 Part B, Q-a on the Mac Studio (mps026298; after tree 3329c5da7 in worktree SecondaryGWKit-cert24-after; Python 3.13.16): QCD_Cosmology rehearsal build at three k (3.6405e6, 3.3047e7, 3e8/Mpc), zend 250, atol 1e-32 rtol 1e-7 by main.py defaults, 6 cpus, straight through to done; the after half of the QCD phase-repair certification pair with Q-b, read at its own tree and compared by tools/store_value_diff.py (CLAUDE.md rule 7)",
+  "results": "var/datastores/handover-24-qcd-after.sqlite",
+  "results_store_id": null,
+  "run_id": "handover-24-Q-a-20261217T122655",
+  "scope": "3 log-spaced k over 3.6405e+06-3e+08 /Mpc, QCD_Cosmology, 6 cpus; main.py args: --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite --job-name handover-24-Q-a --shards 4 --zend 250 --source-samples-log10z 100",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit-cert24-after/RunDrivers/scoped_pipeline_run.py",
+  "script_sha256": "7ce24a33e605de1b9fc16d1e21e366a3946de8f221f5de0fb50f7d6b222dc186",
+  "unit": null
+}

@@ -1,0 +1,14 @@
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 53 node(s) of 136453 band-node evaluation(s) (3.884e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 53 (k, sector) case(s); each was filled by log-interpolation from either side
+declared points z = [42533685.43220589, 11872142813.46822, 864478111114.0702]  z_bot = 0.1  z_hi = 3.3003344446051424e+16
+k = 3640499.999999998: T stop z=6.85058e+10, points inside ['4.2534e+07', '1.1872e+10'] (n=2); G stop z=7.01482e+10, points inside ['4.2534e+07', '1.1872e+10'] (n=2)
+k = 33047692.809029832: T stop z=6.6943e+11, points inside ['4.2534e+07', '1.1872e+10'] (n=2); G stop z=6.89437e+11, points inside ['4.2534e+07', '1.1872e+10'] (n=2)
+k = 300000000.0000001: T stop z=7.58119e+12, points inside ['4.2534e+07', '1.1872e+10', '8.6448e+11'] (n=3); G stop z=7.78734e+12, points inside ['4.2534e+07', '1.1872e+10', '8.6448e+11'] (n=3)
+exit 0

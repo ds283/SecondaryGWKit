@@ -1,0 +1,319 @@
+{
+  "exit_code": 0,
+  "fingerprint": {
+    "classes": {
+      "BackgroundModel": {
+        "count": 1,
+        "digest": "c1cb0228f12471c37011287d5df1ff37a0b992a3a1b2f31dd228d603d60875c6",
+        "tag_sets": [
+          {
+            "count": 1,
+            "digest": "c1cb0228f12471c37011287d5df1ff37a0b992a3a1b2f31dd228d603d60875c6",
+            "tags": [
+              "LargestSourceRedshift_3.3003e+16",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2"
+            ]
+          }
+        ]
+      },
+      "GkNumericIntegration": {
+        "count": 1565,
+        "digest": "e0e605d4facdb694e52f6a648a3d3ea93769e238471ee4563dc2db4732ef9e43",
+        "tag_sets": [
+          {
+            "count": 1565,
+            "digest": "e0e605d4facdb694e52f6a648a3d3ea93769e238471ee4563dc2db4732ef9e43",
+            "tags": [
+              "GkOneLoopDensity",
+              "LargestSourceRedshift_3.3003e+16",
+              "ResponseRedshiftGrid_130_83d8c56a",
+              "ResponseSparsenessZ_12",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1468_9ef15300"
+            ]
+          }
+        ]
+      },
+      "GkSource": {
+        "count": 390,
+        "digest": "4c026c76c2c4f23229a7f4c7d24644285483a99d5935fddde53e44acc84915f6",
+        "tag_sets": [
+          {
+            "count": 390,
+            "digest": "4c026c76c2c4f23229a7f4c7d24644285483a99d5935fddde53e44acc84915f6",
+            "tags": [
+              "GkOneLoopDensity",
+              "LargestSourceRedshift_3.3003e+16",
+              "ResponseRedshiftGrid_130_83d8c56a",
+              "ResponseSparsenessZ_12",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1468_9ef15300"
+            ]
+          }
+        ]
+      },
+      "GkSourcePolicy": {
+        "count": 2,
+        "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+        "tag_sets": [
+          {
+            "count": 2,
+            "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+            "tags": []
+          }
+        ]
+      },
+      "GkSourcePolicyData": {
+        "count": 390,
+        "digest": "b61778bcde937d53877b6f40a5e093fc376c91eac350087745fd45f8e15ad9f4",
+        "tag_sets": [
+          {
+            "count": 390,
+            "digest": "b61778bcde937d53877b6f40a5e093fc376c91eac350087745fd45f8e15ad9f4",
+            "tags": []
+          }
+        ]
+      },
+      "GkWKBIntegration": {
+        "count": 4404,
+        "digest": "2f6a97ea4a08eca6a545edfe37788298e5256b388f9fd7dc21e734d37f53f96d",
+        "tag_sets": [
+          {
+            "count": 4404,
+            "digest": "2f6a97ea4a08eca6a545edfe37788298e5256b388f9fd7dc21e734d37f53f96d",
+            "tags": [
+              "GkOneLoopDensity",
+              "LargestSourceRedshift_3.3003e+16",
+              "ResponseRedshiftGrid_130_83d8c56a",
+              "ResponseSparsenessZ_12",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1468_9ef15300"
+            ]
+          }
+        ]
+      },
+      "IntegrationSolver": {
+        "count": 7,
+        "digest": "9004e8e8cf2a37b4cfc7bcc40a75f8d26c655836f451037d883bcead0057ec99",
+        "tag_sets": [
+          {
+            "count": 7,
+            "digest": "9004e8e8cf2a37b4cfc7bcc40a75f8d26c655836f451037d883bcead0057ec99",
+            "tags": []
+          }
+        ]
+      },
+      "LambdaCDM": {
+        "count": 1,
+        "digest": "dcbaa9d413d45bf56b63a2a6ac1da865159e363f8b5ea2a479265113b82091b2",
+        "tag_sets": [
+          {
+            "count": 1,
+            "digest": "dcbaa9d413d45bf56b63a2a6ac1da865159e363f8b5ea2a479265113b82091b2",
+            "tags": []
+          }
+        ]
+      },
+      "OneLoopIntegral": {
+        "count": 0,
+        "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tag_sets": []
+      },
+      "QCD_Cosmology": {
+        "count": 1,
+        "digest": "178439a39e42aacff29617bf4fafae2d6b4f2faa27a5a8337781de080355fb4f",
+        "tag_sets": [
+          {
+            "count": 1,
+            "digest": "178439a39e42aacff29617bf4fafae2d6b4f2faa27a5a8337781de080355fb4f",
+            "tags": []
+          }
+        ]
+      },
+      "QuadSource": {
+        "count": 6,
+        "digest": "a95b6f6bc240a0d5bf824df2002e070175e7d5e870fcb88882aaa695294c00fc",
+        "tag_sets": [
+          {
+            "count": 6,
+            "digest": "a95b6f6bc240a0d5bf824df2002e070175e7d5e870fcb88882aaa695294c00fc",
+            "tags": [
+              "LargestSourceRedshift_3.3003e+16",
+              "OutsideHorizonEfolds_e3",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1468_9ef15300",
+              "TkOneLoopDensity"
+            ]
+          }
+        ]
+      },
+      "QuadSourceIntegral": {
+        "count": 1161,
+        "digest": "5032dff42c5fbbcdac791c408dfa45ddf1ddc7c60a442f0c88f1a355f3308249",
+        "tag_sets": [
+          {
+            "count": 1161,
+            "digest": "5032dff42c5fbbcdac791c408dfa45ddf1ddc7c60a442f0c88f1a355f3308249",
+            "tags": [
+              "GkOneLoopDensity",
+              "LargestSourceRedshift_3.3003e+16",
+              "ResponseRedshiftGrid_130_83d8c56a",
+              "ResponseSparsenessZ_12",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1468_9ef15300",
+              "TkOneLoopDensity"
+            ]
+          }
+        ]
+      },
+      "QuadSourcePolicy": {
+        "count": 2,
+        "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+        "tag_sets": [
+          {
+            "count": 2,
+            "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+            "tags": []
+          }
+        ]
+      },
+      "TkNumericIntegration": {
+        "count": 3,
+        "digest": "a1d5096e2bf43e120293cf82f1cc7b83ae16735890ef23811abc95718db74a88",
+        "tag_sets": [
+          {
+            "count": 3,
+            "digest": "a1d5096e2bf43e120293cf82f1cc7b83ae16735890ef23811abc95718db74a88",
+            "tags": [
+              "LargestSourceRedshift_3.3003e+16",
+              "OutsideHorizonEfolds_e3",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1468_9ef15300",
+              "TkOneLoopDensity"
+            ]
+          }
+        ]
+      },
+      "TkWKBIntegration": {
+        "count": 3,
+        "digest": "df614cbf5f04813ff2a6c272be87edb8982128bff8123c93cbc68ad9623d4e12",
+        "tag_sets": [
+          {
+            "count": 3,
+            "digest": "df614cbf5f04813ff2a6c272be87edb8982128bff8123c93cbc68ad9623d4e12",
+            "tags": [
+              "LargestSourceRedshift_3.3003e+16",
+              "OutsideHorizonEfolds_e3",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1468_9ef15300",
+              "TkOneLoopDensity"
+            ]
+          }
+        ]
+      },
+      "redshift": {
+        "count": 1468,
+        "digest": "73760a654e9f1cf9bc172bc49dfef647a479811a3aff91b55e74021ed818a662",
+        "tag_sets": [
+          {
+            "count": 1468,
+            "digest": "73760a654e9f1cf9bc172bc49dfef647a479811a3aff91b55e74021ed818a662",
+            "tags": []
+          }
+        ]
+      },
+      "store_tag": {
+        "count": 10,
+        "digest": "8a14ad8c5cacbc0f80f8bef77f8fb07aa6aa34b399a7cb8b605f8303f48df858",
+        "tag_sets": [
+          {
+            "count": 10,
+            "digest": "8a14ad8c5cacbc0f80f8bef77f8fb07aa6aa34b399a7cb8b605f8303f48df858",
+            "tags": []
+          }
+        ]
+      },
+      "tolerance": {
+        "count": 7,
+        "digest": "f8f28bf518afcf15e4c5b6010586a521bb2def0290d86db11f2bbb29ca8c6255",
+        "tag_sets": [
+          {
+            "count": 7,
+            "digest": "f8f28bf518afcf15e4c5b6010586a521bb2def0290d86db11f2bbb29ca8c6255",
+            "tags": []
+          }
+        ]
+      },
+      "version": {
+        "count": 1,
+        "digest": "482c17e477216a7821fbd15f13e17852f1f9c0a8993a00e12b092fca8d7f2d9a",
+        "tag_sets": [
+          {
+            "count": 1,
+            "digest": "482c17e477216a7821fbd15f13e17852f1f9c0a8993a00e12b092fca8d7f2d9a",
+            "tags": []
+          }
+        ]
+      },
+      "wavenumber": {
+        "count": 3,
+        "digest": "9bfb98b2ee38eac3346ec7ec8be48d2c679e1ff4cbc04f4b9422c4129bddf31a",
+        "tag_sets": [
+          {
+            "count": 3,
+            "digest": "9bfb98b2ee38eac3346ec7ec8be48d2c679e1ff4cbc04f4b9422c4129bddf31a",
+            "tags": []
+          }
+        ]
+      },
+      "wavenumber_exit_time": {
+        "count": 3,
+        "digest": "52d9a1d40f01b6ead705c4499ecad33811293374df112eefd43245eab4a34362",
+        "tag_sets": [
+          {
+            "count": 3,
+            "digest": "52d9a1d40f01b6ead705c4499ecad33811293374df112eefd43245eab4a34362",
+            "tags": []
+          }
+        ]
+      }
+    },
+    "digest": "ed54c3bf78523a1964a4bba30513762b1c6657e5f2e7b39cdd058b66605580f8",
+    "encoding_format": 1,
+    "fingerprint_format": 8,
+    "problems": {},
+    "taken": {
+      "git_dirty": false,
+      "git_head": "3329c5da7a8a9357522208b588445d3d9aa7e7c6",
+      "run_id": "handover-24-Q-a-20261217T122655",
+      "when": "2026-12-17T17:58:03+00:00"
+    }
+  },
+  "fingerprint_sidecar": "not written: /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.manifest.json is not a problem-free registry sidecar (there is none)",
+  "heartbeat": "2026-12-17T17:58:06+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 15842,
+  "stage": "CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete",
+  "state": "done",
+  "units_done": 0,
+  "units_total": null
+}

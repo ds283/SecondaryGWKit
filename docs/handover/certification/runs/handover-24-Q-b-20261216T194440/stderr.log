@@ -1,0 +1,6 @@
+2026-12-16 19:44:48,175	INFO worker.py:2033 -- Started a local Ray instance.
+[36m(raylet)[0m Spilled 2075 MiB, 5784 objects, write throughput 1640 MiB/s. Set RAY_verbose_spill_logs=0 to disable this message.
+[36m(compute_QuadSource_integral pid=26479)[0m /Users/ds283/Documents/Code/SecondaryGWKit-cert24-before/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=26479)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=26479)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=26479)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)

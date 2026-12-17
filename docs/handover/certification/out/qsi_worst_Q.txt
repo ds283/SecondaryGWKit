@@ -1,0 +1,30 @@
+# QuadSourceIntegral worst moves, pair Q; A a55929a893e1cecb B 069c6b165f8a679e
+
+## largest relative to |total_A|
+  k,q,r,zresp=(300000000.0, 33048000.0, 300000000.0, 11695.0)  total A -3.485e-30 B -5.689e-30 |d|=2.2e-30 rel_total=0.632 rel_comp=0.183  A: nq=0 WKB=-3.48e-30 abserr 1.06e-29 B abserr 6.09e-30  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(300000000.0, 3640500.0, 300000000.0, 11695.0)  total A -5.693e-30 B -2.184e-30 |d|=3.51e-30 rel_total=0.616 rel_comp=0.296  A: nq=0 WKB=-5.69e-30 abserr 5.27e-30 B abserr 1.13e-29  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(300000000.0, 33048000.0, 300000000.0, 134380000000.0)  total A 5.884e-24 B 8.171e-24 |d|=2.29e-24 rel_total=0.389 rel_comp=0.00744  A: nq=0 WKB=5.88e-24 abserr 1.03e-22 B abserr 5.65e-23  req_ok A True B True phase_limited A False B True
+  k,q,r,zresp=(33048000.0, 33048000.0, 33048000.0, 738060.0)  total A 2.291e-25 B 1.86e-25 |d|=4.31e-26 rel_total=0.188 rel_comp=0.000379  A: nq=0 WKB=2.29e-25 abserr 3.23e-27 B abserr 1.43e-27  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(300000000.0, 300000000.0, 300000000.0, 11941000000.0)  total A -2.432e-23 B -2.678e-23 |d|=2.45e-24 rel_total=0.101 rel_comp=0.00239  A: nq=0 WKB=-2.43e-23 abserr 5.23e-26 B abserr 1.01e-24  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(300000000.0, 3640500.0, 300000000.0, 8871.7)  total A 3.435e-29 B 3.687e-29 |d|=2.52e-30 rel_total=0.0734 rel_comp=0.0344  A: nq=0 WKB=3.43e-29 abserr 4.27e-31 B abserr 8.44e-30  req_ok A True B True phase_limited A True B True
+
+## largest absolute
+  k,q,r,zresp=(3640500.0, 3640500.0, 3640500.0, 44494000000.0)  total A 9.264e-16 B 9.259e-16 |d|=5.75e-19 rel_total=0.000621 rel_comp=0.000164  A: nq=3.11e-22 WKB=9.26e-16 abserr 3.66e-22 B abserr 2.32e-22  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(3640500.0, 3640500.0, 3640500.0, 19422000000.0)  total A -8.596e-16 B -8.595e-16 |d|=1.56e-19 rel_total=0.000181 rel_comp=7.38e-05  A: nq=-1.39e-22 WKB=-8.6e-16 abserr 1.39e-22 B abserr 1.26e-22  req_ok A True B True phase_limited A True B False
+  k,q,r,zresp=(3640500.0, 3640500.0, 3640500.0, 14733000000.0)  total A 1.865e-15 B 1.865e-15 |d|=1.16e-19 rel_total=6.2e-05 rel_comp=6.2e-05  A: nq=-4.25e-23 WKB=1.87e-15 abserr 1.76e-22 B abserr 1.16e-22  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(3640500.0, 3640500.0, 3640500.0, 33752000000.0)  total A 3.396e-15 B 3.396e-15 |d|=1.13e-19 rel_total=3.34e-05 rel_comp=2.55e-05  A: nq=2.2e-22 WKB=3.4e-15 abserr 2.66e-22 B abserr 4.1e-22  req_ok A True B False phase_limited A True B True
+  k,q,r,zresp=(3640500.0, 3640500.0, 3640500.0, 58655000000.0)  total A 4.571e-15 B 4.571e-15 |d|=1.12e-19 rel_total=2.45e-05 rel_comp=1.81e-05  A: nq=6.17e-15 WKB=-1.6e-15 abserr 3.94e-22 B abserr 3.94e-22  req_ok A True B True phase_limited A False B False
+  k,q,r,zresp=(3640500.0, 33048000.0, 33048000.0, 405830000000.0)  total A 1.715e-15 B 1.715e-15 |d|=1.05e-19 rel_total=6.14e-05 rel_comp=5.3e-05  A: nq=1.99e-15 WKB=-2.72e-16 abserr 3.32e-21 B abserr 3.32e-21  req_ok A True B True phase_limited A False B False
+
+## largest relative to the largest of |numeric_quad|, |WKB_Levin|, |analytic_rad| of A
+  k,q,r,zresp=(300000000.0, 3640500.0, 300000000.0, 11695.0)  total A -5.693e-30 B -2.184e-30 |d|=3.51e-30 rel_total=0.616 rel_comp=0.296  A: nq=0 WKB=-5.69e-30 abserr 5.27e-30 B abserr 1.13e-29  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(300000000.0, 33048000.0, 300000000.0, 11695.0)  total A -3.485e-30 B -5.689e-30 |d|=2.2e-30 rel_total=0.632 rel_comp=0.183  A: nq=0 WKB=-3.48e-30 abserr 1.06e-29 B abserr 6.09e-30  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(33048000.0, 300000000.0, 300000000.0, 8871.7)  total A 1.314e-27 B 1.375e-27 |d|=6.13e-29 rel_total=0.0466 rel_comp=0.0466  A: nq=0 WKB=1.31e-27 abserr 2.47e-30 B abserr 8.55e-30  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(300000000.0, 3640500.0, 300000000.0, 8871.7)  total A 3.435e-29 B 3.687e-29 |d|=2.52e-30 rel_total=0.0734 rel_comp=0.0344  A: nq=0 WKB=3.43e-29 abserr 4.27e-31 B abserr 8.44e-30  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(33048000.0, 3640500.0, 33048000.0, 424700.0)  total A -3.657e-24 B -3.511e-24 |d|=1.45e-25 rel_total=0.0398 rel_comp=0.0338  A: nq=0 WKB=-3.66e-24 abserr 1.86e-27 B abserr 1.29e-27  req_ok A True B True phase_limited A True B True
+  k,q,r,zresp=(300000000.0, 3640500.0, 300000000.0, 33752000000.0)  total A -1.524e-22 B -1.478e-22 |d|=4.58e-24 rel_total=0.0301 rel_comp=0.0301  A: nq=0 WKB=-1.52e-22 abserr 1.6e-24 B abserr 1.26e-23  req_ok A True B True phase_limited A True B True
+
+rows that differ: 829; rel_comp quantiles (median, 90%, 99%, max): 0.00062 0.00304 0.0228 0.296
+   rows with rel_comp > 0.0001: 640
+   rows with rel_comp > 1e-06: 824
+   rows with rel_comp > 1e-08: 829

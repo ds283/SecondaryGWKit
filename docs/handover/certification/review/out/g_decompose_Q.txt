@@ -1,0 +1,9 @@
+after: max |G_WKB - amplitude*sin(theta)|/amplitude = 0
+all              max amplitude move 0.002139  max wrapped phase 0.001632  max G/amp 0.002322 at (phase 0.00103, amp 0.00208, key (33047692.809029832, 1117795426404.7627, (3872.505894305741,)))
+k=3.3048e+07     max amplitude move 0.002139  max wrapped phase 0.001632  max G/amp 0.002322 at (phase 0.00103, amp 0.00208, key (33047692.809029832, 1117795426404.7627, (3872.505894305741,)))
+k=3.6405e+06     max amplitude move 0.001977  max wrapped phase 0.001033  max G/amp 0.001978 at (phase 0.000193, amp 0.00197, key (3640499.999999998, 487917700287.53156, (5105.018721595488,)))
+k=3e+08          max amplitude move 0.001982  max wrapped phase 0.00135  max G/amp 0.002059 at (phase 0.000701, amp 0.00194, key (300000000.0000001, 35353138435671.04, (972964.7814515394,)))
+piece=0          max amplitude move 0.0001208  max wrapped phase 0.0006718  max G/amp 0.0005783 at (phase 0.000654, amp 2.47e-05, key (33047692.809029832, 161605768159362.4, (19421613366.893833,)))
+piece=1          max amplitude move 0.00197  max wrapped phase 0.001059  max G/amp 0.00197 at (phase 1.39e-05, amp 0.00197, key (3640499.999999998, 42781380.60449568, (5105.018721595488,)))
+piece=2          max amplitude move 0.001992  max wrapped phase 0.001632  max G/amp 0.002197 at (phase 0.00119, amp 0.00185, key (33047692.809029832, 3701562488893.3364, (3872.505894305741,)))
+piece=3          max amplitude move 0.002139  max wrapped phase 0.00135  max G/amp 0.002322 at (phase 0.00103, amp 0.00208, key (33047692.809029832, 1117795426404.7627, (3872.505894305741,)))

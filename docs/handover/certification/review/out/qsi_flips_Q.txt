@@ -1,0 +1,6 @@
+('False->False', 'more sub-intervals') 11
+('False->True', 'more sub-intervals') 27
+('True->False', 'more sub-intervals') 65
+('True->True', 'more sub-intervals') 666
+('True->True', 'same') 392
+True->False rows: (unconverged groups before, after): {(0, 1): 56, (0, 2): 8, (0, 4): 1}

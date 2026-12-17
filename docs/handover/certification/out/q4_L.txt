@@ -1,0 +1,31 @@
+# Q4/P4, pair L: declared points []
+# after reading var/handover-24/readings/L-a.jsonl.gz sha256 a3aa3df7defd38167431bd0777dcfe28fa1ece4b154d73632098e6adab3cb2b2
+# before reading var/handover-24/readings/L-b.jsonl.gz sha256 83fb1a46e8799f36699307124c4660690a34713ee94d6fe898bc5eae37b0ca2a
+
+## T: 3 objects, 3 piece rows; objects without pieces: 0
+   piece_index contiguous from 0 in every object: True (0 not)
+   P4: pieces == 1 + (declared points strictly inside the WKB range) in every object: True (0 objects not)  []
+   (pieces, points inside) -> objects: {(1, 0): 3}
+      k=1e+05: {(1, 0): 1}
+      k=3.1623e+05: {(1, 0): 1}
+      k=1e+06: {(1, 0): 1}
+   (value rows on that piece index, objects having it): {0: (2209, 3)}
+   every value row's piece_index names a piece of its object: True
+
+## G: 3477 objects, 3477 piece rows; objects without pieces: 0
+   piece_index contiguous from 0 in every object: True (0 not)
+   P4: pieces == 1 + (declared points strictly inside the WKB range) in every object: True (0 objects not)  []
+   (pieces, points inside) -> objects: {(1, 0): 3477}
+      k=1e+05: {(1, 0): 1159}
+      k=3.1623e+05: {(1, 0): 1159}
+      k=1e+06: {(1, 0): 1159}
+   (value rows on that piece index, objects having it): {0: (147642, 3477)}
+   every value row's piece_index names a piece of its object: True
+
+P4 holds on L: True
+
+## QuadSourceIntegral partitions: 864 rows before, 864 after, paired 864
+   regions per row, before: {1: 291, 2: 331, 3: 230, 4: 12}  after: {1: 291, 2: 331, 3: 230, 4: 12}
+   regions after minus regions before -> rows: {0: 864}
+   rows whose after partition lists declared_points: 0; rows with an edge not in the before partition: 0
+   extra edges in total 0: at a point G declares 0; at a point only Tq/Tr declare 0; at no declared point 0; edges of the before partition missing after: 0

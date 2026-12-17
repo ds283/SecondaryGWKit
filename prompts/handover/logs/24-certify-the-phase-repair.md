@@ -374,3 +374,179 @@ Six of six checks passed. The orchestrator's own files are under the main checko
     before anything is compared.
 
   It is put to the user with Part A's result.
+
+---
+
+# Part B — on the Mac Studio, under the lock
+
+**Commit:** none on the Mac Studio (dispatch rule). The orchestrator copied `var/handover-24/` back and made the
+records commit after its review, below. This section is the session's draft, `LOG_PART_B_DRAFT.md`, as it wrote it,
+but for this line, the heading and the link paths.
+**Model:** Claude Sonnet 5.5, in a Claude Code session on the Mac Studio (mps026298), dispatched by the orchestrator.
+**Dates:** 2026-12-16 18:09 UTC to 2026-12-17 19:15 UTC.
+**Result:** COMPLETE WITH DEVIATIONS, no stop. P1, P2 and P4 held; P3 held with exceedances in inside classes
+(`CERTIFICATION.md` §2). Q1–Q6 answered.
+
+## The trees and worktrees
+
+Each a detached worktree of the main checkout, with the venv symlinked; the main checkout was at `3329c5da7` and clean
+throughout, and no git command that writes to it was run but `git worktree add` and `git worktree remove`.
+- before: `/Users/ds283/Documents/Code/SecondaryGWKit-cert24-before` at `261f53eb055f7de9eb634d23b166d534bc975eaf`;
+- after: `…-cert24-after` at `3329c5da7a8a9357522208b588445d3d9aa7e7c6`;
+- r35: `…-cert24-r35` at `9ac989aeda4b5c8a828d21896ce409a8fc6a4c99`.
+
+To read at `before` and `r35`, the after tree's `tools/store_value_diff.py` (SHA-256 `f3d8276b…`) was copied over each
+worktree's own and restored with `git checkout --` before removal. `git status --short --ignored` showed only
+`venv` in each worktree at the end, and after the restoration. All three worktrees were removed.
+
+## The window
+
+The user said the Mac Studio "won't be busy now" and gave no end time. The window was treated as open. **Estimates
+against actuals** (§2.2; end = last heartbeat of the run, exit = the waiter's release):
+
+| build | estimate | launched (UTC) | ended | wall |
+|---|---|---|---|---|
+| L-b | 53.4 min (R35) | 16 Dec 18:13:02 | 19:08:38 (exit seen 19:09:38) | 55 m 35 s |
+| L-a | 55–70 min | 19:09:51 | 19:44:01 (19:44:24) | 34 m 9 s |
+| Q-b | "never built"; unknown | 19:44:40 | 17 Dec 12:25:58 (12:26:45) | 16 h 41 m 18 s |
+| Q-a | within ~1.5× of Q-b | 17 Dec 12:26:54 | 17:58:06 (17:58:35) | 5 h 31 m 11 s |
+| R35 rebuild (fifth, approved) | 53.4 min | 17:58:55 | 18:52:59 (18:53:30) | 54 m 2 s |
+
+## The lock's steps (all exit 0; each its own shell command, output by `>>`)
+
+| step | time (UTC) |
+|---|---|
+| status / ray-processes (look) | 16 Dec 18:07 |
+| acquire (purpose: handover prompt 24 Part B, four builds and readers) | 16 Dec 18:12:50 |
+| set-pid 7555 (L-b) | 18:13:30 |
+| set-pid 19730 (L-a) | 19:10:20 |
+| set-pid 26423 (Q-b) | 19:45:10 |
+| set-pid 15842 (Q-a) | 17 Dec 12:27:23 |
+| set-pid 52701 (R35 rebuild) | 17:59:26 |
+| `ray-processes`: none listed | 19:12 |
+| release | 19:12:39 |
+| status after: free; ray processes none | just after 19:12:39 |
+
+The lock was held for the five builds, the readings, the comparisons and the readers (09's precedent: no per-reader
+`set-pid`). `runregistrykit list` at the end: 150 runs, all finished, none running; the five new runs are `done`, exit 0.
+
+## Every launch's argv and pid
+
+[`certification/out/argv_comparison.txt`](../../../docs/handover/certification/out/argv_comparison.txt) holds main.py's argv for each run and the
+diff against R35's. The drivers, from `scripts/launch_build.sh` and `scripts/launch_r35_rebuild.sh`, detached by
+`nohup … &` with stdin from `/dev/null` and output into `certification/runs/*.launch.log`:
+- L-b, L-a, Q-b, Q-a: `RunDrivers/scoped_pipeline_run.py --k-min K1 --k-max K2 --k-count 3 --cpus 6 --models M
+  --register SLUG --purpose … --campaign handover --prompt 24 -- --database … --job-name handover-24-SLUG --shards 4
+  --zend 250 --source-samples-log10z 100`; pids 7555, 19730, 26423, 15842. L: `1e5`–`1e6`, `LambdaCDM`. Q: `3.6405e6`–`3e8`,
+  `QCD_Cosmology`.
+- R35 rebuild: `RunDrivers/quadsource_atol_sweep.py --build --rehearsal --database …/handover-24-r35-rebuild.sqlite
+  --job-name handover-24-r35-rebuild --atol 1e-32 --rtol 1e-7 --cpus 6 --register r35-rebuild --purpose … --campaign
+  handover --prompt 24`; pid 52701. R35's own argv, but for the names and `--campaign`/`--prompt`.
+
+## Every comparison's exit code
+
+| comparison | exit (text) | exit (`--json`) | files |
+|---|---|---|---|
+| L: L-b against L-a, three `--pair` specs | 1 | 1 | `out/L.*` |
+| Q: Q-b against Q-a, three `--pair` specs | 1 | 1 | `out/Q.*` |
+| B-R35: rebuild against L-b, no `--pair` | 1 | 1 | `out/B-R35.*` |
+
+The readings: five, `readings/{L-b,L-a,Q-b,Q-a,R35rebuild}.jsonl.gz`, each exit 0, at 18:54–18:55 on 17 Dec.
+
+## The checks the prompt's §2.4 and §4 ask for
+
+- **Stores:** the five stores' files hashed before the readings and after the readers: `cmp` equal. No store but the five
+  new ones was written. A listing of `var/datastores` before and after is not needed: the only new files are the five
+  stores' (25 files).
+- **R35:** no store files existed to hash (see deviation 1); the sidecar `levin-phase-floor-09-r35.manifest.json` has the
+  same SHA-256 (`5c09a997…`) as at the start of the session.
+- **Fingerprints** (`out/fingerprint_*.txt`): the after stores at the after tree, format 8: L-a `8d0feb91dfd0c60f…`,
+  Q-a `ed54c3bf78523a19…`, each equal to the digest in its run's `status.json`. The before stores and the rebuild at their
+  own tree, format 6: L-b and the rebuild `1b332ffa948a3dbd…` (R35's), Q-b `2c71970d108635ed…`. `store fingerprint` is
+  read-only here (no `--write`).
+- **Readers** (`out/readers_L-a.txt`, `out/readers_Q-a.txt`; `readers/`): the six `extract_*.py` of levin-phase-floor 09
+  on each after store, at the after tree, `--ray-address local`, model `LambdaCDM` on L-a and `QCD_Cosmology` on Q-a.
+  12 of 12 exit 0; each store byte-identical (SHA-256, mtime, size, no journal) before and after each reader; 0
+  Tracebacks. The readers' outputs: 407 MB under `readers/`.
+- **Q4's counts, Q6's times:** `out/q4_*.txt`, `out/q6_cost.txt`.
+
+## Deviations from the prompt
+
+1. **R35 was gone; B-R35 is made against a rebuild.** `STRUCTURALLY REQUIRED`. R35's store was retired on
+   2026-12-13T08:27:33Z. The user approved (through the orchestrator) a fifth build at `9ac989ae`, with R35's driver and
+   argv, to `var/datastores/handover-24-r35-rebuild.sqlite`. Its fingerprint equals R35's; no value is thereby
+   certified. B-R35 certifies prompts 20–21 for that rebuild.
+2. **The scope was reached through `scoped_pipeline_run.py`, not the sweep driver.** `IMPLEMENTATION CHOICE`, as §2.3
+   allows if the scope is identical in value. The k sample is the same `np.logspace(…).tolist()`; `main.py`'s
+   `DEFAULT_QUADRATURE_ATOL/RTOL` are `1e-32`/`1e-7`, the values the sweep driver substitutes. The two drivers' texts
+   differ; see `out/argv_comparison.txt`.
+3. **A fifth build and a dozen extra scripts.** `IMPLEMENTATION CHOICE`. Records are in `certification/scripts/`:
+   `classify_diff.py`, `q3_analysis.py`, `q4_pieces.py`, `qsi_worst.py`, `qsi_beyond.py`, `q6_cost.py`, `rdlib.py`,
+   `qcd_scope_check.py`, `compare.sh`, `read_store.sh`, `launch_*.sh`, `run_all_readers.sh`,
+   `run_readers_worktree.sh`. The last is 09's with one line changed (`--models` takes `$READERS_MODEL`, so the QCD
+   store could be read).
+4. **QCD scope check.** `IMPLEMENTATION CHOICE`. `scripts/qcd_scope_check.py` (prompt 22/23's harness) found at each of
+   the three $k$ at least two declared points inside both $T$'s and $G$'s WKB range ($3.64\times10^6$ and $3.30\times10^7$:
+   2 each; $3\times10^8$: 3 each). `out/qcd_scope_check.out`.
+5. **A stray `find /` ran in the background early on.** `UNINTENDED DRIFT`. A system-wide search for R35's files was
+   started at about 18:09, before L-b launched, and reported done only later. It read the disk, wrote nothing. It may have
+   overlapped L-b's start. The effect on L-b's timing is not visible: its `QuadSourceIntegral` (3,204 s) is within 4% of
+   the R35 rebuild's (3,114 s) and R35's (3,075 s).
+6. **The `stat` on PATH is GNU's.** `IMPLEMENTATION CHOICE`. As 09's script warns: `/usr/bin/stat -f` used. One KEPT-file
+   draft was written with the wrong `stat` and rewritten at once.
+7. **A shell loop mis-split a spec string under zsh** (`set -- $spec`), at the first reading. `UNINTENDED DRIFT`; the first
+   attempt failed at once with exit 2, wrote no reading, and its outputs were deleted before the rerun.
+8. **Peak memory of the classifier.** `IMPLEMENTATION CHOICE`. Q's full `--json` is 2.3 GB; `classify_diff.py` loads it
+   (peak 6.5 GB). Left as is (`issues.md` §4).
+
+## Observations not acted on
+
+- `issues.md` §2–§5: prediction exceedances, cost observations, the tool's JSON size, the misleading 100% progress line.
+- The wording of `predictions.md` for G's piece-0 "no change" is consistent with the store: `GkWKBValue.theta_div_2pi`
+  moved in no piece-0 row, in either pair.
+- No package was patched; no `ray stop`; no store was written by a reader or a reading.
+
+## State handed back
+
+- `var/handover-24/`: `CERTIFICATION.md` (draft), this file, `certification/` (`scripts/`, `out/`, `runs/`,
+  `issues.md`), `readings/`, `readers/`, `KEPT_ON_MAC_STUDIO.txt`, `SHA256SUMS`.
+- The five stores stay under `var/datastores/handover-24-{lcdm,qcd}-{before,after}*` and `…-r35-rebuild*`.
+- Lock: free. Registry: nothing running. Worktrees: removed. Main checkout: clean, at `3329c5da7`.
+
+## Orchestrator review of Part B (2026-12-17)
+
+Seven of seven checks passed; `docs/handover/CERTIFICATION.md` §8.1 records each. The orchestrator's scripts and
+outputs are under `docs/handover/certification/review/`. They ran on the Mac Studio after the lock's release,
+Ray-free, reading only the five readings and, for check 5's recount, Q-a's four shards through `sqlite3` opened
+read-only and immutable; the 25 store files' SHA-256 equal the `KEPT` list's afterwards.
+
+**What the review found that Part B did not report.**
+- **Every P3 exceedance is explained** (`CERTIFICATION.md` §8.2), and none by the off-grid $k$ the draft proposed:
+  - `QuadSourceIntegral`: cancellation inside `WKB_Levin`, and two moved $T$ factors where P3 took one;
+  - QCD `G_WKB`: an amplitude move, below a declared point only, which prompt 23's $1.423\times10^{-4}$ against the
+    tight reference puts almost wholly in the before tree;
+  - `Levin_z_dtheta_dlogz`: $1.36\times10^{-3}$ relative, with `Levin_z` unmoved;
+  - `GkSourceValue.theta_div_2pi`: equal to the before tree's `raw_theta_div_2pi` on every piece-0 row, both pairs.
+- **QCD's `total_converged` flips in 92 rows** (65 lost, 27 gained), all in rows whose partition gained sub-intervals;
+  opened as `[24-qcds-re-match-edges-leave-65-quadsource-rows-unconverged]`.
+- **Q6's saving** is half the Levin work on LambdaCDM, and on QCD a per-evaluation cost this record cannot separate
+  from the machine's load.
+
+**The orchestrator's changes to Part B's drafts.** `CERTIFICATION.md`: the heading and status line, pointers to §8
+in Q3, Q6 and P3, and §8, which is new. The log: the heading, the commit line and one link (above). Both drafts are
+otherwise as written.
+
+**Deviations of the orchestrator's own.**
+1. **The readers' outputs and `SHA256SUMS` are not committed.** `IMPLEMENTATION CHOICE`. 407 MB in 6,948 files; the
+   prompt keeps only files over 2 MB on the Mac Studio, but committing these would make the records 160 times their
+   size for outputs no check reads. They stay under `var/handover-24/` on both machines; `SHA256SUMS` is named by its
+   SHA-256 in `CERTIFICATION.md` §8.
+2. **`certification/review/` is added to the records**, and to CLAUDE.md's black paragraph with `scripts/`.
+   `IMPLEMENTATION CHOICE`: the review's figures need their scripts beside them.
+3. **A zsh word-splitting slip in the orchestrator's first `qsi_work.py` loop** (`set -- $p`), the same as Part B's
+   deviation 7. `UNINTENDED DRIFT`: the three runs failed at once on a missing file, and their output was
+   overwritten by the rerun.
+
+**Issues.** Opened on the board's §3 (and indexed): `[24-qcds-re-match-edges-leave-65-quadsource-rows-unconverged]`,
+`[24-store-value-diffs-json-report-writes-every-differing-value-row]`,
+`[24-the-registry-reads-100-percent-while-quadsource-integrals-run-for-hours]`. Nothing is closed.

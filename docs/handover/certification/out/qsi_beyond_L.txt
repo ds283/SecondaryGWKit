@@ -1,0 +1,4 @@
+# pair L: rows with a changed total 573 of 864; with |d|/|total_A| > 0.00015: 37; of those within the larger of the two rows' own total_abserr: 0; phase-limited in either: 30
+   k=1e+05: 4 beyond the bar, 0 within own abserr, 3 phase-limited
+   k=3.1623e+05: 14 beyond the bar, 0 within own abserr, 13 phase-limited
+   k=1e+06: 19 beyond the bar, 0 within own abserr, 14 phase-limited

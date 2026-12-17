@@ -1,0 +1,101 @@
+{
+  "argv": [
+    "RunDrivers/quadsource_atol_sweep.py",
+    "--build",
+    "--rehearsal",
+    "--database",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-r35-rebuild.sqlite",
+    "--job-name",
+    "handover-24-r35-rebuild",
+    "--atol",
+    "1e-32",
+    "--rtol",
+    "1e-7",
+    "--cpus",
+    "6",
+    "--register",
+    "r35-rebuild",
+    "--purpose",
+    "handover prompt 24 Part B, fifth build: rebuild of the retired levin-phase-floor-09 R35 (retired 2026-12-13T08:27:33Z), standing in for it. Tree 9ac989ae (R35's) in worktree SecondaryGWKit-cert24-r35, R35's driver quadsource_atol_sweep.py (b0135218) and argv but for the names (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus; Python 3.13.16) on the Mac Studio; its fingerprint is compared with R35's 1b332ffa (a scope check only), then it is read at 9ac989ae and compared with L-b (B-R35, Q5)",
+    "--campaign",
+    "handover",
+    "--prompt",
+    "24"
+  ],
+  "campaign": "handover",
+  "checkpoint": null,
+  "created": "2026-12-17T17:58:57+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-cert24-r35",
+  "expected_units": null,
+  "git_dirty": false,
+  "git_head": "9ac989aeda4b5c8a828d21896ce409a8fc6a4c99",
+  "heartbeat_means": "Refreshed when the pipeline writes a line to stdout, at most once per 30 s, and the line it came from is the `stage` in status.json. RayWorkPool prints only after ray.wait has returned completed work, so a fresh heartbeat means work completed recently -- stronger than 'the parent process is alive', and a parent blocked for ever inside ray.get prints nothing and goes stale. It does NOT mean any Ray actor is progressing, and the converse does not hold: a stage that prints nothing for longer than the staleness window (one long work item, a background-model build) is reported stale while it is legitimately working. Stale means go and look.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "24",
+  "purpose": "handover prompt 24 Part B, fifth build: rebuild of the retired levin-phase-floor-09 R35 (retired 2026-12-13T08:27:33Z), standing in for it. Tree 9ac989ae (R35's) in worktree SecondaryGWKit-cert24-r35, R35's driver quadsource_atol_sweep.py (b0135218) and argv but for the names (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus; Python 3.13.16) on the Mac Studio; its fingerprint is compared with R35's 1b332ffa (a scope check only), then it is read at 9ac989ae and compared with L-b (B-R35, Q5)",
+  "results": "var/datastores/handover-24-r35-rebuild.sqlite",
+  "results_store_id": null,
+  "run_id": "handover-24-r35-rebuild-20261217T175857",
+  "scope": "REHEARSAL build, not A3 v2: main.py's own unfiltered QuadSourceIntegral work list at atol=1e-32 rtol=1e-07, 6 cpus, LambdaCDM, 3 log-spaced k over 100000-1e+06 /Mpc, zend 250, into handover-24-r35-rebuild.sqlite",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit-cert24-r35/RunDrivers/quadsource_atol_sweep.py",
+  "script_sha256": "b0135218ede395a56ad526a64427537cdebe5a1f34169885072378fd91d94f19",
+  "unit": null
+}

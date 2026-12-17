@@ -1,0 +1,47 @@
+store:    /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite
+digest:   ed54c3bf78523a1964a4bba30513762b1c6657e5f2e7b39cdd058b66605580f8
+format:   8
+classes:  (count, digest; then each tag set)
+  version                     1  482c17e47721
+                              1  482c17e47721  []
+  store_tag                  10  8a14ad8c5cac
+                             10  8a14ad8c5cac  []
+  redshift                 1468  73760a654e9f
+                           1468  73760a654e9f  []
+  wavenumber                  3  9bfb98b2ee38
+                              3  9bfb98b2ee38  []
+  tolerance                   7  f8f28bf518af
+                              7  f8f28bf518af  []
+  LambdaCDM                   1  dcbaa9d413d4
+                              1  dcbaa9d413d4  []
+  QCD_Cosmology               1  178439a39e42
+                              1  178439a39e42  []
+  IntegrationSolver           7  9004e8e8cf2a
+                              7  9004e8e8cf2a  []
+  GkSourcePolicy              2  064c7949b330
+                              2  064c7949b330  []
+  QuadSourcePolicy            2  064c7949b330
+                              2  064c7949b330  []
+  wavenumber_exit_time        3  52d9a1d40f01
+                              3  52d9a1d40f01  []
+  BackgroundModel             1  c1cb0228f124
+                              1  c1cb0228f124  [LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]
+  TkNumericIntegration        3  a1d5096e2bf4
+                              3  a1d5096e2bf4  [LargestSourceRedshift_3.3003e+16, OutsideHorizonEfolds_e3, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_9ef15300, TkOneLoopDensity]
+  TkWKBIntegration            3  df614cbf5f04
+                              3  df614cbf5f04  [LargestSourceRedshift_3.3003e+16, OutsideHorizonEfolds_e3, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_9ef15300, TkOneLoopDensity]
+  GkNumericIntegration     1565  e0e605d4facd
+                           1565  e0e605d4facd  [GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_83d8c56a, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_9ef15300]
+  GkWKBIntegration         4404  2f6a97ea4a08
+                           4404  2f6a97ea4a08  [GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_83d8c56a, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_9ef15300]
+  GkSource                  390  4c026c76c2c4
+                            390  4c026c76c2c4  [GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_83d8c56a, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_9ef15300]
+  GkSourcePolicyData        390  b61778bcde93
+                            390  b61778bcde93  []
+  QuadSource                  6  a95b6f6bc240
+                              6  a95b6f6bc240  [LargestSourceRedshift_3.3003e+16, OutsideHorizonEfolds_e3, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_9ef15300, TkOneLoopDensity]
+  QuadSourceIntegral       1161  5032dff42c5f
+                           1161  5032dff42c5f  [GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_83d8c56a, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_9ef15300, TkOneLoopDensity]
+  OneLoopIntegral             0  e3b0c44298fc
+problems: none
+recorded: none recorded (the sidecar is absent)

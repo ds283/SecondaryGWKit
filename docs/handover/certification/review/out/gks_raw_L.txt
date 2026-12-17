@@ -1,0 +1,1 @@
+{('unmoved', 'after==raw_before'): 67517, 'unset': 22011, ('moved', 'after==raw_before'): 80125}

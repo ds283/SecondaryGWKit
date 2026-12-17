@@ -1,0 +1,31 @@
+# Q4/P4, pair Q: declared points [42533685.43220589, 11872142813.46822, 864478111114.0702]
+# after reading var/handover-24/readings/Q-a.jsonl.gz sha256 069c6b165f8a679e322a1e8d36c9f0a9ce0d067547a27ea7157f1fd362b6de83
+# before reading var/handover-24/readings/Q-b.jsonl.gz sha256 a55929a893e1cecb282ae2674e8f58385fb2f9f5c24a16d1a0d39f767d9f0558
+
+## T: 3 objects, 10 piece rows; objects without pieces: 0
+   piece_index contiguous from 0 in every object: True (0 not)
+   P4: pieces == 1 + (declared points strictly inside the WKB range) in every object: True (0 objects not)  []
+   (pieces, points inside) -> objects: {(3, 2): 2, (4, 3): 1}
+      k=3.6405e+06: {(3, 2): 1}
+      k=3.3048e+07: {(3, 2): 1}
+      k=3e+08: {(4, 3): 1}
+   (value rows on that piece index, objects having it): {0: (368, 3), 1: (719, 3), 2: (1320, 3), 3: (531, 1)}
+   every value row's piece_index names a piece of its object: True
+
+## G: 4404 objects, 9743 piece rows; objects without pieces: 0
+   piece_index contiguous from 0 in every object: True (0 not)
+   P4: pieces == 1 + (declared points strictly inside the WKB range) in every object: True (0 objects not)  []
+   (pieces, points inside) -> objects: {(1, 0): 1593, (2, 1): 774, (3, 2): 1546, (4, 3): 491}
+      k=3.6405e+06: {(1, 0): 531, (2, 1): 258, (3, 2): 679}
+      k=3.3048e+07: {(1, 0): 531, (2, 1): 258, (3, 2): 664, (4, 3): 15}
+      k=3e+08: {(1, 0): 531, (2, 1): 258, (3, 2): 203, (4, 3): 476}
+   (value rows on that piece index, objects having it): {0: (68278, 4404), 1: (81265, 2811), 2: (83955, 2037), 3: (23077, 491)}
+   every value row's piece_index names a piece of its object: True
+
+P4 holds on Q: True
+
+## QuadSourceIntegral partitions: 1161 rows before, 1161 after, paired 1161
+   regions per row, before: {1: 332, 2: 489, 3: 335, 4: 5}  after: {1: 332, 2: 36, 3: 72, 4: 209, 5: 371, 6: 141}
+   regions after minus regions before -> rows: {0: 392, 1: 139, 2: 207, 3: 423}
+   rows whose after partition lists declared_points: 769; rows with an edge not in the before partition: 769
+   extra edges in total 1822: at a point G declares 1806; at a point only Tq/Tr declare 16; at no declared point 0; edges of the before partition missing after: 0

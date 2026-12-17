@@ -1,0 +1,514 @@
+# Q3 tables, pair Q
+# A (before) reading var/handover-24/readings/Q-b.jsonl.gz sha256 a55929a893e1cecb282ae2674e8f58385fb2f9f5c24a16d1a0d39f767d9f0558
+# B (after)  reading var/handover-24/readings/Q-a.jsonl.gz sha256 069c6b165f8a679e322a1e8d36c9f0a9ce0d067547a27ea7157f1fd362b6de83
+   [TkWKBIntegration.TkWKBValue] rows A 2938, rows B 2938, pairs 2938, unpaired 0
+
+## TkWKBValue (by k, by piece of B)
+[all]
+   H_ratio                n=   2938 differ=      0 max|d|=0 max|d|/|a|=0
+   friction               n=   2938 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=   2938 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=   2938 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_rad         n=   2938 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_rad    n=   2938 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_w           n=   2938 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_w      n=   2938 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=   2938 differ=   2938 max|d|=0.001511 max|d|/|a|=0.5144 max|wrap(d)|=0.001511
+   theta_div_2pi          n=   2938 differ=   2570 max|dN|=301504 dN histogram (top) [(301504, 531), (33211, 531), (3656, 531), (1176, 258), (127, 258), (12, 258)]
+   theta_residual         n=   2938 differ=   2938 max|d|=6.284 max|d|/|a|=3.564 max|wrap(d)|=0.001511
+   T_WKB                  n=   2938 differ=   2938 max|d|=4.518e-06 max|d|/|a|=0.5151 max|d|/|M_B|=0.00197
+[k=3.3048e+07]
+   H_ratio                n=    974 differ=      0 max|d|=0 max|d|/|a|=0
+   friction               n=    974 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=    974 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=    974 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_rad         n=    974 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_rad    n=    974 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_w           n=    974 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_w      n=    974 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=    974 differ=    974 max|d|=0.0008791 max|d|/|a|=0.5144 max|wrap(d)|=0.0008791
+   theta_div_2pi          n=    974 differ=    789 max|dN|=33211 dN histogram (top) [(33211, 531), (127, 258)]
+   theta_residual         n=    974 differ=    974 max|d|=6.284 max|d|/|a|=3.546 max|wrap(d)|=0.0008791
+   T_WKB                  n=    974 differ=    974 max|d|=4.518e-06 max|d|/|a|=0.5151 max|d|/|M_B|=0.001547
+[k=3.6405e+06]
+   H_ratio                n=    871 differ=      0 max|d|=0 max|d|/|a|=0
+   friction               n=    871 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=    871 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=    871 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_rad         n=    871 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_rad    n=    871 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_w           n=    871 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_w      n=    871 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=    871 differ=    871 max|d|=0.0005411 max|d|/|a|=0.4578 max|wrap(d)|=0.0005411
+   theta_div_2pi          n=    871 differ=    789 max|dN|=3656 dN histogram (top) [(3656, 531), (12, 258)]
+   theta_residual         n=    871 differ=    871 max|d|=6.284 max|d|/|a|=3.562 max|wrap(d)|=0.0005411
+   T_WKB                  n=    871 differ=    871 max|d|=1.194e-06 max|d|/|a|=0.4578 max|d|/|M_B|=0.00197
+[k=3e+08]
+   H_ratio                n=   1093 differ=      0 max|d|=0 max|d|/|a|=0
+   friction               n=   1093 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=   1093 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=   1093 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_rad         n=   1093 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_rad    n=   1093 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_w           n=   1093 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_w      n=   1093 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=   1093 differ=   1093 max|d|=0.001511 max|d|/|a|=0.2152 max|wrap(d)|=0.001511
+   theta_div_2pi          n=   1093 differ=    992 max|dN|=301504 dN histogram (top) [(301504, 531), (1176, 258), (15, 203)]
+   theta_residual         n=   1093 differ=   1093 max|d|=6.283 max|d|/|a|=3.564 max|wrap(d)|=0.001511
+   T_WKB                  n=   1093 differ=   1093 max|d|=1.061e-06 max|d|/|a|=0.2155 max|d|/|M_B|=0.001286
+[piece=0]
+   H_ratio                n=    368 differ=      0 max|d|=0 max|d|/|a|=0
+   friction               n=    368 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=    368 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=    368 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_rad         n=    368 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_rad    n=    368 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_w           n=    368 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_w      n=    368 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=    368 differ=    368 max|d|=0.001511 max|d|/|a|=0.05102 max|wrap(d)|=0.001511
+   theta_div_2pi          n=    368 differ=      0 max|dN|=0 dN histogram (top) []
+   theta_residual         n=    368 differ=    368 max|d|=0.001511 max|d|/|a|=0.0008574 max|wrap(d)|=0.001511
+   T_WKB                  n=    368 differ=    368 max|d|=4.518e-06 max|d|/|a|=0.05659 max|d|/|M_B|=0.001217
+[piece=1]
+   H_ratio                n=    719 differ=      0 max|d|=0 max|d|/|a|=0
+   friction               n=    719 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=    719 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=    719 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_rad         n=    719 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_rad    n=    719 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_w           n=    719 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_w      n=    719 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=    719 differ=    719 max|d|=0.001305 max|d|/|a|=0.4578 max|wrap(d)|=0.001305
+   theta_div_2pi          n=    719 differ=    719 max|dN|=127 dN histogram (top) [(127, 258), (12, 258), (15, 203)]
+   theta_residual         n=    719 differ=    719 max|d|=6.284 max|d|/|a|=3.564 max|wrap(d)|=0.001305
+   T_WKB                  n=    719 differ=    719 max|d|=2.442e-07 max|d|/|a|=0.4578 max|d|/|M_B|=0.001286
+[piece=2]
+   H_ratio                n=   1320 differ=      0 max|d|=0 max|d|/|a|=0
+   friction               n=   1320 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=   1320 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=   1320 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_rad         n=   1320 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_rad    n=   1320 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_w           n=   1320 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_w      n=   1320 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=   1320 differ=   1320 max|d|=0.001052 max|d|/|a|=0.5144 max|wrap(d)|=0.001052
+   theta_div_2pi          n=   1320 differ=   1320 max|dN|=33211 dN histogram (top) [(33211, 531), (3656, 531), (1176, 258)]
+   theta_residual         n=   1320 differ=   1320 max|d|=6.284 max|d|/|a|=3.562 max|wrap(d)|=0.001052
+   T_WKB                  n=   1320 differ=   1320 max|d|=3.743e-11 max|d|/|a|=0.5151 max|d|/|M_B|=0.00197
+[piece=3]
+   H_ratio                n=    531 differ=      0 max|d|=0 max|d|/|a|=0
+   friction               n=    531 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=    531 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=    531 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_rad         n=    531 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_rad    n=    531 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_T_w           n=    531 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Tprime_w      n=    531 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=    531 differ=    531 max|d|=0.0004624 max|d|/|a|=0.09291 max|wrap(d)|=0.0004624
+   theta_div_2pi          n=    531 differ=    531 max|dN|=301504 dN histogram (top) [(301504, 531)]
+   theta_residual         n=    531 differ=    531 max|d|=6.283 max|d|/|a|=3.545 max|wrap(d)|=0.0004624
+   T_WKB                  n=    531 differ=    531 max|d|=3.174e-16 max|d|/|a|=0.1587 max|d|/|M_B|=0.0007037
+   [GkWKBIntegration.GkWKBValue] rows A 256575, rows B 256575, pairs 256575, unpaired 0
+
+## GkWKBValue (by k, by piece of B)
+[all]
+   H_ratio                n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_w           n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_w      n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n= 256575 differ= 256019 max|d|=6.283 max|d|/|a|=3.037e+05 max|wrap(d)|=0.001632
+   theta_div_2pi          n= 256575 differ= 187886 max|dN|=522056 dN histogram (top) [(6331, 26831), (57505, 22135), (522054, 15365), (21, 12684), (222, 9936), (2047, 7383)]
+   theta_residual         n= 256575 differ= 256314 max|d|=6.284 max|d|/|a|=3.727e+13 max|wrap(d)|=0.001632
+   G_WKB                  n= 256575 differ= 256245 max|d|=4.948e+17 max|d|/|a|=55.25 max|d|/|amplitude_B|=0.002322
+[k=3.3048e+07]
+   H_ratio                n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_w           n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_w      n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  85508 differ=  85371 max|d|=6.283 max|d|/|a|=1.287e+04 max|wrap(d)|=0.001632
+   theta_div_2pi          n=  85508 differ=  59656 max|dN|=57506 dN histogram (top) [(57505, 22135), (222, 9936), (221, 1380), (57503, 799), (57504, 799), (57506, 519)]
+   theta_residual         n=  85508 differ=  85422 max|d|=6.284 max|d|/|a|=9.712e+12 max|wrap(d)|=0.001632
+   G_WKB                  n=  85508 differ=  85405 max|d|=9.984e+16 max|d|/|a|=15.33 max|d|/|amplitude_B|=0.002322
+[k=3.6405e+06]
+   H_ratio                n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_w           n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_w      n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  80703 differ=  80617 max|d|=6.282 max|d|/|a|=26.3 max|wrap(d)|=0.001033
+   theta_div_2pi          n=  80703 differ=  59587 max|dN|=6332 dN histogram (top) [(6331, 26831), (21, 12627), (20, 1104), (6332, 846), (6329, 658), (6330, 570)]
+   theta_residual         n=  80703 differ=  80626 max|d|=6.284 max|d|/|a|=7.766e+11 max|wrap(d)|=0.001033
+   G_WKB                  n=  80703 differ=  80621 max|d|=4.948e+17 max|d|/|a|=40.6 max|d|/|amplitude_B|=0.001978
+[k=3e+08]
+   H_ratio                n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_w           n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_w      n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  90364 differ=  90031 max|d|=6.283 max|d|/|a|=3.037e+05 max|wrap(d)|=0.00135
+   theta_div_2pi          n=  90364 differ=  68643 max|dN|=522056 dN histogram (top) [(522054, 15365), (2047, 7383), (30, 5928), (522055, 2071), (29, 1178), (2048, 1150)]
+   theta_residual         n=  90364 differ=  90266 max|d|=6.284 max|d|/|a|=3.727e+13 max|wrap(d)|=0.00135
+   G_WKB                  n=  90364 differ=  90219 max|d|=1.012e+16 max|d|/|a|=55.25 max|d|/|amplitude_B|=0.002059
+[piece=0]
+   H_ratio                n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_w           n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_w      n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  68278 differ=  67722 max|d|=0.0006718 max|d|/|a|=0.4591 max|wrap(d)|=0.0006718
+   theta_div_2pi          n=  68278 differ=      0 max|dN|=0 dN histogram (top) []
+   theta_residual         n=  68278 differ=  68017 max|d|=0.0006718 max|d|/|a|=2376 max|wrap(d)|=0.0006718
+   G_WKB                  n=  68278 differ=  67948 max|d|=3.063e+16 max|d|/|a|=1.27 max|d|/|amplitude_B|=0.0006687
+[piece=1]
+   H_ratio                n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_w           n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_w      n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  81265 differ=  81265 max|d|=6.283 max|d|/|a|=1.788e+05 max|wrap(d)|=0.001059
+   theta_div_2pi          n=  81265 differ=  80854 max|dN|=520001 dN histogram (top) [(21, 12684), (222, 9591), (30, 5928), (221, 1380), (20, 1180), (29, 1178)]
+   theta_residual         n=  81265 differ=  81265 max|d|=6.284 max|d|/|a|=3.727e+13 max|wrap(d)|=0.001059
+   G_WKB                  n=  81265 differ=  81265 max|d|=3.081e+16 max|d|/|a|=26.21 max|d|/|amplitude_B|=0.00197
+[piece=2]
+   H_ratio                n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_w           n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_w      n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  83955 differ=  83955 max|d|=6.283 max|d|/|a|=1.287e+04 max|wrap(d)|=0.001632
+   theta_div_2pi          n=  83955 differ=  83955 max|dN|=522025 dN histogram (top) [(6331, 26831), (57505, 21947), (2047, 7383), (2048, 1150), (6332, 846), (57503, 799)]
+   theta_residual         n=  83955 differ=  83955 max|d|=6.284 max|d|/|a|=7.677e+08 max|wrap(d)|=0.001632
+   G_WKB                  n=  83955 differ=  83955 max|d|=4.948e+17 max|d|/|a|=40.6 max|d|/|amplitude_B|=0.002197
+[piece=3]
+   H_ratio                n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_w           n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_w      n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  23077 differ=  23077 max|d|=6.282 max|d|/|a|=3.037e+05 max|wrap(d)|=0.00135
+   theta_div_2pi          n=  23077 differ=  23077 max|dN|=522056 dN histogram (top) [(522054, 15365), (522055, 2071), (522053, 658), (522052, 517), (57506, 517), (522051, 282)]
+   theta_residual         n=  23077 differ=  23077 max|d|=6.284 max|d|/|a|=1.763e+06 max|wrap(d)|=0.00135
+   G_WKB                  n=  23077 differ=  23077 max|d|=1.012e+16 max|d|/|a|=55.25 max|d|/|amplitude_B|=0.002322
+   [GkSource.GkSourceValue] rows A 288210, rows B 288210, pairs 288210, unpaired 0
+
+## GkSourceValue (by k, by piece of B)
+[all]
+   G                      n=  52453 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime                 n=  52453 differ=      0 max|d|=0 max|d|/|a|=0
+   H_ratio                n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n= 288210 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n= 288210 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n= 288210 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n= 288210 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n= 256575 differ= 256019 max|d|=6.283 max|d|/|a|=3.037e+05 max|wrap(d)|=0.001632
+   theta_div_2pi          n= 256575 differ= 205950 max|dN|=522059 dN histogram (top) [(6335, 24012), (57509, 18990), (522058, 14236), (4, 13362), (25, 10928), (226, 8648)]
+   theta_residual         n= 256575 differ= 256314 max|d|=6.284 max|d|/|a|=3.727e+13 max|wrap(d)|=0.001632
+   G_WKB                  n= 256575 differ= 256245 max|d|=4.948e+17 max|d|/|a|=55.25 max|d|/|amplitude_B|=0.002322
+   new_G_WKB              n= 256575 differ= 256245 max|d|=4.948e+17 max|d|/|a|=55.25 max|d|/|amplitude_B|=0.002322
+   abs_G_WKB_err          n=    263 differ=      0 max|d|=0 max|d|/|a|=0
+   rel_G_WKB_err          n= 256312 differ=      0 max|d|=0 max|d|/|a|=0
+   sin_coeff              n= 256575 differ= 250595 max|d|=3.599e+10 max|d|/|a|=0.000187
+   cos_coeff              n= 256575 differ=      0 max|d|=0 max|d|/|a|=0
+[k=3.3048e+07]
+   G                      n=  16720 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime                 n=  16720 differ=      0 max|d|=0 max|d|/|a|=0
+   H_ratio                n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  85508 differ=  85371 max|d|=6.283 max|d|/|a|=1.287e+04 max|wrap(d)|=0.001632
+   theta_div_2pi          n=  85508 differ=  68584 max|dN|=57509 dN histogram (top) [(57509, 18990), (226, 8648), (4, 6391), (57508, 1596), (1, 1220), (225, 1150)]
+   theta_residual         n=  85508 differ=  85422 max|d|=6.284 max|d|/|a|=9.712e+12 max|wrap(d)|=0.001632
+   G_WKB                  n=  85508 differ=  85405 max|d|=9.984e+16 max|d|/|a|=15.33 max|d|/|amplitude_B|=0.002322
+   new_G_WKB              n=  85508 differ=  85405 max|d|=9.984e+16 max|d|/|a|=15.33 max|d|/|amplitude_B|=0.002322
+   abs_G_WKB_err          n=     86 differ=      0 max|d|=0 max|d|/|a|=0
+   rel_G_WKB_err          n=  85422 differ=      0 max|d|=0 max|d|/|a|=0
+   sin_coeff              n=  85508 differ=  83412 max|d|=5.738e+09 max|d|/|a|=0.000187
+   cos_coeff              n=  85508 differ=      0 max|d|=0 max|d|/|a|=0
+[k=3.6405e+06]
+   G                      n=  23969 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime                 n=  23969 differ=      0 max|d|=0 max|d|/|a|=0
+   H_ratio                n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  80703 differ=  80617 max|d|=6.282 max|d|/|a|=26.3 max|wrap(d)|=0.001033
+   theta_div_2pi          n=  80703 differ=  64918 max|dN|=6335 dN histogram (top) [(6335, 24012), (25, 10833), (4, 4459), (6334, 1979), (24, 1679), (6333, 986)]
+   theta_residual         n=  80703 differ=  80626 max|d|=6.284 max|d|/|a|=7.766e+11 max|wrap(d)|=0.001033
+   G_WKB                  n=  80703 differ=  80621 max|d|=4.948e+17 max|d|/|a|=40.6 max|d|/|amplitude_B|=0.001978
+   new_G_WKB              n=  80703 differ=  80621 max|d|=4.948e+17 max|d|/|a|=40.6 max|d|/|amplitude_B|=0.001978
+   abs_G_WKB_err          n=     77 differ=      0 max|d|=0 max|d|/|a|=0
+   rel_G_WKB_err          n=  80626 differ=      0 max|d|=0 max|d|/|a|=0
+   sin_coeff              n=  80703 differ=  78940 max|d|=3.599e+10 max|d|/|a|=9.667e-06
+   cos_coeff              n=  80703 differ=      0 max|d|=0 max|d|/|a|=0
+[k=3e+08]
+   G                      n=  11764 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime                 n=  11764 differ=      0 max|d|=0 max|d|/|a|=0
+   H_ratio                n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  96070 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  90364 differ=  90031 max|d|=6.283 max|d|/|a|=3.037e+05 max|wrap(d)|=0.00135
+   theta_div_2pi          n=  90364 differ=  72448 max|dN|=522059 dN histogram (top) [(522058, 14236), (2051, 7038), (34, 4598), (4, 2512), (522057, 1504), (33, 1387)]
+   theta_residual         n=  90364 differ=  90266 max|d|=6.284 max|d|/|a|=3.727e+13 max|wrap(d)|=0.00135
+   G_WKB                  n=  90364 differ=  90219 max|d|=1.012e+16 max|d|/|a|=55.25 max|d|/|amplitude_B|=0.002059
+   new_G_WKB              n=  90364 differ=  90219 max|d|=1.012e+16 max|d|/|a|=55.25 max|d|/|amplitude_B|=0.002059
+   abs_G_WKB_err          n=    100 differ=      0 max|d|=0 max|d|/|a|=0
+   rel_G_WKB_err          n=  90264 differ=      0 max|d|=0 max|d|/|a|=0
+   sin_coeff              n=  90364 differ=  88243 max|d|=5.206e+08 max|d|/|a|=7.193e-05
+   cos_coeff              n=  90364 differ=      0 max|d|=0 max|d|/|a|=0
+[piece=0]
+   G                      n=  15448 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime                 n=  15448 differ=      0 max|d|=0 max|d|/|a|=0
+   H_ratio                n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  68278 differ=  67722 max|d|=0.0006718 max|d|/|a|=0.4591 max|wrap(d)|=0.0006718
+   theta_div_2pi          n=  68278 differ=  17782 max|dN|=4 dN histogram (top) [(4, 13274), (3, 2017), (1, 1745), (2, 746)]
+   theta_residual         n=  68278 differ=  68017 max|d|=0.0006718 max|d|/|a|=2376 max|wrap(d)|=0.0006718
+   G_WKB                  n=  68278 differ=  67948 max|d|=3.063e+16 max|d|/|a|=1.27 max|d|/|amplitude_B|=0.0006687
+   new_G_WKB              n=  68278 differ=  67948 max|d|=3.063e+16 max|d|/|a|=1.27 max|d|/|amplitude_B|=0.0006687
+   abs_G_WKB_err          n=    263 differ=      0 max|d|=0 max|d|/|a|=0
+   rel_G_WKB_err          n=  68015 differ=      0 max|d|=0 max|d|/|a|=0
+   sin_coeff              n=  68278 differ=  63097 max|d|=3.599e+10 max|d|/|a|=0.000187
+   cos_coeff              n=  68278 differ=      0 max|d|=0 max|d|/|a|=0
+[piece=1]
+   G                      n=   5370 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime                 n=   5370 differ=      0 max|d|=0 max|d|/|a|=0
+   H_ratio                n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  81265 differ=  81265 max|d|=6.283 max|d|/|a|=1.788e+05 max|wrap(d)|=0.001059
+   theta_div_2pi          n=  81265 differ=  81136 max|dN|=520001 dN histogram (top) [(25, 10928), (226, 8648), (34, 4598), (24, 1797), (33, 1387), (225, 966)]
+   theta_residual         n=  81265 differ=  81265 max|d|=6.284 max|d|/|a|=3.727e+13 max|wrap(d)|=0.001059
+   G_WKB                  n=  81265 differ=  81265 max|d|=3.081e+16 max|d|/|a|=26.21 max|d|/|amplitude_B|=0.00197
+   new_G_WKB              n=  81265 differ=  81265 max|d|=3.081e+16 max|d|/|a|=26.21 max|d|/|amplitude_B|=0.00197
+   rel_G_WKB_err          n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+   sin_coeff              n=  81265 differ=  80466 max|d|=3.599e+10 max|d|/|a|=0.000187
+   cos_coeff              n=  81265 differ=      0 max|d|=0 max|d|/|a|=0
+[piece=2]
+   H_ratio                n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  83955 differ=  83955 max|d|=6.283 max|d|/|a|=1.287e+04 max|wrap(d)|=0.001632
+   theta_div_2pi          n=  83955 differ=  83955 max|dN|=522025 dN histogram (top) [(6335, 24012), (57509, 18708), (2051, 7038), (6334, 1979), (57508, 1361), (57506, 1081)]
+   theta_residual         n=  83955 differ=  83955 max|d|=6.284 max|d|/|a|=7.677e+08 max|wrap(d)|=0.001632
+   G_WKB                  n=  83955 differ=  83955 max|d|=4.948e+17 max|d|/|a|=40.6 max|d|/|amplitude_B|=0.002197
+   new_G_WKB              n=  83955 differ=  83955 max|d|=4.948e+17 max|d|/|a|=40.6 max|d|/|amplitude_B|=0.002197
+   rel_G_WKB_err          n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+   sin_coeff              n=  83955 differ=  83955 max|d|=3.599e+10 max|d|/|a|=0.000187
+   cos_coeff              n=  83955 differ=      0 max|d|=0 max|d|/|a|=0
+[piece=3]
+   H_ratio                n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   theta_mod_2pi          n=  23077 differ=  23077 max|d|=6.282 max|d|/|a|=3.037e+05 max|wrap(d)|=0.00135
+   theta_div_2pi          n=  23077 differ=  23077 max|dN|=522059 dN histogram (top) [(522058, 14236), (522057, 1504), (522056, 893), (522055, 799), (522054, 470), (522053, 376)]
+   theta_residual         n=  23077 differ=  23077 max|d|=6.284 max|d|/|a|=1.763e+06 max|wrap(d)|=0.00135
+   G_WKB                  n=  23077 differ=  23077 max|d|=1.012e+16 max|d|/|a|=55.25 max|d|/|amplitude_B|=0.002322
+   new_G_WKB              n=  23077 differ=  23077 max|d|=1.012e+16 max|d|/|a|=55.25 max|d|/|amplitude_B|=0.002322
+   rel_G_WKB_err          n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+   sin_coeff              n=  23077 differ=  23077 max|d|=5.206e+08 max|d|/|a|=0.000187
+   cos_coeff              n=  23077 differ=      0 max|d|=0 max|d|/|a|=0
+[piece=None]
+   G                      n=  31635 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime                 n=  31635 differ=      0 max|d|=0 max|d|/|a|=0
+   omega_WKB_sq           n=  31635 differ=      0 max|d|=0 max|d|/|a|=0
+   WKB_criterion          n=  31635 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_G_rad         n=  31635 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_Gprime_rad    n=  31635 differ=      0 max|d|=0 max|d|/|a|=0
+
+## TkWKBIntegration rows: rows A 3, B 3, paired 3, unpaired 0
+
+## TkWKBIntegration rows
+[all]
+   sin_coeff              n=      3 differ=      3 max|d|=6.198e-12 max|d|/|a|=0.0002651
+   cos_coeff              n=      3 differ=      0 max|d|=0 max|d|/|a|=0
+   T_init                 n=      3 differ=      0 max|d|=0 max|d|/|a|=0
+   Tprime_init            n=      3 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=      3 differ=      0 max|d|=0 max|d|/|a|=0
+   init_efolds_subh       n=      3 differ=      0 max|d|=0 max|d|/|a|=0
+   stage_1_compute_steps  n=      3 differ=      3 max|dN|=10343 dN histogram (top) [(10343, 1), (388, 1), (651, 1)]
+   stage_1_RHS_evaluations n=      3 differ=      3 max|dN|=240573 dN histogram (top) [(240573, 1), (26193, 1), (32478, 1)]
+[k=3.3048e+07]
+   sin_coeff              n=      1 differ=      1 max|d|=6.198e-12 max|d|/|a|=0.0001325
+   cos_coeff              n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   T_init                 n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   Tprime_init            n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   init_efolds_subh       n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   stage_1_compute_steps  n=      1 differ=      1 max|dN|=388 dN histogram (top) [(388, 1)]
+   stage_1_RHS_evaluations n=      1 differ=      1 max|dN|=26193 dN histogram (top) [(26193, 1)]
+[k=3.6405e+06]
+   sin_coeff              n=      1 differ=      1 max|d|=5.346e-12 max|d|/|a|=3.03e-05
+   cos_coeff              n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   T_init                 n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   Tprime_init            n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   init_efolds_subh       n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   stage_1_compute_steps  n=      1 differ=      1 max|dN|=651 dN histogram (top) [(651, 1)]
+   stage_1_RHS_evaluations n=      1 differ=      1 max|dN|=32478 dN histogram (top) [(32478, 1)]
+[k=3e+08]
+   sin_coeff              n=      1 differ=      1 max|d|=4.5e-12 max|d|/|a|=0.0002651
+   cos_coeff              n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   T_init                 n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   Tprime_init            n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   init_efolds_subh       n=      1 differ=      0 max|d|=0 max|d|/|a|=0
+   stage_1_compute_steps  n=      1 differ=      1 max|dN|=10343 dN histogram (top) [(10343, 1)]
+   stage_1_RHS_evaluations n=      1 differ=      1 max|dN|=240573 dN histogram (top) [(240573, 1)]
+
+## GkWKBIntegration rows: rows A 4404, B 4404, paired 4404, unpaired 0
+
+## GkWKBIntegration rows
+[all]
+   sin_coeff              n=   4404 differ=   4114 max|d|=3.599e+10 max|d|/|a|=0.000187
+   cos_coeff              n=   4404 differ=      0 max|d|=0 max|d|/|a|=0
+   G_init                 n=   4404 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime_init            n=   4404 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=   4404 differ=      0 max|d|=0 max|d|/|a|=0
+   init_efolds_subh       n=   4404 differ=      0 max|d|=0 max|d|/|a|=0
+   stage_1_compute_steps  n=   4401 differ=   4401 max|dN|=17838 dN histogram (top) [(528, 493), (1407, 359), (17740, 356), (1408, 110), (529, 103), (530, 20)]
+   stage_1_RHS_evaluations n=   4401 differ=   4401 max|dN|=388963 dN histogram (top) [(388963, 1082), (37287, 962), (17792, 861), (17472, 487), (36931, 353), (388563, 350)]
+[k=3.3048e+07]
+   sin_coeff              n=   1468 differ=   1366 max|d|=5.738e+09 max|d|/|a|=0.000187
+   cos_coeff              n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   G_init                 n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime_init            n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   init_efolds_subh       n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   stage_1_compute_steps  n=   1467 differ=   1467 max|dN|=1494 dN histogram (top) [(1407, 359), (1408, 110), (1410, 19), (1409, 15), (1489, 12), (1480, 12)]
+   stage_1_RHS_evaluations n=   1467 differ=   1467 max|dN|=37287 dN histogram (top) [(37287, 962), (36931, 353), (36935, 110), (36939, 12), (36923, 10), (36943, 7)]
+[k=3.6405e+06]
+   sin_coeff              n=   1468 differ=   1379 max|d|=3.599e+10 max|d|/|a|=9.667e-06
+   cos_coeff              n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   G_init                 n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime_init            n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   init_efolds_subh       n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   stage_1_compute_steps  n=   1467 differ=   1467 max|dN|=606 dN histogram (top) [(528, 493), (529, 103), (530, 20), (601, 12), (592, 12), (584, 12)]
+   stage_1_RHS_evaluations n=   1467 differ=   1467 max|dN|=17792 dN histogram (top) [(17792, 861), (17472, 487), (17476, 103), (17480, 10), (13016, 6)]
+[k=3e+08]
+   sin_coeff              n=   1468 differ=   1369 max|d|=5.206e+08 max|d|/|a|=7.193e-05
+   cos_coeff              n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   G_init                 n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   Gprime_init            n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   z_init                 n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   init_efolds_subh       n=   1468 differ=      0 max|d|=0 max|d|/|a|=0
+   stage_1_compute_steps  n=   1467 differ=   1467 max|dN|=17838 dN histogram (top) [(17740, 356), (17741, 17), (17742, 16), (17833, 12), (17824, 12), (17816, 12)]
+   stage_1_RHS_evaluations n=   1467 differ=   1467 max|dN|=388963 dN histogram (top) [(388963, 1082), (388563, 350), (388567, 14), (388559, 11), (383283, 6), (388571, 4)]
+
+## GkSourcePolicyData: rows A 390, B 390, paired 390
+
+## GkSourcePolicyData columns
+[all]
+   type                   n=    390 differ=      0 max|dN|=0 dN histogram (top) []
+   quality                n=    390 differ=      0 max|dN|=0 dN histogram (top) []
+   crossover_z            n=    390 differ=      0 max|d|=0 max|d|/|a|=0
+   Levin_z                n=    390 differ=      0 max|d|=0 max|d|/|a|=0
+   dtheta_dlogz           n=    390 differ=    259 max|d|=0.002049 max|d|/|a|=0.001355
+[k=3.3048e+07]
+   type                   n=    130 differ=      0 max|dN|=0 dN histogram (top) []
+   quality                n=    130 differ=      0 max|dN|=0 dN histogram (top) []
+   crossover_z            n=    130 differ=      0 max|d|=0 max|d|/|a|=0
+   Levin_z                n=    130 differ=      0 max|d|=0 max|d|/|a|=0
+   dtheta_dlogz           n=    130 differ=     85 max|d|=0.001811 max|d|/|a|=0.001198
+[k=3.6405e+06]
+   type                   n=    130 differ=      0 max|dN|=0 dN histogram (top) []
+   quality                n=    130 differ=      0 max|dN|=0 dN histogram (top) []
+   crossover_z            n=    130 differ=      0 max|d|=0 max|d|/|a|=0
+   Levin_z                n=    130 differ=      0 max|d|=0 max|d|/|a|=0
+   dtheta_dlogz           n=    130 differ=     77 max|d|=0.001175 max|d|/|a|=0.0007759
+[k=3e+08]
+   type                   n=    130 differ=      0 max|dN|=0 dN histogram (top) []
+   quality                n=    130 differ=      0 max|dN|=0 dN histogram (top) []
+   crossover_z            n=    130 differ=      0 max|d|=0 max|d|/|a|=0
+   Levin_z                n=    130 differ=      0 max|d|=0 max|d|/|a|=0
+   dtheta_dlogz           n=    130 differ=     97 max|d|=0.002049 max|d|/|a|=0.001355
+
+## QuadSourceIntegral: rows A 1161, B 1161, paired 1161, unpaired 0
+
+## QuadSourceIntegral columns
+[all]
+   b                      n=   1161 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_rad           n=   1161 differ=      0 max|d|=0 max|d|/|a|=0
+   eta_source_max         n=   1161 differ=      0 max|d|=0 max|d|/|a|=0
+   eta_response           n=   1161 differ=      0 max|d|=0 max|d|/|a|=0
+   numeric_quad           n=   1161 differ=      0 max|d|=0 max|d|/|a|=0
+   numeric_quad_converged n=   1161 differ=      0 max|dN|=0 dN histogram (top) []
+   numeric_quad_compute_steps n=    486 differ=      0 max|dN|=0 dN histogram (top) []
+   numeric_quad_RHS_evaluations n=    486 differ=      0 max|dN|=0 dN histogram (top) []
+   WKB_Levin              n=   1161 differ=    829 max|d|=5.754e-19 max|d|/|a|=0.6325
+   total                  n=   1161 differ=    829 max|d|=5.754e-19 max|d|/|a|=0.6325
+[k=3.3048e+07]
+   b                      n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_rad           n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   eta_source_max         n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   eta_response           n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   numeric_quad           n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   numeric_quad_converged n=    387 differ=      0 max|dN|=0 dN histogram (top) []
+   numeric_quad_compute_steps n=    159 differ=      0 max|dN|=0 dN histogram (top) []
+   numeric_quad_RHS_evaluations n=    159 differ=      0 max|dN|=0 dN histogram (top) []
+   WKB_Levin              n=    387 differ=    272 max|d|=3.279e-20 max|d|/|a|=0.188
+   total                  n=    387 differ=    272 max|d|=3.279e-20 max|d|/|a|=0.188
+[k=3.6405e+06]
+   b                      n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_rad           n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   eta_source_max         n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   eta_response           n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   numeric_quad           n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   numeric_quad_converged n=    387 differ=      0 max|dN|=0 dN histogram (top) []
+   numeric_quad_compute_steps n=    192 differ=      0 max|dN|=0 dN histogram (top) []
+   numeric_quad_RHS_evaluations n=    192 differ=      0 max|dN|=0 dN histogram (top) []
+   WKB_Levin              n=    387 differ=    263 max|d|=5.754e-19 max|d|/|a|=0.03929
+   total                  n=    387 differ=    263 max|d|=5.754e-19 max|d|/|a|=0.03929
+[k=3e+08]
+   b                      n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   analytic_rad           n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   eta_source_max         n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   eta_response           n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   numeric_quad           n=    387 differ=      0 max|d|=0 max|d|/|a|=0
+   numeric_quad_converged n=    387 differ=      0 max|dN|=0 dN histogram (top) []
+   numeric_quad_compute_steps n=    135 differ=      0 max|dN|=0 dN histogram (top) []
+   numeric_quad_RHS_evaluations n=    135 differ=      0 max|dN|=0 dN histogram (top) []
+   WKB_Levin              n=    387 differ=    294 max|d|=2.567e-22 max|d|/|a|=0.6325
+   total                  n=    387 differ=    294 max|d|=2.567e-22 max|d|/|a|=0.6325
+
+rows whose |delta total| exceeds the larger of the two rows' own total_abserr, by group: {'all': '533 of 1161', 'k=3.3048e+07': '247 of 387', 'k=3.6405e+06': '236 of 387', 'k=3e+08': '50 of 387'}

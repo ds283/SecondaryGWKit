@@ -1,0 +1,31 @@
+# B-R35: identical=False  not_compared=[]
+class/table                                  where      ident  differ  onlyA  onlyB  unmat  other-than-volatile differences
+version                                      outside        1       0      0      0      0  
+store_tag                                    outside       10       0      0      0      0  
+redshift                                     outside     1159       0      0      0      0  
+wavenumber                                   outside        3       0      0      0      0  
+tolerance                                    outside        7       0      0      0      0  
+LambdaCDM                                    outside        1       0      0      0      0  
+QCD_Cosmology                                outside        1       0      0      0      0  
+IntegrationSolver                            outside        7       0      0      0      0  
+GkSourcePolicy                               outside        2       0      0      0      0  
+QuadSourcePolicy                             outside        2       0      0      0      0  
+wavenumber_exit_time                         outside        0       3      0      0      0  
+BackgroundModel                              outside        0       1      0      0      0  
+  BackgroundModel.BackgroundModelValue       outside     1159       0      0      0      0  
+TkNumericIntegration                         outside        0       3      0      0      0  
+  TkNumericIntegration.TkNumericValue        outside     1478       0      0      0      0  
+TkWKBIntegration                             inside         0       3      0      0      0  
+  TkWKBIntegration.TkWKBValue                inside      2209       0      0      0      0  
+GkNumericIntegration                         outside        0    1368      0      0      0  
+  GkNumericIntegration.GkNumericValue        outside    35874       0      0      0      0  
+GkWKBIntegration                             inside         0    3477      0      0      0  
+  GkWKBIntegration.GkWKBValue                inside    147642       0      0      0      0  
+GkSource                                     inside         0     291      0      0      0  
+  GkSource.GkSourceValue                     inside    169653       0      0      0      0  
+GkSourcePolicyData                           inside       291       0      0      0      0  
+QuadSource                                   outside        0       6      0      0      0  
+  QuadSource.QuadSourceValue                 outside     2447       0      0      0      0  
+QuadSourceIntegral                           inside         0     864      0      0      0  
+OneLoopIntegral                              inside         0       0      0      0      0  
+OUTSIDE classes with a non-volatile difference or unpaired row (before the P2 exceptions): []

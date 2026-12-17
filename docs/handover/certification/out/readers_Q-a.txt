@@ -1,0 +1,88 @@
+=== extract_Gk_data: 2026-12-17 19:09:48 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_Gk_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/Q-a/extract_Gk_data/
+exit 0; wall 26 s; files written 396
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  7f9a7fdf07f5c090d0604c0d8f24c974435054e3f08d4fe6ff769838e5bbbf22  2026-12-17T12:27:07 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite
+  ba0ae771fc9184bf9bcf6a414a73fc5882a07494da3bd7314e65163688cf7321  2026-12-17T17:58:02 47067136 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0000.sqlite
+  f8f1d2bf4e2e3ee7976954488e746d216f6e07c8f10a699e3fa16f1e550546a3  2026-12-17T17:58:02 47636480 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0001.sqlite
+  3e91e51f1274b602d4ca7e1c81b4bb95020df32b9987314aab1775e3bd569e6b  2026-12-17T12:27:07 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0002.sqlite
+  e06b0bf53e86da16d5e49ce315125181602e1eac78fb2cc03c909b277773b8b1  2026-12-17T17:58:02 46338048 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+21:      Queue summary: 3 lookup (avg 498.8/sec)
+26:      Queue summary: 3 lookup (avg 919.5/sec)
+31:      Queue summary: 147 lookup (avg 11.49/sec)
+=== extract_GkWKB_data: 2026-12-17 19:10:15 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/Q-a/extract_GkWKB_data/
+exit 0; wall 51 s; files written 3087
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  7f9a7fdf07f5c090d0604c0d8f24c974435054e3f08d4fe6ff769838e5bbbf22  2026-12-17T12:27:07 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite
+  ba0ae771fc9184bf9bcf6a414a73fc5882a07494da3bd7314e65163688cf7321  2026-12-17T17:58:02 47067136 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0000.sqlite
+  f8f1d2bf4e2e3ee7976954488e746d216f6e07c8f10a699e3fa16f1e550546a3  2026-12-17T17:58:02 47636480 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0001.sqlite
+  3e91e51f1274b602d4ca7e1c81b4bb95020df32b9987314aab1775e3bd569e6b  2026-12-17T12:27:07 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0002.sqlite
+  e06b0bf53e86da16d5e49ce315125181602e1eac78fb2cc03c909b277773b8b1  2026-12-17T17:58:02 46338048 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+19:      Queue summary: 3 lookup (avg 570.8/sec)
+24:      Queue summary: 3 lookup (avg 902.1/sec)
+31:      Queue summary: 441 lookup (avg 11.79/sec)
+=== extract_GkSource_data: 2026-12-17 19:11:07 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkSource_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/Q-a/extract_GkSource_data/
+exit 0; wall 22 s; files written 256
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  7f9a7fdf07f5c090d0604c0d8f24c974435054e3f08d4fe6ff769838e5bbbf22  2026-12-17T12:27:07 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite
+  ba0ae771fc9184bf9bcf6a414a73fc5882a07494da3bd7314e65163688cf7321  2026-12-17T17:58:02 47067136 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0000.sqlite
+  f8f1d2bf4e2e3ee7976954488e746d216f6e07c8f10a699e3fa16f1e550546a3  2026-12-17T17:58:02 47636480 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0001.sqlite
+  3e91e51f1274b602d4ca7e1c81b4bb95020df32b9987314aab1775e3bd569e6b  2026-12-17T12:27:07 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0002.sqlite
+  e06b0bf53e86da16d5e49ce315125181602e1eac78fb2cc03c909b277773b8b1  2026-12-17T17:58:02 46338048 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+7:** reading run "default", the only run in this datastore (no --run-label given)
+16:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+23:      Queue summary: 3 lookup (avg 482.5/sec)
+28:      Queue summary: 3 lookup (avg 1031/sec)
+33:      Queue summary: 14 lookup (avg 105.8/min)
+=== extract_TkWKB_data: 2026-12-17 19:11:30 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_TkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/Q-a/extract_TkWKB_data/
+exit 0; wall 16 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  7f9a7fdf07f5c090d0604c0d8f24c974435054e3f08d4fe6ff769838e5bbbf22  2026-12-17T12:27:07 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite
+  ba0ae771fc9184bf9bcf6a414a73fc5882a07494da3bd7314e65163688cf7321  2026-12-17T17:58:02 47067136 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0000.sqlite
+  f8f1d2bf4e2e3ee7976954488e746d216f6e07c8f10a699e3fa16f1e550546a3  2026-12-17T17:58:02 47636480 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0001.sqlite
+  3e91e51f1274b602d4ca7e1c81b4bb95020df32b9987314aab1775e3bd569e6b  2026-12-17T12:27:07 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0002.sqlite
+  e06b0bf53e86da16d5e49ce315125181602e1eac78fb2cc03c909b277773b8b1  2026-12-17T17:58:02 46338048 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+19:      Queue summary: 3 lookup (avg 799.1/sec)
+26:      Queue summary: 3 lookup (avg 76.91/min)
+=== extract_tensor_source_data: 2026-12-17 19:11:47 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_tensor_source_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/Q-a/extract_tensor_source_data/
+exit 0; wall 14 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  7f9a7fdf07f5c090d0604c0d8f24c974435054e3f08d4fe6ff769838e5bbbf22  2026-12-17T12:27:07 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite
+  ba0ae771fc9184bf9bcf6a414a73fc5882a07494da3bd7314e65163688cf7321  2026-12-17T17:58:02 47067136 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0000.sqlite
+  f8f1d2bf4e2e3ee7976954488e746d216f6e07c8f10a699e3fa16f1e550546a3  2026-12-17T17:58:02 47636480 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0001.sqlite
+  3e91e51f1274b602d4ca7e1c81b4bb95020df32b9987314aab1775e3bd569e6b  2026-12-17T12:27:07 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0002.sqlite
+  e06b0bf53e86da16d5e49ce315125181602e1eac78fb2cc03c909b277773b8b1  2026-12-17T17:58:02 46338048 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+19:      Queue summary: 3 lookup (avg 816.4/sec)
+26:      Queue summary: 6 lookup (avg 155.6/min)
+=== extract_QuadSourceIntegral_data: 2026-12-17 19:12:02 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_QuadSourceIntegral_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/Q-a/extract_QuadSourceIntegral_data/
+exit 0; wall 16 s; files written 74
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  7f9a7fdf07f5c090d0604c0d8f24c974435054e3f08d4fe6ff769838e5bbbf22  2026-12-17T12:27:07 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite
+  ba0ae771fc9184bf9bcf6a414a73fc5882a07494da3bd7314e65163688cf7321  2026-12-17T17:58:02 47067136 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0000.sqlite
+  f8f1d2bf4e2e3ee7976954488e746d216f6e07c8f10a699e3fa16f1e550546a3  2026-12-17T17:58:02 47636480 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0001.sqlite
+  3e91e51f1274b602d4ca7e1c81b4bb95020df32b9987314aab1775e3bd569e6b  2026-12-17T12:27:07 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0002.sqlite
+  e06b0bf53e86da16d5e49ce315125181602e1eac78fb2cc03c909b277773b8b1  2026-12-17T17:58:02 46338048 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+21:      Queue summary: 3 lookup (avg 585.4/sec)
+26:      Queue summary: 3 lookup (avg 731.9/sec)
+31:      Queue summary: 24 lookup (avg 356.4/min)

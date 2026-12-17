@@ -1,0 +1,126 @@
+** quadsource_atol_sweep --build: registered as levin-phase-floor-09-r35-09-20261212T204046
+**   manifest /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/levin-phase-floor-09-r35-09-20261212T204046/manifest.json
+**   list it with: ./venv/bin/python -m runregistrykit list
+** quadsource_atol_sweep: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_SOURCE_K_VALUES)' in main.py
+** quadsource_atol_sweep: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_RESPONSE_K_VALUES)' in main.py
+** quadsource_atol_sweep: replaced 1 occurrence of 'tol=DEFAULT_QUADRATURE_ATOL' in main.py
+** quadsource_atol_sweep: replaced 1 occurrence of 'tol=DEFAULT_QUADRATURE_RTOL' in main.py
+** quadsource_atol_sweep --build: atol=1e-32 rtol=1e-07
+** quadsource_atol_sweep --build: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35.sqlite', '--job-name', 'levin-phase-floor-09', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+** quadsource_atol_sweep --build: rehearsal scope, NOT A3 v2: k = [100000.0, 316227.7660168379, 1000000.0], zend 250
+** quadsource_atol_sweep --build: bootstrapping a local Ray instance (num_cpus=6, include_dashboard=False)
+>> Created sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35.sqlite" with 4 shards
+
+** BUILD ARRAY OF WAVENUMBERS TO SAMPLE
+[36m(Datastore pid=60083)[0m @@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=60083)[0m |  Omega_m = 0.3111
+[36m(Datastore pid=60083)[0m |  Omega_cc = 0.6889
+[36m(Datastore pid=60083)[0m |  Omega_r = 9.139e-05
+[36m(Datastore pid=60083)[0m |  present-day energy density = 8.6e-24 g/m^3
+[36m(Datastore pid=60083)[0m |  matter-radiation equality at z = 3403
+[36m(Datastore pid=60083)[0m |  matter-Lambda equality at z = 0.3034
+[36m(Datastore pid=60083)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=60083)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+
+>> RUNNING PIPELINE FOR MODEL LambdaCDM
+
+** CALCULATE HORIZON EXIT TIMES FOR LambdaCDM SOURCE K-SAMPLE
+   -- ALL WORK ITEMS COMPLETE in time 0.487s
+      Queue summary: 3 lookup (avg 369.8/min), 3 compute (avg 369.8/min), 3 store (avg 369.8/min)
+
+** CALCULATE HORIZON EXIT TIMES FOR LambdaCDM RESPONSE K-SAMPLE
+   -- ALL WORK ITEMS COMPLETE in time 0.0142s
+      Queue summary: 3 lookup (avg 210.7/sec), 0 compute (avg 0/day), 0 store (avg 0/day)
+      (no compute items were evaluated - all assets read from datastore)
+
+** BUILDING ARRAY OF Z-VALUES AT WHICH TO SAMPLE
+   @@ earliest horizon exit/re-entry time is 1e+06/Mpc with z_exit=4.6349e+11
+   @@ the curvature criterion took 0.0448s over 3 wavenumbers in 2 sectors; the source grid carries 1159 samples against the 1144 a uniform 100 per decade of z would have given
+   @@ this run is named "default" (--run-label); its source grid was built by construction version 2 and tagged SourceRedshiftGrid_1159_7139cb9c
+
+** CALCULATING BACKGROUND LambdaCDM MODEL
+   @@ computed and stored new background solution in time 0.708s
+
+** BUILDING BESSEL FUNCTION SPLINES FOR LambdaCDM
+   @@ largest source k = 1e+06/Mpc, latest tau = 766.84 (for z=250), largest x=7.6684e+08, largest x +7.5% clearance=8.2436e+08
+   @@ constructed splines in time 0.00789s
+
+** CALCULATE NUMERICAL PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 0.975s
+      Queue summary: 3 lookup (avg 184.6/min), 3 compute (avg 184.6/min), 3 store (avg 184.6/min), 3 validation (avg 184.6/min)
+-- UNRESOLVED-OSCILLATION SUMMARY | matter transfer functions, numerical part
+|  no object reported unresolved oscillations (3 objects over 3 wavenumbers)
+
+** CALCULATE WKB PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 0.287s
+      Queue summary: 3 lookup (avg 10.46/sec), 3 compute (avg 10.46/sec), 3 store (avg 10.46/sec), 3 validation (avg 10.46/sec)
+
+** CALCULATE QUADRATIC SOURCE TERMS
+   -- ALL WORK ITEMS COMPLETE in time 1s
+      Queue summary: 6 lookup (avg 359.5/min), 6 compute (avg 359.5/min), 6 store (avg 359.5/min), 6 validation (avg 359.5/min)
+
+** CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 21.5s
+      Queue summary: 1368 lookup (avg 63.52/sec), 1368 compute (avg 63.52/sec), 1368 store (avg 63.52/sec), 1368 validation (avg 63.52/sec)
+-- UNRESOLVED-OSCILLATION SUMMARY | tensor Green's functions, numerical part
+|  k = 1e+05/Mpc: 506 of 506 objects flagged | e-folds inside horizon at first unresolved sample: 3.28 to 4.1
+|  k = 3.1623e+05/Mpc: 456 of 456 objects flagged | e-folds inside horizon at first unresolved sample: 3.32 to 4.15
+|  k = 1e+06/Mpc: 406 of 406 objects flagged | e-folds inside horizon at first unresolved sample: 3.64 to 4.2
+|  TOTAL: 1368 of 1368 objects flagged, over 3 of 3 wavenumbers
+
+** CALCULATE WKB PART OF TENSOR GREEN FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 1m 2.43s
+      Queue summary: 3477 lookup (avg 55.69/sec), 3477 compute (avg 55.69/sec), 3477 store (avg 55.69/sec), 3477 validation (avg 55.69/sec)
+
+** CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT
+   -- ALL WORK ITEMS COMPLETE in time 22.2s
+      Queue summary: 291 lookup (avg 13.09/sec), 291 compute (avg 13.09/sec), 291 store (avg 13.09/sec), 291 validation (avg 13.09/sec)
+
+** APPLY GKSOURCE POLICIES
+   -- ALL WORK ITEMS COMPLETE in time 8.32s
+      Queue summary: 291 lookup (avg 34.99/sec), 291 compute (avg 34.99/sec), 291 store (avg 34.99/sec)
+
+** GkSourcePolicyData SUMMARY STATISTICS
+
+     * Policy: policy="maximize-WKB"-Levin-threshold="1.5"
+        Total instances: 291
+
+        >> numeric: 109 instances = 37.46%
+           complete: 109 instances = 100.00% of this type, 37.46% of total
+
+        >> mixed: 26 instances = 8.93%
+           complete: 25 instances = 96.15% of this type, 8.59% of total
+           minimal: 1 instances = 3.85% of this type, 0.34% of total
+
+        >> WKB: 156 instances = 53.61%
+           complete: 156 instances = 100.00% of this type, 53.61% of total
+   @@ QuadSourceIntegral triangle filter: kept 864 of 1728 (k,q,r) triples (50.00%)
+
+** CALCULATE QUADRATIC SOURCE INTEGRALS
+   -- 2026-12-12 20:49:01 (6m 7.49s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 670 compute, 52 store | completed: 864 lookup (avg 141.1/min), 194 compute (avg 31.67/min), 142 store (avg 23.18/min)
+   -- 2026-12-12 20:55:14 (12m 20.8s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 570 compute, 52 store | completed: 864 lookup (0/day, avg 69.98/min), 294 compute (16.07/min, avg 23.81/min), 242 store (16.07/min, avg 19.6/min)
+   -- 2026-12-12 21:01:18 (18m 24.7s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 470 compute, 52 store | completed: 864 lookup (0/day, avg 46.92/min), 394 compute (16.49/min, avg 21.4/min), 342 store (16.49/min, avg 18.57/min)
+   -- 2026-12-12 21:07:35 (24m 41.1s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 370 compute, 52 store | completed: 864 lookup (0/day, avg 35/min), 494 compute (15.94/min, avg 20.01/min), 442 store (15.94/min, avg 17.91/min)
+   -- 2026-12-12 21:13:56 (31m 2.19s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 270 compute, 52 store | completed: 864 lookup (0/day, avg 27.84/min), 594 compute (15.75/min, avg 19.14/min), 542 store (15.75/min, avg 17.46/min)
+   -- 2026-12-12 21:21:14 (38m 20.7s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 170 compute, 52 store | completed: 864 lookup (0/day, avg 22.53/min), 694 compute (13.68/min, avg 18.1/min), 642 store (13.68/min, avg 16.74/min)
+   -- 2026-12-12 21:29:07 (46m 13s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 70 compute, 52 store | completed: 864 lookup (0/day, avg 18.69/min), 794 compute (12.7/min, avg 17.18/min), 742 store (12.7/min, avg 16.05/min)
+   -- 2026-12-12 21:34:09 (51m 15.1s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 0 compute, 22 store | completed: 864 lookup (0/day, avg 16.86/min), 864 compute (13.9/min, avg 16.86/min), 842 store (19.86/min, avg 16.43/min)
+   -- ALL WORK ITEMS COMPLETE in time 51m 15.2s
+      Queue summary: 864 lookup (avg 16.86/min), 864 compute (avg 16.86/min), 864 store (avg 16.86/min)
+[36m(Datastore pid=60080)[0m @@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(Datastore pid=60080)[0m |  Omega_m = 0.3111[32m [repeated 7x across cluster][0m
+[36m(Datastore pid=60080)[0m |  Omega_cc = 0.6889[32m [repeated 7x across cluster][0m
+[36m(Datastore pid=60080)[0m |  Omega_r = 9.129e-05[32m [repeated 7x across cluster][0m
+[36m(Datastore pid=60080)[0m |  present-day energy density = 8.6e-24 g/m^3[32m [repeated 7x across cluster][0m
+[36m(Datastore pid=60080)[0m |  matter-radiation equality at z = 3407[32m [repeated 7x across cluster][0m
+[36m(Datastore pid=60080)[0m |  matter-Lambda equality at z = 0.3034[32m [repeated 7x across cluster][0m
+[36m(Datastore pid=60080)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=60080)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20[32m [repeated 3x across cluster][0m

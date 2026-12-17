@@ -1,0 +1,63 @@
+# handover prompt 24 Part B: what stays on the Mac Studio (mps026298), by SHA-256 and size in bytes. Written 2026-12-17T19:15:18Z. Paths relative to the main checkout /Users/ds283/Documents/Code/SecondaryGWKit.
+# Not for copying back: the five stores, every file over 2 MB under var/handover-24/ (the readings, the two large comparison reports, the readers' large outputs) and the run directories under var/runs/.
+
+## The five stores (four certification stores and the R35 rebuild). Their SHA-256 are unchanged from the end of the builds through the readings, fingerprints, comparisons and readers (certification/out/stores_sha256_before_readings.txt and stores_sha256_after_readers.txt are cmp-equal)
+39424cca800292350a3bd320e2ea3dcef1fb3266ca0fa97a793f107cfdb0d927  28246016  var/datastores/handover-24-lcdm-after-shard0000.sqlite
+59c5ad547b2e76ddc2d7c633006a4e5998b81d9aa66dea47baaf9700874e7db9  28569600  var/datastores/handover-24-lcdm-after-shard0001.sqlite
+9ba4e950ab2be0d99a7bfb65152068ebb4843d20c001a7f6ddf62216e85a5c0d  1138688  var/datastores/handover-24-lcdm-after-shard0002.sqlite
+60cbf39023cd439541e48fb5bc00d2526636c9ef17ce20839e79e5c7c9ca89e1  27648000  var/datastores/handover-24-lcdm-after-shard0003.sqlite
+3ffbc5fd0826ee7e44a0a77a4024ea2c23cf2c6c68236713762ddd5a2061dfb2  36864  var/datastores/handover-24-lcdm-after.sqlite
+f4e30d5760b2a74db869fa14000e7b6e5d41c0e1b08fdd44910a36c965aa9f50  26210304  var/datastores/handover-24-lcdm-before-shard0000.sqlite
+74c9f68d0a805083ba3e0374d95c929c55424a6ef0854b7f681c0b92ae83bd40  26390528  var/datastores/handover-24-lcdm-before-shard0001.sqlite
+245426748c77dbe0468b26a7909ea0adcefac15d13145fbc149b2a91423b7028  1077248  var/datastores/handover-24-lcdm-before-shard0002.sqlite
+6ea326fbf9bba7e045a64b04fa4dbc1ef7e7b92df528a0fc23dbef39fd77a465  25792512  var/datastores/handover-24-lcdm-before-shard0003.sqlite
+67974ab45947bf5d224b1de91635a0988be0ba46816e4234f5f50fabb1ba08a1  36864  var/datastores/handover-24-lcdm-before.sqlite
+ba0ae771fc9184bf9bcf6a414a73fc5882a07494da3bd7314e65163688cf7321  47067136  var/datastores/handover-24-qcd-after-shard0000.sqlite
+f8f1d2bf4e2e3ee7976954488e746d216f6e07c8f10a699e3fa16f1e550546a3  47636480  var/datastores/handover-24-qcd-after-shard0001.sqlite
+3e91e51f1274b602d4ca7e1c81b4bb95020df32b9987314aab1775e3bd569e6b  1220608  var/datastores/handover-24-qcd-after-shard0002.sqlite
+e06b0bf53e86da16d5e49ce315125181602e1eac78fb2cc03c909b277773b8b1  46338048  var/datastores/handover-24-qcd-after-shard0003.sqlite
+7f9a7fdf07f5c090d0604c0d8f24c974435054e3f08d4fe6ff769838e5bbbf22  36864  var/datastores/handover-24-qcd-after.sqlite
+71fb6756795ce11cec1d2c2ae7ae3aa9078facf098c8fe6dbeb95c12dac9ff1d  42487808  var/datastores/handover-24-qcd-before-shard0000.sqlite
+e51c37df6207d4f4418d162bd1fe1f4c65d9168f282479f6b4fce16dccee8f85  43048960  var/datastores/handover-24-qcd-before-shard0001.sqlite
+ca78965bc5009d9853571335358ac7f3a9b944fae0077234fafce537e88e7ef6  1159168  var/datastores/handover-24-qcd-before-shard0002.sqlite
+a40c1386204d244b65e53fc9cd9b79fa3a9e119b9df1a7b91bc718907e55462a  41799680  var/datastores/handover-24-qcd-before-shard0003.sqlite
+b767af2456243587d87317204bf23f5d76d61d6e5bc27f590f96d55ac277ca84  36864  var/datastores/handover-24-qcd-before.sqlite
+64f39dc6b7d52c4b7bf755e8c53a30543f3fd0a0c3d82717a548f5ab55d92399  26349568  var/datastores/handover-24-r35-rebuild-shard0000.sqlite
+36c8a5179fe4a572310f90671ce973279aa8fb65b0e79b44f344b5744baf259c  26427392  var/datastores/handover-24-r35-rebuild-shard0001.sqlite
+6b51188eab3cee7245e3b09bb0b25a121be4795958653654999d6225a1dffd20  1077248  var/datastores/handover-24-r35-rebuild-shard0002.sqlite
+6a273e0e22bc83215aa88f6e329c1fd0cf7c25084025a40a14cf0e476ac20f04  25812992  var/datastores/handover-24-r35-rebuild-shard0003.sqlite
+a5d69b02ee427e55667c050ccf6ac644d02d331bb8d77da090eed3aab1fc9f9c  36864  var/datastores/handover-24-r35-rebuild.sqlite
+
+## Run directories (var/runs/)
+7de057669a388f711f5f31a564a29039e6c1e529ad632e66f4c0b32aafe2c67f  4499  var/runs/handover-24-L-a-20261216T190951/manifest.json
+e847c77c421cf9f6944b4ae7b5e1ab4102dc4629afd872af7011e6d1379c76da  10304  var/runs/handover-24-L-a-20261216T190951/status.json
+f9fc81d125a0d1dbd6dcbab5b86fd59bc890e8314fd5f8859290c03159d13fcb  9263  var/runs/handover-24-L-a-20261216T190951/stdout.log
+76cd50ffe3b9f058323d59f99588903008480622d92d6b074ddeba176d98e231  77  var/runs/handover-24-L-a-20261216T190951/stderr.log
+d6f54a35951b69ff5bdcc7cecfebae1b78bf9c6bd9e999eb7b6e4200793962ad  4492  var/runs/handover-24-L-b-20261216T181302/manifest.json
+b2d18a32a08236c937eb08b11205b635262e90797881957b786be292c999ac98  10304  var/runs/handover-24-L-b-20261216T181302/status.json
+d2990a9254903b26b9cd86be6a9ef1c32d3b064b23833ead294e1f611de2ee50  10217  var/runs/handover-24-L-b-20261216T181302/stdout.log
+0ae81646a8a4abae1fda4c1996eb411d8634346b605ea6643d1b7c69daa31cb3  77  var/runs/handover-24-L-b-20261216T181302/stderr.log
+1a7cba99bd49e34d598e0af181b977c36a43f44bdee93126313369ce8469d746  4537  var/runs/handover-24-Q-a-20261217T122655/manifest.json
+47b0f03fa527a26d64a411f3f198cc3c22393537ca77b3c94562637e1708c774  10309  var/runs/handover-24-Q-a-20261217T122655/status.json
+ec1f38cfc5818c555daf8b0a7422d7c36a4e4391e79c85243204b67e58129572  15272  var/runs/handover-24-Q-a-20261217T122655/stdout.log
+bf7fe94c5724984eaca491b768d500ef4f69526def253d8e54f3c7bbaf696c8f  723  var/runs/handover-24-Q-a-20261217T122655/stderr.log
+ed6a8dcb84afc7b65ad90cfbeec2e0c765252e3d8e414820cf6059f4061ccad1  4660  var/runs/handover-24-Q-b-20261216T194440/manifest.json
+fecd9f223cd62a6482d88ff99b07b9fc1830cae7632ccf66f7cf4bba7b26f9f5  10310  var/runs/handover-24-Q-b-20261216T194440/status.json
+d302973249320252704129d8125f37d516f77e3b80a7737b1edafab6ed3bcc96  15310  var/runs/handover-24-Q-b-20261216T194440/stdout.log
+2155eda48b0c5788bad678fc856b7027bb5f70b576dc12f413a71d8dff6626b4  725  var/runs/handover-24-Q-b-20261216T194440/stderr.log
+4b634a71097428a1af5f342f7c5a77434568613726c15f5124bb7c9be233d68e  4505  var/runs/handover-24-r35-rebuild-20261217T175857/manifest.json
+76e2b8dc0a0fab9390a46e905c3719a3cb534a26715d68899d8a691f0d64a7c9  10313  var/runs/handover-24-r35-rebuild-20261217T175857/status.json
+e5cec10fba1b235da35977eecd84e34399c050ea20e4dba7d5d7ae039885e8d9  10547  var/runs/handover-24-r35-rebuild-20261217T175857/stdout.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  var/runs/handover-24-r35-rebuild-20261217T175857/stderr.log
+
+## Files over 2 MB under var/handover-24/ (the readers' outputs included)
+3ecba845750f9270cce0eb013152ceede139a2b02d047949463e7c3723d2dffa  40165535  var/handover-24/certification/out/B-R35.json
+11b793eb223c754035fba97172dc685bde9c1ffd4fed276e7b723cb9fde21488  1279100492  var/handover-24/certification/out/L.json
+0e8f39fded265ce9be8aa7ca916ec99b20fb69870a3e3ffbb3a507fb72c3e716  2322995486  var/handover-24/certification/out/Q.json
+a3aa3df7defd38167431bd0777dcfe28fa1ece4b154d73632098e6adab3cb2b2  65079926  var/handover-24/readings/L-a.jsonl.gz
+83fb1a46e8799f36699307124c4660690a34713ee94d6fe898bc5eae37b0ca2a  60928565  var/handover-24/readings/L-b.jsonl.gz
+069c6b165f8a679e322a1e8d36c9f0a9ce0d067547a27ea7157f1fd362b6de83  112003287  var/handover-24/readings/Q-a.jsonl.gz
+a55929a893e1cecb282ae2674e8f58385fb2f9f5c24a16d1a0d39f767d9f0558  104360756  var/handover-24/readings/Q-b.jsonl.gz
+ef7692f329a9d3392c8690a8ce3576108f24784b45f5f2acb1a4cc95c6eec5ed  60928877  var/handover-24/readings/R35rebuild.jsonl.gz
+
+## R35 (levin-phase-floor-09-r35): NOT PRESENT. Its store was retired on 2026-12-13T08:27:33Z (var/datastores/levin-phase-floor-09-r35.manifest.json is a sidecar only). The store files that docs/levin-phase-floor/09/rehearsal/KEPT_ON_MAC_STUDIO.txt lists no longer exist. B-R35 was made against the rebuild handover-24-r35-rebuild (above).

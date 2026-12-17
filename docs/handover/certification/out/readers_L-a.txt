@@ -1,0 +1,88 @@
+=== extract_Gk_data: 2026-12-17 19:07:33 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_Gk_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/L-a/extract_Gk_data/
+exit 0; wall 24 s; files written 333
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  3ffbc5fd0826ee7e44a0a77a4024ea2c23cf2c6c68236713762ddd5a2061dfb2  2026-12-16T19:10:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite
+  39424cca800292350a3bd320e2ea3dcef1fb3266ca0fa97a793f107cfdb0d927  2026-12-16T19:43:58 28246016 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0000.sqlite
+  59c5ad547b2e76ddc2d7c633006a4e5998b81d9aa66dea47baaf9700874e7db9  2026-12-16T19:43:58 28569600 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0001.sqlite
+  9ba4e950ab2be0d99a7bfb65152068ebb4843d20c001a7f6ddf62216e85a5c0d  2026-12-16T19:10:04 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0002.sqlite
+  60cbf39023cd439541e48fb5bc00d2526636c9ef17ce20839e79e5c7c9ca89e1  2026-12-16T19:43:58 27648000 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+21:      Queue summary: 3 lookup (avg 553.1/sec)
+26:      Queue summary: 3 lookup (avg 937.7/sec)
+31:      Queue summary: 116 lookup (avg 10.56/sec)
+=== extract_GkWKB_data: 2026-12-17 19:07:58 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/L-a/extract_GkWKB_data/
+exit 0; wall 42 s; files written 2436
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  3ffbc5fd0826ee7e44a0a77a4024ea2c23cf2c6c68236713762ddd5a2061dfb2  2026-12-16T19:10:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite
+  39424cca800292350a3bd320e2ea3dcef1fb3266ca0fa97a793f107cfdb0d927  2026-12-16T19:43:58 28246016 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0000.sqlite
+  59c5ad547b2e76ddc2d7c633006a4e5998b81d9aa66dea47baaf9700874e7db9  2026-12-16T19:43:58 28569600 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0001.sqlite
+  9ba4e950ab2be0d99a7bfb65152068ebb4843d20c001a7f6ddf62216e85a5c0d  2026-12-16T19:10:04 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0002.sqlite
+  60cbf39023cd439541e48fb5bc00d2526636c9ef17ce20839e79e5c7c9ca89e1  2026-12-16T19:43:58 27648000 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+19:      Queue summary: 3 lookup (avg 580.6/sec)
+24:      Queue summary: 3 lookup (avg 623.7/sec)
+31:      Queue summary: 348 lookup (avg 11.66/sec)
+=== extract_GkSource_data: 2026-12-17 19:08:41 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkSource_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/L-a/extract_GkSource_data/
+exit 0; wall 18 s; files written 176
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  3ffbc5fd0826ee7e44a0a77a4024ea2c23cf2c6c68236713762ddd5a2061dfb2  2026-12-16T19:10:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite
+  39424cca800292350a3bd320e2ea3dcef1fb3266ca0fa97a793f107cfdb0d927  2026-12-16T19:43:58 28246016 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0000.sqlite
+  59c5ad547b2e76ddc2d7c633006a4e5998b81d9aa66dea47baaf9700874e7db9  2026-12-16T19:43:58 28569600 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0001.sqlite
+  9ba4e950ab2be0d99a7bfb65152068ebb4843d20c001a7f6ddf62216e85a5c0d  2026-12-16T19:10:04 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0002.sqlite
+  60cbf39023cd439541e48fb5bc00d2526636c9ef17ce20839e79e5c7c9ca89e1  2026-12-16T19:43:58 27648000 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+7:** reading run "default", the only run in this datastore (no --run-label given)
+16:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+21:      Queue summary: 3 lookup (avg 660.1/sec)
+28:      Queue summary: 3 lookup (avg 1363/sec)
+33:      Queue summary: 10 lookup (avg 111.3/min)
+=== extract_TkWKB_data: 2026-12-17 19:09:00 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_TkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/L-a/extract_TkWKB_data/
+exit 0; wall 15 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  3ffbc5fd0826ee7e44a0a77a4024ea2c23cf2c6c68236713762ddd5a2061dfb2  2026-12-16T19:10:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite
+  39424cca800292350a3bd320e2ea3dcef1fb3266ca0fa97a793f107cfdb0d927  2026-12-16T19:43:58 28246016 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0000.sqlite
+  59c5ad547b2e76ddc2d7c633006a4e5998b81d9aa66dea47baaf9700874e7db9  2026-12-16T19:43:58 28569600 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0001.sqlite
+  9ba4e950ab2be0d99a7bfb65152068ebb4843d20c001a7f6ddf62216e85a5c0d  2026-12-16T19:10:04 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0002.sqlite
+  60cbf39023cd439541e48fb5bc00d2526636c9ef17ce20839e79e5c7c9ca89e1  2026-12-16T19:43:58 27648000 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+19:      Queue summary: 3 lookup (avg 721.3/sec)
+32:      Queue summary: 3 lookup (avg 77.2/min)
+=== extract_tensor_source_data: 2026-12-17 19:09:16 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_tensor_source_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/L-a/extract_tensor_source_data/
+exit 0; wall 13 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  3ffbc5fd0826ee7e44a0a77a4024ea2c23cf2c6c68236713762ddd5a2061dfb2  2026-12-16T19:10:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite
+  39424cca800292350a3bd320e2ea3dcef1fb3266ca0fa97a793f107cfdb0d927  2026-12-16T19:43:58 28246016 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0000.sqlite
+  59c5ad547b2e76ddc2d7c633006a4e5998b81d9aa66dea47baaf9700874e7db9  2026-12-16T19:43:58 28569600 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0001.sqlite
+  9ba4e950ab2be0d99a7bfb65152068ebb4843d20c001a7f6ddf62216e85a5c0d  2026-12-16T19:10:04 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0002.sqlite
+  60cbf39023cd439541e48fb5bc00d2526636c9ef17ce20839e79e5c7c9ca89e1  2026-12-16T19:43:58 27648000 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+19:      Queue summary: 3 lookup (avg 1014/sec)
+26:      Queue summary: 6 lookup (avg 157.9/min)
+=== extract_QuadSourceIntegral_data: 2026-12-17 19:09:30 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-cert24-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_QuadSourceIntegral_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-24/readers/L-a/extract_QuadSourceIntegral_data/
+exit 0; wall 17 s; files written 70
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  3ffbc5fd0826ee7e44a0a77a4024ea2c23cf2c6c68236713762ddd5a2061dfb2  2026-12-16T19:10:04 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite
+  39424cca800292350a3bd320e2ea3dcef1fb3266ca0fa97a793f107cfdb0d927  2026-12-16T19:43:58 28246016 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0000.sqlite
+  59c5ad547b2e76ddc2d7c633006a4e5998b81d9aa66dea47baaf9700874e7db9  2026-12-16T19:43:58 28569600 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0001.sqlite
+  9ba4e950ab2be0d99a7bfb65152068ebb4843d20c001a7f6ddf62216e85a5c0d  2026-12-16T19:10:04 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0002.sqlite
+  60cbf39023cd439541e48fb5bc00d2526636c9ef17ce20839e79e5c7c9ca89e1  2026-12-16T19:43:58 27648000 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+5:** reading run "default", the only run in this datastore (no --run-label given)
+14:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+21:      Queue summary: 3 lookup (avg 1007/sec)
+26:      Queue summary: 3 lookup (avg 572.8/sec)
+31:      Queue summary: 24 lookup (avg 376/min)

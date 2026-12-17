@@ -1,0 +1,20 @@
+R35 (levin-phase-floor-09, quadsource_atol_sweep.py --build --rehearsal, tree 9ac989ae):
+  ** quadsource_atol_sweep --build: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/levin-phase-floor-09-r35.sqlite', '--job-name', 'levin-phase-floor-09', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+L-b:
+  ** scoped_pipeline_run: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-before.sqlite', '--job-name', 'handover-24-L-b', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+L-a:
+  ** scoped_pipeline_run: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-lcdm-after.sqlite', '--job-name', 'handover-24-L-a', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+Q-b:
+  ** scoped_pipeline_run: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-before.sqlite', '--job-name', 'handover-24-Q-b', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+Q-a:
+  ** scoped_pipeline_run: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite', '--job-name', 'handover-24-Q-a', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+r35-rebuild:
+  ** quadsource_atol_sweep --build: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-r35-rebuild.sqlite', '--job-name', 'handover-24-r35-rebuild', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+
+Differences (main.py argv): the --database path and the --job-name only, in every build (names). --shards 4, --zend 250 and --source-samples-log10z 100 are R35's.
+Driver differences: R35 and the rebuild ran quadsource_atol_sweep.py --build --rehearsal (k = np.logspace(log10 1e5, log10 1e6, 3), atol 1e-32 rtol 1e-7 substituted into main.py as literals).
+L-b and L-a ran scoped_pipeline_run.py --k-min 1e5 --k-max 1e6 --k-count 3 --models LambdaCDM: the same np.logspace(...).tolist() k sample (printed
+in each stdout.log), a filter to LambdaCDM (the sweep driver filters to LambdaCDM too), and no tolerance substitution: main.py's own defaults are
+config/defaults.py DEFAULT_QUADRATURE_ATOL = 1e-32 and DEFAULT_QUADRATURE_RTOL = 1e-7, the same values. The scope is therefore identical in value; the driver text differs (§2.3's
+'if L-b's scope cannot be made identical through scoped_pipeline_run.py': it can, in value, so scoped_pipeline_run.py was used). The two trees' scoped_pipeline_run.py are
+byte-identical (SHA-256 7ce24a33...). B-R35 and the fingerprints show the scope equal: L-b's fingerprint at its own tree (format 6) equals R35's 1b332ffa...

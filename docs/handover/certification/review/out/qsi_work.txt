@@ -1,0 +1,21 @@
+== L-b -> L-a
+rows                           A            864 B            864 B/A 1.000
+WKB_Levin_evaluations          A         968362 B         448201 B/A 0.463
+WKB_Levin_num_regions          A         121453 B          56436 B/A 0.465
+numeric_quad_RHS_evaluations   A          82362 B          82362 B/A 1.000
+WKB_Levin_elapsed              A        16249.9 B        8519.99 B/A 0.524
+compute_time                   A        19024.5 B        11338.4 B/A 0.596
+== Q-b -> Q-a
+rows                           A           1161 B           1161 B/A 1.000
+WKB_Levin_evaluations          A    1.46131e+06 B    1.51031e+06 B/A 1.034
+WKB_Levin_num_regions          A         184830 B         190204 B/A 1.029
+numeric_quad_RHS_evaluations   A          42126 B          42126 B/A 1.000
+WKB_Levin_elapsed              A         353729 B         111938 B/A 0.316
+compute_time                   A         357720 B         115912 B/A 0.324
+== R35rebuild -> L-b
+rows                           A            864 B            864 B/A 1.000
+WKB_Levin_evaluations          A         968362 B         968362 B/A 1.000
+WKB_Levin_num_regions          A         121453 B         121453 B/A 1.000
+numeric_quad_RHS_evaluations   A          82362 B          82362 B/A 1.000
+WKB_Levin_elapsed              A        15811.1 B        16249.9 B/A 1.028
+compute_time                   A        18504.4 B        19024.5 B/A 1.028
