@@ -1,6 +1,6 @@
 # Hand-over campaign — implementation state
 
-**Last updated:** 2026-12-16 · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
+**Last updated:** 2026-12-17 · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
 which is outside them.** Prompt
 00 landed the reconnaissance as
 [`docs/handover/DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md); **prompt
@@ -374,6 +374,9 @@ are **opened**, so §3 holds **twenty-eight**. Record: [`CERTIFICATION.md`](../.
 What is left of the campaign is to be re-planned with the user: resume prompt 14, E1/E2, the unprompted
 groupings, then acceptance.
 
+**Follow-up commits after prompt 24 (2026-12-17), on the user's word**, while the rest of the campaign is re-planned:
+- the two `[01-recon-…]` issues are **closed** by an additive §12 in `DOMENECH-KERNEL-RECON.md`, so §3 holds **twenty-six**.
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -478,45 +481,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 3. Active and unresolved issues
-
-- **[01-recon-off-cut-closed-form-is-ill-conditioned]** *(opened 2026-09-20 by prompt 01)* —
-  [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §9's implementation
-  brief prescribes §5.2's second boxed form for the **off-cut** coefficient $C(\tilde y)$, a
-  difference of two ${}_2F_1$ at argument $\tfrac{1-\tilde y}{2}$. The form is correct — it
-  reproduces `mpmath`'s `legenq(..., type=3)` to $10^{-48}$ term by term at 50 digits — but it is
-  **catastrophically ill-conditioned away from $\tilde y = 1$**. At $b = 0.2$, $\tilde y = 150$ its
-  two terms are each $2.2426\times10^{5}$ and their difference is $1.02\times10^{-8}$: a 13-order
-  cancellation, which amplifies the $1.1\times10^{-17}$ by which a double's `b` differs from the
-  number meant into a per-cent-level error in the result. Measured against the raw Olver call, and
-  **identical at `mp.dps` 30, 60 and 120** — raising the working precision does not help, because
-  the loss is in the inputs: **6.2e-15 at $\tilde y = 1.5$, 9.5e-10 at $\tilde y = 40$, 8.6e-08 at
-  $\tilde y = 150$.** The `q-smooth` fixture at $b = 0.2$ sits at $\tilde y = 149.5$, so this is a
-  fixture shape and not a corner. Recon §10 item 5 left exactly this untested and this is its
-  answer. **Impact:** documentary and prospective. Nothing in the tree is wrong — prompt 01 used the
-  2020 paper's own $1/\tilde y^2$ form instead (`1912.tex:743-747`, DLMF 14.3.7), which has no
-  cancellation anywhere, is regular at $b = 0$, and agrees with the raw call to rounding at every
-  $\tilde y$ tried — but a later agent re-implementing from §9 would inherit the defect, and §5.2's
-  box is still the right form **on-cut**, where `domenech._R_nu` uses it. **Next step:** an
-  additive subsection or an inline caveat in recon §5.2 and §9 saying which form to use where, by
-  whoever next owns `docs/handover/DOMENECH-KERNEL-RECON.md` (CLAUDE.md invariant 6 — the document
-  was correct for what it measured, so this is an addition, not a rewrite). Measurement:
-  [`logs/01-domenech-general-b-oracle.md`](logs/01-domenech-general-b-oracle.md), "Deviations from
-  the prompt" §1. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[01-recon-section-7-N-symbol-drops-a-pi]** *(opened 2026-09-20 by prompt 01)* —
-  [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §2.2 defines
-  $\mathcal N \equiv \pi4^b\Gamma^2[b+\tfrac32]\frac{2b+3}{b+2}$, which at $b = 0$ is
-  $\pi\cdot\tfrac\pi4\cdot\tfrac32 = \tfrac{3\pi^2}{8}$. §7's $b\to0$ reduction prints
-  "$\mathcal N = \tfrac{3\pi}{8}$" — the same constant **without** the $\pi$, i.e. the object
-  `domenech.kernel_constant(b)` and not $\mathcal N$. **Impact:** documentary only. §7's displayed
-  reduction of $I_{\rm target}(b=0)$ to $\tfrac98\times$ Kohri & Terada's eq. (25) is correct as
-  written and was reproduced here to rounding (prompt 01's test 5 holds at $\le4.7\times10^{-15}$
-  away from $u = 0.01$), so no arithmetic depends on the symbol. But a reader hand-checking §7
-  against §2.2 loses a factor of $\pi$ and will conclude one of the two is wrong. **Next step:**
-  one symbol, by whoever next owns that document — naturally together with the issue above, which
-  touches the same file. Measurement:
-  [`logs/01-domenech-general-b-oracle.md`](logs/01-domenech-general-b-oracle.md), "Observations not
-  acted on" item 2. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
 - **[09-two-readers-plot-the-radiation-form-under-the-w-label]** *(opened 2026-10-25 by prompt 09,
   on reading the readers; not acted on, by `CLAUDE.md` rule 4)* — `extract_GkSource_data.py` (its
@@ -994,7 +958,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   take it up at once. The entry and its measurements stay on the other board, which is right where
   the two differ; indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-
 - **[13-the-tlg-term-depends-on-the-levin-subdivision]** *(opened 2026-10-27 by prompt 13, B2)* —
   on the realistic fixture the contribution of the Liouville–Green closed forms (`T.omega`,
   `T.dlnM_dz`, term `TLG`) to the seam's residue depends on what else in the cell is realistic,
@@ -1100,6 +1063,49 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by follow-up commits after prompt 24, 2026-12-17, on the user's word:
+
+- **[01-recon-off-cut-closed-form-is-ill-conditioned]** *(opened 2026-09-20 by prompt 01)* —
+  [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §9's implementation
+  brief prescribes §5.2's second boxed form for the **off-cut** coefficient $C(\tilde y)$, a
+  difference of two ${}_2F_1$ at argument $\tfrac{1-\tilde y}{2}$. The form is correct — it
+  reproduces `mpmath`'s `legenq(..., type=3)` to $10^{-48}$ term by term at 50 digits — but it is
+  **catastrophically ill-conditioned away from $\tilde y = 1$**. At $b = 0.2$, $\tilde y = 150$ its
+  two terms are each $2.2426\times10^{5}$ and their difference is $1.02\times10^{-8}$: a 13-order
+  cancellation, which amplifies the $1.1\times10^{-17}$ by which a double's `b` differs from the
+  number meant into a per-cent-level error in the result. Measured against the raw Olver call, and
+  **identical at `mp.dps` 30, 60 and 120** — raising the working precision does not help, because
+  the loss is in the inputs: **6.2e-15 at $\tilde y = 1.5$, 9.5e-10 at $\tilde y = 40$, 8.6e-08 at
+  $\tilde y = 150$.** The `q-smooth` fixture at $b = 0.2$ sits at $\tilde y = 149.5$, so this is a
+  fixture shape and not a corner. Recon §10 item 5 left exactly this untested and this is its
+  answer. **Impact:** documentary and prospective. Nothing in the tree is wrong — prompt 01 used the
+  2020 paper's own $1/\tilde y^2$ form instead (`1912.tex:743-747`, DLMF 14.3.7), which has no
+  cancellation anywhere, is regular at $b = 0$, and agrees with the raw call to rounding at every
+  $\tilde y$ tried — but a later agent re-implementing from §9 would inherit the defect, and §5.2's
+  box is still the right form **on-cut**, where `domenech._R_nu` uses it. **Next step:** an
+  additive subsection or an inline caveat in recon §5.2 and §9 saying which form to use where, by
+  whoever next owns `docs/handover/DOMENECH-KERNEL-RECON.md` (CLAUDE.md invariant 6 — the document
+  was correct for what it measured, so this is an addition, not a rewrite). Measurement:
+  [`logs/01-domenech-general-b-oracle.md`](logs/01-domenech-general-b-oracle.md), "Deviations from
+  the prompt" §1. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-17** by an additive section, [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §12.1: off the cut, use the 2020 paper's $1/\tilde y^2$ form (DLMF 14.3.7), as `domenech._S_nu` does; on the cut §5.2's first box stays. §5.2 and §9 are left as written.
+
+- **[01-recon-section-7-N-symbol-drops-a-pi]** *(opened 2026-09-20 by prompt 01)* —
+  [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §2.2 defines
+  $\mathcal N \equiv \pi4^b\Gamma^2[b+\tfrac32]\frac{2b+3}{b+2}$, which at $b = 0$ is
+  $\pi\cdot\tfrac\pi4\cdot\tfrac32 = \tfrac{3\pi^2}{8}$. §7's $b\to0$ reduction prints
+  "$\mathcal N = \tfrac{3\pi}{8}$" — the same constant **without** the $\pi$, i.e. the object
+  `domenech.kernel_constant(b)` and not $\mathcal N$. **Impact:** documentary only. §7's displayed
+  reduction of $I_{\rm target}(b=0)$ to $\tfrac98\times$ Kohri & Terada's eq. (25) is correct as
+  written and was reproduced here to rounding (prompt 01's test 5 holds at $\le4.7\times10^{-15}$
+  away from $u = 0.01$), so no arithmetic depends on the symbol. But a reader hand-checking §7
+  against §2.2 loses a factor of $\pi$ and will conclude one of the two is wrong. **Next step:**
+  one symbol, by whoever next owns that document — naturally together with the issue above, which
+  touches the same file. Measurement:
+  [`logs/01-domenech-general-b-oracle.md`](logs/01-domenech-general-b-oracle.md), "Observations not
+  acted on" item 2. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-17** by the same section, §12.2: §7's $\tfrac{3\pi}{8}$ is $\mathcal N/\pi$, `domenech.kernel_constant(0)`; §7 is left as written.
 
 Closed by follow-up commits to prompt 23, 2026-12-16:
 
@@ -1393,7 +1399,6 @@ Closed by the user's decision, 2026-12-16:
   costs 6.7× (LambdaCDM) and 10.3× (QCD) the fixed set's, and the values differ by at most
   $7.3\times10^{-13}$ of the envelope. Production keeps the fixed stop set for both sectors.
   Prompt 23 measures $G$'s cost on it (its Q10) and does not measure a sparse arm.
-
 
 Closed by prompt 22, 2026-12-15:
 

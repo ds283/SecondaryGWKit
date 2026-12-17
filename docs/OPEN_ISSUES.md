@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-17 · **151 open** across twenty-two campaigns.
+**Last updated:** 2026-12-17 · **149 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -114,8 +114,6 @@ with two of its own. Workstream **C2** owns `[03-gksource-policy-accepts-a-value
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[01-recon-off-cut-closed-form-is-ill-conditioned]` | handover | `DOMENECH-KERNEL-RECON.md` §9's brief prescribes §5.2's off-cut form for $C(\tilde y)$, which is correct but cancels 13 orders at $\tilde y = 150$ and is 8.6e-08 out there **at any `mp.dps`** — the loss is in the double representation of $b$, not in the working precision. `q-smooth` at $b = 0.2$ sits at $\tilde y = 149.5$. Nothing in the tree is wrong (prompt 01 used the 2020 paper's own $1/\tilde y^2$ form instead); a later agent re-implementing from §9 would inherit it. Answers recon §10 item 5. |
-| `[01-recon-section-7-N-symbol-drops-a-pi]` | handover | `DOMENECH-KERNEL-RECON.md` §7 prints "$\mathcal N = 3\pi/8$" where its own §2.2 definition gives $3\pi^2/8$; the reduction §7 displays is correct and nothing arithmetical depends on the symbol, but a reader checking §7 against §2.2 loses a factor of $\pi$. |
 | `[05-numeric-region-is-now-the-accuracy-floor]` | source-remediation | A cubic spline loses 1–2 orders in its last two intervals, and the numeric grid *ended* at the hand-over. **Narrowed 2026-10-25** by `handover` 12 (B1): the numeric $T_k$ spline now runs two nodes past the switch node, and this entry's measure falls 7.4e-06 → 8.6e-07 in $T$, 2.7e-04 → 6.5e-05 in $dT/dz$. Open for what is not the hand-over: the numeric branch's interior floor (lever: `source_samples_per_log10z`) and the unchanged LG side. **Narrowed 2026-10-27** by `handover` 13 (B2): measured as a term of the seam's residue on the realistic fixture, $10^{-6}$–$1.4\times10^{-4}$ in $N$ (SEAM-RESIDUE.md §4.2). |
 | `[06-source-spline-residual-vs-handover]` | source-remediation | $f$ oscillates at twice the transfer-function phase, so its spline is the worst of the three; 1.4e-04 of envelope on real rows, but $O(1)$ if the hand-over is allowed to fall to the bottom of `main.py`'s search window. **Narrowed 2026-10-25** by `handover` 12 (B1): the source spline no longer ends at the hand-over; that end interval moved A2's $N+9/8$ by up to 5.1e-03 (HANDOVER-B1.md §2.2). The interior residual and the window-bottom $O(1)$ are unchanged. **Narrowed 2026-10-27** by `handover` 13 (B2): the interior residual is the residue's largest term, 0.88–1.02 of it on `together` (93% of its $3.6\times10^{-3}$ at 980) and 1.22–1.26 on `T-first` (SEAM-RESIDUE.md §4.1). |
 | `[07-lg-derivative-truncation-at-handover]` | source-remediation | The irreducible one: `omega`/`dlnM_dz` are LG quantities, off by $O(x^{-4})$. Grid-independent — only a deeper hand-over helps. **Narrowed 2026-10-27** by `handover` 13 (B2): $10^{-6}$–$1.4\times10^{-4}$ in $N$ at the fixture's $x_T\approx19$, entangled with the Levin subdivision (SEAM-RESIDUE.md §4.3). |

@@ -860,3 +860,38 @@ Three consequences.
    $h^{\rm us}_{ij} = h^{\rm them}_{ij}/2$ of §8 falling out of the author's own Step 6. **§1 finding 1
    and §8's $N(b)$ therefore each have an independent derivation in the tree**, predating this pass
    by four years.
+
+---
+
+## 12. Addendum (2026-12-17): two corrections found by A1
+
+Added after `handover` prompt 01 (A1) implemented §9. Both are additions: the sections they qualify
+stay as written, and were right for what this pass checked. The measurements are in
+[`prompts/handover/logs/01-domenech-general-b-oracle.md`](../../prompts/handover/logs/01-domenech-general-b-oracle.md)
+("Deviations from the prompt" §1 and "Observations not acted on" item 2).
+
+**12.1 Which off-cut form to use for $C(\tilde y)$.** §5.2's second box and §9's $S_\nu$ are the
+right function, but they are a difference of two ${}_2F_1$ at argument $\tfrac{1-\tilde y}{2}$, and
+they are **catastrophically ill-conditioned away from $\tilde y = 1$**. At $b = 0.2$, $\tilde y = 150$
+the two terms are each $2.2426\times10^{5}$ and their difference is $1.02\times10^{-8}$, a 13-order
+cancellation. The $1.1\times10^{-17}$ by which a double's `b` differs from the number meant then
+costs the result $6.2\times10^{-15}$ at $\tilde y = 1.5$, $9.5\times10^{-10}$ at $\tilde y = 40$ and
+$8.6\times10^{-8}$ at $\tilde y = 150$, against the raw Olver call, **identically at `mp.dps` 30, 60
+and 120**: the loss is in the inputs, not the working precision. `q-smooth` at $b = 0.2$ sits at
+$\tilde y = 149.5$. This answers §10 item 5.
+
+**Off the cut, use the 2020 paper's own $|x| > 1$ form instead** (`1912.tex:743-747`, DLMF 14.3.7,
+with $\mathcal Q = e^{-\mu\pi i}Q/\Gamma[\mu+\nu+1]$ from `1912.tex:749-751`, DLMF 14.3.10):
+$$(\tilde y^2-1)^{b/2}\mathcal Q^{-b}_\nu(\tilde y) = \frac{\sqrt\pi\,2^{-\nu-1}\,\tilde y^{\,b-\nu-1}}{\Gamma(\nu+\tfrac32)}\;{}_2F_1\Big(\frac{\nu-b+2}{2},\,\frac{\nu-b+1}{2};\,\nu+\frac32;\,\frac{1}{\tilde y^2}\Big).$$
+It has no cancellation anywhere, converges at $1/\tilde y^2 = 1$ for $b > 0$, and holds at $b = 0$
+too, so $C$ needs no $b = 0$ branch. It agrees with the raw call to rounding at every $\tilde y$
+tried. `ComputeTargets/tests/domenech.py`'s `_S_nu` implements it, with $1 - 1/\tilde y^2$ formed
+from the caller's accurate $\tilde y - 1$. **On the cut, §5.2's first box stays the form to use**
+(`_R_nu`): its argument $\tfrac{1+y}{2}$ lies in $[0, 1)$ and nothing cancels.
+
+**12.2 A symbol in §7.** §2.2 defines $\mathcal N \equiv \pi4^b\Gamma^2[b+\tfrac32]\frac{2b+3}{b+2}$,
+which is $\tfrac{3\pi^2}{8}$ at $b = 0$. §7's "$\mathcal N = \tfrac{3\pi}{8}$" is the same constant
+**without** the $\pi$: the object `domenech.kernel_constant(b)` $= \mathcal N/\pi$, not $\mathcal N$.
+No arithmetic in §7 depends on the symbol: its reduction of $I_{\rm target}(b=0)$ to
+$\tfrac98\times$ KT eq. (25) is right as displayed, and A1 reproduced it to $\le4.7\times10^{-15}$
+away from $u = 0.01$.
