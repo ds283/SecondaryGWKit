@@ -152,6 +152,12 @@ class sqla_BackgroundModelTagAssociation_factory(SQLAFactoryBase):
 
 
 class sqla_BackgroundModelFactory(SQLAFactoryBase):
+    #: columns whose values depend on when or where the row was computed, not on what was computed:
+    #: wall-clock timings (its label is the cosmology's name, and is compared).
+    #: tools/store_value_diff.py reports their differences apart from the computed values'
+    #: (`[05-store-value-diff-compares-volatile-columns]`)
+    VOLATILE_COLUMNS = ("compute_time", "mean_RHS_time", "max_RHS_time", "min_RHS_time")
+
     def __init__(self):
         pass
 

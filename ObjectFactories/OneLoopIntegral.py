@@ -71,6 +71,12 @@ class sqla_OneLoopIntegralTagAssociation_factory(SQLAFactoryBase):
 
 
 class sqla_OneLoopIntegral_factory(SQLAFactoryBase):
+    #: columns whose values depend on when or where the row was computed, not on what was computed:
+    #: a wall-clock timing (its label is compared: no build writes this class yet).
+    #: tools/store_value_diff.py reports their differences apart from the computed values'
+    #: (`[05-store-value-diff-compares-volatile-columns]`)
+    VOLATILE_COLUMNS = ("compute_time",)
+
     def __init__(self):
         pass
 

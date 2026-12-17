@@ -22,6 +22,15 @@ resolved by ``StoreInventory.resolve``. No Ray; nothing under ``var/``.
 and, since handover prompt 23, **(t2p)**: one ulp in a ``GkWKBPiece`` row, whose rows under one
 ``GkWKBIntegration`` name no other row and are told apart by their declared ordinal
 (``VALUE_ORDINAL_COLUMNS``, ``piece_index``), is reported on that piece alone, with its index.
+
+and, since 2026-12-17 (``[05-store-value-diff-compares-volatile-columns]`` and
+``[24-store-value-diffs-json-report-writes-every-differing-value-row]``):
+
+- **(t6)** a difference in a column or JSON key the factory declares volatile (``VOLATILE_COLUMNS``,
+  ``VOLATILE_JSON_KEYS``) is reported apart and leaves the stores value-identical, exit 0; with
+  ``--no-volatile`` it makes its row differ, exit 1; and a computed difference beside it still does;
+- **(t7)** ``--json-summary`` cuts each table's lists of rows to ``--max-rows`` and keeps every
+  count.
 """
 
 import contextlib
@@ -362,6 +371,114 @@ class TestJSONColumns(_StoreTest):
             entry["columns"]["metadata"], {"kind": "json", "keys": ["beta.x"]}
         )
         self.assertEqual(rows["columns"]["metadata"]["json_keys"], {"beta.x": 1})
+
+
+class TestVolatile(_StoreTest):
+    def _varied(self, column, value):
+        replicated, sharded, keys = full_rows()
+        vary_row(replicated, sharded, "QuadSourceIntegral", QSI_SERIAL, column, value)
+        return self.build((replicated, sharded, keys))
+
+    def test_t6_a_volatile_column_does_not_make_its_row_differ(self):
+        declared = _factories["QuadSourceIntegral"].VOLATILE_COLUMNS
+        self.assertIn("compute_time", declared)
+        self.assertIn("label", declared)
+
+        a = self.build()
+        b = self._varied("compute_time", 1234.5)
+        code, text = _run([a.primary, b.primary, "--json"])
+        self.assertEqual(code, 0, text)
+        report = json.loads(text)
+        self.assertTrue(report["identical"])
+        rows = report["classes"]["QuadSourceIntegral"]["rows"]
+        self.assertEqual(rows["differ"], 0)
+        self.assertEqual(rows["volatile_only"], 1)
+        self.assertEqual(rows["columns"], {})
+        self.assertEqual(rows["volatile"]["compute_time"]["count"], 1)
+        self.assertIn(
+            "compute_time",
+            report["volatile_declared"]["QuadSourceIntegral"]["columns"],
+        )
+
+        code, text = _run([a.primary, b.primary])
+        self.assertEqual(code, 0, text)
+        self.assertIn("1 of them differing in volatile columns only", text)
+        self.assertIn("volatile column compute_time: 1 differ", text)
+
+        # --no-volatile compares it as a computed value
+        code, text = _run([a.primary, b.primary, "--json", "--no-volatile"])
+        self.assertEqual(code, 1)
+        rows = json.loads(text)["classes"]["QuadSourceIntegral"]["rows"]
+        self.assertEqual(rows["differ"], 1)
+        self.assertEqual(list(rows["columns"]), ["compute_time"])
+
+    def test_t6_a_volatile_json_key_is_set_apart_from_a_computed_one(self):
+        base = {"compute_time": 1.0, "Levin": {"elapsed": 2.0, "regions": 3}}
+        a = self._varied("metadata", json.dumps(base))
+
+        timing = json.loads(json.dumps(base))
+        timing["compute_time"] = 9.0
+        timing["Levin"]["elapsed"] = 8.0
+        b = self._varied("metadata", json.dumps(timing))
+        code, text = _run([a.primary, b.primary, "--json"])
+        self.assertEqual(code, 0, text)
+        rows = json.loads(text)["classes"]["QuadSourceIntegral"]["rows"]
+        self.assertEqual(rows["volatile_only"], 1)
+        self.assertEqual(
+            rows["volatile"]["metadata"]["json_keys"],
+            {"Levin.elapsed": 1, "compute_time": 1},
+        )
+
+        both = json.loads(json.dumps(timing))
+        both["Levin"]["regions"] = 4
+        c = self._varied("metadata", json.dumps(both))
+        code, text = _run([a.primary, c.primary, "--json"])
+        self.assertEqual(code, 1)
+        rows = json.loads(text)["classes"]["QuadSourceIntegral"]["rows"]
+        self.assertEqual(rows["differ"], 1)
+        (entry,) = rows["rows"]
+        self.assertEqual(
+            entry["columns"]["metadata"], {"kind": "json", "keys": ["Levin.regions"]}
+        )
+
+
+class TestJSONSummary(_StoreTest):
+    def test_t7_the_summary_cuts_the_lists_and_keeps_the_counts(self):
+        a = self.build()
+        replicated, sharded, keys = full_rows()
+        for serial in (1, 2, 3):
+            row = find_row(replicated, sharded, "QuadSourceIntegral", serial)
+            vary_row(
+                replicated,
+                sharded,
+                "QuadSourceIntegral",
+                serial,
+                "total",
+                math.nextafter(row["total"], math.inf),
+            )
+        b = self.build((replicated, sharded, keys))
+
+        code, text = _run([a.primary, b.primary, "--json"])
+        self.assertEqual(code, 1)
+        full = json.loads(text)["classes"]["QuadSourceIntegral"]["rows"]
+        self.assertEqual(full["differ"], 3)
+        self.assertEqual(len(full["rows"]), 3)
+
+        code, text = _run([a.primary, b.primary, "--json-summary", "--max-rows", "1"])
+        self.assertEqual(code, 1)
+        report = json.loads(text)
+        self.assertEqual(report["summary_max_rows"], 1)
+        rows = report["classes"]["QuadSourceIntegral"]["rows"]
+        self.assertEqual(rows["differ"], 3)
+        self.assertEqual(len(rows["rows"]), 1)
+        self.assertEqual(rows["rows"][0], full["rows"][0])
+        self.assertEqual(rows["columns"], full["columns"])
+
+        with self.assertRaises(SystemExit) as raised, contextlib.redirect_stderr(
+            io.StringIO()
+        ):
+            _run([a.primary, b.primary, "--json", "--json-summary"])
+        self.assertEqual(raised.exception.code, 2)
 
 
 if __name__ == "__main__":

@@ -220,6 +220,13 @@ class sqla_GkSourceTagAssociation_factory(SQLAFactoryBase):
 
 
 class sqla_GkSource_factory(SQLAFactoryBase):
+    #: columns whose values depend on when or where the row was computed, not on what was computed:
+    #: the job name and datetime.now() (main.py), and parents_digest, a SHA-256 of the parents'
+    #: serials (GkSource_parents_digest): the parents themselves are compared through the parent
+    #: set. tools/store_value_diff.py reports their differences apart from the computed values'
+    #: (`[05-store-value-diff-compares-volatile-columns]`)
+    VOLATILE_COLUMNS = ("label", "parents_digest")
+
     def __init__(self):
         pass
 

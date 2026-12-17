@@ -112,6 +112,24 @@ def _parent_serials(where: str, payload, required: bool) -> dict:
 
 
 class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
+    #: columns whose values depend on when or where the row was computed, not on what was computed:
+    #: the job name and datetime.now() (main.py), and wall-clock timings, in their columns and as
+    #: the metadata keys compute_time and elapsed. tools/store_value_diff.py reports their
+    #: differences apart from the computed values'
+    #: (`[05-store-value-diff-compares-volatile-columns]`)
+    VOLATILE_COLUMNS = (
+        "label",
+        "numeric_quad_compute_time",
+        "numeric_quad_mean_RHS_time",
+        "numeric_quad_max_RHS_time",
+        "numeric_quad_min_RHS_time",
+        "WKB_Levin_elapsed",
+        "compute_time",
+        "analytic_compute_time",
+    )
+    #: keys of a JSON column (metadata) whose values are volatile in the same sense
+    VOLATILE_JSON_KEYS = ("compute_time", "elapsed")
+
     def __init__(self):
         pass
 

@@ -1,6 +1,6 @@
 # levin-phase-floor campaign — implementation state
 
-**Last updated:** 2026-12-12 · **Status: CLOSED on 2026-12-12, on the user's word** (Decisions, **Campaign close**).
+**Last updated:** 2026-12-17 · **Status: CLOSED on 2026-12-12, on the user's word** (Decisions, **Campaign close**).
 Every prompt on the plan has landed or was superseded: 01, 03–06, 06a–06m, 07, 07a–07d, 08, 08a–08c and 09 landed, and 02
 stopped and was superseded by 03. Gates G1–G4 are answered (§2).
 - **The depth-20 cost cliff that opened the campaign is gone.** At 08's code no call at `1e-7` reaches the depth cap,
@@ -835,35 +835,6 @@ build (two of them since 2026-11-08) and five as inert. The section stays as the
     term for cosmological groups, as 06h declares the abscissa term for the Bessel groups.
 
   **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to Levin accuracy after `levin-phase-floor` (index §1.26), a campaign not yet planned; its group there: phase precision: the `expm1` abscissa, producer side. The user: *"Yes, I accept the table and all four decisions"*
-
-- **[05-store-value-diff-compares-volatile-columns]** *(opened 2026-10-26 by prompt 05, its §5
-  rehearsal agent's P1 and P2)* — `tools/store_value_diff.py` compares every row column except a
-  row's serial, its timestamp and the columns that name another row. So two builds of the **same**
-  code cannot be reported value-identical, and prompt 05 §5.4 and §8 were worded as if they could.
-  On R9 against R10, eight classes outside `QuadSourceIntegral` were reported not identical, while
-  every value table of every class was bit-identical. Every differing column falls into one of four
-  kinds:
-  - wall-clock timings (`*compute_time`, `*RHS_time`);
-  - `label`, which is the job name plus `datetime.now()`;
-  - `GkSource.parents_digest`, a SHA-256 of the parents' **serials**
-    (`ObjectFactories/GkSource.py`, `GkSource_parents_digest`);
-  - the GkWKB residual-memo counters `rho_evals`, `rho_reused` and `stage_1_RHS_evaluations`, in 25
-    of 3477 rows. The swaps go both ways within each $k$, which fits a per-worker memo.
-
-  **Impact:**
-  - the tool's exit code cannot certify `CLAUDE.md` rule 7's "every value outside the classes the
-    change is meant to touch must be bit-identical". 05 needed a classifier script and the user's
-    ruling (*"an incorrectly-worded prompt"*);
-  - no same-code pair exists to show that the memo counters are scheduling noise and not the
-    change. That is inferred from the pattern of swaps (P2).
-
-  **Next step:** decide whether the tool reports such columns apart from computed values (named in
-  `config/` or by the factories, keeping the infrastructure generic), or each use classifies its
-  differences as 05's `classify_non_qsi.py` did. Then correct rule 7's wording if needed.
-  [`VERIFICATION.md`](../../docs/levin-phase-floor/VERIFICATION.md) §5.1;
-  `docs/levin-phase-floor/05/rehearsal/issues.md`.
-
-  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to `handover` (index §1.1), on its path: every value-changing `handover` prompt needs a `CLAUDE.md` rule 7 pair, and the tool's exit code cannot certify one; each pair since 05 has classified the four volatile kinds by hand (09's P3 did). Either a small tooling prompt names them in `config/`, or each pair keeps classifying. The user: *"Yes, I accept the table and all four decisions"*
 
 - **[06c-budget-can-stop-on-a-pre-asymptotic-residual]** *(opened 2026-10-28 by prompt 06c,
   §1–§3, from its first code commit `79ae8c7`, never pushed)* — under one budget for the call,
@@ -1905,6 +1876,38 @@ decisions"*.
   infinite error at either `rtol` (08's Part D, `D-conv.md`). It stays in index §1.3.
 
 ## 4. Resolved issues
+
+Closed 2026-12-17 by a `handover` follow-up commit, on the user's word:
+
+- **[05-store-value-diff-compares-volatile-columns]** *(opened 2026-10-26 by prompt 05, its §5
+  rehearsal agent's P1 and P2)* — `tools/store_value_diff.py` compares every row column except a
+  row's serial, its timestamp and the columns that name another row. So two builds of the **same**
+  code cannot be reported value-identical, and prompt 05 §5.4 and §8 were worded as if they could.
+  On R9 against R10, eight classes outside `QuadSourceIntegral` were reported not identical, while
+  every value table of every class was bit-identical. Every differing column falls into one of four
+  kinds:
+  - wall-clock timings (`*compute_time`, `*RHS_time`);
+  - `label`, which is the job name plus `datetime.now()`;
+  - `GkSource.parents_digest`, a SHA-256 of the parents' **serials**
+    (`ObjectFactories/GkSource.py`, `GkSource_parents_digest`);
+  - the GkWKB residual-memo counters `rho_evals`, `rho_reused` and `stage_1_RHS_evaluations`, in 25
+    of 3477 rows. The swaps go both ways within each $k$, which fits a per-worker memo.
+
+  **Impact:**
+  - the tool's exit code cannot certify `CLAUDE.md` rule 7's "every value outside the classes the
+    change is meant to touch must be bit-identical". 05 needed a classifier script and the user's
+    ruling (*"an incorrectly-worded prompt"*);
+  - no same-code pair exists to show that the memo counters are scheduling noise and not the
+    change. That is inferred from the pattern of swaps (P2).
+
+  **Next step:** decide whether the tool reports such columns apart from computed values (named in
+  `config/` or by the factories, keeping the infrastructure generic), or each use classifies its
+  differences as 05's `classify_non_qsi.py` did. Then correct rule 7's wording if needed.
+  [`VERIFICATION.md`](../../docs/levin-phase-floor/VERIFICATION.md) §5.1;
+  `docs/levin-phase-floor/05/rehearsal/issues.md`.
+
+  **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to `handover` (index §1.1), on its path: every value-changing `handover` prompt needs a `CLAUDE.md` rule 7 pair, and the tool's exit code cannot certify one; each pair since 05 has classified the four volatile kinds by hand (09's P3 did). Either a small tooling prompt names them in `config/`, or each pair keeps classifying. The user: *"Yes, I accept the table and all four decisions"*
+  **Closed 2026-12-17** (`handover`, follow-up commits after prompt 24): the factories declare their volatile columns (`VOLATILE_COLUMNS`) and JSON keys (`VOLATILE_JSON_KEYS`), and `tools/store_value_diff.py` reports differences there apart (`volatile`, `volatile_only`), without making a row differ or the exit status 1; `--no-volatile` compares them as values. Declared: the wall-clock timings of ten classes, the datetime-stamped `label` of the seven classes `main.py` labels with `datetime.now()`, `GkSource.parents_digest`, and `QuadSourceIntegral`'s metadata keys `compute_time` and `elapsed`. These are the kinds prompt 24's `classify_diff.py` set apart. The fourth kind, the GkWKB ρ-memo counters, went with the ρ path in `handover` prompt 23. Rule 7's wording needs no change, since these are not computed values. **Not yet measured:** whether the list is complete. No same-code pair has been built; the first one will test it. Tests (t6) in `tools/tests/test_store_value_diff.py`.
 
 - **[01-slow-group-leading-terms-do-not-cancel]** *(opened 2026-10-25 by prompt 01, its I1)* —
   $G$'s and $T$'s leading phases do not run at the same rate.

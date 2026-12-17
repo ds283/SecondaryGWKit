@@ -77,6 +77,18 @@ class sqla_TkNumericTagAssociation_factory(SQLAFactoryBase):
 
 
 class sqla_TkNumericIntegration_factory(SQLAFactoryBase):
+    #: columns whose values depend on when or where the row was computed, not on what was computed:
+    #: the job name and datetime.now() (main.py), and wall-clock timings. tools/store_value_diff.py
+    #: reports their differences apart from the computed values' (`[05-store-value-diff-compares-
+    #: volatile-columns]`)
+    VOLATILE_COLUMNS = (
+        "label",
+        "compute_time",
+        "mean_RHS_time",
+        "max_RHS_time",
+        "min_RHS_time",
+    )
+
     def __init__(self):
         pass
 

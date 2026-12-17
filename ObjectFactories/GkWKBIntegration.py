@@ -165,6 +165,22 @@ class sqla_GkWKBTagAssociation_factory(SQLAFactoryBase):
 
 
 class sqla_GkWKBIntegration_factory(SQLAFactoryBase):
+    #: columns whose values depend on when or where the row was computed, not on what was computed:
+    #: the job name and datetime.now() (main.py), and wall-clock timings. tools/store_value_diff.py
+    #: reports their differences apart from the computed values' (`[05-store-value-diff-compares-
+    #: volatile-columns]`)
+    VOLATILE_COLUMNS = (
+        "label",
+        "stage_1_compute_time",
+        "stage_1_mean_RHS_time",
+        "stage_1_max_RHS_time",
+        "stage_1_min_RHS_time",
+        "stage_2_compute_time",
+        "stage_2_mean_RHS_time",
+        "stage_2_max_RHS_time",
+        "stage_2_min_RHS_time",
+    )
+
     def __init__(self):
         pass
 

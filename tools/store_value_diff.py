@@ -2,11 +2,12 @@
 Compare the **values** of two closed stores, row by row, matched by physical identity
 (``prompts/levin-phase-floor`` prompt 05 §3A; ``CLAUDE.md``, campaign conventions rule 7).
 
-    PYTHONPATH=. ./venv/bin/python -m tools.store_value_diff A.sqlite B.sqlite [--json]
-        [--classes NAME ...] [--max-rows N]
+    PYTHONPATH=. ./venv/bin/python -m tools.store_value_diff A.sqlite B.sqlite
+        [--json | --json-summary] [--classes NAME ...] [--max-rows N] [--no-volatile]
     PYTHONPATH=. ./venv/bin/python -m tools.store_value_diff --read STORE.sqlite --out READING
     PYTHONPATH=. ./venv/bin/python -m tools.store_value_diff --compare READING_A READING_B
-        [--pair SPEC ...] [--json] [--classes NAME ...] [--max-rows N]
+        [--pair SPEC ...] [--json | --json-summary] [--classes NAME ...] [--max-rows N]
+        [--no-volatile]
 
 **Why.** A store fingerprint (``datastorekit.store_fingerprint``) certifies what a store holds --
 identities, tags, value-row counts -- and never a computed value. A change to how values are
@@ -36,6 +37,16 @@ be kept beside its identity; nothing in ``datastorekit`` is changed or patched.
   (``VALUE_ORDINAL_COLUMNS``: a ``TkWKBPiece``'s ``piece_index``, since handover prompt 22, and a
   ``GkWKBPiece``'s, since prompt 23). Its other columns are compared as a row's are.
 
+**Volatile columns are reported apart** (``[05-store-value-diff-compares-volatile-columns]``). A
+factory may declare columns of its table whose values depend on when or where a row was computed,
+not on what was computed: ``VOLATILE_COLUMNS`` (a wall-clock timing, a label holding
+``datetime.now()``, ``GkSource.parents_digest``, a hash of serials) and ``VOLATILE_JSON_KEYS``
+(a key of a JSON column, matched by its last component, such as ``compute_time`` at any depth of
+a ``metadata``). Their differences are counted per column under ``volatile``, and a row that
+differs only there is identical (``volatile_only`` counts them), so two builds of the same code are
+value-identical. ``--no-volatile`` compares them as computed values. The declarations are this
+tree's, in both modes; the report lists them (``volatile_declared``).
+
 A replicated class, and a replicated value table, is compared on its lowest-serial shard, which is
 the shard whose records the inventory reports for it (the inventory names any divergence between
 shards as a problem; ``store fingerprint`` reports it).
@@ -58,7 +69,11 @@ cannot be matched; per differing column the count and, for floats, the largest `
 ``|Δ|/|a|`` (``a`` the first store's value); for a JSON column, the keys that differ; the same for
 each value table. Then the differing rows, each by its identity (its reference digest and its key
 resolved to physical values), with each differing column's two values and ``Δ``. Text for a person
-by default (at most ``--max-rows`` rows per class); with ``--json``, the whole of it as JSON.
+by default (at most ``--max-rows`` rows per class); with ``--json``, the whole of it as JSON; with
+``--json-summary``, the JSON with each table's lists of rows cut to ``--max-rows`` and every count
+kept (``[24-store-value-diffs-json-report-writes-every-differing-value-row]``: the whole report of
+prompt 24's QCD pair was 2.3 GB). Each table carries ``n_only_in_a``, ``n_only_in_b`` and
+``n_unmatched`` beside its lists.
 
 **A column one store's files do not hold** (``prompts/levin-phase-floor`` prompt 06 §1.5). The
 code declares the tables this tool reads; a store written by an earlier commit can lack a column the
@@ -128,6 +143,7 @@ and with ``--read`` or ``--compare`` for a reading that exists already or cannot
 import argparse
 import gzip
 import json
+import re
 import math
 import sys
 from dataclasses import dataclass, field
@@ -852,8 +868,60 @@ class _ColumnSummary:
         return out
 
 
-def _compare_tables(a: _TableRead, b: _TableRead, describe) -> Dict[str, Any]:
-    """Match two reads of one table by key and compare every matched pair."""
+_NO_VOLATILE: Tuple[frozenset, frozenset] = (frozenset(), frozenset())
+
+
+def volatile_declarations(factories) -> Dict[str, Tuple[frozenset, frozenset]]:
+    """
+    Each table's volatile columns and volatile JSON keys, as its factory declares them
+    (``VOLATILE_COLUMNS``, ``VOLATILE_JSON_KEYS``): values that depend on when or where a row was
+    computed and not on what was computed, such as a wall-clock timing or a label holding
+    ``datetime.now()`` (``[05-store-value-diff-compares-volatile-columns]``). Keyed by the
+    factory's name, which is the class's or value table's name in the report.
+    """
+    out = {}
+    for table, f in factories.items():
+        columns = frozenset(getattr(f, "VOLATILE_COLUMNS", ()))
+        keys = frozenset(getattr(f, "VOLATILE_JSON_KEYS", ()))
+        if len(columns) > 0 or len(keys) > 0:
+            out[table] = (columns, keys)
+    return out
+
+
+def _json_leaf(path: str) -> str:
+    """The last key of a dotted JSON path, without an array index: ``a.b[2].c`` gives ``c``."""
+    leaf = path.rsplit(".", 1)[-1]
+    return re.sub(r"(\[\d+\])+$", "", leaf)
+
+
+def _split_volatile(
+    column: str, diff: Dict[str, Any], volatile: Tuple[frozenset, frozenset]
+) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]]]:
+    """A difference split into its computed part and its volatile part; either may be None."""
+    columns, keys = volatile
+    if column in columns:
+        return None, diff
+    if diff["kind"] == "json" and len(keys) > 0:
+        kept = [k for k in diff["keys"] if _json_leaf(k) not in keys]
+        dropped = [k for k in diff["keys"] if _json_leaf(k) in keys]
+        return (
+            {"kind": "json", "keys": kept} if len(kept) > 0 else None,
+            {"kind": "json", "keys": dropped} if len(dropped) > 0 else None,
+        )
+    return diff, None
+
+
+def _compare_tables(
+    a: _TableRead,
+    b: _TableRead,
+    describe,
+    volatile: Tuple[frozenset, frozenset] = _NO_VOLATILE,
+) -> Dict[str, Any]:
+    """
+    Match two reads of one table by key and compare every matched pair. A difference in a
+    ``volatile`` column or JSON key is counted apart (``volatile``, ``volatile_only``) and does not
+    make its row differ.
+    """
     duplicated = sorted(
         {k for k, v in a.rows.items() if len(v) > 1}
         | {k for k, v in b.rows.items() if len(v) > 1},
@@ -869,19 +937,30 @@ def _compare_tables(a: _TableRead, b: _TableRead, describe) -> Dict[str, Any]:
     common = sorted(columns_a & columns_b)
 
     identical = 0
+    volatile_only = 0
     columns: Dict[str, _ColumnSummary] = {}
+    volatile_columns: Dict[str, _ColumnSummary] = {}
     differing: List[Dict[str, Any]] = []
     for key in sorted(keys_a & keys_b, key=repr):
         va = a.rows[key][0].values
         vb = b.rows[key][0].values
         diffs = {}
+        any_volatile = False
         for column in common:
             diff = compare_values(va.get(column), vb.get(column))
-            if diff is not None:
-                diffs[column] = diff
-                columns.setdefault(column, _ColumnSummary()).add(diff)
+            if diff is None:
+                continue
+            computed, vol = _split_volatile(column, diff, volatile)
+            if vol is not None:
+                any_volatile = True
+                volatile_columns.setdefault(column, _ColumnSummary()).add(vol)
+            if computed is not None:
+                diffs[column] = computed
+                columns.setdefault(column, _ColumnSummary()).add(computed)
         if len(diffs) == 0:
             identical += 1
+            if any_volatile:
+                volatile_only += 1
         else:
             entry = describe(key)
             entry["columns"] = diffs
@@ -894,15 +973,22 @@ def _compare_tables(a: _TableRead, b: _TableRead, describe) -> Dict[str, Any]:
             f"share one identity: {describe(key)['identity']}"
         )
 
+    only_in_a = [describe(k) for k in sorted(keys_a - keys_b, key=repr)]
+    only_in_b = [describe(k) for k in sorted(keys_b - keys_a, key=repr)]
     return {
         "identical": identical,
+        "volatile_only": volatile_only,
         "differ": len(differing),
-        "only_in_a": [describe(k) for k in sorted(keys_a - keys_b, key=repr)],
-        "only_in_b": [describe(k) for k in sorted(keys_b - keys_a, key=repr)],
+        "n_only_in_a": len(only_in_a),
+        "n_only_in_b": len(only_in_b),
+        "n_unmatched": len(unmatched),
+        "only_in_a": only_in_a,
+        "only_in_b": only_in_b,
         "unmatched": unmatched,
         "columns_only_in_a": sorted(columns_a - columns_b),
         "columns_only_in_b": sorted(columns_b - columns_a),
         "columns": {c: s.as_json() for c, s in sorted(columns.items())},
+        "volatile": {c: s.as_json() for c, s in sorted(volatile_columns.items())},
         "rows": differing,
     }
 
@@ -995,7 +1081,7 @@ def _compact(value: Any, depth: int = 0, max_depth: int = 2) -> str:
 
 
 def compare_stores(
-    primary_a, primary_b, factories: Mapping[str, Any], classes=None
+    primary_a, primary_b, factories: Mapping[str, Any], classes=None, volatile=True
 ) -> Dict[str, Any]:
     """
     Compare the values of two closed stores, matched by identity. Returns the report as a plain
@@ -1015,7 +1101,9 @@ def compare_stores(
 
     a = read_store(primary_a, factories, names)
     b = read_store(primary_b, factories, names)
-    return _compare_reads(a, b, names)
+    return _compare_reads(
+        a, b, names, volatile_declarations(factories) if volatile else {}
+    )
 
 
 def _empty_class(name: str, replicated: bool) -> _ClassRead:
@@ -1031,7 +1119,10 @@ def _empty_class(name: str, replicated: bool) -> _ClassRead:
 
 
 def _compare_reads(
-    a: _StoreRead, b: _StoreRead, names: Sequence[str]
+    a: _StoreRead,
+    b: _StoreRead,
+    names: Sequence[str],
+    volatile: Optional[Mapping[str, Tuple[frozenset, frozenset]]] = None,
 ) -> Dict[str, Any]:
     """
     The comparison of two reads, class by class in ``names``: the two-store mode's, and
@@ -1041,6 +1132,7 @@ def _compare_reads(
     (``class_only_in`` / ``table_only_in``), keys the two-store mode never writes.
     """
     describer = _Describer([a, b])
+    volatile = {} if volatile is None else volatile
 
     report_classes: Dict[str, Any] = {}
     for name in names:
@@ -1078,13 +1170,16 @@ def _compare_reads(
             out["identity"] = canonical_json(identity)
             return out
 
-        rows = _compare_tables(ca.rows, cb.rows, describe_row)
+        rows = _compare_tables(
+            ca.rows, cb.rows, describe_row, volatile.get(name, _NO_VOLATILE)
+        )
         values = {}
         for vt in sorted(set(ca.values) | set(cb.values)):
             values[vt] = _compare_tables(
                 ca.values.get(vt, _TableRead()),
                 cb.values.get(vt, _TableRead()),
                 describe_value,
+                volatile.get(vt, _NO_VOLATILE),
             )
             if vt not in ca.values:
                 values[vt]["table_only_in"] = "b"
@@ -1124,6 +1219,10 @@ def _compare_reads(
     return {
         "a": str(a.primary),
         "b": str(b.primary),
+        "volatile_declared": {
+            table: {"columns": sorted(cols), "json_keys": sorted(keys)}
+            for table, (cols, keys) in sorted(volatile.items())
+        },
         "classes": report_classes,
         "not_compared": not_compared,
         "identical": all(c["identical"] for c in report_classes.values())
@@ -1933,13 +2032,15 @@ def substitute(
 
 
 def compare_readings(
-    reading_a, reading_b, pairs: Sequence[str] = (), classes=None
+    reading_a, reading_b, pairs: Sequence[str] = (), classes=None, volatile=None
 ) -> Dict[str, Any]:
     """
     Compare two readings as ``compare_stores`` compares two stores, with the same report; with
     ``pairs``, reading A is first substituted by those specs (``substitute``), and the report
-    gains ``pairings``. Raises ``ValueError`` for a bad spec, a spec that pairs nothing, or a
-    reading whose digests cannot be recomputed.
+    gains ``pairings``. ``volatile`` is a ``volatile_declarations`` mapping, ``{}`` to compare
+    every column; None (the default) takes this tree's factories' declarations, as
+    ``compare_stores`` does. Raises ``ValueError`` for a bad spec, a spec that pairs nothing,
+    or a reading whose digests cannot be recomputed.
     """
     a = load_reading(reading_a)
     b = load_reading(reading_b)
@@ -1957,7 +2058,11 @@ def compare_readings(
                 f"reading; the classes are {', '.join(all_names)}"
             )
     names = [n for n in all_names if classes is None or n in classes]
-    report = _compare_reads(a, b, names)
+    if volatile is None:
+        from config.datastore import factories
+
+        volatile = volatile_declarations(factories)
+    report = _compare_reads(a, b, names, volatile)
     if pairings is not None:
         report["pairings"] = pairings
         if any("collisions" in p for p in pairings):
@@ -1978,10 +2083,17 @@ def _fmt(x) -> str:
 
 def _format_table(lines, label, table, max_rows, indent) -> None:
     pad = " " * indent
+    volatile_only = table.get("volatile_only", 0)
     lines.append(
-        f"{pad}{label}: {table['identical']} identical, {table['differ']} differ, "
-        f"{len(table['only_in_a'])} only in A, {len(table['only_in_b'])} only in B, "
-        f"{len(table['unmatched'])} cannot be matched by identity"
+        f"{pad}{label}: {table['identical']} identical"
+        + (
+            f" ({volatile_only} of them differing in volatile columns only)"
+            if volatile_only > 0
+            else ""
+        )
+        + f", {table['differ']} differ, "
+        f"{table['n_only_in_a']} only in A, {table['n_only_in_b']} only in B, "
+        f"{table['n_unmatched']} cannot be matched by identity"
     )
     for side, key in (("A", "columns_only_in_a"), ("B", "columns_only_in_b")):
         for column in table[key]:
@@ -2002,6 +2114,11 @@ def _format_table(lines, label, table, max_rows, indent) -> None:
             more = f", and {len(keys) - 20} more" if len(keys) > 20 else ""
             text += f"; JSON keys that differ: {shown}{more}"
         lines.append(text)
+    for column, summary in table.get("volatile", {}).items():
+        text = f"{pad}  volatile column {column}: {summary['count']} differ"
+        if "json_keys" in summary:
+            text += f"; JSON keys {', '.join(summary['json_keys'])}"
+        lines.append(text + " (not a computed value; does not make the row differ)")
     for message in table["unmatched"][:max_rows]:
         lines.append(f"{pad}  cannot be matched: {message}")
     for side, entries in (("A", table["only_in_a"]), ("B", table["only_in_b"])):
@@ -2044,6 +2161,31 @@ def _describe_text(entry: Mapping[str, Any]) -> str:
     if key is None:
         return f"identity {identity[:16]}"
     return f"identity {identity[:16]} {_compact({'class': '', **key})}"
+
+
+def summarise_report(report: Mapping[str, Any], max_rows: int) -> Dict[str, Any]:
+    """
+    The report with each table's lists of rows (``rows``, ``only_in_a``, ``only_in_b``,
+    ``unmatched``) cut to their first ``max_rows`` entries; every count is kept
+    (``[24-store-value-diffs-json-report-writes-every-differing-value-row]``: the whole report of
+    prompt 24's QCD pair was 2.3 GB).
+    """
+
+    def cut(table):
+        out = dict(table)
+        for key in ("rows", "only_in_a", "only_in_b", "unmatched"):
+            out[key] = table[key][:max_rows]
+        return out
+
+    out = dict(report)
+    out["classes"] = {}
+    for name, c in report["classes"].items():
+        cc = dict(c)
+        cc["rows"] = cut(c["rows"])
+        cc["values"] = {vt: cut(t) for vt, t in c["values"].items()}
+        out["classes"][name] = cc
+    out["summary_max_rows"] = max_rows
+    return out
 
 
 def format_report(report: Mapping[str, Any], max_rows: int = DEFAULT_MAX_ROWS) -> str:
@@ -2168,6 +2310,18 @@ def main(argv: Optional[Sequence[str]] = None, factories=None) -> int:
         "--json", action="store_true", help="write the report as JSON instead of text"
     )
     parser.add_argument(
+        "--json-summary",
+        action="store_true",
+        help="write the report as JSON with each table's lists of rows cut to --max-rows "
+        "entries; every count is kept",
+    )
+    parser.add_argument(
+        "--no-volatile",
+        action="store_true",
+        help="compare the columns the factories declare volatile (VOLATILE_COLUMNS, "
+        "VOLATILE_JSON_KEYS) as computed values, so that a difference in one makes its row differ",
+    )
+    parser.add_argument(
         "--classes",
         nargs="+",
         metavar="NAME",
@@ -2189,6 +2343,8 @@ def main(argv: Optional[Sequence[str]] = None, factories=None) -> int:
             or len(args.pair) > 0
             or args.classes is not None
             or args.json
+            or args.json_summary
+            or args.no_volatile
         ):
             parser.error("--read STORE takes --out READING, and nothing else")
     elif args.compare is not None:
@@ -2201,7 +2357,11 @@ def main(argv: Optional[Sequence[str]] = None, factories=None) -> int:
                 "READING_B (--pair only with --compare)"
             )
 
-    if args.compare is None and factories is None:
+    if args.json and args.json_summary:
+        parser.error("give one of --json and --json-summary")
+
+    if factories is None:
+        # --compare reads no store, but the volatile declarations are this tree's factories'
         from config.datastore import factories
 
     try:
@@ -2214,11 +2374,19 @@ def main(argv: Optional[Sequence[str]] = None, factories=None) -> int:
             return 0
         if args.compare is not None:
             report = compare_readings(
-                args.compare[0], args.compare[1], args.pair, classes=args.classes
+                args.compare[0],
+                args.compare[1],
+                args.pair,
+                classes=args.classes,
+                volatile={} if args.no_volatile else volatile_declarations(factories),
             )
         else:
             report = compare_stores(
-                args.stores[0], args.stores[1], factories, classes=args.classes
+                args.stores[0],
+                args.stores[1],
+                factories,
+                classes=args.classes,
+                volatile=not args.no_volatile,
             )
     except (RuntimeError, ValueError) as e:
         print(f"store_value_diff: {e}", file=sys.stderr)
@@ -2232,6 +2400,15 @@ def main(argv: Optional[Sequence[str]] = None, factories=None) -> int:
 
     if args.json:
         print(json.dumps(report, indent=1, sort_keys=False, allow_nan=False))
+    elif args.json_summary:
+        print(
+            json.dumps(
+                summarise_report(report, args.max_rows),
+                indent=1,
+                sort_keys=False,
+                allow_nan=False,
+            )
+        )
     else:
         print(format_report(report, max_rows=args.max_rows))
     return 0 if report["identical"] else 1

@@ -376,7 +376,8 @@ groupings, then acceptance.
 
 **Follow-up commits after prompt 24 (2026-12-17), on the user's word**, while the rest of the campaign is re-planned:
 - the two `[01-recon-…]` issues are **closed** by an additive §12 in `DOMENECH-KERNEL-RECON.md`, so §3 holds **twenty-six**;
-- the three reader issues `[09-two-readers-…]`, `[09-extract-gk-data-…]` and `[10-the-readers-draw-…]` are **closed** (readers take `--seed`), so §3 holds **twenty-three**.
+- the three reader issues `[09-two-readers-…]`, `[09-extract-gk-data-…]` and `[10-the-readers-draw-…]` are **closed** (readers take `--seed`), so §3 holds **twenty-three**;
+- `[24-store-value-diffs-json-report-…]` is **closed** (`--json-summary`), so §3 holds **twenty-two**, and levin-phase-floor's `[05-store-value-diff-compares-volatile-columns]`, assigned here, is closed on its own board (volatile columns reported apart).
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -774,14 +775,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   Records: [`certification/review/out/qsi_flips_Q.txt`](../../docs/handover/certification/review/out/qsi_flips_Q.txt),
   `CERTIFICATION.md` §8.3. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-- **[24-store-value-diffs-json-report-writes-every-differing-value-row]** *(opened 2026-12-17 from
-  prompt 24 Part B's `issues.md` §4)* — `tools/store_value_diff.py --compare --json` writes every
-  differing value row: 2.3 GB for the QCD pair and 1.3 GB for LambdaCDM, against 378 KB and 376 KB
-  of text, and Part B's classifier took 6.5 GB to load the QCD report. **Impact:** a review's
-  cost, not its correctness; the reports stay on the Mac Studio. **Next step:** a summary-only JSON
-  mode, if a later certification needs one. Records: [`certification/issues.md`](../../docs/handover/certification/issues.md)
-  §4. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
 - **[24-the-registry-reads-100-percent-while-quadsource-integrals-run-for-hours]** *(opened
   2026-12-17 from prompt 24 Part B's `issues.md` §5)* — In `CALCULATE QUADRATIC SOURCE INTEGRALS`,
   `RayWorkPool` counts batches and reports "0 of 2 work items remaining = 100.00%" from the first
@@ -1026,6 +1019,15 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ## 4. Resolved issues
 
 Closed by follow-up commits after prompt 24, 2026-12-17, on the user's word:
+
+- **[24-store-value-diffs-json-report-writes-every-differing-value-row]** *(opened 2026-12-17 from
+  prompt 24 Part B's `issues.md` §4)* — `tools/store_value_diff.py --compare --json` writes every
+  differing value row: 2.3 GB for the QCD pair and 1.3 GB for LambdaCDM, against 378 KB and 376 KB
+  of text, and Part B's classifier took 6.5 GB to load the QCD report. **Impact:** a review's
+  cost, not its correctness; the reports stay on the Mac Studio. **Next step:** a summary-only JSON
+  mode, if a later certification needs one. Records: [`certification/issues.md`](../../docs/handover/certification/issues.md)
+  §4. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-17:** `--json-summary` writes the JSON report with each table's lists of rows cut to `--max-rows` and every count kept, and every table now carries `n_only_in_a`, `n_only_in_b` and `n_unmatched`. Test (t7) in `tools/tests/test_store_value_diff.py`. The same commit closes levin-phase-floor's `[05-store-value-diff-compares-volatile-columns]` (volatile columns reported apart), which was assigned here.
 
 - **[09-two-readers-plot-the-radiation-form-under-the-w-label]** *(opened 2026-10-25 by prompt 09,
   on reading the readers; not acted on, by `CLAUDE.md` rule 4)* — `extract_GkSource_data.py` (its

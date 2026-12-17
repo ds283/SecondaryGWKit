@@ -84,6 +84,12 @@ class sqla_QuadSourceTagAssocation_factory(SQLAFactoryBase):
 
 
 class sqla_QuadSource_factory(SQLAFactoryBase):
+    #: columns whose values depend on when or where the row was computed, not on what was computed:
+    #: the job name and datetime.now() (main.py), and a wall-clock timing.
+    #: tools/store_value_diff.py reports their differences apart from the computed values'
+    #: (`[05-store-value-diff-compares-volatile-columns]`)
+    VOLATILE_COLUMNS = ("label", "compute_time")
+
     def __init__(self):
         pass
 
