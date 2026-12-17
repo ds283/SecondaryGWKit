@@ -59,14 +59,20 @@ wrapped by a proxy that passes every write through unaltered and copies it into 
 directory, and a terminal state written after it.
 
 **What the heartbeat means, exactly.** The work happens in Ray actors, so a heartbeat from this
-process cannot assert that any actor is progressing. It is refreshed when the pipeline writes a
-line to stdout, at most once every `BEAT_MIN_INTERVAL` seconds. `RayWorkPool` prints its progress
-line only after `ray.wait` has returned completed work, so a fresh heartbeat does mean *work
-completed recently* -- it is stronger than "the parent is alive", and a parent blocked for ever
-inside `ray.get` prints nothing and goes stale, which is the reading we want. The converse does
-**not** hold: a stage that prints nothing for longer than the staleness window -- one long work
-item, or a background-model build -- is reported stale while it is legitimately working. Stale
-means "go and look", not "dead", and this sentence is in the manifest as `heartbeat_means`.
+process cannot assert that any actor is progressing. It is refreshed in two ways. When the pipeline
+writes a line to stdout, at most once every `BEAT_MIN_INTERVAL` seconds, with the line's stage. And
+by a timer in this process every `TIMER_BEAT_INTERVAL` seconds in which no line has beaten, with
+the same stage and ", no output for <duration>" after it.
+
+So a fresh heartbeat means the driver is alive, and no more. Whether work is completing is read
+from the stage. `RayWorkPool` prints its progress line only after `ray.wait` has returned completed
+work, so "no output for 3 h" means no work item has completed in three hours. Until 2026-12-17 the
+line was the only beat. A run whose last batch had been queued was then reported stale for hours
+while it was working: prompt 24's Q-b, sixteen hours on two work items
+(`[24-the-registry-reads-100-percent-while-quadsource-integrals-run-for-hours]`). The user chose
+the timer, accepting that a driver blocked for ever inside `ray.get` now stays fresh, with a
+growing "no output for". A stale heartbeat now means the driver itself has stopped. This
+paragraph is in the manifest, shorter, as `heartbeat_means`.
 
 SIGNALS. `ray.init` replaces any `SIGTERM` handler installed before it (`terminal`, from
 `register()`, covers only the time before Ray is up). So the `ray.init` wrapper installs
@@ -83,6 +89,7 @@ import os
 import re
 import signal
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -112,21 +119,27 @@ K_GRID_NAME = "SCOPED_K_SAMPLE"
 # registration. Everything from here to `register()` is inert unless --register is given, and none
 # of it is a change to main.py: see "REGISTERING THE RUN" in the module docstring.
 
-HEARTBEAT_MEANS = (
-    "Refreshed when the pipeline writes a line to stdout, at most once per "
-    "{interval:.0f} s, and the line it came from is the `stage` in status.json. RayWorkPool "
-    "prints only after ray.wait has returned completed work, so a fresh heartbeat means work "
-    "completed recently -- stronger than 'the parent process is alive', and a parent blocked "
-    "for ever inside ray.get prints nothing and goes stale. It does NOT mean any Ray actor is "
-    "progressing, and the converse does not hold: a stage that prints nothing for longer than "
-    "the staleness window (one long work item, a background-model build) is reported stale "
-    "while it is legitimately working. Stale means go and look."
-)
-
 # How often the heartbeat may be rewritten. status.json is fsynced and renamed on every beat, so
 # this is throttled against main.py's per-batch progress lines rather than written per line; it is
 # two orders below runregistrykit's 900 s staleness window.
 BEAT_MIN_INTERVAL = 30.0
+
+# How often the timer beats when no line has. A third of runregistrykit's 900 s staleness window,
+# so that a quiet but living driver is never listed stale: a line's beat just before a timer tick
+# defers the timer's to the next, at most two intervals (600 s) apart.
+TIMER_BEAT_INTERVAL = 300.0
+
+HEARTBEAT_MEANS = (
+    "Refreshed when the pipeline writes a line to stdout, at most once per "
+    "{interval:.0f} s, with that line as the `stage` in status.json; and by a timer in the "
+    f"driver every {TIMER_BEAT_INTERVAL:.0f} s in which no line has beaten, with the same stage "
+    "and ', no output for <duration>' after it. So a fresh heartbeat means only that the driver "
+    "is alive. Whether work is completing is read from the stage: RayWorkPool prints only after "
+    "ray.wait has returned completed work, so a long 'no output for' means no work item has "
+    "completed in that time, and a driver blocked for ever inside ray.get stays fresh with a "
+    "growing 'no output for'. It does NOT mean any Ray actor is progressing. A stale heartbeat "
+    "means the driver itself has stopped or is wedged: go and look."
+)
 
 # main.py's and RayWorkPool's own progress vocabulary, which this file only reads.
 _STAGE_BANNER = re.compile(r"^\s*(?:\*\*|>>)\s+(\S.*?)\s*$")
@@ -188,6 +201,18 @@ class StageTracker:
         return self.stage != before
 
 
+def _duration_text(seconds) -> str:
+    """`4 m 10 s`, `2 h 14 m`: a duration for a stage sentence."""
+    seconds = max(0, int(seconds))
+    hours, rest = divmod(seconds, 3600)
+    minutes, secs = divmod(rest, 60)
+    if hours:
+        return f"{hours} h {minutes} m"
+    if minutes:
+        return f"{minutes} m {secs} s"
+    return f"{secs} s"
+
+
 class RegisteredStream:
     """`sys.stdout`, with a copy into the run directory and a heartbeat off the back of it.
 
@@ -214,6 +239,11 @@ class RegisteredStream:
         self._beats = beats
         self._pending = ""
         self._last_beat = 0.0
+        # when the pipeline last completed a line; the timer's stage says how long ago
+        self._last_line = time.monotonic()
+        # the timer thread and the writing thread share `_last_beat`; re-entrant, because a signal
+        # handler on the writing thread may print while a write holds it
+        self._lock = threading.RLock()
         self._copy = None
         if copy_to is not None:
             try:
@@ -277,9 +307,61 @@ class RegisteredStream:
         for line in lines:
             changed = self._tracker.feed(line) or changed
         now = time.monotonic()
-        if changed or now - self._last_beat >= self._interval:
+        with self._lock:
+            self._last_line = now
+            if changed or now - self._last_beat >= self._interval:
+                self._last_beat = now
+                self._run.heartbeat(stage=self._tracker.stage)
+
+    def timer_beat(self, interval, now=None) -> bool:
+        """The timer's beat: if nothing has beaten for `interval` seconds, beat with the current
+        stage and how long the pipeline has been quiet. Returns whether it beat.
+
+        A beat after the run's `finish` refreshes the timestamp and nothing else: a heartbeat
+        carries no `state`, and runregistrykit never replaces a terminal state with a payload read
+        before it. The drivers stop the timer before they finish all the same
+        (`stop_heartbeat_timers`)."""
+        if not self._beats:
+            return False
+        now = time.monotonic() if now is None else now
+        with self._lock:
+            if now - self._last_beat < interval:
+                return False
             self._last_beat = now
-            self._run.heartbeat(stage=self._tracker.stage)
+            quiet = _duration_text(now - self._last_line)
+            stage = self._tracker.stage or "no stage reported yet"
+            self._run.heartbeat(stage=f"{stage}, no output for {quiet}")
+            return True
+
+
+# every timer started in this process, so that a driver can stop them all before it finishes
+_TIMER_STOPS = []
+
+
+def start_heartbeat_timer(stream, interval=TIMER_BEAT_INTERVAL):
+    """Start the timer that beats through `stream.timer_beat` every `interval` seconds, on a
+    daemon thread so that it never holds the process open. Returns its stop `Event`.
+
+    A failure to beat is swallowed, as the stream's own are: the heartbeat is bookkeeping, and
+    must never cost the pipeline an exception it did not raise."""
+    stop = threading.Event()
+
+    def beat():
+        while not stop.wait(interval):
+            try:
+                stream.timer_beat(interval)
+            except Exception:  # noqa: BLE001
+                pass
+
+    _TIMER_STOPS.append(stop)
+    threading.Thread(target=beat, name="registry-heartbeat-timer", daemon=True).start()
+    return stop
+
+
+def stop_heartbeat_timers():
+    """Stop every timer this process started. A beat already under way completes."""
+    for stop in _TIMER_STOPS:
+        stop.set()
 
 
 def terminal_state(code) -> str:
@@ -422,6 +504,7 @@ def make_killed_handler(run, latch, stream=None):
             return
         latch.signum = signum
         code = 128 + signum
+        stop_heartbeat_timers()
         if run is not None:
             try:
                 run.finish("killed", exit_code=code)
@@ -491,6 +574,9 @@ def finish_after_exec(run, exc, latch, shutdown, *, alarm=signal.alarm, stream=N
         if latch.signum is None:
             raise
         signum = latch.signum
+
+    # the timer stops before any terminal state is written
+    stop_heartbeat_timers()
 
     remaining = alarm(0)
     if remaining:
@@ -594,6 +680,7 @@ def register(args, main_args, k_sample, database, runs_root=None):
 
     def terminal(signum, _frame):
         """Record the death, then die exactly as the default handler would have."""
+        stop_heartbeat_timers()
         run.finish("killed", exit_code=128 + signum)
         signal.signal(signum, signal.SIG_DFL)
         os.kill(os.getpid(), signum)
@@ -605,6 +692,7 @@ def register(args, main_args, k_sample, database, runs_root=None):
     sys.stdout = RegisteredStream(
         sys.stdout, run, tracker, copy_to=run.stdout_path, interval=BEAT_MIN_INTERVAL
     )
+    start_heartbeat_timer(sys.stdout)
     # stderr is copied but does not beat and carries no stage: it is where the traceback of a
     # failed run goes, and a run directory that cannot say why the job died is half a record.
     # Ray's own periodic warnings land here too, which is exactly why they must not count as

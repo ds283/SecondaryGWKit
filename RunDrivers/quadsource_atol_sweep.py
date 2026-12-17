@@ -603,6 +603,7 @@ def run_build(args):
             raise Refusal(str(e)) from e
 
         def terminal(signum, _frame):
+            scoped.stop_heartbeat_timers()
             run.finish("killed", exit_code=128 + signum)
             signal.signal(signum, signal.SIG_DFL)
             os.kill(os.getpid(), signum)
@@ -617,6 +618,7 @@ def run_build(args):
             copy_to=run.stdout_path,
             interval=scoped.BEAT_MIN_INTERVAL,
         )
+        scoped.start_heartbeat_timer(sys.stdout)
         sys.stderr = scoped.RegisteredStream(
             sys.stderr, run, scoped.StageTracker(), copy_to=run.stderr_path, beats=False
         )

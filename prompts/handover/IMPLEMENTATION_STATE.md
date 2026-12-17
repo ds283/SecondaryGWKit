@@ -381,6 +381,7 @@ What was left of the campaign was re-planned with the user the next day (below).
 - `[20-the-collocation-tests-cannot-see-…]` is **closed** (an `mpmath` reference), so §3 holds **twenty**;
 - `[04-production-phase-gk-tau-table-…]` is **closed** (`CumulativeTable` refuses nodes that are one in $\log(1+z)$), so §3 holds **nineteen**;
 - `[24-the-registry-reads-100-percent-…]` is **narrowed**: the driver's stage says "remaining to queue" and carries the in-flight counts. The heartbeat's cadence stays open.
+- After the re-plan, `[24-the-registry-reads-100-percent-…]` is **closed**: a timer beat every 300 s in the registered drivers, on the user's decision (§4).
 
 **Re-planned 2026-12-17 with the user.** The plan is README §3, "Re-planned 2026-12-17": prompts
 25–33, numbers provisional, each written after the ones it depends on land. Ordering is README
@@ -416,11 +417,13 @@ decisions:
 | 31 | `[03-gksource-wkb-holes-above-the-primary-run]` |
 | 32 | `[06-ray-task-output-does-not-reach-the-launch-log]` |
 | 33 | `[11-seam-band-rows-deviate-…]`, `[15-analytic-rad-is-unconverged-…]` |
-| the user's | `[19-the-phase-differs-across-junction-depths-…]` (Inert, or a small look); `[24-the-registry-reads-100-percent-…]` (a timer heartbeat or not) |
+| the user's | `[19-the-phase-differs-across-junction-depths-…]` (Inert, or a small look) |
 
 **Moved in this commit:** `[20-a-null-point-…]` and `[22-the-scaled-dlnm-dz-…]` go **Inert**, and
-`[20-adaptivelevins-parent-…]` and `[03-a-sigkilled-…]` leave §1.1 as above. §3 still holds
-**nineteen**, two of them now Inert. The index's §1.1 holds twenty-one rows. The total stays 141.
+`[20-adaptivelevins-parent-…]` and `[03-a-sigkilled-…]` leave §1.1 as above. §3 then held
+**nineteen**, two of them Inert; the index's §1.1, twenty-one rows; the total stayed 141.
+`[24-the-registry-reads-100-percent-…]` closed the same day by a follow-up commit (a timer beat,
+the user's decision), leaving eighteen, twenty and 140.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -816,32 +819,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   Records: [`certification/review/out/qsi_flips_Q.txt`](../../docs/handover/certification/review/out/qsi_flips_Q.txt),
   `CERTIFICATION.md` §8.3. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-- **[24-the-registry-reads-100-percent-while-quadsource-integrals-run-for-hours]** *(opened
-  2026-12-17 from prompt 24 Part B's `issues.md` §5)* — In `CALCULATE QUADRATIC SOURCE INTEGRALS`,
-  `RayWorkPool` counts batches and reports "0 of 2 work items remaining = 100.00%" from the first
-  minutes, once both batches are dispatched. `RunDrivers/scoped_pipeline_run.py` copies that line
-  into the run's `stage` and beats the heartbeat only when a line is printed, which in this stage
-  is every 30–80 minutes. So `runregistrykit list` showed Q-b, a live QCD build, at 100% and `!!`
-  stale for most of 16 hours. The driver's docstring says a silent stage reads stale ("stale means
-  go and look"); the 100% is new. **Impact:** discovery (CLAUDE.md rule 1) reads a live run as
-  finished and stale; liveness (rule 2) is still decided by `kill -0`. **Next step:** the user's:
-  the driver could take its stage from the line `RayWorkPool` prints below it (in-flight and
-  completed counts), or beat on a timer; how `RayWorkPool` counts is `raypoolkit`'s. Records:
-  [`certification/issues.md`](../../docs/handover/certification/issues.md) §5. Assigned to this
-  campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-  **Narrowed 2026-12-17 (follow-up commit, on the user's word): the stage text is fixed; the
-  heartbeat's cadence is not.** `RunDrivers/scoped_pipeline_run.py`'s `StageTracker` now says what
-  `RayWorkPool`'s count is: "… (0 of 2 work items remaining to queue)". It appends the in-flight
-  counts of the line `RayWorkPool` prints under it ("; in flight: 0 lookup, 2 compute, 0 store"),
-  so Q-b would have read as two integrals computing, not done. `RunDrivers/tests` passes (128),
-  with a test on Q-b's lines. `main.py` is untouched and runs as before without the registry: the
-  registered driver is the only code that knows the registry. **What stays open:** the heartbeat
-  still beats only when a line is printed, every 30–80 minutes in this stage, so `list` shows the
-  run `!!` stale while it works. A timer beat in the driver would end that, but it would weaken a
-  fresh heartbeat from "work completed recently" to "the driver is alive", which the driver's
-  docstring chose against. Decision: the user's.
-
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
   15, its `issues.md` item 2)* — The oracle `analytic_rad` reports itself unconverged on 605 of
   6080 seam-band rows at today's code (938 in A3 v2 as stored), on 307 of the 308 listed rows with
@@ -1050,6 +1027,43 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ## 4. Resolved issues
 
 Closed by follow-up commits after prompt 24, 2026-12-17, on the user's word:
+
+- **[24-the-registry-reads-100-percent-while-quadsource-integrals-run-for-hours]** *(opened
+  2026-12-17 from prompt 24 Part B's `issues.md` §5)* — In `CALCULATE QUADRATIC SOURCE INTEGRALS`,
+  `RayWorkPool` counts batches and reports "0 of 2 work items remaining = 100.00%" from the first
+  minutes, once both batches are dispatched. `RunDrivers/scoped_pipeline_run.py` copies that line
+  into the run's `stage` and beats the heartbeat only when a line is printed, which in this stage
+  is every 30–80 minutes. So `runregistrykit list` showed Q-b, a live QCD build, at 100% and `!!`
+  stale for most of 16 hours. The driver's docstring says a silent stage reads stale ("stale means
+  go and look"); the 100% is new. **Impact:** discovery (CLAUDE.md rule 1) reads a live run as
+  finished and stale; liveness (rule 2) is still decided by `kill -0`. **Next step:** the user's:
+  the driver could take its stage from the line `RayWorkPool` prints below it (in-flight and
+  completed counts), or beat on a timer; how `RayWorkPool` counts is `raypoolkit`'s. Records:
+  [`certification/issues.md`](../../docs/handover/certification/issues.md) §5. Assigned to this
+  campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Narrowed 2026-12-17 (follow-up commit, on the user's word): the stage text is fixed; the
+  heartbeat's cadence is not.** `RunDrivers/scoped_pipeline_run.py`'s `StageTracker` now says what
+  `RayWorkPool`'s count is: "… (0 of 2 work items remaining to queue)". It appends the in-flight
+  counts of the line `RayWorkPool` prints under it ("; in flight: 0 lookup, 2 compute, 0 store"),
+  so Q-b would have read as two integrals computing, not done. `RunDrivers/tests` passes (128),
+  with a test on Q-b's lines. `main.py` is untouched and runs as before without the registry: the
+  registered driver is the only code that knows the registry. **What stays open:** the heartbeat
+  still beats only when a line is printed, every 30–80 minutes in this stage, so `list` shows the
+  run `!!` stale while it works. A timer beat in the driver would end that, but it would weaken a
+  fresh heartbeat from "work completed recently" to "the driver is alive", which the driver's
+  docstring chose against. Decision: the user's.
+  **Closed 2026-12-17 (follow-up commit), on the user's decision: a timer beat.** Both registered
+  pipeline drivers (`RunDrivers/scoped_pipeline_run.py`, and `quadsource_atol_sweep.py --build`
+  through it) start a daemon timer that beats every 300 s in which no line has, a third of the
+  900 s staleness window. Its stage is the current one with ", no output for <duration>" after it.
+  A fresh heartbeat now means the driver is alive, and the stage says how long since work last
+  completed. The docstring and the manifest's `heartbeat_means` say so. The timer stops before
+  any terminal state is written, in `finish_after_exec` and in both kill handlers. A beat after
+  `finish` could only refresh the timestamp, because a heartbeat carries no `state` and
+  runregistrykit never replaces a terminal state with a payload read before it; a test shows it.
+  `main.py` is untouched and runs without the registry as before. `RunDrivers/tests` passes
+  (137, nine of them new).
 
 - **[04-production-phase-gk-tau-table-has-a-zero-width-bottom-interval]** *(opened 2026-10-26 by
   prompt 04, A4, its `issues.md` item 2)* — `levin-phase-floor` 05's `_ProductionPhaseGk`

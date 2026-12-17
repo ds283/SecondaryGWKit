@@ -21,6 +21,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 import runregistrykit
@@ -397,6 +398,128 @@ class TestTheDatastoreIsNotALedger(PipelineAdoptionTestCase):
         self.assertIn(database, str(refused.exception))
         self.assertFalse(os.path.exists(database))
         self.assertEqual(run.known(), {})
+
+
+class TestTimerBeat(PipelineAdoptionTestCase):
+    """`[24-the-registry-reads-100-percent-while-quadsource-integrals-run-for-hours]`: a stage
+    whose last batch is queued prints nothing until its work completes, which in prompt 24's Q-b
+    was sixteen hours. The timer keeps a living driver fresh, and its stage says how long the
+    pipeline has been quiet."""
+
+    BANNER = "** CALCULATE QUADRATIC SOURCE INTEGRALS"
+
+    def a_stream(self, run):
+        stream = self.driver.RegisteredStream(
+            StringWriter(), run, self.driver.StageTracker(), interval=10_000.0
+        )
+        print(self.BANNER, file=stream)  # a change of stage: beats
+        return stream
+
+    def test_a_quiet_driver_beats_with_how_long_it_has_been_quiet(self):
+        run = self.a_run()
+        stream = self.a_stream(run)
+        before = run.status()["heartbeat"]
+        quiet_since = stream._last_line
+        self.assertTrue(stream.timer_beat(300.0, now=quiet_since + 2 * 3600 + 14 * 60))
+        status = run.status()
+        self.assertEqual(
+            status["stage"],
+            "CALCULATE QUADRATIC SOURCE INTEGRALS, no output for 2 h 14 m",
+        )
+        self.assertGreaterEqual(status["heartbeat"], before)
+
+    def test_it_does_not_beat_within_an_interval_of_the_last_beat(self):
+        run = self.a_run()
+        stream = self.a_stream(run)
+        self.assertFalse(stream.timer_beat(300.0, now=stream._last_beat + 299.0))
+        self.assertEqual(run.status()["stage"], "CALCULATE QUADRATIC SOURCE INTEGRALS")
+
+    def test_a_line_resets_the_quiet_time(self):
+        run = self.a_run()
+        stream = self.a_stream(run)
+        print("   inflight: 2 | completed: 7", file=stream)
+        self.assertTrue(stream.timer_beat(200.0, now=stream._last_line + 250.0))
+        self.assertTrue(run.status()["stage"].endswith(", no output for 4 m 10 s"))
+
+    def test_a_beat_after_finish_leaves_the_terminal_state(self):
+        run = self.a_run()
+        stream = self.a_stream(run)
+        run.finish("done", exit_code=0)
+        stream.timer_beat(300.0, now=stream._last_line + 3600.0)
+        status = run.status()
+        self.assertEqual(status["state"], "done")
+        self.assertEqual(status["exit_code"], 0)
+
+    def test_stderr_never_beats(self):
+        run = self.a_run()
+        stream = self.driver.RegisteredStream(
+            StringWriter(), run, self.driver.StageTracker(), beats=False
+        )
+        self.assertFalse(stream.timer_beat(300.0, now=stream._last_line + 3600.0))
+
+    def test_the_thread_beats_until_stopped(self):
+        calls = []
+
+        class Counting:
+            def timer_beat(self, interval):
+                calls.append(interval)
+                raise RuntimeError("a failing beat must not stop the timer")
+
+        stop = self.driver.start_heartbeat_timer(Counting(), interval=0.02)
+        self.addCleanup(stop.set)
+        deadline = time.monotonic() + 5.0
+        while len(calls) < 3 and time.monotonic() < deadline:
+            time.sleep(0.01)
+        self.assertGreaterEqual(len(calls), 3)
+        self.driver.stop_heartbeat_timers()
+        time.sleep(0.05)  # a beat already under way may complete
+        seen = len(calls)
+        time.sleep(0.2)
+        self.assertEqual(len(calls), seen)
+
+    def test_finish_after_exec_stops_the_timers_first(self):
+        order = []
+
+        class Recording:
+            def finish(self, state, exit_code=None, fingerprint=False):
+                order.append(("finish", stop.is_set()))
+
+        stop = self.driver.start_heartbeat_timer(Recording(), interval=3600.0)
+        self.addCleanup(stop.set)
+        self.driver.finish_after_exec(
+            Recording(),
+            None,
+            self.driver.SignalLatch(),
+            lambda: None,
+            alarm=lambda _seconds: 0,
+        )
+        self.assertEqual(order, [("finish", True)])
+
+    def test_the_killed_handler_stops_the_timers_first(self):
+        order = []
+
+        class Recording:
+            def finish(self, state, exit_code=None, fingerprint=False):
+                order.append(("finish", stop.is_set()))
+
+        stop = self.driver.start_heartbeat_timer(Recording(), interval=3600.0)
+        self.addCleanup(stop.set)
+        handler = self.driver.make_killed_handler(
+            Recording(), self.driver.SignalLatch(), stream=StringWriter()
+        )
+        with self.assertRaises(SystemExit):
+            handler(signal.SIGTERM, None)
+        self.assertEqual(order, [("finish", True)])
+
+    def test_the_manifest_says_a_fresh_beat_means_only_the_driver_is_alive(self):
+        said = self.driver.HEARTBEAT_MEANS.format(
+            interval=self.driver.BEAT_MIN_INTERVAL
+        )
+        self.assertIn("a fresh heartbeat means only that the driver is alive", said)
+        self.assertIn(f"every {self.driver.TIMER_BEAT_INTERVAL:.0f} s", said)
+        self.assertLess(
+            2 * self.driver.TIMER_BEAT_INTERVAL, runregistrykit.DEFAULT_STALE_AFTER
+        )
 
 
 class StringWriter:
