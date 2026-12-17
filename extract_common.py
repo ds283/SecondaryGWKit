@@ -32,6 +32,7 @@ than returning a mixture. ``describe_background_generation`` below renders what 
 """
 
 import itertools
+import random
 from math import fabs, isfinite
 from typing import Iterable, List, NamedTuple, Optional, Sequence, Tuple
 
@@ -121,6 +122,41 @@ def add_models_argument(parser) -> None:
             "skipped, saying so"
         ),
     )
+
+
+def add_seed_argument(parser) -> None:
+    """
+    Add ``--seed INT``: the seed of the reader's random subsample of k and z
+    (``[10-the-readers-draw-their-work-lists-unseeded]``). Applied by :func:`seeded_sampler`.
+    """
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help=(
+            "seed the random subsample of k and redshifts this reader plots, so that a re-run "
+            "draws the same sample. If omitted a seed is drawn, and printed so that the run can "
+            "be repeated with --seed"
+        ),
+    )
+
+
+def seeded_sampler(seed: Optional[int]) -> random.Random:
+    """
+    The generator a reader draws its subsamples from, seeded by ``--seed``.
+
+    With ``seed`` None a seed is drawn from the operating system and printed, so that every run's
+    sample can be drawn again, rather than only the runs where ``--seed`` was given. The sample
+    depends on the seed and on the order of the reader's draws (models in
+    ``build_model_list``'s order, and within a model k before z), so ``--models`` changes the
+    draws of the models after the first it drops.
+    """
+    if seed is None:
+        seed = random.SystemRandom().randrange(2**32)
+        print(f"-- sampling seed {seed} (pass --seed {seed} to draw the same sample)")
+    else:
+        print(f"-- sampling seed {seed} (from --seed)")
+    return random.Random(seed)
 
 
 def select_models(model_list: Sequence[dict], requested: Optional[Sequence[str]]):

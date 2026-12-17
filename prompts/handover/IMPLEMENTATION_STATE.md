@@ -375,7 +375,8 @@ What is left of the campaign is to be re-planned with the user: resume prompt 14
 groupings, then acceptance.
 
 **Follow-up commits after prompt 24 (2026-12-17), on the user's word**, while the rest of the campaign is re-planned:
-- the two `[01-recon-…]` issues are **closed** by an additive §12 in `DOMENECH-KERNEL-RECON.md`, so §3 holds **twenty-six**.
+- the two `[01-recon-…]` issues are **closed** by an additive §12 in `DOMENECH-KERNEL-RECON.md`, so §3 holds **twenty-six**;
+- the three reader issues `[09-two-readers-…]`, `[09-extract-gk-data-…]` and `[10-the-readers-draw-…]` are **closed** (readers take `--seed`), so §3 holds **twenty-three**.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -481,46 +482,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 3. Active and unresolved issues
-
-- **[09-two-readers-plot-the-radiation-form-under-the-w-label]** *(opened 2026-10-25 by prompt 09,
-  on reading the readers; not acted on, by `CLAUDE.md` rule 4)* — `extract_GkSource_data.py` (its
-  log–log $G_k$ plot, `plot_Gk`) and `extract_QuadSourceIntegral_data.py` (`plot_Gk`, its `GkSource.pdf`)
-  each draw a curve labelled "Analytic $G_k$ [$w=w(z)$]" from `abs_analytic_G_rad_x`/`_y`, the
-  **radiation** form, plotted twice under two labels. Their `abs_analytic_G_w_points` are built (and,
-  since prompt 09, filtered through `sensible_log_points`) but used only in the plot's `if`. In
-  any case the `GkSource` value table stores no `analytic_G_w` column (`ObjectFactories/GkSource.py`
-  holds the two `_rad` columns only), so a `GkSource` read back from a store carries
-  `analytic_G_w = None`. **Impact:** a reader of either plot sees the radiation form twice and takes
-  one of them for the $w(z)$ form; no computation reads it. The same kind of mislabel as
-  `[08-extract-gk-data-writes-the-radiation-form-into-its-w-columns]` (closed, §4). **Next step:**
-  decide whether these plots should show the $w(z)$ form at all. If they should, `GkSource` must
-  store it (a schema change) and each plot must draw `abs_analytic_G_w_x`/`_y`, through the helper.
-  If not, the second curve and its label go. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[09-extract-gk-data-writes-redshift-objects-into-its-z-response-column]** *(opened 2026-10-25 by
-  prompt 09, seen while checking the `analytic_G_w` CSV columns on the rehearsal store; not acted
-  on, by `CLAUDE.md` rule 4)* — `extract_Gk_data.py:294` builds `z_response_column` as
-  `[value.z for value in values]`, and `GkNumericValue.z` is a `CosmologyConcepts.redshift` object,
-  so every `z_response` cell of every `extract_Gk_data` CSV reads
-  `<CosmologyConcepts.redshift.redshift object at 0x…>`. Seen in all 52 CSVs that reader wrote on
-  `handover-09-reference` (`var/handover-09/gk-csv-check.txt`). The `sort_values(by="z_response")`
-  then orders by the objects' own comparison. **Impact:** the CSVs cannot be read back against
-  response redshift; their other columns are right, and the plots are unaffected. The other readers
-  write `value.z.z`. **Next step:** `value.z.z`, as the other readers do, with a test like
-  `test_analytic_g_w_readers`'s CSV test. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[10-the-readers-draw-their-work-lists-unseeded]** *(opened 2026-10-25 by prompt 10's review,
-  from the agent's `issues.md` item 1; not acted on, by `CLAUDE.md` rule 4)* — every reader draws
-  its `k` and `z_source` subsamples with an unseeded `random.sample`: `extract_GkWKB_data.py:472`
-  takes 174 of A3 v2's ~1740 source redshifts, and `extract_Gk_data.py:416` and `:432`,
-  `extract_GkSource_data`, `extract_TkWKB_data`, `extract_tensor_source_data` and
-  `extract_QuadSourceIntegral_data` draw the same way. **Impact:** a reader's output is a different
-  sample on every run, so a re-run cannot be compared count for count with an earlier one
-  (`extract_Gk_data` wrote 1251 files with `--models` and 1980 without, from the same 522 lookups,
-  against 08's 1593 and 1593); a check that names a pair passes only when the draw includes it
-  (prompt 10's acceptance 2 held at odds of about 1 in 10); and a "complete" read-back is complete
-  for the sample, not the store. **Next step:** a `--seed`, or a mode that plots a named pair or the
-  full grid. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
 - **[11-seam-band-rows-deviate-from-the-oracle-by-up-to-two-orders]** *(opened 2026-10-25 by prompt
   11's review)* — In A3 v2's seam band ($z_{\rm response} > 10^5$, 6080 rows),
@@ -1065,6 +1026,49 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ## 4. Resolved issues
 
 Closed by follow-up commits after prompt 24, 2026-12-17, on the user's word:
+
+- **[09-two-readers-plot-the-radiation-form-under-the-w-label]** *(opened 2026-10-25 by prompt 09,
+  on reading the readers; not acted on, by `CLAUDE.md` rule 4)* — `extract_GkSource_data.py` (its
+  log–log $G_k$ plot, `plot_Gk`) and `extract_QuadSourceIntegral_data.py` (`plot_Gk`, its `GkSource.pdf`)
+  each draw a curve labelled "Analytic $G_k$ [$w=w(z)$]" from `abs_analytic_G_rad_x`/`_y`, the
+  **radiation** form, plotted twice under two labels. Their `abs_analytic_G_w_points` are built (and,
+  since prompt 09, filtered through `sensible_log_points`) but used only in the plot's `if`. In
+  any case the `GkSource` value table stores no `analytic_G_w` column (`ObjectFactories/GkSource.py`
+  holds the two `_rad` columns only), so a `GkSource` read back from a store carries
+  `analytic_G_w = None`. **Impact:** a reader of either plot sees the radiation form twice and takes
+  one of them for the $w(z)$ form; no computation reads it. The same kind of mislabel as
+  `[08-extract-gk-data-writes-the-radiation-form-into-its-w-columns]` (closed, §4). **Next step:**
+  decide whether these plots should show the $w(z)$ form at all. If they should, `GkSource` must
+  store it (a schema change) and each plot must draw `abs_analytic_G_w_x`/`_y`, through the helper.
+  If not, the second curve and its label go. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-17:** both plots draw the "$w=w(z)$" curve from `abs_analytic_G_w_x`/`_y`, and only when that series has points; the radiation curve keeps its own label. `GkSource` still stores no $w$-form column, so a `GkSource` read from a store has none and the curve is absent: whether it should store one was not decided here. `ComputeTargets/tests/test_reader_sampling_and_columns.py` checks that the label sits on the $w$ series, once, in each reader.
+
+- **[09-extract-gk-data-writes-redshift-objects-into-its-z-response-column]** *(opened 2026-10-25 by
+  prompt 09, seen while checking the `analytic_G_w` CSV columns on the rehearsal store; not acted
+  on, by `CLAUDE.md` rule 4)* — `extract_Gk_data.py:294` builds `z_response_column` as
+  `[value.z for value in values]`, and `GkNumericValue.z` is a `CosmologyConcepts.redshift` object,
+  so every `z_response` cell of every `extract_Gk_data` CSV reads
+  `<CosmologyConcepts.redshift.redshift object at 0x…>`. Seen in all 52 CSVs that reader wrote on
+  `handover-09-reference` (`var/handover-09/gk-csv-check.txt`). The `sort_values(by="z_response")`
+  then orders by the objects' own comparison. **Impact:** the CSVs cannot be read back against
+  response redshift; their other columns are right, and the plots are unaffected. The other readers
+  write `value.z.z`. **Next step:** `value.z.z`, as the other readers do, with a test like
+  `test_analytic_g_w_readers`'s CSV test. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-17:** `extract_Gk_data.py` writes `value.z.z`; the same test module pins it.
+
+- **[10-the-readers-draw-their-work-lists-unseeded]** *(opened 2026-10-25 by prompt 10's review,
+  from the agent's `issues.md` item 1; not acted on, by `CLAUDE.md` rule 4)* — every reader draws
+  its `k` and `z_source` subsamples with an unseeded `random.sample`: `extract_GkWKB_data.py:472`
+  takes 174 of A3 v2's ~1740 source redshifts, and `extract_Gk_data.py:416` and `:432`,
+  `extract_GkSource_data`, `extract_TkWKB_data`, `extract_tensor_source_data` and
+  `extract_QuadSourceIntegral_data` draw the same way. **Impact:** a reader's output is a different
+  sample on every run, so a re-run cannot be compared count for count with an earlier one
+  (`extract_Gk_data` wrote 1251 files with `--models` and 1980 without, from the same 522 lookups,
+  against 08's 1593 and 1593); a check that names a pair passes only when the draw includes it
+  (prompt 10's acceptance 2 held at odds of about 1 in 10); and a "complete" read-back is complete
+  for the sample, not the store. **Next step:** a `--seed`, or a mode that plots a named pair or the
+  full grid. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-17:** every reader takes `--seed` (`extract_common.add_seed_argument`) and draws all its subsamples from `extract_common.seeded_sampler(args.seed)`. Without `--seed` a seed is drawn from the operating system and printed, so any run can be drawn again. The sample depends on the order of draws too, so `--models` changes the draws of later models. No mode plotting a named pair or the full grid was added. The same test module checks that one seed gives one sample, that a printed seed reproduces it, and that no reader imports `random` or draws other than from the seeded generator.
 
 - **[01-recon-off-cut-closed-form-is-ill-conditioned]** *(opened 2026-09-20 by prompt 01)* —
   [`DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md) §9's implementation

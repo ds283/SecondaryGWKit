@@ -4,7 +4,6 @@ from datetime import datetime
 from itertools import product
 from math import pi
 from pathlib import Path
-from random import sample
 from typing import List
 
 import matplotlib.pyplot as plt
@@ -52,6 +51,8 @@ from config.sharding import (
 )
 from extract_common import (
     add_models_argument,
+    add_seed_argument,
+    seeded_sampler,
     read_models,
     require_background,
     select_models,
@@ -108,7 +109,12 @@ parser.add_argument(
 )
 add_run_selection_argument(parser)
 add_models_argument(parser)
+add_seed_argument(parser)
 args = parser.parse_args()
+
+# every subsample this reader draws comes from one generator seeded by --seed
+# (`[10-the-readers-draw-their-work-lists-unseeded]`)
+sample = seeded_sampler(args.seed).sample
 
 if args.database is None:
     parser.print_help()
@@ -407,13 +413,18 @@ def plot_Gk(
             color="y",
             linestyle=LOOSE_DASHED,
         )
-        ax.plot(
-            abs_analytic_G_rad_x,
-            abs_analytic_G_rad_y,
-            label="Analytic $G_k$ [$w=w(z)$]",
-            color="g",
-            linestyle=LOOSE_DASHED,
-        )
+        # the w(z) form under its own label, and only where it has points: GkSource stores no
+        # analytic_G_w column, so a GkSource read from a store carries None and the series is
+        # empty (`[09-two-readers-plot-the-radiation-form-under-the-w-label]`); until
+        # 2026-12-17 this plotted the radiation form a second time under this label
+        if len(abs_analytic_G_w_x) > 0:
+            ax.plot(
+                abs_analytic_G_w_x,
+                abs_analytic_G_w_y,
+                label="Analytic $G_k$ [$w=w(z)$]",
+                color="g",
+                linestyle=LOOSE_DASHED,
+            )
         ax.plot(
             abs_G_spline_x,
             abs_G_spline_y,

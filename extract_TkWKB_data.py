@@ -2,7 +2,6 @@ import argparse
 import sys
 from datetime import datetime
 from pathlib import Path
-from random import sample
 from typing import List
 
 import pandas as pd
@@ -47,6 +46,8 @@ from config.sharding import (
 )
 from extract_common import (
     add_models_argument,
+    add_seed_argument,
+    seeded_sampler,
     read_models,
     require_background,
     select_models,
@@ -95,7 +96,12 @@ parser.add_argument(
 )
 add_run_selection_argument(parser)
 add_models_argument(parser)
+add_seed_argument(parser)
 args = parser.parse_args()
+
+# every subsample this reader draws comes from one generator seeded by --seed
+# (`[10-the-readers-draw-their-work-lists-unseeded]`)
+sample = seeded_sampler(args.seed).sample
 
 if args.database is None:
     parser.print_help()
