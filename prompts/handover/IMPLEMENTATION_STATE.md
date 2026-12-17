@@ -380,7 +380,8 @@ groupings, then acceptance.
 - `[24-store-value-diffs-json-report-…]` is **closed** (`--json-summary`), so §3 holds **twenty-two**, and levin-phase-floor's `[05-store-value-diff-compares-volatile-columns]`, assigned here, is closed on its own board (volatile columns reported apart).
 - `[22-the-exact-phase-cache-shares-a-solve-…]` is **closed** (the cache key carries a model signature), so §3 holds **twenty-one**;
 - `[20-the-collocation-tests-cannot-see-…]` is **closed** (an `mpmath` reference), so §3 holds **twenty**;
-- `[04-production-phase-gk-tau-table-…]` is **closed** (`CumulativeTable` refuses nodes that are one in $\log(1+z)$), so §3 holds **nineteen**.
+- `[04-production-phase-gk-tau-table-…]` is **closed** (`CumulativeTable` refuses nodes that are one in $\log(1+z)$), so §3 holds **nineteen**;
+- `[24-the-registry-reads-100-percent-…]` is **narrowed**: the driver's stage says "remaining to queue" and carries the in-flight counts. The heartbeat's cadence stays open.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -768,6 +769,18 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   completed counts), or beat on a timer; how `RayWorkPool` counts is `raypoolkit`'s. Records:
   [`certification/issues.md`](../../docs/handover/certification/issues.md) §5. Assigned to this
   campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Narrowed 2026-12-17 (follow-up commit, on the user's word): the stage text is fixed; the
+  heartbeat's cadence is not.** `RunDrivers/scoped_pipeline_run.py`'s `StageTracker` now says what
+  `RayWorkPool`'s count is: "… (0 of 2 work items remaining to queue)". It appends the in-flight
+  counts of the line `RayWorkPool` prints under it ("; in flight: 0 lookup, 2 compute, 0 store"),
+  so Q-b would have read as two integrals computing, not done. `RunDrivers/tests` passes (128),
+  with a test on Q-b's lines. `main.py` is untouched and runs as before without the registry: the
+  registered driver is the only code that knows the registry. **What stays open:** the heartbeat
+  still beats only when a line is printed, every 30–80 minutes in this stage, so `list` shows the
+  run `!!` stale while it works. A timer beat in the driver would end that, but it would weaken a
+  fresh heartbeat from "work completed recently" to "the driver is alive", which the driver's
+  docstring chose against. Decision: the user's.
 
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
   15, its `issues.md` item 2)* — The oracle `analytic_rad` reports itself unconverged on 605 of

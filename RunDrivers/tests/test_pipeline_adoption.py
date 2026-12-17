@@ -47,6 +47,21 @@ HAND_WRITTEN = (
     "CALCULATE QUADRATIC SOURCE INTEGRALS, 92.31% (1 of 13 work items remaining)"
 )
 
+# what the tracker reports for A3_OUTPUT: the hand-written sentence, with RayWorkPool's
+# "remaining" said as what it counts, and the in-flight counts of the line under it
+# (`[24-the-registry-reads-100-percent-while-quadsource-integrals-run-for-hours]`)
+TRACKED = (
+    "CALCULATE QUADRATIC SOURCE INTEGRALS, 92.31% (1 of 13 work items remaining to queue); "
+    "in flight: 0 lookup, 1 compute, 0 store"
+)
+
+# prompt 24's Q-b, for most of 16 hours: every item queued, both still computing
+ALL_QUEUED = """
+** CALCULATE QUADRATIC SOURCE INTEGRALS
+   -- 2026-12-16 09:02:11+0000 (31m 4s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 2 compute, 0 store | completed: 2 lookup, 0 compute, 0 store
+"""
+
 
 def load_driver():
     """Import the driver by path. It imports numpy and argparse at module scope and nothing
@@ -86,7 +101,17 @@ class TestStage(PipelineAdoptionTestCase):
         tracker = self.driver.StageTracker()
         for line in A3_OUTPUT.splitlines():
             tracker.feed(line)
-        self.assertEqual(tracker.stage, HAND_WRITTEN)
+        self.assertEqual(tracker.stage, TRACKED)
+
+    def test_a_fully_queued_stage_says_what_is_still_in_flight(self):
+        tracker = self.driver.StageTracker()
+        for line in ALL_QUEUED.splitlines():
+            tracker.feed(line)
+        self.assertEqual(
+            tracker.stage,
+            "CALCULATE QUADRATIC SOURCE INTEGRALS, 100.00% (0 of 2 work items remaining to "
+            "queue); in flight: 0 lookup, 2 compute, 0 store",
+        )
 
     def test_the_stage_is_the_hand_written_manifests_own_field(self):
         """`var/datastores/handover-A3-baseline-lambdacdm.manifest.json` carried this string as
@@ -204,7 +229,7 @@ class TestHeartbeatHonesty(PipelineAdoptionTestCase):
         self.assertEqual(real.text(), A3_OUTPUT)
         with open(run.stdout_path, "r") as handle:
             self.assertEqual(handle.read(), A3_OUTPUT)
-        self.assertEqual(run.status()["stage"], HAND_WRITTEN)
+        self.assertEqual(run.status()["stage"], TRACKED)
 
     def test_a_failing_tee_costs_neither_output_nor_the_heartbeat(self):
         """The copy is a convenience; the output and the status are not. A tee that has died

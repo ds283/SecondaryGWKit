@@ -134,6 +134,7 @@ _QUEUE_PROGRESS = re.compile(
     r"(\d+)/(\d+)\s+work items remaining\s*=\s*([\d.]+)%\s+complete"
 )
 _QUEUE_COMPLETE = re.compile(r"ALL WORK ITEMS COMPLETE")
+_QUEUE_INFLIGHT = re.compile(r"^\s*inflight:\s*(.*?)\s*\|\s*completed:")
 
 
 class StageTracker:
@@ -145,11 +146,21 @@ class StageTracker:
     `var/datastores/handover-A3-baseline-lambdacdm.manifest.json` recorded by hand after the fact
     -- "CALCULATE QUADRATIC SOURCE INTEGRALS, 92.31% (1 of 13 work items remaining)" -- because
     reconstructing that from a stdout file is the work the registry exists to save.
+
+    `RayWorkPool`'s "remaining" counts the items not yet *queued*, so it reaches 0 and 100% as soon
+    as the last batch is dispatched, which in `CALCULATE QUADRATIC SOURCE INTEGRALS` can be hours
+    before the work completes: prompt 24's Q-b read "0 of 2 work items remaining = 100.00%" for
+    most of 16 hours
+    (`[24-the-registry-reads-100-percent-while-quadsource-integrals-run-for-hours]`). So the stage
+    says "remaining to queue", and carries the in-flight counts of the line `RayWorkPool` prints
+    under it.
     """
 
     def __init__(self):
         self.title = None
         self.stage = None
+        # the stage of the last progress line, before its in-flight line is appended
+        self._progress = None
 
     def feed(self, line) -> bool:
         """Read one line; return True if the stage changed."""
@@ -158,16 +169,22 @@ class StageTracker:
         if banner is not None:
             self.title = banner.group(1)
             self.stage = self.title
+            self._progress = None
         elif self.title is not None:
             progress = _QUEUE_PROGRESS.search(line)
+            inflight = _QUEUE_INFLIGHT.match(line)
             if progress is not None:
                 remaining, total, percent = progress.groups()
-                self.stage = (
+                self._progress = (
                     f"{self.title}, {percent}% "
-                    f"({remaining} of {total} work items remaining)"
+                    f"({remaining} of {total} work items remaining to queue)"
                 )
+                self.stage = self._progress
+            elif inflight is not None and self._progress is not None:
+                self.stage = f"{self._progress}; in flight: {inflight.group(1)}"
             elif _QUEUE_COMPLETE.search(line):
                 self.stage = f"{self.title}, all work items complete"
+                self._progress = None
         return self.stage != before
 
 
