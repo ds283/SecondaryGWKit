@@ -290,7 +290,8 @@ RayPoolKit's `docs/rehearsal-lock.md` at `v0.3.0`. This repository's values are
   `laptop_rechecks/` (with its `copyback/` and `partD/`), and Part D's `factfinding/scripts/` (with its
   `h/`) and `factfinding_orchestrator_check/`, under `docs/levin-phase-floor/08/`, and 09's Part 0
   `copy_records/scripts/` (with its `copy/`), Part A's `measurement/scripts/` (with its `h/`) and the
-  review's `orchestrator_check/`, and Part C's `rehearsal/scripts/`, under `docs/levin-phase-floor/09/`, and `handover` 15's
+  review's `orchestrator_check/`, and Part C's `rehearsal/scripts/`, under `docs/levin-phase-floor/09/`, and `handover` 14's
+  `docs/handover/b2a/measurement/`, and `handover` 15's
   `scripts/` and `review/` under `docs/handover/a3-v2/seam-rows/`, and `handover` 24's `scripts/` and `review/scripts/`
   under `docs/handover/certification/`.
   Each is byte-identical to the run it records; the outputs of the first four, of 05's and 05a's

@@ -389,7 +389,7 @@ so the depth reopens in the shallower direction (README §7 **D8**, note of this
 decisions:
 - **Prompt 14 is superseded by 25.** Its stopped log, its measurement and the worktree's
   uncommitted Part A diff are committed as records (`logs/14-…`, `docs/handover/b2a/`). The
-  worktree and branch `handover-14-b2a` can be retired.
+  worktree and branch `handover-14-b2a` were removed the same day, on the user's word.
 - **The depth is reopened shallower:** prompt 28 for $T$, 29 for $G$.
 - **D2 is decided:** scored at large response $x$, the fixtures regression only.
 - **C2 is decided:** delete `maximize-numeric`. Prompt 27 first asks whether `GkSourcePolicy`, or any
