@@ -73,7 +73,7 @@ class CumulativeTable:
 
     Indices follow the node order given: index ``0`` is the *top* (largest ``z``) node.
 
-    :param z_nodes: the grid, strictly descending in ``z``
+    :param z_nodes: the grid, strictly descending in ``z`` and in ``u = log(1+z)``
     :param f: the integrand in ``z`` (called as ``f(z) -> float``); required to build the table,
         and again to evaluate off-grid partials on a reconstructed one. May be ``None`` for a
         reconstructed table that will only ever be evaluated on-grid.
@@ -117,6 +117,20 @@ class CumulativeTable:
         self._n = int(z.size)
         # u = log(1+z) is the integration variable; z -> u is safe to ~1 ulp (CLAUDE.md)
         self._u = np.log1p(z)
+        # Two nodes distinct in z can be one node in u: at z ~ 1e14 an ulp of z is far below an
+        # ulp of log(1+z). Such a pair is a zero-width interval, and a point one ulp below the
+        # lower node is then refused as out of range
+        # (`[04-production-phase-gk-tau-table-has-a-zero-width-bottom-interval]`). A production
+        # grid cannot hold one, since distinct redshift rows differ by more than the 1e-7
+        # relative that ObjectFactories/redshift.py matches by; a hand-built grid can.
+        same_u = np.flatnonzero(~(np.diff(self._u) < 0.0))
+        if same_u.size > 0:
+            j = int(same_u[0])
+            raise ValueError(
+                f"CumulativeTable[{label}]: nodes {j} and {j + 1} (z = {z[j]!r} and "
+                f"{z[j + 1]!r}) are one node in u = log(1+z), the integration variable; "
+                f"{same_u.size} such pair(s) in all"
+            )
         # ascending copy for searchsorted; ascending index k <-> table index n-1-k
         self._u_asc = self._u[::-1].copy()
 

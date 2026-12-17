@@ -285,6 +285,22 @@ class TestCumulativeTableClosedForm(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             rebuilt.value(_fraction_point(z[10], z[11]))
 
+    def test_nodes_one_in_log1p_are_refused(self):
+        # `[04-production-phase-gk-tau-table-has-a-zero-width-bottom-interval]`: two nodes
+        # distinct in z but one in u = log(1+z), the integration variable
+        top = 5.0e14
+        below = np.nextafter(top, 0.0)
+        self.assertLess(below, top)
+        self.assertEqual(np.log1p(top), np.log1p(below))
+        with self.assertRaises(ValueError) as raised:
+            CumulativeTable([top, below, 1.0e14], _f, ORDER)
+        self.assertIn("one node in u = log(1+z)", str(raised.exception))
+        # one node apart in u is accepted
+        u_below = np.nextafter(np.log1p(top), 0.0)
+        z_below = np.expm1(u_below)
+        self.assertLess(np.log1p(z_below), np.log1p(top))
+        CumulativeTable([top, z_below, 1.0e14], _f, ORDER)
+
 
 class TestCumulativeTableBreakPoints(unittest.TestCase):
     """

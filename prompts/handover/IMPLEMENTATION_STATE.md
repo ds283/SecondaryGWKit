@@ -379,7 +379,8 @@ groupings, then acceptance.
 - the three reader issues `[09-two-readers-…]`, `[09-extract-gk-data-…]` and `[10-the-readers-draw-…]` are **closed** (readers take `--seed`), so §3 holds **twenty-three**;
 - `[24-store-value-diffs-json-report-…]` is **closed** (`--json-summary`), so §3 holds **twenty-two**, and levin-phase-floor's `[05-store-value-diff-compares-volatile-columns]`, assigned here, is closed on its own board (volatile columns reported apart).
 - `[22-the-exact-phase-cache-shares-a-solve-…]` is **closed** (the cache key carries a model signature), so §3 holds **twenty-one**;
-- `[20-the-collocation-tests-cannot-see-…]` is **closed** (an `mpmath` reference), so §3 holds **twenty**.
+- `[20-the-collocation-tests-cannot-see-…]` is **closed** (an `mpmath` reference), so §3 holds **twenty**;
+- `[04-production-phase-gk-tau-table-…]` is **closed** (`CumulativeTable` refuses nodes that are one in $\log(1+z)$), so §3 holds **nineteen**.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -780,28 +781,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   cannot be scored against it. **Next step:** a reference that converges on those rows. Not
   assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-- **[04-production-phase-gk-tau-table-has-a-zero-width-bottom-interval]** *(opened 2026-10-26 by
-  prompt 04, A4, its `issues.md` item 2)* — `levin-phase-floor` 05's `_ProductionPhaseGk`
-  (`test_g_phase_reanchor.py:652`) builds its `tau` table on its grid plus $z_{\rm resp}$. Given
-  the realistic `Case`'s $G$ grid, whose last node is $z_{\rm resp}$ less one ulp at 13 of 15
-  rungs, the table has two nodes identical in $\log(1+z)$: a zero-width bottom interval. Any
-  point one ulp below is then refused. It failed A4's run 1 in six cells. `CumulativeTable`
-  requires its nodes strictly descending in $z$, not distinct in $\log(1+z)$
-  (`cumulative_table.py:111`); whether production's background grid can hold such a pair is
-  not checked. **Impact:** test-fixture only, as found. **Next step:** dedupe the fixture's nodes
-  in $\log(1+z)$, and decide whether `CumulativeTable` should refuse such a pair.
-  `docs/handover/a4/issues.md` item 2.
-
-  **Narrowed 2026-10-27 by prompt 13 (B2), Part A (`28ade78`): the fixture half is fixed.**
-  `test_phase_groups.response_anchored_grid` sets any grid node within 8 ulp of
-  $\log(1+z_{\rm resp})$ exactly to $z_{\rm resp}$, and raises if the table's nodes are not
-  distinct in $\log(1+z)$. `BesselPhaseGk`, which `_ProductionPhaseGk` now is, builds on it. Test
-  (c) builds $G$ on a grid whose last node is $z_{\rm resp}$ less one ulp and evaluates one ulp
-  below the anchor; restoring the duplicate node makes it raise "lies more than one grid interval
-  below the table". **What stays open:** whether `CumulativeTable` should refuse nodes that are not
-  distinct in $\log(1+z)$, and whether production's background grid can hold such a pair. Neither
-  is B2's.
-
 - **[03-gksource-policy-accepts-a-value-that-raises]** *(opened 2026-10-25 by prompt 03 (A3), from
   README §2 (o) item 1; indexed since 2026-09-19 as "none yet")* — `GkSourcePolicy` accepts
   `numeric_policy = "maximize-numeric"` (`MetadataConcepts/GkSourcePolicy.py:6`, checked at
@@ -998,6 +977,29 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ## 4. Resolved issues
 
 Closed by follow-up commits after prompt 24, 2026-12-17, on the user's word:
+
+- **[04-production-phase-gk-tau-table-has-a-zero-width-bottom-interval]** *(opened 2026-10-26 by
+  prompt 04, A4, its `issues.md` item 2)* — `levin-phase-floor` 05's `_ProductionPhaseGk`
+  (`test_g_phase_reanchor.py:652`) builds its `tau` table on its grid plus $z_{\rm resp}$. Given
+  the realistic `Case`'s $G$ grid, whose last node is $z_{\rm resp}$ less one ulp at 13 of 15
+  rungs, the table has two nodes identical in $\log(1+z)$: a zero-width bottom interval. Any
+  point one ulp below is then refused. It failed A4's run 1 in six cells. `CumulativeTable`
+  requires its nodes strictly descending in $z$, not distinct in $\log(1+z)$
+  (`cumulative_table.py:111`); whether production's background grid can hold such a pair is
+  not checked. **Impact:** test-fixture only, as found. **Next step:** dedupe the fixture's nodes
+  in $\log(1+z)$, and decide whether `CumulativeTable` should refuse such a pair.
+  `docs/handover/a4/issues.md` item 2.
+
+  **Narrowed 2026-10-27 by prompt 13 (B2), Part A (`28ade78`): the fixture half is fixed.**
+  `test_phase_groups.response_anchored_grid` sets any grid node within 8 ulp of
+  $\log(1+z_{\rm resp})$ exactly to $z_{\rm resp}$, and raises if the table's nodes are not
+  distinct in $\log(1+z)$. `BesselPhaseGk`, which `_ProductionPhaseGk` now is, builds on it. Test
+  (c) builds $G$ on a grid whose last node is $z_{\rm resp}$ less one ulp and evaluates one ulp
+  below the anchor; restoring the duplicate node makes it raise "lies more than one grid interval
+  below the table". **What stays open:** whether `CumulativeTable` should refuse nodes that are not
+  distinct in $\log(1+z)$, and whether production's background grid can hold such a pair. Neither
+  is B2's.
+  **Closed 2026-12-17**, both open halves. `CumulativeTable` now refuses nodes that are one node in $u = \log(1+z)$, naming the first pair and the count (`ComputeTargets/cumulative_table.py`, with a comment citing this slug). `test_cumulative_table.test_nodes_one_in_log1p_are_refused` builds such a pair at $z = 5\times10^{14}$ and checks that a pair one ulp apart in $u$ is accepted. Production's grid cannot hold such a pair: distinct redshift rows differ by more than the $10^{-7}$ relative that `ObjectFactories/redshift.py` matches by, far above the $\sim10^{-14}$ where $\log(1+z)$ merges nodes. The ten `ComputeTargets` modules that build tables (122 tests) pass.
 
 - **[20-the-collocation-tests-cannot-see-a-kc-regression-below-1e-13]** *(opened 2026-12-15 by
   prompt 20, its `issues.md` item 4)* — The `Collocation` tests read $K_c$'s error against
