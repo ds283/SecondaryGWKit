@@ -403,6 +403,29 @@ class TestCache(unittest.TestCase):
         self.assertTrue(reused)
         self.assertIs(back, base)
 
+    def test_two_models_given_one_store_id_do_not_share_a_solve(self):
+        # `[22-the-exact-phase-cache-shares-a-solve-between-models-given-one-store-id]`: a store id
+        # is unique only within its store, and prompt 22's record script gave two models id 1
+        other = es.ConstWModel("T", 0.2)
+        other_kx = es.StandinExit(
+            other, k=self.kx.k.k
+        )  # one k, so only the model differs
+
+        def cached_other():
+            return xp.cached_exact_phase(
+                other, other_kx, "Tk", other.z_nodes, store_id=1
+            )
+
+        first, _ = self.cached(store_id=1)
+        second, reused = cached_other()
+        self.assertFalse(reused)
+        self.assertIsNot(second, first)
+        self.assertIs(second.problem.model, other)
+        # and each is still served its own
+        self.assertIs(self.cached(store_id=1)[0], first)
+        self.assertIs(cached_other()[0], second)
+        self.assertEqual(xp.exact_phase_cache_size(), 2)
+
     def test_the_weakref_guard_refuses_another_object_with_the_same_id(self):
         # Simulate a model inheriting a dead model's id(): the entry under the second model's key
         # was made for the first.

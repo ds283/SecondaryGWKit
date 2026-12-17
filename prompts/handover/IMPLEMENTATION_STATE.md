@@ -378,6 +378,7 @@ groupings, then acceptance.
 - the two `[01-recon-…]` issues are **closed** by an additive §12 in `DOMENECH-KERNEL-RECON.md`, so §3 holds **twenty-six**;
 - the three reader issues `[09-two-readers-…]`, `[09-extract-gk-data-…]` and `[10-the-readers-draw-…]` are **closed** (readers take `--seed`), so §3 holds **twenty-three**;
 - `[24-store-value-diffs-json-report-…]` is **closed** (`--json-summary`), so §3 holds **twenty-two**, and levin-phase-floor's `[05-store-value-diff-compares-volatile-columns]`, assigned here, is closed on its own board (volatile columns reported apart).
+- `[22-the-exact-phase-cache-shares-a-solve-…]` is **closed** (the cache key carries a model signature), so §3 holds **twenty-one**.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -727,17 +728,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   [`t-exact-phase/issues.md`](../../docs/handover/t-exact-phase/issues.md). Assigned to this
   campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-- **[22-the-exact-phase-cache-shares-a-solve-between-models-given-one-store-id]** *(opened
-  2026-12-15 by prompt 22, its `issues.md` §3)* — `cached_exact_phase` keys a model by its
-  `store_id` when given one, so two models given the same id in one process share a solve. In
-  production every model has its own id in a store, so it cannot happen there. It did in prompt
-  22's own record script: both models had id 1, and QCD's store round trip was served LambdaCDM's
-  solve (one piece, not four) and reported 0 differences, until the script cleared the cache.
-  **Impact:** a trap for scripts and tests; none in production unless a worker serves two stores.
-  **Next step:** the user's; prompt 23's scripts must not repeat it. Records:
-  [`t-exact-phase/issues.md`](../../docs/handover/t-exact-phase/issues.md). Assigned to this
-  campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
 - **[23-q4s-rule-chose-unsplit-where-side-samples-are-up-to-541-times-better-near-a-point]**
   *(opened 2026-12-16 by prompt 23's review; its `issues.md` item 2)* — Q4's rule, fixed in
   `rules.md` before the run, chose the end arrangement for $G$'s consumer in $z_s$ by model-wide
@@ -1019,6 +1009,18 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ## 4. Resolved issues
 
 Closed by follow-up commits after prompt 24, 2026-12-17, on the user's word:
+
+- **[22-the-exact-phase-cache-shares-a-solve-between-models-given-one-store-id]** *(opened
+  2026-12-15 by prompt 22, its `issues.md` §3)* — `cached_exact_phase` keys a model by its
+  `store_id` when given one, so two models given the same id in one process share a solve. In
+  production every model has its own id in a store, so it cannot happen there. It did in prompt
+  22's own record script: both models had id 1, and QCD's store round trip was served LambdaCDM's
+  solve (one piece, not four) and reported 0 differences, until the script cleared the cache.
+  **Impact:** a trap for scripts and tests; none in production unless a worker serves two stores.
+  **Next step:** the user's; prompt 23's scripts must not repeat it. Records:
+  [`t-exact-phase/issues.md`](../../docs/handover/t-exact-phase/issues.md). Assigned to this
+  campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+  **Closed 2026-12-17:** the store-id key of `cached_exact_phase` also carries `exact_phase._model_signature`. That is the model's and cosmology's types, the cosmology's name and store id, the model's Gauss orders, and $H$, $w_{\rm background}$ and $w_{\rm perturbations}$ at $z \in \{0, 10^3, 10^9\}$, bit for bit, from the model's functions and from its cosmology. So two models given one id miss. `test_exact_phase.TestCache.test_two_models_given_one_store_id_do_not_share_a_solve` gives two constant-$w$ stand-ins one id and one $k$. It fails with the signature replaced by `()` and passes with it. The Tk and Gk WKB phase tests (63) and the ObjectFactories root (287) pass.
 
 - **[24-store-value-diffs-json-report-writes-every-differing-value-row]** *(opened 2026-12-17 from
   prompt 24 Part B's `issues.md` §4)* — `tools/store_value_diff.py --compare --json` writes every

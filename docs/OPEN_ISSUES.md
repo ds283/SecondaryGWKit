@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-17 · **144 open** across twenty-two campaigns.
+**Last updated:** 2026-12-17 · **143 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -134,7 +134,6 @@ with two of its own. Workstream **C2** owns `[03-gksource-policy-accepts-a-value
 | `[20-adaptivelevins-parent-comparison-tests-need-this-repositorys-history]` | handover | Five `AdaptiveLevin` tests run an earlier `levin_quadrature.py` fetched with `git show`, and each of those sources imports `utilities`. Blocks extracting `AdaptiveLevin` with its tests. |
 | `[20-the-collocation-tests-cannot-see-a-kc-regression-below-1e-13]` | handover | The `Collocation` tests measure $K_c$ against `scipy.special`, whose own error ($\sim10^{-13}$) is most of the figure; $K_c$ is within $5\times10^{-15}$ of a 40-digit reference. |
 | `[22-the-scaled-dlnm-dz-spline-is-worse-in-the-top-end-interval]` | handover | Option (b)'s $(1+z)\,d\ln M/dz$ spline is far better inside, but in the top end interval reads $1.95\times10^{-9}$ against $2.0\times10^{-10}$ per $\omega$ (QCD $k$ index 23). Below every tight-reference figure. |
-| `[22-the-exact-phase-cache-shares-a-solve-between-models-given-one-store-id]` | handover | `cached_exact_phase` keys a model by `store_id`; two models with one id in a process share a solve. Not in production; it bit prompt 22's own round trip. |
 | `[24-qcds-re-match-edges-leave-65-quadsource-rows-unconverged]` | handover | In prompt 24's QCD pair, `total_converged` goes True→False in 65 `QuadSourceIntegral` rows (27 the other way), all in rows whose partition gained sub-intervals at the declared points; new groups' Levin calls report unconverged. |
 | `[24-the-registry-reads-100-percent-while-quadsource-integrals-run-for-hours]` | handover | `RayWorkPool` counts batches, so `scoped_pipeline_run`'s stage reads "0 of 2 work items remaining = 100%" and the heartbeat goes stale through a 16 h QCD `QuadSourceIntegral` stage. |
 | `[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]` | handover | The oracle `analytic_rad` reports itself unconverged on 605 of 6080 seam-band rows, `abserr` up to 342× its value, moving up to 0.68 between `rtol`s; it cannot judge `total` there. Not assigned. |

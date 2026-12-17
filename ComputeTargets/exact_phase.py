@@ -777,17 +777,79 @@ class _ExactPhaseCacheEntry:
 _EXACT_PHASE_CACHE: "OrderedDict[tuple, _ExactPhaseCacheEntry]" = OrderedDict()
 
 
+# the redshifts at which _model_signature samples a model's cosmology
+_SIGNATURE_REDSHIFTS = (0.0, 1.0e3, 1.0e9)
+
+
+def _model_signature(model) -> tuple:
+    """
+    What tells two models apart beyond a store id, which is unique only within one store
+    (`[22-the-exact-phase-cache-shares-a-solve-between-models-given-one-store-id]`: prompt 22's
+    record script gave LambdaCDM and QCD both id 1, and QCD was served LambdaCDM's solve). The
+    model's and its cosmology's types, the cosmology's name and store id, the model's Gauss orders
+    where it has them, and H(z), w_background(z) and w_perturbations(z) at three fixed redshifts,
+    bit for bit, from the model's functions (what the solve reads) and from its cosmology (with
+    H0). A quantity a model cannot give (a stand-in) is None. Cheap: one call
+    per WKB integration, against a solve of about a second.
+    """
+    cosmology = getattr(model, "cosmology", None)
+
+    def sample(fn, *args):
+        try:
+            return float(fn(*args)).hex()
+        except Exception:
+            return None
+
+    def attribute(obj, name):
+        # a BackgroundModel with no row behind it raises on its orders, rather than giving None
+        try:
+            return getattr(obj, name, None)
+        except Exception:
+            return None
+
+    out = [
+        type(model).__qualname__,
+        type(cosmology).__qualname__,
+        attribute(model, "tau_gauss_order"),
+        attribute(model, "cs_tau_gauss_order"),
+        attribute(model, "friction_F_gauss_order"),
+    ]
+    # the model's own functions, which are what the solve reads
+    functions = attribute(model, "functions")
+    for name in ("Hubble", "wBackground", "wPerturbations"):
+        fn = None if functions is None else attribute(functions, name)
+        for z in _SIGNATURE_REDSHIFTS:
+            out.append(None if fn is None else sample(fn, z))
+    if cosmology is not None:
+        out.append(attribute(cosmology, "name"))
+        out.append(attribute(cosmology, "store_id"))
+        out.append(sample(lambda: cosmology.H0))
+        for name in ("Hubble", "wBackground", "wPerturbations"):
+            fn = getattr(cosmology, name, None)
+            for z in _SIGNATURE_REDSHIFTS:
+                out.append(None if fn is None else sample(fn, z))
+    return tuple(out)
+
+
 def exact_phase_cache_key(
     model, k: float, sector: str, store_id: Optional[int] = None
 ) -> tuple:
     """
-    ("store", store_id, k, sector, settings), or ("obj", id(model), k, sector, settings) when the
-    model has no store id: a None id is not a key, since two stand-ins would then share a solve.
-    ``settings`` is read now, so a change of setting misses.
+    ("store", store_id, signature, k, sector, settings), or ("obj", id(model), k, sector,
+    settings) when the model has no store id: a None id is not a key, since two stand-ins would
+    then share a solve. ``signature`` (``_model_signature``) keeps two models that share a store
+    id, from two stores, apart. ``settings`` is read now, so a change of setting misses.
     """
     _check_sector(sector)
     if store_id is not None:
-        return ("store", int(store_id), float(k), sector, _settings_key())
+        return (
+            "store",
+            int(store_id),
+            _model_signature(model),
+            float(k),
+            sector,
+            _settings_key(),
+        )
     return ("obj", id(model), float(k), sector, _settings_key())
 
 
