@@ -14,19 +14,25 @@ ComputeTargets/tests/test_tk_source_functions.py, in two flavours:
   * "realistic" -- every ingredient built by production's own constructor from stand-ins for its
     stored samples (since prompts/handover prompt 13, which made it so):
       - the transfer functions are TkSourceFunctions with no keyword (exact_remainder on, as
-        production since levin-phase-floor 05a), on a table cs_tau, built from prompt 05's exact
-        fixture (_TableCsTauFixture: stored samples of the exact Bessel amplitude and phase
-        carrying theta_residual; Liouville-Green closed forms for omega and d ln M/dz);
+        production since levin-phase-floor 05a), on a table cs_tau (_TableCsTauFixture's). Since
+        handover prompt 25 their Liouville-Green rows are production's producer's,
+        TkWKBIntegration on the exact phase, matched at z_init to the fixture's numeric sample
+        there (realistic_producers; until then, the fixture's own exact Bessel samples);
       - the seam is production's: the Liouville-Green samples begin at the largest grid node
         below z_init (drop_first_WKB_sample=True) and the numeric samples continue past it;
-      - the Green's function's phase is built by GkSourcePolicyData._build_phase itself, a
-        PrimitivePhase on a CumulativeTable of 1/H anchored at z_resp (BesselPhaseGk);
+      - the Green's function: since handover prompt 25, wherever production's producer can give
+        a WKB G at z_resp (realistic_producers.producer_can_drive_G: every cell but T-first at
+        x_resp = 30 and 100), its GkWKBIntegration rows per source and GkSourcePolicyData's
+        functions on them (ProducerGk); otherwise its phase is built by
+        GkSourcePolicyData._build_phase itself, a PrimitivePhase on a CumulativeTable of 1/H
+        anchored at z_resp, on bessel_phase samples (BesselPhaseGk);
       - f is a spline through exact samples on the production grid, as QuadSource stores it.
-    What is still **not** production's: G's amplitude is bessel_phase's modulus and its numeric
-    branch is compute_analytic_G, not splines of stored solutions; every grid is the uniform
-    100-per-decade grid, not production's curvature-criterion grid; f is splined from exact
-    samples, not from samples of the stored T; and the hand-over sits at the fixture's fixed
-    depth (3.5 e-folds inside the horizon, x_T ~ 19), not where find_phase_extremum puts it.
+    What is still **not** production's: the numeric T samples are exact; G's numeric branch is
+    compute_analytic_G, and where BesselPhaseGk stands its amplitude is bessel_phase's modulus;
+    every grid is the uniform 100-per-decade grid, not production's curvature-criterion grid; f
+    is splined from exact samples, not from samples of the stored T; and the hand-over sits at
+    the fixture's fixed depth (3.5 e-folds inside the horizon, x_T ~ 19, and G's seeded rows
+    there too), not where find_phase_extremum puts it.
     This carries the representation floors logs 05, 06 and 07 measured, and is the accuracy
     production can expect up to those differences.
 
@@ -74,6 +80,7 @@ from ComputeTargets.phase_groups import (
 from ComputeTargets.primitive_phase import PrimitivePhase
 from ComputeTargets.spline_wrappers import ZSplineWrapper
 from ComputeTargets.TkSourceFunctions import TkSourceFunctions
+from ComputeTargets.TkWKBIntegration import TkWKBIntegration
 from config.defaults import DEFAULT_FLOAT_PRECISION
 import ComputeTargets.tests.test_tk_source_functions as tk_fixtures
 from ComputeTargets.tests import kohri_terada as KT
@@ -86,6 +93,11 @@ from ComputeTargets.tests.test_tk_source_functions import (
 )
 from ComputeTargets.tests.test_phase_groups import ExactTk, ExactGk, BesselPhaseGk
 from ComputeTargets.tests.test_g_phase_reanchor import _TableCsTauFixture
+from ComputeTargets.tests.realistic_producers import (
+    ProducerGk,
+    produce_T,
+    producer_can_drive_G,
+)
 from LiouvilleGreen.bessel_phase import bessel_phase
 
 # the two values of b the prompt asks for; w = (1 - b) / (3 (1 + b))
@@ -332,6 +344,16 @@ class Case:
             cls._production_fixtures[key] = _TableCsTauFixture(**parameters)
         return cls._production_fixtures[key]
 
+    @classmethod
+    def produced_T(cls, production_fixture: _TableCsTauFixture):
+        """
+        Production's stored TkWKBIntegration for a production fixture (handover prompt 25,
+        realistic_producers.produce_T). Built afresh for each Case (about 0.1 s), not cached:
+        TestHandOverSeam truncates a Case's row in place, and a shared row would carry that
+        into every later Case.
+        """
+        return produce_T(production_fixture)
+
     def __init__(
         self,
         b: float,
@@ -390,24 +412,34 @@ class Case:
             }
             self.Tk_builder = lambda model, k, Tn, Tw: exact_functions[float(k)]
         else:
-            # Production's construction since levin-phase-floor 05a (prompts/handover prompt 13):
-            # TkSourceFunctions with no keyword (exact_remainder on), on a table cs_tau, read
-            # against the fixture's exact_envelope_model() -- whose friction_F is the exact
-            # Bessel envelope's, the background the stored `friction` samples are backed out
-            # from (prompts/GkTk-remedial prompt 10; handing it self.model would build the LG
-            # amplitude instead, and TkSourceFunctions refuses that, naming the ~6e-6
-            # disagreement) and whose cs_tau is _TableCsTauFixture's table -- on production's
-            # seam (Case.production_fixture). The envelope models are built once per Case.
+            # Production's construction: TkSourceFunctions with no keyword (exact_remainder on,
+            # levin-phase-floor 05a) on production's seam (Case.production_fixture). Since
+            # handover prompt 25 the Liouville-Green row is production's producer's,
+            # TkWKBIntegration matched at z_init to the fixture's numeric sample there and run
+            # on the fixture's background with production's tables (realistic_producers), and
+            # it is read against that background, as production reads a row against its own
+            # store's model. A row of the fixture's own (a test may put one in, as
+            # TestHandOverSeam does) is read against exact_envelope_model(), whose friction_F is
+            # the exact envelope's the row's `friction` samples are backed out from
+            # (TkSourceFunctions refuses any other), built when first asked for.
             self.Pq = self.production_fixture(self.Fq)
             self.Pr = self.production_fixture(self.Fr)
-            self.Tq_inputs = exact_Tk_inputs(self.Pq)
-            self.Tr_inputs = exact_Tk_inputs(self.Pr)
-            envelope_models = {
-                float(shape.q): self.Pq.exact_envelope_model(),
-                float(shape.r): self.Pr.exact_envelope_model(),
-            }
+            self.Tq_inputs = (self.Pq.Tk_numeric, self.produced_T(self.Pq))
+            self.Tr_inputs = (self.Pr.Tk_numeric, self.produced_T(self.Pr))
+            production = {float(shape.q): self.Pq, float(shape.r): self.Pr}
+            envelope_models = {}
+
+            def background(k, Tw):
+                if isinstance(Tw, TkWKBIntegration):
+                    return Tw.model_proxy.get()
+                if float(k) not in envelope_models:
+                    envelope_models[float(k)] = production[
+                        float(k)
+                    ].exact_envelope_model()
+                return envelope_models[float(k)]
+
             self.Tk_builder = lambda model, k, Tn, Tw: tk_fixtures.TkSourceFunctions(
-                envelope_models[float(k)], k, Tn, Tw
+                background(k, Tw), k, Tn, Tw
             )
 
         # source: the exact f, splined on the production grid over the both-numeric region.
@@ -438,16 +470,17 @@ class Case:
         if exact:
             gk = ExactGk(shape.k, w, self.z_resp, model)
         else:
-            # production's phase construction, GkSourcePolicyData._build_phase, on this grid
-            # (the grid's end node is set exactly to z_resp: BesselPhaseGk's docstring)
+            # Since handover prompt 25, production's producer and its consumer's functions on
+            # this grid's sources (ProducerGk), wherever the producer can give a WKB G at z_resp;
+            # otherwise production's phase construction, GkSourcePolicyData._build_phase, on
+            # bessel_phase samples (BesselPhaseGk). Either way the grid's end node is set exactly
+            # to z_resp (BesselPhaseGk's docstring).
             top = z_source_max if G_type == "WKB" else self.G_crossover_z
-            gk = BesselPhaseGk(
-                shape.k,
-                w,
-                self.z_resp,
-                model,
-                log_grid(1.0 + top, 1.0 + self.z_resp, PRODUCTION_SAMPLES_PER_LOG10Z),
-            )
+            grid = log_grid(1.0 + top, 1.0 + self.z_resp, PRODUCTION_SAMPLES_PER_LOG10Z)
+            if producer_can_drive_G(shape.k, w, self.z_resp, model.H0):
+                gk = ProducerGk(shape.k, w, self.z_resp, model, grid, z_source_max)
+            else:
+                gk = BesselPhaseGk(shape.k, w, self.z_resp, model, grid)
         self.gk = gk
         whole = (z_source_max, self.z_resp)
         if G_type == "numeric":
@@ -1341,7 +1374,7 @@ class TestHandOverSeam(unittest.TestCase):
         # stored numeric nodes, and TkSourceFunctions refuses earlier, with "is not among the
         # stored numeric samples"; prompts/handover prompt 13 moved this test from five to one,
         # on the user's ruling at its Part A stop.)
-        Tk_WKB.values = Tk_WKB.values[1:]
+        Tk_WKB._values = Tk_WKB.values[1:]
         with self.assertRaises(RuntimeError) as ctx:
             case.run()
         self.assertIn(
@@ -1353,7 +1386,7 @@ class TestHandOverSeam(unittest.TestCase):
         case = Case(0.0, shape, 100.0, exact=False)
         Tk_numeric, Tk_WKB = case.Tr_inputs
         # keep only the first 60 LG samples (x_r up to ~76, above the response at x_r = 100)
-        Tk_WKB.values = Tk_WKB.values[:60]
+        Tk_WKB._values = Tk_WKB.values[:60]
         with self.assertRaises(RuntimeError) as ctx:
             case.run()
         self.assertIn(

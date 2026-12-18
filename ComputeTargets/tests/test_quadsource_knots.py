@@ -122,7 +122,9 @@ class TestGroupCallKnots(unittest.TestCase):
         case = Case(0.0, SHAPES[0], 100.0, exact=False)
         partition = case.partition()
         G = case.GkPolicy.functions
-        z_max, z_min = G.WKB_region
+        # the range G's amplitude has data on: a mixed policy declares the whole span, and
+        # production's rows (handover prompt 25) are splined only over their sources
+        z_max, z_min = case.gk.WKB_region
         u = np.linspace(log(1.0 + z_min), log(1.0 + z_max), 60)
         samples = [G.sin_amplitude(v, z_is_log=True) for v in u]
         G = G._replace(
