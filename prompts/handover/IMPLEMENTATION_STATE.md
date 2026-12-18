@@ -1,6 +1,6 @@
 # Hand-over campaign — implementation state
 
-**Last updated:** 2026-12-18 (prompt 28 written; no issue moves) · Previously 2026-12-18 (prompt 27 Part B, C2: `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` closed, three `[27-…]` issues opened) · Previously 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
+**Last updated:** 2026-12-18 (prompt 34 planned by the user: `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` opened and assigned to it) · Previously 2026-12-18 (prompt 28 written; no issue moves) · Previously 2026-12-18 (prompt 27 Part B, C2: `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` closed, three `[27-…]` issues opened) · Previously 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
 which is outside them.** Prompt
 00 landed the reconnaissance as
 [`docs/handover/DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md); **prompt
@@ -431,6 +431,7 @@ decisions:
 | 31 | `[03-gksource-wkb-holes-above-the-primary-run]` |
 | 32 | `[06-ray-task-output-does-not-reach-the-launch-log]` |
 | 33 | `[11-seam-band-rows-deviate-…]`, `[15-analytic-rad-is-unconverged-…]` |
+| 34 | `[28-the-wkb-rows-keep-the-two-stage-…]` (added 2026-12-18 by the user) |
 | the user's | `[19-the-phase-differs-across-junction-depths-…]` (Inert, or a small look) |
 
 **Moved in this commit:** `[20-a-null-point-…]` and `[22-the-scaled-dlnm-dz-…]` go **Inert**, and
@@ -468,6 +469,12 @@ store's golden fingerprint moved in the four classes keyed on the policies, and 
 `[03-gk-classification-is-diagnosed-and-ignored]`. §3 holds **twenty**; the index, **140**.
 
 **Prompt 28 was written on 2026-12-18**, with its orchestrator note, after 25 landed: the $T$ hand-over depth after the repair (E1, and E2's measurement). Part A reads the stop on production's LambdaCDM and QCD at the 50 $k$, and Part B takes $D$ against depth on 25's fixture at $b = 0$ and $0.2$. It ends in the user's decision on the stop window. No issue moves; §3 still holds **twenty**.
+
+**Prompt 34 was planned on 2026-12-18 by the user**, while prompt 28's first agent was at its §0.1
+stop. The user saw that `TkWKBIntegration` and `GkWKBIntegration` still record a stage 1 and a
+stage 2, the two stages of a phase solve superseded two rebuilds ago, and asked that it, and any
+other unused infrastructure from the old phase build, be cleaned up in a prompt of its own.
+**Opened and assigned to 34:** `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]`. §3 holds **twenty-one**; the index, **141**.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -514,6 +521,7 @@ store's golden fingerprint moved in the four classes keyed on the policies, and 
 | 31 | B4's invariant | **31** — if 30 does not take it | — | ⬜ no | ⬜ | — | — |
 | 32 | The acceptance build | **32** — with a QCD component | — | ⬜ no | ⬜ | — | — |
 | 33 | Acceptance scoring | **33** — README §6 items 1–8 | — | ⬜ no | ⬜ | — | — |
+| 34 | The old phase build's leftovers | **34** — `[28-the-wkb-rows-keep-the-two-stage-…]`; added 2026-12-18 by the user; laptop, worktree | — | ⬜ no | ⬜ | — | — |
 | B3 | Give the seam a contract | **B3** → prompt 30 (from 27, re-scoped 2026-12-18) | — | ⬜ no | ⬜ | — | — |
 | B4 | Make `incomplete` unreachable | **B4** → prompt 29 (measurement), 30 or 31 | — | ⬜ no | ⬜ | — | — |
 | C1 | The stop point as an identity | **C1** → prompt 30 | — | ⬜ no | ⬜ | — | — |
@@ -999,6 +1007,36 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   Measurement: none; prompt 27's log, Part A observation 7. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
   **Assigned (2026-12-18): prompt 30**, by prompt 27 §8.5, with `Levin_z`, which prompt 27 §8.2 leaves to 30.
+
+- **[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]** *(opened 2026-12-18 by the user, at prompt 28's §0.1 stop; not by
+  prompt 28's agent)* — Both WKB producers still fill the fields of the two-stage phase ODE, which
+  `GkTk-remedial` prompt 06 removed and handover prompt 23 retired with `WKB_phase_function`:
+  - **`stage_1_data` and `stage_2_data`** are now cost bookkeeping under the old names: stage 1
+    is the Kummer solve's time, steps and problem calls, and stage 2 the sample pass's time and
+    sample count (`TkWKBIntegration.py:330`, `GkWKBIntegration.py:261`). Each factory keeps twelve
+    `stage_*` columns for them (`ObjectFactories/TkWKBIntegration.py:257`,
+    `ObjectFactories/GkWKBIntegration.py:251`);
+  - **$T$'s `friction_data`** is always empty (`TkWKBIntegration.py:346`), its factory keeps six
+    `friction_*` columns and `friction_solver_serial` for it, and `friction_solver_label` repeats
+    the phase solver's label (`:348`). The stored per-sample friction $F$ is read only to check
+    the table against the datastore (`TkSourceFunctions.py:535`);
+  - helpers in `LiouvilleGreen/WKBtools.py` that the file itself marks "not used by production"
+    (`:58`), and docstrings that still describe `WKB_phase_function` and `phase_residual` as the
+    route (`ObjectFactories/TkWKBIntegration.py:9–24`).
+
+  Only the factories and two tests (`test_tk_wkb_phase.py:752`, `test_gk_wkb_phase.py:820`) read
+  the `stage_*` fields; no production value does. This list is what a short search found on
+  2026-12-18, not an audit. **Impact:** no value. Names that describe a solve that no longer
+  happens, and columns that are always empty, mislead every reader of the producers and the stores.
+  A schema change costs nothing to rebuild. **Next step:** prompt 34 audits the producers, the
+  factories, `LiouvilleGreen/` and their tests for everything the two-stage ODE and the residual
+  phase $\rho$ left. It removes each item, or renames it for what it now holds. Measurement: none.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Assigned (2026-12-18): prompt 34**, by the user: "assign the stage 1/2 cleanup, and any other
+  unused infrastructure from the old phase build, into a separate prompt of its own". It shares the
+  two producers with 30 (the guard at `TkWKBIntegration.py:522`, the stop window), so the order of
+  30 and 34 is set when 34 is written. It lands before 32.
 
 **Assigned here, held on another board:**
 

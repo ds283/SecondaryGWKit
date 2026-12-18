@@ -392,10 +392,13 @@ its decision questions and opens its record with direct numeric answers.
 | **31** | **B4's invariant**, if 30 does not take it | as 30 | The overlap in grid intervals on 30's geometry; `[03-gksource-wkb-holes-…]` re-measured | a pair if values move | B4 |
 | **32** | **The acceptance build** | Mac Studio, lock, registered and detached | Production scope at the final tree, and the readers; **a QCD component** (§6 item 8), kept small in cost | the store §6 is scored on | — |
 | **33** | **Acceptance scoring** | read-only on the Mac Studio, records on the laptop | §6 items 1–8; the seam-band rows against a converged reference (A3 v2's are three code generations stale) | the campaign | — |
+| **34** | **The old phase build's leftovers** (added 2026-12-18 by the user) | laptop, worktree | What do the producers, the factories, `LiouvilleGreen/` and their tests still carry from the two-stage phase ODE and the residual phase $\rho$, which nothing in production reads? Remove each, or rename it for what it now holds, with the schema change that follows (free) | no computed value; a rehearsal pair only if a stored value could move | `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` |
 
 **Order.** 25, 26 and 27 have no dependency among them. 28 needs 25. 29 needs no prompt, but its
-remedy shares the stop with 28's, so 30 takes both. 32 waits on every remedy, and 33 on 32. Each
-issue's prompt is listed in the board's re-plan paragraph.
+remedy shares the stop with 28's, so 30 takes both. 32 waits on every remedy, and 33 on 32. 34
+needs no prompt. It shares the two WKB producers with 30, so the order of the two is set when 34 is
+written, and it lands before 32, whose build is taken at the final tree. Each issue's prompt is
+listed in the board's re-plan paragraph.
 
 **A4 was added after A2 landed** and is not in the original plan. A2's realistic fixture builds the
 Green's-function phase as a raw `phase_spline`, the construction `GkSourcePolicyData._build_phase`

@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-18 · **140 open** across twenty-two campaigns.
+**Last updated:** 2026-12-18 · **141 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -133,6 +133,7 @@ opened three `[27-…]` rows from its reading.
 | `[27-wkb-reference-production-z-init-lambdacdm-is-stale]` | handover | The test tree's LambdaCDM production $z_{\rm init}$ constant is $3.6\times10^{-13}$ off what the solver now gives, and its grid's digest is not A3 v2's. Not assigned. |
 | `[27-the-default-lambdacdm-grid-stores-unconsumed-fail-rows]` | handover — prompts 29 and 30 (assigned 2026-12-18) | `main.py`'s default LambdaCDM grid writes a `fail` policy row at the top response node of all 50 $k$, by $(N-1) \bmod 12$ arithmetic; none is consumed. Explains POLICY-GEOMETRY's 7 "unexplained" `fail` rows. |
 | `[27-classify-levin-builds-the-wkb-phase-twice]` | handover — prompt 30 (assigned 2026-12-18) | `_classify_Levin` builds the WKB phase for the diagnostic `Levin_z` that `_create_functions` builds again; cost only, not measured. |
+| `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` | handover — prompt 34 (assigned 2026-12-18) | Both WKB producers still fill `stage_1_data`/`stage_2_data`, now cost bookkeeping under the old phase solve's names, and $T$ an always-empty `friction_data`; the factories keep their columns. No value depends on them. Cleanup of the old phase build, by the user. |
 | `[08-quadsource-knots-read-through-private-attributes]` | levin-phase-floor | `QuadSourceIntegral` reads the knots through private attributes; an object of another shape would give a short list silently (X10 checked the census) |
 | `[06-ray-task-output-does-not-reach-the-launch-log]` | levin-phase-floor | A Ray task's warning may never reach a build's launch log; 06's warning grep found 0 lines, but no task printed, so it was not tested |
 
