@@ -2,7 +2,10 @@
 
 **Campaign:** [`README.md`](README.md) · **Source review:** [`docs/gk-wkb-review-fable-2026-09-09.md`](../../docs/gk-wkb-review-fable-2026-09-09.md) · **Reconciliation:** [`RECONCILIATION.md`](RECONCILIATION.md)
 **Baseline commit:** `9ff59d5` (`main`, clean)
-**Last updated:** 2026-10-27 — `[00-tk-lg-truncation-floor]` narrowed by `prompts/handover` prompt
+**Last updated:** 2026-12-18 — `[00-tk-lg-truncation-floor]` **CLOSED** (§4) by `prompts/handover`
+prompt 25: on production's repaired producers, the Liouville–Green terms are below the level fixed
+in advance at every rung, at most $2.9\times10^{-10}$ of the scale in $N$.
+Previously 2026-10-27 — `[00-tk-lg-truncation-floor]` narrowed by `prompts/handover` prompt
 13 (B2): its derivative half measured as a term of the seam's residue on a fixture.
 Previously 2026-10-26 — `[00-consumer-anchoring-floor]` is **CLOSED for $G_k$** (§4) by
 `prompts/levin-phase-floor` prompt 05: $G_k$'s remainder is now node-anchored and reduced against
@@ -491,31 +494,6 @@ Opened by the planning pass, 2026-09-10, before any prompt runs.
   the six blocks with prompt 10's measured values, which needs only the user's confirmation that
   `8ba9159`'s text may be rewritten now that both campaigns have landed.
 
-- **[00-tk-lg-truncation-floor]** *(planning, 2026-09-10; **assigned to the hand-over campaign**)*
-  — the transfer function's LG representation is not exact in radiation: $3.8\times10^{-5}$ of the
-  envelope from $x_i=24$, $\sim1.4\times10^{-4}$ at the production hand-over $x_T\approx15.5$,
-  scaling as $x_i^{-3}$, with a frozen amplitude offset $\sim x_i^{-4}$ (review §12.4). Below it no
-  numerical improvement in this campaign is visible. Remedies — later hand-over ($x_T=50$ gives
-  $4\times10^{-6}$), higher-order LG frequency, or the Bessel exact representation in the radiation
-  era — are hand-over decisions. **Impact:** the $T_k$ value-level acceptance rows are floored here.
-  **Measured by prompt 07 (2026-09-11)**, reproducing review §12.4 to two significant figures with
-  the shipped `store()` on the exact radiation background: max $|\delta T|/\text{env}$ over
-  $x_i\le x\le10^4$ is **3.8118e-05** ($x_i=24$), **4.0663e-06** (50), **5.0628e-07** (100),
-  **7.7760e-09** (400), with frozen amplitude offsets 1.30e-05, 1.14e-06, 1.51e-07 and 2.39e-09 at
-  $x=10^4$, and a 24/400 ratio of **4902** against $(400/24)^3=4630$ — the $x_i^{-3}$ law, now
-  pinned by `test_tk_wkb_phase.TestRadiationValue`. **Next step:** none here; recorded for the
-  hand-over campaign.
-  **Narrowed 2026-10-27 by `prompts/handover` prompt 13 (board item B2): the derivative half,
-  measured on a fixture; the amplitude and phase half, not.** On the realistic fixture at its
-  fixed hand-over $x_T\approx19.1$, the Liouville–Green closed forms `omega` and `dlnM_dz`
-  contribute $10^{-6}$ to $1.4\times10^{-4}$ in $N$ to the seam's residue, the same order as the
-  numeric-$T$ term and below the source spline's wherever that is present. The fixture's stored $T$
-  amplitude and phase are the exact Bessel ones, not Liouville–Green-integrated, so the
-  $x_i^{-3}$ truncation this entry records is **not** in that measurement. The stored
-  representation term (`Trep`) is $\le9.2\times10^{-11}$ there because it carries only the phase
-  construction. No depth was scanned
-  ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.3).
-
 - **[00-tk-superhorizon-ic-series]** *(planning, 2026-09-10; inert)* — once prompt 12 lands, the
   $T_k$ numeric floor is the super-horizon initial condition $T=1,T'=0$ at $2.5\times10^{-6}$
   (review §12.5; audit TK-7), removable with the series $T\approx1-x^2/10$ for $w=1/3$ (general $w$
@@ -736,6 +714,50 @@ Opened by the planning pass, 2026-09-10, before any prompt runs.
 ---
 
 ## 4. Resolved issues
+
+- **[00-tk-lg-truncation-floor]** *(planning, 2026-09-10; **assigned to the hand-over campaign**; **closed 2026-12-18 by `prompts/handover` prompt 25**)*
+  — the transfer function's LG representation is not exact in radiation: $3.8\times10^{-5}$ of the
+  envelope from $x_i=24$, $\sim1.4\times10^{-4}$ at the production hand-over $x_T\approx15.5$,
+  scaling as $x_i^{-3}$, with a frozen amplitude offset $\sim x_i^{-4}$ (review §12.4). Below it no
+  numerical improvement in this campaign is visible. Remedies — later hand-over ($x_T=50$ gives
+  $4\times10^{-6}$), higher-order LG frequency, or the Bessel exact representation in the radiation
+  era — are hand-over decisions. **Impact:** the $T_k$ value-level acceptance rows are floored here.
+  **Measured by prompt 07 (2026-09-11)**, reproducing review §12.4 to two significant figures with
+  the shipped `store()` on the exact radiation background: max $|\delta T|/\text{env}$ over
+  $x_i\le x\le10^4$ is **3.8118e-05** ($x_i=24$), **4.0663e-06** (50), **5.0628e-07** (100),
+  **7.7760e-09** (400), with frozen amplitude offsets 1.30e-05, 1.14e-06, 1.51e-07 and 2.39e-09 at
+  $x=10^4$, and a 24/400 ratio of **4902** against $(400/24)^3=4630$ — the $x_i^{-3}$ law, now
+  pinned by `test_tk_wkb_phase.TestRadiationValue`. **Next step:** none here; recorded for the
+  hand-over campaign.
+  **Narrowed 2026-10-27 by `prompts/handover` prompt 13 (board item B2): the derivative half,
+  measured on a fixture; the amplitude and phase half, not.** On the realistic fixture at its
+  fixed hand-over $x_T\approx19.1$, the Liouville–Green closed forms `omega` and `dlnM_dz`
+  contribute $10^{-6}$ to $1.4\times10^{-4}$ in $N$ to the seam's residue, the same order as the
+  numeric-$T$ term and below the source spline's wherever that is present. The fixture's stored $T$
+  amplitude and phase are the exact Bessel ones, not Liouville–Green-integrated, so the
+  $x_i^{-3}$ truncation this entry records is **not** in that measurement. The stored
+  representation term (`Trep`) is $\le9.2\times10^{-11}$ there because it carries only the phase
+  construction. No depth was scanned
+  ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.3).
+  **Closed 2026-12-18 by `prompts/handover` prompt 25 (its acceptance item 8).** The truncation
+  this entry records belonged to $T$'s Liouville–Green construction: an amplitude and phase
+  integrated from the truncated frequency, with `omega` and `dlnM_dz` in closed form. The phase
+  repair (`handover` prompts 20–24) replaced that construction with the exact phase. Since prompt
+  22, `TkWKBIntegration` stores $M$, $d\ln M/dz$ and the exact $\omega$ from the same solve,
+  re-matched at every declared point, and prompt 24 certified it at store level.
+  Prompt 25 confirmed the floor is gone **in $N$**. Its fixture's $T$ rows are production's
+  producer's, and it re-took B2's attribution on them. The Liouville–Green terms, `Tphase`
+  (phase and `omega`) and `Tamp` (`M` and `dlnM_dz`), are below the level fixed in advance in all
+  64 verdicts (16 rungs, $A$ and $B$):
+  - at most $2.9\times10^{-10}$ and $4.3\times10^{-11}$ of the rung's scale, against levels of
+    $1.5\times10^{-7}$ and $1.7\times10^{-8}$;
+  - at `together` 980 together $4.1\times10^{-10}$ in $N$, where B2's `TLG` was
+    $1.106\times10^{-4}$.
+
+  The stored rows reproduce the exact $T$ to $3.35\times10^{-13}$ of the envelope over the test
+  rows. On the ladder that error grows with $x_{\rm resp}$, which is `handover`'s
+  `[25-the-g-term-and-the-stored-rows-grow-with-x-resp]`, not this floor
+  ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §8).
 
 - **[00-consumer-anchoring-floor]** *(planning, 2026-09-10; **closed for $G_k$ by `prompts/levin-phase-floor` prompt 05**, 2026-10-26)* — `PrimitivePhase` reduces
   $k\Delta\tau$ against a global anchor ($z_r$ for $G_k$, $z_{\rm init}$ for $T_k$), so its

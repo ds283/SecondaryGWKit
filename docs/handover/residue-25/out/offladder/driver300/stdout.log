@@ -1,0 +1,29 @@
+# r25_driver header {"script": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/scripts/r25_driver.py", "scripts_sha256": {"r25_driver.py": "af2b2ce41ad5bcaa205b480b3518814609a5f2badf5cb741cfbc3fc7b2638b58", "r25_cells.py": "b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544", "r25_checks.py": "65846ae443625e42c5fdc26c2bb06961e3ba107df7934ac681af128d0b253b5c", "r25_launch.py": "39590cd49b499de5203f34cad6009b329e8fa855d2ae7db56e008076a12b2717", "b2r_control.py": "220b179df0df59a298959ca4c9700c57208d0d50f94153810d6f075c8c3e017a", "b2r_score.py": "56cb6e8159176df188a3d7a4464b5ea943389639988a73330ca31e96ad2a08eb"}, "realistic_large_x_sha256": "c1cd3598c23a52051a0eb2695bf67977265383b5fa02977fb61d8251c2cd98a3", "r25_cells_sha256": "b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544", "b2_cells_sha256": "0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931", "host": "mps026088.phys.susx.ac.uk", "python": "3.13.16 (main, Oct  3 2026, 08:14:15) [Clang 21.0.0 (clang-2100.3.34.2)]", "executable": "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python", "pid": 46153, "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25", "started": "2026-12-18T02:14:43.032193+00:00", "parallel": 2, "budget_s": 3600.0, "units": ["E|together|300", "R|together|300", "Ep|together|300", "Ep+f|together|300", "Ep+Tnum|together|300", "Ep+Tphase|together|300", "Ep+Tamp|together|300", "Ep+G|together|300", "R-f|together|300", "R-Tnum|together|300", "R-Tphase|together|300", "R-Tamp|together|300", "R-G|together|300"], "tree_head": "4b4fdc51c00e64f580a929ec10c2d7eabf3d4622", "tree_status_short": ""}
+# start E|together|300 pid 46182
+# start R|together|300 pid 46183
+[02:14:51] E|together|300: ok, 8 regions, depth 1, integral 4.0 s (wall 8.0 s)
+# start Ep|together|300 pid 46236
+[02:14:58] Ep|together|300: ok, 9 regions, depth 1, integral 4.0 s (wall 6.0 s)
+# start Ep+f|together|300 pid 46277
+[02:15:04] R|together|300: ok, 398 regions, depth 11, integral 16.5 s (wall 20.8 s)
+[02:15:04] Ep+f|together|300: ok, 9 regions, depth 1, integral 3.9 s (wall 6.3 s)
+# start Ep+Tnum|together|300 pid 46319
+# start Ep+Tphase|together|300 pid 46320
+[02:15:15] Ep+Tnum|together|300: ok, 39 regions, depth 5, integral 6.4 s (wall 10.1 s)
+# start Ep+Tamp|together|300 pid 46390
+[02:15:23] Ep+Tamp|together|300: ok, 70 regions, depth 6, integral 5.8 s (wall 8.0 s)
+# start Ep+G|together|300 pid 46446
+[02:15:27] Ep+Tphase|together|300: ok, 356 regions, depth 11, integral 19.9 s (wall 22.7 s)
+# start R-f|together|300 pid 46485
+[02:15:38] Ep+G|together|300: ok, 9 regions, depth 1, integral 12.3 s (wall 14.4 s)
+# start R-Tnum|together|300 pid 46602
+[02:15:46] R-f|together|300: ok, 398 regions, depth 11, integral 16.3 s (wall 18.4 s)
+# start R-Tphase|together|300 pid 46654
+[02:15:57] R-Tnum|together|300: ok, 369 regions, depth 11, integral 14.7 s (wall 18.4 s)
+[02:15:57] R-Tphase|together|300: ok, 96 regions, depth 6, integral 7.2 s (wall 10.4 s)
+# start R-Tamp|together|300 pid 46720
+# start R-G|together|300 pid 46721
+[02:16:19] R-G|together|300: ok, 380 regions, depth 11, integral 17.9 s (wall 22.1 s)
+[02:16:22] R-Tamp|together|300: ok, 405 regions, depth 11, integral 20.8 s (wall 24.4 s)
+
+== run ends: 13 of 13 cells recorded; {'ok': 13}; problems []

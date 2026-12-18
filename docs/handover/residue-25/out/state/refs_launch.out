@@ -1,0 +1,6 @@
+run id      handover-25-refs-20261218T102718
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-25-refs-20261218T102718
+manifest    /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-25-refs-20261218T102718/manifest.json
+sh pid      56288
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/scripts/refs_driver.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-25-refs-20261218T102718 --workers 6; exit $?
+launcher    pid 56270, exiting without waiting

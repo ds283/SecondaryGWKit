@@ -1,0 +1,9 @@
+run id      handover-25-residue-20261218T094448
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-25-residue-20261218T094448
+manifest    /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-25-residue-20261218T094448/manifest.json
+checkpoint  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-25-residue-20261218T094448/checkpoint.jsonl
+expected    208 cells
+driver      /Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/scripts/r25_driver.py sha256 af2b2ce41ad5bcaa205b480b3518814609a5f2badf5cb741cfbc3fc7b2638b58
+sh pid      38121 (nohup execs sh; sh runs the driver as its child)
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/scripts/r25_driver.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-25-residue-20261218T094448; exit $?
+launcher    pid 38111, exiting without waiting

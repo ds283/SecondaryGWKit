@@ -2,7 +2,12 @@
 
 **Campaign:** [`README.md`](README.md) · **Source audit:** [`docs/spec-code-audit-2026-09.md`](../../docs/spec-code-audit-2026-09.md)
 **Baseline commit:** `e9a43a2` (`main`, clean)
-**Last updated:** 2026-10-27 — `[05-numeric-region-is-now-the-accuracy-floor]`,
+**Last updated:** 2026-12-18 — `[07-lg-derivative-truncation-at-handover]` **closed** (§4) by
+`prompts/handover` prompt 25, which found the Liouville–Green terms below its level fixed in
+advance at every rung, on production's repaired producers. `[05-numeric-region-is-now-the-accuracy-floor]` and
+`[06-source-spline-residual-vs-handover]` narrowed by it with its figures for `Tnum` and `f`, and
+left to `handover` prompt 28.
+Previously 2026-10-27 — `[05-numeric-region-is-now-the-accuracy-floor]`,
 `[06-source-spline-residual-vs-handover]` and `[07-lg-derivative-truncation-at-handover]` narrowed
 by `prompts/handover` prompt 13 (B2), which measured each as a term of the seam's residue.
 Previously: 2026-10-25 — `[08-handover-clamp-error]` and
@@ -13,10 +18,10 @@ and `[06-source-spline-residual-vs-handover]` narrowed by it. Previously: 2026-0
 §4). Previously: 2026-09-10, prompt 13 complete, plus a post-campaign tidy-up commit
 (`[10-classify-levin-keyerror]` closed; the three `analyse_*.py` scripts re-run over the complete
 3185-row run, verification document §5.1.2) and a triage pass over §3.
-**Eight issues remain open in §3** (ten until 2026-10-25), all now assigned or classified — four
+**Seven issues remain open in §3** (eight until 2026-12-18, ten until 2026-10-25), all now assigned or classified — three
 to the **hand-over campaign** (`[12-phase-spline-error-grows-with-x]`, `[05-…]`, `[06-…]`,
-`[07-lg-derivative-truncation-…]`, which are one seam and cannot be separated by measurement; the
-two clamp issues that were with them closed on 2026-10-25), one to the **`AdaptiveLevin`
+which are one seam and cannot be separated by measurement; the
+two clamp issues that were with them closed on 2026-10-25, and `[07-lg-derivative-truncation-…]` on 2026-12-18), one to the **`AdaptiveLevin`
 Clenshaw–Curtis fallback** campaign, two error-bound completeness items awaiting that work, and
 two inert floors recorded so a later reader does not misread a residual. They are indexed
 project-wide in [`docs/OPEN_ISSUES.md`](../../docs/OPEN_ISSUES.md).
@@ -203,6 +208,21 @@ Traceability from the audit's finding IDs to the prompt that discharges them.
 
   The lever is still `source_samples_per_log10z`
   ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.2).
+  **Narrowed 2026-12-18 by `prompts/handover` prompt 25: re-measured on production's repaired
+  producers, where the Liouville–Green term no longer offsets it.** The realistic fixture's WKB
+  rows are now production's (`TkWKBIntegration`, `GkWKBIntegration`). The numeric $T$ samples are
+  still exact, so this is the spline's error alone. $A_{\rm Tnum} = B_{\rm Tnum}$ at every rung, in
+  $N$:
+  - `together`: $-4.9\times10^{-5}$ to $+1.373\times10^{-4}$, 0.012–0.093 of the residue $D$;
+  - `T-first`: $+9.8\times10^{-7}$ to $+8.2\times10^{-6}$, $-0.126$ to $-0.106$ of $D$, against
+    the source-spline term;
+  - `q-smooth`: $-1.432\times10^{-4}$ to $+3.72\times10^{-5}$, **0.9985–1.0001 of $D$**. B2's
+    Liouville–Green term cancelled much of it; now nothing does, and `Tnum` bounds $D$ there at
+    every rung.
+
+  Its values are unchanged from B2's to the printed figures. What moved is that it now stands
+  alone beside `f` ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §8.2).
+  **Left to `handover` prompt 28**, which trades it against depth and grid density.
 
 - **[06-source-spline-residual-vs-handover]** *(opened by prompt 06, 2026-09-08)* — with the
   grid now truncated at the both-numeric hand-over, the spline of $f$ inside that region is
@@ -264,39 +284,18 @@ Traceability from the audit's finding IDs to the prompt that discharges them.
   **What stays open:** the remedy (a denser source grid, or E1/E2's depth), and the size on
   production's curvature-criterion grid, which this fixture does not have
   ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.1).
+  **Narrowed 2026-12-18 by `prompts/handover` prompt 25: on production's repaired producers it is
+  the residue.** With the realistic fixture's WKB rows production's, $A_f = B_f$ at every rung, in
+  $N$:
+  - **`together`:** 0.907–0.988 of $D$, from $-1.049\times10^{-3}$ to $+3.375\times10^{-3}$. At
+    $x_{\rm resp}=980$ it is **96.1 %** of $D = +3.512\times10^{-3}$;
+  - **`T-first`:** 1.106–1.126 of $D$, $-7.4\times10^{-5}$ to $-1.0\times10^{-5}$;
+  - **`q-smooth`:** at most $2.4\times10^{-8}$ (0.0015 of $D$).
 
-- **[07-lg-derivative-truncation-at-handover]** *(opened by prompt 07, 2026-09-08)* — the
-  derivative pieces `TkSourceFunctions` supplies in closed form, `omega = sqrt(Tk_omegaEff_sq)`
-  and the R23/R24 `dlnM_dz`, are the Liouville–Green frequency and amplitude derivative, and
-  differ from the exact $d\theta/dz$ and $d\ln M/dz$ by the LG truncation, $O(x^{-4})$ relative
-  (log 05 deviation 5 measured 8.5e-6 at $w=1/3$, 7.0e-5 at $w=0.2$ in $d\ln M/dz$ at the
-  hand-over). Because $f$ is dominated by $DT_qDT_r$ sub-horizon, this is the accuracy floor of
-  the *oscillatory* integrand $G f/H^2$ near the hand-over even when $M$ and $\theta$ are exact:
-  **7.0e-6 ($w=1/3$) and 1.4e-4 ($w=0.2$) of the envelope** at $x\approx20$ on the production
-  grid, falling to 3e-6 / 6.5e-6 for $x>100$, and grid-independent (6.3e-6 / 1.1e-4 at
-  300/decade). Replacing only `omega` and `dlnM_dz` by exact values drops it to 1.5e-6, which is
-  `bessel_phase`'s own floor. With the production-matched LG representation (amplitude and phase
-  also LG-truncated) the numeric↔LG seam mismatch of one factor is 4e-5 / 1e-3 at grid nodes.
-  **Impact:** prompt 08 — an exact-fixture comparison in the oscillatory regions cannot be
-  asserted below ~5e-4, and a region-boundary consistency check at the hand-over should allow
-  ~2e-3; prompt 12 — the same numbers are not physics defects. **Next step:** nothing for this
-  campaign. The floor falls as $x^{-4}$, so a hand-over deeper inside the horizon (the
-  `mode="stop"` search window, `TkNumericIntegration.py:130-131`) or the overlap of
-  `docs/lg-phase-and-handover-followup-2026-09.md` §1.4 would reduce it; both are out of scope
-  here.
-  **Assigned (2026-09-10):** the hand-over campaign, with `[08-handover-clamp-error]`, `[12-handover-clamp-error-in-production]` and `[12-phase-spline-error-grows-with-x]`. These are all the same seam and must be attacked together. (*2026-09-10, later the same day:* `[12-phase-spline-error-grows-with-x]` was reassigned to `prompts/GkTk-remedial/` — see its own entry — since the re-spline term is fixed on the consumer side without moving the hand-over; the other two remain here.)
-  **Narrowed 2026-10-27 by `prompts/handover` prompt 13 (board item B2): measured as a term of the
-  seam's residue, on the realistic fixture at its fixed hand-over $x_T\approx19.1$.** `omega` and
-  `dlnM_dz` (term `TLG`) contribute, in $N$:
-  - `together`: $-3.3\times10^{-5}$ to $+1.1\times10^{-4}$ (3.1% of `together`'s residue at 980);
-  - `T-first`: $+9.5\times10^{-7}$ to $+5.0\times10^{-6}$;
-  - `q-smooth`: $-9.0\times10^{-5}$ to $+1.41\times10^{-4}$ add-one, against $-3.6\times10^{-5}$
-    to $+5.2\times10^{-5}$ remove-one. There it largely cancels the numeric-$T$ term.
-
-  Its per-term value depends on the Levin subdivision, through an interaction with $G$ and with
-  the numeric $T$ (`handover`'s `[13-the-tlg-term-depends-on-the-levin-subdivision]`). Nothing
-  here is a depth scan; that is `handover` E2's
-  ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.3, §4.6).
+  `f` bounds $D$ on `together` and `T-first` at every rung. B2's Liouville–Green term beside it is
+  gone, so `together`'s residue at 980 fell by B2's `TLG`, $1.1\times10^{-4}$, to two figures
+  ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §8.2–§8.3).
+  **Left to `handover` prompt 28**, which trades it against depth and grid density.
 
 - **[12-phase-spline-error-grows-with-x]** *(measured in `docs/lg-phase-and-handover-followup-2026-09.md`
   §2, 2026-09-08; measured on real rows by prompt 12, 2026-09-09; **split out into its own issue
@@ -476,6 +475,51 @@ Traceability from the audit's finding IDs to the prompt that discharges them.
 ---
 
 ## 4. Resolved issues
+
+- **[07-lg-derivative-truncation-at-handover]** *(opened by prompt 07, 2026-09-08; **closed 2026-12-18** by `prompts/handover` prompt 25)* — the
+  derivative pieces `TkSourceFunctions` supplies in closed form, `omega = sqrt(Tk_omegaEff_sq)`
+  and the R23/R24 `dlnM_dz`, are the Liouville–Green frequency and amplitude derivative, and
+  differ from the exact $d\theta/dz$ and $d\ln M/dz$ by the LG truncation, $O(x^{-4})$ relative
+  (log 05 deviation 5 measured 8.5e-6 at $w=1/3$, 7.0e-5 at $w=0.2$ in $d\ln M/dz$ at the
+  hand-over). Because $f$ is dominated by $DT_qDT_r$ sub-horizon, this is the accuracy floor of
+  the *oscillatory* integrand $G f/H^2$ near the hand-over even when $M$ and $\theta$ are exact:
+  **7.0e-6 ($w=1/3$) and 1.4e-4 ($w=0.2$) of the envelope** at $x\approx20$ on the production
+  grid, falling to 3e-6 / 6.5e-6 for $x>100$, and grid-independent (6.3e-6 / 1.1e-4 at
+  300/decade). Replacing only `omega` and `dlnM_dz` by exact values drops it to 1.5e-6, which is
+  `bessel_phase`'s own floor. With the production-matched LG representation (amplitude and phase
+  also LG-truncated) the numeric↔LG seam mismatch of one factor is 4e-5 / 1e-3 at grid nodes.
+  **Impact:** prompt 08 — an exact-fixture comparison in the oscillatory regions cannot be
+  asserted below ~5e-4, and a region-boundary consistency check at the hand-over should allow
+  ~2e-3; prompt 12 — the same numbers are not physics defects. **Next step:** nothing for this
+  campaign. The floor falls as $x^{-4}$, so a hand-over deeper inside the horizon (the
+  `mode="stop"` search window, `TkNumericIntegration.py:130-131`) or the overlap of
+  `docs/lg-phase-and-handover-followup-2026-09.md` §1.4 would reduce it; both are out of scope
+  here.
+  **Assigned (2026-09-10):** the hand-over campaign, with `[08-handover-clamp-error]`, `[12-handover-clamp-error-in-production]` and `[12-phase-spline-error-grows-with-x]`. These are all the same seam and must be attacked together. (*2026-09-10, later the same day:* `[12-phase-spline-error-grows-with-x]` was reassigned to `prompts/GkTk-remedial/` — see its own entry — since the re-spline term is fixed on the consumer side without moving the hand-over; the other two remain here.)
+  **Narrowed 2026-10-27 by `prompts/handover` prompt 13 (board item B2): measured as a term of the
+  seam's residue, on the realistic fixture at its fixed hand-over $x_T\approx19.1$.** `omega` and
+  `dlnM_dz` (term `TLG`) contribute, in $N$:
+  - `together`: $-3.3\times10^{-5}$ to $+1.1\times10^{-4}$ (3.1% of `together`'s residue at 980);
+  - `T-first`: $+9.5\times10^{-7}$ to $+5.0\times10^{-6}$;
+  - `q-smooth`: $-9.0\times10^{-5}$ to $+1.41\times10^{-4}$ add-one, against $-3.6\times10^{-5}$
+    to $+5.2\times10^{-5}$ remove-one. There it largely cancels the numeric-$T$ term.
+
+  Its per-term value depends on the Levin subdivision, through an interaction with $G$ and with
+  the numeric $T$ (`handover`'s `[13-the-tlg-term-depends-on-the-levin-subdivision]`). Nothing
+  here is a depth scan; that is `handover` E2's
+  ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §4.3, §4.6).
+  **Closed 2026-12-18 by `prompts/handover` prompt 25 (its acceptance item 8).** The closed forms
+  this entry records are gone: since `handover` prompt 22 `TkWKBIntegration` stores the exact
+  $\omega$ and $d\ln M/dz$ from the exact-phase solve, and prompt 24 certified it at store level.
+  Prompt 25 measured what is left **in $N$**, on the realistic fixture with production's
+  producers. `omega` is in term `Tphase` and `dlnM_dz` in term `Tamp`. Both are below the levels
+  fixed before the run in all 64 verdicts:
+  - `Tphase` at most $2.9\times10^{-10}$ of the rung's scale, 0.0020 of its level;
+  - `Tamp` at most $4.3\times10^{-11}$, 0.0026 of its level.
+
+  At `together` 980 the two together are $4.1\times10^{-10}$ in $N$; B2's `TLG` was
+  $+1.106\times10^{-4}$. The dependence on the Levin subdivision went with the mismatch (`handover`'s
+  `[13-…]`, closed the same day) ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §8.4).
 
 - **[08-handover-clamp-error]** *(opened by prompt 08, 2026-09-09; **closed 2026-10-25** by
   `prompts/handover` prompt 12, board item B1 — the closure is the last paragraph of this entry)* — in production the WKB grid

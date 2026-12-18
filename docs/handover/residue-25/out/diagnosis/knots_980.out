@@ -1,0 +1,7 @@
+A vs B: total DIFFER 9.263229868103864e-13 / 9.26322986810371e-13, total_abserr DIFFER 2.5707100468141758e-24 / 2.566651437955407e-24, numeric_quad same, WKB_Levin DIFFER -3.079687745082862e-12 / -3.0796877450828774e-12
+C vs A: total same, total_abserr same, numeric_quad same, WKB_Levin same
+D vs B: total same, total_abserr same, numeric_quad same, WKB_Levin same
+A knots per group call: [10, 18, 18, 648, 648, 648, 648]
+B knots per group call: [0, 0, 0, 0, 0, 0, 0]
+C knots per group call: [10, 18, 18, 648, 648, 648, 648]
+D knots per group call: [0, 0, 0, 0, 0, 0, 0]

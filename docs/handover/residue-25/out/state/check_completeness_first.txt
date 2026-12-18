@@ -1,0 +1,22 @@
+(i) E'+all five vs R:
+   total         hybrid, D = {}   9.23431155672074e-13      0x1.03ec3a32c88bep-40    | R unwrapped 9.23431155672074e-13      0x1.03ec3a32c88bep-40    bit-identical
+   total_abserr  hybrid, D = {}   2.2686809193827227e-20    0x1.ac8aad76f460ap-66    | R unwrapped 2.2686809193827227e-20    0x1.ac8aad76f460ap-66    bit-identical
+   numeric_quad  hybrid, D = {}   4.003231974606505e-12     0x1.19b3d0ed022a3p-38    | R unwrapped 4.003231974606505e-12     0x1.19b3d0ed022a3p-38    bit-identical
+   WKB_Levin     hybrid, D = {}   -3.0798008189344307e-12   -0x1.b17184c0a00e7p-39   | R unwrapped -3.0798008189344307e-12   -0x1.b17184c0a00e7p-39   bit-identical
+(ii) R-all five vs E':
+   total         hybrid, D = all  9.263229868103864e-13     0x1.04bc9b11399e2p-40    | exact_with_the_geometry_of(R) 9.26322986810371e-13      0x1.04bc9b1139996p-40    DIFFER
+   total_abserr  hybrid, D = all  2.5707100468141758e-24    0x1.8dcc5112237a2p-79    | exact_with_the_geometry_of(R) 2.566651437955407e-24     0x1.8d2b89e31ff81p-79    DIFFER
+   numeric_quad  hybrid, D = all  4.0060107318932485e-12    0x1.19e5dfae93c2fp-38    | exact_with_the_geometry_of(R) 4.0060107318932485e-12    0x1.19e5dfae93c2fp-38    bit-identical
+   WKB_Levin     hybrid, D = all  -3.079687745082862e-12    -0x1.b16d71d48ab6dp-39   | exact_with_the_geometry_of(R) -3.0796877450828774e-12   -0x1.b16d71d48ab93p-39   DIFFER
+disjointness (b2_cells.ACCESSORS), accessor -> term:
+   QuadSource.functions.source    f
+   T.T                            Tnum
+   T.dT_dz                        Tnum
+   T.phase                        Tphase
+   T.omega                        Tphase
+   T.M                            Tamp
+   T.dlnM_dz                      Tamp
+   Gk.phase                       G
+   Gk.sin_amplitude               G
+   9 accessors, 0 in two terms []
+== check completeness: FAILS (49.8 s)

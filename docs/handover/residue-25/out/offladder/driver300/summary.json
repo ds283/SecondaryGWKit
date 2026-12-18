@@ -1,0 +1,24 @@
+{
+ "recorded": 13,
+ "planned": 13,
+ "counts": {
+  "ok": 13
+ },
+ "problems": [],
+ "order": [
+  "E|together|300",
+  "Ep|together|300",
+  "R|together|300",
+  "Ep+f|together|300",
+  "Ep+Tnum|together|300",
+  "Ep+Tamp|together|300",
+  "Ep+Tphase|together|300",
+  "Ep+G|together|300",
+  "R-f|together|300",
+  "R-Tnum|together|300",
+  "R-Tphase|together|300",
+  "R-G|together|300",
+  "R-Tamp|together|300"
+ ],
+ "ended": "2026-12-18T02:16:22.108255+00:00"
+}

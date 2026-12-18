@@ -1,0 +1,419 @@
+# r25_driver header {"script": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/scripts/r25_driver.py", "scripts_sha256": {"r25_driver.py": "af2b2ce41ad5bcaa205b480b3518814609a5f2badf5cb741cfbc3fc7b2638b58", "r25_cells.py": "b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544", "r25_checks.py": "8070c0277ad0093719e2571c9dc9dc09115d0b0eb076dfcd8c74599bef233218", "r25_launch.py": "39a1d571ed477eaff86d223ee0c4b8563eada8c1c820582f5cb0945f5d44c7ea", "b2r_control.py": "220b179df0df59a298959ca4c9700c57208d0d50f94153810d6f075c8c3e017a", "b2r_score.py": "f176ede273c16fdf1cc04ab5ebc693b84b7e51e086bae4eadb352904aba64e25"}, "realistic_large_x_sha256": "c1cd3598c23a52051a0eb2695bf67977265383b5fa02977fb61d8251c2cd98a3", "r25_cells_sha256": "b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544", "b2_cells_sha256": "0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931", "host": "mps026088.phys.susx.ac.uk", "python": "3.13.16 (main, Oct  3 2026, 08:14:15) [Clang 21.0.0 (clang-2100.3.34.2)]", "executable": "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python", "pid": 38126, "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25", "started": "2026-12-18T09:44:51.647940+00:00", "parallel": 2, "budget_s": 3600.0, "units": ["E|together|980", "E|T-first|980", "E|q-smooth|980", "E|together|10000", "E|T-first|10000", "E|q-smooth|10000", "E|together|100000", "E|T-first|100000", "E|q-smooth|100000", "E|together|1e+06", "E|T-first|1e+06", "E|q-smooth|1e+06", "E|together|1e+07", "E|T-first|1e+07", "E|q-smooth|1e+07", "E|together|1e+08", "R|together|980", "Ep|together|980", "Ep+f|together|980", "Ep+Tnum|together|980", "Ep+Tphase|together|980", "Ep+Tamp|together|980", "Ep+G|together|980", "R-f|together|980", "R-Tnum|together|980", "R-Tphase|together|980", "R-Tamp|together|980", "R-G|together|980", "R|T-first|980", "Ep|T-first|980", "Ep+f|T-first|980", "Ep+Tnum|T-first|980", "Ep+Tphase|T-first|980", "Ep+Tamp|T-first|980", "Ep+G|T-first|980", "R-f|T-first|980", "R-Tnum|T-first|980", "R-Tphase|T-first|980", "R-Tamp|T-first|980", "R-G|T-first|980", "R|q-smooth|980", "Ep|q-smooth|980", "Ep+f|q-smooth|980", "Ep+Tnum|q-smooth|980", "Ep+Tphase|q-smooth|980", "Ep+Tamp|q-smooth|980", "Ep+G|q-smooth|980", "R-f|q-smooth|980", "R-Tnum|q-smooth|980", "R-Tphase|q-smooth|980", "R-Tamp|q-smooth|980", "R-G|q-smooth|980", "R|together|10000", "Ep|together|10000", "Ep+f|together|10000", "Ep+Tnum|together|10000", "Ep+Tphase|together|10000", "Ep+Tamp|together|10000", "Ep+G|together|10000", "R-f|together|10000", "R-Tnum|together|10000", "R-Tphase|together|10000", "R-Tamp|together|10000", "R-G|together|10000", "R|T-first|10000", "Ep|T-first|10000", "Ep+f|T-first|10000", "Ep+Tnum|T-first|10000", "Ep+Tphase|T-first|10000", "Ep+Tamp|T-first|10000", "Ep+G|T-first|10000", "R-f|T-first|10000", "R-Tnum|T-first|10000", "R-Tphase|T-first|10000", "R-Tamp|T-first|10000", "R-G|T-first|10000", "R|q-smooth|10000", "Ep|q-smooth|10000", "Ep+f|q-smooth|10000", "Ep+Tnum|q-smooth|10000", "Ep+Tphase|q-smooth|10000", "Ep+Tamp|q-smooth|10000", "Ep+G|q-smooth|10000", "R-f|q-smooth|10000", "R-Tnum|q-smooth|10000", "R-Tphase|q-smooth|10000", "R-Tamp|q-smooth|10000", "R-G|q-smooth|10000", "R|together|100000", "Ep|together|100000", "Ep+f|together|100000", "Ep+Tnum|together|100000", "Ep+Tphase|together|100000", "Ep+Tamp|together|100000", "Ep+G|together|100000", "R-f|together|100000", "R-Tnum|together|100000", "R-Tphase|together|100000", "R-Tamp|together|100000", "R-G|together|100000", "R|T-first|100000", "Ep|T-first|100000", "Ep+f|T-first|100000", "Ep+Tnum|T-first|100000", "Ep+Tphase|T-first|100000", "Ep+Tamp|T-first|100000", "Ep+G|T-first|100000", "R-f|T-first|100000", "R-Tnum|T-first|100000", "R-Tphase|T-first|100000", "R-Tamp|T-first|100000", "R-G|T-first|100000", "R|q-smooth|100000", "Ep|q-smooth|100000", "Ep+f|q-smooth|100000", "Ep+Tnum|q-smooth|100000", "Ep+Tphase|q-smooth|100000", "Ep+Tamp|q-smooth|100000", "Ep+G|q-smooth|100000", "R-f|q-smooth|100000", "R-Tnum|q-smooth|100000", "R-Tphase|q-smooth|100000", "R-Tamp|q-smooth|100000", "R-G|q-smooth|100000", "R|together|1e+06", "Ep|together|1e+06", "Ep+f|together|1e+06", "Ep+Tnum|together|1e+06", "Ep+Tphase|together|1e+06", "Ep+Tamp|together|1e+06", "Ep+G|together|1e+06", "R-f|together|1e+06", "R-Tnum|together|1e+06", "R-Tphase|together|1e+06", "R-Tamp|together|1e+06", "R-G|together|1e+06", "R|T-first|1e+06", "Ep|T-first|1e+06", "Ep+f|T-first|1e+06", "Ep+Tnum|T-first|1e+06", "Ep+Tphase|T-first|1e+06", "Ep+Tamp|T-first|1e+06", "Ep+G|T-first|1e+06", "R-f|T-first|1e+06", "R-Tnum|T-first|1e+06", "R-Tphase|T-first|1e+06", "R-Tamp|T-first|1e+06", "R-G|T-first|1e+06", "R|q-smooth|1e+06", "Ep|q-smooth|1e+06", "Ep+f|q-smooth|1e+06", "Ep+Tnum|q-smooth|1e+06", "Ep+Tphase|q-smooth|1e+06", "Ep+Tamp|q-smooth|1e+06", "Ep+G|q-smooth|1e+06", "R-f|q-smooth|1e+06", "R-Tnum|q-smooth|1e+06", "R-Tphase|q-smooth|1e+06", "R-Tamp|q-smooth|1e+06", "R-G|q-smooth|1e+06", "R|together|1e+07", "Ep|together|1e+07", "Ep+f|together|1e+07", "Ep+Tnum|together|1e+07", "Ep+Tphase|together|1e+07", "Ep+Tamp|together|1e+07", "Ep+G|together|1e+07", "R-f|together|1e+07", "R-Tnum|together|1e+07", "R-Tphase|together|1e+07", "R-Tamp|together|1e+07", "R-G|together|1e+07", "R|T-first|1e+07", "Ep|T-first|1e+07", "Ep+f|T-first|1e+07", "Ep+Tnum|T-first|1e+07", "Ep+Tphase|T-first|1e+07", "Ep+Tamp|T-first|1e+07", "Ep+G|T-first|1e+07", "R-f|T-first|1e+07", "R-Tnum|T-first|1e+07", "R-Tphase|T-first|1e+07", "R-Tamp|T-first|1e+07", "R-G|T-first|1e+07", "R|q-smooth|1e+07", "Ep|q-smooth|1e+07", "Ep+f|q-smooth|1e+07", "Ep+Tnum|q-smooth|1e+07", "Ep+Tphase|q-smooth|1e+07", "Ep+Tamp|q-smooth|1e+07", "Ep+G|q-smooth|1e+07", "R-f|q-smooth|1e+07", "R-Tnum|q-smooth|1e+07", "R-Tphase|q-smooth|1e+07", "R-Tamp|q-smooth|1e+07", "R-G|q-smooth|1e+07", "R|together|1e+08", "Ep|together|1e+08", "Ep+f|together|1e+08", "Ep+Tnum|together|1e+08", "Ep+Tphase|together|1e+08", "Ep+Tamp|together|1e+08", "Ep+G|together|1e+08", "R-f|together|1e+08", "R-Tnum|together|1e+08", "R-Tphase|together|1e+08", "R-Tamp|together|1e+08", "R-G|together|1e+08"], "tree_head": "4b4fdc51c00e64f580a929ec10c2d7eabf3d4622", "tree_status_short": ""}
+# start E|together|980 pid 38154
+# start E|T-first|980 pid 38155
+[09:44:56] E|T-first|980: ok, 9 regions, depth 1, integral 1.6 s (wall 4.0 s)
+# start E|q-smooth|980 pid 38196
+[09:45:00] E|together|980: ok, 11 regions, depth 2, integral 5.3 s (wall 8.3 s)
+[09:45:00] E|q-smooth|980: ok, 7 regions, depth 2, integral 0.5 s (wall 4.3 s)
+# start E|together|10000 pid 38246
+# start E|T-first|10000 pid 38247
+[09:45:07] E|T-first|10000: ok, 16 regions, depth 2, integral 2.4 s (wall 6.0 s)
+# start E|q-smooth|10000 pid 38290
+[09:45:09] E|together|10000: ok, 18 regions, depth 2, integral 5.0 s (wall 8.4 s)
+# start E|together|100000 pid 38306
+[09:45:11] E|q-smooth|10000: ok, 14 regions, depth 3, integral 1.2 s (wall 4.3 s)
+# start E|T-first|100000 pid 38334
+[09:45:18] E|together|100000: ok, 29 regions, depth 3, integral 5.7 s (wall 8.3 s)
+[09:45:18] E|T-first|100000: ok, 25 regions, depth 3, integral 2.5 s (wall 6.3 s)
+# start E|q-smooth|100000 pid 38392
+# start E|together|1e+06 pid 38393
+[09:45:22] E|q-smooth|100000: ok, 25 regions, depth 3, integral 1.4 s (wall 4.0 s)
+# start E|T-first|1e+06 pid 38424
+[09:45:27] E|together|1e+06: ok, 32 regions, depth 3, integral 5.6 s (wall 8.3 s)
+# start E|q-smooth|1e+06 pid 38458
+[09:45:29] E|T-first|1e+06: ok, 35 regions, depth 7, integral 3.1 s (wall 6.3 s)
+# start E|together|1e+07 pid 38488
+[09:45:31] E|q-smooth|1e+06: ok, 25 regions, depth 3, integral 1.7 s (wall 4.3 s)
+# start E|T-first|1e+07 pid 38504
+[09:45:40] E|together|1e+07: ok, 51 regions, depth 4, integral 7.0 s (wall 10.3 s)
+[09:45:40] E|T-first|1e+07: ok, 46 regions, depth 4, integral 3.3 s (wall 8.4 s)
+# start E|q-smooth|1e+07 pid 38567
+# start E|together|1e+08 pid 38568
+[09:45:44] E|q-smooth|1e+07: ok, 41 regions, depth 3, integral 1.8 s (wall 4.0 s)
+# start R|together|980 pid 38602
+[09:45:48] E|together|1e+08: ok, 51 regions, depth 4, integral 6.2 s (wall 8.3 s)
+# start Ep|together|980 pid 38629
+[09:46:05] R|together|980: ok, 368 regions, depth 12, integral 16.5 s (wall 20.3 s)
+# start Ep+f|together|980 pid 38738
+[09:46:07] Ep|together|980: ok, 10 regions, depth 1, integral 14.4 s (wall 18.4 s)
+# start Ep+Tnum|together|980 pid 38754
+[09:46:23] Ep+f|together|980: ok, 10 regions, depth 1, integral 14.9 s (wall 18.3 s)
+# start Ep+Tphase|together|980 pid 38871
+[09:46:28] Ep+Tnum|together|980: ok, 45 regions, depth 6, integral 16.7 s (wall 20.4 s)
+# start Ep+Tamp|together|980 pid 38898
+[09:46:38] Ep+Tamp|together|980: ok, 78 regions, depth 7, integral 7.4 s (wall 10.0 s)
+# start Ep+G|together|980 pid 38963
+[09:46:48] Ep+Tphase|together|980: ok, 331 regions, depth 12, integral 20.0 s (wall 24.6 s)
+# start R-f|together|980 pid 39030
+[09:46:53] Ep+G|together|980: ok, 10 regions, depth 1, integral 11.6 s (wall 14.4 s)
+# start R-Tnum|together|980 pid 39064
+[09:47:09] R-f|together|980: ok, 368 regions, depth 12, integral 16.4 s (wall 20.3 s)
+# start R-Tphase|together|980 pid 39164
+[09:47:11] R-Tnum|together|980: ok, 330 regions, depth 12, integral 14.8 s (wall 18.4 s)
+# start R-Tamp|together|980 pid 39181
+[09:47:22] R-Tphase|together|980: ok, 110 regions, depth 7, integral 8.6 s (wall 12.3 s)
+# start R-G|together|980 pid 39249
+[09:47:36] R-Tamp|together|980: ok, 363 regions, depth 12, integral 20.9 s (wall 24.4 s)
+# start R|T-first|980 pid 39339
+[09:47:47] R-G|together|980: ok, 368 regions, depth 11, integral 19.1 s (wall 24.5 s)
+# start Ep|T-first|980 pid 39405
+[09:47:51] R|T-first|980: ok, 308 regions, depth 11, integral 11.0 s (wall 14.4 s)
+# start Ep+f|T-first|980 pid 39432
+[09:48:03] Ep|T-first|980: ok, 10 regions, depth 2, integral 12.7 s (wall 16.3 s)
+# start Ep+Tnum|T-first|980 pid 39518
+[09:48:08] Ep+f|T-first|980: ok, 10 regions, depth 2, integral 12.7 s (wall 16.4 s)
+# start Ep+Tphase|T-first|980 pid 39556
+[09:48:20] Ep+Tnum|T-first|980: ok, 21 regions, depth 4, integral 13.7 s (wall 16.4 s)
+# start Ep+Tamp|T-first|980 pid 39634
+[09:48:26] Ep+Tamp|T-first|980: ok, 39 regions, depth 6, integral 2.7 s (wall 6.0 s)
+# start Ep+G|T-first|980 pid 39674
+[09:48:29] Ep+Tphase|T-first|980: ok, 331 regions, depth 11, integral 17.0 s (wall 20.7 s)
+# start R-f|T-first|980 pid 39690
+[09:48:37] Ep+G|T-first|980: ok, 9 regions, depth 1, integral 7.9 s (wall 10.6 s)
+# start R-Tnum|T-first|980 pid 39744
+[09:48:44] R-f|T-first|980: ok, 308 regions, depth 11, integral 10.4 s (wall 14.3 s)
+# start R-Tphase|T-first|980 pid 39784
+[09:48:50] R-Tnum|T-first|980: ok, 300 regions, depth 11, integral 10.0 s (wall 12.3 s)
+[09:48:50] R-Tphase|T-first|980: ok, 48 regions, depth 6, integral 2.9 s (wall 6.3 s)
+# start R-Tamp|T-first|980 pid 39829
+# start R-G|T-first|980 pid 39830
+[09:49:16] R-G|T-first|980: ok, 312 regions, depth 11, integral 19.8 s (wall 24.1 s)
+# start R|q-smooth|980 pid 40055
+[09:49:19] R-Tamp|T-first|980: ok, 338 regions, depth 11, integral 24.1 s (wall 28.0 s)
+# start Ep|q-smooth|980 pid 40072
+[09:49:25] Ep|q-smooth|980: ok, 7 regions, depth 2, integral 0.6 s (wall 6.0 s)
+# start Ep+f|q-smooth|980 pid 40122
+[09:49:31] Ep+f|q-smooth|980: ok, 7 regions, depth 2, integral 0.6 s (wall 6.0 s)
+# start Ep+Tnum|q-smooth|980 pid 40149
+[09:49:42] R|q-smooth|980: ok, 506 regions, depth 14, integral 19.8 s (wall 25.3 s)
+# start Ep+Tphase|q-smooth|980 pid 40216
+[09:49:52] Ep+Tphase|q-smooth|980: ok, 181 regions, depth 11, integral 7.3 s (wall 10.0 s)
+# start Ep+Tamp|q-smooth|980 pid 40287
+[09:49:56] Ep+Tamp|q-smooth|980: ok, 33 regions, depth 7, integral 1.4 s (wall 4.0 s)
+# start Ep+G|q-smooth|980 pid 40316
+[09:50:01] Ep+Tnum|q-smooth|980: ok, 524 regions, depth 14, integral 23.2 s (wall 29.1 s)
+[09:50:01] Ep+G|q-smooth|980: ok, 7 regions, depth 2, integral 0.5 s (wall 4.3 s)
+# start R-f|q-smooth|980 pid 40346
+# start R-Tnum|q-smooth|980 pid 40347
+[09:50:09] R-Tnum|q-smooth|980: ok, 177 regions, depth 11, integral 5.2 s (wall 8.0 s)
+# start R-Tphase|q-smooth|980 pid 40422
+[09:50:20] R-f|q-smooth|980: ok, 506 regions, depth 14, integral 15.0 s (wall 18.4 s)
+# start R-Tamp|q-smooth|980 pid 40488
+[09:50:30] R-Tphase|q-smooth|980: ok, 492 regions, depth 13, integral 17.2 s (wall 20.4 s)
+# start R-G|q-smooth|980 pid 40603
+[09:50:43] R-Tamp|q-smooth|980: ok, 507 regions, depth 14, integral 17.9 s (wall 22.4 s)
+# start R|together|10000 pid 40696
+[09:50:55] R-G|q-smooth|980: ok, 521 regions, depth 13, integral 19.3 s (wall 24.4 s)
+# start Ep|together|10000 pid 40778
+[09:51:03] R|together|10000: ok, 379 regions, depth 12, integral 16.3 s (wall 20.4 s)
+# start Ep+f|together|10000 pid 40834
+[09:51:20] Ep|together|10000: ok, 18 regions, depth 2, integral 19.2 s (wall 24.4 s)
+# start Ep+Tnum|together|10000 pid 40933
+[09:51:26] Ep+f|together|10000: ok, 18 regions, depth 2, integral 19.3 s (wall 22.4 s)
+# start Ep+Tphase|together|10000 pid 40982
+[09:51:44] Ep+Tnum|together|10000: ok, 47 regions, depth 5, integral 21.7 s (wall 24.4 s)
+# start Ep+Tamp|together|10000 pid 41095
+[09:51:51] Ep+Tphase|together|10000: ok, 373 regions, depth 15, integral 21.3 s (wall 24.4 s)
+# start Ep+G|together|10000 pid 41138
+[09:51:55] Ep+Tamp|together|10000: ok, 77 regions, depth 7, integral 6.8 s (wall 10.3 s)
+# start R-f|together|10000 pid 41186
+[09:52:15] R-f|together|10000: ok, 379 regions, depth 12, integral 16.6 s (wall 20.1 s)
+# start R-Tnum|together|10000 pid 41309
+[09:52:26] Ep+G|together|10000: ok, 18 regions, depth 2, integral 32.2 s (wall 34.8 s)
+# start R-Tphase|together|10000 pid 41377
+[09:52:34] R-Tnum|together|10000: ok, 352 regions, depth 12, integral 14.8 s (wall 18.4 s)
+# start R-Tamp|together|10000 pid 41434
+[09:52:38] R-Tphase|together|10000: ok, 106 regions, depth 7, integral 8.2 s (wall 12.4 s)
+# start R-G|together|10000 pid 41462
+[09:52:57] R-Tamp|together|10000: ok, 385 regions, depth 12, integral 20.1 s (wall 22.4 s)
+# start R|T-first|10000 pid 41576
+[09:53:01] R-G|together|10000: ok, 412 regions, depth 15, integral 19.5 s (wall 22.4 s)
+# start Ep|T-first|10000 pid 41603
+[09:53:12] R|T-first|10000: ok, 317 regions, depth 12, integral 11.3 s (wall 14.3 s)
+# start Ep+f|T-first|10000 pid 41673
+[09:53:18] Ep|T-first|10000: ok, 16 regions, depth 2, integral 14.1 s (wall 16.4 s)
+# start Ep+Tnum|T-first|10000 pid 41714
+[09:53:30] Ep+f|T-first|10000: ok, 16 regions, depth 2, integral 14.2 s (wall 18.3 s)
+# start Ep+Tphase|T-first|10000 pid 41797
+[09:53:36] Ep+Tnum|T-first|10000: ok, 29 regions, depth 5, integral 15.2 s (wall 18.4 s)
+# start Ep+Tamp|T-first|10000 pid 41841
+[09:53:45] Ep+Tamp|T-first|10000: ok, 70 regions, depth 7, integral 4.1 s (wall 8.0 s)
+# start Ep+G|T-first|10000 pid 41892
+[09:53:51] Ep+Tphase|T-first|10000: ok, 332 regions, depth 12, integral 17.2 s (wall 20.7 s)
+# start R-f|T-first|10000 pid 41935
+[09:53:55] Ep+G|T-first|10000: ok, 16 regions, depth 2, integral 6.4 s (wall 10.3 s)
+# start R-Tnum|T-first|10000 pid 41965
+[09:54:06] R-f|T-first|10000: ok, 317 regions, depth 12, integral 11.1 s (wall 14.3 s)
+# start R-Tphase|T-first|10000 pid 42035
+[09:54:10] R-Tnum|T-first|10000: ok, 306 regions, depth 12, integral 10.9 s (wall 14.4 s)
+# start R-Tamp|T-first|10000 pid 42078
+[09:54:14] R-Tphase|T-first|10000: ok, 81 regions, depth 7, integral 4.4 s (wall 8.3 s)
+# start R-G|T-first|10000 pid 42106
+[09:54:29] R-Tamp|T-first|10000: ok, 317 regions, depth 12, integral 14.8 s (wall 18.3 s)
+# start R|q-smooth|10000 pid 42198
+[09:54:34] R-G|T-first|10000: ok, 342 regions, depth 12, integral 15.1 s (wall 18.9 s)
+# start Ep|q-smooth|10000 pid 42226
+[09:54:42] Ep|q-smooth|10000: ok, 15 regions, depth 3, integral 4.4 s (wall 8.0 s)
+# start Ep+f|q-smooth|10000 pid 42282
+[09:54:50] Ep+f|q-smooth|10000: ok, 15 regions, depth 3, integral 4.4 s (wall 8.0 s)
+# start Ep+Tnum|q-smooth|10000 pid 42332
+[09:55:07] R|q-smooth|10000: ok, 1273 regions, depth 19, integral 34.0 s (wall 37.1 s)
+# start Ep+Tphase|q-smooth|10000 pid 42444
+[09:55:31] Ep+Tnum|q-smooth|10000: ok, 843 regions, depth 14, integral 37.0 s (wall 40.5 s)
+# start Ep+Tamp|q-smooth|10000 pid 42646
+[09:55:42] Ep+Tphase|q-smooth|10000: ok, 700 regions, depth 13, integral 30.2 s (wall 34.5 s)
+[09:55:42] Ep+Tamp|q-smooth|10000: ok, 56 regions, depth 8, integral 6.7 s (wall 10.4 s)
+# start Ep+G|q-smooth|10000 pid 42731
+# start R-f|q-smooth|10000 pid 42732
+[09:55:52] Ep+G|q-smooth|10000: ok, 15 regions, depth 3, integral 5.6 s (wall 10.0 s)
+# start R-Tnum|q-smooth|10000 pid 42838
+[09:56:13] R-Tnum|q-smooth|10000: ok, 603 regions, depth 14, integral 15.6 s (wall 20.0 s)
+# start R-Tphase|q-smooth|10000 pid 42979
+[09:56:19] R-f|q-smooth|10000: ok, 1273 regions, depth 19, integral 34.1 s (wall 37.0 s)
+# start R-Tamp|q-smooth|10000 pid 43030
+[09:56:48] R-Tphase|q-smooth|10000: ok, 871 regions, depth 14, integral 31.1 s (wall 34.4 s)
+# start R-G|q-smooth|10000 pid 43190
+[09:57:02] R-Tamp|q-smooth|10000: ok, 1264 regions, depth 19, integral 39.7 s (wall 42.5 s)
+# start R|together|100000 pid 43281
+[09:57:25] R|together|100000: ok, 412 regions, depth 13, integral 18.8 s (wall 22.1 s)
+# start Ep|together|100000 pid 43464
+[09:57:39] R-G|q-smooth|10000: ok, 1384 regions, depth 14, integral 48.4 s (wall 51.2 s)
+# start Ep+f|together|100000 pid 43554
+[09:58:12] Ep|together|100000: ok, 32 regions, depth 6, integral 43.3 s (wall 46.5 s)
+# start Ep+Tnum|together|100000 pid 43754
+[09:58:26] Ep+f|together|100000: ok, 32 regions, depth 6, integral 43.3 s (wall 46.4 s)
+# start Ep+Tphase|together|100000 pid 43842
+[09:58:54] Ep+Tphase|together|100000: ok, 384 regions, depth 13, integral 23.4 s (wall 28.1 s)
+# start Ep+Tamp|together|100000 pid 44055
+[09:59:03] Ep+Tnum|together|100000: ok, 66 regions, depth 6, integral 47.7 s (wall 50.8 s)
+# start Ep+G|together|100000 pid 44109
+[09:59:07] Ep+Tamp|together|100000: ok, 91 regions, depth 9, integral 7.7 s (wall 12.4 s)
+# start R-f|together|100000 pid 44140
+[09:59:30] R-f|together|100000: ok, 412 regions, depth 13, integral 17.9 s (wall 22.1 s)
+# start R-Tnum|together|100000 pid 44279
+[09:59:40] Ep+G|together|100000: ok, 28 regions, depth 5, integral 34.1 s (wall 36.9 s)
+# start R-Tphase|together|100000 pid 44355
+[09:59:52] R-Tnum|together|100000: ok, 384 regions, depth 13, integral 19.3 s (wall 22.4 s)
+# start R-Tamp|together|100000 pid 44438
+[09:59:55] R-Tphase|together|100000: ok, 126 regions, depth 9, integral 10.3 s (wall 14.4 s)
+# start R-G|together|100000 pid 44455
+[10:00:19] R-Tamp|together|100000: ok, 404 regions, depth 13, integral 22.3 s (wall 26.4 s)
+[10:00:19] R-G|together|100000: ok, 420 regions, depth 13, integral 21.2 s (wall 24.4 s)
+# start R|T-first|100000 pid 44613
+# start Ep|T-first|100000 pid 44614
+[10:00:34] R|T-first|100000: ok, 271 regions, depth 13, integral 10.3 s (wall 14.0 s)
+# start Ep+f|T-first|100000 pid 44707
+[10:01:02] Ep|T-first|100000: ok, 26 regions, depth 3, integral 39.1 s (wall 42.4 s)
+# start Ep+Tnum|T-first|100000 pid 44892
+[10:01:17] Ep+f|T-first|100000: ok, 26 regions, depth 3, integral 38.9 s (wall 42.4 s)
+# start Ep+Tphase|T-first|100000 pid 44999
+[10:01:35] Ep+Tphase|T-first|100000: ok, 263 regions, depth 13, integral 13.6 s (wall 18.0 s)
+# start Ep+Tamp|T-first|100000 pid 45171
+[10:01:43] Ep+Tnum|T-first|100000: ok, 38 regions, depth 5, integral 36.6 s (wall 40.8 s)
+[10:01:44] Ep+Tamp|T-first|100000: ok, 79 regions, depth 8, integral 4.3 s (wall 8.4 s)
+# start Ep+G|T-first|100000 pid 45242
+# start R-f|T-first|100000 pid 45243
+[10:01:58] R-f|T-first|100000: ok, 271 regions, depth 13, integral 9.8 s (wall 14.0 s)
+# start R-Tnum|T-first|100000 pid 45330
+[10:02:10] R-Tnum|T-first|100000: ok, 261 regions, depth 13, integral 9.1 s (wall 12.0 s)
+# start R-Tphase|T-first|100000 pid 45406
+[10:02:19] R-Tphase|T-first|100000: ok, 90 regions, depth 8, integral 4.7 s (wall 8.0 s)
+# start R-Tamp|T-first|100000 pid 45461
+[10:02:29] Ep+G|T-first|100000: ok, 28 regions, depth 5, integral 42.8 s (wall 45.1 s)
+# start R-G|T-first|100000 pid 45532
+[10:02:35] R-Tamp|T-first|100000: ok, 276 regions, depth 13, integral 12.3 s (wall 16.4 s)
+# start R|q-smooth|100000 pid 45578
+[10:02:46] R-G|T-first|100000: ok, 271 regions, depth 13, integral 12.8 s (wall 16.3 s)
+# start Ep|q-smooth|100000 pid 45681
+[10:02:54] Ep|q-smooth|100000: ok, 25 regions, depth 3, integral 3.4 s (wall 8.0 s)
+# start Ep+f|q-smooth|100000 pid 45737
+[10:03:03] Ep+f|q-smooth|100000: ok, 25 regions, depth 3, integral 3.5 s (wall 8.0 s)
+# start Ep+Tnum|q-smooth|100000 pid 45795
+[10:03:17] R|q-smooth|100000: ok, 1224 regions, depth 13, integral 38.5 s (wall 41.2 s)
+# start Ep+Tphase|q-smooth|100000 pid 45887
+[10:03:41] Ep+Tnum|q-smooth|100000: ok, 882 regions, depth 13, integral 35.6 s (wall 38.4 s)
+# start Ep+Tamp|q-smooth|100000 pid 46032
+[10:03:44] Ep+Tphase|q-smooth|100000: ok, 542 regions, depth 14, integral 22.5 s (wall 26.4 s)
+# start Ep+G|q-smooth|100000 pid 46060
+[10:03:48] Ep+Tamp|q-smooth|100000: ok, 75 regions, depth 8, integral 2.7 s (wall 6.3 s)
+# start R-f|q-smooth|100000 pid 46092
+[10:03:50] Ep+G|q-smooth|100000: ok, 26 regions, depth 4, integral 2.8 s (wall 6.3 s)
+# start R-Tnum|q-smooth|100000 pid 46108
+[10:04:07] R-Tnum|q-smooth|100000: ok, 496 regions, depth 12, integral 13.7 s (wall 16.0 s)
+# start R-Tphase|q-smooth|100000 pid 46216
+[10:04:25] R-f|q-smooth|100000: ok, 1224 regions, depth 13, integral 32.8 s (wall 36.7 s)
+# start R-Tamp|q-smooth|100000 pid 46331
+[10:04:37] R-Tphase|q-smooth|100000: ok, 882 regions, depth 13, integral 26.4 s (wall 30.4 s)
+# start R-G|q-smooth|100000 pid 46409
+[10:05:08] R-Tamp|q-smooth|100000: ok, 1167 regions, depth 13, integral 39.4 s (wall 42.5 s)
+# start R|together|1e+06 pid 46592
+[10:05:24] R-G|q-smooth|100000: ok, 1270 regions, depth 14, integral 44.1 s (wall 46.6 s)
+# start Ep|together|1e+06 pid 46701
+[10:05:31] R|together|1e+06: ok, 432 regions, depth 13, integral 18.4 s (wall 22.4 s)
+# start Ep+f|together|1e+06 pid 46743
+[10:05:45] Ep|together|1e+06: ok, 34 regions, depth 4, integral 17.7 s (wall 20.4 s)
+# start Ep+Tnum|together|1e+06 pid 46832
+[10:05:51] Ep+f|together|1e+06: ok, 34 regions, depth 4, integral 17.8 s (wall 20.4 s)
+# start Ep+Tphase|together|1e+06 pid 46874
+[10:06:10] Ep+Tnum|together|1e+06: ok, 64 regions, depth 6, integral 20.2 s (wall 24.4 s)
+# start Ep+Tamp|together|1e+06 pid 46989
+[10:06:18] Ep+Tphase|together|1e+06: ok, 402 regions, depth 13, integral 22.4 s (wall 26.4 s)
+# start Ep+G|together|1e+06 pid 47040
+[10:06:20] Ep+Tamp|together|1e+06: ok, 103 regions, depth 9, integral 7.7 s (wall 10.3 s)
+# start R-f|together|1e+06 pid 47068
+[10:06:43] R-f|together|1e+06: ok, 432 regions, depth 13, integral 19.1 s (wall 22.1 s)
+# start R-Tnum|together|1e+06 pid 47279
+[10:06:55] Ep+G|together|1e+06: ok, 34 regions, depth 4, integral 33.3 s (wall 36.8 s)
+# start R-Tphase|together|1e+06 pid 47386
+[10:07:04] R-Tnum|together|1e+06: ok, 404 regions, depth 13, integral 17.4 s (wall 20.5 s)
+# start R-Tamp|together|1e+06 pid 47471
+[10:07:08] R-Tphase|together|1e+06: ok, 131 regions, depth 9, integral 9.7 s (wall 12.3 s)
+# start R-G|together|1e+06 pid 47503
+[10:07:30] R-Tamp|together|1e+06: ok, 434 regions, depth 12, integral 23.0 s (wall 26.4 s)
+# start R|T-first|1e+06 pid 47646
+[10:07:33] R-G|together|1e+06: ok, 437 regions, depth 13, integral 21.5 s (wall 24.4 s)
+# start Ep|T-first|1e+06 pid 47663
+[10:07:45] R|T-first|1e+06: ok, 308 regions, depth 13, integral 11.3 s (wall 14.3 s)
+# start Ep+f|T-first|1e+06 pid 47740
+[10:07:53] Ep|T-first|1e+06: ok, 35 regions, depth 7, integral 17.0 s (wall 20.4 s)
+# start Ep+Tnum|T-first|1e+06 pid 47805
+[10:08:06] Ep+f|T-first|1e+06: ok, 35 regions, depth 7, integral 17.2 s (wall 20.4 s)
+# start Ep+Tphase|T-first|1e+06 pid 47882
+[10:08:14] Ep+Tnum|T-first|1e+06: ok, 48 regions, depth 7, integral 18.1 s (wall 20.4 s)
+# start Ep+Tamp|T-first|1e+06 pid 47935
+[10:08:22] Ep+Tamp|T-first|1e+06: ok, 95 regions, depth 14, integral 5.0 s (wall 8.0 s)
+# start Ep+G|T-first|1e+06 pid 48008
+[10:08:27] Ep+Tphase|T-first|1e+06: ok, 317 regions, depth 13, integral 16.8 s (wall 20.7 s)
+# start R-f|T-first|1e+06 pid 48051
+[10:08:43] R-f|T-first|1e+06: ok, 308 regions, depth 13, integral 11.5 s (wall 16.1 s)
+# start R-Tnum|T-first|1e+06 pid 48157
+[10:08:55] Ep+G|T-first|1e+06: ok, 36 regions, depth 7, integral 28.5 s (wall 32.9 s)
+# start R-Tphase|T-first|1e+06 pid 48227
+[10:08:58] R-Tnum|T-first|1e+06: ok, 298 regions, depth 13, integral 10.7 s (wall 14.4 s)
+# start R-Tamp|T-first|1e+06 pid 48254
+[10:09:04] R-Tphase|T-first|1e+06: ok, 93 regions, depth 8, integral 4.7 s (wall 8.4 s)
+# start R-G|T-first|1e+06 pid 48293
+[10:09:19] R-Tamp|T-first|1e+06: ok, 328 regions, depth 13, integral 16.3 s (wall 20.4 s)
+# start R|q-smooth|1e+06 pid 48400
+[10:09:25] R-G|T-first|1e+06: ok, 307 regions, depth 13, integral 16.6 s (wall 20.5 s)
+# start Ep|q-smooth|1e+06 pid 48448
+[10:09:35] Ep|q-smooth|1e+06: ok, 26 regions, depth 4, integral 6.1 s (wall 10.0 s)
+# start Ep+f|q-smooth|1e+06 pid 48513
+[10:09:48] Ep+f|q-smooth|1e+06: ok, 26 regions, depth 4, integral 6.2 s (wall 12.0 s)
+# start Ep+Tnum|q-smooth|1e+06 pid 48591
+[10:10:00] R|q-smooth|1e+06: ok, 1177 regions, depth 16, integral 36.0 s (wall 41.2 s)
+# start Ep+Tphase|q-smooth|1e+06 pid 48670
+[10:10:29] Ep+Tnum|q-smooth|1e+06: ok, 829 regions, depth 13, integral 36.4 s (wall 40.5 s)
+[10:10:29] Ep+Tphase|q-smooth|1e+06: ok, 563 regions, depth 15, integral 23.4 s (wall 28.4 s)
+# start Ep+Tamp|q-smooth|1e+06 pid 48831
+# start Ep+G|q-smooth|1e+06 pid 48832
+[10:10:35] Ep+Tamp|q-smooth|1e+06: ok, 57 regions, depth 10, integral 2.6 s (wall 6.0 s)
+# start R-f|q-smooth|1e+06 pid 48875
+[10:10:42] Ep+G|q-smooth|1e+06: ok, 26 regions, depth 3, integral 9.5 s (wall 12.4 s)
+# start R-Tnum|q-smooth|1e+06 pid 48931
+[10:11:02] R-Tnum|q-smooth|1e+06: ok, 552 regions, depth 16, integral 16.1 s (wall 20.0 s)
+# start R-Tphase|q-smooth|1e+06 pid 49048
+[10:11:12] R-f|q-smooth|1e+06: ok, 1177 regions, depth 16, integral 33.2 s (wall 36.7 s)
+# start R-Tamp|q-smooth|1e+06 pid 49114
+[10:11:31] R-Tphase|q-smooth|1e+06: ok, 828 regions, depth 13, integral 25.4 s (wall 28.5 s)
+# start R-G|q-smooth|1e+06 pid 49243
+[10:11:53] R-Tamp|q-smooth|1e+06: ok, 1162 regions, depth 16, integral 36.4 s (wall 40.4 s)
+# start R|together|1e+07 pid 49387
+[10:12:18] R-G|q-smooth|1e+06: ok, 1194 regions, depth 15, integral 42.7 s (wall 46.6 s)
+[10:12:18] R|together|1e+07: ok, 413 regions, depth 13, integral 19.5 s (wall 24.5 s)
+# start Ep|together|1e+07 pid 49570
+# start Ep+f|together|1e+07 pid 49571
+[10:12:51] Ep|together|1e+07: ok, 54 regions, depth 5, integral 26.7 s (wall 32.1 s)
+[10:12:51] Ep+f|together|1e+07: ok, 54 regions, depth 5, integral 26.8 s (wall 32.4 s)
+# start Ep+Tnum|together|1e+07 pid 49820
+# start Ep+Tphase|together|1e+07 pid 49821
+[10:13:17] Ep+Tphase|together|1e+07: ok, 387 regions, depth 13, integral 21.4 s (wall 26.1 s)
+# start Ep+Tamp|together|1e+07 pid 49984
+[10:13:22] Ep+Tnum|together|1e+07: ok, 86 regions, depth 5, integral 27.0 s (wall 30.4 s)
+# start Ep+G|together|1e+07 pid 50011
+[10:13:30] Ep+Tamp|together|1e+07: ok, 130 regions, depth 11, integral 8.3 s (wall 12.3 s)
+# start R-f|together|1e+07 pid 50067
+[10:13:52] R-f|together|1e+07: ok, 413 regions, depth 13, integral 17.8 s (wall 22.0 s)
+# start R-Tnum|together|1e+07 pid 50210
+[10:14:00] Ep+G|together|1e+07: ok, 55 regions, depth 4, integral 33.2 s (wall 36.8 s)
+# start R-Tphase|together|1e+07 pid 50254
+[10:14:14] R-Tnum|together|1e+07: ok, 383 regions, depth 13, integral 17.5 s (wall 21.5 s)
+[10:14:14] R-Tphase|together|1e+07: ok, 161 regions, depth 11, integral 9.4 s (wall 14.4 s)
+# start R-Tamp|together|1e+07 pid 50345
+# start R-G|together|1e+07 pid 50346
+[10:14:39] R-Tamp|together|1e+07: ok, 409 regions, depth 13, integral 20.3 s (wall 24.1 s)
+[10:14:39] R-G|together|1e+07: ok, 415 regions, depth 13, integral 19.1 s (wall 24.4 s)
+# start R|T-first|1e+07 pid 50498
+# start Ep|T-first|1e+07 pid 50499
+[10:14:56] R|T-first|1e+07: ok, 344 regions, depth 13, integral 12.0 s (wall 16.0 s)
+# start Ep+f|T-first|1e+07 pid 50612
+[10:15:28] Ep|T-first|1e+07: ok, 51 regions, depth 5, integral 43.4 s (wall 48.6 s)
+# start Ep+Tnum|T-first|1e+07 pid 50813
+[10:15:42] Ep+f|T-first|1e+07: ok, 51 regions, depth 5, integral 42.9 s (wall 46.4 s)
+# start Ep+Tphase|T-first|1e+07 pid 50902
+[10:16:03] Ep+Tphase|T-first|1e+07: ok, 332 regions, depth 13, integral 16.6 s (wall 20.0 s)
+# start Ep+Tamp|T-first|1e+07 pid 51028
+[10:16:15] Ep+Tnum|T-first|1e+07: ok, 63 regions, depth 5, integral 42.0 s (wall 46.8 s)
+[10:16:16] Ep+Tamp|T-first|1e+07: ok, 85 regions, depth 7, integral 7.6 s (wall 12.4 s)
+# start Ep+G|T-first|1e+07 pid 51109
+# start R-f|T-first|1e+07 pid 51110
+[10:16:32] R-f|T-first|1e+07: ok, 344 regions, depth 13, integral 12.2 s (wall 16.0 s)
+# start R-Tnum|T-first|1e+07 pid 51231
+[10:16:48] R-Tnum|T-first|1e+07: ok, 335 regions, depth 13, integral 12.0 s (wall 16.0 s)
+# start R-Tphase|T-first|1e+07 pid 51333
+[10:17:01] R-Tphase|T-first|1e+07: ok, 94 regions, depth 7, integral 8.4 s (wall 12.0 s)
+# start R-Tamp|T-first|1e+07 pid 51413
+[10:17:21] Ep+G|T-first|1e+07: ok, 50 regions, depth 5, integral 60.6 s (wall 65.1 s)
+[10:17:21] R-Tamp|T-first|1e+07: ok, 344 regions, depth 13, integral 15.6 s (wall 20.4 s)
+# start R-G|T-first|1e+07 pid 51537
+# start R|q-smooth|1e+07 pid 51538
+[10:17:40] R-G|T-first|1e+07: ok, 343 regions, depth 13, integral 14.4 s (wall 18.1 s)
+# start Ep|q-smooth|1e+07 pid 51657
+[10:17:48] Ep|q-smooth|1e+07: ok, 42 regions, depth 4, integral 3.9 s (wall 8.0 s)
+# start Ep+f|q-smooth|1e+07 pid 51729
+[10:17:56] Ep+f|q-smooth|1e+07: ok, 42 regions, depth 4, integral 4.1 s (wall 8.0 s)
+# start Ep+Tnum|q-smooth|1e+07 pid 51839
+[10:18:13] R|q-smooth|1e+07: ok, 1468 regions, depth 17, integral 47.0 s (wall 51.2 s)
+# start Ep+Tphase|q-smooth|1e+07 pid 52028
+[10:18:41] Ep+Tnum|q-smooth|1e+07: ok, 898 regions, depth 14, integral 36.5 s (wall 44.5 s)
+# start Ep+Tamp|q-smooth|1e+07 pid 52208
+[10:18:48] Ep+Tamp|q-smooth|1e+07: ok, 89 regions, depth 9, integral 3.1 s (wall 6.0 s)
+# start Ep+G|q-smooth|1e+07 pid 52263
+[10:18:52] Ep+Tphase|q-smooth|1e+07: ok, 808 regions, depth 17, integral 35.2 s (wall 38.8 s)
+# start R-f|q-smooth|1e+07 pid 52291
+[10:18:56] Ep+G|q-smooth|1e+07: ok, 43 regions, depth 3, integral 4.7 s (wall 8.3 s)
+# start R-Tnum|q-smooth|1e+07 pid 52318
+[10:19:25] R-Tnum|q-smooth|1e+07: ok, 785 regions, depth 17, integral 24.6 s (wall 28.1 s)
+# start R-Tphase|q-smooth|1e+07 pid 52481
+[10:19:39] R-f|q-smooth|1e+07: ok, 1468 regions, depth 17, integral 44.5 s (wall 46.8 s)
+# start R-Tamp|q-smooth|1e+07 pid 52573
+[10:19:57] R-Tphase|q-smooth|1e+07: ok, 929 regions, depth 14, integral 28.5 s (wall 32.4 s)
+# start R-G|q-smooth|1e+07 pid 52685
+[10:20:40] R-Tamp|q-smooth|1e+07: ok, 1473 regions, depth 17, integral 56.1 s (wall 60.5 s)
+# start R|together|1e+08 pid 52987
+[10:21:00] R-G|q-smooth|1e+07: ok, 1467 regions, depth 17, integral 57.4 s (wall 62.5 s)
+# start Ep|together|1e+08 pid 53199
+[10:21:07] R|together|1e+08: ok, 404 regions, depth 13, integral 20.8 s (wall 26.6 s)
+# start Ep+f|together|1e+08 pid 53274
+[10:21:30] Ep|together|1e+08: ok, 53 regions, depth 4, integral 22.6 s (wall 28.5 s)
+# start Ep+Tnum|together|1e+08 pid 53501
+[10:21:40] Ep+f|together|1e+08: ok, 53 regions, depth 4, integral 28.3 s (wall 33.0 s)
+# start Ep+Tphase|together|1e+08 pid 53585
+[10:22:05] Ep+Tnum|together|1e+08: ok, 81 regions, depth 5, integral 24.6 s (wall 34.6 s)
+[10:22:05] Ep+Tphase|together|1e+08: ok, 370 regions, depth 13, integral 21.3 s (wall 24.6 s)
+# start Ep+Tamp|together|1e+08 pid 53776
+# start Ep+G|together|1e+08 pid 53777
+[10:22:22] Ep+Tamp|together|1e+08: ok, 123 regions, depth 9, integral 8.9 s (wall 16.0 s)
+# start R-f|together|1e+08 pid 53900
+[10:22:40] Ep+G|together|1e+08: ok, 54 regions, depth 4, integral 27.9 s (wall 34.4 s)
+# start R-Tnum|together|1e+08 pid 54028
+[10:22:44] R-f|together|1e+08: ok, 404 regions, depth 13, integral 17.6 s (wall 22.4 s)
+# start R-Tphase|together|1e+08 pid 54063
+[10:22:59] R-Tphase|together|1e+08: ok, 152 regions, depth 9, integral 10.0 s (wall 14.0 s)
+# start R-Tamp|together|1e+08 pid 54178
+[10:23:01] R-Tnum|together|1e+08: ok, 378 regions, depth 13, integral 16.2 s (wall 20.8 s)
+# start R-G|together|1e+08 pid 54194
+[10:23:24] R-Tamp|together|1e+08: ok, 402 regions, depth 13, integral 21.0 s (wall 24.4 s)
+[10:23:24] R-G|together|1e+08: ok, 393 regions, depth 13, integral 19.0 s (wall 22.4 s)
+
+== run ends: 208 of 208 cells recorded; {'ok': 208}; problems []

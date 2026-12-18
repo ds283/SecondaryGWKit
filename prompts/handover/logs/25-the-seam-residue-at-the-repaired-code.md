@@ -7,7 +7,8 @@ re-taken).
 dispatch SHA `fa91dc6a8`:
 - Part A: "Give the realistic fixture production's WKB producers" (this log's Part A half; the SHA
   is the commit's own and is given in the report, not embedded here);
-- Part B: not started.
+- Part B: "Record the seam's residue at the repaired code" (the records commit, §5; its SHA is
+  given in the report).
 
 **Model:** Claude Opus 5.5, in a fresh-context subagent on the laptop.
 **Date:** 2026-12-18
@@ -15,6 +16,11 @@ dispatch SHA `fa91dc6a8`:
 once, uncommitted, at §5's "an existing test fails after Part A": three existing tests reached
 into the old row objects. The user ruled on 2026-12-18 to apply the proposed changes (deviation
 10).
+**Result (Part B):** COMPLETE WITH DEVIATIONS (all classified below; none is drift). It stopped
+once at §5's "completeness fails", and the construction check failed Part A's (a) bar at ten rungs.
+The user ruled on both on 2026-12-18 (deviations 13 and 14). Acceptance items 4–9 hold. Every
+§2.3 expectation holds: no exception to $A_i = B_i$, no *above* and no *undecided*, and no
+dishonest or between call.
 
 ## The decision questions (Part A)
 
@@ -458,3 +464,225 @@ before deviation 10 (01:00 GMT, `var/handover-25/partA/roots/`), had the same co
   ladder's cells: at $x_{\rm resp}$ up to $10^8$ `ProducerGk`'s grid runs down to
   $x_G = 10\,x_{\rm resp}$, so its cost there should be measured on a cell before the launch.
 - The control "B2's `R` at the dispatch SHA" must run at `fa91dc6a8` (above).
+
+---
+
+# Part B
+
+## The decision questions (Part B)
+
+The numbers are SEAM-RESIDUE.md §8's, from the residue run `handover-25-residue-20261218T094448`
+and the references run `handover-25-refs-20261218T102718`.
+
+3. **`f` and `Tnum` carry all of $D$ at every rung.**
+   - `together`: `f` is 0.907–0.988 of $D$ and `Tnum` 0.012–0.093;
+   - `T-first`: `f` is 1.106–1.126 of $D$ and `Tnum` $-0.126$ to $-0.106$;
+   - `q-smooth`: `Tnum` is 0.9985–1.0001 of $D$ and `f` $\le0.0015$.
+
+   **`f` bounds $D$ on `together` and `T-first`, and `Tnum` on `q-smooth`.** `Tphase`, `Tamp` and
+   `G` are each at most $2.1\times10^{-4}$ of $D$. Every rung is additive, with interactions
+   $\le4.2\times10^{-11}$ in $N$.
+4. **Yes.** `Tphase` and `Tamp` are *below* `terms.md`'s level in all 64 verdicts:
+   - `Tphase` at most $2.9\times10^{-10}$ of the scale, 0.0020 of $L_{\rm phase}$ (`q-smooth`
+     $10^4$);
+   - `Tamp` at most $4.3\times10^{-11}$, 0.0026 of $L_{\rm amp}$ (`together` $10^7$).
+5. **Yes.** 8 of 8 referenced `G±q±r` calls are honest. The worst is 0.101 of its declared error
+   (`G+q-r` at 980); at $10^8$ the worst is 0.024.
+6. **`Tphase` is flat** ($\le2.9\times10^{-10}$ of the scale, its sign not constant on any shape).
+   **`G` is not:** $A_G$ grows as $x_{\rm resp}^{0.91\text{–}1.07}$, to $-2.74\times10^{-9}$ in
+   $N$ at `together` $10^8$. It tracks Part A's (a), which grows as
+   $(1.8$–$4.5)\times10^{-16}x_{\rm resp}$ to $3.75\times10^{-8}$ of the envelope at $10^8$. Opened as
+   `[25-the-g-term-and-the-stored-rows-grow-with-x-resp]`.
+
+## What shipped (Part B)
+
+No production code and no test changed: no `.py` outside `docs/handover/residue-25/scripts/`. The
+records commit holds the following.
+- **[`docs/handover/SEAM-RESIDUE.md`](../../../docs/handover/SEAM-RESIDUE.md) §8**, dated and
+  additive; §0–§7 untouched.
+- **`docs/handover/residue-25/scripts/`**, byte-identical to what ran in
+  `var/handover-25/` (checked by `diff -r` and `cmp`):
+  - `r25_cells.py`, the successor of B2's `b2_cells.py`: the five terms, `HybridT` with
+    `segment_for`, and the 13 objects. SHA-256 `b280e560…`;
+  - `r25_checks.py`, the §2.4 checks (`8070c027…`), and `run_checks.sh`;
+  - `r25_driver.py` (`af2b2ce4…`) and `r25_launch.py` (`39a1d571…`), the registered run;
+  - `r25_tables.py` (`bfc16b8a…`), the successor of `b2_tables.py`. It keeps Tables 1–6 and adds
+    Table 7 ($A$ against $B$), Table 8 (the level) and Table 9 (the Liouville–Green term against
+    `f` and `Tnum`);
+  - `partA_carry.py` (`edc91222…`), Part A's (a) and (b) in the form `terms.md`'s level uses;
+  - `b2r_control.py` (`220b179d…`) and `b2r_score.py` (`f176ede2…`), B2's `R` at the dispatch
+    SHA, and its score;
+  - `build_r25.py` (`0a439c74…`), `refs_driver.py` (`b76a92fe…`), `refs_launch.py`
+    (`a09eb960…`) and `refs_score.py` (`0180fff7…`), the references and their score;
+    `refs_score.py` is the successor of `score_1e8.py`;
+  - `time_build.py` (`ad69dc6b…`), the cost of building a $10^8$-class cell, measured at
+    $3\times10^7$;
+  - `offladder/`, the scripts' tests at `together` 300. `probe_build.py`, from
+    `var/handover-25/refs/`, captured the four calls' spans and edges before the references;
+  - `diagnosis/knots_980.py`, the completeness failure's diagnosis;
+  - `controls/run_b2r.sh`.
+- **`docs/handover/residue-25/out/`:**
+  - `tables.md` and `refs.md`;
+  - `state/`: `terms.md`, every check's first and final outputs, the estimate and the projection,
+    the hashes at `terms.md`, at the launch and at the references' launch;
+  - `controls/`, `offladder/` and `diagnosis/`;
+  - `run-residue/`: both runs' `manifest.json`, `status.json`, `stdout.log` and `stderr.log`
+    copied from the main checkout's `var/runs/`. Also the residue run's `summary.json` and
+    `checkpoint.jsonl` (1.9 MB);
+  - `run-refs/`: the references run's checkpoint without its per-segment fit lists (deviation 21).
+- **The boards and the index:** this log, the `handover` board, the `GkTk-remedial` and
+  `source-remediation` boards, and `docs/OPEN_ISSUES.md`.
+- **`docs/UNFORMATTED_RECORDS.md`** gains `docs/handover/residue-25/scripts/`. Five of its files are
+  not `black`-clean: `time_build.py`, `offladder/completeness_300.py`,
+  `offladder/segment_for_300.py`, `offladder/probe_build.py` and `diagnosis/knots_980.py`.
+
+## Deviations from the prompt (Part B)
+
+### 11. `terms.md` written before the checks that integrate at ladder rungs, not "last" — IMPLEMENTATION CHOICE
+
+§2.4 item 6 says `state/terms.md` is written last, after the checks. The dispatch and §2.4 also say
+no cell of the ladder runs before `terms.md` exists. Completeness, determinism, transparency, the
+E controls and the geometry control all run ladder cells' objects at ladder rungs. So `terms.md`
+was written first (mtime 02:20:01 UTC), after the scripts, their off-ladder tests and B2's `R`
+controls. The checks ran after it, from 02:20:06 to 02:25:28 UTC (`out/state/checks.log`), and
+the two re-runs of deviations 13 and 14 from 09:42 to 09:44 UTC. Nothing in `terms.md` depends on a check's result, and it was not edited afterwards.
+`terms.md`'s own opening paragraph records the order.
+
+### 12. `HybridT.segment_for` added — STRUCTURALLY REQUIRED
+
+Since prompt 22, `QuadSourceIntegral._segment_of` reads an oscillatory $T$ through
+`segment_for`. B2's `HybridT` forwarded unknown attributes to the real object, so through it every
+$T$ delegation would have been bypassed on the oscillatory sub-intervals. Off the ladder at
+`together` 300 with it removed, R − all five misses `exact_with_the_geometry_of(R)` in the 10th
+figure of `WKB_Levin` (`out/offladder/segment_for_300.out`); with it, they agree bit for bit. It is
+structural and in no term. §2.2 foresaw "a piece or segment accessor".
+
+### 13. Completeness (ii): the comparator carries R's friction table, on the user's ruling — STRUCTURALLY REQUIRED
+
+The first completeness check failed (ii) at `together` 980 by $1.5\times10^{-26}$ in `total`, 0.006
+of the declared error (`out/state/check_completeness_first.*`). That is §5's stop "completeness
+fails", so Part B stopped and asked. The diagnosis (`scripts/diagnosis/knots_980.py`,
+`out/diagnosis/knots_980.out`):
+- `_phase_group_knots` reads each $T$'s friction table `_friction_F` as Levin knots, 648 per call;
+- `HybridT.__getattr__` exposes R's table, while `exact_with_the_geometry_of(R)` has none;
+- so the two subdivide differently, and the difference is the knots, not a value.
+
+Options were put to the user. **The user's decision, 2026-12-18, verbatim:** "Option (b) for ruling
+1, and yes to ruling 2". Under option (b), the friction table is geometry kept from R, like the
+regions and segments, so (ii)'s comparator is given R's `_friction_F`. Only `r25_checks.py`
+changed. The mapping in `r25_cells.py` and `terms.md` stayed as written. The re-run holds bit for
+bit in all four fields of (i) and (ii) (`out/state/check_completeness.txt`).
+
+### 14. Construction scored on construction only; Part A's (a) recorded per rung, on the user's ruling — STRUCTURALLY REQUIRED
+
+The construction check as first written also asserted Part A's (a) bar, $7.6\times10^{-12}$ of the
+envelope, on every rung's rows. It failed that bar at the ten rungs from $10^5$ upward, with
+nothing wrong in the construction (`out/state/check_construction_first.*`). (a) grows as
+$(1.8$–$4.5)\times10^{-16}x_{\rm resp}$ (SEAM-RESIDUE §8.5). Ruling 2 of the same decision: construction
+is scored on construction alone (208 objects built, the right classes, R's geometry kept), and (a)
+is recorded per rung as a measurement. The first output is kept, and `terms.md` is left as it is,
+including the level fixed from (a) on the test rows. The growth is the new issue
+`[25-the-g-term-and-the-stored-rows-grow-with-x-resp]`.
+
+### 15. The scale is `TestAnalyticOracle`'s, and the carry's basis is Part A's test rows — IMPLEMENTATION CHOICE
+
+§2.3 asks for a level "fixed from Part A". `terms.md` takes the scale in which prompt 14's stop
+number is expressed, converted to $N$. It carries Part A's (a) and (b) through a per-factor bound
+with a margin of 10. Its stated assumption is that the perturbation cancels as the integral does.
+(b) was measured on the eight test rows ($x\le1000$) only. The ladder's verdicts sit at
+$\le0.0026$ of the level, so the choice decides nothing here. The $B$-side error bars reach 0.77 of
+$L_{\rm amp}$, so a tighter level would have left $B$-side verdicts *undecided* (§8.4).
+
+### 16. Two off-ladder rungs — IMPLEMENTATION CHOICE
+
+The scripts were tested at `together` $x_{\rm resp}=300$ (all 13 objects, completeness, and
+`segment_for`), which is not a rung. A $10^8$-class cell's build cost was measured at $3\times10^7$
+(`out/offladder/time_build_together_3e7.json`), as Part A's handover asked. Neither value enters
+any table.
+
+### 17. The driver's `--offladder` mode — IMPLEMENTATION CHOICE
+
+`r25_driver.py` takes `--offladder X` so that the off-ladder test ran the same code path as the
+run, writing to `out/offladder/driver300/`. The registered run did not use it.
+
+### 18. B2's `R` control run from a `git archive` of the dispatch SHA — IMPLEMENTATION CHOICE
+
+B2's harness imports `Case`, which Part A changed. So the control ran from
+`git archive fa91dc6a8`, extracted at `var/handover-25/dispatch-tree/` and not committed. The
+wrapper `b2r_control.py` checks `b2_cells.py`'s SHA-256 (`0a8ae0eb…`) and runs it by `runpy`. It
+records the file each relevant module was imported from (`out/controls/*.imports.json`): none came
+from outside the tree. A worktree would have needed a branch or a detached checkout in the main
+repository; the archive touches neither.
+
+### 19. The references' edges taken from the call's own knots — IMPLEMENTATION CHOICE
+
+`build_r25.py` captures each `G±q±r` call as R makes it. Its Filon edges are the call's own
+production knots, which the probe found identical to B2-AT-HEAD's `tolerant_edges` construction:
+973 edges at 980 and 3,978 at $10^8$.
+
+### 20. All four calls referenced at 980 — IMPLEMENTATION CHOICE
+
+B2-AT-HEAD referenced two calls at 980. §2.6 names "the four `G±q±r` calls", so all four were
+taken at both rungs: eight calls, four readings each, 32 readings. The 980 readings cost 767 s.
+
+### 21. The references' checkpoint committed without its segments — IMPLEMENTATION CHOICE
+
+The full checkpoint is 28 MB, almost all of it each reading's per-segment fit list. As
+B2-AT-HEAD did, the committed copy replaces each reading's `segments` with `segments_dropped`
+(their count). Every value, error, scatter and timing is kept, and `refs.md` regenerates from it
+byte for byte. The full file stays in the main checkout's `var/runs/`.
+
+### 22. The residue run's checkpoint committed — IMPLEMENTATION CHOICE
+
+B2 committed tables, not its checkpoint. Here the 1.9 MB `checkpoint.jsonl` is committed so that
+`tables.md` and every §8 figure regenerate from the record: `r25_tables.py` on it reproduces
+`tables.md` byte for byte.
+
+### 23. A successor tables script, not B2's — STRUCTURALLY REQUIRED
+
+B2's `b2_tables.py` knows B2's terms (`Trep`, `TLG`) and is a record that §3 says not to edit. So
+`r25_tables.py` was written for the new terms, with Tables 7–9 for §2.7's new comparisons.
+`refs_score.py` likewise succeeds `score_1e8.py` and scores both rungs.
+
+### 24. Five record scripts not `black`-clean — IMPLEMENTATION CHOICE
+
+They are records of what ran, so they are not reformatted. The directory is added to
+`docs/UNFORMATTED_RECORDS.md`, as §5 directs.
+
+## Verification performed (Part B)
+
+- **The checks before the launch** (`out/state/check_*.txt`): construction (208 objects),
+  completeness bit for bit (after deviation 13), determinism (E, E′, R), transparency, the E
+  controls, the geometry control and the stationary scan (no sign change; nearest approach 0.0226).
+- **`terms.md` before the manifest:** its mtime is 02:20:01 UTC and the manifest's 09:44:49 UTC.
+  `hashes_at_terms.txt` and `hashes_at_launch.txt` show `r25_cells.py` unchanged between them.
+- **The runs.** In `runregistrykit list` at the main checkout, both are `done` with exit code 0.
+  The residue run is 208/208 `ok`, with no `not reached`; the references run is 32/32. Both stderr
+  logs are empty.
+- **Reproduction.** `r25_tables.py` on the committed checkpoint reproduces `out/tables.md`, and
+  `refs_score.py` on the committed refs checkpoint reproduces `out/refs.md`. Both were checked with
+  `cmp`.
+- **§8's figures** were re-derived from the checkpoint in-process:
+  - the tightest $B$-side verdict, 0.774 of $L_{\rm amp}$ at `together` $10^7$;
+  - the new R's $N$ at 980 and $10^8$ against B2's `R` at the dispatch SHA, $1.06\times10^{-12}$
+    and $1.47\times10^{-9}$.
+- **The scripts are byte-identical to what ran** (`diff -r`, `cmp`); `black --check` lists the five
+  of deviation 24.
+- **The eight roots were not re-run:** Part B changes no `.py` outside its record directory.
+
+## Observations not acted on (Part B)
+
+- **B2's `R` control is not like for like** (SEAM-RESIDUE §8.1). At the dispatch SHA, B2's harness
+  builds a consistent fixture, because since prompt 22 the fixture stores the exact `M`, `dlnM_dz`
+  and `omega`. B2-AT-HEAD's references were taken for 07c's integrand. So the control's
+  "dishonest" scores, $1.6\times10^4$–$9.3\times10^5$, are not a verdict on the driver.
+  - `terms.md`'s "The baseline" calls that $T$ "B2's, the inconsistent one". That was written
+    before the comparison showed otherwise, and is left as written.
+  - The question it was to answer has no fixture to be asked of at the dispatch SHA. No issue is
+    opened, since nothing is wrong in the code.
+- **`terms.md` says "eleven accessors, each in exactly one term" but lists ten:** nine in terms
+  and `segment_for` in none. §8.1 states the count. `terms.md` is left as written.
+- **The `handover` board's §3 count is unchanged by this prompt:** one entry closed and one
+  opened. Counted at the records commit, it holds nineteen before the change and after it.
+- **The $B$-side of the level test is resolved by R's error bar** at `together` $10^7$, up to 0.77 of
+  $L_{\rm amp}$ (§8.4). Recorded in §8.7; not an issue.

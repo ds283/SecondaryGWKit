@@ -1,0 +1,85 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/scripts/r25_driver.py",
+    "--run-dir",
+    "<run dir>"
+  ],
+  "campaign": "handover",
+  "checkpoint": "var/runs/handover-25-residue-20261218T094448/checkpoint.jsonl",
+  "created": "2026-12-18T09:44:48+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25",
+  "expected_units": 208,
+  "git_dirty": false,
+  "git_head": "4b4fdc51c00e64f580a929ec10c2d7eabf3d4622",
+  "heartbeat_means": "Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each cell's record, and every 60 s by a thread of the driver while its process lives. A cell's checkpoint record means it ended: ok, not reached (killed over its 1 h budget), raised or skipped.",
+  "host": {
+    "id": "8d2b247824882486",
+    "machine": "arm64",
+    "name": "mps026088.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "25",
+  "purpose": "handover prompt 25, Part B, on the laptop (Python 3.13.16) in the worktree SecondaryGWKit-handover-25 at 4b4fdc51c (Part A landed, on the dispatch SHA fa91dc6a8): B2's attribution of the seam's residue re-taken on Part A's fixture, whose realistic T rows are production's TkWKBIntegration rows and whose G is GkWKBIntegration's where production would build one. A2's ladder (together 980-1e8, T-first 980-1e7, q-smooth 980-1e7; b = 0) in 13 objects built through test_quadsource_integral.Case: E (exact flavour), R (Part A's construction, production's seam), E' (R's geometry, exact ingredients) and the add-one and remove-one hybrids of five terms (f the source spline, Tnum the numeric T, Tphase T's phase and omega, Tamp T's M and dlnM_dz, G the Green's function's phase and amplitude). 208 cells, each a child process, at most 2 at once, 1 h wall-clock budget per cell (over budget = not reached); Ray-free, no datastore, no lock; estimate about 0.7 h of wall time at two cells at once (about 4,900 s of cell time), high case about 4 h: formed from B2's R at the dispatch SHA (together 980 in 19.5 s and 1e8 in 56.8 s of integral time, so cost ~ x_resp^0.093) applied to this harness's 13 objects off the ladder at together 300 (153.7 s of cell wall in all); the high case prices every cell at the 1e7 and 1e8 rungs at 07c's R|together|1e8 (480 s); see var/handover-25/state/estimate.md",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-25-residue-20261218T094448",
+  "scope": "208 cells = 16 rungs x 13 objects of r25_cells.py (imports docs/handover/b2/scripts/b2_cells.py 0a8ae0eb and docs/handover/realistic_large_x.py, unedited); REF_ATOL 1e-45, REF_RTOL 1e-12; no store, no Ray, no lock; records in this run directory only; terms fixed in var/handover-25/state/terms.md before this manifest",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/scripts/r25_driver.py",
+  "script_sha256": "af2b2ce41ad5bcaa205b480b3518814609a5f2badf5cb741cfbc3fc7b2638b58",
+  "unit": "cells"
+}

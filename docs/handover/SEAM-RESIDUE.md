@@ -477,3 +477,328 @@ nor A4 reached in the realistic flavour, took 11.2 s.
 - **The Levin driver before `levin-phase-floor` 07.**
 - **The interactions of §4.6 are diagnosed, not explained.** On `q-smooth`, `TLG`'s per-term
   value is not given.
+
+---
+
+## 8. At the repaired code, on production's producers (2026-12-18)
+
+*Added by `handover` prompt 25. §0–§7 above are as written; nothing in them is changed by this
+section.*
+
+**Measured:** 2026-12-18, on the laptop (`mps026088`; Python 3.13.16), in the worktree
+`SecondaryGWKit-handover-25` at `4b4fdc51c`. That is prompt 25's Part A, on the dispatch SHA
+`fa91dc6a8`, with a clean tree. Offline: no Ray, no datastore, no lock.
+**Runs:** both registered and `done`, both with stderr empty:
+- `handover-25-residue-20261218T094448`: 208/208 cells `ok`, 09:44:48–10:23:24 UTC, 3,851 s of cell
+  time, at most two cells at once, with a 1-minute load of 5–28;
+- `handover-25-refs-20261218T102718`: 32/32 Filon readings, 10:27:18–11:16:01 UTC.
+
+**Scripts and outputs:** [`residue-25/`](residue-25/). Its `scripts/` hold the successors of B2's
+and B2-AT-HEAD's scripts, byte-identical to those that ran. Its `out/` holds:
+- `tables.md`, the stdout of `r25_tables.py` on the run's checkpoint;
+- `refs.md`, the stdout of `refs_score.py`;
+- `state/`: the checks, `terms.md` and the controls;
+- both runs' manifests, status and logs, the residue run's checkpoint, and the references'
+  checkpoint without its per-segment fit diagnostics.
+
+The residue run's checkpoint records carry the driver's SHA-256, `af2b2ce4…`, and each cell
+record carries `r25_cells.py`'s, `b280e560…`.
+**Instrument:** `ComputeTargets/tests/test_quadsource_integral.py`'s `Case` at Part A.
+- Its realistic $T$ rows are production's `TkWKBIntegration`, driven offline on the fixture's own
+  background.
+- Its realistic $G$ is `GkWKBIntegration`'s rows under `GkSourceFunctions` (`ProducerGk`), at all
+  16 rungs.
+- The objects (E, R, E′, E′+i, R−i), the ladder (A2's `RUNS`) and the additivity rule are §0's and
+  §3's.
+
+The terms are prompt 14's split:
+
+| term | accessors |
+|---|---|
+| `f` | `QuadSource.functions.source` |
+| `Tnum` | `T.T`, `T.dT_dz` |
+| `Tphase` | `T.phase`, `T.omega` |
+| `Tamp` | `T.M`, `T.dlnM_dz` |
+| `G` | `Gk.phase`, `Gk.sin_amplitude` |
+
+The terms, the rule and the expectations were fixed in [`residue-25/out/state/terms.md`](residue-25/out/state/terms.md)
+(mtime 02:20:01 UTC). That was before any cell of the ladder ran and 7 h 25 min before the run
+manifest (09:44:49 UTC).
+
+### 8.0 The six answers
+
+1. **Part A: yes.**
+   - Production's repaired $T$ producer, driven offline, reproduces the exact $T$ to
+     **$3.35\times10^{-13}$ of the envelope** over the WKB region of the eight test rows
+     ($x\le1000$), and $G$'s producer to **$3.96\times10^{-13}$ of its amplitude**.
+   - On the ladder's rows the same test, (a), grows in proportion to $x_{\rm resp}$, as
+     $(1.8$–$4.5)\times10^{-16}\,x_{\rm resp}$. That is $3.75\times10^{-8}$ for $T$ and
+     $1.69\times10^{-8}$ for $G$ at `together` $10^8$ (§8.5).
+2. **Part A: yes.** `TestAnalyticOracle.test_realistic_fixtures` passes at its unchanged
+   thresholds. Prompt 14's cell, `b=0.2 q-smooth x_resp=100`, has a Levin part of
+   **$1.040\times10^{-5}$ of scale** against the bar of $5\times10^{-4}$. Under prompt 14's
+   Liouville–Green rows it was $9.032\times10^{-4}$.
+3. **Part B: the source spline `f` and the numeric $T$ (`Tnum`) carry all of $D$ at every rung.**
+   - `together`: `f` is 0.907–0.988 of $D$ and `Tnum` 0.012–0.093.
+   - `T-first`: `f` is 1.106–1.126 of $D$, offset by `Tnum` at −0.106 to −0.126.
+   - `q-smooth`: `Tnum` is 0.9985–1.0001 of $D$ and `f` at most 0.0015.
+   - **`f` bounds $D$ on `together` and `T-first`, and `Tnum` on `q-smooth`, at every rung.**
+   - `Tphase`, `Tamp` and `G` are each at most $2.1\times10^{-4}$ of $D$. The largest is $A_G$ at
+     `q-smooth` $10^7$.
+   - Additive at all 16 rungs, with interactions at most $4.2\times10^{-11}$ in $N$.
+4. **Part B: yes, the Liouville–Green term is gone from $N$.** `Tphase` and `Tamp` are *below*
+   `terms.md`'s level in all 64 verdicts: 16 rungs, two terms, $A$ and $B$.
+   - The largest `Tphase` is **$2.9\times10^{-10}$ of the rung's scale** (`q-smooth`
+     $10^4$), **0.0020 of its level** $1.5\times10^{-7}$.
+   - The largest `Tamp` is **$4.3\times10^{-11}$** (`together` $10^7$), **0.0026 of its level**
+     $1.7\times10^{-8}$.
+5. **Part B: yes. All eight referenced `G±q±r` calls are honest:** the four at `together` 980 and
+   the four at $10^8$. The largest true error is **0.101 of the declared** (`G+q-r` at 980), and
+   at $10^8$ it is at most 0.024.
+6. **Part B: `Tphase` stays flat; `G` does not.**
+   - $A_{\rm Tphase}$ shows no trend in $x_{\rm resp}$. Its sign is not constant on any shape, and it stays
+     at or below $2.9\times10^{-10}$ of the scale on every shape.
+   - $A_G$ grows almost in proportion to $x_{\rm resp}$: slopes $+0.94$ (`together`), $+0.91$
+     (`T-first`) and $+1.07$ (`q-smooth`). It reaches $-2.74\times10^{-9}$ in $N$ at `together`
+     $10^8$, which is $2.4\times10^{-9}$ of the scale.
+   - On `together` it tracks Part A's (a) for the stored $G$: $A_G$ in $N$ is 0.13–0.31 of it (§8.5). At these rungs it is
+     $10^{-5}$–$10^{-4}$ of the `f` and `Tnum` terms, and it is not extrapolated here. Opened as
+     `[25-the-g-term-and-the-stored-rows-grow-with-x-resp]`.
+
+### 8.1 What changed since B2, and the controls
+
+- **The fixture.** R's $T$ rows are production's producer's (prompt 25 Part A), not exact samples
+  stored by the fixture. Its $G$ is production's producer's at every rung, not `bessel_phase`'s.
+  E is unchanged.
+- **The terms.** B2's `Trep` and `TLG` are regrouped as `Tphase` (phase and `omega`) and `Tamp`
+  (`M` and `dlnM_dz`), so that no hybrid pairs a phase with another phase's derivative.
+- **One accessor added since B2: `segment_for`.** Since prompt 22,
+  `QuadSourceIntegral._segment_of` reads an oscillatory $T$ through `segment_for`. B2's hybrid
+  forwarded it to the real object, which would have bypassed every $T$ delegation.
+  `r25_cells.HybridT` returns the hybrid itself. It belongs to no term; `terms.md` records this
+  with the off-ladder demonstration.
+- **The code since B2 and since 07c,** measured on E (`out/state/check_controls.txt`):
+  - E against B2's checkpoint moves by $3\times10^{-5}$–$0.035$ of the summed declared errors;
+  - E against B2-AT-HEAD's E cells at 07c is bit-identical at six rungs and within 0.0058 of the
+    errors at the rest;
+  - E against A2's exact column is within the summed errors at all 16 rungs.
+- **The checks before the launch** (`out/state/check_*.txt`) all hold:
+  - construction: 208 objects;
+  - completeness bit for bit at `together` 980, both (i) and (ii). For disjointness, nine
+    accessors are each in one term, and `segment_for` is in none;
+  - determinism: E, E′ and R, with 11, 10 and 368 regions;
+  - transparency;
+  - the geometry control, $N_{E'}-N_E = -1.44\times10^{-13}$ against $1.84\times10^{-11}$;
+  - the stationary-point scan: no sign change in 108 rows; the nearest approach is `T-first`
+    $10^7$, `G-q+r`, at 0.0226 of the largest constituent's rate.
+- **Two of those checks stood on the user's rulings of 2026-12-18.**
+  - **Completeness (ii) first failed** by $1.5\times10^{-26}$ in `total`, 0.006 of the declared
+    error. `_phase_group_knots` reads each $T$'s friction table as Levin knots (648 per call),
+    and the hybrid reads R's while `exact_with_the_geometry_of(R)` has none
+    (`out/diagnosis/knots_980.out`). On the ruling, the friction table counts as geometry kept from
+    R, and (ii)'s comparator carries it.
+  - **Construction first failed** only on Part A's (a) bar of $7.6\times10^{-12}$, at the 10
+    rungs from $10^5$ up. On the ruling, construction is scored on construction alone and (a) is
+    recorded per rung. Both first outputs are kept (`*_first.*`).
+- **B2's `R` at the dispatch SHA, the prescribed control,** ran on B2's unchanged harness
+  (`b2_cells.py` `0a8ae0eb…`) in an archive of `fa91dc6a8` (`out/state/control_b2r.txt`). It gave
+  $N+9/8 = +3.512069\times10^{-3}$ at `together` 980 and $-3.246227\times10^{-4}$ at $10^8$.
+  - Scored against B2-AT-HEAD's references, all six of its referenced calls are *dishonest*, at
+    $1.6\times10^4$–$9.3\times10^5$ times their declared errors.
+  - **That comparison is not like for like, so it is no verdict on the driver.** The references
+    were taken for 07c's calls. At the dispatch SHA, B2's harness builds a different integrand:
+    since prompt 22 the fixture's realistic $T$ stores the exact `M`, `dlnM_dz` and `omega`
+    (prompt 25 §0).
+  - **The evidence for a different integrand:**
+    - B2's `R` at the dispatch SHA equals the new R in $N$ to $1.1\times10^{-12}$ at 980, and to
+      $1.5\times10^{-9}$ at $10^8$, within the declared errors;
+    - both sit $4.07\times10^{-5}$ from 07c's $+3.4714\times10^{-3}$ at 980;
+    - the new R's references differ from 07c's by $0.7$–$1.8\times10^{-5}$ of their value, at every
+      call both rungs share.
+  - Read against the new R's references, B2's `R` at the dispatch SHA is within 0.004–0.18 of its
+    declared errors at 980. At $10^8$ it is 711–1,540 times them. There the two fixtures' rows
+    differ by Part A's (a) (§8.5), so that is not a verdict either.
+  - **So the question this control was to answer — is today's driver still dishonest on the
+    inconsistent fixture? — has no fixture to be asked of at the dispatch SHA.** On the consistent
+    fixture, §8.6 answers it.
+
+### 8.2 The table of §1, re-taken
+
+Every entry is $N$, with the sum of its cells' declared errors in brackets for $D$. The full
+per-rung tables, $B_i$ and the interactions among them, are `residue-25/out/tables.md` Tables 1,
+2 and 6.
+
+| shape | $x_{\rm resp}$ | $D = N_R - N_{E'}$ | $A_f$ | $A_{\rm Tnum}$ | $A_{\rm Tphase}$ | $A_{\rm Tamp}$ | $A_G$ | additive? |
+|---|---|---|---|---|---|---|---|---|
+| `together` | 980 | $+3.512\times10^{-3}$ ($3\times10^{-8}$) | $+3.375\times10^{-3}$ | $+1.373\times10^{-4}$ | $+2.2\times10^{-10}$ | $+1.9\times10^{-10}$ | $+8.6\times10^{-14}$ | yes |
+| | $10^4$ | $-1.009\times10^{-4}$ ($3\times10^{-9}$) | $-9.238\times10^{-5}$ | $-8.527\times10^{-6}$ | $-4.7\times10^{-11}$ | $+2.1\times10^{-12}$ | $-6.0\times10^{-13}$ | yes |
+| | $10^5$ | $+1.548\times10^{-4}$ ($2\times10^{-9}$) | $+1.530\times10^{-4}$ | $+1.856\times10^{-6}$ | $-2.8\times10^{-11}$ | $+1.5\times10^{-11}$ | $-3.9\times10^{-12}$ | yes |
+| | $10^6$ | $-8.514\times10^{-5}$ ($2\times10^{-9}$) | $-7.726\times10^{-5}$ | $-7.886\times10^{-6}$ | $-4.6\times10^{-11}$ | $+2.8\times10^{-12}$ | $-4.3\times10^{-11}$ | yes |
+| | $10^7$ | $-1.097\times10^{-3}$ ($7\times10^{-9}$) | $-1.049\times10^{-3}$ | $-4.898\times10^{-5}$ | $-1.2\times10^{-10}$ | $-4.8\times10^{-11}$ | $-7.9\times10^{-10}$ | yes |
+| | $10^8$ | $-3.246\times10^{-4}$ ($5\times10^{-9}$) | $-3.070\times10^{-4}$ | $-1.761\times10^{-5}$ | $-6.4\times10^{-11}$ | $-9.3\times10^{-12}$ | $-2.7\times10^{-9}$ | yes |
+| `T-first` | 980 | $-6.541\times10^{-5}$ ($4\times10^{-9}$) | $-7.364\times10^{-5}$ | $+8.233\times10^{-6}$ | $-5.9\times10^{-12}$ | $+9.8\times10^{-12}$ | $+1.8\times10^{-14}$ | yes |
+| | $10^4$ | $-1.482\times10^{-5}$ ($3\times10^{-9}$) | $-1.652\times10^{-5}$ | $+1.695\times10^{-6}$ | $+1.9\times10^{-12}$ | $-1.2\times10^{-12}$ | $+1.2\times10^{-13}$ | yes |
+| | $10^5$ | $-1.534\times10^{-5}$ ($3\times10^{-9}$) | $-1.711\times10^{-5}$ | $+1.763\times10^{-6}$ | $+1.8\times10^{-12}$ | $-1.1\times10^{-12}$ | $+7.0\times10^{-13}$ | yes |
+| | $10^6$ | $-3.376\times10^{-5}$ ($2\times10^{-9}$) | $-3.790\times10^{-5}$ | $+4.138\times10^{-6}$ | $-9.0\times10^{-13}$ | $+2.7\times10^{-12}$ | $+1.6\times10^{-11}$ | yes |
+| | $10^7$ | $-9.304\times10^{-6}$ ($6\times10^{-10}$) | $-1.029\times10^{-5}$ | $+9.839\times10^{-7}$ | $+2.7\times10^{-12}$ | $-2.4\times10^{-12}$ | $+5.8\times10^{-11}$ | yes |
+| `q-smooth` | 980 | $-7.423\times10^{-5}$ ($2\times10^{-10}$) | $+6.5\times10^{-9}$ | $-7.423\times10^{-5}$ | $+1.8\times10^{-10}$ | $+1.0\times10^{-10}$ | $-3.0\times10^{-13}$ | yes |
+| | $10^4$ | $-1.432\times10^{-4}$ ($1\times10^{-9}$) | $-4.4\times10^{-9}$ | $-1.432\times10^{-4}$ | $-1.9\times10^{-9}$ | $+1.8\times10^{-10}$ | $-3.3\times10^{-12}$ | yes |
+| | $10^5$ | $+1.333\times10^{-5}$ ($5\times10^{-10}$) | $+2.0\times10^{-8}$ | $+1.331\times10^{-5}$ | $+3.6\times10^{-10}$ | $-1.4\times10^{-11}$ | $-6.7\times10^{-11}$ | yes |
+| | $10^6$ | $-1.369\times10^{-4}$ ($2\times10^{-9}$) | $-3.2\times10^{-9}$ | $-1.369\times10^{-4}$ | $-1.8\times10^{-9}$ | $+1.7\times10^{-10}$ | $-2.6\times10^{-10}$ | yes |
+| | $10^7$ | $+3.721\times10^{-5}$ ($1\times10^{-9}$) | $+2.4\times10^{-8}$ | $+3.720\times10^{-5}$ | $+7.3\times10^{-10}$ | $-4.2\times10^{-11}$ | $-7.6\times10^{-9}$ | yes |
+
+- **Additivity, by the rule fixed before the run:** yes at all 16 rungs.
+  $\max(|\sum A_i - D|, |\sum B_i - D|)$ is at most $4.2\times10^{-11}$ (`q-smooth` 980,
+  remove-one), and at most $5.6\times10^{-7}$ of the largest $|A_i|$ (Table 6).
+- **$A_i = B_i$ (`terms.md`'s first expectation): no exception in 80.** The largest
+  $|A_i - B_i|$ is 0.059 of the summed declared errors (`q-smooth` 980, `Tnum`). Everywhere else
+  it is at most 0.0067, and on `together` and `T-first` at most $3.6\times10^{-5}$ (Table 7).
+  - B2's two interactions are gone: `TLG` with `Tnum` on `q-smooth`, and `TLG` with `G` on
+    `together`'s upper rungs.
+  - With them goes the dependence on the Levin subdivision that
+    `[13-the-tlg-term-depends-on-the-levin-subdivision]` recorded.
+- **The geometry control** $N_{E'}-N_E$ is at most $2.6\times10^{-12}$ in magnitude
+  (`q-smooth` $10^6$), within its errors at every rung (Table 2, last column).
+- **No cell went unreached** (Table 3). R's cost: 271–1,468 Levin regions, depth 11–19,
+  10–47 s per cell (Table 4).
+
+### 8.3 `together` at 980 again
+
+$D = +3.5121\times10^{-3}$ ($\pm3\times10^{-8}$).
+
+| | here | B2 |
+|---|---|---|
+| $D$ | $+3.512\times10^{-3}$ | $+3.623\times10^{-3}$ |
+| $A_f$ (the source spline's interior on the all-smooth sub-interval) | $+3.375\times10^{-3}$, **96.1 %** | $+3.375\times10^{-3}$, 93 % |
+| $A_{\rm Tnum}$ (the numeric $T$ branch) | $+1.373\times10^{-4}$, **3.9 %** | $+1.373\times10^{-4}$ |
+| B2's `TLG`; here `Tphase` + `Tamp` | $+2.2\times10^{-10}$ + $+1.9\times10^{-10}$ | $+1.106\times10^{-4}$ |
+| B2's `Trep` | (inside `Tphase` and `Tamp`) | $+9.2\times10^{-11}$ |
+| $A_G$ | $+8.6\times10^{-14}$ | — |
+| interaction | $-2.3\times10^{-13}$ | — |
+
+**What carries the residue now is the source spline, and the numeric $T$ for the rest.**
+- Against B2, `f` and `Tnum` are unchanged to four figures.
+- B2's `TLG`, $1.106\times10^{-4}$, is gone, and it accounts for the change in $D$:
+  $3.623\times10^{-3} - 3.512\times10^{-3} = 1.11\times10^{-4}$.
+- §4.7 had found about $1.5\times10^{-4}$ of B2's residue there to be the fixture's mismatch. At
+  the repaired code, on production's rows, it is $4\times10^{-10}$.
+
+### 8.4 The Liouville–Green term in $N$
+
+`residue-25/out/tables.md` Tables 8 and 9 give both columns for $A$ and $B$ at every rung. Per
+shape, the largest values are:
+
+| shape | max $\lvert A_{\rm Tphase}+A_{\rm Tamp}\rvert$ in $N$ | its ratio to $\max(\lvert A_f\rvert,\lvert A_{\rm Tnum}\rvert)$ | max `Tphase` / scale | max `Tamp` / scale |
+|---|---|---|---|---|
+| `together` | $4.1\times10^{-10}$ (980) | $8\times10^{-8}$–$5.6\times10^{-7}$ | $1.1\times10^{-10}$ ($10^7$) | $4.3\times10^{-11}$ ($10^7$) |
+| `T-first` | $3.9\times10^{-12}$ (980) | $3.2\times10^{-8}$–$5.3\times10^{-8}$ | $2.1\times10^{-12}$ ($10^7$) | $3.1\times10^{-12}$ (980) |
+| `q-smooth` | $1.7\times10^{-9}$ ($10^4$) | $3.8\times10^{-6}$–$2.6\times10^{-5}$ | $2.9\times10^{-10}$ ($10^4$) | $2.9\times10^{-11}$ (980) |
+
+The levels are $L_{\rm phase}=1.5\times10^{-7}$ and $L_{\rm amp}=1.7\times10^{-8}$ of the rung's
+scale $S_N$. The scale and the carry of Part A's (a) and (b) into $N$, with a margin of 10, are
+in `terms.md`. Every $A$-side value is at most 0.0026 of its level.
+**Every verdict is *below*.** The $B$-side verdicts are also below, but less sharply:
+- $B_i = N_R - N_{R-i}$ carries R's declared error, up to $1.3\times10^{-8}$ of $S_N$ at
+  `together` $10^7$;
+- that is 0.77 of $L_{\rm amp}$, so the $B$-side test of `Tamp` there is resolved by its error bar
+  rather than by the value;
+- the $A$-side values agree with the $B$-side to Table 7's precision.
+
+This comparison is what prompt 28 is planned on. With the Liouville–Green term at
+$10^{-10}$–$10^{-9}$ in $N$, every term at the seam that depends on depth is on the numerical side:
+`f` up to $3.4\times10^{-3}$, and `Tnum` up to $1.4\times10^{-4}$.
+
+### 8.5 `Tphase` and `G` against $x_{\rm resp}$, and Part A's bound at the ladder's rungs
+
+| shape | $A_{\rm Tphase}$ over the ladder | signs | $A_G$ over the ladder | slope of $\log\lvert A_G\rvert$ |
+|---|---|---|---|---|
+| `together` | $-1.2\times10^{-10}$ … $+2.2\times10^{-10}$ | `+-----` | $+8.6\times10^{-14}$ … $-2.74\times10^{-9}$ | $+0.94$ |
+| `T-first` | $-5.9\times10^{-12}$ … $+2.7\times10^{-12}$ | `-++-+` | $+1.8\times10^{-14}$ … $+5.8\times10^{-11}$ | $+0.91$ |
+| `q-smooth` | $-1.9\times10^{-9}$ … $+7.3\times10^{-10}$ | `+-+-+` | $-3.0\times10^{-13}$ … $-7.6\times10^{-9}$ | $+1.07$ |
+
+**Part A's (a), per rung** (`out/state/check_construction.txt`), is the stored rows' worst error
+against the exact solution:
+- for $T$, per envelope, in $T$ and in $T'$;
+- for $G$, per amplitude.
+
+**It grows as $(1.8$–$4.5)\times10^{-16}\,x_{\rm resp}$:**
+- `together`: $2.5\times10^{-13}$ at 980, $2.0\times10^{-12}$, $2.7\times10^{-11}$,
+  $2.6\times10^{-10}$ and $3.1\times10^{-9}$ up the rungs, and $3.75\times10^{-8}$ at $10^8$ ($T$);
+- $G$ on `together`: from $2.8\times10^{-13}$ at 980 to $1.69\times10^{-8}$ at $10^8$;
+- `q-smooth`'s $T$ reaches $3.49\times10^{-9}$ at $10^7$, its top rung.
+
+That rate is a few ulp of a phase of size $x_{\rm resp}$. It cannot be separated, at these
+rungs, between the producer and the exact reference it is read against, because both carry a
+phase of that size in double precision.
+- **$A_G$ tracks it.** On `together`, $A_G$ in $N$ is 0.13–0.22 of (a) for $G$ at every rung
+  from $10^4$ up, and 0.31 at 980.
+- **`Tphase` and `Tamp` do not.** At `together` $10^8$, (a) for $T$ is $3.75\times10^{-8}$ of the
+  envelope, while $A_{\rm Tphase}$ is $5.7\times10^{-11}$ of the scale.
+
+The level in `terms.md` was fixed from (a) on the $x\le1000$ test rows ($3.35\times10^{-13}$). It
+was not raised when (a) was seen to grow, after `terms.md` was written. Part A's (b), the
+consumer's consistency ($5.2\times10^{-9}$ in phase rate and $5.7\times10^{-9}$ in $d\ln M/dz$,
+relative), was measured on the test rows only.
+
+### 8.6 The references (§2.6)
+
+Filon references were taken for the new R's four `G±q±r` calls at `together` 980,
+$z\in(6.0696, 294.106)$, with 973 edges, and at $10^8$, $z\in(6.0696, 3.01122\times10^7)$, with
+3,978 edges.
+- **The method:** `tools/filon_reference.py`, route B, four readings each: QAWO and FCC at
+  resolutions 1 and 2. The value is FCC at resolution 2, and the scatter is the four readings'
+  range.
+- **The edges:** the call's own production knots, which are identical to B2-AT-HEAD's
+  `tolerant_edges`.
+- **The scores:** each call by B2-AT-HEAD §7.2's rule, on the Levin call's own value and declared
+  error (`residue-25/out/refs.md`).
+
+| rung | call | regions | declared / value | true error / value | **true / declared** | verdict | B2's `R` at 07c (B2-AT-HEAD) |
+|---|---|---|---|---|---|---|---|
+| 980 | `G+q+r` | 97 | $1.27\times10^{-11}$ | $2.6\times10^{-14}$ | **0.0021** | honest | $5.33\times10^3$ |
+| 980 | `G+q-r` | 63 | $4.24\times10^{-11}$ | $4.3\times10^{-12}$ | **0.101** | honest | not referenced |
+| 980 | `G-q+r` | 68 | $1.13\times10^{-10}$ | $4.5\times10^{-13}$ | **0.0040** | honest | $1.16\times10^3$ |
+| 980 | `G-q-r` | 91 | $5.46\times10^{-11}$ | $2.9\times10^{-13}$ | **0.0053** | honest | not referenced |
+| $10^8$ | `G+q+r` | 66 | $1.76\times10^{-10}$ | $4.5\times10^{-15}$ | **$2.6\times10^{-5}$** | honest | 0.055 |
+| $10^8$ | `G+q-r` | 100 | $3.04\times10^{-11}$ | $7.2\times10^{-13}$ | **0.024** | honest | 0.16 |
+| $10^8$ | `G-q+r` | 104 | $2.17\times10^{-10}$ | $3.9\times10^{-12}$ | **0.018** | honest | 0.12 |
+| $10^8$ | `G-q-r` | 102 | $2.92\times10^{-10}$ | $6.7\times10^{-12}$ | **0.023** | honest | 0.49 |
+
+- **The expectation fixed in `terms.md` holds: every referenced call is honest.**
+- The references' scatter is at most $1.4\times10^{-12}$ of their value, and at most 0.005 of
+  any call's declared error.
+- In each cell, the four calls' summed true error is $1.8\times10^{-12}$ in $N+9/8$ at 980 and
+  $3.3\times10^{-14}$ at $10^8$, against declared relative errors of $2.5\times10^{-8}$ and
+  $4.8\times10^{-9}$.
+- B2-AT-HEAD's column is of a different integrand (§8.1). It is given for context, not as a
+  comparison of drivers.
+- **Time:** the readings took 2,903 s (48.7 min), against a projection of about 55 min. The 980
+  calls took 767 s, the $10^8$ calls 2,136 s.
+
+### 8.7 What this still does not cover
+
+**From B2's §7, these still stand:**
+- $b=0$ only;
+- the hand-over at the fixture's fixed $x_T\approx19.1$;
+- the fixture's uniform 100-per-decade grid;
+- $G$'s numeric branch exact, with its crossover at the shape's `G_cross_x`;
+- $f$ splined from exact samples;
+- $x_{\rm resp}\le10^8$.
+
+**B2's items that no longer apply:**
+- the stored $T$ amplitude and phase being exact Bessel (they are now production's producer's);
+- `TLG`'s value;
+- $G$'s amplitude from `bessel_phase` (it is now production's producer's);
+- the driver before `levin-phase-floor` 07 (this is the dispatch SHA's);
+- §4.6's interactions (there are none).
+
+**Added by this section:**
+- **The numeric $T$ samples are exact.** Production's `TkNumericIntegration` error is not in
+  `Tnum`, which is the spline's alone.
+- **The hand-over sits at the fixture's depth,** not where `find_phase_extremum` would put it.
+- **The grid is uniform,** not production's curvature-criterion grid.
+- **The $x_{\rm resp}$ growth of $A_G$ and of Part A's (a)** (§8.5) is measured to $10^8$ only.
+  How it continues toward production's $x\sim4\times10^{12}$ is not measured, and is not
+  extrapolated here: `[25-the-g-term-and-the-stored-rows-grow-with-x-resp]`.
+- **The $B$-side test of the level is limited by R's declared error,** up to 0.77 of $L_{\rm amp}$
+  (§8.4).

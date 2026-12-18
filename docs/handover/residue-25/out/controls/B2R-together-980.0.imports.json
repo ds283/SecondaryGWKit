@@ -1,0 +1,13 @@
+{
+ "b2_cells_sha256": "0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931",
+ "exit": 0,
+ "modules": {
+  "ComputeTargets.QuadSourceIntegral": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/dispatch-tree/ComputeTargets/QuadSourceIntegral.py",
+  "ComputeTargets.phase_groups": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/dispatch-tree/ComputeTargets/phase_groups.py",
+  "ComputeTargets.TkSourceFunctions": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/dispatch-tree/ComputeTargets/TkSourceFunctions.py",
+  "ComputeTargets.tests.test_quadsource_integral": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/dispatch-tree/ComputeTargets/tests/test_quadsource_integral.py",
+  "AdaptiveLevin.levin_quadrature": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/dispatch-tree/AdaptiveLevin/levin_quadrature.py",
+  "realistic_large_x": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-25/var/handover-25/dispatch-tree/docs/handover/realistic_large_x.py"
+ },
+ "outside_tree": {}
+}

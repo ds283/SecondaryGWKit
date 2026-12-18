@@ -1,0 +1,14 @@
+E rc=0
+R rc=0
+Ep rc=0
+Ep+f rc=0
+Ep+Tnum rc=0
+Ep+Tphase rc=0
+Ep+Tamp rc=0
+Ep+G rc=0
+R-f rc=0
+R-Tnum rc=0
+R-Tphase rc=0
+R-Tamp rc=0
+R-G rc=0
+ALLDONE

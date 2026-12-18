@@ -1,0 +1,443 @@
+{
+ "same": {
+  "total": true,
+  "total_abserr": true,
+  "numeric_quad": true,
+  "WKB_Levin": true,
+  "Levin_regions_from_metadata": true
+ },
+ "wrapped": {
+  "object": "R",
+  "shape": "together",
+  "x_resp": 980.0,
+  "status": "ok",
+  "delegated": null,
+  "total": 9.23431155672074e-13,
+  "total_abserr": 2.2686809193827227e-20,
+  "numeric_quad": 4.003231974606505e-12,
+  "WKB_Levin": -3.0798008189344307e-12,
+  "analytic_rad": 9.26322986810372e-13,
+  "declared": 2.4567948627762883e-08,
+  "converged": false,
+  "phase_limited": true,
+  "Levin_fraction": 3.3351710087071393,
+  "Levin_regions_from_metadata": 368,
+  "handover": {
+   "Tq": {
+    "z_init": 300.973834223185,
+    "z_switch": 294.10587814408103,
+    "handover_continuity": [
+     {
+      "z": 294.10587814408103,
+      "dT_rel": 1.4477938971521314e-14,
+      "dTprime_rel": 3.622835060371541e-09
+     },
+     {
+      "z": 287.3941237465756,
+      "dT_rel": 3.379299244191666e-14,
+      "dTprime_rel": -1.281559748931894e-09
+     },
+     {
+      "z": 280.83501845038865,
+      "dT_rel": 4.468718943389462e-14,
+      "dTprime_rel": 3.587999178736608e-10
+     }
+    ]
+   },
+   "Tr": {
+    "z_init": 361.3686010678221,
+    "z_switch": 353.1156291924949,
+    "handover_continuity": [
+     {
+      "z": 353.1156291924949,
+      "dT_rel": 1.55841319734039e-14,
+      "dTprime_rel": 3.6401623610019504e-09
+     },
+     {
+      "z": 345.05061936623633,
+      "dT_rel": 3.518629160046405e-14,
+      "dTprime_rel": -1.2874053168920968e-09
+     },
+     {
+      "z": 337.1692907393817,
+      "dT_rel": 4.836242554964435e-14,
+      "dTprime_rel": 3.601790561273322e-10
+     }
+    ]
+   }
+  },
+  "breakpoints": [
+   {
+    "factor": "G",
+    "z": 332.3333333333333,
+    "inside_range": true
+   },
+   {
+    "factor": "Tq",
+    "z": 294.10587814408103,
+    "inside_range": true
+   },
+   {
+    "factor": "Tr",
+    "z": 353.1156291924949,
+    "inside_range": true
+   }
+  ],
+  "declared_points": [],
+  "partition_subintervals": [
+   {
+    "z_max": 1780956.9092309182,
+    "z_min": 353.1156291924949,
+    "regime": [
+     false,
+     false,
+     false
+    ],
+    "method": "quad"
+   },
+   {
+    "z_max": 353.1156291924949,
+    "z_min": 332.3333333333334,
+    "regime": [
+     false,
+     false,
+     true
+    ],
+    "method": "Levin"
+   },
+   {
+    "z_max": 332.3333333333334,
+    "z_min": 294.10587814408103,
+    "regime": [
+     true,
+     false,
+     true
+    ],
+    "method": "Levin"
+   },
+   {
+    "z_max": 294.10587814408103,
+    "z_min": 6.069595132934192,
+    "regime": [
+     true,
+     true,
+     true
+    ],
+    "method": "Levin"
+   }
+  ],
+  "phase_objects": {
+   "G": {
+    "class": "PrimitivePhase",
+    "module": "ComputeTargets.primitive_phase",
+    "exact_remainder": true,
+    "leading_class": "TablePrimitive",
+    "sign": -1
+   },
+   "G_sin_amplitude_owner": "_ExpSplineWrapper",
+   "G_numeric_Gk_owner": "ProducerGk",
+   "G_builder": "ProducerGk",
+   "source_owner": "ZSplineWrapper",
+   "Tq": {
+    "class": "PrimitivePhase",
+    "module": "ComputeTargets.primitive_phase",
+    "exact_remainder": true,
+    "leading_class": "TablePrimitive",
+    "sign": 1,
+    "object_class": "TkSourceFunctions",
+    "rows_class": "TkWKBIntegration",
+    "z_init": 300.973834223185,
+    "crossover_z": 294.10587814408103,
+    "WKB_region_top": 294.10587814408103,
+    "accessor_owners": {
+     "T": "TkSourceFunctions",
+     "dT_dz": "TkSourceFunctions",
+     "M": "TkSourceFunctions",
+     "phase": "PrimitivePhase",
+     "omega": "TkSourceFunctions",
+     "dlnM_dz": "TkSourceFunctions"
+    },
+    "segment_for_owner": "TkSourceFunctions"
+   },
+   "Tr": {
+    "class": "PrimitivePhase",
+    "module": "ComputeTargets.primitive_phase",
+    "exact_remainder": true,
+    "leading_class": "TablePrimitive",
+    "sign": 1,
+    "object_class": "TkSourceFunctions",
+    "rows_class": "TkWKBIntegration",
+    "z_init": 361.3686010678221,
+    "crossover_z": 353.1156291924949,
+    "WKB_region_top": 353.1156291924949,
+    "accessor_owners": {
+     "T": "TkSourceFunctions",
+     "dT_dz": "TkSourceFunctions",
+     "M": "TkSourceFunctions",
+     "phase": "PrimitivePhase",
+     "omega": "TkSourceFunctions",
+     "dlnM_dz": "TkSourceFunctions"
+    },
+    "segment_for_owner": "TkSourceFunctions"
+   }
+  },
+  "construction_ok": true,
+  "setup_time": 0.27576579083688557,
+  "check_time": 0.003914709202945232,
+  "integral_time": 15.87501245783642,
+  "loadavg_before": [
+   13.18603515625,
+   7.43701171875,
+   7.53857421875
+  ],
+  "loadavg_after": [
+   40.07470703125,
+   14.015625,
+   9.8984375
+  ],
+  "instrumented": true,
+  "host": "mps026088.phys.susx.ac.uk",
+  "pid": 49817,
+  "r25_cells_sha256": "b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544",
+  "b2_cells_sha256": "0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931",
+  "realistic_large_x_sha256": "c1cd3598c23a52051a0eb2695bf67977265383b5fa02977fb61d8251c2cd98a3",
+  "REF_ATOL": 1e-45,
+  "REF_RTOL": 1e-12,
+  "Levin_regions": 368,
+  "phase_limited_regions": 349,
+  "max_depth": 12,
+  "max_depth_group": "2:Gqr:G+q+r",
+  "ref": {
+   "u": 0.9090909090909091,
+   "v": 1.0909090909090908,
+   "x": 1555.9589754660415,
+   "x_min": 0.006176451415828349,
+   "z_resp": 6.069595132934193,
+   "predicted": 9.263229868103486e-13,
+   "predicted_no_head": 9.264387967101262e-13,
+   "vs_eq25": 0.09666173646468068,
+   "eq25_note": ""
+  },
+  "reference_time": 0.026863083941861987,
+  "N_plus_9_8": 0.0035120687674621287
+ },
+ "unwrapped": {
+  "object": "R",
+  "shape": "together",
+  "x_resp": 980.0,
+  "status": "ok",
+  "delegated": null,
+  "total": 9.23431155672074e-13,
+  "total_abserr": 2.2686809193827227e-20,
+  "numeric_quad": 4.003231974606505e-12,
+  "WKB_Levin": -3.0798008189344307e-12,
+  "analytic_rad": 9.26322986810372e-13,
+  "declared": 2.4567948627762883e-08,
+  "converged": false,
+  "phase_limited": true,
+  "Levin_fraction": 3.3351710087071393,
+  "Levin_regions_from_metadata": 368,
+  "handover": {
+   "Tq": {
+    "z_init": 300.973834223185,
+    "z_switch": 294.10587814408103,
+    "handover_continuity": [
+     {
+      "z": 294.10587814408103,
+      "dT_rel": 1.4477938971521314e-14,
+      "dTprime_rel": 3.622835060371541e-09
+     },
+     {
+      "z": 287.3941237465756,
+      "dT_rel": 3.379299244191666e-14,
+      "dTprime_rel": -1.281559748931894e-09
+     },
+     {
+      "z": 280.83501845038865,
+      "dT_rel": 4.468718943389462e-14,
+      "dTprime_rel": 3.587999178736608e-10
+     }
+    ]
+   },
+   "Tr": {
+    "z_init": 361.3686010678221,
+    "z_switch": 353.1156291924949,
+    "handover_continuity": [
+     {
+      "z": 353.1156291924949,
+      "dT_rel": 1.55841319734039e-14,
+      "dTprime_rel": 3.6401623610019504e-09
+     },
+     {
+      "z": 345.05061936623633,
+      "dT_rel": 3.518629160046405e-14,
+      "dTprime_rel": -1.2874053168920968e-09
+     },
+     {
+      "z": 337.1692907393817,
+      "dT_rel": 4.836242554964435e-14,
+      "dTprime_rel": 3.601790561273322e-10
+     }
+    ]
+   }
+  },
+  "breakpoints": [
+   {
+    "factor": "G",
+    "z": 332.3333333333333,
+    "inside_range": true
+   },
+   {
+    "factor": "Tq",
+    "z": 294.10587814408103,
+    "inside_range": true
+   },
+   {
+    "factor": "Tr",
+    "z": 353.1156291924949,
+    "inside_range": true
+   }
+  ],
+  "declared_points": [],
+  "partition_subintervals": [
+   {
+    "z_max": 1780956.9092309182,
+    "z_min": 353.1156291924949,
+    "regime": [
+     false,
+     false,
+     false
+    ],
+    "method": "quad"
+   },
+   {
+    "z_max": 353.1156291924949,
+    "z_min": 332.3333333333334,
+    "regime": [
+     false,
+     false,
+     true
+    ],
+    "method": "Levin"
+   },
+   {
+    "z_max": 332.3333333333334,
+    "z_min": 294.10587814408103,
+    "regime": [
+     true,
+     false,
+     true
+    ],
+    "method": "Levin"
+   },
+   {
+    "z_max": 294.10587814408103,
+    "z_min": 6.069595132934192,
+    "regime": [
+     true,
+     true,
+     true
+    ],
+    "method": "Levin"
+   }
+  ],
+  "phase_objects": {
+   "G": {
+    "class": "PrimitivePhase",
+    "module": "ComputeTargets.primitive_phase",
+    "exact_remainder": true,
+    "leading_class": "TablePrimitive",
+    "sign": -1
+   },
+   "G_sin_amplitude_owner": "_ExpSplineWrapper",
+   "G_numeric_Gk_owner": "ProducerGk",
+   "G_builder": "ProducerGk",
+   "source_owner": "ZSplineWrapper",
+   "Tq": {
+    "class": "PrimitivePhase",
+    "module": "ComputeTargets.primitive_phase",
+    "exact_remainder": true,
+    "leading_class": "TablePrimitive",
+    "sign": 1,
+    "object_class": "TkSourceFunctions",
+    "rows_class": "TkWKBIntegration",
+    "z_init": 300.973834223185,
+    "crossover_z": 294.10587814408103,
+    "WKB_region_top": 294.10587814408103,
+    "accessor_owners": {
+     "T": "TkSourceFunctions",
+     "dT_dz": "TkSourceFunctions",
+     "M": "TkSourceFunctions",
+     "phase": "PrimitivePhase",
+     "omega": "TkSourceFunctions",
+     "dlnM_dz": "TkSourceFunctions"
+    },
+    "segment_for_owner": "TkSourceFunctions"
+   },
+   "Tr": {
+    "class": "PrimitivePhase",
+    "module": "ComputeTargets.primitive_phase",
+    "exact_remainder": true,
+    "leading_class": "TablePrimitive",
+    "sign": 1,
+    "object_class": "TkSourceFunctions",
+    "rows_class": "TkWKBIntegration",
+    "z_init": 361.3686010678221,
+    "crossover_z": 353.1156291924949,
+    "WKB_region_top": 353.1156291924949,
+    "accessor_owners": {
+     "T": "TkSourceFunctions",
+     "dT_dz": "TkSourceFunctions",
+     "M": "TkSourceFunctions",
+     "phase": "PrimitivePhase",
+     "omega": "TkSourceFunctions",
+     "dlnM_dz": "TkSourceFunctions"
+    },
+    "segment_for_owner": "TkSourceFunctions"
+   }
+  },
+  "construction_ok": true,
+  "setup_time": 0.23456037510186434,
+  "check_time": 0.004056541947647929,
+  "integral_time": 16.267934875097126,
+  "loadavg_before": [
+   40.07470703125,
+   14.015625,
+   9.8984375
+  ],
+  "loadavg_after": [
+   44.03173828125,
+   16.2470703125,
+   10.77099609375
+  ],
+  "instrumented": false,
+  "host": "mps026088.phys.susx.ac.uk",
+  "pid": 49817,
+  "r25_cells_sha256": "b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544",
+  "b2_cells_sha256": "0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931",
+  "realistic_large_x_sha256": "c1cd3598c23a52051a0eb2695bf67977265383b5fa02977fb61d8251c2cd98a3",
+  "REF_ATOL": 1e-45,
+  "REF_RTOL": 1e-12,
+  "ref": {
+   "u": 0.9090909090909091,
+   "v": 1.0909090909090908,
+   "x": 1555.9589754660415,
+   "x_min": 0.006176451415828349,
+   "z_resp": 6.069595132934193,
+   "predicted": 9.263229868103486e-13,
+   "predicted_no_head": 9.264387967101262e-13,
+   "vs_eq25": 0.09666173646468068,
+   "eq25_note": ""
+  },
+  "reference_time": 0.02596445893868804,
+  "N_plus_9_8": 0.0035120687674621287
+ },
+ "check": "transparency",
+ "ok": true,
+ "r25_cells_sha256": "b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544",
+ "r25_checks_sha256": "65846ae443625e42c5fdc26c2bb06961e3ba107df7934ac681af128d0b253b5c",
+ "b2_checks_sha256": "6bbda526d49dae88caff96b5ab92237d414203f2d3fea469777c09c8e7c6fb97",
+ "b2_cells_sha256": "0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931",
+ "started_unix": 1797560607.431762,
+ "elapsed": 32.72742199897766
+}
