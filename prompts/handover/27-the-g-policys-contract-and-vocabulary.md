@@ -37,6 +37,11 @@ so with the reason, and the user decides.
 
 **Recommended model:** **Opus** for both parts.
 
+> **Re-scoped 2026-12-18, after Part A, on the user's decision. §8 governs Part B; where §2.3, §3, §5 items 5–12
+> and §7 disagree with it, §8 is right.** Part B is **C2 alone**. B3, the classifier's route tests and the dump go
+> to prompt 30, with the layer's removal, once prompt 29 has said what is to replace it. No option of §2.3 is
+> taken. Part A (§1, §2, §5 items 1–4) stands as written and as run (`5301e4a05`).
+
 ---
 
 ## 0. Why this exists
@@ -354,3 +359,133 @@ every deviation classified `STRUCTURALLY REQUIRED`, `IMPLEMENTATION CHOICE` or `
 The copied scripts are records. If they are not `black`-clean, add `docs/handover/g-policy/scripts/` to
 [`docs/UNFORMATTED_RECORDS.md`](../../docs/UNFORMATTED_RECORDS.md) in Part A's commit. Commit messages per
 `CLAUDE.md`. No push, no merge.
+
+---
+
+## 8. Part B as re-scoped (2026-12-18)
+
+### 8.1 The user's decision
+
+Part A ([`READING.md`](../../docs/handover/g-policy/READING.md), `5301e4a05`) found that the classifier decides
+nothing: Q2's rule, with no policy argument, reproduces `crossover_z` bit for bit on every `GkSource` examined. The
+user's reply to the options, in their words:
+
+> It's true that currently `GkSourcePolicy` makes no active decision and serves no purpose. It has a single
+> implementation and it does the same thing for all `Gk` rows. The question is whether we need a policy step at all,
+> or whether there is a clearly correct version of the calculation that we would always want to apply.
+
+> In principle the LG start point is now decoupled from the end-point of the numerical integration. So there are two
+> separate questions: how far *inside* the horizon should the numerical integration go, in order to provide a good
+> initial condition for the integration of the Kummer equation back out to `k/aH ~ 1`, and how close should
+> `k/aH = 1` should the LG representation take over, in order to produce the best downstream output.
+>
+> Neither of those seems to need a *post-integration* policy step. These are questions about how to *build* each
+> row, not how to post-process its output.
+
+> None of C2 (i)-(iii) seem to quite address the main issue, if we do agree.
+
+The orchestrator answered that the user's framing holds, with three qualifications:
+- the absence of coverage gaps comes from `main.py`'s scheduling (L1–L3), not from the repair, and A3 v2 had it
+  before the repair;
+- the exact phase's domain as built is $[z = 0.1, z_{e2}]$ (`PHASE-REPAIR-DESIGN.md` §1.2), so where LG can usefully
+  start is still a measurement;
+- a coverage invariant survives as a construction-time assertion, which is B3's content once the layer goes.
+
+It set out two routes: **(a)** remove the post-hoc step now, with an interim rule; **(b)** do only C2 in 27, and
+fold the layer's removal into prompt 30. The user chose:
+
+> I think probably (b) is the most economical option; we are better off designing the interface when we know what it
+> is supposed to do and how it must work.
+
+> Do C2 in Part B; outline looks right, draft it
+
+On Part A's questions 3 and 4 the user said:
+
+> But presumably we never expect to get a refusal event now?
+
+> I think the incomplete-row dump is there to be switched on if it's wanted. It isn't enabled as part of normal
+> operations. Depends whether we think incomplete rows can ever occur.
+
+The orchestrator answered that on rows the integral reads, none is expected and none was found on any scope.
+However, the top response node is `fail` whenever $(N-1) \bmod 12 + 1 < 5$, which gives 50 rows on `main.py`'s
+default LambdaCDM grid, all of them unconsumed. It also answered that neither dump path can run today
+(READING.md §1 Q3, log observation 1). Both questions go to prompt 30 with B3.
+
+### 8.2 What Part B does
+
+C2, as §3.1 states it for a field that remains, and nothing else:
+1. **`GkSourcePolicy`.** `"maximize-numeric"` leaves `_allowed_numeric_policies`. `"maximize-WKB"` is the one
+   legal value.
+2. **`_classify_crossover`.** The branches for any value other than `"maximize-WKB"` are deleted (READING.md §4 (i):
+   `GkSourcePolicyData.py:541-551` at `5301e4a05`). This includes the `"minimize-WKB"` branch and the `raise` that
+   `"maximize-numeric"` reached. What `"maximize-WKB"` computes does not change by a bit.
+3. **`QuadSourcePolicy`.** Its vocabulary becomes the same single value with the same spelling, and
+   `"maximize_numeric"` goes.
+4. **Both constructors' warnings name the value they rejected**, not the default they substitute.
+5. **`ObjectFactories/GkSourcePolicy.py` stores what the constructor accepted** (log observation 3: today `build`
+   inserts the raw `numeric_policy` before the constructor substitutes the default, so the row and the object
+   disagree). Do the same for `ObjectFactories/QuadSourcePolicy.py` if it has the same shape.
+6. **`StoreFixtures/real_store_fixtures.py`**'s rows that use a deleted value (`:465`, `:481` at `5301e4a05`) take
+   the legal value. The identity tests that needed two distinct policies keep two. They are told apart by another
+   field the key already carries (`Levin_threshold` or `label`), and the log says which and why.
+7. **`crossover_z` is pinned first.** Write a test on Q2's fixtures (the hand-built `GkSource`s of
+   `docs/handover/g-policy/scripts/q3_routes.py` §2 whose route returns a crossover, and at least one with more than
+   one candidate). It is written before any production change, and passes at the dispatch SHA and at the end.
+8. **Tests for C2.**
+   - Each constructor warns with the offending value and keeps the legal one.
+   - The factory's stored row equals the object it returns.
+   - No spelling other than `"maximize-WKB"` is accepted by either class.
+
+   Each new test is mutated once and must fail; say how in the log.
+
+**Not in Part B** (all prompt 30's, after 29):
+- B3's refusal and where it sits;
+- `_classify_crossover`'s route tests (R1–R10);
+- the dump, neither gated nor repaired;
+- the `fail` comment at `GkSourcePolicyData.py:421`;
+- the top-of-grid `fail` rows;
+- `Levin_z` and `Levin_threshold`;
+- `QuadSourcePolicy`'s and the `5pt0` pair's deletion;
+- `main.py`.
+
+`ComputeTargets/tests/test_quadsource_integral.py` is not touched: its stand-in carries no `numeric_policy`, and
+prompt 25 has landed.
+
+### 8.3 Values, keys and the pair
+
+Every production `GkSourcePolicy` and `QuadSourcePolicy` row is `"maximize-WKB"` (§0.1 item 3), so no production key
+and no stored value changes. The fixture store's rows and the fingerprints its tests pin do change. Each pinned
+value that moves is listed in the log, old and new. **No rehearsal pair:** no function that computes a value
+changes, beyond deleting branches no production value reaches. `state/predictions.md` records this decision and the
+diff that justifies it, before any production change (§3.4's rule, kept).
+
+### 8.4 Acceptance for Part B
+
+These replace §5's items 5–12:
+- **5.** The user's decision (§8.1) is quoted in the log, and the diff is §8.2 and nothing more.
+- **6.** `grep -rn 'maximize-numeric\|maximize_numeric\|minimize-WKB'` over the code, `config/`, `StoreFixtures/` and
+  the tests finds nothing. Records under `docs/` and `prompts/` may still name the values.
+- **7.** `crossover_z` is pinned by a test, which passes at the dispatch SHA and at the end.
+- **8.** Each constructor's warning names the value it rejected. The factory stores the accepted value. Each new test
+  was mutated and failed.
+- **9.** The eight test roots: no count falls except by tests the log names as deleted with their subjects, and the
+  rise equals the tests added.
+- **10.** `state/predictions.md` predates every production change and says no pair is needed, with its reason.
+- **11.** The board and the index, as §8.5 says.
+
+### 8.5 The board and the index, in Part B's commit
+
+- `[03-gksource-policy-accepts-a-value-that-raises]` and `[03-quadsource-policy-vocabulary-differs]` move to §4,
+  each with what closed it.
+- `[03-gk-classification-is-diagnosed-and-ignored]` stays open. It was assigned to prompt 30 in the re-scope commit.
+- Part A's log observations not taken up by §8.2 are opened as §3 issues, or added to an existing entry as a dated
+  note:
+  - observations 1 and 2 (the dump; the `fail` comment): a note on `[03-gk-classification-…]`;
+  - observation 4 (POLICY-GEOMETRY's 7 `fail` rows explained): a note on the issue that observation 6 opens.
+    `POLICY-GEOMETRY.md` is another prompt's record and is not edited;
+  - observation 5 (`wkb_reference.PRODUCTION_Z_INIT_LAMBDACDM` is stale): a new issue;
+  - observation 6 (the default LambdaCDM grid stores unconsumed `fail` rows at its top response node): a new issue,
+    assigned to prompt 29/30;
+  - observation 7 (`_classify_Levin` builds the phase twice): a new issue, assigned to prompt 30 with `Levin_z`.
+- The rows for 27, B3 and C2.
+- `docs/OPEN_ISSUES.md` to match, with its count and date corrected.

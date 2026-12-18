@@ -4,6 +4,9 @@
 **Written:** 2026-12-17, with the prompt, after the re-plan · **Runs:** on the laptop, in a worktree of its own.
 
 **Shape:** one subagent, continued across one fixed stop and perhaps a second.
+
+> **Re-scoped 2026-12-18, after Part A (`5301e4a05`), on the user's decision: Part B is C2 alone** (the prompt's
+> §8). §9 below replaces §4–§7 for Part B; §8 still applies at the end. No rehearsal pair is expected.
 - **Part A** is a reading. It changes no production file. It ends in a stop where you put the options to the user.
 - **Part B** implements the user's choice in the same worktree, with the same subagent.
 - **A rehearsal pair** follows only if the prompt's §3.4 calls for one. It is a separate dispatch on the Mac Studio,
@@ -148,3 +151,67 @@ way (§3). Report the commit.
   `handover-remedial`, on the user's word.
 - Report: the commits, the user's choice, the suite counts before and after, whether a pair ran and what it showed,
   and anything opened in §3.
+
+## 9. Part B as re-scoped (2026-12-18)
+
+The user chose route (b): C2 in Part B; B3, the classifier's tests and the dump go to prompt 30 with the layer's
+removal, after 29. The prompt's §8 holds the user's words and Part B's scope. Prompt 25 landed before the re-scope,
+so the merge point in `ComputeTargets/tests/test_quadsource_integral.py` is gone, and Part B does not touch that
+module.
+
+### 9.1 Before dispatch
+
+- **The dispatch SHA for Part B** is the re-scope commit. Bring the worktree to it.
+- **Re-take the eight roots' counts in the worktree at that SHA**, `ComputeTargets` in the background with its output
+  in a file. The Part A baselines (at `e59d650ef`) predate prompt 25's tests.
+- Touch a new scratch marker.
+
+### 9.2 Dispatch
+
+- **Continue Part A's subagent.** Give it the prompt's §8, the user's words as §8.1 quotes them, the dispatch SHA and
+  the new baselines.
+- **The order:**
+  1. `state/predictions.md` (no pair, with its reason);
+  2. the `crossover_z` pinning test, seen to pass at the dispatch SHA;
+  3. the production change;
+  4. the C2 tests, each mutated once;
+  5. the eight roots;
+  6. the log and the board and index edits of §8.5;
+  7. stop.
+- **It commits nothing.** Relay every question word for word.
+
+### 9.3 Review Part B: seven checks
+
+1. **Scope.** `git diff <dispatch SHA> --stat` touches only:
+   - `MetadataConcepts/GkSourcePolicy.py`, `MetadataConcepts/QuadSourcePolicy.py`;
+   - `ComputeTargets/GkSourcePolicyData.py`, and within it only `_classify_crossover`'s non-`maximize-WKB`
+     branches;
+   - `ObjectFactories/GkSourcePolicy.py` and, if §8.2 item 5 applies, `ObjectFactories/QuadSourcePolicy.py`;
+   - `StoreFixtures/real_store_fixtures.py`;
+   - tests;
+   - the log, the board, `docs/OPEN_ISSUES.md` and `var/`.
+
+   `git diff <dispatch SHA> -- main.py config/ extract_*.py tools/ ComputeTargets/QuadSourceIntegral.py
+   ComputeTargets/GkSource.py ComputeTargets/tests/test_quadsource_integral.py` is empty. No factory's columns or
+   keys change.
+2. **C2.** The prompt's §8.4 item 6 grep finds nothing. Read the two constructors: one legal value, the same spelling,
+   and a warning that interpolates the rejected value.
+3. **`crossover_z` did not move.** Run the pinning test yourself at the final tree. Then, in a fresh process at the
+   dispatch SHA (a detached review worktree, removed afterwards), compute `crossover_z` on the same objects and
+   compare with the final tree's by `==`.
+4. **The factory.** Re-run two of the log's mutations yourself, one of them the factory's, and see them fail.
+5. **The suites.** Re-run the eight roots yourself against §9.1's baselines.
+   - No count falls except by tests named as deleted with their subjects, and the rise equals the tests added.
+   - Each pinned fixture value that moved is listed old and new.
+   - `black --check` is clean on every changed `.py` file.
+6. **No pair.** `state/predictions.md`'s mtime predates the first changed production file's. Check its reasoning
+   against the diff: no function that computes or stores a production value changed.
+7. **The bookkeeping.**
+   - The log quotes §8.1 and classifies every deviation.
+   - The two C2 issues are in §4.
+   - `[03-gk-classification-…]` stays open, assigned to 30, with the notes §8.5 names.
+   - The new issues are opened as §8.5 says.
+   - `docs/OPEN_ISSUES.md` matches the board by counting, with its count and date corrected.
+
+If all seven pass, commit Part B by explicit path in the worktree and bring it onto `handover-remedial` as §3 says.
+Then §8.
