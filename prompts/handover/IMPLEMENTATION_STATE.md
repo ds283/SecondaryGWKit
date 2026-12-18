@@ -1,6 +1,6 @@
 # Hand-over campaign — implementation state
 
-**Last updated:** 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · Previously 2026-12-17 (re-planned: prompts 25–33; prompt 14 superseded) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
+**Last updated:** 2026-12-18 (prompt 27 Part B, C2: `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` closed, three `[27-…]` issues opened) · Previously 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
 which is outside them.** Prompt
 00 landed the reconnaissance as
 [`docs/handover/DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md); **prompt
@@ -424,10 +424,10 @@ decisions:
 |---|---|
 | 25 | closes `[13-the-tlg-term-…]`; confirms in $N$, then closes, `[00-tk-lg-truncation-floor]` and `[07-lg-derivative-truncation-at-handover]`; narrows `[05-numeric-region-…]` and `[06-source-spline-…]` |
 | 26 | `[24-qcds-re-match-edges-…]`, `[19-levins-work-on-a-window-…]`, `[08-quadsource-knots-read-through-private-attributes]` |
-| 27 | `[03-gksource-policy-accepts-…]`, `[03-quadsource-policy-vocabulary-differs]` (C2; re-scoped 2026-12-18, `[03-gk-classification-…]` to 30) |
+| 27 | closed `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` (C2, Part B, 2026-12-18); `[03-gk-classification-…]` to 30 |
 | 28 | `[05-numeric-region-…]` and `[06-source-spline-…]` (the decision; 30 the remedy); `[17-kc-with-no-boundary-condition-…]`, which goes Inert there unless the junction moves |
-| 29 | `[03-the-g-crossover-is-one-super-horizon-node-…]`, `[03-numeric-g-consumer-spline-…]` |
-| 30 | `[11-stop-point-root-tolerance]`, and 28's and 29's remedies; `[03-gk-classification-is-diagnosed-and-ignored]` with the $G$ policy layer's removal (from 27, 2026-12-18) |
+| 29 | `[03-the-g-crossover-is-one-super-horizon-node-…]`, `[03-numeric-g-consumer-spline-…]`; `[27-the-default-lambdacdm-grid-stores-…]` (the measurement; 30 the remedy) |
+| 30 | `[11-stop-point-root-tolerance]`, and 28's and 29's remedies; `[03-gk-classification-is-diagnosed-and-ignored]` with the $G$ policy layer's removal (from 27, 2026-12-18); `[27-classify-levin-builds-…]` with `Levin_z` |
 | 31 | `[03-gksource-wkb-holes-above-the-primary-run]` |
 | 32 | `[06-ray-task-output-does-not-reach-the-launch-log]` |
 | 33 | `[11-seam-band-rows-deviate-…]`, `[15-analytic-rad-is-unconverged-…]` |
@@ -452,6 +452,20 @@ branches gone, warnings that name the rejected value, a factory that stores what
 moved. **B3** and `[03-gk-classification-is-diagnosed-and-ignored]` are **assigned to 30**. Part A's findings are
 inputs to **29**: Q2's rule, the top-of-grid `fail` rows that $(N-1) \bmod 12$ sets, and the state of the dump. §3
 still holds **nineteen**; the index's count is unchanged.
+
+**Prompt 27 Part B (C2) was done on 2026-12-18**, on the laptop, Ray-free, with no rehearsal pair: no function that
+computes a value changed beyond deleting branches no production value reaches
+([`state/predictions.md`](../../docs/handover/g-policy/state/predictions.md)). `GkSourcePolicy` and
+`QuadSourcePolicy` accept `"maximize-WKB"` alone, and each warning names the value it rejected. `_classify_crossover`
+keeps only its `"maximize-WKB"` rule. Both factories store the value the object holds. The fixture's two rows that
+held the removed value hold `"maximize-WKB"`, told apart from their partners by `Levin_threshold`. `crossover_z` is
+pinned bit for bit on six hand-built `GkSource`s (`ComputeTargets/tests/test_gk_crossover_pinned.py`). The fixture
+store's golden fingerprint moved in the four classes keyed on the policies, and is a new golden file. **Closed:**
+`[03-gksource-policy-accepts-a-value-that-raises]` and `[03-quadsource-policy-vocabulary-differs]` (§4). **Opened:**
+`[27-wkb-reference-production-z-init-lambdacdm-is-stale]`,
+`[27-the-default-lambdacdm-grid-stores-unconsumed-fail-rows]` (assigned to 29 and 30) and
+`[27-classify-levin-builds-the-wkb-phase-twice]` (assigned to 30). Part A's observations 1 and 2 are a note on
+`[03-gk-classification-is-diagnosed-and-ignored]`. §3 holds **twenty**; the index, **140**.
 
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
@@ -491,7 +505,7 @@ still holds **nineteen**; the index's count is unchanged.
 | 24 | [Certify the phase repair](24-certify-the-phase-repair.md) | **24** — the last of the phase repair's prompts (README §7 **D8**; [`PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4): the store-level certificate of prompts 22 and 23 (CLAUDE.md rule 7). Part A, on the laptop: `tools/store_value_diff.py` learns to read a store at its own tree and to compare two readings under declared, exact pairings across the replaced identity leaves (`rho_gauss_order` → `ep_*`, the $\rho$ solver row → `exact-phase-stepping0`), with digests recomputed so the pairing reaches descendants; the dependency table and the predictions fixed before any build. Part B, on the Mac Studio under the lock: two rehearsal pairs, before at `261f53eb0` and after at Part A's commit — LambdaCDM at the rehearsal scope, and QCD at three $k$ over $3.6\times10^6$–$3\times10^8$ because LambdaCDM declares no point — plus R35 against the LambdaCDM before, which certifies prompts 20–21; readers on the after stores ([`orchestrator/prompt-24.md`](orchestrator/prompt-24.md)) | Opus (A), Sonnet (B) | ✍️ 2026-12-16 | ✅ 2026-12-17: Part A reviewed on the laptop, 6/6 (the tool read again at `261f53eb0`, an independent two-tree pairing, two mutations seen to fail); Part B on the Mac Studio, five builds under one hold of the lock (R35 retired, so B-R35 is against its rebuild, on the user's word), reviewed 7/7: one comparison re-run byte-identical, every headline maximum reproduced from the readings, Q4 recounted from the shards, the store hashes against `KEPT`; the review explained every P3 exceedance and found QCD's `total_converged` flips | *"Teach store_value_diff to read one store and pair two readings"* (Part A); *"Record the phase repair's store-level certificate"* (Part B) | [`logs/24-…`](logs/24-certify-the-phase-repair.md) |
 | 25 | [The seam's residue at the repaired code](25-the-seam-residue-at-the-repaired-code.md) | **25** — B2a rewritten (README §3, re-planned 2026-12-17); laptop, worktree, Ray-free | Opus 5.5 | ✍️ 2026-12-17 | ✅ 2026-12-18: on `handover-25-residue` in its laptop worktree (from `fa91dc6a8`). Part A reviewed 6/6. Part B: the residue run `handover-25-residue-20261218T094448` (208/208 `ok`) and the references run `handover-25-refs-20261218T102718` (32/32), both registered and `done`; two checks stood on the user's rulings of 2026-12-18 (log deviations 13 and 14) | Part A: `466d56816` *"Give the realistic fixture production's WKB producers"*; Part B: `c53204b67` *"Record the seam's residue at the repaired code"*. Landed 2026-12-18 on `handover-remedial` by fast-forward, after a rebase onto prompt 26's and 27 Part A's records (orchestrator review 9/9) | [`logs/25-…`](logs/25-the-seam-residue-at-the-repaired-code.md) |
 | 26 | [Levin at QCD's declared points](26-levin-at-qcds-declared-points.md) | **26** — `[24-qcds-…]`, `[19-levins-work-…]`; Mac Studio, read-only on prompt 24's QCD pairs, Ray-free | Opus | ✍️ 2026-12-17 | ✅ 2026-12-18 on the Mac Studio at `fa91dc6a8`, one session executing and then reviewing (a self-review, 8/8); stopped at §7's scatter condition (FCC-only references do not settle the declared error in 18 of 32 calls), ruled by the user a limit of the reference tool, no QAWO for the 18; on the laptop the copy (371 files) was checked by SHA-256 and review check 4's three rows re-checked over ssh with a reader of its own: the seed draws the same rows, and a re-run of the three from a copy of the scripts equals the store bit for bit in every total, flag and group value and abserr ([`qcd-levin/laptop_recheck/`](../../docs/handover/qcd-levin/laptop_recheck/README.md)) | *"Record handover prompt 26, Levin at QCD's declared points"* | [`logs/26-…`](logs/26-levin-at-qcds-declared-points.md) |
-| 27 | [The $G$ policy's contract and vocabulary](27-the-g-policys-contract-and-vocabulary.md) | **27** — C2 (delete `maximize-numeric`); B3 re-scoped to 30 on 2026-12-18 (§8 of the prompt); laptop, worktree; Part A a reading | Opus | ✍️ 2026-12-17; re-scoped 2026-12-18 | 🟡 **Part A landed 2026-12-18** (`5301e4a05`); **re-scoped the same day by the user: Part B is C2 alone**; Part B not yet dispatched. Record: [`READING.md`](../../docs/handover/g-policy/READING.md) | — | [log](logs/27-the-g-policys-contract-and-vocabulary.md) (Part A) |
+| 27 | [The $G$ policy's contract and vocabulary](27-the-g-policys-contract-and-vocabulary.md) | **27** — C2 (delete `maximize-numeric`); B3 re-scoped to 30 on 2026-12-18 (§8 of the prompt); laptop, worktree; Part A a reading | Opus | ✍️ 2026-12-17; re-scoped 2026-12-18 | ✅ **Part A landed 2026-12-18** (`5301e4a05`); **re-scoped the same day by the user: Part B is C2 alone**. **Part B reviewed on the laptop 2026-12-18, 7/7** (the orchestrator compared `crossover_z` by `float.hex` on 103 `GkSource`s at the dispatch SHA and the final tree, re-ran two mutations and all eight roots): one legal `numeric_policy` in both classes, the warnings name the rejected value, the factories store the accepted one, `crossover_z` pinned, no pair. Record: [`READING.md`](../../docs/handover/g-policy/READING.md) | *"Record handover prompt 27 Part A, the G policy reading"* (Part A); *"Re-scope handover prompt 27's Part B to C2 alone"*; *"Allow one numeric_policy value in both policy classes"* (Part B) | [log](logs/27-the-g-policys-contract-and-vocabulary.md) (Parts A and B) |
 | 28 | The $T$ hand-over depth after the repair | **28** — E1 + E2's measurement; after 25 | — | ⬜ no | ⬜ | — | — |
 | 29 | The $G$ geometry after the repair | **29** — D1 + B4's measurement; D7. Inputs from 27 Part A ([`READING.md`](../../docs/handover/g-policy/READING.md)): Q2's policy-free crossover rule, the top-of-grid `fail` rows, the dump | — | ⬜ no | ⬜ | — | — |
 | 30 | The hand-over geometry, implemented | **30** — 28's and 29's remedies, C1; B3 and the $G$ policy layer's removal (from 27, 2026-12-18) | — | ⬜ no | ⬜ | — | — |
@@ -501,7 +515,7 @@ still holds **nineteen**; the index's count is unchanged.
 | B3 | Give the seam a contract | **B3** → prompt 30 (from 27, re-scoped 2026-12-18) | — | ⬜ no | ⬜ | — | — |
 | B4 | Make `incomplete` unreachable | **B4** → prompt 29 (measurement), 30 or 31 | — | ⬜ no | ⬜ | — | — |
 | C1 | The stop point as an identity | **C1** → prompt 30 | — | ⬜ no | ⬜ | — | — |
-| C2 | The policy vocabulary | **C2** → prompt 27 | — | ⬜ no | ⬜ | — | — |
+| C2 | The policy vocabulary | **C2** → prompt 27 | — | ✍️ in 27 | ✅ done in 27 Part B, 2026-12-18, reviewed 7/7 | — | [log](logs/27-the-g-policys-contract-and-vocabulary.md) |
 | D1 | The $G_k$ consumer spline | **D1** → prompt 29 (measurement), 30 | — | ⬜ no | ⬜ | — | — |
 | D2 | The phase as carried producer→consumer | **D2** → prompt 25 (README §7 D4 moot) | — | ⬜ no | ⬜ | — | — |
 | E1 | Re-take the trade-off on the current grid | **E1** → prompt 28 | — | ⬜ no | ⬜ | — | — |
@@ -549,11 +563,11 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 | 24 | **CERTIFICATION** | The phase repair's store-level certificate (design §4): rehearsal pairs before and after prompts 22–23 and the rectifier's removal, compared by physical identity, with everything outside the WKB classes and their descendants bit-identical and the moves inside them tabulated against predictions fixed before the builds. | 24 | ✅ **Done, 2026-12-17**: Part A at `3329c5da7` on the laptop; Part B on the Mac Studio, L-b and Q-b at `261f53eb0`, L-a and Q-a at `3329c5da7`, the R35 rebuild at `9ac989ae`; exit 1 in all three comparisons, as predicted. **Q1** yes: every outside class bit-identical but for timing and `label`, `QuadSource` included (2,447 and 2,728 value rows). **Q2** yes: unpaired only the two solver rows and the piece tables (3 / 3,477 L, 10 / 9,743 Q). **Q3** within prediction or explained: L $T$ $1.40\times10^{-4}$ rad, $G$ $1.02\times10^{-8}$; Q $T$ $1.51\times10^{-3}$, $G$ phase $1.63\times10^{-3}$ and `G_WKB` $2.32\times10^{-3}$ of the amplitude, an amplitude move below a point; `QuadSourceIntegral` beyond the bar only where it cancels or both $T$ move. **Q4** yes: $1 + n$ pieces on every QCD object; 1,822 partition edges, all at declared points. **Q5** no move, for a rebuild of R35. **Q6** L 55.6 → 34.2 min (Levin work 0.46×); Q 16 h 41 m → 5 h 31 m, per-evaluation, load not separable; WKB $T$ on QCD 5.6×. [`CERTIFICATION.md`](../../docs/handover/CERTIFICATION.md). |
 | 25 | **INSTRUMENT + MEASUREMENT** | Replaces B2a. Part A: production's repaired producers (`TkWKBIntegration`, and `GkWKBIntegration` if it can be driven) write the realistic fixture's WKB rows offline. Part B: B2's 208-cell attribution re-taken with prompt 14's split of the $T$ terms (`f`, `Tnum`, `Tphase`, `Tamp`, `G`), with Filon references at `together` 980 and $10^8$. Answers whether the Liouville–Green term is gone **in $N$**, and what is left for 28 to trade against depth. | 25 | ✅ **Done, 2026-12-18.** **Part A** (laptop worktree, from `fa91dc6a8`): `Case(exact=False)`'s $T$ rows are production's `TkWKBIntegration` rows, matched at $z_{\rm init}$ and run offline on the fixture's own background (`FakeModel` with production's tables, `ComputeTargets/tests/realistic_producers.py`); its $G$ is `GkWKBIntegration`'s rows under `GkSourceFunctions` in 14 of the 18 `test_realistic_fixtures` cells (`BesselPhaseGk` kept at `T-first` 30 and 100, where production builds no WKB $G$). Stored $T$ within $3.4\times10^{-13}$ of the envelope of the exact $T$, $G$ within $4.0\times10^{-13}$ of its amplitude; `test_realistic_fixtures` passes, prompt 14's cell `b=0.2 q-smooth x_resp=100` at Levin $1.040\times10^{-5}$ of scale (unmoved to $10^{-12}$; prompt 14 had $9.03\times10^{-4}$). Six tests added (`test_realistic_producers`); three breakages caught; three existing tests adapted to the producer's rows on the user's ruling of 2026-12-18 (log deviation 10). **Part B, done 2026-12-18:** **Q3** `f` bounds $D$ on `together` (0.907–0.988 of it) and `T-first` (1.106–1.126), `Tnum` on `q-smooth` (0.9985–1.0001); additive at all 16 rungs (interactions $\le4.2\times10^{-11}$ in $N$); $A_i = B_i$ with no exception in 80 (worst 0.059 of the errors). **Q4** yes: `Tphase` and `Tamp` below `terms.md`'s level in all 64 verdicts, at most 0.0020 and 0.0026 of it. **Q5** yes: 8 of 8 `G±q±r` calls honest, worst 0.101 of the declared error. **Q6** `Tphase` flat ($\le2.9\times10^{-10}$ of the scale, no trend); $A_G$ grows as $x_{\rm resp}^{0.91\text{–}1.07}$ to $-2.74\times10^{-9}$ in $N$ at `together` $10^8$, tracking Part A's (a), which grows as $(1.8$–$4.5)\times10^{-16}x_{\rm resp}$ (`[25-the-g-term-…]`). `together` 980: $D = +3.512\times10^{-3}$, `f` 96.1 %, `Tnum` 3.9 %; B2's `TLG` of $1.106\times10^{-4}$ is gone. B2's `R` at the dispatch SHA is not like for like with B2-AT-HEAD's references, since the fixture changed under it in prompt 22. `[13-…]` closed; `[00-tk-lg-…]` and `[07-lg-derivative-…]` closed on their boards; `[05-…]`, `[06-…]` narrowed. Records: [`SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §8, [`docs/handover/residue-25/`](../../docs/handover/residue-25/). |
 | 26 | **MEASUREMENT** | Read-only on prompt 24's QCD stores, on the Mac Studio, Ray-free: where the 65 unconverged rows' failing groups sit against QCD's declared points; their true errors against Filon and tightened references; whether `total_converged` means what it says; the 27 rows that flipped the other way; Levin's work on each side of a point. No production change; a remedy is 26R. | 26 | ✅ **Done, 2026-12-18**, on the Mac Studio at `fa91dc6a8`, read-only and Ray-free; prompt 24's stores and readings byte-identical before and after. The replay (`handover-26-replay-qcd-20261218T003013`) reproduced 67 of 67 rows bit for bit; the references (`handover-26-refs-qcd-20261218T010722`, 113 calls, 3.1 h, cut to 6 h projected) stopped at §7's scatter condition, ruled a limit of the reference tool. **Q1** all 76 failing groups are just below QCD's `T_LO` point ($z = 4.25\times10^7$), declared by $G$, $T_q$ and $T_r$, on sub-intervals 2.67–12.04 wide in $\log(1+z)$. **Q2** 12 referenced: all within their row's request (≤ 0.0041 of it); against their declared error 3 honest, 6 between, 3 dishonest (2.75–7.86×, FCC-only). **Q3** all 8 scored unconverged rows within their request. **Q4** `total_converged` False here means a group stopped at the depth cap with an untrusted leaf, its budget met. **Q5** neither the ripple nor an edge: the depth cap. **Q6** the 27 False→True rows' failures sat in wide Q-b sub-intervals holding the points. **Q7** above/below evaluations per unit $\log(1+z)$: median 0.594, maximum 107 at $K$, $k = 3\times10^8$. **Q8** options (a)–(e), none recommended; the user chose (a) and (b). Closed `[24-qcds-re-match-edges-…]` and `[19-levins-work-…]`; opened `[26-depth-cap-…]`, `[26-route-b-…]` and `[26-tksourcesegment-…]`; a note on `levin-phase-floor`'s `[07b-large-raw-phase-…]`. [`QCD-LEVIN-AT-POINTS.md`](../../docs/handover/QCD-LEVIN-AT-POINTS.md). |
-| 27 | **MEASUREMENT + REMEDY** | B3 + C2. Part A reads whether the $G$ policy layer still decides anything after the repair, and stops with options for the user: keep it and do B3 + C2, remove the classifier and policy objects, or between. Part B implements the choice; C2's deletion of `maximize-numeric` under every option. A rehearsal pair only if the diff can move a stored value. | 27 | 🟡 **Part A landed 2026-12-18** (`5301e4a05`). **Re-scoped the same day by the user** (prompt §8): Part B is C2 alone, with no pair; B3 and the layer's removal go to 30. |
+| 27 | **MEASUREMENT + REMEDY** | B3 + C2. Part A reads whether the $G$ policy layer still decides anything after the repair, and stops with options for the user: keep it and do B3 + C2, remove the classifier and policy objects, or between. Part B implements the choice; C2's deletion of `maximize-numeric` under every option. A rehearsal pair only if the diff can move a stored value. | 27 | ✅ **Part A landed 2026-12-18** (`5301e4a05`). **Re-scoped the same day by the user** (prompt §8): Part B is C2 alone, with no pair; B3 and the layer's removal go to 30. **Part B done 2026-12-18 and reviewed 7/7:** C2 as below; `ComputeTargets/tests` +2 and `ObjectFactories/tests` +8, no test deleted. |
 | B3 | **REMEDY** | Make `quality = "incomplete"` and `type = "fail"` load-bearing; add the missing `_classify_crossover` tests; fix the ungated dump at `main.py:2929`. No prerequisites. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 27** (README §3). **Moved to prompt 30 on 2026-12-18** by the user: B3 becomes a construction-time coverage assertion, designed with the layer's replacement after 29. |
 | B4 | **REMEDY** | Size the $G$ overlap by construction with L1/L2 so that `_classify_crossover` cannot fail on the grid that ships. Needs A3 (the unit is grid intervals) and README §7 **D7**. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 29 and 30 or 31** (README §3). |
 | C1 | **REMEDY** | Tighten `find_phase_extremum`'s `root_scalar` to a floor justified by the method; key the two WKB row types on the numeric row rather than on an absolute-`1e-7` match of a $z\sim10^{12}$ float; filter the stored initial values. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 30** (README §3). |
-| C2 | **REMEDY** | One spelling of `numeric_policy` across both metadata objects, and the maximise-numeric branch either reachable or deleted; fix the two warning messages that lose the offending value. Changes a datastore key, which is free. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 27** (README §3). Owns the three issues README §2 (o) and (p) record, which **prompt 03 opens formally**. |
+| C2 | **REMEDY** | One spelling of `numeric_policy` across both metadata objects, and the maximise-numeric branch either reachable or deleted; fix the two warning messages that lose the offending value. Changes a datastore key, which is free. | 27 | ✅ **Done 2026-12-18 by prompt 27 Part B, reviewed 7/7.** `_allowed_numeric_policies` is `["maximize-WKB"]` in both `MetadataConcepts` classes, and each warning names the value it rejected; `_classify_crossover`'s other branches are deleted; both factories store what the constructor accepted (`accepted_numeric_policy`); the fixture's two rows take the legal value. The branch was deleted, not made reachable (the user, prompt 27 §8.1). No production key and no stored value changed, so no key changed after all. Closed `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]`; the third issue, `[03-gk-classification-…]`, went to 30 with B3. *Before it ran:* ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 27** (README §3). Owns the three issues README §2 (o) and (p) record, which **prompt 03 opens formally**. |
 | D1 | **REMEDY** | The $G_k$ consumer spline at the hand-over: `GkSourcePolicyData.py:638-752` splines the numeric $G$ over source-grid nodes carrying up to 1.24 rad of oscillation per interval, at ×631–×37,700 the solver's error. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 29 and 30** (README §3). Needs A3 first (README §4 item 1). |
 | D2 | **SCOPE QUESTION** | The phase as carried producer→consumer, $\delta\theta\simeq h^4x/384$ growing linearly in $x$, plus the anchoring floor and the storage granularity beneath it. The largest scope question in the campaign — README §7 **D4**. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 25** (README §3). |
 | E1 | **MEASUREMENT** | Re-take `[06-source-spline-residual-vs-handover]`'s stale trade-off table on the curvature-criterion grid, at $b = 0$ **and** $b \ne 0$ — which A1 has now made scoreable. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 28** (README §3). |
@@ -872,29 +886,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   cannot be scored against it. **Next step:** a reference that converges on those rows. Not
   assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
-- **[03-gksource-policy-accepts-a-value-that-raises]** *(opened 2026-10-25 by prompt 03 (A3), from
-  README §2 (o) item 1; indexed since 2026-09-19 as "none yet")* — `GkSourcePolicy` accepts
-  `numeric_policy = "maximize-numeric"` (`MetadataConcepts/GkSourcePolicy.py:6`, checked at
-  `:25-30`). The value persists and joins `GkSourcePolicyData`'s key, and `_classify_crossover`
-  raises on it (`ComputeTargets/GkSourcePolicyData.py:472-475`): it branches only on
-  `"maximize-WKB"` (`:457`) and `"minimize-WKB"` (`:465`), and the latter fails the constructor's
-  check. So the branch at `:465-470` cannot be reached by any constructible value. The raise fires
-  only on a `mixed` row with a non-empty band, inside a Ray remote. **Impact:** latent; every caller
-  passes `"maximize-WKB"` (`main.py:4321-4344`, `extract_QuadSourceIntegral_data.py:1189-1197`,
-  `config/defaults.py:190-202`), and only the fixture store writes `"maximize-numeric"`
-  (`StoreFixtures/real_store_fixtures.py:464`, `:480`). **Owner: C2.** Measurement:
-  [`a3-v2/policy-geometry/issues.md`](../../docs/handover/a3-v2/policy-geometry/issues.md) item 1.
-  Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[03-quadsource-policy-vocabulary-differs]** *(opened 2026-10-25 by prompt 03 (A3), from README
-  §2 (o) item 2)* — `QuadSourcePolicy` spells the value `"maximize_numeric"`
-  (`MetadataConcepts/QuadSourcePolicy.py:6`), a third spelling beside `"maximize-numeric"` and
-  `"minimize-WKB"`. Nothing reads the field, though it keys `QuadSourceIntegral`. Both constructors
-  reassign the offending value to the default before formatting their warning
-  (`GkSourcePolicy.py:25-30`, `QuadSourcePolicy.py:60-65`), so the warning prints the default.
-  **Impact:** none on a run today. **Owner: C2.** Measurement: the same `issues.md`, item 2.
-  Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
 - **[03-gk-classification-is-diagnosed-and-ignored]** *(opened 2026-10-25 by prompt 03 (A3), from
   README §2 (p); narrowed in the index the same day by prompt 11)* — `_classify_crossover`
   (`GkSourcePolicyData.py:287-504`) can return `quality = "incomplete"` (`:358`, `:374`, `:390`) or
@@ -914,6 +905,22 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   replacement once 29 has measured $G$'s geometry, when it is known what that interface must do (the user: "we are
   better off designing the interface when we know what it is supposed to do and how it must work").
   ([`g-policy/READING.md`](../../docs/handover/g-policy/READING.md) §1 Q2, Q3; prompt 27 §8.)
+
+  **Note (2026-12-18, prompt 27 Part B), from Part A's log observations 1 and 2.** Two corrections for prompt 30:
+  - **No incomplete-row dump can run today, flag or no flag.** `validate_GkSourcePolicy_work`
+    (`main.py:3221-3228`), the "ungated dump" above, is never passed to a `RayWorkPool` (`GkSourcePolicy_queue`
+    passes `validation_handler=None`, `:3262-3276`). The gated path (`:3131-3144`) lists only rows that existed
+    before the run. `dump_incomplete_GkSourcePolicy` (`:2813-2884`) reads `obj.z_response`, which
+    `GkSourcePolicyData` lacks, so it would raise `AttributeError` in a Ray task whose reference is discarded.
+    The user: the dump "is there to be switched on if it's wanted"; whether it is repaired, gated or removed is
+    30's, with B3.
+  - **A `fail` row's comment is false when its numeric region has 1–4 points.** `GkSourcePolicyData.py:421` writes
+    "No WKB region and no numeric region" on every `fail`. The top-of-grid rows
+    (`[27-the-default-lambdacdm-grid-stores-unconsumed-fail-rows]`) have a numeric region of 2–4 points, recorded
+    beside it as `numeric_spline_points`. B3's refusal must name the geometric reason.
+
+  Prompt 27 Part B deleted `_classify_crossover`'s branches for values other than `"maximize-WKB"`; the lines cited
+  above `:470` are unchanged, and the routes this issue names are unchanged.
 
 - **[03-the-g-crossover-is-one-super-horizon-node-on-every-complete-row]** *(opened 2026-10-25 by
   prompt 03 (A3), from its census; not acted on)* — On all 71 `mixed`/`complete` rows of A3 v2,
@@ -948,6 +955,48 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   `complete` rows. Whether a hole is the producer's or the grid's is not measured. **Next step:**
   none until B4. Measurement: `POLICY-GEOMETRY.md` §8; `issues.md` item 6. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
+
+- **[27-wkb-reference-production-z-init-lambdacdm-is-stale]** *(opened 2026-12-18 by prompt 27 Part B, from Part
+  A's log observation 5)* — `ComputeTargets/tests/wkb_reference.PRODUCTION_Z_INIT_LAMBDACDM` is
+  $2.0636395964161516\times10^{16}$. At `e59d650ef`, `_solve_horizon_exit(LambdaCDM, k = 3\times10^8, -5)` gives
+  $2.0636395964154036\times10^{16}$, a relative difference of $3.6\times10^{-13}$. The comment above it
+  (`wkb_reference.py:99-100`) says both constants "reproduce to the digits below on this tree"; the QCD constant does.
+  The version-2 source grid built at the constant has 1740 nodes but digest `9ccf7e6a`, not A3 v2's `8d1d43b6`, which
+  the solver's value gives. **Impact:** a figure taken at the constant is taken on a grid that differs from
+  production's in its node values, not its count. The `tolerance-convergence` scripts that import the constant were
+  run on the tree that wrote it, and are records. Which change moved the solver's value is not established.
+  **Next step:** find the change; then either recompute the constant, with a test that it equals the solver's value,
+  or replace it by a call. Not assigned. Measurement: [`g-policy/READING.md`](../../docs/handover/g-policy/READING.md)
+  preamble; Part A's log, deviation 3. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[27-the-default-lambdacdm-grid-stores-unconsumed-fail-rows]** *(opened 2026-12-18 by prompt 27 Part B, from
+  Part A's log observations 6 and 4)* — On `main.py`'s default LambdaCDM grid, `_classify_crossover` writes a
+  `fail` `GkSourcePolicyData` at the top response node of every $k$: 50 rows. `winnow(12)` anchors the response grid
+  at the lowest source node, so the top response node has $(N-1) \bmod 12 + 1$ source nodes at or above it, all
+  super-horizon with no WKB data. When that is below `MIN_SPLINE_DATA_POINTS` = 5, the row is `fail`. $N = 1778$
+  gives 2. The same arithmetic gives the 3 `fail` rows on prompt 24's QCD stores ($N = 1468$) and **explains the 7
+  `fail` rows of verification 5.5's 462-row store** ($N = 784$, 7 $k$), which `POLICY-GEOMETRY.md` §2 (`:352`)
+  left "unexplained". That record is another prompt's and is not edited. `main.py` builds a `QuadSourceIntegral`
+  only for responses strictly below `z_source_sample[10]` (`main.py:3296-3304`), so no such row is ever consumed.
+  **Impact:** none on a computed value. Every run at the defaults stores the rows and prints them in its statistics,
+  and a refusal placed where `fail` is detected would fire on them (READING.md §3.4). **Next step:** decide with B3
+  whether the response grid stops below the top source node, the policy stage skips responses the integral will not
+  read, or the rows stay and are labelled. Measurement:
+  [`g-policy/READING.md`](../../docs/handover/g-policy/READING.md) §1 Q3, §3.1–§3.2. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+  **Assigned (2026-12-18): prompts 29 and 30**, by prompt 27 §8.5, on the user's re-scope: 29 measures $G$'s
+  geometry, of which this row's coverage is part, and 30 designs B3's construction-time assertion, which must not
+  fire on a row nobody reads.
+
+- **[27-classify-levin-builds-the-wkb-phase-twice]** *(opened 2026-12-18 by prompt 27 Part B, from Part A's log
+  observation 7)* — `_classify_Levin` (`GkSourcePolicyData.py:313`) builds the WKB phase for its diagnostic
+  `Levin_z`, as `_create_functions` does again for the consumer (`:825`). **Impact:** cost only, once per
+  `GkSourcePolicyData`; no value depends on it, since `Levin_z` is a diagnostic (Part A, §0.1 item 2). Not
+  measured. **Next step:** goes with `Levin_z` and `Levin_threshold`, whose future is prompt 30's.
+  Measurement: none; prompt 27's log, Part A observation 7. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Assigned (2026-12-18): prompt 30**, by prompt 27 §8.5, with `Levin_z`, which prompt 27 §8.2 leaves to 30.
 
 **Assigned here, held on another board:**
 
@@ -993,6 +1042,45 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by prompt 27 Part B (C2), 2026-12-18:
+
+- **[03-gksource-policy-accepts-a-value-that-raises]** *(opened 2026-10-25 by prompt 03 (A3), from
+  README §2 (o) item 1; indexed since 2026-09-19 as "none yet")* — `GkSourcePolicy` accepts
+  `numeric_policy = "maximize-numeric"` (`MetadataConcepts/GkSourcePolicy.py:6`, checked at
+  `:25-30`). The value persists and joins `GkSourcePolicyData`'s key, and `_classify_crossover`
+  raises on it (`ComputeTargets/GkSourcePolicyData.py:472-475`): it branches only on
+  `"maximize-WKB"` (`:457`) and `"minimize-WKB"` (`:465`), and the latter fails the constructor's
+  check. So the branch at `:465-470` cannot be reached by any constructible value. The raise fires
+  only on a `mixed` row with a non-empty band, inside a Ray remote. **Impact:** latent; every caller
+  passes `"maximize-WKB"` (`main.py:4321-4344`, `extract_QuadSourceIntegral_data.py:1189-1197`,
+  `config/defaults.py:190-202`), and only the fixture store writes `"maximize-numeric"`
+  (`StoreFixtures/real_store_fixtures.py:464`, `:480`). **Owner: C2.** Measurement:
+  [`a3-v2/policy-geometry/issues.md`](../../docs/handover/a3-v2/policy-geometry/issues.md) item 1.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Closed 2026-12-18 by prompt 27 Part B (C2), on the user's decision (prompt 27 §8.1).** `"maximize-numeric"` left
+  `_allowed_numeric_policies`, which is now `["maximize-WKB"]`, and `_classify_crossover`'s `"minimize-WKB"` branch
+  and its `raise` were deleted: what `"maximize-WKB"` computes is unchanged, and
+  `ComputeTargets/tests/test_gk_crossover_pinned.py` pins `crossover_z` bit for bit on six hand-built `GkSource`s,
+  written and passing before the change. `ObjectFactories/GkSourcePolicy.py` now stores the value the constructor
+  accepts. The fixture's row took `"maximize-WKB"`, and stays distinct by `Levin_threshold`. No production key or
+  value moved, so no rehearsal pair ([`state/predictions.md`](../../docs/handover/g-policy/state/predictions.md)).
+  Tests: `ObjectFactories/tests/test_policy_vocabulary.py`.
+
+- **[03-quadsource-policy-vocabulary-differs]** *(opened 2026-10-25 by prompt 03 (A3), from README
+  §2 (o) item 2)* — `QuadSourcePolicy` spells the value `"maximize_numeric"`
+  (`MetadataConcepts/QuadSourcePolicy.py:6`), a third spelling beside `"maximize-numeric"` and
+  `"minimize-WKB"`. Nothing reads the field, though it keys `QuadSourceIntegral`. Both constructors
+  reassign the offending value to the default before formatting their warning
+  (`GkSourcePolicy.py:25-30`, `QuadSourcePolicy.py:60-65`), so the warning prints the default.
+  **Impact:** none on a run today. **Owner: C2.** Measurement: the same `issues.md`, item 2.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Closed 2026-12-18 by prompt 27 Part B (C2).** `QuadSourcePolicy`'s vocabulary is `["maximize-WKB"]`, spelled as
+  `GkSourcePolicy`'s; `"maximize_numeric"` is gone. Both constructors now call `accepted_numeric_policy`, whose
+  warning names the rejected value and then the default it substitutes, and both factories store the accepted value.
+  Tests: `ObjectFactories/tests/test_policy_vocabulary.py`, each mutated and seen to fail (prompt 27's log).
 
 Closed by prompt 25, 2026-12-18:
 

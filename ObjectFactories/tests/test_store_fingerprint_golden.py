@@ -12,10 +12,12 @@ names.
   `build_full_store()` is the committed golden file `GOLDEN`.
 - `TestConfigFingerprint`: `config/fingerprint.py` and the config's naming of it.
 
-The golden files are under `data/`, one per format change and never overwritten. `GOLDEN` is the
-current one, handover prompt 23's, at format 8: `GkWKBIntegration`'s key holds the exact phase's
-settings in place of the residual table's Gauss order, and its pieces (`GkWKBPiece`) are among its
-value tables. `GOLDEN_07`, format 7, is handover prompt 22's, which did the same for
+The golden files are under `data/`, one per format change, or per change of the fixture store's
+content, and never overwritten. `GOLDEN` is the current one, handover prompt 27's, at format 8: the
+fixture's first `GkSourcePolicy` and `QuadSourcePolicy` rows hold `"maximize-WKB"` in place of
+the value prompt 27 removed from both classes' vocabulary. `GOLDEN_08`, format 8,
+is handover prompt 23's: `GkWKBIntegration`'s key holds the exact phase's settings in place of the
+residual table's Gauss order, and its pieces (`GkWKBPiece`) are among its value tables. `GOLDEN_07`, format 7, is handover prompt 22's, which did the same for
 `TkWKBIntegration` (`TkWKBPiece`). `GOLDEN_06`, format 6, is `datastore-integrity-09c`'s with
 DatastoreKit's `encoding_format` added.
 
@@ -47,7 +49,8 @@ from StoreFixtures.real_store_fixtures import build_full_store
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data"
-GOLDEN = DATA / "full_store_fingerprint_handover-23.json"
+GOLDEN = DATA / "full_store_fingerprint_handover-27.json"
+GOLDEN_08 = DATA / "full_store_fingerprint_handover-23.json"
 GOLDEN_07 = DATA / "full_store_fingerprint_handover-22.json"
 GOLDEN_06 = DATA / "full_store_fingerprint_runregistry-extraction-06.json"
 GOLDEN_09C = DATA / "full_store_fingerprint_datastore-integrity-09c.json"
@@ -200,7 +203,7 @@ class TestConfigFingerprint(_FullStores):
         identities, a GkSourcePolicyData's key names its GkSource, and a QuadSourceIntegral's names
         its GkSourcePolicyData, so those three move with it. Nothing else.
         """
-        golden = json.loads(GOLDEN.read_text())
+        golden = json.loads(GOLDEN_08.read_text())
         old = json.loads(GOLDEN_07.read_text())
         self.assertEqual(
             (golden["fingerprint_format"], old["fingerprint_format"]), (8, 7)
@@ -214,6 +217,33 @@ class TestConfigFingerprint(_FullStores):
             moved, {"GkWKBIntegration", "GkSource", "GkSourcePolicyData", QSI}
         )
         self.assertEqual(set(golden["classes"]), set(old["classes"]))
+
+    def test_prompt_27_moved_only_the_classes_keyed_on_the_policies(self):
+        """Handover prompt 27 changed the fixture, not the format: the first GkSourcePolicy and
+        QuadSourcePolicy rows hold "maximize-WKB" where they held the value prompt 27 removed
+        ([03-gksource-policy-accepts-a-value-that-raises]). A GkSourcePolicyData's key names its
+        GkSourcePolicy, and a QuadSourceIntegral's names its GkSourcePolicyData and its
+        QuadSourcePolicy, so those two move with them. Nothing else, and no count.
+        """
+        golden = json.loads(GOLDEN.read_text())
+        old = json.loads(GOLDEN_08.read_text())
+        self.assertEqual(
+            (golden["fingerprint_format"], old["fingerprint_format"]), (8, 8)
+        )
+        moved = {
+            name
+            for name in golden["classes"]
+            if golden["classes"][name] != old["classes"].get(name)
+        }
+        self.assertEqual(
+            moved,
+            {"GkSourcePolicy", "QuadSourcePolicy", "GkSourcePolicyData", QSI},
+        )
+        self.assertEqual(set(golden["classes"]), set(old["classes"]))
+        for name in moved:
+            self.assertEqual(
+                golden["classes"][name]["count"], old["classes"][name]["count"]
+            )
 
 
 if __name__ == "__main__":

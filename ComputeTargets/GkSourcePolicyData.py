@@ -470,9 +470,6 @@ def _classify_crossover(source: GkSource, policy: GkSourcePolicy) -> dict:
             )
 
         else:
-            # get numeric policy from the policy object
-            policy_name = policy.numeric_policy
-
             # Can assume there is an overlap. Filter out all values in the overlapping region.
             overlap_values = _filter_values_from_range(
                 source,
@@ -529,26 +526,21 @@ def _classify_crossover(source: GkSource, policy: GkSourcePolicy) -> dict:
 
                 quality = target_quality
 
-                # on the maximize-WKB policy we should switch to WKB as soon as possible
-                if policy_name == "maximize-WKB":
-                    sorted_values = sorted(
-                        filtered_values, key=lambda v: v["value"].z_source, reverse=True
-                    )
-                    crossover_z = sorted_values[0]["value"].z_source
-                    break
-
-                # on the maximize-numeric policy we should switch to WKB as late as possible
-                elif policy_name == "minimize-WKB":
-                    sorted_values = sorted(
-                        filtered_values, key=lambda v: v["value"].z_source
-                    )
-                    crossover_z = sorted_values[0]["value"].z_source
-                    break
-
-                else:
-                    raise RuntimeError(
-                        f'Unknown GkSourcePolicy numeric policy "{policy_name}"'
-                    )
+                # switch to WKB as soon as possible: the highest-redshift candidate of the band.
+                # This is the "maximize-WKB" policy, the one value GkSourcePolicy accepts since
+                # handover prompt 27, which deleted the branch for a lowest-candidate rule and the
+                # raise that any other value reached
+                # ([03-gksource-policy-accepts-a-value-that-raises]). No production value reached
+                # either; crossover_z is pinned bit for bit by
+                # ComputeTargets/tests/test_gk_crossover_pinned.py. Whether a post-integration
+                # policy step stays at all is prompt 30's question
+                # ([03-gk-classification-is-diagnosed-and-ignored]). The policy argument is no
+                # longer read here; the signature stays until then
+                sorted_values = sorted(
+                    filtered_values, key=lambda v: v["value"].z_source, reverse=True
+                )
+                crossover_z = sorted_values[0]["value"].z_source
+                break
 
             if crossover_z is None:
                 # should get enough points for a good spline if we set the crossover scale to _primary_WKB_largest_z, since

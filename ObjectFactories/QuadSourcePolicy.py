@@ -26,7 +26,12 @@ class sqla_QuadSourcePolicy_factory(SQLAFactoryBase):
     @staticmethod
     def build(payload, conn, table, inserter, tables, inserters):
         Levin_threshold = payload["Levin_threshold"]
-        numeric_policy = payload["numeric_policy"]
+        # match and store the value the object will hold, not the raw request: the constructor
+        # substitutes the default for a rejected value, and the row must say what the object says
+        # (handover prompt 27, Part A's log observation 3)
+        numeric_policy = QuadSourcePolicy.accepted_numeric_policy(
+            payload["numeric_policy"]
+        )
 
         label = payload.get("label", None)
 

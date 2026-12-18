@@ -3,7 +3,11 @@ from typing import Optional
 from datastorekit import DatastoreObject
 from config.defaults import DEFAULT_LEVIN_THRESHOLD, DEFAULT_QUADSOURCE_NUMERIC_POLICY
 
-_allowed_numeric_policies = ["maximize_numeric", "maximize-WKB"]
+# One value, spelled as GkSourcePolicy spells it, since handover prompt 27
+# ([03-quadsource-policy-vocabulary-differs]): this list held a second value, spelled differently
+# from GkSourcePolicy's spelling of it. Nothing reads this field (see the class docstring); the
+# value is the policy's identity in the store.
+_allowed_numeric_policies = ["maximize-WKB"]
 
 
 class QuadSourcePolicy(DatastoreObject):
@@ -57,12 +61,23 @@ class QuadSourcePolicy(DatastoreObject):
 
         self._Levin_threshold = Levin_threshold
 
-        if numeric_policy not in _allowed_numeric_policies:
-            numeric_policy = DEFAULT_QUADSOURCE_NUMERIC_POLICY
-            print(
-                f'!! Unknown Quadsource numeric policy "{numeric_policy}". Defaulting to policy "{DEFAULT_QUADSOURCE_NUMERIC_POLICY}"'
-            )
-        self._numeric_policy = numeric_policy
+        self._numeric_policy = QuadSourcePolicy.accepted_numeric_policy(numeric_policy)
+
+    @staticmethod
+    def accepted_numeric_policy(numeric_policy: str) -> str:
+        """
+        The numeric_policy a QuadSourcePolicy holds when asked for ``numeric_policy``: the request
+        if it is allowed, otherwise the default, with a warning that names the rejected value (it
+        used to name the default it substituted). The factory's build() stores this value, not the
+        request, so that the row and the object it returns agree.
+        """
+        if numeric_policy in _allowed_numeric_policies:
+            return numeric_policy
+
+        print(
+            f'!! Unknown Quadsource numeric policy "{numeric_policy}". Defaulting to policy "{DEFAULT_QUADSOURCE_NUMERIC_POLICY}"'
+        )
+        return DEFAULT_QUADSOURCE_NUMERIC_POLICY
 
     @property
     def Levin_threshold(self) -> float:

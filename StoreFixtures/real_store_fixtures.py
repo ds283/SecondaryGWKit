@@ -461,8 +461,11 @@ FULL_REPLICATED_ROWS: RowSet = with_rows(
                 "serial": 1,
                 "version": 1,
                 "label": "policy-a",
+                # "maximize-WKB" is the one legal value since handover prompt 27, which removed
+                # the value this row held; the two policies stay distinct by Levin_threshold, a
+                # key leaf
                 "Levin_threshold": 0.1,
-                "numeric_policy": "maximize-numeric",
+                "numeric_policy": "maximize-WKB",
             },
             {
                 "serial": 2,
@@ -477,8 +480,10 @@ FULL_REPLICATED_ROWS: RowSet = with_rows(
                 "serial": 1,
                 "version": 1,
                 "label": "qpolicy-a",
+                # as for GkSourcePolicy serial 1 above: "maximize-WKB" since handover prompt 27, and
+                # told apart from serial 2 by Levin_threshold
                 "Levin_threshold": 0.1,
-                "numeric_policy": "maximize-numeric",
+                "numeric_policy": "maximize-WKB",
             },
             # a second policy, so that a QuadSourceIntegral's quad_policy_serial can be varied to
             # another real parent (prompts/datastore-integrity, prompt 08): varying it to a

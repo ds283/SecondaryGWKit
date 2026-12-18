@@ -3,7 +3,11 @@ from typing import Optional
 from datastorekit import DatastoreObject
 from config.defaults import DEFAULT_LEVIN_THRESHOLD, DEFAULT_GKSOURCE_NUMERIC_POLICY
 
-_allowed_numeric_policies = ["maximize-numeric", "maximize-WKB"]
+# One value since handover prompt 27 ([03-gksource-policy-accepts-a-value-that-raises]): a second
+# value used to be accepted here, which _classify_crossover had no branch for and raised on, so it
+# was legal and unusable. Every caller passes "maximize-WKB". Whether a policy step stays at all is
+# prompt 30's question ([03-gk-classification-is-diagnosed-and-ignored]).
+_allowed_numeric_policies = ["maximize-WKB"]
 
 
 class GkSourcePolicy(DatastoreObject):
@@ -22,12 +26,23 @@ class GkSourcePolicy(DatastoreObject):
 
         self._Levin_threshold = Levin_threshold
 
-        if numeric_policy not in _allowed_numeric_policies:
-            numeric_policy = DEFAULT_GKSOURCE_NUMERIC_POLICY
-            print(
-                f'!! Unknown GkSource numeric policy "{numeric_policy}". Defaulting to policy "{DEFAULT_GKSOURCE_NUMERIC_POLICY}"'
-            )
-        self._numeric_policy = numeric_policy
+        self._numeric_policy = GkSourcePolicy.accepted_numeric_policy(numeric_policy)
+
+    @staticmethod
+    def accepted_numeric_policy(numeric_policy: str) -> str:
+        """
+        The numeric_policy a GkSourcePolicy holds when asked for ``numeric_policy``: the request if
+        it is allowed, otherwise the default, with a warning that names the rejected value (it used
+        to name the default it substituted). The factory stores this value, not the request, so that
+        the row and the object it returns agree.
+        """
+        if numeric_policy in _allowed_numeric_policies:
+            return numeric_policy
+
+        print(
+            f'!! Unknown GkSource numeric policy "{numeric_policy}". Defaulting to policy "{DEFAULT_GKSOURCE_NUMERIC_POLICY}"'
+        )
+        return DEFAULT_GKSOURCE_NUMERIC_POLICY
 
     @property
     def Levin_threshold(self) -> float:

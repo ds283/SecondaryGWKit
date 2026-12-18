@@ -455,7 +455,7 @@ class TestReadTable(_Case):
             self.read(Levin_threshold=2.5, numeric_policy="maximize-WKB"), []
         )
         self.assertEqual(
-            self.read(Levin_threshold=1.5, numeric_policy="maximize_numeric"), []
+            self.read(Levin_threshold=1.5, numeric_policy="no-such-policy"), []
         )
         after = self.s.conn.execute(sqla.select(sqla.func.count()).select_from(table))
         self.assertEqual(after.scalar(), before)
