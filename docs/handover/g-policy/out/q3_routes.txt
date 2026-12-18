@@ -1,0 +1,149 @@
+script q3_routes.py sha256 73f53c6c5219e2c77a1d4a4c1f56f65670df828270ea5819656bf4b54ff626ee
+imports q2q3_geometry.py sha256 7c6c0d36b44e0ac37b99b238b96412019e734141933e61d7d157b7d90d7caa03
+python 3.13.16
+
+## 1. The fixture store's GkSources (StoreFixtures/real_store_fixtures.py)
+
+### fixture shard 0, GkSource serial 1
+- geometry: 3 values at z_source [100000.0, 10.0, 1000.0], z_response 0.0; has_numeric [False, False, False], has_WKB [False, False, False]
+- numeric_smallest_z = None; primary_WKB_largest_z = None; z_sample min/max = 10.0 / 100000.0
+- maximize-WKB: type=fail quality=incomplete crossover_z=None (node ids []) metadata={'comment': 'No WKB region and no numeric region'}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=fail quality=incomplete crossover_z=None
+
+### fixture shard 0, GkSource serial 2
+- geometry: 2 values at z_source [100000.0, 1000.0], z_response 10.0; has_numeric [False, False], has_WKB [False, False]
+- numeric_smallest_z = None; primary_WKB_largest_z = None; z_sample min/max = 1000.0 / 100000.0
+- maximize-WKB: type=fail quality=incomplete crossover_z=None (node ids []) metadata={'comment': 'No WKB region and no numeric region'}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=fail quality=incomplete crossover_z=None
+
+### fixture shard 1, GkSource serial 3
+- geometry: 1 values at z_source [100000.0], z_response 0.0; has_numeric [False], has_WKB [False]
+- numeric_smallest_z = None; primary_WKB_largest_z = None; z_sample min/max = 100000.0 / 100000.0
+- maximize-WKB: type=fail quality=incomplete crossover_z=None (node ids []) metadata={'comment': 'No WKB region and no numeric region'}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=fail quality=incomplete crossover_z=None
+
+fixture GkSources: 3; policy-free rule equal on 3
+
+## 2. One hand-built GkSource per route (assembled by assemble_GkSource_values)
+
+### R1 fail: four numeric nodes, no WKB (the top of a production response grid)
+- geometry: pattern (lowest first) nnnn over z 1.778e+14..1e+15
+- numeric_smallest_z = 177827941003892.28; primary_WKB_largest_z = None; z_sample min/max = 177827941003892.28 / 1000000000000000.0
+- maximize-WKB: type=fail quality=incomplete crossover_z=None (node ids []) metadata={'numeric_spline_points': 4, 'comment': 'No WKB region and no numeric region'}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=fail quality=incomplete crossover_z=None
+
+### R2 numeric/incomplete: three WKB-only nodes at the bottom, six numeric above
+- geometry: pattern (lowest first) wwwnnnnnn over z 1e+05..1e+07
+- numeric_smallest_z = 562341.3251903491; primary_WKB_largest_z = 316227.7660168379; z_sample min/max = 100000.0 / 10000000.0
+- maximize-WKB: type=numeric quality=incomplete crossover_z=None (node ids []) metadata={'WKB_spline_points': 3, 'comment': 'No WKB region. Numeric region does not cover full range. numeric_smallest_z=5.6234e+05, z_sample.min=1e+05'}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=numeric quality=incomplete crossover_z=None
+
+### R3 WKB/incomplete: six WKB-only nodes, three numeric-only above
+- geometry: pattern (lowest first) wwwwwwnnn over z 1e+05..1e+07
+- numeric_smallest_z = 3162277.6601683795; primary_WKB_largest_z = 1778279.410038923; z_sample min/max = 100000.0 / 10000000.0
+- maximize-WKB: type=WKB quality=incomplete crossover_z=None (node ids []) metadata={'numeric_spline_points': 3, 'comment': 'No numeric region. WKB region does not cover full range. primary_WKB_largest_z=1.7783e+06, z_sample.max=1e+07'}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=WKB quality=incomplete crossover_z=None
+
+### R4a mixed/incomplete, disjoint: six WKB-only nodes, six numeric-only above
+- geometry: pattern (lowest first) wwwwwwnnnnnn over z 1e+05..5.623e+07
+- numeric_smallest_z = 3162277.6601683795; primary_WKB_largest_z = 1778279.410038923; z_sample min/max = 100000.0 / 56234132.51903491
+- maximize-WKB: type=mixed quality=incomplete crossover_z=3162277.6601683795 (node ids [106]) metadata={'comment': 'WKB and numeric regions are both present, but the numeric region does not overlap with the primary WKB region'}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=mixed quality=incomplete crossover_z=3162277.6601683795
+
+### R4b mixed/incomplete, one shared node: five WKB-only, one node with both, five numeric-only (numeric_smallest_z == primary_WKB_largest_z)
+- geometry: pattern (lowest first) wwwwwbnnnnn over z 1e+05..3.162e+07
+- numeric_smallest_z = 1778279.410038923; primary_WKB_largest_z = 1778279.410038923; z_sample min/max = 100000.0 / 31622776.60168379
+- maximize-WKB: type=mixed quality=incomplete crossover_z=1778279.410038923 (node ids [105]) metadata={'comment': 'WKB and numeric regions are both present, but the numeric region does not overlap with the primary WKB region'}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=mixed quality=incomplete crossover_z=1778279.410038923
+
+### R5 mixed/minimal by the fallback: five WKB-only, an overlap of exactly two nodes, four numeric-only
+- geometry: pattern (lowest first) wwwwwbbnnnn over z 1e+05..3.162e+07
+- numeric_smallest_z = 1778279.410038923; primary_WKB_largest_z = 3162277.6601683795; z_sample min/max = 100000.0 / 31622776.60168379
+- maximize-WKB: type=mixed quality=minimal crossover_z=3162277.6601683795 (node ids [106]) metadata={'comment': 'Calculation of crossover_z did not yield a result. Crossover set to largest z in primary WKB region: z=3.1623e+06. Numeric spline contains 6 points. WKB spline contains 7 points.'}
+- policy-free rule equal by ==: True; band fallback; candidates 0; lowest candidate None
+- maximize-numeric: type=mixed quality=minimal crossover_z=3162277.6601683795
+
+### R6 mixed/minimal from band 9 (A3 v2's one minimal row is this kind): a narrow overlap whose interior clearances are all below 0.01
+- geometry: pattern (lowest first) wwwbbbbbnnn over z 3.9e+10..4.3e+10
+- numeric_smallest_z = 40159265545.18849; primary_WKB_largest_z = 41758731820.25693; z_sample min/max = 39000000000.0 / 43000000000.0
+- maximize-WKB: type=mixed quality=minimal crossover_z=41352989977.66553 (node ids [106]) metadata={}
+- policy-free rule equal by ==: True; band 9; candidates 3; lowest candidate 40553294958.979744
+- maximize-numeric: raises RuntimeError: Unknown GkSourcePolicy numeric policy "maximize-numeric"
+
+### R7 mixed/complete with many candidates in band 0
+- geometry: pattern (lowest first) wwwwwbbbbbbbbbbbbbbbbbbbbnnnnn over z 1e+05..1.778e+12
+- numeric_smallest_z = 1778279.410038923; primary_WKB_largest_z = 100000000000.0; z_sample min/max = 100000.0 / 1778279410038.9229
+- maximize-WKB: type=mixed quality=complete crossover_z=17782794100.38923 (node ids [121]) metadata={}
+- policy-free rule equal by ==: True; band 0; candidates 15; lowest candidate 5623413.251903491
+- maximize-numeric: raises RuntimeError: Unknown GkSourcePolicy numeric policy "maximize-numeric"
+
+### R8 numeric/complete
+- geometry: pattern (lowest first) nnnnnnnn over z 1e+05..5.623e+06
+- numeric_smallest_z = 100000.0; primary_WKB_largest_z = None; z_sample min/max = 100000.0 / 5623413.251903491
+- maximize-WKB: type=numeric quality=complete crossover_z=None (node ids []) metadata={}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=numeric quality=complete crossover_z=None
+
+### R9 WKB/complete
+- geometry: pattern (lowest first) wwwwwwww over z 1e+05..5.623e+06
+- numeric_smallest_z = None; primary_WKB_largest_z = 5623413.251903491; z_sample min/max = 100000.0 / 5623413.251903491
+- maximize-WKB: type=WKB quality=complete crossover_z=None (node ids []) metadata={}
+- policy-free rule equal by ==: True; band None; candidates None; lowest candidate None
+- maximize-numeric: type=WKB quality=complete crossover_z=None
+
+### R10 mixed with a WKB island above a hole (the seeded-WKB hole of D7): the primary run stops at the hole
+- geometry: pattern (lowest first) wwwwwbbbbnbbbbnn over z 1e+05..5.623e+08
+- numeric_smallest_z = 1778279.410038923; primary_WKB_largest_z = 10000000.0; z_sample min/max = 100000.0 / 562341325.1903491
+- maximize-WKB: type=mixed quality=acceptable crossover_z=3162277.6601683795 (node ids [106]) metadata={}
+- policy-free rule equal by ==: True; band 1; candidates 1; lowest candidate 3162277.6601683795
+- maximize-numeric: raises RuntimeError: Unknown GkSourcePolicy numeric policy "maximize-numeric"
+
+| route | type | quality | policy-free rule equal |
+|---|---|---|---|
+| R1 | fail | incomplete | True |
+| R2 | numeric | incomplete | True |
+| R3 | WKB | incomplete | True |
+| R4a | mixed | incomplete | True |
+| R4b | mixed | incomplete | True |
+| R5 | mixed | minimal | True |
+| R6 | mixed | minimal | True |
+| R7 | mixed | complete | True |
+| R8 | numeric | complete | True |
+| R9 | WKB | complete | True |
+| R10 | mixed | acceptable | True |
+
+## 3. The top of a production response grid: source nodes at or above its top node
+
+winnow(12) keeps every 12th source node counting up from the lowest (redshift.py:260-288), so the top response node has (N - 1) mod 12 source nodes above it, and its GkSource has (N - 1) mod 12 + 1 values. Above z_e3 for every k there is no WKB data there, so (N - 1) mod 12 + 1 < 5, i.e. (N - 1) mod 12 <= 3, makes that row `fail`. main.py builds a QuadSourceIntegral only below z_source_sample[10] (main.py:3296-3304), i.e. for responses with at least 12 source nodes at or above them, so a `fail` row of this kind is never read by the source integral.
+
+| grid | where recorded | N source | N response | (N-1) mod 12 | values at the top response | fail predicted |
+|---|---|---|---|---|---|---|
+| SourceRedshiftGrid_1740_8d1d43b6 | A3 v2 (LambdaCDM, 8 k, zend 0.1) | 1740 | 145 | 11 | 12 | no |
+| SourceRedshiftGrid_1159_7139cb9c | R35 / prompt 24 L-b, L-a (LambdaCDM, 3 k 1e5-1e6, zend 250) | 1159 | 97 | 6 | 7 | no |
+| SourceRedshiftGrid_1468_9ef15300 | prompt 24 Q-b, Q-a (QCD, 3 k 3.64e6-3e8, zend 250) | 1468 | 130 | 3 | 4 | yes |
+| 784 source / 66 response | verification 5.5's store, 462 rows (7 k 1e5-1e7, zend 1e7; POLICY-GEOMETRY.md:370) | 784 | 66 | 3 | 4 | yes |
+
+Rebuilt here (wkb_reference.source_grid, SOURCE_GRID_V2; z_init the largest k's z_exit_suph_e5 by the production solver _solve_horizon_exit):
+
+| scope | N source | digest | N response | (N-1) mod 12 | values at the top response | fail predicted |
+|---|---|---|---|---|---|---|
+| A3 v2 | 1740 | 8d1d43b6 | 145 | 11 | 12 | no |
+| main.py defaults, LambdaCDM | 1778 | f08361c7 | 149 | 1 | 2 | yes |
+| main.py defaults, QCD | 2034 | 21ffc126 | 178 | 5 | 6 | no |
+| R35 / prompt 24 L | 1159 | 7139cb9c | 97 | 6 | 7 | no |
+| prompt 24 Q | 1468 | 9ef15300 | 130 | 3 | 4 | yes |
+
+## 4. Reading checks
+
+- 'z_response' in dir(GkSourcePolicyData): False (main.py's dump_incomplete_GkSourcePolicy reads obj.z_response)
+- GkSourcePolicy(numeric_policy='no-such-policy') prints '!! Unknown GkSource numeric policy "maximize-WKB". Defaulting to policy "maximize-WKB"'; object carries 'maximize-WKB'; allowed list ['maximize-numeric', 'maximize-WKB']
+- QuadSourcePolicy(numeric_policy='no-such-policy') prints '!! Unknown Quadsource numeric policy "maximize-WKB". Defaulting to policy "maximize-WKB"'; object carries 'maximize-WKB'; allowed list ['maximize_numeric', 'maximize-WKB']
+- GkSourcePolicy(numeric_policy='maximize-numeric') is accepted silently (printed ''); carries 'maximize-numeric'

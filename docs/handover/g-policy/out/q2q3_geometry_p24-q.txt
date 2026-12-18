@@ -1,0 +1,78 @@
+script q2q3_geometry.py sha256 7c6c0d36b44e0ac37b99b238b96412019e734141933e61d7d157b7d90d7caa03
+python 3.13.16; argv ['p24-q', '--workers', '6', '--out', 'var/handover-27/out/q2q3_geometry_p24-q.txt']
+scope p24-q: prompt 24's Q-b / Q-a: 3 k over 3.6405e6-3e8/Mpc, zend 250
+model QCD; z_init 3.30033444460513e+16 (wkb_reference's production constants: LambdaCDM 2.0636395964161516e+16, QCD 3.30033444460513e+16); z_end 250.0
+source grid: 1468 nodes, digest 9ef15300, protected 7; response grid: 130 nodes, digest 83d8c56a
+top response node z=3.0800420032414652e+16; source nodes at or above it: 4; (N_source - 1) mod 12 = 3
+QuadSourceIntegral consumes responses strictly below z_source_sample[10] = 2.6215224162658504e+16 (main.py:3296-3304): responses excluded = 1
+wavenumbers 3; wall 131.9 s
+
+## classification (type, quality): rows
+  WKB      complete    225
+  fail     incomplete  3
+  mixed    complete    34
+  numeric  complete    128
+  total 390
+
+## Q2: _classify_crossover against the policy-free rule
+  rows compared 390; equal on type, quality, crossover float (==) and crossover node store id: 390; differing: 0
+  crossover nodes recovered by exact float equality: 34 of 34 mixed rows (each exactly one node)
+  first non-empty band reached on mixed rows: {'0': 34}
+  mixed rows with more than one candidate in that band: 34 of 34
+  distinct crossover_z over mixed/complete rows: 1 ['4.8811441e+15']
+  | k (/Mpc) | z_response | quality | band | candidates | crossover_z (highest, chosen) | lowest candidate | overlap nodes |
+  |---|---|---|---|---|---|---|---|
+  | 3.640500e+06 | 4.449396e+10 | complete | 0 | 479 | 4.8811440907e+15 | 1.5428535053e+11 | 616 |
+  | 3.640500e+06 | 3.375171e+10 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 2.560298e+10 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 1.942161e+10 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 1.473262e+10 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 1.225396e+10 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 1.194128e+10 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 1.180301e+10 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 1.092130e+10 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 8.675010e+09 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 6.580589e+09 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.640500e+06 | 4.991827e+09 | complete | 0 | 491 | 4.8811440907e+15 | 1.1703599182e+11 | 627 |
+  | 3.304769e+07 | 4.058290e+11 | complete | 0 | 361 | 4.8811440907e+15 | 1.5789518734e+12 | 520 |
+  | 3.304769e+07 | 3.078491e+11 | complete | 0 | 372 | 4.8811440907e+15 | 1.2256432531e+12 | 530 |
+  | 3.304769e+07 | 2.335246e+11 | complete | 0 | 372 | 4.8811440907e+15 | 1.2256432531e+12 | 530 |
+  | 3.304769e+07 | 1.771444e+11 | complete | 0 | 372 | 4.8811440907e+15 | 1.2256432531e+12 | 530 |
+  | 3.304769e+07 | 1.343761e+11 | complete | 0 | 372 | 4.8811440907e+15 | 1.2256432531e+12 | 530 |
+  | 3.304769e+07 | 1.019335e+11 | complete | 0 | 372 | 4.8811440907e+15 | 1.2256432531e+12 | 530 |
+  | 3.304769e+07 | 7.732351e+10 | complete | 0 | 372 | 4.8811440907e+15 | 1.2256432531e+12 | 530 |
+  | 3.304769e+07 | 5.865517e+10 | complete | 0 | 372 | 4.8811440907e+15 | 1.2256432531e+12 | 530 |
+  | 3.304769e+07 | 4.449396e+10 | complete | 0 | 372 | 4.8811440907e+15 | 1.2256432531e+12 | 530 |
+  | 3.000000e+08 | 4.348987e+12 | complete | 0 | 249 | 4.8811440907e+15 | 1.8985242888e+13 | 400 |
+  | 3.000000e+08 | 3.299004e+12 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 2.502521e+12 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 1.898333e+12 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 1.440015e+12 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 1.092350e+12 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 8.981692e+11 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 8.695124e+11 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 8.594438e+11 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 8.004901e+11 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 6.432086e+11 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 5.228148e+11 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+  | 3.000000e+08 | 4.058290e+11 | complete | 0 | 258 | 4.8811440907e+15 | 1.5431644822e+13 | 408 |
+
+## Q3: routes reached
+  WKB/complete: 225
+  fail: 3
+  mixed/complete: 34
+  numeric/complete: 128
+
+  rows on a failure, incomplete or minimal route: 3
+  | k (/Mpc) | z_response | consumed by QuadSourceIntegral | type | quality | source nodes | numeric nodes | WKB nodes | numeric_smallest_z | primary_WKB_largest_z | crossover_z | band | metadata |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 3.640500e+06 | 3.080042e+16 | no | fail | incomplete | 4 | 4 | 0 | 3.0800420032414652e+16 | None | None | None | {'numeric_spline_points': 4, 'comment': 'No WKB region and no numeric region'} |
+  | 3.304769e+07 | 3.080042e+16 | no | fail | incomplete | 4 | 4 | 0 | 3.0800420032414652e+16 | None | None | None | {'numeric_spline_points': 4, 'comment': 'No WKB region and no numeric region'} |
+  | 3.000000e+08 | 3.080042e+16 | no | fail | incomplete | 4 | 4 | 0 | 3.0800420032414652e+16 | None | None | None | {'numeric_spline_points': 4, 'comment': 'No WKB region and no numeric region'} |
+
+## by k
+| k (/Mpc) | z_e3 | z_e4 | z_e6 | sqrt(z_e3 z_e4) | numeric rows | WKB rows (seeded) | numeric | mixed | WKB | fail | other | assembly warnings | seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3.640500e+06 | 9.210424e+10 | 3.384565e+10 | 4.559764e+09 | 5.583303e+10 | 627 | 1468 (606) | 52 | 12 | 65 | 1 | 0 | 0 | 123.7 |
+| 3.304769e+07 | 9.069574e+11 | 3.186058e+11 | 4.158224e+10 | 5.375518e+11 | 530 | 1468 (505) | 44 | 9 | 76 | 1 | 0 | 0 | 103.8 |
+| 3.000000e+08 | 1.023545e+13 | 3.574262e+12 | 3.948946e+11 | 6.048487e+12 | 408 | 1468 (385) | 32 | 13 | 84 | 1 | 0 | 0 | 77.6 |

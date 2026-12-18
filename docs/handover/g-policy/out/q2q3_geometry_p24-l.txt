@@ -1,0 +1,68 @@
+script q2q3_geometry.py sha256 7c6c0d36b44e0ac37b99b238b96412019e734141933e61d7d157b7d90d7caa03
+python 3.13.16; argv ['p24-l', '--workers', '6', '--out', 'var/handover-27/out/q2q3_geometry_p24-l.txt']
+scope p24-l: R35 and prompt 24's L-b / L-a: 3 k over 1e5-1e6/Mpc, zend 250
+model LambdaCDM; z_init 68787986538016.44 (wkb_reference's production constants: LambdaCDM 2.0636395964161516e+16, QCD 3.30033444460513e+16); z_end 250.0
+source grid: 1159 nodes, digest 7139cb9c, protected 0; response grid: 97 nodes, digest d128e5d7
+top response node z=59904900035593.164; source nodes at or above it: 7; (N_source - 1) mod 12 = 6
+QuadSourceIntegral consumes responses strictly below z_source_sample[10] = 54629704066680.77 (main.py:3296-3304): responses excluded = 1
+wavenumbers 3; wall 52.7 s
+
+## classification (type, quality): rows
+  WKB      complete    156
+  mixed    complete    25
+  mixed    minimal     1
+  numeric  complete    109
+  total 291
+
+## Q2: _classify_crossover against the policy-free rule
+  rows compared 291; equal on type, quality, crossover float (==) and crossover node store id: 291; differing: 0
+  crossover nodes recovered by exact float equality: 26 of 26 mixed rows (each exactly one node)
+  first non-empty band reached on mixed rows: {'0': 25, '9': 1}
+  mixed rows with more than one candidate in that band: 26 of 26
+  distinct crossover_z over mixed/complete rows: 1 ['1.3706493e+13']
+  | k (/Mpc) | z_response | quality | band | candidates | crossover_z (highest, chosen) | lowest candidate | overlap nodes |
+  |---|---|---|---|---|---|---|---|
+  | 1.000000e+05 | 1.008016e+09 | complete | 0 | 384 | 1.3706493037e+13 | 2.8434419175e+09 | 499 |
+  | 1.000000e+05 | 7.644815e+08 | complete | 0 | 391 | 1.3706493037e+13 | 2.4198349034e+09 | 506 |
+  | 1.000000e+05 | 5.797844e+08 | complete | 0 | 391 | 1.3706493037e+13 | 2.4198349034e+09 | 506 |
+  | 1.000000e+05 | 4.397096e+08 | complete | 0 | 391 | 1.3706493037e+13 | 2.4198349034e+09 | 506 |
+  | 1.000000e+05 | 3.334767e+08 | complete | 0 | 391 | 1.3706493037e+13 | 2.4198349034e+09 | 506 |
+  | 1.000000e+05 | 2.529094e+08 | complete | 0 | 391 | 1.3706493037e+13 | 2.4198349034e+09 | 506 |
+  | 1.000000e+05 | 1.918070e+08 | complete | 0 | 391 | 1.3706493037e+13 | 2.4198349034e+09 | 506 |
+  | 1.000000e+05 | 1.454668e+08 | complete | 0 | 391 | 1.3706493037e+13 | 2.4198349034e+09 | 506 |
+  | 3.162278e+05 | 4.017630e+09 | minimal | 9 | 3 | 4.3052176379e+09 | 4.1112923574e+09 | 5 |
+  | 3.162278e+05 | 3.046979e+09 | complete | 0 | 333 | 1.3706493037e+13 | 9.2102514020e+09 | 451 |
+  | 3.162278e+05 | 2.310835e+09 | complete | 0 | 338 | 1.3706493037e+13 | 8.2078537599e+09 | 456 |
+  | 3.162278e+05 | 1.752542e+09 | complete | 0 | 338 | 1.3706493037e+13 | 8.2078537599e+09 | 456 |
+  | 3.162278e+05 | 1.329132e+09 | complete | 0 | 338 | 1.3706493037e+13 | 8.2078537599e+09 | 456 |
+  | 3.162278e+05 | 1.008016e+09 | complete | 0 | 338 | 1.3706493037e+13 | 8.2078537599e+09 | 456 |
+  | 3.162278e+05 | 7.644815e+08 | complete | 0 | 338 | 1.3706493037e+13 | 8.2078537599e+09 | 456 |
+  | 3.162278e+05 | 5.797844e+08 | complete | 0 | 338 | 1.3706493037e+13 | 8.2078537599e+09 | 456 |
+  | 3.162278e+05 | 4.397096e+08 | complete | 0 | 338 | 1.3706493037e+13 | 8.2078537599e+09 | 456 |
+  | 1.000000e+06 | 1.214429e+10 | complete | 0 | 263 | 1.3706493037e+13 | 3.9336807257e+10 | 391 |
+  | 1.000000e+06 | 9.210251e+09 | complete | 0 | 276 | 1.3706493037e+13 | 2.9153468593e+10 | 403 |
+  | 1.000000e+06 | 6.985074e+09 | complete | 0 | 279 | 1.3706493037e+13 | 2.7206025973e+10 | 406 |
+  | 1.000000e+06 | 5.297494e+09 | complete | 0 | 279 | 1.3706493037e+13 | 2.7206025973e+10 | 406 |
+  | 1.000000e+06 | 4.017630e+09 | complete | 0 | 279 | 1.3706493037e+13 | 2.7206025973e+10 | 406 |
+  | 1.000000e+06 | 3.046979e+09 | complete | 0 | 279 | 1.3706493037e+13 | 2.7206025973e+10 | 406 |
+  | 1.000000e+06 | 2.310835e+09 | complete | 0 | 279 | 1.3706493037e+13 | 2.7206025973e+10 | 406 |
+  | 1.000000e+06 | 1.752542e+09 | complete | 0 | 279 | 1.3706493037e+13 | 2.7206025973e+10 | 406 |
+  | 1.000000e+06 | 1.329132e+09 | complete | 0 | 279 | 1.3706493037e+13 | 2.7206025973e+10 | 406 |
+
+## Q3: routes reached
+  WKB/complete: 156
+  mixed/complete: 25
+  mixed/minimal from band 9 (not the fallback): 1
+  numeric/complete: 109
+
+  rows on a failure, incomplete or minimal route: 1
+  | k (/Mpc) | z_response | consumed by QuadSourceIntegral | type | quality | source nodes | numeric nodes | WKB nodes | numeric_smallest_z | primary_WKB_largest_z | crossover_z | band | metadata |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 3.162278e+05 | 4.017630e+09 | yes | mixed | minimal | 439 | 439 | 437 | 4017630440.8276954 | 4405583995.914959 | 4305217637.904295 | 9 | {} |
+
+## by k
+| k (/Mpc) | z_e3 | z_e4 | z_e6 | sqrt(z_e3 z_e4) | numeric rows | WKB rows (seeded) | numeric | mixed | WKB | fail | other | assembly warnings | seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1.000000e+05 | 2.307578e+09 | 8.489095e+08 | 1.148859e+08 | 1.399616e+09 | 506 | 1159 (484) | 41 | 8 | 48 | 0 | 0 | 0 | 47.5 |
+| 3.162278e+05 | 7.297207e+09 | 2.684491e+09 | 3.633049e+08 | 4.425979e+09 | 456 | 1159 (434) | 36 | 9 | 52 | 0 | 0 | 0 | 42.4 |
+| 1.000000e+06 | 2.307580e+10 | 8.489110e+09 | 1.148875e+09 | 1.399618e+10 | 406 | 1159 (377) | 32 | 9 | 56 | 0 | 0 | 0 | 38.3 |
