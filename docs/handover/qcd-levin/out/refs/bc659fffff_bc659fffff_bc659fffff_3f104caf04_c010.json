@@ -1,0 +1,220 @@
+{
+ "capture": "var/handover-26/state/captures/rep1/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c010.pkl",
+ "row": [
+  "0x1.bc659fffffffcp+21",
+  "0x1.bc659fffffffcp+21",
+  "0x1.bc659fffffffcp+21",
+  "0x1.3f104caf0405ap+12"
+ ],
+ "index": 10,
+ "notify_label": "k=3.64e+06/Mpc, q=3.64e+06/Mpc, r=3.64e+06/Mpc @ z_response=5105, z in (4.2534e+07, 5105), regime Gqr, group G+q+r",
+ "value": "0x1.c2f8104158abdp-96",
+ "abserr": "0x1.6e239104c0bd0p-111",
+ "converged": false,
+ "atol": "0x1.0041d484a5212p-110",
+ "rtol": "0x1.ad7f29abcaf48p-24",
+ "n_edges": 798,
+ "load_s": 0.03437512507662177,
+ "readings": [
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 1,
+   "config": {
+    "Pmax": 4096.0,
+    "epsrel": 1e-13
+   },
+   "value_hex": "0x1.c2f8102587290p-96",
+   "value_30": "2.22344881693087016721216942165e-29",
+   "imag_30": "5.45452976011076371716827423431e-29",
+   "wall_s": 126.24348949966952,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 797,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.314768767220486e-09,
+    "max_branch_margin": 1.2800725769790572e-07,
+    "all_monotone": false,
+    "direct_segments": 1,
+    "max_edge_jump_unconstrained": 1.4969094555207411e-09
+   },
+   "stats": {
+    "panels": 10197,
+    "direct_panels": 694,
+    "neval": 253781,
+    "ier_nonzero": 9202,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 9202
+    },
+    "max_last": 37,
+    "sum_quad_abserr": 5.572340229024412e-40,
+    "max_eps_t": 4.631738192983903e-08
+   }
+  },
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 2,
+   "config": {
+    "Pmax": 1024.0,
+    "epsrel": 1.2e-14
+   },
+   "value_hex": "0x1.c2f810256916dp-96",
+   "value_30": "2.22344881689635048306779128189e-29",
+   "imag_30": "5.45452976009115969923845239362e-29",
+   "wall_s": 182.6219961247407,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 797,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.3996650637598363e-09,
+    "max_branch_margin": 1.2800725769790572e-07,
+    "all_monotone": false,
+    "direct_segments": 1,
+    "max_edge_jump_unconstrained": 1.3782016791032362e-09
+   },
+   "stats": {
+    "panels": 24757,
+    "direct_panels": 1387,
+    "neval": 769299,
+    "ier_nonzero": 39962,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 39962
+    },
+    "max_last": 37,
+    "sum_quad_abserr": 8.472744887506713e-40,
+    "max_eps_t": 4.6533735642562135e-08
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 1,
+   "config": {
+    "pieces": 1,
+    "N": 32
+   },
+   "value_hex": "0x1.c2fa5f8a25eb6p-96",
+   "value_30": "2.2234933083988012838984746477e-29",
+   "imag_30": "5.45451653705468967073090582256e-29",
+   "wall_s": 217.63124354183674,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 797,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.314768767220486e-09,
+    "max_branch_margin": 1.2800725769790572e-07,
+    "all_monotone": false,
+    "direct_segments": 3,
+    "max_edge_jump_unconstrained": 1.4969094555207411e-09,
+    "max_eps_t": 2.292487952504458e-08,
+    "max_rel_correction": 1.3781835925222432e-12,
+    "fit_noise_1sigma": 1.1953795248245494e-39
+   },
+   "value_uncorrected_30": "2.22349330839882028999650850184e-29",
+   "abscissa_correction": -1.9006098033854135e-43,
+   "jitter": {
+    "value_jittered_30": "2.22349330837745397474932090085e-29",
+    "jittered_minus_smooth": -2.1347309149153745e-40,
+    "floor_1sigma_at_these_nodes": 8.417343260121278e-40
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 2,
+   "config": {
+    "pieces": 3,
+    "N": 48
+   },
+   "value_hex": "0x1.c2f867a70b37dp-96",
+   "value_30": "2.22345540014470341065354350927e-29",
+   "imag_30": "5.45452778231875997408388675769e-29",
+   "wall_s": 700.5005609169602,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 797,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.3996650637598363e-09,
+    "max_branch_margin": 1.2800725769790572e-07,
+    "all_monotone": false,
+    "direct_segments": 3,
+    "max_edge_jump_unconstrained": 1.3782016791032362e-09,
+    "max_eps_t": 2.350583114516851e-08,
+    "max_rel_correction": 5.1571884661314724e-12,
+    "fit_noise_1sigma": 1.1216159184764234e-39
+   },
+   "value_uncorrected_30": "2.22345540014469205400772588785e-29",
+   "abscissa_correction": 1.135664581762142e-43,
+   "jitter": {
+    "value_jittered_30": "2.22345540009265650229085355362e-29",
+    "jittered_minus_smooth": -5.204690836268996e-40,
+    "floor_1sigma_at_these_nodes": 8.702583700285095e-40
+   }
+  }
+ ],
+ "tree": "fa91dc6a829be502b1676b916184cd8d75112450",
+ "replay": {
+  "value": "0x1.c2f8104158abdp-96",
+  "abserr": "0x1.6e239104c0bd0p-111",
+  "converged": false,
+  "same_bits": true,
+  "wall_s": 12.35594195779413,
+  "num_untrusted_regions": 1,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 40,
+  "max_depth": 20,
+  "num_regions": 63,
+  "evaluations": 492,
+  "phase_limited": true,
+  "node_limited": false,
+  "abserr_resolution": "0x1.dd2fc5245d100p-113",
+  "abserr_roundoff": "0x1.e0f9206dce6fap-113",
+  "abserr_truncation": "0x1.80e8fd56e4500p-127"
+ },
+ "ref_a": {
+  "value": "0x1.c2f81094f0c1ep-96",
+  "abserr": "0x1.e1c61a49721dbp-113",
+  "converged": false,
+  "wall_s": 41.675782958976924,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 310,
+  "max_depth": 20,
+  "num_regions": 390,
+  "evaluations": 1372,
+  "phase_limited": true,
+  "node_limited": false,
+  "abserr_resolution": "0x1.1146a00000000p-139",
+  "abserr_roundoff": "0x1.e125f09ba4063p-113",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "scatter": 4.4491502450800835e-34,
+ "ref_b": {
+  "value_hex": "0x1.c2f867a70b37dp-96",
+  "value_30": "2.22345540014470341065354350927e-29",
+  "scatter": 4.4491502450800835e-34,
+  "n_readings": 4,
+  "readings": [
+   "fcc1",
+   "fcc2",
+   "qawo1",
+   "qawo2"
+  ],
+  "tolerance": 5.5090463444760825e-34,
+  "counts": true
+ },
+ "total_s": 1281.0683459169231
+}

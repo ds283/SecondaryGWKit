@@ -1,0 +1,1 @@
+PYTHONPATH=.:var/handover-26/scripts ./venv/bin/python -B  ${C}_c003.pkl   294.87s user 0.93s system 99% cpu 4:56.09 total

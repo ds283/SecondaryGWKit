@@ -1,0 +1,18 @@
+2026-12-18T00:30:17Z start rep4: HEAD fa91dc6a829be502b1676b916184cd8d75112450, status clean, pid 7594, scripts {'harness26.py': 'faa2fd3e33d1b84f79bf386aa02a76de3a113fc3241b567efac7e731121e7243', 'launch26.py': '03337cb657c112ac85267bc5038cdffcbb546e696d465ac3b0ba83b5b5a4f44f', 'part1_26.py': '8efd9c48bb9bb0ea3620ea2345edf660c9bd3bd0b3fa74dd0ab25fed0ed825f1', 'rd26.py': '46a985e6482a1ba0429382c3a263cca87adbe99684d96e90348b459b46a4e7d9', 'refs26.py': '6d3800d2be7980a48f7b3d0990e6997e90395c1041dd4605c9c5f7a0908e664d', 'replay26.py': '591dfafdb522816f7481a3d7199a71a0fb6caecd1ad6f18ba1b8d80d49ff2b3f', 'select26.py': '3587da1a8f6b9145143818540369d5b5a94376284073f6b110e495cff5139eb9'}
+2026-12-18T00:30:18Z pool open: !! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+2026-12-18T00:30:21Z run selection: reading run "default", the only run in this datastore (no --run-label given)
+2026-12-18T00:30:21Z Bessel phases built in 0.0 s; largest x with clearance 247340628142.68103
+2026-12-18T00:30:21Z context built in 3.6 s
+2026-12-18T00:33:10Z row ['0x1.bc659fffffffcp+21', '0x1.1e1a300000002p+28', '0x1.1e1a300000002p+28', '0x1.3c16e0ebe1279p+16']: reproduces True (17 groups), rebuild 0.1 s, compute 169.0 s, 17 group calls
+2026-12-18T00:36:04Z row ['0x1.f8448ccf1c944p+24', '0x1.bc659fffffffcp+21', '0x1.f8448ccf1c944p+24', '0x1.f1a9ff4ec09b4p+9']: reproduces True (16 groups), rebuild 0.2 s, compute 173.8 s, 16 group calls
+2026-12-18T00:39:01Z row ['0x1.f8448ccf1c944p+24', '0x1.1e1a300000002p+28', '0x1.1e1a300000002p+28', '0x1.3f104caf0405ap+12']: reproduces True (17 groups), rebuild 0.1 s, compute 176.3 s, 17 group calls
+2026-12-18T00:41:02Z row ['0x1.1e1a300000002p+28', '0x1.bc659fffffffcp+21', '0x1.1e1a300000002p+28', '0x1.f3ffffffffffep+7']: reproduces True (17 groups), rebuild 0.1 s, compute 120.9 s, 17 group calls
+2026-12-18T00:42:27Z row ['0x1.1e1a300000002p+28', '0x1.bc659fffffffcp+21', '0x1.1e1a300000002p+28', '0x1.1d07ecf6ba7cfp+11']: reproduces True (17 groups), rebuild 0.1 s, compute 85.4 s, 17 group calls
+2026-12-18T00:44:22Z row ['0x1.1e1a300000002p+28', '0x1.bc659fffffffcp+21', '0x1.1e1a300000002p+28', '0x1.a2a5da1dba2acp+14']: reproduces True (17 groups), rebuild 0.1 s, compute 114.3 s, 17 group calls
+2026-12-18T00:46:55Z row ['0x1.1e1a300000002p+28', '0x1.f8448ccf1c944p+24', '0x1.1e1a300000002p+28', '0x1.49917394a4275p+8']: reproduces True (17 groups), rebuild 0.1 s, compute 153.3 s, 17 group calls
+2026-12-18T00:49:12Z row ['0x1.1e1a300000002p+28', '0x1.f8448ccf1c944p+24', '0x1.1e1a300000002p+28', '0x1.77bf9f730e8e6p+11']: reproduces True (17 groups), rebuild 0.2 s, compute 137.2 s, 17 group calls
+2026-12-18T00:51:41Z row ['0x1.1e1a300000002p+28', '0x1.f8448ccf1c944p+24', '0x1.1e1a300000002p+28', '0x1.1018b33ef7d66p+21']: reproduces True (17 groups), rebuild 0.1 s, compute 148.7 s, 17 group calls
+2026-12-18T00:55:35Z row ['0x1.1e1a300000002p+28', '0x1.1e1a300000002p+28', '0x1.1e1a300000002p+28', '0x1.e4103049414c8p+11']: reproduces True (17 groups), rebuild 0.1 s, compute 233.6 s, 17 group calls
+2026-12-18T00:59:08Z row ['0x1.1e1a300000002p+28', '0x1.1e1a300000002p+28', '0x1.1e1a300000002p+28', '0x1.66b286589c1c3p+21']: reproduces True (17 groups), rebuild 0.1 s, compute 213.4 s, 17 group calls
+2026-12-18T00:59:08Z end

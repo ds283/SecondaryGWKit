@@ -1,0 +1,5 @@
+sub-intervals just below P4.253e+07 (span's top within 1e-6 of log1p(4.2533685e7)), group calls by
+(converged, phase_limited, max_depth == 20): count
+  (False, True, True) 76
+  (True, True, False) 192
+  (True, True, True) 8

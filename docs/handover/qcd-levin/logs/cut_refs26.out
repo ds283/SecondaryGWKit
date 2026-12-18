@@ -1,0 +1,7 @@
+sample: 104 calls, projected wall 4.30 h
+supplement: 62 rows, 73 calls; kept 5 rows (9 calls), cut 57 rows (64 calls)
+  k=3.64e+06: supplement rows 9, kept 2
+  k=3.305e+07: supplement rows 11, kept 2
+  k=3e+08: supplement rows 42, kept 1
+kept: 113 calls, projected cpu 29.58 h, wall 4.95 h, x1.2 = 5.94 h (limit 6.0 h)
+failing calls kept: 12 of 76

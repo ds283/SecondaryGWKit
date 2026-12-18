@@ -1,0 +1,5 @@
+Q6 False->True: Q-b failing groups 33 width min 7.38 max 23.85
+Q-b enclosing group converged, over the 76: Counter({'True': 76})
+failing share rank (rank, n distinct): [((2, 5), 4), ((2, 6), 5), ((3, 5), 10), ((3, 6), 1), ((4, 5), 20), ((5, 6), 36)]
+False->True points strictly inside the Q-b failing sub-interval: Counter({"['K', 'P4.253e+07']": 21, "['D', 'K', 'P4.253e+07']": 12})
+False->False points strictly inside the Q-b failing sub-interval: Counter({"['K', 'P4.253e+07']": 11, "['D', 'K', 'P4.253e+07']": 4})

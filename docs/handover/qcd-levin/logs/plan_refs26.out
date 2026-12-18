@@ -1,0 +1,5 @@
+calls: 177 (sample 104, supplement 73); failing 76
+with QAWO: 98; FCC only: 79
+projected cpu 49.42 h; wall on 6 processes 8.31 h (unloaded machine)
+QAWO omitted would have cost 4815.8 cpu-h
+cycles: min 0.343, median 4.83e+07, max 5.67e+10

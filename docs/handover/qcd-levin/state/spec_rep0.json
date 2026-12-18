@@ -1,0 +1,113 @@
+{
+ "name": "rep0",
+ "rows": [
+  {
+   "key": [
+    "0x1.bc659fffffffcp+21",
+    "0x1.bc659fffffffcp+21",
+    "0x1.bc659fffffffcp+21",
+    "0x1.b275f16073313p+8"
+   ],
+   "capture": "touching+failing"
+  },
+  {
+   "key": [
+    "0x1.bc659fffffffcp+21",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.6a12954e0a5a1p+17"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.f8448ccf1c944p+24",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.b275f16073313p+8"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.f8448ccf1c944p+24",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.12a825c9604a0p+17"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.bc659fffffffcp+21",
+    "0x1.1e1a300000002p+28",
+    "0x1.b275f16073313p+8"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.bc659fffffffcp+21",
+    "0x1.1e1a300000002p+28",
+    "0x1.a9d5683cafad0p+11"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.bc659fffffffcp+21",
+    "0x1.1e1a300000002p+28",
+    "0x1.3c16e0ebe1279p+16"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.f8448ccf1c944p+24",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e5e6ca0b9479p+9"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.f8448ccf1c944p+24",
+    "0x1.1e1a300000002p+28",
+    "0x1.153dc3387a341p+13"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.f3ffffffffffep+7"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.153dc3387a341p+13"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.bc659fffffffcp+21",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.49917394a4275p+8"
+   ],
+   "capture": "touching+failing"
+  }
+ ]
+}

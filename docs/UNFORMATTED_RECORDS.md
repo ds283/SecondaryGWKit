@@ -92,7 +92,8 @@ and Part A″'s `measurement-add/scripts/` (with its `variants_add/`) and
 review's `orchestrator_check/`, and Part C's `rehearsal/scripts/`, under `docs/levin-phase-floor/09/`, and `handover` 14's
 `docs/handover/b2a/measurement/`, and `handover` 15's
 `scripts/` and `review/` under `docs/handover/a3-v2/seam-rows/`, and `handover` 24's `scripts/` and `review/scripts/`
-under `docs/handover/certification/`.
+under `docs/handover/certification/`, and `handover` 26's `scripts/` (with its `inline/` and `superseded/`),
+`review/` and `laptop_recheck/` under `docs/handover/qcd-levin/`.
 Each is byte-identical to the run it records; the outputs of the first four, of 05's and 05a's
 `scripts/`, of A4's, of 06's, of 06a's, of B2's, of 06b's, of 06d's, of 06f's, of 06j's, of
 06k's, of 06l's, of 06m's, of 07's, of 07a's, of 07b's, of 07c's, of 07d's, of 08's and of 09's

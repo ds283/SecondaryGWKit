@@ -1,0 +1,12 @@
+verdict vs declared by number of readings: [(('2', 'between'), 18), (('2', 'dishonest'), 5), (('2', 'honest'), 9), (('4', 'between'), 1), (('4', 'honest'), 80)]
+verdict vs request by number of readings: [(('2', 'between'), 2), (('2', 'honest'), 30), (('4', 'between'), 1), (('4', 'honest'), 80)]
+readings 4: |a-b|/declared: min 3.47e-08 median 6.68e-06 max 0.167
+readings 4: true/declared: min 3.1e-09 median 1.08e-05 max 0.168
+readings 4: cycles: min 0.343 max 1.12e+08
+readings 2: |a-b|/declared: min 0.00909 median 0.509 max 7.87
+readings 2: true/declared: min 0.00909 median 0.509 max 7.86
+readings 2: cycles: min 2e+08 max 4.68e+10
+failing referenced calls: untrusted [('1', 5), ('3', 6), ('4', 1)] guard_at_depth_max [('0', 12)] max_depth [('20', 12)]
+converged referenced calls: untrusted [('0', 101)] guard [('0', 101)]
+failing: true/request max 0.089; scaled true / row request max 0.00406
+failing: ref (a) converged Counter({'False': 12})

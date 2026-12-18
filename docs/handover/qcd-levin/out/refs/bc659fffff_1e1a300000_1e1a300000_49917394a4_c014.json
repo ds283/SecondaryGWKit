@@ -1,0 +1,142 @@
+{
+ "capture": "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c014.pkl",
+ "row": [
+  "0x1.bc659fffffffcp+21",
+  "0x1.1e1a300000002p+28",
+  "0x1.1e1a300000002p+28",
+  "0x1.49917394a4275p+8"
+ ],
+ "index": 14,
+ "notify_label": "k=3.64e+06/Mpc, q=3e+08/Mpc, r=3e+08/Mpc @ z_response=329.57, z in (4.2534e+07, 329.57), regime Gqr, group G+q-r",
+ "value": "-0x1.7d7c0cbde0aa0p-117",
+ "abserr": "0x1.3a655f1a479c3p-121",
+ "converged": true,
+ "atol": "0x1.3165484696999p-110",
+ "rtol": "0x1.ad7f29abcaf48p-24",
+ "n_edges": 1038,
+ "load_s": 0.032917875330895185,
+ "readings": [
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 1,
+   "config": {
+    "pieces": 1,
+    "N": 32
+   },
+   "value_hex": "-0x1.7e7b0e8643e04p-117",
+   "value_30": "-8.99207781670894101359652443142e-36",
+   "imag_30": "1.85169599795391218517777166701e-34",
+   "wall_s": 153.15746662486345,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 1037,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 7.765281439796712e-08,
+    "max_branch_margin": 9.282358287831046e-07,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 8.761585866500667e-08,
+    "max_eps_t": 6.671879749105784e-07,
+    "max_rel_correction": 5.930737342676352e-13,
+    "fit_noise_1sigma": 4.0116410066883537e-45
+   },
+   "value_uncorrected_30": "-8.99207781669978186317617037944e-36",
+   "abscissa_correction": -9.159150420354052e-48,
+   "jitter": {
+    "value_jittered_30": "-8.99207780730145749742631804222e-36",
+    "jittered_minus_smooth": 9.407483516170206e-45,
+    "floor_1sigma_at_these_nodes": 1.2268341473932768e-44
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 2,
+   "config": {
+    "pieces": 3,
+    "N": 48
+   },
+   "value_hex": "-0x1.7da9c2197f215p-117",
+   "value_30": "-8.97285678193181254788912809385e-36",
+   "imag_30": "1.85172744942166248453209280807e-34",
+   "wall_s": 361.5874204998836,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 1037,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 7.852328419869508e-08,
+    "max_branch_margin": 9.911695363159293e-07,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 9.035082323917186e-08,
+    "max_eps_t": 6.677412990000637e-07,
+    "max_rel_correction": 1.3079624465318165e-11,
+    "fit_noise_1sigma": 4.0545727106371365e-45
+   },
+   "value_uncorrected_30": "-8.97285678185133858899740725032e-36",
+   "abscissa_correction": -8.047395889172084e-47,
+   "jitter": {
+    "value_jittered_30": "-8.97285679580171444076468831684e-36",
+    "jittered_minus_smooth": -1.386990189287556e-44,
+    "floor_1sigma_at_these_nodes": 4.2353323799474577e-44
+   }
+  }
+ ],
+ "tree": "fa91dc6a829be502b1676b916184cd8d75112450",
+ "replay": {
+  "value": "-0x1.7d7c0cbde0aa0p-117",
+  "abserr": "0x1.3a655f1a479c3p-121",
+  "converged": true,
+  "same_bits": true,
+  "wall_s": 6.485913165844977,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 17,
+  "max_depth": 15,
+  "num_regions": 38,
+  "evaluations": 303,
+  "phase_limited": true,
+  "node_limited": false,
+  "abserr_resolution": "0x1.a24bbf58dd09bp-123",
+  "abserr_roundoff": "0x1.913061190b571p-140",
+  "abserr_truncation": "0x1.d3e6ba32dd1abp-145"
+ },
+ "ref_a": {
+  "value": "-0x1.7d7c0ca5ef6c0p-117",
+  "abserr": "0x1.3a655d4660e20p-121",
+  "converged": true,
+  "wall_s": 6.913430000189692,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 16,
+  "max_depth": 15,
+  "num_regions": 38,
+  "evaluations": 303,
+  "phase_limited": true,
+  "node_limited": false,
+  "abserr_resolution": "0x1.a24bbf58dd0a5p-123",
+  "abserr_roundoff": "0x1.913061190b571p-140",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "scatter": 1.9221034777128466e-38,
+ "ref_b": {
+  "value_hex": "-0x1.7da9c2197f215p-117",
+  "value_30": "-8.97285678193181254788912809385e-36",
+  "scatter": 1.9221034777128466e-38,
+  "n_readings": 2,
+  "readings": [
+   "fcc1",
+   "fcc2"
+  ],
+  "tolerance": 4.6196337654251976e-37,
+  "counts": true
+ },
+ "total_s": 528.1801528339274
+}

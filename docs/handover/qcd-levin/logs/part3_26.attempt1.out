@@ -1,0 +1,81 @@
+# tree fa91dc6a829be502b1676b916184cd8d75112450; Q-a reading sha256 069c6b165f8a679e322a1e8d36c9f0a9ce0d067547a27ea7157f1fd362b6de83; replayed rows 69
+
+group calls replayed: 1161; failing (converged False): 76
+
+## 1. Q1: cycles and raw phase
+failing groups, cycles:       n 76, min 6.31e+05, q1 1.49e+08, median 4.41e+09, q3 1.92e+10, max 5.67e+10
+failing groups, max |theta|:  n 76, min 4.2e+07, q1 8.59e+08, median 1.86e+10, q3 9e+10, max 2.3e+11
+  k=3.64e+06: 13 failing; cycles n 13, min 6.31e+05, q1 4.59e+07, median 1.04e+08, q3 3.06e+08, max 1.97e+10
+  k=3.305e+07: 12 failing; cycles n 12, min 1.31e+07, q1 1.96e+08, median 1.94e+09, q3 9.2e+09, max 1.92e+10
+  k=3e+08: 51 failing; cycles n 51, min 1.15e+07, q1 4.27e+08, median 8.13e+09, q3 2.86e+10, max 5.67e+10
+converged groups in sub-intervals just below P4.253e+07 (the failing groups' place):
+  cycles:       n 0
+  max |theta|:  n 0
+every other group call of these rows, cycles: n 1161, min 0.0459, q1 44.6, median 3.04e+03, q3 8.53e+05, max 5.67e+10
+failing fraction below P4.253e+07 by max |theta| bin:
+  [0e+00, 1e+08): 0 / 0
+  [1e+08, 1e+09): 0 / 0
+  [1e+09, 1e+10): 0 / 0
+  [1e+10, 1e+11): 0 / 0
+  [1e+11, 1e+13): 0 / 0
+failing fraction below P4.253e+07 by cycles bin:
+  [0e+00, 1e+06): 0 / 0
+  [1e+06, 1e+08): 0 / 0
+  [1e+08, 1e+09): 0 / 0
+  [1e+09, 1e+10): 0 / 0
+  [1e+10, 1e+12): 0 / 0
+failing groups: phase_limited 76 of 76 ; max_depth n 76, min 20, q1 20, median 20, q3 20, max 20
+
+## 2. knots
+failing groups with knots supplied: 76 of 76; with n_knots > 0: 76; n_knots n 76, min 244, q1 556, median 796, q3 964, max 1.06e+03
+every replayed group call with knots supplied: 1161 of 1161
+
+## 3. Q7 per cycle: same row, same group label, the sub-interval just above a point over the one just below
+all pairs, evaluations per cycle above/below: n 744, min 0.117, q1 31.9, median 173, q3 1.71e+03, max 6.03e+05
+all pairs, regions per cycle above/below:     n 744, min 0.12, q1 32.8, median 174, q3 1.68e+03, max 5.97e+05
+all pairs, evaluations per unit log(1+z) above/below (the replayed rows only, for comparison with Part 1): n 744, min 0.011, q1 0.42, median 1.08, q3 2.38, max 18.3
+  D           k=3.64e+06: ev/cycle n 39, min 1.17, q1 17.3, median 28, q3 45.2, max 320
+                          reg/cycle n 39, min 1.23, q1 17.8, median 28.5, q3 45.6, max 305
+                          cycles above n 39, min 0.343, q1 0.343, median 0.389, q3 30.2, max 30.9; below n 39, min 4.08, q1 24.5, median 24.5, q3 2.3e+03, max 2.35e+03
+                          evaluations above n 39, min 15, q1 31, median 39, q3 55, max 63; below n 39, min 15, q1 63, median 79, q3 119, max 431
+  D           k=3.305e+07: ev/cycle n 43, min 0.117, q1 10, median 14.5, q3 19.5, max 323
+                          reg/cycle n 43, min 0.12, q1 10.6, median 15.3, q3 19.8, max 308
+                          cycles above n 43, min 3.23, q1 3.23, median 3.71, q3 27.3, max 33.7; below n 43, min 1.04, q1 222, median 222, q3 2.1e+03, max 2.54e+03
+                          evaluations above n 43, min 15, q1 23, median 23, q3 39, max 63; below n 43, min 15, q1 71, median 103, q3 175, max 359
+  D           k=3e+08: ev/cycle n 110, min 0.153, q1 0.85, median 3.68, q3 8.85, max 290
+                          reg/cycle n 110, min 0.164, q1 0.818, median 3.73, q3 9.05, max 318
+                          cycles above n 110, min 1.17, q1 14.1, median 29.3, q3 44.6, max 59.9; below n 110, min 4.29, q1 14.6, median 305, q3 2.02e+03, max 4.34e+03
+                          evaluations above n 110, min 7, q1 23, median 31, q3 39, max 77; below n 110, min 14, q1 21, median 126, q3 213, max 519
+  K           k=3.64e+06: ev/cycle n 48, min 19.1, q1 68.8, median 110, q3 192, max 3.6e+03
+                          reg/cycle n 48, min 19.9, q1 69, median 110, q3 194, max 3.49e+03
+                          cycles above n 48, min 3.15, q1 24.5, median 24.5, q3 2.3e+03, max 2.35e+03; below n 48, min 979, q1 6.31e+03, median 6.31e+03, q3 5.94e+05, max 6.07e+05
+                          evaluations above n 48, min 15, q1 71, median 87, q3 207, max 431; below n 48, min 31, q1 71, median 191, q3 767, max 1.4e+03
+  K           k=3.305e+07: ev/cycle n 52, min 12.8, q1 76, median 120, q3 200, max 508
+                          reg/cycle n 52, min 13.6, q1 76.6, median 121, q3 200, max 506
+                          cycles above n 52, min 66.5, q1 222, median 251, q3 2.1e+03, max 2.54e+03; below n 52, min 2.06e+04, q1 5.73e+04, median 7.2e+04, q3 5.43e+05, max 6.58e+05
+                          evaluations above n 52, min 15, q1 87, median 135, q3 175, max 359; below n 52, min 103, q1 215, median 295, q3 399, max 559
+  K           k=3e+08: ev/cycle n 176, min 7.76, q1 106, median 255, q3 566, max 1.66e+03
+                          reg/cycle n 176, min 8.84, q1 107, median 255, q3 565, max 1.64e+03
+                          cycles above n 176, min 305, q1 722, median 2.02e+03, q3 2.66e+03, max 4.34e+03; below n 176, min 8.06e+04, q1 2.23e+05, median 5.2e+05, q3 8.24e+05, max 1.12e+06
+                          evaluations above n 176, min 7, q1 119, median 186, q3 319, max 527; below n 176, min 47, q1 127, median 199, q3 303, max 543
+  P4.253e+07  k=3.64e+06: ev/cycle n 48, min 8.32, q1 150, median 1.3e+03, q3 5.28e+04, max 6.03e+05
+                          reg/cycle n 48, min 8.4, q1 150, median 1.3e+03, q3 5.28e+04, max 5.97e+05
+                          cycles above n 48, min 979, q1 6.31e+03, median 6.31e+03, q3 5.94e+05, max 6.07e+05; below n 48, min 1.53e+05, q1 3.28e+06, median 1.08e+08, q3 4.44e+08, max 2.06e+10
+                          evaluations above n 48, min 31, q1 71, median 191, q3 767, max 1.4e+03; below n 48, min 79, q1 151, median 183, q3 255, max 492
+  P4.253e+07  k=3.305e+07: ev/cycle n 52, min 17.4, q1 271, median 1.24e+04, q3 4.36e+04, max 3.58e+05
+                          reg/cycle n 52, min 17.4, q1 271, median 1.24e+04, q3 4.35e+04, max 3.57e+05
+                          cycles above n 52, min 2.06e+04, q1 5.73e+04, median 7.2e+04, q3 5.43e+05, max 6.58e+05; below n 52, min 1.38e+06, q1 2.98e+07, median 8.54e+08, q3 3.05e+09, max 1.92e+10
+                          evaluations above n 52, min 103, q1 215, median 295, q3 399, max 559; below n 52, min 95, q1 175, median 191, q3 223, max 303
+  P4.253e+07  k=3e+08: ev/cycle n 176, min 9.82, q1 1.34e+03, median 9.19e+03, q3 3.6e+04, max 3.55e+05
+                          reg/cycle n 176, min 9.87, q1 1.35e+03, median 9.21e+03, q3 3.6e+04, max 3.53e+05
+                          cycles above n 176, min 8.06e+04, q1 2.23e+05, median 5.2e+05, q3 8.24e+05, max 1.12e+06; below n 176, min 1.09e+06, q1 2.99e+08, median 4.23e+09, q3 1.65e+10, max 5.67e+10
+                          evaluations above n 176, min 47, q1 127, median 199, q3 303, max 543; below n 176, min 15, q1 159, median 175, q3 191, max 354
+
+## 4. Q5: the failing groups' place against the ripple and the edge hypotheses
+QCD's discontinuity D at z = [864478111114.0702]; the ripple of R1 lies above it
+failing groups' sub-intervals: z_max [42533685.4]; z_min n 76, min 250, q1 995, median 5.11e+03, q3 8.09e+04, max 2.94e+06
+  any failing sub-interval reaching above D: False
+  width in log(1+z): n 76, min 2.67, q1 6.26, median 9.03, q3 10.9, max 12
+  cycles: n 76, min 6.31e+05, q1 1.49e+08, median 4.41e+09, q3 1.92e+10, max 5.67e+10
+  share's rank among the row's distinct shares (1 = smallest): [(2, 5), (2, 5), (2, 5), (2, 5), (2, 6)] ... smallest-share failing groups 0 of 76
+  abserr over share: n 76, min 2e-08, q1 2.15e-07, median 8.6e-07, q3 4.24e-06, max 0.714

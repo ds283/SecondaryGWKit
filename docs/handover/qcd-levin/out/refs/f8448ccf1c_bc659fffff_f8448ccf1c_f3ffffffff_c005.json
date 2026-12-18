@@ -1,0 +1,220 @@
+{
+ "capture": "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c005.pkl",
+ "row": [
+  "0x1.f8448ccf1c944p+24",
+  "0x1.bc659fffffffcp+21",
+  "0x1.f8448ccf1c944p+24",
+  "0x1.f3ffffffffffep+7"
+ ],
+ "index": 5,
+ "notify_label": "k=3.3e+07/Mpc, q=3.64e+06/Mpc, r=3.3e+07/Mpc @ z_response=250, z in (6.7346e+10, 1.1872e+10), regime Gqr, group G+q-r",
+ "value": "-0x1.0df8b0abbd01ap-99",
+ "abserr": "0x1.6e997082c4623p-114",
+ "converged": true,
+ "atol": "0x1.655b0d4bfa0bbp-113",
+ "rtol": "0x1.ad7f29abcaf48p-24",
+ "n_edges": 165,
+ "load_s": 0.03184070810675621,
+ "readings": [
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 1,
+   "config": {
+    "Pmax": 4096.0,
+    "epsrel": 1e-13
+   },
+   "value_hex": "-0x1.0df8b0abc1fccp-99",
+   "value_30": "-1.66382749301043021177669484708e-30",
+   "imag_30": "3.0464579327732675888440052928e-30",
+   "wall_s": 34.57157350005582,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 164,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.0068168894421868e-13,
+    "max_branch_margin": 9.455675465167682e-06,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 8.632609414947644e-14
+   },
+   "stats": {
+    "panels": 527,
+    "direct_panels": 0,
+    "neval": 14535,
+    "ier_nonzero": 989,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 989
+    },
+    "max_last": 16,
+    "sum_quad_abserr": 1.8537205754675577e-41,
+    "max_eps_t": 7.48569956021683e-12
+   }
+  },
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 2,
+   "config": {
+    "Pmax": 1024.0,
+    "epsrel": 1.2e-14
+   },
+   "value_hex": "-0x1.0df8b0abc204bp-99",
+   "value_30": "-1.66382749301047472682919479584e-30",
+   "imag_30": "3.04645793277370675025903943993e-30",
+   "wall_s": 45.9338857922703,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 164,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.0206501852637268e-13,
+    "max_branch_margin": 9.60836209108298e-06,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 9.602847044667405e-14
+   },
+   "stats": {
+    "panels": 690,
+    "direct_panels": 0,
+    "neval": 46452,
+    "ier_nonzero": 1500,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 1500
+    },
+    "max_last": 16,
+    "sum_quad_abserr": 2.146972858357641e-41,
+    "max_eps_t": 7.451136929681468e-12
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 1,
+   "config": {
+    "pieces": 1,
+    "N": 32
+   },
+   "value_hex": "-0x1.0df8b0abc20d7p-99",
+   "value_30": "-1.66382749301052383821484764869e-30",
+   "imag_30": "3.04645793277325957311719261237e-30",
+   "wall_s": 52.69613337516785,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 164,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.0068168894421868e-13,
+    "max_branch_margin": 9.455675465167682e-06,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 8.632609414947644e-14,
+    "max_eps_t": 3.751568173947284e-12,
+    "max_rel_correction": 2.034923657567167e-15,
+    "fit_noise_1sigma": 3.963855176378174e-43
+   },
+   "value_uncorrected_30": "-1.66382749301054006610341713171e-30",
+   "abscissa_correction": 1.6227888569483018e-44,
+   "jitter": {
+    "value_jittered_30": "-1.66382749300983694132257064315e-30",
+    "jittered_minus_smooth": 6.8689689227700556e-43,
+    "floor_1sigma_at_these_nodes": 1.0876108196578961e-42
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 2,
+   "config": {
+    "pieces": 3,
+    "N": 48
+   },
+   "value_hex": "-0x1.0df8b0abc20aep-99",
+   "value_30": "-1.66382749301050922201831617869e-30",
+   "imag_30": "3.04645793277361124606339159334e-30",
+   "wall_s": 129.6056716251187,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 164,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.0206501852637268e-13,
+    "max_branch_margin": 9.60836209108298e-06,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 9.602847044667405e-14,
+    "max_eps_t": 3.776375715907279e-12,
+    "max_rel_correction": 2.103967909234351e-15,
+    "fit_noise_1sigma": 3.527241173776387e-43
+   },
+   "value_uncorrected_30": "-1.66382749301050447282610219495e-30",
+   "abscissa_correction": -4.749192213983745e-45,
+   "jitter": {
+    "value_jittered_30": "-1.66382749300965529793269287864e-30",
+    "jittered_minus_smooth": 8.539240856233e-43,
+    "floor_1sigma_at_these_nodes": 5.1026602161730774e-43
+   }
+  }
+ ],
+ "tree": "fa91dc6a829be502b1676b916184cd8d75112450",
+ "replay": {
+  "value": "-0x1.0df8b0abbd01ap-99",
+  "abserr": "0x1.6e997082c4623p-114",
+  "converged": true,
+  "same_bits": true,
+  "wall_s": 18.89283633325249,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 0,
+  "max_depth": 6,
+  "num_regions": 17,
+  "evaluations": 135,
+  "phase_limited": false,
+  "node_limited": false,
+  "abserr_resolution": "0x1.41196b6261800p-114",
+  "abserr_roundoff": "0x1.1f84f745fe6acp-139",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "ref_a": {
+  "value": "-0x1.0df8b0abe609ep-99",
+  "abserr": "0x1.9deeb4a3d2106p-120",
+  "converged": true,
+  "wall_s": 38.80016924999654,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 7,
+  "max_depth": 8,
+  "num_regions": 67,
+  "evaluations": 535,
+  "phase_limited": true,
+  "node_limited": false,
+  "abserr_resolution": "0x1.49fd0f0240000p-120",
+  "abserr_roundoff": "0x1.06d2a01e6f07cp-122",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "scatter": 9.362643815280161e-44,
+ "ref_b": {
+  "value_hex": "-0x1.0df8b0abc20aep-99",
+  "value_30": "-1.66382749301050922201831617869e-30",
+  "scatter": 9.362643815280161e-44,
+  "n_readings": 4,
+  "readings": [
+   "fcc1",
+   "fcc2",
+   "qawo1",
+   "qawo2"
+  ],
+  "tolerance": 6.894967872163724e-35,
+  "counts": true
+ },
+ "total_s": 320.53532858286053
+}

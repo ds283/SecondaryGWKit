@@ -1,0 +1,9 @@
+rows 1161 1161 same keys True
+True->False 65
+sample rows 7 controls 4 controls are True->True: True
+row 0: seed draw 0x1.1e1a300000002p+28/0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.e1cd3f11fc993p+13
+   replay key equals draw True; total/total_abserr (hex) and both flags equal Q-a True [0x1.1ee4dd1e212cbp-89 0x1.07b6c99221977p-96 conv=False within=True]; 17 groups, every value/abserr/converged/label equal store metadata False; numeric_quad/WKB_Levin/analytic_rad columns equal True
+row 1: seed draw 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.3f104caf0405ap+12
+   replay key equals draw True; total/total_abserr (hex) and both flags equal Q-a True [-0x1.04cc772fe72bcp-70 0x1.f38965e4a45dep-94 conv=False within=False]; 14 groups, every value/abserr/converged/label equal store metadata False; numeric_quad/WKB_Levin/analytic_rad columns equal True
+row 2: seed draw 0x1.f8448ccf1c944p+24/0x1.bc659fffffffcp+21/0x1.f8448ccf1c944p+24/0x1.f3ffffffffffep+7
+   replay key equals draw True; total/total_abserr (hex) and both flags equal Q-a True [-0x1.a070be856ffc7p-86 0x1.a9496d7db078bp-101 conv=True within=True]; 16 groups, every value/abserr/converged/label equal store metadata False; numeric_quad/WKB_Levin/analytic_rad columns equal True

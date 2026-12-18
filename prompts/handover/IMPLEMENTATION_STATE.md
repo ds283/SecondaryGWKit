@@ -426,6 +426,8 @@ decisions:
 `[24-the-registry-reads-100-percent-…]` closed the same day by a follow-up commit (a timer beat,
 the user's decision), leaving eighteen, twenty and 140.
 
+**Prompt 26 landed on 2026-12-18** (records only; no production change). On the Mac Studio, read-only and Ray-free, it located `[24-qcds-re-match-edges-…]`'s failing groups: all 76 are in the sub-interval just below QCD's `T_LO` point, phase-limited and stopped at the depth cap of 20 with an untrusted leaf, their budget met. The 12 that were referenced are within their row's request, and every scored row is within its request; the reference run stopped at §7's scatter condition, which the user ruled a limit of the reference tool. On the user's decisions (Q8 (a) and (b)): `total_converged` False on these rows is stated to mean the depth cap, not a wrong value, and consumers read `total_within_request`; `[24-qcds-…]` is **closed**. Q7 measured `[19-levins-work-…]`'s cost in a real `QuadSourceIntegral` (median ratio 0.594, maximum 107 at $K$); the user accepted it, so it is **closed**. `[26-depth-cap-…]`, `[26-route-b-…]` (assigned to the reference-tools group of index §1.26) and `[26-tksourcesegment-…]` are **opened**, and `levin-phase-floor`'s `[07b-large-raw-phase-…]` gets a note. So §3 holds **nineteen**. Record: [`QCD-LEVIN-AT-POINTS.md`](../../docs/handover/QCD-LEVIN-AT-POINTS.md).
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -463,7 +465,7 @@ the user's decision), leaving eighteen, twenty and 140.
 | 23 | [The Green's function on the exact phase](23-the-greens-function-on-the-exact-phase.md) | **23** — the fourth of the phase repair's prompts (README §7 **D8**; [`PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4): $G$ end to end on the exact phase, in one commit: `GkWKBIntegration` from `cached_exact_phase`, matched at its anchor (the numerical stop, or $z_s$ for pure WKB) and re-matched at every declared point below it; $\varphi$ formed exactly; a `GkWKBPiece` child table, new value columns on `GkWKBValue` and `GkSource`, the adapter's settings in the key, `FINGERPRINT_FORMAT` 8; `GkSourcePolicyData` on a segmented phase in $z_s$, with the end arrangement measured first (Q4; "side" is a stop); $G$'s declared points as partition edges; the $\rho$ path retired whole, `phase_residual_integrand` kept bit for bit, one solver label for both sectors; both $G$'s amplitude and $T$'s $M$ splined as their logarithms (the user, 2026-12-16; revised before dispatch); three of D8's comments and one on the logarithm's spline; acceptance by reproducing prompt 19's Part 3 (seeded, 100 cells) and Part 4 (pure-WKB and the consumer, 12 cells) within $10^{-9}$ of the envelope, prompt 16's control for $G$, and $T$ and the source grid unmoved; laptop, worktree, Ray-free ([`orchestrator/prompt-23.md`](orchestrator/prompt-23.md)) | Opus | ✍️ 2026-12-16 | ✅ 2026-12-16: reviewed on the laptop, 9/9; the reproduction re-run with the orchestrator's own code and consumer on four cells (pure-WKB QCD $k$ index 40 and LambdaCDM 22, seeded LambdaCDM 30 and C2), Q4's verdict recomputed from the shards and eleven cells re-run, three re-matches computed at 50 digits, $T$, its stored values and QCD's source grid identical from a dispatch-SHA checkout, seven mutations seen to fail, all eight roots, every output's provenance, and D8's comments figure by figure; the review found that `GkSource`'s rectifier rewrites re-matched cycle counts (inert) | *"Land handover prompt 23, the Green's function on the exact phase"* | [`logs/23-…`](logs/23-the-greens-function-on-the-exact-phase.md) |
 | 24 | [Certify the phase repair](24-certify-the-phase-repair.md) | **24** — the last of the phase repair's prompts (README §7 **D8**; [`PHASE-REPAIR-DESIGN.md`](../../docs/handover/PHASE-REPAIR-DESIGN.md) §4): the store-level certificate of prompts 22 and 23 (CLAUDE.md rule 7). Part A, on the laptop: `tools/store_value_diff.py` learns to read a store at its own tree and to compare two readings under declared, exact pairings across the replaced identity leaves (`rho_gauss_order` → `ep_*`, the $\rho$ solver row → `exact-phase-stepping0`), with digests recomputed so the pairing reaches descendants; the dependency table and the predictions fixed before any build. Part B, on the Mac Studio under the lock: two rehearsal pairs, before at `261f53eb0` and after at Part A's commit — LambdaCDM at the rehearsal scope, and QCD at three $k$ over $3.6\times10^6$–$3\times10^8$ because LambdaCDM declares no point — plus R35 against the LambdaCDM before, which certifies prompts 20–21; readers on the after stores ([`orchestrator/prompt-24.md`](orchestrator/prompt-24.md)) | Opus (A), Sonnet (B) | ✍️ 2026-12-16 | ✅ 2026-12-17: Part A reviewed on the laptop, 6/6 (the tool read again at `261f53eb0`, an independent two-tree pairing, two mutations seen to fail); Part B on the Mac Studio, five builds under one hold of the lock (R35 retired, so B-R35 is against its rebuild, on the user's word), reviewed 7/7: one comparison re-run byte-identical, every headline maximum reproduced from the readings, Q4 recounted from the shards, the store hashes against `KEPT`; the review explained every P3 exceedance and found QCD's `total_converged` flips | *"Teach store_value_diff to read one store and pair two readings"* (Part A); *"Record the phase repair's store-level certificate"* (Part B) | [`logs/24-…`](logs/24-certify-the-phase-repair.md) |
 | 25 | [The seam's residue at the repaired code](25-the-seam-residue-at-the-repaired-code.md) | **25** — B2a rewritten (README §3, re-planned 2026-12-17); laptop, worktree, Ray-free | Opus | ✍️ 2026-12-17 | ⬜ | — | — |
-| 26 | [Levin at QCD's declared points](26-levin-at-qcds-declared-points.md) | **26** — `[24-qcds-…]`, `[19-levins-work-…]`; Mac Studio, read-only on prompt 24's QCD pairs, Ray-free | Opus | ✍️ 2026-12-17 | ⬜ | — | — |
+| 26 | [Levin at QCD's declared points](26-levin-at-qcds-declared-points.md) | **26** — `[24-qcds-…]`, `[19-levins-work-…]`; Mac Studio, read-only on prompt 24's QCD pairs, Ray-free | Opus | ✍️ 2026-12-17 | ✅ 2026-12-18 on the Mac Studio at `fa91dc6a8`, one session executing and then reviewing (a self-review, 8/8); stopped at §7's scatter condition (FCC-only references do not settle the declared error in 18 of 32 calls), ruled by the user a limit of the reference tool, no QAWO for the 18; on the laptop the copy (371 files) was checked by SHA-256 and review check 4's three rows re-checked over ssh with a reader of its own: the seed draws the same rows, and a re-run of the three from a copy of the scripts equals the store bit for bit in every total, flag and group value and abserr ([`qcd-levin/laptop_recheck/`](../../docs/handover/qcd-levin/laptop_recheck/README.md)) | *"Record handover prompt 26, Levin at QCD's declared points"* | [`logs/26-…`](logs/26-levin-at-qcds-declared-points.md) |
 | 27 | [The $G$ policy's contract and vocabulary](27-the-g-policys-contract-and-vocabulary.md) | **27** — B3 + C2 (C2 decided: delete `maximize-numeric`); laptop, worktree; Part A a reading, then the user's choice | Opus | ✍️ 2026-12-17 | ⬜ | — | — |
 | 28 | The $T$ hand-over depth after the repair | **28** — E1 + E2's measurement; after 25 | — | ⬜ no | ⬜ | — | — |
 | 29 | The $G$ geometry after the repair | **29** — D1 + B4's measurement; D7 | — | ⬜ no | ⬜ | — | — |
@@ -521,7 +523,7 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 | 23 | **FACILITY** | The phase repair's $G$ (design §1.2–§1.3, §3, §5–§6), and the end of $\rho$: production's Green's function on the exact phase, producer, storage and consumer together, as prompt 22 did for $T$. Seeded objects are reproduced against prompt 19's Part 3 and pure-WKB objects and the consumer against its Part 4; the end arrangement in $z_s$ is measured before any production change. `cached_phase_residual`, `phase_residual.py` and `WKB_phase_function` go; the source grid's integrand stays bit for bit; one solver label for the exact phase; both amplitudes splined as their logarithms, the user's decision. The record opens with direct answers to twelve questions. | 23 | ✅ **Done, 2026-12-16**, on the laptop at `8492f61b0`, Ray-free, no store beyond `StoreFixtures`. **Q1** yes: stored rows against `Rep` within $8.09\times10^{-15}$ (seeded, 100 cells) and $3.11\times10^{-13}$ (pure WKB, 12 cells) of the envelope; pieces and anchors equal. **Q2** yes: the consumer against Part 4's, changed to $\ln A$, within $3.26\times10^{-13}$; against the tight reference $7.19\times10^{-10}$ (LambdaCDM; Part 4 $1.12\times10^{-7}$) and $1.423\times10^{-4}$ (QCD; $1.41\times10^{-4}$). **Q3** yes: 479 re-matches, $G$ continuous to $4.7\times10^{-16}$, $-2.370\times10^{-9}$ in all 225 at the discontinuity. **Q4** unsplit, by the rule fixed in advance: $1.42\times10^{-4}$ unsplit and side, $2.70\times10^{-4}$ pair; near a point $6.17\times10^{-6}$ against $1.54\times10^{-5}$ (per cell, side is better in 18 of 21: `[23-q4s-rule-…]`). **Q5** yes: $\lvert c_2\rvert \le 6.2\times10^{-10}$ (phase rate) and $1.7\times10^{-10}$ ($\omega$). **Q6** no: 94,314 $T$ values and 160 pieces identical, only the labels differing; only $M$ moves; source grids identical. **Q7–Q9** yes, each test seen to fail on its mutation; `FINGERPRINT_FORMAT` 7 → 8. **Q10** a cached object 0.067 s against 0.045 s (LambdaCDM), 0.194 against 0.154 (QCD); the first of a $k$ up to 3.6 s at $k = 3\times10^8$. **Q11** yes: `phase_residual.py` and `WKB_phase_function` deleted, one label `exact-phase-stepping0`. **Q12** $G$ LambdaCDM $1.12\times10^{-7} \to 7.19\times10^{-10}$, QCD $1.407 \to 1.423\times10^{-4}$; $T$ LambdaCDM $1.169\times10^{-7} \to 1.45\times10^{-9}$, $dT/dz$ $5.94\times10^{-8} \to 1.80\times10^{-9}$, QCD $1.457 \to 1.391\times10^{-4}$ and $2.394 \to 2.342\times10^{-4}$; $M$'s spline set LambdaCDM's $T$ figure. `ComputeTargets/tests` 837 → 833, `ObjectFactories/tests` 286 → 295, `tools/tests` 64 → 65. **Prompt 24 inherits** record §7: the moved classes, the label and `FINGERPRINT_FORMAT` 8. Records: [`G-ON-THE-EXACT-PHASE.md`](../../docs/handover/G-ON-THE-EXACT-PHASE.md), [`docs/handover/g-exact-phase/`](../../docs/handover/g-exact-phase/). *Before it ran:* ✍️ **Written 2026-12-16**, revised the same day for the logarithm's spline. |
 | 24 | **CERTIFICATION** | The phase repair's store-level certificate (design §4): rehearsal pairs before and after prompts 22–23 and the rectifier's removal, compared by physical identity, with everything outside the WKB classes and their descendants bit-identical and the moves inside them tabulated against predictions fixed before the builds. | 24 | ✅ **Done, 2026-12-17**: Part A at `3329c5da7` on the laptop; Part B on the Mac Studio, L-b and Q-b at `261f53eb0`, L-a and Q-a at `3329c5da7`, the R35 rebuild at `9ac989ae`; exit 1 in all three comparisons, as predicted. **Q1** yes: every outside class bit-identical but for timing and `label`, `QuadSource` included (2,447 and 2,728 value rows). **Q2** yes: unpaired only the two solver rows and the piece tables (3 / 3,477 L, 10 / 9,743 Q). **Q3** within prediction or explained: L $T$ $1.40\times10^{-4}$ rad, $G$ $1.02\times10^{-8}$; Q $T$ $1.51\times10^{-3}$, $G$ phase $1.63\times10^{-3}$ and `G_WKB` $2.32\times10^{-3}$ of the amplitude, an amplitude move below a point; `QuadSourceIntegral` beyond the bar only where it cancels or both $T$ move. **Q4** yes: $1 + n$ pieces on every QCD object; 1,822 partition edges, all at declared points. **Q5** no move, for a rebuild of R35. **Q6** L 55.6 → 34.2 min (Levin work 0.46×); Q 16 h 41 m → 5 h 31 m, per-evaluation, load not separable; WKB $T$ on QCD 5.6×. [`CERTIFICATION.md`](../../docs/handover/CERTIFICATION.md). |
 | 25 | **INSTRUMENT + MEASUREMENT** | Replaces B2a. Part A: production's repaired producers (`TkWKBIntegration`, and `GkWKBIntegration` if it can be driven) write the realistic fixture's WKB rows offline. Part B: B2's 208-cell attribution re-taken with prompt 14's split of the $T$ terms (`f`, `Tnum`, `Tphase`, `Tamp`, `G`), with Filon references at `together` 980 and $10^8$. Answers whether the Liouville–Green term is gone **in $N$**, and what is left for 28 to trade against depth. | 25 | ✍️ **Written 2026-12-17**, not dispatched. |
-| 26 | **MEASUREMENT** | Read-only on prompt 24's QCD stores, on the Mac Studio, Ray-free: where the 65 unconverged rows' failing groups sit against QCD's declared points; their true errors against Filon and tightened references; whether `total_converged` means what it says; the 27 rows that flipped the other way; Levin's work on each side of a point. No production change; a remedy is 26R. | 26 | ✍️ **Written 2026-12-17**, not dispatched. |
+| 26 | **MEASUREMENT** | Read-only on prompt 24's QCD stores, on the Mac Studio, Ray-free: where the 65 unconverged rows' failing groups sit against QCD's declared points; their true errors against Filon and tightened references; whether `total_converged` means what it says; the 27 rows that flipped the other way; Levin's work on each side of a point. No production change; a remedy is 26R. | 26 | ✅ **Done, 2026-12-18**, on the Mac Studio at `fa91dc6a8`, read-only and Ray-free; prompt 24's stores and readings byte-identical before and after. The replay (`handover-26-replay-qcd-20261218T003013`) reproduced 67 of 67 rows bit for bit; the references (`handover-26-refs-qcd-20261218T010722`, 113 calls, 3.1 h, cut to 6 h projected) stopped at §7's scatter condition, ruled a limit of the reference tool. **Q1** all 76 failing groups are just below QCD's `T_LO` point ($z = 4.25\times10^7$), declared by $G$, $T_q$ and $T_r$, on sub-intervals 2.67–12.04 wide in $\log(1+z)$. **Q2** 12 referenced: all within their row's request (≤ 0.0041 of it); against their declared error 3 honest, 6 between, 3 dishonest (2.75–7.86×, FCC-only). **Q3** all 8 scored unconverged rows within their request. **Q4** `total_converged` False here means a group stopped at the depth cap with an untrusted leaf, its budget met. **Q5** neither the ripple nor an edge: the depth cap. **Q6** the 27 False→True rows' failures sat in wide Q-b sub-intervals holding the points. **Q7** above/below evaluations per unit $\log(1+z)$: median 0.594, maximum 107 at $K$, $k = 3\times10^8$. **Q8** options (a)–(e), none recommended; the user chose (a) and (b). Closed `[24-qcds-re-match-edges-…]` and `[19-levins-work-…]`; opened `[26-depth-cap-…]`, `[26-route-b-…]` and `[26-tksourcesegment-…]`; a note on `levin-phase-floor`'s `[07b-large-raw-phase-…]`. [`QCD-LEVIN-AT-POINTS.md`](../../docs/handover/QCD-LEVIN-AT-POINTS.md). |
 | 27 | **MEASUREMENT + REMEDY** | B3 + C2. Part A reads whether the $G$ policy layer still decides anything after the repair, and stops with options for the user: keep it and do B3 + C2, remove the classifier and policy objects, or between. Part B implements the choice; C2's deletion of `maximize-numeric` under every option. A rehearsal pair only if the diff can move a stored value. | 27 | ✍️ **Written 2026-12-17**, not dispatched. |
 | B3 | **REMEDY** | Make `quality = "incomplete"` and `type = "fail"` load-bearing; add the missing `_classify_crossover` tests; fix the ungated dump at `main.py:2929`. No prerequisites. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 27** (README §3). |
 | B4 | **REMEDY** | Size the $G$ overlap by construction with L1/L2 so that `_classify_crossover` cannot fail on the grid that ships. Needs A3 (the unit is grid intervals) and README §7 **D7**. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 29 and 30 or 31** (README §3). |
@@ -702,31 +704,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   representation is unique; the dependence is recorded in a code comment. **Still open:** why $G$'s
   $R_{\rm eff} + \delta_{\rm stop}$ does not close across depths. **Next step:** the user's.
 
-- **[19-levins-work-on-a-window-above-a-qcd-break-point-is-up-to-79-times-a-window-below]**
-  *(opened 2026-12-15 by prompt 19, its `issues.md`)* — `AdaptiveLevin`, called as production calls
-  it for a `QuadSourceIntegral`, integrating the representation over the window from the lowest
-  point in $K$'s band to the stop, stays within tolerance, but its work is within a factor 2 of a
-  window of the same length just below the point in only 102 of 163 cells (42 of 77 above
-  $8.64\times10^{11}$, 60 of 86 above $1.19\times10^{10}$). R1 against that baseline in $f$
-  evaluations: 0.23–78.9. Above the discontinuity, in the 17 cells where R2 was read, the medians
-  are 5.40 (R1) and 1.65 (R2); above the kink both are 1.00; R2, with no ripple, reaches 31.7, so
-  not all of the excess is the ripple. The baseline can hold up to $1.1\times10^3$ cycles against
-  R1's 62.4 (log, observation 3). **Impact:** a cost, not an accuracy loss. **Next step:** the
-  user's. Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md), `out/p5_readings_part2.txt`. Assigned to this campaign.
-  Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1 is taken with this open.
-  **Next step:** the user's; it can be measured in a real `QuadSourceIntegral` once the repair lands.
-
-  **2026-12-15, prompt 22:** the comment D8 requires is in for $T$, at `QuadSourceIntegral.build_partition`, where
-  every declared point inside $T_q$'s or $T_r$'s oscillatory range is now a partition edge. Still
-  open (design §6): the extra work is not measured in a real `QuadSourceIntegral`; the test fixtures
-  declare no point.
-
-  **2026-12-16, prompt 23:** the comment is in for $G$ too: $G$'s declared points inside its
-  oscillatory range in $z_s$ are partition edges (`TestGreensFunctionPointsAreEdges`). Still open: the
-  extra work is not measured in a real `QuadSourceIntegral`.
-
 - **[20-a-null-point-shifts-ks-states-above-it-by-the-standoff]** *(opened 2026-12-15 by prompt
   20, its `issues.md` item 2)* — $K$'s continuous restart carries $\alpha$ unchanged from
   $u - \sigma$ to $u + \sigma$, while the true $\alpha$ moves by $2\sigma\,d\ln\alpha/dt$ over that
@@ -810,18 +787,53 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   floor falls, unsplit's error beside a point (up to $1.2\times10^{-6}$ of the envelope) becomes the
   floor there. The index row moves to its Inert section.
 
-- **[24-qcds-re-match-edges-leave-65-quadsource-rows-unconverged]** *(opened 2026-12-17 by prompt 24's
-  review, `CERTIFICATION.md` §8.3)* — In the QCD pair, `QuadSourceIntegral.total_converged` goes from
-  True to False in 65 of 1,161 rows and from False to True in 27. Every flip is in a row whose
-  partition gained sub-intervals at the declared points (769 rows); none is among the 392 whose
-  partition did not change. In the 65, new phase groups' Levin calls report themselves unconverged:
-  one group in 56 rows, two in 8, four in 1, where none did before. LambdaCDM has no flip.
-  `total_within_request` moves less and the other way on net (10 False→True, 5 True→False).
-  **Impact:** values are unaffected beyond P3's bars, but on QCD 76 rows now say unconverged where
-  38 did, and anything that gates on the flag sees it. **Next step:** look at the new sub-intervals
-  whose groups fail: their width, where they sit against the point, and the atol share each gets.
-  Records: [`certification/review/out/qsi_flips_Q.txt`](../../docs/handover/certification/review/out/qsi_flips_Q.txt),
-  `CERTIFICATION.md` §8.3. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+- **[26-depth-cap-unconverges-qcd-group-calls-whose-budget-is-met]** *(opened 2026-12-18 by prompt
+  26, its `issues.md` I1)* — On QCD, 96 group calls in prompt 24's Q-a store report `converged`
+  False for one reason: a leaf they return is untrusted at `depth_max` = 20
+  (`AdaptiveLevin/levin_quadrature.py:6046–6058`), with the budget met (abserr $2\times10^{-8}$ to
+  0.771 of the request, median $1.6\times10^{-6}$). All are phase-limited, all in the sub-interval
+  below QCD's `T_LO` point ($z = 4.25\times10^7$); 76 of them make `total_converged` False in the 65
+  rows of `[24-qcds-re-match-edges-…]` (§4). The 12 re-run have `num_untrusted_regions` 1–4 and
+  `num_guard_at_depth_max` 0. In the same sub-intervals 8 converged calls also reach depth 20 and 192
+  stop earlier. It bears on `levin-phase-floor` G3's Q4 (iii), decided 2026-12-08 as "a cost guard
+  only, kept at 20" on 08's census, where the cap held 1 call of 144,741; here it holds 96 of 10,327.
+  **Impact:** no value is wrong (12 of 12 referenced calls within their row's request), but the flag
+  is False on QCD rows whose totals are right; consumers read `total_within_request` (the user's
+  decision, 2026-12-18). **Next step:** none chosen; a change would be 26R, prompt 26's Q8 (c), a
+  production change to `AdaptiveLevin/` with its own rehearsal pair. Records:
+  [`qcd-levin/issues.md`](../../docs/handover/qcd-levin/issues.md) I1,
+  [`QCD-LEVIN-AT-POINTS.md`](../../docs/handover/QCD-LEVIN-AT-POINTS.md) Q4, Q5 and Q8. Not assigned.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[26-route-b-cannot-settle-declared-errors-above-1e8-cycles]** *(opened 2026-12-18 by prompt 26,
+  its `issues.md` I3)* — On QCD group calls of $2\times10^8$–$4.7\times10^{10}$ cycles,
+  `tools/filon_reference.py`'s route B cannot settle a declared error. FCC at resolutions 1 and 2
+  disagrees by more than the call's declared error in 18 of 32 calls (scatter 1.2–10.9× the
+  declared error, 0.2–6.5% of the value); QAWO for those 18 is projected at 2.6–260 cpu-h a call,
+  1,258 cpu-h in all; reference (a), the Levin route at tighter tolerances, repeats production to
+  about $10^{-44}$ and is no independent check there. Every reference does settle the call's
+  request. **Impact:** it caused prompt 26's §7 stop, ruled by the user a limit of the reference tool;
+  any honesty check at the declared-error level above about $10^8$ cycles needs a better reference.
+  **Next step:** a route-B reading whose cost does not grow with cycles and that settles below the
+  declared error; one option is FCC at a third resolution (`RESOLUTIONS = (1, 2)` today). Records:
+  [`qcd-levin/issues.md`](../../docs/handover/qcd-levin/issues.md) I3,
+  [`qcd-levin/STOPPED.md`](../../docs/handover/qcd-levin/STOPPED.md). Indexed at
+  `docs/OPEN_ISSUES.md` §1.26, beside `[07d-v4-cannot-reference-high-v-levin-leaves]`,
+  `[07d-route-a-qawo-cost-scales-with-k-and-span]` and `[07d-leaf-reference-understates-its-own-error]`.
+
+  **Assigned (2026-12-18):** to "Levin accuracy after `levin-phase-floor`", group "reference tools",
+  as `issues.md` I3 proposed and the user opened it: it is the same tool's limit as those three.
+
+- **[26-tksourcesegment-getattr-recurses-when-unpickled]** *(opened 2026-12-18 by prompt 26, its
+  `issues.md` I4)* — `TkSourceSegment.__getattr__` (`ComputeTargets/TkSourceFunctions.py:1065`)
+  reads `self._parent`. When cloudpickle restores an instance, `__getattr__` is called before
+  `_parent` is set, and it recurses until `RecursionError`. Seen loading a captured phase-group call;
+  `harness26.load_record` guards it for the load only (prompt 26's log, deviation 7). **Impact:** no
+  production path unpickles one; any tool that captures and reloads calls whose integrand holds a
+  `TkSourceSegment` needs the same guard (`tools/filon_reference.py`'s `call_source` loaders are the
+  likely next). **Next step:** a two-line guard in `__getattr__` for `_parent` and for dunder names,
+  with a test that pickles one. Records: [`qcd-levin/issues.md`](../../docs/handover/qcd-levin/issues.md)
+  I4. Not assigned. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
 - **[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]** *(opened 2026-12-13 by prompt
   15, its `issues.md` item 2)* — The oracle `analytic_rad` reports itself unconverged on 605 of
@@ -1029,6 +1041,70 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by prompt 26's records commit, 2026-12-18, on the user's decisions:
+
+- **[24-qcds-re-match-edges-leave-65-quadsource-rows-unconverged]** *(opened 2026-12-17 by prompt 24's
+  review, `CERTIFICATION.md` §8.3)* — In the QCD pair, `QuadSourceIntegral.total_converged` goes from
+  True to False in 65 of 1,161 rows and from False to True in 27. Every flip is in a row whose
+  partition gained sub-intervals at the declared points (769 rows); none is among the 392 whose
+  partition did not change. In the 65, new phase groups' Levin calls report themselves unconverged:
+  one group in 56 rows, two in 8, four in 1, where none did before. LambdaCDM has no flip.
+  `total_within_request` moves less and the other way on net (10 False→True, 5 True→False).
+  **Impact:** values are unaffected beyond P3's bars, but on QCD 76 rows now say unconverged where
+  38 did, and anything that gates on the flag sees it. **Next step:** look at the new sub-intervals
+  whose groups fail: their width, where they sit against the point, and the atol share each gets.
+  Records: [`certification/review/out/qsi_flips_Q.txt`](../../docs/handover/certification/review/out/qsi_flips_Q.txt),
+  `CERTIFICATION.md` §8.3. Assigned to this campaign. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Closed 2026-12-18 by prompt 26, on the user's decision: options (a) and (b) of its Q8.** The
+  failing groups are all in one place: the sub-interval just below QCD's `T_LO` point
+  ($z = 4.25\times10^7$), declared by $G$, $T_q$ and $T_r$, down to $z_{\rm response}$ (2.67–12.04 wide
+  in $\log(1+z)$, $6\times10^5$–$6\times10^{10}$ cycles). It is not a short sub-interval, a small atol
+  share or a flat phase. **What `total_converged` False means on these rows (Q4):** a group call
+  stopped at the depth cap of 20 with an untrusted leaf, its budget met. It does not mark a wrong
+  value. Of the 76 failing groups, 12 were referenced: all 12 are within their row's request (at most
+  0.0041 of it); against their own declared error 3 are honest, 6 between and 3 dishonest
+  (2.75–7.86×, FCC-only). All 8 scored rows with `total_converged` False are within their request.
+  **Consumers read `total_within_request`**, which is already stored: True on 63 of the 65 rows,
+  never True in a scored row whose error exceeded its request, and False on 2 rows whose true error
+  is 1.5% of it. No code changes. The 64 unreferenced failing groups are not established (the
+  6-hour cut). The depth cap's part is opened as `[26-depth-cap-unconverges-qcd-group-calls-whose-budget-is-met]`.
+  Record: [`QCD-LEVIN-AT-POINTS.md`](../../docs/handover/QCD-LEVIN-AT-POINTS.md) Q1–Q4 and Q8.
+
+- **[19-levins-work-on-a-window-above-a-qcd-break-point-is-up-to-79-times-a-window-below]**
+  *(opened 2026-12-15 by prompt 19, its `issues.md`)* — `AdaptiveLevin`, called as production calls
+  it for a `QuadSourceIntegral`, integrating the representation over the window from the lowest
+  point in $K$'s band to the stop, stays within tolerance, but its work is within a factor 2 of a
+  window of the same length just below the point in only 102 of 163 cells (42 of 77 above
+  $8.64\times10^{11}$, 60 of 86 above $1.19\times10^{10}$). R1 against that baseline in $f$
+  evaluations: 0.23–78.9. Above the discontinuity, in the 17 cells where R2 was read, the medians
+  are 5.40 (R1) and 1.65 (R2); above the kink both are 1.00; R2, with no ripple, reaches 31.7, so
+  not all of the excess is the ripple. The baseline can hold up to $1.1\times10^3$ cycles against
+  R1's 62.4 (log, observation 3). **Impact:** a cost, not an accuracy loss. **Next step:** the
+  user's. Records: [`hybrid-breakpoints/issues.md`](../../docs/handover/hybrid-breakpoints/issues.md), `out/p5_readings_part2.txt`. Assigned to this campaign.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Decided 2026-12-15** (README §7 **D8**): option (d) with R1 is taken with this open.
+  **Next step:** the user's; it can be measured in a real `QuadSourceIntegral` once the repair lands.
+
+  **2026-12-15, prompt 22:** the comment D8 requires is in for $T$, at `QuadSourceIntegral.build_partition`, where
+  every declared point inside $T_q$'s or $T_r$'s oscillatory range is now a partition edge. Still
+  open (design §6): the extra work is not measured in a real `QuadSourceIntegral`; the test fixtures
+  declare no point.
+
+  **2026-12-16, prompt 23:** the comment is in for $G$ too: $G$'s declared points inside its
+  oscillatory range in $z_s$ are partition edges (`TestGreensFunctionPointsAreEdges`). Still open: the
+  extra work is not measured in a real `QuadSourceIntegral`.
+
+  **Closed 2026-12-18 by prompt 26, on the user's decision: the cost is accepted.** Measured in a
+  real `QuadSourceIntegral` (prompt 24's QCD after store, 1,161 rows, 1,822 pairs): the ratio of
+  Levin evaluations per unit $\log(1+z)$, the sub-interval just above a point to the one just below,
+  has a median of 0.594 (quartiles 0.216 and 1.49). Above $D$ the work is mostly lower (medians
+  0.044–0.258 by $k$); at $4.25\times10^7$ 1.36–1.94; at $K$ 0.79–2.28, with the one excursion past
+  prompt 19's 78.9, a maximum of 107 at $k = 3\times10^8$. A group call in these sub-intervals takes
+  7 to 1,400 evaluations. LambdaCDM's adjacent sub-intervals give a median of 0.132. Record:
+  [`QCD-LEVIN-AT-POINTS.md`](../../docs/handover/QCD-LEVIN-AT-POINTS.md) Q7.
 
 Closed by follow-up commits after prompt 24, 2026-12-17, on the user's word:
 

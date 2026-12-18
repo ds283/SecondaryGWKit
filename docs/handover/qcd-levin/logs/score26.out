@@ -1,0 +1,65 @@
+Q-a reading sha256 069c6b165f8a679e322a1e8d36c9f0a9ce0d067547a27ea7157f1fd362b6de83
+calls scored: 113; replay bit for bit: 113; no ref_b: 0
+readings 4: 81 calls, reference does not count in 1 (1.2%) -- section 7 stop if more than 25%
+readings 2: 32 calls, reference does not count in 18 (56.2%) -- section 7 stop if more than 25%
+
+failing calls (converged False): 12 calls
+  v_declared      honest   3  between   6  dishonest   3
+  v_request       honest  10  between   2  dishonest   0
+  v_row_request   honest  12  between   0  dishonest   0
+  reference counts: 5; (a) and (b) disagree beyond S: 3
+
+converged calls: 101 calls
+  v_declared      honest  86  between  13  dishonest   2
+  v_request       honest 100  between   1  dishonest   0
+  v_row_request   honest 101  between   0  dishonest   0
+  reference counts: 89; (a) and (b) disagree beyond S: 68
+
+control rows' calls: 60 calls
+  v_declared      honest  50  between   8  dishonest   2
+  v_request       honest  59  between   1  dishonest   0
+  v_row_request   honest  60  between   0  dishonest   0
+  reference counts: 52; (a) and (b) disagree beyond S: 38
+
+sampled True->False rows' calls: 44 calls
+  v_declared      honest  36  between   8  dishonest   0
+  v_request       honest  43  between   1  dishonest   0
+  v_row_request   honest  44  between   0  dishonest   0
+  reference counts: 37; (a) and (b) disagree beyond S: 30
+
+supplement calls: 9 calls
+  v_declared      honest   3  between   3  dishonest   3
+  v_request       honest   8  between   1  dishonest   0
+  v_row_request   honest   9  between   0  dishonest   0
+  reference counts: 5; (a) and (b) disagree beyond S: 3
+
+failing calls, one line each:
+  TF-supplement k=3.64e+06 q=3e+08 r=3e+08 zr=250 sub 4 [4.25337e+07,250] G+q+r   cyc 1.967e+10 v 8.799051875e-37 ref 8.6596916675878009e-37 err 1.394e-38 S 5.197e-39(fcc1+fcc2) e 1.772e-39 req 9.325e-34 | dishonest/honest/honest counts False untrusted 3 guard 0 vs-a honest err_a 2.442e-44 a_conv False
+  TF-supplement k=3.64e+06 q=3.64e+06 r=3.64e+06 zr=5105.02 sub 4 [4.25337e+07,5105.02] G+q+r   cyc 6.31e+05 v 2.223448825e-29 ref 2.2234554001447034e-29 err 6.575e-35 S 4.449e-34(fcc1+fcc2+qawo1+qawo2) e 5.509e-34 req 7.711e-34 | honest/honest/honest counts True untrusted 1 guard 0 vs-a  err_a 2.457e-37 a_conv False
+  TF-supplement k=3.64e+06 q=3.64e+06 r=3.64e+06 zr=5105.02 sub 4 [4.25337e+07,5105.02] G+q-r   cyc 4.593e+07 v 3.316297758e-32 ref 3.3231629771489339e-32 err 6.865e-35 S 3.135e-34(fcc1+fcc2+qawo1+qawo2) e 4.097e-34 req 7.711e-34 | honest/honest/honest counts True untrusted 3 guard 0 vs-a  err_a 2.76e-37 a_conv False
+  TF-supplement k=3.64e+06 q=3.64e+06 r=3.64e+06 zr=5105.02 sub 4 [4.25337e+07,5105.02] G-q+r   cyc 4.593e+07 v 3.316297758e-32 ref 3.3231629771489339e-32 err 6.865e-35 S 3.135e-34(fcc1+fcc2+qawo1+qawo2) e 4.097e-34 req 7.711e-34 | honest/honest/honest counts True untrusted 3 guard 0 vs-a  err_a 2.76e-37 a_conv False
+  TF-supplement k=3.64e+06 q=3.64e+06 r=3.64e+06 zr=5105.02 sub 4 [4.25337e+07,5105.02] G-q-r   cyc 9.248e+07 v 3.438151588e-31 ref 3.4388049121321442e-31 err 6.533e-35 S 2.429e-33(fcc1+fcc2+qawo1+qawo2) e 3.89e-34 req 7.711e-34 | between/between/honest counts False untrusted 3 guard 0 vs-a honest err_a 2.649e-37 a_conv False
+  TF            k=3.64e+06 q=3.64e+06 r=3.64e+06 zr=434.461 sub 4 [4.25337e+07,434.461] G-q-r   cyc 5.091e+08 v 2.139327652e-31 ref 2.1400017355158472e-31 err 6.741e-35 S 2.223e-33(fcc1+fcc2) e 5.114e-34 req 9.053e-34 | between/between/honest counts False untrusted 1 guard 0 vs-a honest err_a 3.489e-37 a_conv False
+  TF-supplement k=3.305e+07 q=3e+08 r=3e+08 zr=434.461 sub 4 [4.25337e+07,434.461] G-q-r   cyc 1.916e+10 v -1.351575783e-37 ref -1.3373479647552789e-37 err 1.423e-39 S 2.331e-40(fcc1+fcc2) e 2.911e-40 req 9.053e-34 | dishonest/honest/honest counts True untrusted 3 guard 0 vs-a  err_a 2.127e-45 a_conv False
+  TF-supplement k=3.305e+07 q=3.64e+06 r=3.305e+07 zr=1312.11 sub 5 [4.25337e+07,1312.11] G+q-r   cyc 1.753e+09 v 1.082783116e-33 ref 1.0862281126080264e-33 err 3.445e-36 S 9.219e-37(fcc1+fcc2) e 1.253e-36 req 8.478e-34 | dishonest/honest/honest counts True untrusted 4 guard 0 vs-a  err_a 3.309e-43 a_conv False
+  TF            k=3.305e+07 q=3.64e+06 r=3.305e+07 zr=995.328 sub 5 [4.25337e+07,995.328] G+q-r   cyc 2.125e+09 v 1.821209147e-34 ref 1.8081749915927589e-34 err 1.303e-36 S 8.765e-36(fcc1+fcc2) e 1.983e-36 req 8.626e-34 | between/honest/honest counts False untrusted 3 guard 0 vs-a between err_a 5.93e-44 a_conv False
+  TF-supplement k=3e+08 q=3.64e+06 r=3e+08 zr=329.568 sub 5 [4.25337e+07,329.568] G+q-r   cyc 3.97e+10 v 7.77660737e-37 ref 7.8175253248656455e-37 err 4.092e-39 S 8.728e-39(fcc1+fcc2) e 2.408e-39 req 9.19e-34 | between/honest/honest counts False untrusted 1 guard 0 vs-a honest err_a 2.13e-47 a_conv False
+  TF-supplement k=3e+08 q=3.64e+06 r=3e+08 zr=329.568 sub 5 [4.25337e+07,329.568] G-q-r   cyc 3.992e+10 v 1.271998449e-36 ref 1.2715821239271697e-36 err 4.163e-40 S 8.345e-39(fcc1+fcc2) e 2.903e-39 req 9.19e-34 | between/honest/honest counts False untrusted 1 guard 0 vs-a honest err_a 2.788e-47 a_conv False
+  TF            k=3e+08 q=3.64e+06 r=3e+08 zr=250 sub 5 [4.25337e+07,250] G+q-r   cyc 4.655e+10 v -1.318250886e-36 ref -1.3175681209926362e-36 err 6.828e-40 S 8.442e-39(fcc1+fcc2) e 3.372e-39 req 9.325e-34 | between/honest/honest counts False untrusted 1 guard 0 vs-a honest err_a 4.419e-46 a_conv False
+
+rows (true total error = sum over referenced calls of (1+z)(v - ref); remainder = rss of unreferenced stored abserr):
+  TF            k=3.64e+06 q=3.64e+06 r=3.64e+06 zr=434.461 ref 14 unref 0 | total -7.582854673e-23 total_abserr 8.502e-30 request 7.583e-30 (rtol) conv False within False | true -1.15077e-31 rem 0 |true|/abserr 0.01354 |true|/req 0.01518 (|true|+rem)/req 0.01518 P-26.3 True
+  TF            k=3.305e+07 q=3.64e+06 r=3.305e+07 zr=995.328 ref 14 unref 2 | total 5.516725912e-26 total_abserr 2.313e-30 request 9.963e-30 (A_row) conv False within True | true -2.53815e-35 rem 4.156e-31 |true|/abserr 1.097e-5 |true|/req 2.548e-6 (|true|+rem)/req 0.04171 P-26.3 True
+  TF            k=3e+08 q=3.64e+06 r=3e+08 zr=250 ref 16 unref 1 | total 2.946560565e-29 total_abserr 2.315e-31 request 2.51e-30 (A_row) conv False within True | true -1.69453e-35 rem 8.185e-32 |true|/abserr 7.319e-5 |true|/req 6.751e-6 (|true|+rem)/req 0.03262 P-26.3 True
+  TF-supplement k=3.64e+06 q=3e+08 r=3e+08 zr=250 ref 1 unref 16 | total -2.034491015e-26 total_abserr 5.449e-31 request 2.51e-30 (A_row) conv False within True | true 3.49794e-36 rem 3.015e-31 |true|/abserr 6.419e-6 |true|/req 1.394e-6 (|true|+rem)/req 0.1201 P-26.3 True
+  TF-supplement k=3.64e+06 q=3.64e+06 r=3.64e+06 zr=5105.02 ref 4 unref 10 | total -8.629104927e-22 total_abserr 9.852e-29 request 8.629e-29 (rtol) conv False within False | true -1.37039e-30 rem 5.994e-29 |true|/abserr 0.01391 |true|/req 0.01588 (|true|+rem)/req 0.7105 P-26.3 True
+  TF-supplement k=3.305e+07 q=3e+08 r=3e+08 zr=434.461 ref 1 unref 16 | total -8.701610546e-28 total_abserr 2.566e-31 request 4.355e-30 (A_row) conv False within True | true -6.19566e-37 rem 1.132e-31 |true|/abserr 2.415e-6 |true|/req 1.423e-7 (|true|+rem)/req 0.02599 P-26.3 True
+  TF-supplement k=3.305e+07 q=3.64e+06 r=3.305e+07 zr=1312.11 ref 1 unref 15 | total 2.707624226e-26 total_abserr 3.816e-30 request 1.313e-29 (A_row) conv False within True | true -4.52367e-33 rem 1.742e-30 |true|/abserr 0.001186 |true|/req 0.0003445 (|true|+rem)/req 0.133 P-26.3 True
+  TF-supplement k=3e+08 q=3.64e+06 r=3e+08 zr=329.568 ref 2 unref 15 | total -3.728680473e-29 total_abserr 4.656e-31 request 3.306e-30 (A_row) conv False within True | true -1.21499e-36 rem 2.255e-31 |true|/abserr 2.609e-6 |true|/req 3.675e-7 (|true|+rem)/req 0.06822 P-26.3 True
+  control       k=3.64e+06 q=3e+08 r=3e+08 zr=329.568 ref 16 unref 1 | total 3.271406916e-26 total_abserr 6.815e-31 request 3.306e-30 (A_row) conv True within True | true -3.31419e-35 rem 4.739e-31 |true|/abserr 4.863e-5 |true|/req 1.003e-5 (|true|+rem)/req 0.1434 P-26.3 True
+  control       k=3.64e+06 q=3.64e+06 r=3.64e+06 zr=250 ref 14 unref 0 | total -4.41421989e-23 total_abserr 4.809e-30 request 4.414e-30 (rtol) conv True within False | true -6.47049e-32 rem 0 |true|/abserr 0.01345 |true|/req 0.01466 (|true|+rem)/req 0.01466 P-26.3 True
+  control       k=3.305e+07 q=3.64e+06 r=3.305e+07 zr=250 ref 14 unref 2 | total -2.102486762e-26 total_abserr 6.553e-31 request 2.51e-30 (A_row) conv True within True | true 7.20596e-33 rem 1.046e-31 |true|/abserr 0.011 |true|/req 0.002871 (|true|+rem)/req 0.04453 P-26.3 True
+  control       k=3e+08 q=3.64e+06 r=3e+08 zr=995.328 ref 16 unref 1 | total 8.509945013e-29 total_abserr 9.58e-31 request 9.963e-30 (A_row) conv True within True | true -4.52873e-35 rem 6.099e-32 |true|/abserr 4.727e-5 |true|/req 4.545e-6 (|true|+rem)/req 0.006126 P-26.3 True
+
+P-26.2 per referenced failing call (honest vs declared, or (1+z)|v-ref| <= row request):
+  12 of 12 hold; the rule's sample: 3 of 3

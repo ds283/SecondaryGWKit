@@ -1,0 +1,65 @@
+{
+ "concurrency": 6,
+ "jobs": [
+  {
+   "name": "rep0",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/replay26.py",
+    "var/handover-26/state/spec_rep0.json"
+   ],
+   "log": "var/handover-26/logs/rep0.out"
+  },
+  {
+   "name": "rep1",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/replay26.py",
+    "var/handover-26/state/spec_rep1.json"
+   ],
+   "log": "var/handover-26/logs/rep1.out"
+  },
+  {
+   "name": "rep2",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/replay26.py",
+    "var/handover-26/state/spec_rep2.json"
+   ],
+   "log": "var/handover-26/logs/rep2.out"
+  },
+  {
+   "name": "rep3",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/replay26.py",
+    "var/handover-26/state/spec_rep3.json"
+   ],
+   "log": "var/handover-26/logs/rep3.out"
+  },
+  {
+   "name": "rep4",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/replay26.py",
+    "var/handover-26/state/spec_rep4.json"
+   ],
+   "log": "var/handover-26/logs/rep4.out"
+  },
+  {
+   "name": "rep5",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/replay26.py",
+    "var/handover-26/state/spec_rep5.json"
+   ],
+   "log": "var/handover-26/logs/rep5.out"
+  }
+ ]
+}

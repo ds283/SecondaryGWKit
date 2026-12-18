@@ -1,0 +1,14 @@
+2026-12-18T00:30:13Z supervise 6 jobs, concurrency 6
+2026-12-18T00:30:13Z start rep0 pid 7590
+2026-12-18T00:30:13Z start rep1 pid 7591
+2026-12-18T00:30:13Z start rep2 pid 7592
+2026-12-18T00:30:13Z start rep3 pid 7593
+2026-12-18T00:30:13Z start rep4 pid 7594
+2026-12-18T00:30:13Z start rep5 pid 7596
+2026-12-18T00:57:49Z end rep5 rc 0
+2026-12-18T00:58:49Z end rep2 rc 0
+2026-12-18T00:59:09Z end rep4 rc 0
+2026-12-18T00:59:17Z end rep3 rc 0
+2026-12-18T01:03:08Z end rep1 rc 0
+2026-12-18T01:05:41Z end rep0 rc 0
+2026-12-18T01:05:43Z finished: 6 done, failed []

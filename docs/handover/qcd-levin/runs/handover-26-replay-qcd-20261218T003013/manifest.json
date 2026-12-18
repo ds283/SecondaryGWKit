@@ -1,0 +1,85 @@
+{
+  "argv": [
+    "var/handover-26/scripts/launch26.py",
+    "begin",
+    "replay-qcd",
+    "var/handover-26/state/jobs_replay.json",
+    "handover prompt 26 section 3.1 on the Mac Studio (mps026298; tree fa91dc6a8, main checkout, Python 3.13.16): Ray-free replay of 67 stored Q-a QuadSourceIntegral rows (the 65 total_converged True->False rows and 2 sampled controls) from var/datastores/handover-24-qcd-after.sqlite read only (mode=ro), checked bit for bit against the store, with the phase-group calls captured; 6 worker processes, no Ray, no lock, writes only under var/handover-26/"
+  ],
+  "campaign": "handover",
+  "checkpoint": null,
+  "created": "2026-12-18T00:30:13+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit",
+  "expected_units": 6,
+  "git_dirty": false,
+  "git_head": "fa91dc6a829be502b1676b916184cd8d75112450",
+  "heartbeat_means": null,
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "26",
+  "purpose": "handover prompt 26 section 3.1 on the Mac Studio (mps026298; tree fa91dc6a8, main checkout, Python 3.13.16): Ray-free replay of 67 stored Q-a QuadSourceIntegral rows (the 65 total_converged True->False rows and 2 sampled controls) from var/datastores/handover-24-qcd-after.sqlite read only (mode=ro), checked bit for bit against the store, with the phase-group calls captured; 6 worker processes, no Ray, no lock, writes only under var/handover-26/",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-26-replay-qcd-20261218T003013",
+  "scope": null,
+  "script": "var/handover-26/scripts/launch26.py",
+  "script_sha256": "03337cb657c112ac85267bc5038cdffcbb546e696d465ac3b0ba83b5b5a4f44f",
+  "unit": "job"
+}

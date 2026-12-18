@@ -1,0 +1,14 @@
+rows 1161 1161 same keys True
+True->False 65
+0x1.1e1a300000002p+28/0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.e1cd3f11fc993p+13:
+   groups 17 (store 17), every z_max, z_min, label, value, abserr, converged equal by hex: True []
+   total, total_abserr, both flags equal Q-a by hex: True; replay's own compare reproduces True mismatches []
+   result and every call (wall time aside) equal the review's re-replay: True
+0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.3f104caf0405ap+12:
+   groups 14 (store 14), every z_max, z_min, label, value, abserr, converged equal by hex: True []
+   total, total_abserr, both flags equal Q-a by hex: True; replay's own compare reproduces True mismatches []
+   result and every call (wall time aside) equal the review's re-replay: True
+0x1.f8448ccf1c944p+24/0x1.bc659fffffffcp+21/0x1.f8448ccf1c944p+24/0x1.f3ffffffffffep+7:
+   groups 16 (store 16), every z_max, z_min, label, value, abserr, converged equal by hex: True []
+   total, total_abserr, both flags equal Q-a by hex: True; replay's own compare reproduces True mismatches []
+   result and every call (wall time aside) equal the review's re-replay: True

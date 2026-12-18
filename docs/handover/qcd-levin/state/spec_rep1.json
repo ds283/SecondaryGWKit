@@ -1,0 +1,104 @@
+{
+ "name": "rep1",
+ "rows": [
+  {
+   "key": [
+    "0x1.bc659fffffffcp+21",
+    "0x1.bc659fffffffcp+21",
+    "0x1.bc659fffffffcp+21",
+    "0x1.3f104caf0405ap+12"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.bc659fffffffcp+21",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.dd4f76a862ce8p+17"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.f8448ccf1c944p+24",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.f1a9ff4ec09b4p+9"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.f8448ccf1c944p+24",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.6a12954e0a5a1p+17"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.bc659fffffffcp+21",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e5e6ca0b9479p+9"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.bc659fffffffcp+21",
+    "0x1.1e1a300000002p+28",
+    "0x1.3f104caf0405ap+12"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.bc659fffffffcp+21",
+    "0x1.1e1a300000002p+28",
+    "0x1.115fa813e822ep+19"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.f8448ccf1c944p+24",
+    "0x1.1e1a300000002p+28",
+    "0x1.79832127b463dp+9"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.f8448ccf1c944p+24",
+    "0x1.1e1a300000002p+28",
+    "0x1.e1cd3f11fc993p+13"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.b275f16073313p+8"
+   ],
+   "capture": "failing"
+  },
+  {
+   "key": [
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.1e1a300000002p+28",
+    "0x1.6d7ac5acedca6p+13"
+   ],
+   "capture": "failing"
+  }
+ ]
+}

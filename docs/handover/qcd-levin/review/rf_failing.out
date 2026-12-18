@@ -1,0 +1,14 @@
+{
+ "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c013",
+ "capture": "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c013.pkl",
+ "wall_s": 345.8,
+ "mine_hex": "0x1.e0b203605f81cp-113",
+ "agent_hex": "0x1.e0b203605f81cp-113",
+ "same_hex": true,
+ "mine_30": "1.80817499159275888198781661734e-34",
+ "agent_30": "1.80817499159275888198781661734e-34",
+ "true_error": "1.30342e-36",
+ "declared": "1.9834e-36",
+ "scatter": "8.76465e-36",
+ "verdict": "between"
+}

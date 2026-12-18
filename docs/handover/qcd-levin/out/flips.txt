@@ -1,0 +1,10 @@
+# tree fa91dc6a829be502b1676b916184cd8d75112450 (read only); readings by SHA-256: Q-a 069c6b165f8a679e322a1e8d36c9f0a9ce0d067547a27ea7157f1fd362b6de83, Q-b a55929a893e1cecb282ae2674e8f58385fb2f9f5c24a16d1a0d39f767d9f0558, L-a a3aa3df7defd38167431bd0777dcfe28fa1ece4b154d73632098e6adab3cb2b2
+# Q-a is store var/datastores/handover-24-qcd-after.sqlite (primary 7f9a7fdf...), Q-b handover-24-qcd-before (b767af24...)
+# total_converged, Q-b -> Q-a, and whether the partition gained sub-intervals
+('False->False', 'gained') 11
+('False->True', 'gained') 27
+('True->False', 'gained') 65
+('True->True', 'gained') 666
+('True->True', 'same') 392
+rows whose partition gained sub-intervals: 769
+total_within_request Q-b -> Q-a: {(False, False): 39, (False, True): 10, (True, False): 5, (True, True): 1107}

@@ -1,0 +1,274 @@
+# tree fa91dc6a829be502b1676b916184cd8d75112450 (read only); readings by SHA-256: Q-a 069c6b165f8a679e322a1e8d36c9f0a9ce0d067547a27ea7157f1fd362b6de83, Q-b a55929a893e1cecb282ae2674e8f58385fb2f9f5c24a16d1a0d39f767d9f0558, L-a a3aa3df7defd38167431bd0777dcfe28fa1ece4b154d73632098e6adab3cb2b2
+# Q-a is store var/datastores/handover-24-qcd-after.sqlite (primary 7f9a7fdf...), Q-b handover-24-qcd-before (b767af24...)
+# Q6: for each False->True (27) and False->False (11) row, the failing groups of Q-b and what their z range holds in Q-a
+summary (Q-b failing groups): {"False->False | Q-b sub contains a Q-a point": 15, "False->True | Q-b sub contains a Q-a point": 33}
+
+== False->True: 27 rows
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.b06e5354da650p+10 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=1729.72)
+  Q-b sub 1 [6.73456e+10, 1729.72] width 17.48 group G+q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 1729.72] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.1d07ecf6ba7cfp+11 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=2280.25)
+  Q-b sub 1 [6.73456e+10, 2280.25] width 17.2 group G-q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 2280.25] P4.253e+07:below: group G-q-r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.a2a5da1dba2acp+14 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=26793.5)
+  Q-b sub 1 [6.73456e+10, 26793.5] width 14.74 group G-q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 26793.5] P4.253e+07:below: group G-q-r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.13f22e3776fdbp+15 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=35321.1)
+  Q-b sub 1 [6.73456e+10, 35321.1] width 14.46 group G-q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 35321.1] P4.253e+07:below: group G-q-r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.6bc5a81809455p+15 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=46562.8)
+  Q-b sub 1 [6.73456e+10, 46562.8] width 14.18 group G+q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 46562.8] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.df8d0245be062p+15 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=61382.5)
+  Q-b sub 1 [6.73456e+10, 61382.5] width 13.91 group G+q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 61382.5] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.3c16e0ebe1279p+16 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=80918.9)
+  Q-b sub 1 [6.73456e+10, 80918.9] width 13.63 group G+q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 80918.9] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+  Q-b sub 1 [6.73456e+10, 80918.9] width 13.63 group G+q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 80918.9] P4.253e+07:below: group G+q-r converged True; failing in sub: []
+  Q-b sub 1 [6.73456e+10, 80918.9] width 13.63 group G-q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 80918.9] P4.253e+07:below: group G-q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.12a825c9604a0p+17 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=140624)
+  Q-b sub 1 [6.73456e+10, 140624] width 13.08 group G+q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 140624] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+  Q-b sub 1 [6.73456e+10, 140624] width 13.08 group G-q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 140624] P4.253e+07:below: group G-q-r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.9ebec7f2dc07ap+18 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=424699)
+  Q-b sub 1 [6.73456e+10, 424699] width 11.97 group G+q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 424699] P4.253e+07:below: group G+q-r converged True; failing in sub: []
+  Q-b sub 1 [6.73456e+10, 424699] width 11.97 group G-q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 424699] P4.253e+07:below: group G-q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.68618addadc78p+19 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=738060)
+  Q-b sub 1 [6.73456e+10, 738060] width 11.42 group G+q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 738060] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.f8448ccf1c944p+24/0x1.f8448ccf1c944p+24/0x1.f3ffffffffffep+7 (k=3.6405e+06, q=3.3048e+07, r=3.3048e+07, z=250)
+  Q-b sub 1 [6.58191e+11, 250] width 21.69 group G+q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.58191e+11, 1.18721e+10] K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 250] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.6d7ac5acedca6p+13 (k=3.6405e+06, q=3e+08, r=3e+08, z=11695.3)
+  Q-b sub 1 [7.55786e+12, 11695.3] width 20.29 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 11695.3] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.a2a5da1dba2acp+14 (k=3.6405e+06, q=3e+08, r=3e+08, z=26793.5)
+  Q-b sub 1 [7.55786e+12, 26793.5] width 19.46 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 26793.5] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.3a9cd58140da2p+18 (k=3.6405e+06, q=3e+08, r=3e+08, z=322163)
+  Q-b sub 1 [7.55786e+12, 322163] width 16.97 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 322163] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.1018b33ef7d66p+21 (k=3.6405e+06, q=3e+08, r=3e+08, z=2.22901e+06)
+  Q-b sub 1 [7.55786e+12, 2.22901e+06] width 15.04 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 2.22901e+06] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.f8448ccf1c944p+24/0x1.f8448ccf1c944p+24/0x1.f8448ccf1c944p+24/0x1.3c16e0ebe1279p+16 (k=3.3048e+07, q=3.3048e+07, r=3.3048e+07, z=80918.9)
+  Q-b sub 1 [6.58191e+11, 80918.9] width 15.91 group G-q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.58191e+11, 1.18721e+10] K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 80918.9] P4.253e+07:below: group G-q-r converged True; failing in sub: []
+row 0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.49917394a4275p+8 (k=3.3048e+07, q=3e+08, r=3e+08, z=329.568)
+  Q-b sub 1 [7.55786e+12, 329.568] width 23.85 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 329.568] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.48074942a1e78p+10 (k=3.3048e+07, q=3e+08, r=3e+08, z=1312.11)
+  Q-b sub 1 [7.55786e+12, 1312.11] width 22.47 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 1312.11] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.1d07ecf6ba7cfp+11 (k=3.3048e+07, q=3e+08, r=3e+08, z=2280.25)
+  Q-b sub 1 [7.55786e+12, 2280.25] width 21.92 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 2280.25] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.a9d5683cafad0p+11 (k=3.3048e+07, q=3e+08, r=3e+08, z=3406.67)
+  Q-b sub 1 [7.55786e+12, 3406.67] width 21.52 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 3406.67] P4.253e+07:below: group G+q+r converged True; failing in sub: []
+row 0x1.1e1a300000002p+28/0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.9ae105fcc361dp+22 (k=3e+08, q=3.6405e+06, r=3e+08, z=6.73184e+06)
+  Q-b sub 2 [6.73456e+10, 6.73184e+06] width 9.211 group G-q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 3 [6.73456e+10, 1.18721e+10] K:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 4 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 5 [4.25337e+07, 6.73184e+06] P4.253e+07:below: group G-q+r converged True; failing in sub: []
+row 0x1.1e1a300000002p+28/0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.40600636418a3p+25 (k=3e+08, q=3.6405e+06, r=3e+08, z=4.19922e+07)
+  Q-b sub 2 [6.73456e+10, 4.19922e+07] width 7.38 group G+q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 3 [6.73456e+10, 1.18721e+10] K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 5 [4.25337e+07, 4.19922e+07] P4.253e+07:below: group G+q-r converged True; failing in sub: []
+row 0x1.1e1a300000002p+28/0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.db149901a6a8ap+19 (k=3e+08, q=3.3048e+07, r=3e+08, z=972965)
+  Q-b sub 2 [6.58191e+11, 972965] width 13.42 group G-q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 3 [6.58191e+11, 1.18721e+10] K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 5 [4.25337e+07, 972965] P4.253e+07:below: group G-q-r converged True; failing in sub: []
+row 0x1.1e1a300000002p+28/0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.37ae08fd5a19bp+22 (k=3e+08, q=3.3048e+07, r=3e+08, z=5.10656e+06)
+  Q-b sub 2 [6.58191e+11, 5.10656e+06] width 11.77 group G+q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 3 [6.58191e+11, 1.18721e+10] K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 5 [4.25337e+07, 5.10656e+06] P4.253e+07:below: group G+q-r converged True; failing in sub: []
+row 0x1.1e1a300000002p+28/0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.429dd32144ee5p+25 (k=3e+08, q=3.3048e+07, r=3e+08, z=4.2286e+07)
+  Q-b sub 2 [6.58191e+11, 4.2286e+07] width 9.653 group G-q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 3 [6.58191e+11, 1.18721e+10] K:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 4 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 5 [4.25337e+07, 4.2286e+07] P4.253e+07:below: group G-q+r converged True; failing in sub: []
+row 0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.3f104caf0405ap+12 (k=3e+08, q=3e+08, r=3e+08, z=5105.02)
+  Q-b sub 1 [7.55786e+12, 5105.02] width 21.12 group G+q-r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 5105.02] P4.253e+07:below: group G+q-r converged True; failing in sub: []
+  Q-b sub 1 [7.55786e+12, 5105.02] width 21.12 group G-q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 5105.02] P4.253e+07:below: group G-q+r converged True; failing in sub: []
+row 0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.dd4f76a862ce8p+17 (k=3e+08, q=3e+08, r=3e+08, z=244383)
+  Q-b sub 1 [7.55786e+12, 244383] width 17.25 group G+q-r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 244383] P4.253e+07:below: group G+q-r converged True; failing in sub: []
+  Q-b sub 1 [7.55786e+12, 244383] width 17.25 group G-q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 244383] P4.253e+07:below: group G-q+r converged True; failing in sub: []
+
+== False->False: 11 rows
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.49917394a4275p+8 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=329.568)
+  Q-b sub 1 [6.73456e+10, 329.568] width 19.13 group G+q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 329.568] P4.253e+07:below: group G+q-r converged False; failing in sub: ['G+q+r', 'G+q-r', 'G-q+r', 'G-q-r']
+  Q-b sub 1 [6.73456e+10, 329.568] width 19.13 group G-q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 329.568] P4.253e+07:below: group G-q+r converged False; failing in sub: ['G+q+r', 'G+q-r', 'G-q+r', 'G-q-r']
+  Q-a still failing: sub 4 group G+q+r P4.253e+07:below
+  Q-a still failing: sub 4 group G+q-r P4.253e+07:below
+  Q-a still failing: sub 4 group G-q+r P4.253e+07:below
+  Q-a still failing: sub 4 group G-q-r P4.253e+07:below
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.1e5e6ca0b9479p+9 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=572.738)
+  Q-b sub 1 [6.73456e+10, 572.738] width 18.58 group G+q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 572.738] P4.253e+07:below: group G+q-r converged False; failing in sub: ['G+q+r', 'G+q-r', 'G-q+r', 'G-q-r']
+  Q-b sub 1 [6.73456e+10, 572.738] width 18.58 group G-q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 572.738] P4.253e+07:below: group G-q+r converged False; failing in sub: ['G+q+r', 'G+q-r', 'G-q+r', 'G-q-r']
+  Q-a still failing: sub 4 group G+q+r P4.253e+07:below
+  Q-a still failing: sub 4 group G+q-r P4.253e+07:below
+  Q-a still failing: sub 4 group G-q+r P4.253e+07:below
+  Q-a still failing: sub 4 group G-q-r P4.253e+07:below
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.79832127b463dp+9 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=755.024)
+  Q-b sub 1 [6.73456e+10, 755.024] width 18.31 group G+q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 755.024] P4.253e+07:below: group G+q-r converged True; failing in sub: ['G+q+r']
+  Q-b sub 1 [6.73456e+10, 755.024] width 18.31 group G-q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 755.024] P4.253e+07:below: group G-q+r converged True; failing in sub: ['G+q+r']
+  Q-a still failing: sub 4 group G+q+r P4.253e+07:below
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.f1a9ff4ec09b4p+9 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=995.328)
+  Q-b sub 1 [6.73456e+10, 995.328] width 18.03 group G-q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 995.328] P4.253e+07:below: group G-q-r converged True; failing in sub: ['G+q+r']
+  Q-a still failing: sub 4 group G+q+r P4.253e+07:below
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.77bf9f730e8e6p+11 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=3005.99)
+  Q-b sub 1 [6.73456e+10, 3005.99] width 16.92 group G+q+r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 3005.99] P4.253e+07:below: group G+q+r converged False; failing in sub: ['G+q+r']
+  Q-b sub 1 [6.73456e+10, 3005.99] width 16.92 group G-q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 3005.99] P4.253e+07:below: group G-q-r converged True; failing in sub: ['G+q+r']
+  Q-a still failing: sub 4 group G+q+r P4.253e+07:below
+row 0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.153dc3387a341p+13 (k=3.6405e+06, q=3.6405e+06, r=3.6405e+06, z=8871.72)
+  Q-b sub 1 [6.73456e+10, 8871.72] width 15.84 group G-q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 2 [6.73456e+10, 1.18721e+10] K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 8871.72] P4.253e+07:below: group G-q-r converged True; failing in sub: ['G+q+r', 'G+q-r', 'G-q+r']
+  Q-a still failing: sub 4 group G+q+r P4.253e+07:below
+  Q-a still failing: sub 4 group G+q-r P4.253e+07:below
+  Q-a still failing: sub 4 group G-q+r P4.253e+07:below
+row 0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.79832127b463dp+9 (k=3.6405e+06, q=3e+08, r=3e+08, z=755.024)
+  Q-b sub 1 [7.55786e+12, 755.024] width 23.03 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 755.024] P4.253e+07:below: group G+q+r converged True; failing in sub: ['G-q-r']
+  Q-a still failing: sub 4 group G-q-r P4.253e+07:below
+row 0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.f3ffffffffffep+7 (k=3.3048e+07, q=3e+08, r=3e+08, z=250)
+  Q-b sub 1 [7.55786e+12, 250] width 24.13 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 250] P4.253e+07:below: group G+q+r converged True; failing in sub: ['G-q-r']
+  Q-a still failing: sub 4 group G-q-r P4.253e+07:below
+row 0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.dd4f76a862ce8p+17 (k=3.3048e+07, q=3e+08, r=3e+08, z=244383)
+  Q-b sub 1 [7.55786e+12, 244383] width 17.25 group G-q-r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G-q-r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 244383] P4.253e+07:below: group G-q-r converged False; failing in sub: ['G-q-r']
+  Q-a still failing: sub 4 group G-q-r P4.253e+07:below
+row 0x1.1e1a300000002p+28/0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.115fa813e822ep+19 (k=3e+08, q=3.3048e+07, r=3e+08, z=559869)
+  Q-b sub 2 [6.58191e+11, 559869] width 13.98 group G+q-r failed; Q-a declared points strictly inside: ['K', 'P4.253e+07']
+    Q-a sub 3 [6.58191e+11, 1.18721e+10] K:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 4 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q-r converged True; failing in sub: []
+    Q-a sub 5 [4.25337e+07, 559869] P4.253e+07:below: group G+q-r converged False; failing in sub: ['G+q-r', 'G-q-r']
+  Q-a still failing: sub 5 group G+q-r P4.253e+07:below
+  Q-a still failing: sub 5 group G-q-r P4.253e+07:below
+row 0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.79832127b463dp+9 (k=3e+08, q=3e+08, r=3e+08, z=755.024)
+  Q-b sub 1 [7.55786e+12, 755.024] width 23.03 group G+q+r failed; Q-a declared points strictly inside: ['D', 'K', 'P4.253e+07']
+    Q-a sub 1 [7.55786e+12, 8.64478e+11] D:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 2 [8.64478e+11, 1.18721e+10] D:below;K:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 3 [1.18721e+10, 4.25337e+07] K:below;P4.253e+07:above: group G+q+r converged True; failing in sub: []
+    Q-a sub 4 [4.25337e+07, 755.024] P4.253e+07:below: group G+q+r converged True; failing in sub: ['G-q-r']
+  Q-a still failing: sub 4 group G-q-r P4.253e+07:below

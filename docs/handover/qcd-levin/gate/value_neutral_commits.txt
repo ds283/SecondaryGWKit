@@ -1,0 +1,139 @@
+=== ba909d0fd
+Seed the readers' subsamples and fix two reader columns
+Every extract_* reader drew its k and z subsamples with an unseeded
+random.sample, so no two runs plotted the same sample and a check naming a
+pair passed only when the draw included it. Each reader now takes --seed and
+draws every subsample from extract_common.seeded_sampler, which prints the
+seed it used, drawing one from the operating system when none is given.
+
+extract_Gk_data.py wrote redshift objects into its CSV column z_response; it
+writes value.z.z. extract_GkSource_data.py and
+extract_QuadSourceIntegral_data.py drew the radiation form a second time under
+the w(z) label; that curve is now drawn from the w(z) series, when it has
+points.
+
+A new ast-and-unit test module pins all three. The reader test modules of
+ComputeTargets/tests, tools/tests' inventory consumers and RunDrivers' Ray temp
+dir test pass. The three board issues move to section 4 and their index rows go.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../tests/test_reader_sampling_and_columns.py      | 171 +++++++++++++++++++++
+ docs/OPEN_ISSUES.md                                |   5 +-
+ extract_GkSource_data.py                           |  27 +++-
+ extract_GkWKB_data.py                              |   8 +-
+ extract_Gk_data.py                                 |  10 +-
+ extract_QuadSourceIntegral_data.py                 |  27 +++-
+ extract_TkWKB_data.py                              |   8 +-
+ extract_common.py                                  |  36 +++++
+ extract_tensor_source_data.py                      |   8 +-
+ prompts/handover/IMPLEMENTATION_STATE.md           |  86 ++++++-----
+ 10 files changed, 320 insertions(+), 66 deletions(-)
+=== 57b4756b6
+Report volatile columns apart in store_value_diff and add a summary
+store_value_diff compared every column, so two builds of the same code could
+never be value-identical: wall-clock timings, the datetime-stamped labels and
+GkSource.parents_digest (a hash of serials) always differed, and each rehearsal
+pair needed a classifier script. And --json wrote every differing value row:
+2.3 GB for prompt 24's QCD pair.
+
+Factories now declare VOLATILE_COLUMNS, and VOLATILE_JSON_KEYS for
+QuadSourceIntegral's metadata timings. The tool counts differences there
+apart (volatile, volatile_only), and they no longer make a row differ or the
+exit status 1; --no-volatile restores the old comparison. --json-summary cuts
+each table's row lists to --max-rows and keeps every count, which every table
+now carries as n_only_in_a, n_only_in_b and n_unmatched.
+
+New tests (t6) and (t7) cover both. The tools root (75 tests) and the
+ObjectFactories root (287) pass. Closes handover's
+[24-store-value-diffs-json-...] and levin-phase-floor's
+[05-store-value-diff-compares-volatile-columns]. Whether the declared set is
+complete waits on the first same-code pair.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ObjectFactories/BackgroundModel.py                |   6 +
+ ObjectFactories/GkNumericIntegration.py           |  12 ++
+ ObjectFactories/GkSource.py                       |   7 +
+ ObjectFactories/GkWKBIntegration.py               |  16 ++
+ ObjectFactories/OneLoopIntegral.py                |   6 +
+ ObjectFactories/QuadSource.py                     |   6 +
+ ObjectFactories/QuadSourceIntegral.py             |  18 ++
+ ObjectFactories/TkNumericIntegration.py           |  12 ++
+ ObjectFactories/TkWKBIntegration.py               |  20 ++
+ ObjectFactories/wavenumber.py                     |   5 +
+ docs/OPEN_ISSUES.md                               |   4 +-
+ prompts/handover/IMPLEMENTATION_STATE.md          |  20 +-
+ prompts/levin-phase-floor/IMPLEMENTATION_STATE.md |  63 +++---
+ tools/store_value_diff.py                         | 227 +++++++++++++++++++---
+ tools/tests/test_store_value_diff.py              | 117 +++++++++++
+ 15 files changed, 472 insertions(+), 67 deletions(-)
+=== 37506f389
+Key the exact-phase cache by a model signature as well as its id
+cached_exact_phase keyed a model by its store id, which is unique only within
+one store: prompt 22's record script gave LambdaCDM and QCD both id 1, and
+QCD's round trip was served LambdaCDM's solve. A worker or script serving two
+stores could do the same.
+
+The store-id key now also carries _model_signature: the model's and its
+cosmology's types, the cosmology's name and store id, the model's Gauss orders,
+and H, w_background and w_perturbations at three fixed redshifts, bit for bit.
+A new test gives two constant-w stand-ins one id and one k. It fails with the
+signature emptied and passes with it. test_exact_phase (27), the Tk and Gk WKB
+phase tests (63), test_gauss_order_key and the ObjectFactories root (287)
+pass.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ComputeTargets/exact_phase.py            | 70 ++++++++++++++++++++++++++++++--
+ ComputeTargets/tests/test_exact_phase.py | 23 +++++++++++
+ docs/OPEN_ISSUES.md                      |  3 +-
+ prompts/handover/IMPLEMENTATION_STATE.md | 24 ++++++-----
+ 4 files changed, 103 insertions(+), 17 deletions(-)
+=== abd32dbaa
+Score the collocation tests against a 40-digit mpmath solution
+The K_c and K accuracy tests read their errors against scipy.special's exact
+solution, whose own error over the K_c cells (up to 9e-14 in y and 1.5e-13
+rad in R) is above K_c's. So the tests mostly measured scipy, and a K_c
+regression below about 1e-13 passed.
+
+standin.errors_mp scores against mpmath at 40 digits, with nu, x(t) and the
+phase formed in that precision from the problem's doubles. mpmath is imported
+by the tests only; the package's import boundary is unchanged. Against it K_c
+reads y 4.69e-15 and R 2.49e-15 rad, so its thresholds tighten from 1e-12 and
+2e-12 to 5e-14 and 3e-14. K reads 1.31e-13 and 9.22e-14 (its own error) and
+keeps 2e-12. The Collocation root passes, 26 tests in 8 s.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ Collocation/tests/standin.py                 | 52 ++++++++++++++++++++++++++++
+ Collocation/tests/test_kummer_collocation.py | 23 ++++++------
+ Collocation/tests/test_kummer_ivp.py         | 13 +++----
+ docs/OPEN_ISSUES.md                          |  3 +-
+ prompts/handover/IMPLEMENTATION_STATE.md     | 28 ++++++++-------
+ 5 files changed, 87 insertions(+), 32 deletions(-)
+=== 42da6b311
+Refuse CumulativeTable nodes that are one node in log(1+z)
+CumulativeTable required its nodes strictly descending in z, but it integrates
+in u = log(1+z), and at z ~ 1e14 two distinct doubles in z can be one double in
+u. Such a pair is a zero-width interval, and a point one ulp below it was then
+refused as out of range; a test fixture hit this in A4's run 1.
+
+The constructor now refuses such a pair, naming the first and the count. A new
+test builds one at z = 5e14 and checks that a pair one ulp apart in u is
+accepted. Production's grid cannot hold such a pair: distinct redshift rows
+differ by more than the 1e-7 relative the redshift factory matches by. The ten
+ComputeTargets modules that build tables, 122 tests, pass.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ComputeTargets/cumulative_table.py            | 16 ++++++++-
+ ComputeTargets/tests/test_cumulative_table.py | 16 +++++++++
+ docs/OPEN_ISSUES.md                           |  3 +-
+ prompts/handover/IMPLEMENTATION_STATE.md      | 48 ++++++++++++++-------------
+ 4 files changed, 57 insertions(+), 26 deletions(-)

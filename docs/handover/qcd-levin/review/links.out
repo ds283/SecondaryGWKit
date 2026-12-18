@@ -1,0 +1,5 @@
+qcd-levin links: 23; missing or kept back: []
+first heading lines: ['**Q1. Where are the failing groups?** All 76 failing groups of the 65 True→False rows (one in 56 rows, two in 8, four', "**Q2. Are the failing groups' values right?** For the **12 of 76** failing groups that were referenced, the value is", "**Q3. Is the row's total right when the flag says unconverged?** **Yes, in all 8 scored rows with `total_converged`", '**Q4. What does `total_converged` mean now?** A statement of fact; no flag is changed.', '**Q5. Ripple or edge?** **Neither.** There is one group class: the sub-interval below $4.25\\times10^7$, factor', '**Q6. The 27 rows that flipped False→True.**', "**Q7. Levin's work above and below a point.** The measure is evaluations per unit $\\log(1+z)$, as a ratio of the", "**Q8. The options.** No value is wrong beyond its row's request (Q2, Q3). What can mislead a consumer is the flag: in"]
+recommend [154]
+should  [89]
+we suggest []

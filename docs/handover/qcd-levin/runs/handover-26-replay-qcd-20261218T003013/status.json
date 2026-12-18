@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "heartbeat": "2026-12-18T01:05:43+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 7588,
+  "stage": "6 done, 0 failed",
+  "state": "done",
+  "units_done": 6,
+  "units_total": 6
+}

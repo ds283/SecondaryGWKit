@@ -1,0 +1,4 @@
+2026-12-18T00:07:06Z start ctrl2: HEAD fa91dc6a829be502b1676b916184cd8d75112450, status clean, pid 4631, scripts {'harness26.py': 'ecc475bb3c1c926cc2b828d35fa249b5a7debc8db89072bd15c429ede08f5b03', 'part1_26.py': '8efd9c48bb9bb0ea3620ea2345edf660c9bd3bd0b3fa74dd0ab25fed0ed825f1', 'rd26.py': '46a985e6482a1ba0429382c3a263cca87adbe99684d96e90348b459b46a4e7d9', 'replay26.py': 'd56fea158db7d08b95d09b377c92fd35573954f3b950e8f480bcaf03810b42c7', 'select26.py': '3587da1a8f6b9145143818540369d5b5a94376284073f6b110e495cff5139eb9'}
+2026-12-18T00:07:07Z pool open: !! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+2026-12-18T00:07:10Z run selection: reading run "default", the only run in this datastore (no --run-label given)

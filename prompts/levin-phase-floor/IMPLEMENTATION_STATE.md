@@ -1308,6 +1308,19 @@ build (two of them since 2026-11-08) and five as inert. The section stays as the
 
   **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to error-bound completeness (index §2): a possible understatement of up to 3× at large raw phases, not seen on any referenced production call. The user: *"Yes, I accept the table and all four decisions"*
 
+  **Note (2026-12-18), from `handover` prompt 26** (its `issues.md` I2; the user opened it as a note):
+  production has now been seen doing what this issue expected. On QCD (prompt 24's Q-a store), 5
+  referenced group calls lie 1.4–7.9× beyond their declared error, 3 of them failing and 2
+  converged, at largest raw phases of $8.1\times10^9$ to $1.3\times10^{11}$ rad, all in the
+  sub-interval below QCD's `T_LO` point ($z = 4.25\times10^7$). That is beyond this entry's "about
+  3×". Each is at most 0.025 of its request and 0.0023 of its row's request. **Measured against
+  FCC-only references** (`tools/filon_reference.py` route B at resolutions 1 and 2), whose scatter is
+  0.30–2.93× the declared error on those 5; 3 of the 5 count. The cause is not attributed; at
+  $10^{11}$ rad a double's spacing is $1.5\times10^{-5}$ rad. Records:
+  [`QCD-LEVIN-AT-POINTS.md`](../../docs/handover/QCD-LEVIN-AT-POINTS.md) Q2 and Q8 (e),
+  [`qcd-levin/issues.md`](../../docs/handover/qcd-levin/issues.md) I2. Still with error-bound
+  completeness.
+
 - **[07c-stopped-leaf-declaration-overstates]** *(opened 2026-11-20 by the orchestrator on the user's
   word, from 07c's census agent's `issues.md` item 2, the Mac Studio review's observation 2 and 07c's
   Part B log, Observations 5)* — a leaf 07c's stop returns untrusted declares

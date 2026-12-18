@@ -1,0 +1,220 @@
+{
+ "capture": "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c012.pkl",
+ "row": [
+  "0x1.1e1a300000002p+28",
+  "0x1.bc659fffffffcp+21",
+  "0x1.1e1a300000002p+28",
+  "0x1.f1a9ff4ec09b4p+9"
+ ],
+ "index": 12,
+ "notify_label": "k=3e+08/Mpc, q=3.64e+06/Mpc, r=3e+08/Mpc @ z_response=995.33, z in (1.1872e+10, 4.2534e+07), regime Gqr, group G-q-r",
+ "value": "0x1.4b2b8e7cf00c0p-111",
+ "abserr": "0x1.9685475f434a1p-131",
+ "converged": true,
+ "atol": "0x1.2ecfbce0f2880p-111",
+ "rtol": "0x1.ad7f29abcaf48p-24",
+ "n_edges": 518,
+ "load_s": 0.037518249824643135,
+ "readings": [
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 1,
+   "config": {
+    "Pmax": 4096.0,
+    "epsrel": 1e-13
+   },
+   "value_hex": "0x1.4b2b8e73c5a32p-111",
+   "value_30": "4.98289448384721005469469783571e-34",
+   "imag_30": "-4.21799773834823660641885269421e-34",
+   "wall_s": 100.78439779113978,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 517,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 2.7466706835901374e-10,
+    "max_branch_margin": 4.342775209961378e-05,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 3.733070967987112e-10
+   },
+   "stats": {
+    "panels": 4505,
+    "direct_panels": 0,
+    "neval": 108557,
+    "ier_nonzero": 4464,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 4464
+    },
+    "max_last": 20,
+    "sum_quad_abserr": 1.3880565825405052e-44,
+    "max_eps_t": 1.8269929569214582e-08
+   }
+  },
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 2,
+   "config": {
+    "Pmax": 1024.0,
+    "epsrel": 1.2e-14
+   },
+   "value_hex": "0x1.4b2b8e73bad10p-111",
+   "value_30": "4.9828944838093022267629027696e-34",
+   "imag_30": "-4.217997738348582835358840839e-34",
+   "wall_s": 141.46616687485948,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 517,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 2.7031439487967583e-10,
+    "max_branch_margin": 4.320536546530711e-05,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 3.155118783138985e-10
+   },
+   "stats": {
+    "panels": 8393,
+    "direct_panels": 0,
+    "neval": 292015,
+    "ier_nonzero": 12726,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 12726
+    },
+    "max_last": 30,
+    "sum_quad_abserr": 2.3695442946312117e-44,
+    "max_eps_t": 1.8329258777427526e-08
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 1,
+   "config": {
+    "pieces": 1,
+    "N": 32
+   },
+   "value_hex": "0x1.4b2b8e73c5c74p-111",
+   "value_30": "4.98289448384770501630731935931e-34",
+   "imag_30": "-4.21799773834764439904083618501e-34",
+   "wall_s": 114.35585912503302,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 517,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 2.7466706835901374e-10,
+    "max_branch_margin": 4.342775209961378e-05,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 3.733070967987112e-10,
+    "max_eps_t": 9.044875289246147e-09,
+    "max_rel_correction": 2.3458577434937078e-15,
+    "fit_noise_1sigma": 5.63577377185242e-45
+   },
+   "value_uncorrected_30": "4.98289448384759853819805791714e-34",
+   "abscissa_correction": 1.0647810926144217e-47,
+   "jitter": {
+    "value_jittered_30": "4.98289448381478322212394392603e-34",
+    "jittered_minus_smooth": -3.292179418337543e-45,
+    "floor_1sigma_at_these_nodes": 2.250600596337641e-44
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 2,
+   "config": {
+    "pieces": 3,
+    "N": 48
+   },
+   "value_hex": "0x1.4b2b8e73bb11cp-111",
+   "value_30": "4.98289448381018858935457587476e-34",
+   "imag_30": "-4.21799773834709935930835956256e-34",
+   "wall_s": 264.56017312500626,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 517,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 2.7031439487967583e-10,
+    "max_branch_margin": 4.320536546530711e-05,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 3.155118783138985e-10,
+    "max_eps_t": 9.136068996954176e-09,
+    "max_rel_correction": 2.4308028842802838e-15,
+    "fit_noise_1sigma": 5.926764918390257e-45
+   },
+   "value_uncorrected_30": "4.98289448381003175068933304698e-34",
+   "abscissa_correction": 1.5683866524282779e-47,
+   "jitter": {
+    "value_jittered_30": "4.98289448380528138928898897901e-34",
+    "jittered_minus_smooth": -4.907200065586896e-46,
+    "floor_1sigma_at_these_nodes": 8.700992443435955e-44
+   }
+  }
+ ],
+ "tree": "fa91dc6a829be502b1676b916184cd8d75112450",
+ "replay": {
+  "value": "0x1.4b2b8e7cf00c0p-111",
+  "abserr": "0x1.9685475f434a1p-131",
+  "converged": true,
+  "same_bits": true,
+  "wall_s": 13.032321374863386,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 14,
+  "max_depth": 15,
+  "num_regions": 52,
+  "evaluations": 415,
+  "phase_limited": true,
+  "node_limited": false,
+  "abserr_resolution": "0x1.687766a512000p-131",
+  "abserr_roundoff": "0x1.5d966d10c7d5cp-139",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "ref_a": {
+  "value": "0x1.4b2b8e7cf00c0p-111",
+  "abserr": "0x1.9685475f434a1p-131",
+  "converged": true,
+  "wall_s": 12.513707207981497,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 14,
+  "max_depth": 15,
+  "num_regions": 52,
+  "evaluations": 415,
+  "phase_limited": true,
+  "node_limited": false,
+  "abserr_resolution": "0x1.687766a512000p-131",
+  "abserr_roundoff": "0x1.5d966d10c7d5cp-139",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "scatter": 3.8402789544416587e-45,
+ "ref_b": {
+  "value_hex": "0x1.4b2b8e73bb11cp-111",
+  "value_30": "4.98289448381018858935457587476e-34",
+  "scatter": 3.8402789544416587e-45,
+  "n_readings": 4,
+  "readings": [
+   "fcc1",
+   "fcc2",
+   "qawo1",
+   "qawo2"
+  ],
+  "tolerance": 5.833284822484472e-40,
+  "counts": true
+ },
+ "total_s": 646.7530197910964
+}

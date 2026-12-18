@@ -1,0 +1,220 @@
+{
+ "capture": "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c002.pkl",
+ "row": [
+  "0x1.1e1a300000002p+28",
+  "0x1.bc659fffffffcp+21",
+  "0x1.1e1a300000002p+28",
+  "0x1.f1a9ff4ec09b4p+9"
+ ],
+ "index": 2,
+ "notify_label": "k=3e+08/Mpc, q=3.64e+06/Mpc, r=3e+08/Mpc @ z_response=995.33, z in (7.5579e+12, 8.6448e+11), regime Gr, group G-r",
+ "value": "-0x1.bcd8c6f33f3bcp-107",
+ "abserr": "0x1.2fe010a13b5f2p-112",
+ "converged": true,
+ "atol": "0x1.d2561076fae55p-112",
+ "rtol": "0x1.ad7f29abcaf48p-24",
+ "n_edges": 202,
+ "load_s": 0.03296783333644271,
+ "readings": [
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 1,
+   "config": {
+    "Pmax": 4096.0,
+    "epsrel": 1e-13
+   },
+   "value_hex": "-0x1.bcd8c75562213p-107",
+   "value_30": "-1.07092969573053636590496137923e-32",
+   "imag_30": "6.10445925049392294784241305755e-32",
+   "wall_s": 18.100764917209744,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 201,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.791083869281592e-14,
+    "max_branch_margin": 4.2451376749238364e-05,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 1.3186646530019767e-13
+   },
+   "stats": {
+    "panels": 332,
+    "direct_panels": 0,
+    "neval": 4980,
+    "ier_nonzero": 642,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 642
+    },
+    "max_last": 0,
+    "sum_quad_abserr": 1.3626647068839593e-43,
+    "max_eps_t": 1.0258460747536446e-12
+   }
+  },
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 2,
+   "config": {
+    "Pmax": 1024.0,
+    "epsrel": 1.2e-14
+   },
+   "value_hex": "-0x1.bcd8c755621c7p-107",
+   "value_30": "-1.07092969573052605087386134254e-32",
+   "imag_30": "6.10445925049408779816180885178e-32",
+   "wall_s": 22.01688200002536,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 201,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.58163790408623e-14,
+    "max_branch_margin": 4.18622518629205e-05,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 1.2064778118456956e-13
+   },
+   "stats": {
+    "panels": 546,
+    "direct_panels": 0,
+    "neval": 8190,
+    "ier_nonzero": 974,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 974
+    },
+    "max_last": 0,
+    "sum_quad_abserr": 1.3355461469929753e-43,
+    "max_eps_t": 1.0290657215250576e-12
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 1,
+   "config": {
+    "pieces": 1,
+    "N": 32
+   },
+   "value_hex": "-0x1.bcd8c7556262bp-107",
+   "value_30": "-1.0709296957306797977864569927e-32",
+   "imag_30": "6.1044592504940901519125171956e-32",
+   "wall_s": 41.22398158395663,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 201,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.791083869281592e-14,
+    "max_branch_margin": 4.2451376749238364e-05,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 1.3186646530019767e-13,
+    "max_eps_t": 5.17019005859842e-13,
+    "max_rel_correction": 2.963052253911735e-15,
+    "fit_noise_1sigma": 3.4299846710327965e-46
+   },
+   "value_uncorrected_30": "-1.07092969573067313216615573072e-32",
+   "abscissa_correction": -6.6656203012619785e-47,
+   "jitter": {
+    "value_jittered_30": "-1.07092969573073323497973942925e-32",
+    "jittered_minus_smooth": -5.343719328243655e-46,
+    "floor_1sigma_at_these_nodes": 9.782873114717636e-46
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 2,
+   "config": {
+    "pieces": 3,
+    "N": 48
+   },
+   "value_hex": "-0x1.bcd8c7556222dp-107",
+   "value_30": "-1.07092969573053999747746952461e-32",
+   "imag_30": "6.10445925049405750782753620493e-32",
+   "wall_s": 127.12952299974859,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 201,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 1.58163790408623e-14,
+    "max_branch_margin": 4.18622518629205e-05,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 1.2064778118456956e-13,
+    "max_eps_t": 5.162227408786102e-13,
+    "max_rel_correction": 2.8401775150753926e-15,
+    "fit_noise_1sigma": 3.027677446403057e-46
+   },
+   "value_uncorrected_30": "-1.07092969573053836233765721747e-32",
+   "abscissa_correction": -1.6351398123071337e-47,
+   "jitter": {
+    "value_jittered_30": "-1.07092969573055661957929193523e-32",
+    "jittered_minus_smooth": -1.6622101822410621e-46,
+    "floor_1sigma_at_these_nodes": 4.46390169658855e-46
+   }
+  }
+ ],
+ "tree": "fa91dc6a829be502b1676b916184cd8d75112450",
+ "replay": {
+  "value": "-0x1.bcd8c6f33f3bcp-107",
+  "abserr": "0x1.2fe010a13b5f2p-112",
+  "converged": true,
+  "same_bits": true,
+  "wall_s": 5.684719291049987,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 0,
+  "max_depth": 2,
+  "num_regions": 3,
+  "evaluations": 23,
+  "phase_limited": false,
+  "node_limited": false,
+  "abserr_resolution": "0x1.b6fe23634c900p-113",
+  "abserr_roundoff": "0x1.0524f20a62c89p-120",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "ref_a": {
+  "value": "-0x1.bcd8c50ea33f8p-107",
+  "abserr": "0x1.92f5e511c23dcp-119",
+  "converged": true,
+  "wall_s": 3.2670792499557137,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 0,
+  "max_depth": 5,
+  "num_regions": 12,
+  "evaluations": 95,
+  "phase_limited": false,
+  "node_limited": false,
+  "abserr_resolution": "0x1.3c2e5d2980000p-124",
+  "abserr_roundoff": "0x1.5371f94f1c141p-119",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "scatter": 1.5374691259565017e-45,
+ "ref_b": {
+  "value_hex": "-0x1.bcd8c7556222dp-107",
+  "value_30": "-1.07092969573053999747746952461e-32",
+  "scatter": 1.5374691259565017e-45,
+  "n_readings": 4,
+  "readings": [
+   "fcc1",
+   "fcc2",
+   "qawo1",
+   "qawo2"
+  ],
+  "tolerance": 2.2861033224880014e-34,
+  "counts": true
+ },
+ "total_s": 217.45845862524584
+}

@@ -1,0 +1,1474 @@
+{
+ "concurrency": 6,
+ "jobs": [
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c010",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c010.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c010.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c010.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_3f104caf04_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep1/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c013.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c013.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c013.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_3f104caf04_c012",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep1/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c012.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c012.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c012.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_3f104caf04_c011",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep1/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c011.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c011.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c011.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c000",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c000.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c000.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c000.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c000",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c000.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c000.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c000.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c000",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c000.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c000.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c000.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c000",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c000.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c000.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c000.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_3f104caf04_c010",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep1/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c010.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c010.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_3f104caf04_c010.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c006",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c006.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c006.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c006.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c006",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c006.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c006.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c006.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c007",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c007.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c007.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c007.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c008",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c008.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c008.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c008.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c008",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c008.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c008.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c008.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c007",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c007.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c007.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c007.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c009",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c009.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c009.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c009.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c009",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c009.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c009.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c009.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c010",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c010.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c010.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c010.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c011",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c011.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c011.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c011.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c012",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c012.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c012.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c012.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c008",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c008.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c008.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c008.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c011",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c011.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c011.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c011.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c010",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c010.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c010.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c010.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c013.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c013.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c013.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c013.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c013.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c013.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c012",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c012.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c012.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c012.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c013.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c013.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c013.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c014",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c014.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c014.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c014.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c010",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c010.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c010.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c010.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c015",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c015.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c015.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c015.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_f3ffffffff_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep2/bc659fffff_1e1a300000_1e1a300000_f3ffffffff_c013.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_f3ffffffff_c013.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_f3ffffffff_c013.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c015",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c015.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c015.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c015.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c014",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c014.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c014.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c014.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c015",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c015.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c015.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c015.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c016",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c016.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c016.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c016.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c014",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c014.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c014.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c014.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c008",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c008.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c008.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c008.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c010",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c010.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c010.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c010.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c013.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c013.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c013.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_49917394a4_c014",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_49917394a4_c014.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_49917394a4_c014.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_49917394a4_c014.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c012",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c012.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c012.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c012.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c011",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c011.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c011.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c011.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_49917394a4_c016",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_49917394a4_c016.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_49917394a4_c016.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_49917394a4_c016.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c016",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c016.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c016.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c016.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c013.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c013.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c013.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c011",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c011.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c011.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c011.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c012",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c012.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c012.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c012.out"
+  },
+  {
+   "name": "f8448ccf1c_1e1a300000_1e1a300000_b275f16073_c016",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/f8448ccf1c_1e1a300000_1e1a300000_b275f16073_c016.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_1e1a300000_1e1a300000_b275f16073_c016.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_1e1a300000_1e1a300000_b275f16073_c016.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c009",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c009.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c009.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c009.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c009",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c009.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c009.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c009.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c009",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c009.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c009.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c009.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c011",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c011.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c011.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c011.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c009",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c009.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c009.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c009.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c010",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c010.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c010.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c010.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c010",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c010.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c010.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c010.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c012",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c012.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c012.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c012.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c012",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c012.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c012.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c012.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c009",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c009.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c009.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c009.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c011",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c011.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c011.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c011.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c011",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c011.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c011.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c011.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c012",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c012.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c012.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c012.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c013.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c013.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c013.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c014",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c014.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c014.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c014.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c013.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c013.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c013.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c015",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c015.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c015.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c015.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c016",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c016.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c016.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c016.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c014",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c014.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c014.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c014.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c015",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c015.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c015.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c015.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_48074942a1_c013",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/f8448ccf1c_bc659fffff_f8448ccf1c_48074942a1_c013.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_48074942a1_c013.json",
+    "--readings",
+    "fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_48074942a1_c013.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c008",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c008.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c008.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c008.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c005",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c005.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c005.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c005.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c006",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c006.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c006.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c006.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c007",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c007.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c007.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c007.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c003",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c003.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c003.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c003.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c003",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c003.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c003.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c003.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c004",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c004.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c004.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c004.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c004",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c004.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c004.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c004.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c001",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c001.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c001.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c001.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c001",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c001.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c001.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c001.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c007",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c007.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c007.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c007.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c005",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c005.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c005.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c005.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c007",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c007.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c007.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c007.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c001",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c001.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c001.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c001.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c002",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c002.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c002.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c002.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c004",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c004.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c004.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c004.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c005",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c005.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c005.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c005.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c002",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c002.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c002.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c002.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c005",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c005.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c005.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c005.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c006",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c006.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c006.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c006.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c007",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c007.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c007.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c007.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c005",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c005.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c005.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c005.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c002",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c002.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c002.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c002.out"
+  },
+  {
+   "name": "bc659fffff_1e1a300000_1e1a300000_49917394a4_c003",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_1e1a300000_1e1a300000_49917394a4_c003.pkl",
+    "var/handover-26/out/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c003.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_1e1a300000_1e1a300000_49917394a4_c003.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c004",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c004.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c004.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c004.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c001",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c001.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c001.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c001.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c001",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c001.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c001.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c001.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c003",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c003.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c003.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c003.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c006",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c006.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c006.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c006.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c006",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c006.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c006.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c006.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c004",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c004.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c004.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c004.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c003",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c003.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c003.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c003.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_b275f16073_c002",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep0/bc659fffff_bc659fffff_bc659fffff_b275f16073_c002.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c002.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_b275f16073_c002.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c004",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c004.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c004.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c004.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c005",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c005.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c005.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c005.out"
+  },
+  {
+   "name": "bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c002",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c002.pkl",
+    "var/handover-26/out/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c002.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/bc659fffff_bc659fffff_bc659fffff_f3ffffffff_c002.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c005",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c005.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c005.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c005.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c004",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c004.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c004.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c004.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c008",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c008.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c008.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c008.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c007",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c007.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c007.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c007.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c006",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep5/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c006.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c006.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f1a9ff4ec0_c006.out"
+  },
+  {
+   "name": "1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c008",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c008.pkl",
+    "var/handover-26/out/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c008.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/1e1a300000_bc659fffff_1e1a300000_f3ffffffff_c008.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c001",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c001.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c001.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c001.out"
+  },
+  {
+   "name": "f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c001",
+   "cmd": [
+    "venv/bin/python",
+    "-B",
+    "var/handover-26/scripts/refs26.py",
+    "var/handover-26/state/captures/ctrl2/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c001.pkl",
+    "var/handover-26/out/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c001.json",
+    "--readings",
+    "qawo1,qawo2,fcc1,fcc2"
+   ],
+   "log": "var/handover-26/logs/refs/f8448ccf1c_bc659fffff_f8448ccf1c_f3ffffffff_c001.out"
+  }
+ ]
+}

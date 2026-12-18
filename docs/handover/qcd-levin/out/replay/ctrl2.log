@@ -1,0 +1,9 @@
+2026-12-18T00:07:19Z start ctrl2: HEAD fa91dc6a829be502b1676b916184cd8d75112450, status clean, pid 4690, scripts {'harness26.py': 'ecc475bb3c1c926cc2b828d35fa249b5a7debc8db89072bd15c429ede08f5b03', 'part1_26.py': '8efd9c48bb9bb0ea3620ea2345edf660c9bd3bd0b3fa74dd0ab25fed0ed825f1', 'rd26.py': '46a985e6482a1ba0429382c3a263cca87adbe99684d96e90348b459b46a4e7d9', 'replay26.py': '591dfafdb522816f7481a3d7199a71a0fb6caecd1ad6f18ba1b8d80d49ff2b3f', 'select26.py': '3587da1a8f6b9145143818540369d5b5a94376284073f6b110e495cff5139eb9'}
+2026-12-18T00:07:19Z pool open: !! WARNING: number of shards read from database (=4) does not match specified number of shards (=10)
+>> Opened existing sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/handover-24-qcd-after.sqlite" read-only with 4 shards (version label "2025.1.1", serial 1)
+2026-12-18T00:07:22Z run selection: reading run "default", the only run in this datastore (no --run-label given)
+2026-12-18T00:07:22Z Bessel phases built in 0.0 s; largest x with clearance 247340628142.68103
+2026-12-18T00:07:22Z context built in 2.7 s
+2026-12-18T00:12:41Z row ['0x1.bc659fffffffcp+21', '0x1.bc659fffffffcp+21', '0x1.bc659fffffffcp+21', '0x1.f3ffffffffffep+7']: reproduces True (14 groups), rebuild 0.1 s, compute 318.7 s, 14 group calls
+2026-12-18T00:15:10Z row ['0x1.f8448ccf1c944p+24', '0x1.bc659fffffffcp+21', '0x1.f8448ccf1c944p+24', '0x1.f3ffffffffffep+7']: reproduces True (16 groups), rebuild 0.1 s, compute 148.9 s, 16 group calls
+2026-12-18T00:15:10Z end

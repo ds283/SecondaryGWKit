@@ -1,0 +1,27 @@
+groups_Q-a.csv.gz: 10327 groups
+groups_Q-b.csv: 4399 groups
+('False->False', 'gained') 11
+('False->True', 'gained') 27
+('True->False', 'gained') 65
+('True->True', 'gained') 666
+('True->True', 'same') 392
+rows whose partition gained sub-intervals: 769
+total_within_request Q-b -> Q-a: {(False, False): 39, (False, True): 10, (True, False): 5, (True, True): 1107}
+
+failing groups: 76 in 65 rows; per row: {1: 56, 2: 8, 4: 1}
+touching a point: 76; not touching: 0
+
+by (point, side, factor) [a group touching two points counts in both]:
+  ('P4.253e+07', 'below', 'G+Tq+Tr'): 76
+
+summary (Q-b failing groups): {"False->False | Q-b sub contains a Q-a point": 15, "False->True | Q-b sub contains a Q-a point": 33}
+
+(k, point): pairs | evaluations per unit log: min, q1, median, q3, max | regions per unit log: min, q1, median, q3, max | raw evaluations above/below, median
+  ('3.6405e+06', 'D'): 243 | 0.00804, 0.0325, 0.0438, 0.436, 2.35 | 0.00881, 0.033, 0.044, 0.444, 2.34 | 0.283
+ L-a adjacent Levin sub-intervals (upper/lower, split at a hand-over, not a point): 722 pairs; min 0.0329, q1 0.0837, median 0.132, q3 0.437, max 4.7
+
+recomputed A_row against stored, all 1161 Q-a rows: max relative difference 0
+failing groups whose share exceeds rtol|value| (atol dominates their request): 76 of 76; share / smallest other share in the row: min 1.23, median 5.2, max 22.1
+
+rows_index.json: 1161
+../../venv/bin/python -B scripts/part1_26.py  7.48s user 0.12s system 99% cpu 7.636 total

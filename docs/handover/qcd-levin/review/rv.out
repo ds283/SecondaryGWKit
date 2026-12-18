@@ -1,0 +1,21 @@
+rows: Q-a 1161, Q-b 1161
+True->False rows 65; control pool (True->True, more partition sub-intervals) 666
+
+check 5: failing groups in the 65 rows: 76; by (k, point, side, factor): {('3.64e+06', 'P4.253e+07', 'below', 'G+Tq+Tr'): 13, ('3.305e+07', 'P4.253e+07', 'below', 'G+Tq+Tr'): 12, ('3e+08', 'P4.253e+07', 'below', 'G+Tq+Tr'): 51}
+
+check 3: TF classes 3, rows taken 3; control classes 28, rows taken 4
+   0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.b275f16073313p+8
+   0x1.f8448ccf1c944p+24/0x1.bc659fffffffcp+21/0x1.f8448ccf1c944p+24/0x1.f1a9ff4ec09b4p+9
+   0x1.1e1a300000002p+28/0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.f3ffffffffffep+7
+   0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.f3ffffffffffep+7
+   0x1.f8448ccf1c944p+24/0x1.bc659fffffffcp+21/0x1.f8448ccf1c944p+24/0x1.f3ffffffffffep+7
+   0x1.1e1a300000002p+28/0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.f1a9ff4ec09b4p+9
+   0x1.bc659fffffffcp+21/0x1.1e1a300000002p+28/0x1.1e1a300000002p+28/0x1.49917394a4275p+8
+  equal to state/sample.json's rows, in order: True
+
+check 4: drawn rows (review/spec_review.json):
+  0x1.1e1a300000002p+28/0x1.f8448ccf1c944p+24/0x1.1e1a300000002p+28/0x1.e1cd3f11fc993p+13  reading: total 0x1.1ee4dd1e212cbp-89 total_abserr 0x1.07b6c99221977p-96 total_converged False total_within_request True
+  0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.bc659fffffffcp+21/0x1.3f104caf0405ap+12  reading: total -0x1.04cc772fe72bcp-70 total_abserr 0x1.f38965e4a45dep-94 total_converged False total_within_request False
+  0x1.f8448ccf1c944p+24/0x1.bc659fffffffcp+21/0x1.f8448ccf1c944p+24/0x1.f3ffffffffffep+7  reading: total -0x1.a070be856ffc7p-86 total_abserr 0x1.a9496d7db078bp-101 total_converged True total_within_request True
+
+check 7: K at k=3e8: pairs 210; above/below evaluations per unit log(1+z): min 0.0253, median 2.28, max 107

@@ -1,0 +1,46 @@
+# tree fa91dc6a829be502b1676b916184cd8d75112450 (read only); readings by SHA-256: Q-a 069c6b165f8a679e322a1e8d36c9f0a9ce0d067547a27ea7157f1fd362b6de83, Q-b a55929a893e1cecb282ae2674e8f58385fb2f9f5c24a16d1a0d39f767d9f0558, L-a a3aa3df7defd38167431bd0777dcfe28fa1ece4b154d73632098e6adab3cb2b2
+# Q-a is store var/datastores/handover-24-qcd-after.sqlite (primary 7f9a7fdf...), Q-b handover-24-qcd-before (b767af24...)
+# Q7: per declared point and k, the Levin sub-interval just above it against the one just below it, in the same Q-a row: Levin evaluations and regions (summed over the sub-interval's groups) per unit log(1+z), ratio above/below. Prompt 19's R1 range, in f evaluations on its windows: 0.23-78.9.
+(k, point): pairs | evaluations per unit log: min, q1, median, q3, max | regions per unit log: min, q1, median, q3, max | raw evaluations above/below, median
+  ('3.6405e+06', 'D'): 243 | 0.00804, 0.0325, 0.0438, 0.436, 2.35 | 0.00881, 0.033, 0.044, 0.444, 2.34 | 0.283
+  ('3.6405e+06', 'K'): 210 | 0.0159, 0.598, 0.791, 1.02, 5.02 | 0.0143, 0.602, 0.796, 1.03, 4.95 | 0.584
+  ('3.6405e+06', 'P4.253e+07'): 141 | 0.00253, 0.634, 1.42, 2.77, 7.52 | 0.00252, 0.641, 1.42, 2.76, 7.47 | 1.53
+  ('3.3048e+07', 'D'): 259 | 0.00713, 0.021, 0.0566, 0.305, 2.09 | 0.00673, 0.0211, 0.0528, 0.315, 2.09 | 0.742
+  ('3.3048e+07', 'K'): 210 | 0.00912, 0.546, 0.942, 1.46, 8.46 | 0.00848, 0.548, 0.934, 1.48, 7.45 | 0.517
+  ('3.3048e+07', 'P4.253e+07'): 141 | 0.00335, 0.94, 1.94, 2.62, 4.67 | 0.00333, 0.935, 1.93, 2.62, 4.66 | 1.94
+  ('3e+08', 'D'): 267 | 0.00269, 0.217, 0.258, 0.338, 1.83 | 0.00269, 0.201, 0.251, 0.335, 1.71 | 0.329
+  ('3e+08', 'K'): 210 | 0.0253, 1.45, 2.28, 6.42, 107 | 0.0233, 1.46, 2.28, 6.01, 93.9 | 1.31
+  ('3e+08', 'P4.253e+07'): 141 | 0.00176, 0.786, 1.36, 1.85, 3.71 | 0.00175, 0.783, 1.36, 1.85, 3.68 | 1.39
+all pairs: 1822; evaluations per unit log above/below: min 0.00176, q1 0.216, median 0.594, q3 1.49, max 107
+
+evaluations per unit log(1+z) of a Levin sub-interval, by place, Q-a (k, place): n, median, max
+  ('3.6405e+06', 'D:above'): 243, 3.004, 94.09
+  ('3.6405e+06', 'D:below'): 173, 74.83, 2397
+  ('3.6405e+06', 'D:below+K:above'): 70, 146.5, 239.7
+  ('3.6405e+06', 'K:above'): 140, 137.5, 636.7
+  ('3.6405e+06', 'K:below'): 69, 203.3, 4794
+  ('3.6405e+06', 'K:below+P4.253e+07:above'): 141, 166.9, 798.7
+  ('3.6405e+06', 'P4.253e+07:below'): 141, 132.8, 1.144e+05
+  ('3.6405e+06', 'touches none'): 111, 0.8587, 608
+  ('3.3048e+07', 'D:above'): 259, 2.229, 68.26
+  ('3.3048e+07', 'D:below'): 189, 84.36, 2397
+  ('3.3048e+07', 'D:below+K:above'): 70, 123.1, 254.7
+  ('3.3048e+07', 'K:above'): 140, 177.8, 412.5
+  ('3.3048e+07', 'K:below'): 69, 72.76, 7534
+  ('3.3048e+07', 'K:below+P4.253e+07:above'): 141, 237.9, 347.3
+  ('3.3048e+07', 'P4.253e+07:below'): 141, 118.3, 8.424e+04
+  ('3.3048e+07', 'touches none'): 206, 22.08, 608
+  ('3e+08', 'D:above'): 267, 28.59, 89.47
+  ('3e+08', 'D:below'): 197, 106.4, 4794
+  ('3e+08', 'D:below+K:above'): 70, 220.9, 377.8
+  ('3e+08', 'K:above'): 140, 313.4, 1648
+  ('3e+08', 'K:below'): 69, 24.74, 7534
+  ('3e+08', 'K:below+P4.253e+07:above'): 141, 152.7, 371.5
+  ('3e+08', 'P4.253e+07:below'): 141, 105.8, 5.684e+04
+  ('3e+08', 'touches none'): 343, 1.84, 1245
+
+L-a baseline (LambdaCDM declares no point; 864 rows): evaluations per unit log(1+z) of a Levin sub-interval, per k: n, median, max
+  k=1e+05: 353, 34.33, 607.5
+  k=3.1623e+05: 430, 49.98, 607.5
+  k=1e+06: 512, 74.31, 1215
+L-a adjacent Levin sub-intervals (upper/lower, split at a hand-over, not a point): 722 pairs; min 0.0329, q1 0.0837, median 0.132, q3 0.437, max 4.7

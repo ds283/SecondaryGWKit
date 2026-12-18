@@ -1,0 +1,13 @@
+ba0ae771fc9184bf9bcf6a414a73fc5882a07494da3bd7314e65163688cf7321  var/datastores/handover-24-qcd-after-shard0000.sqlite
+f8f1d2bf4e2e3ee7976954488e746d216f6e07c8f10a699e3fa16f1e550546a3  var/datastores/handover-24-qcd-after-shard0001.sqlite
+3e91e51f1274b602d4ca7e1c81b4bb95020df32b9987314aab1775e3bd569e6b  var/datastores/handover-24-qcd-after-shard0002.sqlite
+e06b0bf53e86da16d5e49ce315125181602e1eac78fb2cc03c909b277773b8b1  var/datastores/handover-24-qcd-after-shard0003.sqlite
+7f9a7fdf07f5c090d0604c0d8f24c974435054e3f08d4fe6ff769838e5bbbf22  var/datastores/handover-24-qcd-after.sqlite
+71fb6756795ce11cec1d2c2ae7ae3aa9078facf098c8fe6dbeb95c12dac9ff1d  var/datastores/handover-24-qcd-before-shard0000.sqlite
+e51c37df6207d4f4418d162bd1fe1f4c65d9168f282479f6b4fce16dccee8f85  var/datastores/handover-24-qcd-before-shard0001.sqlite
+ca78965bc5009d9853571335358ac7f3a9b944fae0077234fafce537e88e7ef6  var/datastores/handover-24-qcd-before-shard0002.sqlite
+a40c1386204d244b65e53fc9cd9b79fa3a9e119b9df1a7b91bc718907e55462a  var/datastores/handover-24-qcd-before-shard0003.sqlite
+b767af2456243587d87317204bf23f5d76d61d6e5bc27f590f96d55ac277ca84  var/datastores/handover-24-qcd-before.sqlite
+069c6b165f8a679e322a1e8d36c9f0a9ce0d067547a27ea7157f1fd362b6de83  var/handover-24/readings/Q-a.jsonl.gz
+a55929a893e1cecb282ae2674e8f58385fb2f9f5c24a16d1a0d39f767d9f0558  var/handover-24/readings/Q-b.jsonl.gz
+a3aa3df7defd38167431bd0777dcfe28fa1ece4b154d73632098e6adab3cb2b2  var/handover-24/readings/L-a.jsonl.gz

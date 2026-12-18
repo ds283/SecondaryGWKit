@@ -1,0 +1,1 @@
+# review seed, written 2026-12-18T09:52:55Z before any review selection: random.Random(20261218); 2 of the 65 True->False rows and 1 of the 4 controls, each drawn with rng.choice from the list sorted by key as doubles

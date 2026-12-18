@@ -1,0 +1,220 @@
+{
+ "capture": "var/handover-26/state/captures/rep4/f8448ccf1c_bc659fffff_f8448ccf1c_f1a9ff4ec0_c004.pkl",
+ "row": [
+  "0x1.f8448ccf1c944p+24",
+  "0x1.bc659fffffffcp+21",
+  "0x1.f8448ccf1c944p+24",
+  "0x1.f1a9ff4ec09b4p+9"
+ ],
+ "index": 4,
+ "notify_label": "k=3.3e+07/Mpc, q=3.64e+06/Mpc, r=3.3e+07/Mpc @ z_response=995.33, z in (6.7346e+10, 1.1872e+10), regime Gqr, group G+q+r",
+ "value": "-0x1.22753e7a74900p-105",
+ "abserr": "0x1.00a0d2bb8c279p-114",
+ "converged": true,
+ "atol": "0x1.754c7d9d86856p-113",
+ "rtol": "0x1.ad7f29abcaf48p-24",
+ "n_edges": 165,
+ "load_s": 0.03228970803320408,
+ "readings": [
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 1,
+   "config": {
+    "Pmax": 4096.0,
+    "epsrel": 1e-13
+   },
+   "value_hex": "-0x1.22753e90c6e40p-105",
+   "value_30": "-2.79700866339006411804103217287e-32",
+   "imag_30": "-1.4981635447668166575038912575e-29",
+   "wall_s": 33.27604808425531,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 164,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 2.3987583194293298e-14,
+    "max_branch_margin": 4.842108447130431e-06,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 2.9210724350753766e-14
+   },
+   "stats": {
+    "panels": 353,
+    "direct_panels": 0,
+    "neval": 5955,
+    "ier_nonzero": 688,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 688
+    },
+    "max_last": 2,
+    "sum_quad_abserr": 2.7922156207394513e-41,
+    "max_eps_t": 1.751265799043722e-12
+   }
+  },
+  {
+   "route": "B",
+   "impl": "qawo",
+   "res": 2,
+   "config": {
+    "Pmax": 1024.0,
+    "epsrel": 1.2e-14
+   },
+   "value_hex": "-0x1.22753e90c0c7ap-105",
+   "value_30": "-2.79700866337636312645967484962e-32",
+   "imag_30": "-1.49816354476681443780249480609e-29",
+   "wall_s": 42.26926783286035,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 164,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 2.425918331197316e-14,
+    "max_branch_margin": 4.842108447130431e-06,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 2.001452644953309e-14
+   },
+   "stats": {
+    "panels": 513,
+    "direct_panels": 0,
+    "neval": 14955,
+    "ier_nonzero": 964,
+    "ier_messages": {
+     "The occurrence of roundoff error is detected, which prevents ": 964
+    },
+    "max_last": 12,
+    "sum_quad_abserr": 2.766638841865523e-41,
+    "max_eps_t": 1.7531670559733925e-12
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 1,
+   "config": {
+    "pieces": 1,
+    "N": 32
+   },
+   "value_hex": "-0x1.22753e90cea6fp-105",
+   "value_30": "-2.79700866340746604386936395713e-32",
+   "imag_30": "-1.49816354476681652964628544153e-29",
+   "wall_s": 52.45302604138851,
+   "fit": {
+    "M": 20,
+    "K": 241
+   },
+   "n_segments": 164,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 2.3987583194293298e-14,
+    "max_branch_margin": 4.842108447130431e-06,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 2.9210724350753766e-14,
+    "max_eps_t": 8.995080114578595e-13,
+    "max_rel_correction": 2.0348051337896212e-15,
+    "fit_noise_1sigma": 9.395848355046396e-44
+   },
+   "value_uncorrected_30": "-2.79700866340819549732346206219e-32",
+   "abscissa_correction": 7.29453454098105e-45,
+   "jitter": {
+    "value_jittered_30": "-2.79700866341198941909323592582e-32",
+    "jittered_minus_smooth": -4.523375223871969e-44,
+    "floor_1sigma_at_these_nodes": 2.5780607796645893e-43
+   }
+  },
+  {
+   "route": "B",
+   "impl": "fcc",
+   "res": 2,
+   "config": {
+    "pieces": 3,
+    "N": 48
+   },
+   "value_hex": "-0x1.22753e90c5995p-105",
+   "value_30": "-2.79700866338716785847519578159e-32",
+   "imag_30": "-1.49816354476681323031048845888e-29",
+   "wall_s": 129.49431212525815,
+   "fit": {
+    "M": 24,
+    "K": 301
+   },
+   "n_segments": 164,
+   "n_tables": null,
+   "tmap": {
+    "max_sigma": 2.425918331197316e-14,
+    "max_branch_margin": 4.842108447130431e-06,
+    "all_monotone": true,
+    "direct_segments": 0,
+    "max_edge_jump_unconstrained": 2.001452644953309e-14,
+    "max_eps_t": 8.987603971204053e-13,
+    "max_rel_correction": 2.1053766382141385e-15,
+    "fit_noise_1sigma": 8.362508679196529e-44
+   },
+   "value_uncorrected_30": "-2.79700866338859723787686247093e-32",
+   "abscissa_correction": 1.4293794016666894e-44,
+   "jitter": {
+    "value_jittered_30": "-2.79700866340282053222185012461e-32",
+    "jittered_minus_smooth": -1.5652673746654343e-43,
+    "floor_1sigma_at_these_nodes": 1.213495630366791e-43
+   }
+  }
+ ],
+ "tree": "fa91dc6a829be502b1676b916184cd8d75112450",
+ "replay": {
+  "value": "-0x1.22753e7a74900p-105",
+  "abserr": "0x1.00a0d2bb8c279p-114",
+  "converged": true,
+  "same_bits": true,
+  "wall_s": 11.802716958336532,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 0,
+  "max_depth": 6,
+  "num_regions": 19,
+  "evaluations": 151,
+  "phase_limited": false,
+  "node_limited": false,
+  "abserr_resolution": "0x1.707135e240000p-115",
+  "abserr_roundoff": "0x1.033b83160e8bdp-116",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "ref_a": {
+  "value": "-0x1.22753e8cd5500p-105",
+  "abserr": "0x1.ab8ee61406456p-120",
+  "converged": true,
+  "wall_s": 19.073711957782507,
+  "num_untrusted_regions": 0,
+  "num_guard_at_depth_max": 0,
+  "num_phase_limited_regions": 0,
+  "max_depth": 7,
+  "num_regions": 36,
+  "evaluations": 287,
+  "phase_limited": false,
+  "node_limited": false,
+  "abserr_resolution": "0x0.0p+0",
+  "abserr_roundoff": "0x1.6972d57ba9f00p-120",
+  "abserr_truncation": "0x0.0p+0"
+ },
+ "scatter": 3.1102917409689107e-43,
+ "ref_b": {
+  "value_hex": "-0x1.22753e90c5995p-105",
+  "value_30": "-2.79700866338716785847519578159e-32",
+  "scatter": 3.1102917409689107e-43,
+  "n_readings": 4,
+  "readings": [
+   "fcc1",
+   "fcc2",
+   "qawo1",
+   "qawo2"
+  ],
+  "tolerance": 4.826640281768661e-35,
+  "counts": true
+ },
+ "total_s": 288.4040008750744
+}
