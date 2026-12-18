@@ -565,6 +565,22 @@ manifest (09:44:49 UTC).
      $10^{-5}$–$10^{-4}$ of the `f` and `Tnum` terms, and it is not extrapolated here. Opened as
      `[25-the-g-term-and-the-stored-rows-grow-with-x-resp]`.
 
+**Note added 2026-12-18, after landing: what "all of $D$" in answer 3 covers.** It means all of
+the residue *this fixture can show*, and three of production's error sources are exact in the
+fixture (§8.7):
+- **$G$'s numeric branch:** `Gk.numeric_Gk` is `compute_analytic_G` in E and in R alike, so it is
+  in no term (§0), and the `G` term covers only $G$'s WKB side (`Gk.phase`, `Gk.sin_amplitude`).
+  The answers say nothing about production's numeric $G$. Its consumer spline is measured at
+  $1.6\times10^{-4}$–$9.4\times10^{-3}$ of the envelope near the hand-over in
+  `[03-numeric-g-consumer-spline-is-the-dominant-error-near-the-hand-over]` (tolerance-convergence),
+  which the re-plan assigns to prompt 29, not prompt 28.
+- **The numeric $T$ samples:** `Tnum` is the consumer's spline of exact samples, not
+  `TkNumericIntegration`'s error.
+- **The source samples:** `f` is the spline of exact samples of the source.
+
+So what prompt 28 trades against depth is the error of the two splines measured here. The numeric
+$G$'s contribution at the seam remains to be measured.
+
 ### 8.1 What changed since B2, and the controls
 
 - **The fixture.** R's $T$ rows are production's producer's (prompt 25 Part A), not exact samples
