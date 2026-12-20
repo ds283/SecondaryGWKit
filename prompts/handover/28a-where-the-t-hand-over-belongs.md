@@ -4,11 +4,15 @@
 re-plan of 2026-12-20 (README §3, "Re-planned 2026-12-20") · **Board:**
 [`IMPLEMENTATION_STATE.md`](IMPLEMENTATION_STATE.md)
 **Written:** 2026-12-20, after prompt 28 landed (`e6fc7b1f3`, its SHA recorded in `13d0b01ee`).
-**Where it runs:** on the laptop, in a git worktree of its own, Ray-free. It uses no datastore and
-no lock, and does not use the Mac Studio. Orchestrated from the laptop
+**Where it runs:** **on the Mac Studio**, in its checkout at the dispatch SHA, Ray-free. It uses no
+datastore and no lock. Its runs take most of a day, and the Mac Studio is always on; prompt 28's
+Part B, run on the laptop, lost ten cells to a sleep (re-planned 2026-12-20, by the user). It is
+orchestrated by a Claude Code session on the Mac Studio, started from the laptop
 ([`orchestrator/prompt-28a.md`](orchestrator/prompt-28a.md)), possibly from a session that did not
-orchestrate 28.
-**Changes production:** no. **Changes tests:** no. It adds `docs/` scripts, a record and a log.
+orchestrate 28. **It writes only under `var/handover-28a/`** and its registered runs' directories,
+and runs no git command that writes. The laptop copies the records back and commits them.
+**Changes production:** no. **Changes tests:** no. Its records commit adds `docs/` scripts, a record
+and a log.
 **It amends prompt 28.** Prompt 28 measured $T$'s hand-over at the nine extrema between $z_{e2}$ and
 $z_{e4}$, and the user chose the shallowest, the minimum #1 (README §7 **D9**). But the measurement
 stopped where the exact phase's domain stops, $z_{e2}$, and $|D|$ was still falling there. D9 asks
@@ -134,13 +138,12 @@ Every path is read at the dispatch SHA.
    registry"; [`docs/UNFORMATTED_RECORDS.md`](../../docs/UNFORMATTED_RECORDS.md).
 
 **Gate** (check, and save the output in the log):
-- you are in the worktree the orchestrator names, at the dispatch SHA, with `git status --short`
-  empty there;
-- `./venv/bin/python -m runregistrykit list`, run from the main checkout, shows nothing `running`
-  or stale on this host;
+- you are in the Mac Studio's checkout, `/Users/ds283/Documents/Code/SecondaryGWKit`, at the
+  dispatch SHA, with `git status --short` empty there;
+- `./venv/bin/python -m runregistrykit list` shows nothing `running` or stale on this host;
 - `docs/handover/t-stop-depth/scripts/` hashes as `docs/handover/t-stop-depth/out/script_hashes.md`
   records;
-- the orchestrator has given you the eight roots' counts, taken at the dispatch SHA.
+- `uptime`, saved: the Mac Studio may be loaded by other work, and the projections allow for it.
 
 ---
 
@@ -191,9 +194,9 @@ Anything else that refuses a point is a finding if it is a `KummerSolveError` at
 
 ## 1. Part A — the hand-over on production's models
 
-Ray-free, no store. Scripts under the worktree's `var/handover-28a/scripts/`, successors of prompt
-28's `d28_*.py`. They are copied to `docs/handover/t-hand-over-place/scripts/` byte-identical in the
-records commit.
+Ray-free, no store. Scripts under `var/handover-28a/scripts/` in the Mac Studio's checkout,
+successors of prompt 28's `d28_*.py`. The laptop copies them to
+`docs/handover/t-hand-over-place/scripts/` byte-identical for the records commit.
 
 ### 1.1 The set-up
 
@@ -304,7 +307,10 @@ honest.
 
 ### 3.1 The record
 
-**`docs/handover/T-HAND-OVER-PLACE.md`**, dated. It opens with the direct answers to Q1–Q9, then:
+Written on the Mac Studio as `var/handover-28a/T-HAND-OVER-PLACE.md`, with the log as
+`var/handover-28a/log.md` and `var/handover-28a/issues.md`. The laptop places them as
+**`docs/handover/T-HAND-OVER-PLACE.md`**, the log and `docs/handover/t-hand-over-place/issues.md`.
+The record is dated. It opens with the direct answers to Q1–Q9, then:
 - Q1's table per top, model and $k$;
 - per point and model: $x_T$, each side's figures, and the crossing. LambdaCDM's range over $k$;
   QCD per $k$ where the facts vary;
@@ -319,9 +325,11 @@ honest.
   change; the junction ($z_{e5}$); the stop's root tolerance (C1); the fixture's uniform grid,
   exact samples and constant $w$; and $x_{\rm resp} \le 10^8$.
 
-Beside it, `docs/handover/t-hand-over-place/`: `scripts/`, `out/` and `issues.md`. **What `out/`
-keeps** is open (`[28-which-outputs-a-record-keeps-is-not-decided]`). Keep the checkpoints, state,
-tables and run metadata; ask the orchestrator before adding per-cell outputs.
+Beside it, `docs/handover/t-hand-over-place/`: `scripts/`, `out/` and `issues.md`. Write links as
+they will read from `docs/handover/`. **What `out/` keeps** is open
+(`[28-which-outputs-a-record-keeps-is-not-decided]`). Gather under `var/handover-28a/out/` the
+checkpoints, state, tables and run metadata; per-cell outputs stay in the run directories on the
+Mac Studio unless the user asks for them.
 
 ### 3.2 Additive, and nothing else rewritten
 
@@ -334,7 +342,7 @@ T-STOP-DEPTH.md and every earlier record stay as written.
 2. **$T$'s place:** Q9's options, each with its figures and what it moves. The user chooses,
    provisionally until prompt 30.
 
-**Recommend nothing.** The orchestrator puts both to the user before the records commit, and the
+**Recommend nothing.** The laptop session puts both to the user before the records commit, and the
 commit records the choices as README §7 **D10**.
 
 ---
@@ -346,7 +354,8 @@ commit records the choices as README §7 **D10**.
   `wavenumber.py` or `main.py`.
 - Nothing on $G$ (prompt 29) and no remedy (prompt 30).
 - Not the junction depth. `[17-kc-…]` stays Inert.
-- No store, no Ray, no lock, no Mac Studio.
+- No store, no Ray, no lock. On the Mac Studio, nothing written outside `var/handover-28a/` and the
+  runs' directories, and no git command that writes.
 - No cost argument (README §0.4). Cost is recorded as a fact, never a reason for a place.
 
 ---
@@ -372,7 +381,8 @@ commit records the choices as README §7 **D10**.
 **The record**
 10. T-HAND-OVER-PLACE.md opens with Q1–Q9, each consistent with its tables. The method stands on
     its own. §3.3's options carry their figures and no recommendation.
-11. Board, issues and `docs/OPEN_ISSUES.md`, per §6, with the user's decisions recorded as D10.
+11. The laptop's records commit: board, issues and `docs/OPEN_ISSUES.md`, per §6, with the user's
+    decisions recorded as D10.
 
 ---
 
@@ -387,12 +397,15 @@ commit records the choices as README §7 **D10**.
 - completeness fails, or the stationary-point scan finds a sign change;
 - a cell raises for a reason other than its budget or reachability;
 - the fixture's exact phase solves at neither raised top;
-- anything needs Ray, a datastore, the lock or the Mac Studio.
+- anything needs Ray, a datastore or the lock;
+- a write would fall outside `var/handover-28a/` and the runs' directories, or a git command would
+  write.
 
-**The log:** `logs/28a-where-the-t-hand-over-belongs.md`, in `qcd-background-audit` README §5.1's
-form, with every deviation classified.
+**The log:** `var/handover-28a/log.md`, placed as `logs/28a-where-the-t-hand-over-belongs.md`, in
+`qcd-background-audit` README §5.1's form, with every deviation classified.
 
-**The records commit**, on the worktree's branch after the user's decisions, holds:
+**The records commit** is the laptop session's, after the copy-back and the user's decisions. It
+holds:
 - `docs/handover/t-hand-over-place/` and `docs/handover/T-HAND-OVER-PLACE.md`;
 - the log;
 - the board: 28a's row, item E2, §3 and §4;
@@ -404,4 +417,4 @@ form, with every deviation classified.
 
 The copied scripts are records. If they are not `black`-clean, add
 `docs/handover/t-hand-over-place/scripts/` to `docs/UNFORMATTED_RECORDS.md` in the same commit.
-Commit messages follow `CLAUDE.md`. No push, no merge.
+Commit messages follow `CLAUDE.md`. No push without the user's word.
