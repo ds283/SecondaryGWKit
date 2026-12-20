@@ -387,15 +387,26 @@ its decision questions and opens its record with direct numeric answers.
 | **26** | **Levin at QCD's declared points** | Mac Studio, read-only on prompt 24's QCD and LambdaCDM pairs, Ray-free, no lock | Where do the 65 rows' failing groups sit (which point, which side, width in $\log(1+z)$ and in cycles)? Each group's declared error against the row's request and against a Filon or dense reference: is the total right? Does `total_converged` mean what it says, beside `total_within_request`? Is it R1's ripple? What are the 27 rows that flipped the other way? No production change; a remedy, if one is needed, is a separate prompt (26R) with its own pair | QCD's `QuadSourceIntegral` flags | `[24-qcds-…]`, `[19-levins-work-…]` |
 | **27** | **The $G$ policy's contract and vocabulary** (B3 + C2) | laptop, worktree | C2 first, **decided 2026-12-17 by the user: delete** `maximize-numeric` and its unreachable branch. The user adds that `GkSourcePolicy`, and any $T$ equivalent, may not be needed at all after the repair, so the prompt first asks whether the policy layer still decides anything. If it does: B3's refusal at the point of detection, `_classify_crossover`'s missing tests, the gated dump, warnings that keep the offending value. If it does not: its removal, which subsumes B3 | its tests; a rehearsal pair if a stored value moves | B3, C2 |
 | **28** | **The $T$ hand-over depth after the repair** (E1 + E2) | laptop, Ray-free | As $x_T$ moves from $e^4$ through today's $\approx 15.5$ towards $z_{e2}$: $f$, $T_{\rm num}$, the exact representation and its consumer splines, on production's LambdaCDM and QCD at the 50 $k$; and $D$ end to end on 25's fixture at $b = 0$ and $0.2$, **at large response $x$** (D2, decided). Where is $D$ least, which term bounds it, and is the exact phase sound at the new stop (its margin below $z_{e2}$, $K$'s own error, the match)? Ends in the user's decision on the stop window | the depth's trade-off on the grid that ships | E1, E2 (measurement) |
-| **29** | **The $G$ geometry after the repair** (D1, and B4's measurement) | laptop, Ray-free, with a read-only check against A3 v2's stored classification on the Mac Studio | Where on the grid that ships is numeric $G$ consumed near its cut, at how many rad per interval, and what does it hand on? What do L1–L3 moved shallower hand on against the exact WKB $G$? What is the overlap in grid intervals under each? Ends in the user's choice of $G$'s levers, and in **D7** | $G$'s geometry | D1, B4 (measurement), D7 |
-| **30** | **The hand-over geometry, implemented** (28's and 29's remedies, and C1) | laptop code in a worktree; rehearsal pairs on the Mac Studio under the lock | The stop's root tolerance justified by a perturbation measurement (C1), since the stop is what 28 moves; predictions fixed before the pairs | rule 7 pairs, LambdaCDM and QCD | E2 (remedy), C1, D1 (remedy) |
+| **28a** | **Where the $T$ hand-over belongs** (D9's optimisation for $T$; added 2026-12-20) | laptop, Ray-free | With the exact phase's top raised to $z_{e1}$ and $z_{e0}$: does $K$ solve there, and what does it change below $z_{e2}$? At every extremum and every fixed depth $N$ in steps of 0.25: each side's error as the consumer receives it, the representation's split into its splines, and the depth where the two sides cross; position against grid density; $D$ on 25's fixture up towards horizon crossing. **Writes the method down for 29.** Ends in the user's choice of method and of $T$'s place, provisional until 30 (D10) | the method, and $T$'s side of the trade | E2 (measurement, completed) |
+| **29** | **The $G$ geometry after the repair** (D1, and B4's measurement; **re-scoped 2026-12-20**: $G$'s hand-over placed by 28a's method, as D9 asks) | laptop, Ray-free, with a read-only check against A3 v2's stored classification on the Mac Studio | Where on the grid that ships is numeric $G$ consumed near its cut, at how many rad per interval, and what does it hand on? What do L1–L3 moved shallower hand on against the exact WKB $G$? What is the overlap in grid intervals under each? Then 28a's method applied to $G$, assembled from its many $z_{\rm source}$: each side's error at extrema and at fixed depths. Ends in the user's choice of $G$'s levers and place, and in **D7** | $G$'s geometry | D1, B4 (measurement), D7 |
+| **30** | **The hand-over geometry, implemented** (28a's and 29's remedies as **one** remedy for $T$ and $G$, and C1) | laptop code in a worktree; rehearsal pairs on the Mac Studio under the lock | $T$'s and $G$'s places fixed together, with whatever they share (`TOP_EFOLDS`, `find_phase_extremum` or a fixed-depth stop, the consumers' switch). The stop's root tolerance justified by a perturbation measurement (C1), or retired if the place is a fixed depth; predictions fixed before the pairs | rule 7 pairs, LambdaCDM and QCD | E2 (remedy), C1, D1 (remedy) |
 | **31** | **B4's invariant**, if 30 does not take it | as 30 | The overlap in grid intervals on 30's geometry; `[03-gksource-wkb-holes-…]` re-measured | a pair if values move | B4 |
 | **32** | **The acceptance build** | Mac Studio, lock, registered and detached | Production scope at the final tree, and the readers; **a QCD component** (§6 item 8), kept small in cost | the store §6 is scored on | — |
 | **33** | **Acceptance scoring** | read-only on the Mac Studio, records on the laptop | §6 items 1–8; the seam-band rows against a converged reference (A3 v2's are three code generations stale) | the campaign | — |
 | **34** | **The old phase build's leftovers** (added 2026-12-18 by the user) | laptop, worktree | What do the producers, the factories, `LiouvilleGreen/` and their tests still carry from the two-stage phase ODE and the residual phase $\rho$, which nothing in production reads? Remove each, or rename it for what it now holds, with the schema change that follows (free) | no computed value; a rehearsal pair only if a stored value could move | `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` |
 
-**Order.** 25, 26 and 27 have no dependency among them. 28 needs 25. 29 needs no prompt, but its
-remedy shares the stop with 28's, so 30 takes both. 32 waits on every remedy, and 33 on 32. 34
+**Re-planned 2026-12-20, with the user, after prompt 28 landed.** Prompt 28 found $|D|$ still
+falling at the shallowest place it could measure, which was set by the exact phase's domain top,
+$z_{e2}$, a margin chosen by prompt 17 and not a principle. The user chose 28's shallowest
+extremum (§7 D9) and asked for the hand-over's place to be optimised, for $T$ and $G$ by one
+method, with a fixed depth considered beside an extremum. So **28a** is added: it completes $T$'s
+measurement with the domain top raised, and writes the method down. **29** is re-scoped to apply
+that method to $G$, and **30** fixes one remedy for both. 31–34 are unchanged.
+
+**Order.** 25, 26 and 27 have no dependency among them. 28 needs 25. **Re-planned 2026-12-20, by
+the user (§7 D9, its sequence):** 28a needs 28, and 29 needs 28a, whose method it applies to $G$.
+30 needs both, and fixes one remedy for $T$ and $G$, because the two share the exact phase's domain
+top, the stop's search and the consumers' switch. 32 waits on every remedy, and 33 on 32. 34
 needs no prompt. It shares the two WKB producers with 30, so the order of the two is set when 34 is
 written, and it lands before 32, whose build is taken at the final tree. Each issue's prompt is
 listed in the board's re-plan paragraph.
@@ -547,15 +558,18 @@ A3 ──┬──────► D1, D2 ─────────┘
 ### 4.2 After the phase repair (re-planned 2026-12-17)
 
 ```
-25 ──► 28 ──┐
-29 ─────────┼──► 30 ──► (31) ──► 32 ──► 33
-26 ──► (26R)┘
+25 ──► 28 ──► 28a ──► 29 ──┐
+                          ├──► 30 ──► (31) ──► 32 ──► 33
+26 ──► (26R) ─────────────┘
 27  (independent)
 ```
 
+(Re-drawn 2026-12-20 for 28a; before, 28 and 29 ran side by side into 30.)
+
 Sequenced by epistemic dependency alone, as before. 25 before 28, because 28's end-to-end figure
-is scored on 25's fixture and against 25's attribution. 28 and 29 before 30, because the stop
-point C1 has to justify is the one they choose. 26 before the acceptance build, because QCD's
+is scored on 25's fixture and against 25's attribution. 28a after 28, because it extends 28's
+scan past the domain top 28 stopped at. 29 after 28a, because it applies 28a's method to $G$. 28a
+and 29 before 30, because the stop point C1 has to justify is the one they choose. 26 before the acceptance build, because QCD's
 flags are what §6 item 8 reads. Not before E: E's fixtures declare no break point.
 
 ### 4.1 Natural stopping points
@@ -868,6 +882,18 @@ The user's words, exactly:
   hand-over happens;
 - `[17-kc-with-no-boundary-condition-does-not-solve-every-segment-of-qcds-domain]` is **Inert**,
   because the junction stays at $z_{e5}$.
+
+**The sequence, decided 2026-12-20 by the user**, after prompt 28 landed. The orchestrator proposed
+finishing $T$'s measurement first, then $G$'s by the same method, then one remedy for both. The
+user's words:
+
+> I don't see a compelling need to implement (d) first. Let's go with your proposal of finishing `T`'s measurements first, then doing `G`'s measurements, then fixing a single remedy for both.
+
+So (d) stays the user's choice on prompt 28's evidence, but it is not implemented ahead of the
+optimisation. Prompt **28a** completes $T$'s measurement; prompt **29** applies its method to $G$;
+prompt **30** fixes one remedy for both (§3, "Re-planned 2026-12-20"). The same day the user
+declined an issue for a feature narrower than the collocation solver's node spacing: declaring
+such a feature as a break point is the cosmology's responsibility.
 
 ---
 
