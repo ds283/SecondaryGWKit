@@ -1,0 +1,21 @@
+together    1e+03 Ep  total         ours 0x1.04bc9b11399e2p-40    prompt 25 0x1.04bc9b11399e2p-40    bit-identical
+together    1e+03 Ep  total_abserr  ours 0x1.8dcc5112237a2p-79    prompt 25 0x1.8dcc5112237a2p-79    bit-identical
+together    1e+03 Ep  numeric_quad  ours 0x1.19e5dfae93c2fp-38    prompt 25 0x1.19e5dfae93c2fp-38    bit-identical
+together    1e+03 Ep  WKB_Levin     ours -0x1.b16d71d48ab6dp-39   prompt 25 -0x1.b16d71d48ab6dp-39   bit-identical
+   Levin regions ours 10 prompt 25 10; N+9/8 ours -4.574119e-14 prompt 25 -4.574119e-14; prompt 25 recorded at 4b4fdc51c
+together    1e+03 R   total         ours 0x1.03ec3a32c88bep-40    prompt 25 0x1.03ec3a32c88bep-40    bit-identical
+together    1e+03 R   total_abserr  ours 0x1.ac8aad76f460ap-66    prompt 25 0x1.ac8aad76f460ap-66    bit-identical
+together    1e+03 R   numeric_quad  ours 0x1.19b3d0ed022a3p-38    prompt 25 0x1.19b3d0ed022a3p-38    bit-identical
+together    1e+03 R   WKB_Levin     ours -0x1.b17184c0a00e7p-39   prompt 25 -0x1.b17184c0a00e7p-39   bit-identical
+   Levin regions ours 368 prompt 25 368; N+9/8 ours +3.512069e-03 prompt 25 +3.512069e-03; prompt 25 recorded at 4b4fdc51c
+together    1e+08 Ep  total         ours 0x1.7e27bb831ce49p-87    prompt 25 0x1.7e27bb831ce49p-87    bit-identical
+together    1e+08 Ep  total_abserr  ours 0x1.aebe969ee74d4p-128   prompt 25 0x1.aebe969ee74d4p-128   bit-identical
+together    1e+08 Ep  numeric_quad  ours 0x1.691906576cc3dp-87    prompt 25 0x1.691906576cc3dp-87    bit-identical
+together    1e+08 Ep  WKB_Levin     ours 0x1.50eb52bb020bcp-91    prompt 25 0x1.50eb52bb020bcp-91    bit-identical
+   Levin regions ours 53 prompt 25 53; N+9/8 ours -5.928591e-14 prompt 25 -5.928591e-14; prompt 25 recorded at 4b4fdc51c
+together    1e+08 R   total         ours 0x1.7e43f647ba8c5p-87    prompt 25 0x1.7e43f647ba8c5p-87    bit-identical
+together    1e+08 R   total_abserr  ours 0x1.e7159fd344af5p-115   prompt 25 0x1.e7159fd344af5p-115   bit-identical
+together    1e+08 R   numeric_quad  ours 0x1.6933b91ac9877p-87    prompt 25 0x1.6933b91ac9877p-87    bit-identical
+together    1e+08 R   WKB_Levin     ours 0x1.5103d2cf104dcp-91    prompt 25 0x1.5103d2cf104dcp-91    bit-identical
+   Levin regions ours 404 prompt 25 404; N+9/8 ours -3.246212e-04 prompt 25 -3.246212e-04; prompt 25 recorded at 4b4fdc51c
+== check check_control: HOLDS (70.0 s)

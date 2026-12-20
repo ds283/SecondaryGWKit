@@ -1,0 +1,23 @@
+# d28_topup_driver header {"script": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28/scripts/d28_topup_driver.py", "scripts_sha256": {"var/handover-28/scripts/d28_common.py": "6297b98cbffdab8989774fe66fe7cd134f9fc98358566474991b248dbf262010", "var/handover-28/scripts/d28_cells.py": "e446ec35063dbac7cae923a160fee7186c1563c18eef4df17e28944a68d4ccac", "var/handover-28/scripts/d28_fixture_driver.py": "d2160f72c9c81d39dd0020c1b2a2f171be47d16ce38079709127f98879e09824", "var/handover-28/scripts/d28_topup_driver.py": "c89f390ab00eb0659f73bcd0870d2df1926a0909b9b9c7d2a4a7cf31ffa4b322", "docs/handover/residue-25/scripts/r25_cells.py": "b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544", "docs/handover/b2/scripts/b2_cells.py": "0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931", "docs/handover/realistic_large_x.py": "c1cd3598c23a52051a0eb2695bf67977265383b5fa02977fb61d8251c2cd98a3"}, "host": "mps026088.phys.susx.ac.uk", "python": "3.13.16 (main, Oct  3 2026, 08:14:15) [Clang 21.0.0 (clang-2100.3.34.2)]", "pid": 62293, "started": "2026-12-20T07:53:22.613805+00:00", "parallel": 2, "budget_s": 3600.0, "units": ["b=0|N=3|Ep+G|together|10000", "b=0|N=3|Ep|together|100000", "b=0|N=3|R|together|100000", "b=0|N=3|Ep+f|together|100000", "b=0|N=3|Ep+Tnum|together|100000", "b=0|N=3|Ep+Tphase|together|100000", "b=0|N=3|Ep+G|together|100000", "b=0|N=3|Ep|together|1e+06", "b=0|N=3|R|together|1e+06", "b=0|N=3|Ep+f|together|1e+06"], "tree_head": "f88fc000d1d307504b71f063b8c0161c160defd5", "tree_status_short": ""}
+# start b=0|N=3|Ep+G|together|10000 pid 62314
+# start b=0|N=3|Ep|together|100000 pid 62315
+[07:53:51] b=0|N=3|Ep|together|100000: ok (wall 28.1 s)
+# start b=0|N=3|R|together|100000 pid 62499
+[07:53:57] b=0|N=3|Ep+G|together|10000: ok (wall 34.6 s)
+# start b=0|N=3|Ep+f|together|100000 pid 62558
+[07:54:14] b=0|N=3|R|together|100000: ok (wall 22.4 s)
+# start b=0|N=3|Ep+Tnum|together|100000 pid 62689
+[07:54:27] b=0|N=3|Ep+f|together|100000: ok (wall 28.7 s)
+# start b=0|N=3|Ep+Tphase|together|100000 pid 62831
+[07:54:45] b=0|N=3|Ep+Tnum|together|100000: ok (wall 30.8 s)
+# start b=0|N=3|Ep+G|together|100000 pid 62981
+[07:54:56] b=0|N=3|Ep+Tphase|together|100000: ok (wall 28.5 s)
+# start b=0|N=3|Ep|together|1e+06 pid 63082
+[07:55:14] b=0|N=3|Ep+G|together|100000: ok (wall 28.5 s)
+[07:55:14] b=0|N=3|Ep|together|1e+06: ok (wall 18.4 s)
+# start b=0|N=3|R|together|1e+06 pid 63198
+# start b=0|N=3|Ep+f|together|1e+06 pid 63199
+[07:55:33] b=0|N=3|Ep+f|together|1e+06: ok (wall 18.1 s)
+[07:55:37] b=0|N=3|R|together|1e+06: ok (wall 22.4 s)
+
+== run ends: 10 of 10 cells recorded; {'ok': 10}; problems []

@@ -1,0 +1,4 @@
+E  : total 0x1.5ec4fb7c81705p-38 / 0x1.5ec4fb7c81705p-38, total_abserr 0x1.c152fcd37b3f1p-81 / 0x1.c152fcd37b3f1p-81, 7 groups, regions 11 / 11, max depth 2 / 2: bit-identical
+Ep : total 0x1.5ec4fb7c816edp-38 / 0x1.5ec4fb7c816edp-38, total_abserr 0x1.8c1ca0e827d56p-81 / 0x1.8c1ca0e827d56p-81, 7 groups, regions 10 / 10, max depth 1 / 1: bit-identical
+R  : total 0x1.5ec919fa5ab59p-38 / 0x1.5ec919fa5ab59p-38, total_abserr 0x1.d45088d74b2bcp-70 / 0x1.d45088d74b2bcp-70, 7 groups, regions 486 / 486, max depth 11 / 11: bit-identical
+== check check_determinism_b0.2_N4: HOLDS (123.3 s)

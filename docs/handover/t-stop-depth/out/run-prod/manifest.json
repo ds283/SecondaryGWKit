@@ -1,0 +1,85 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28/scripts/d28_prod_driver.py",
+    "--run-dir",
+    "<run dir>"
+  ],
+  "campaign": "handover",
+  "checkpoint": "var/runs/handover-28-depth-prod-20261219T000813/checkpoint.jsonl",
+  "created": "2026-12-19T00:08:13+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28",
+  "expected_units": 100,
+  "git_dirty": false,
+  "git_head": "f88fc000d1d307504b71f063b8c0161c160defd5",
+  "heartbeat_means": "Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each cell's record, and every 60 s by a thread of the driver while its process lives. A cell's checkpoint record means it ended: ok, stop raised, not reached (killed over its 1 h budget) or raised.",
+  "host": {
+    "id": "8d2b247824882486",
+    "machine": "arm64",
+    "name": "mps026088.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "28",
+  "purpose": "handover prompt 28, Part A (section 1), on the laptop (Python 3.13.16) in the worktree SecondaryGWKit-handover-28 on the dispatch SHA f88fc000d: the hand-over's depth on production's own transfer function, after the phase repair. For LambdaCDM and QCD at production's 50 k (p2_backgrounds.K_INV_MPC), every candidate stop -- the maxima and minima of the numerical T between z_e2 and z_e4, today's stop among them -- read on four things: (a) the source spline f on q = r = k, (b) the numerical T's own error and the consumer's T and dT/dz, (c) the Liouville-Green representation from that stop (TkWKBIntegration and Tk_WKB_payload given section 0.1's exit-time object, z_exit_subh_e3 = max(z_e3, z_init) by the user's decision), K's admixture and the collocation spread, (d) the bridge's radians per interval. Three numerical levels (prod 1e-13/3e-11, tight 1e-15/3e-13, tightest 1e-16/3e-14). 100 cells, each a child process, at most 2 at once, 1 h wall-clock budget per cell (over budget = not reached); Ray-free, no datastore, no lock; estimate about 0.3 h of wall time at two cells at once (about 2,100 s of cell time), high case about 1 h: formed from off-list cells timed through this driver and the cell script at the dispatch SHA, two at once (LambdaCDM 2e6 in 8 s of driver wall; QCD 2e5, 3e7 and 2.5e8 in 20, 31 and 71 s), applied to the 50 k of each model piecewise in log k (LambdaCDM about 400-600 s, QCD about 1,600 s); the high case is three times that; see var/handover-28/state/terms.md section C",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-28-depth-prod-20261219T000813",
+  "scope": "100 cells = 2 models x 50 k of d28_prod.py (imports docs/handover/collocation-domain/scripts/p2_backgrounds.py, unedited); no store, no Ray, no lock; records in this run directory only; terms fixed in var/handover-28/state/terms.md before this manifest",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28/scripts/d28_prod_driver.py",
+  "script_sha256": "cfc40e4707ac61a6a00ab4bd1cc1d34fa7da57c7112cb23c14b2d20e80f7803a",
+  "unit": "cells"
+}

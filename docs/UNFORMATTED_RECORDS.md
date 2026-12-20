@@ -1,6 +1,6 @@
 # Records left unformatted by `black`
 
-**Last updated:** 2026-12-18 (`handover` 25's `docs/handover/residue-25/scripts/` added). Moved here
+**Last updated:** 2026-12-20 (`handover` 28's `docs/handover/t-stop-depth/scripts/` added). Moved here
 from `CLAUDE.md` on 2026-12-17, on the user's word, so that the list is not read into every session.
 
 `CLAUDE.md` says that formatting is `black`, with no configuration. The paths below are the
@@ -94,7 +94,8 @@ review's `orchestrator_check/`, and Part C's `rehearsal/scripts/`, under `docs/l
 `scripts/` and `review/` under `docs/handover/a3-v2/seam-rows/`, and `handover` 24's `scripts/` and `review/scripts/`
 under `docs/handover/certification/`, and `handover` 26's `scripts/` (with its `inline/` and `superseded/`),
 `review/` and `laptop_recheck/` under `docs/handover/qcd-levin/`, and `handover` 25's `scripts/` (with its
-`offladder/`, `diagnosis/` and `controls/`) under `docs/handover/residue-25/`.
+`offladder/`, `diagnosis/` and `controls/`) under `docs/handover/residue-25/`, and `handover` 28's
+`scripts/` under `docs/handover/t-stop-depth/`.
 Each is byte-identical to the run it records; the outputs of the first four, of 05's and 05a's
 `scripts/`, of A4's, of 06's, of 06a's, of B2's, of 06b's, of 06d's, of 06f's, of 06j's, of
 06k's, of 06l's, of 06m's, of 07's, of 07a's, of 07b's, of 07c's, of 07d's, of 08's and of 09's

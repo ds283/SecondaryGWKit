@@ -2,7 +2,11 @@
 
 **Campaign:** [`README.md`](README.md) · **Source audit:** [`docs/spec-code-audit-2026-09.md`](../../docs/spec-code-audit-2026-09.md)
 **Baseline commit:** `e9a43a2` (`main`, clean)
-**Last updated:** 2026-12-18 — `[07-lg-derivative-truncation-at-handover]` **closed** (§4) by
+**Last updated:** 2026-12-20 — `[05-numeric-region-is-now-the-accuracy-floor]` and
+`[06-source-spline-residual-vs-handover]` **narrowed** by `prompts/handover` prompt 28, which
+measured them against the $T$ hand-over's depth, and **assigned** to its prompt 30 on the user's
+decision (`handover` README §7 D9).
+Previously 2026-12-18 — `[07-lg-derivative-truncation-at-handover]` **closed** (§4) by
 `prompts/handover` prompt 25, which found the Liouville–Green terms below its level fixed in
 advance at every rung, on production's repaired producers. `[05-numeric-region-is-now-the-accuracy-floor]` and
 `[06-source-spline-residual-vs-handover]` narrowed by it with its figures for `Tnum` and `f`, and
@@ -223,6 +227,30 @@ Traceability from the audit's finding IDs to the prompt that discharges them.
   Its values are unchanged from B2's to the printed figures. What moved is that it now stands
   alone beside `f` ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §8.2).
   **Left to `handover` prompt 28**, which trades it against depth and grid density.
+  **Narrowed 2026-12-20 by `prompts/handover` prompt 28: the numeric $T$'s error falls with the
+  stop's depth** ([`docs/handover/T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md) Q3, Q5 and
+  §3; `t-stop-depth/out/tables_partA.md` A.2, `tables_partB.md` B.1–B.3).
+  - **Part A, on production's grid:** the consumer's spline of $T$, as a fraction of the envelope,
+    is $2.0$–$4.8\times10^{-5}$ (LambdaCDM) and $2.7\times10^{-6}$–$6.7\times10^{-5}$ (QCD) at
+    today's stop. At the minimum #1 it is $2.9$–$9.0\times10^{-7}$ and
+    $1.7\times10^{-8}$–$8.8\times10^{-7}$. The solver's own error does not depend on the stop.
+  - **Part B, on 25's fixture:** $|A_{\rm Tnum}|$ in $N$ goes from today's depth ($N = 3.5$) to
+    $N = 2.25$:
+
+    | shape | $b = 0$, $N = 3.5$ | $b = 0$, $N = 2.25$ | $b = 0.2$, $N = 3.5$ | $b = 0.2$, $N = 2.25$ |
+    |---|---|---|---|---|
+    | `together` | $1.9\times10^{-6}$–$1.4\times10^{-4}$ | $3.4$–$6.2\times10^{-8}$ | $6.9$–$9.7\times10^{-6}$ | $1.9\times10^{-9}$–$1.0\times10^{-8}$ |
+    | `T-first` | $9.8\times10^{-7}$–$8.2\times10^{-6}$ | $3.0\times10^{-9}$–$7.4\times10^{-8}$ | $3.4$–$6.4\times10^{-7}$ | $2.2$–$8.5\times10^{-9}$ |
+    | `q-smooth` | $1.3\times10^{-5}$–$1.4\times10^{-4}$ | $7.1\times10^{-7}$–$3.1\times10^{-6}$ | $1.0\times10^{-5}$–$7.8\times10^{-5}$ | $1.0$–$3.8\times10^{-6}$ |
+
+    `Tnum` bounds $D$ on `q-smooth` at every depth.
+  - **What stays open:** the numeric branch's interior floor, and where the hand-over is placed.
+  **Assigned (2026-12-20):** `prompts/handover` prompt 30, which owns the remedy of the user's
+  decision D9 (`handover` README §7): option (d) now, the stop at the minimum #1, which needs
+  `find_phase_extremum` to return a minimum. D9 also widens the remedy from choosing among
+  extrema to a measured optimisation of where the hand-over happens, balancing the solver's and
+  the representation's fidelity on both sides, for $T$ and $G$ alike. `handover`'s sequence from
+  prompt 29 is to be replanned, and that may move this entry to another prompt.
 
 - **[06-source-spline-residual-vs-handover]** *(opened by prompt 06, 2026-09-08)* — with the
   grid now truncated at the both-numeric hand-over, the spline of $f$ inside that region is
@@ -296,6 +324,30 @@ Traceability from the audit's finding IDs to the prompt that discharges them.
   gone, so `together`'s residue at 980 fell by B2's `TLG`, $1.1\times10^{-4}$, to two figures
   ([`docs/handover/SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §8.2–§8.3).
   **Left to `handover` prompt 28**, which trades it against depth and grid density.
+  **Narrowed 2026-12-20 by `prompts/handover` prompt 28: the source spline's error falls with the
+  stop's depth, faster than $x_T^4$** ([`docs/handover/T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md)
+  Q2, Q5 and §3; `t-stop-depth/out/tables_partA.md` A.2, `tables_partB.md` B.1–B.3 and B.6).
+  - **Part A, on production's grid:** the worst error of $f$'s spline per envelope is
+    $2.27$–$3.47\times10^{-4}$ (LambdaCDM) and $1.56\times10^{-5}$–$4.38\times10^{-4}$ (QCD) at today's
+    stop, the maximum #4. At the minimum #1 it is $1.25$–$2.57\times10^{-6}$ and
+    $1.37\times10^{-6}$–$7.20\times10^{-5}$. On LambdaCDM it scales as $x_T^{5.1}$ between the maxima.
+  - **Part B, on 25's fixture:** $|A_f|$ in $N$ goes from today's depth ($N = 3.5$) to $N = 2.25$:
+    - `together`: from $7.7\times10^{-5}$–$3.4\times10^{-3}$ to $4.5\times10^{-8}$–$6.8\times10^{-6}$ at
+      $b = 0$, and from $5.5\times10^{-6}$–$3.2\times10^{-5}$ to $2.9$–$3.4\times10^{-7}$ at $b = 0.2$;
+    - `T-first`: from $1.0\times10^{-5}$–$7.4\times10^{-5}$ to $7.3\times10^{-8}$–$9.3\times10^{-7}$ at
+      $b = 0$;
+    - `q-smooth`: flat in depth, at most $2.4\times10^{-8}$
+      (`[28-q-smooths-f-term-does-not-move-with-the-t-depth]`).
+
+    `f` bounds $D$ on `together` and `T-first` at most depths. At $N = 2.25$, `together` 980's $|D|$ is
+    $6.8\times10^{-6}$, against $3.5\times10^{-3}$ at 3.5.
+  - **What stays open:** where the hand-over is placed, and the source grid's density.
+  **Assigned (2026-12-20):** `prompts/handover` prompt 30, which owns the remedy of the user's
+  decision D9 (`handover` README §7): option (d) now, the stop at the minimum #1, which needs
+  `find_phase_extremum` to return a minimum. D9 also widens the remedy from choosing among
+  extrema to a measured optimisation of where the hand-over happens, balancing the solver's and
+  the representation's fidelity on both sides, for $T$ and $G$ alike. `handover`'s sequence from
+  prompt 29 is to be replanned, and that may move this entry to another prompt.
 
 - **[12-phase-spline-error-grows-with-x]** *(measured in `docs/lg-phase-and-handover-followup-2026-09.md`
   §2, 2026-09-08; measured on real rows by prompt 12, 2026-09-09; **split out into its own issue

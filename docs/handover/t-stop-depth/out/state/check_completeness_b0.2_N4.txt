@@ -1,0 +1,23 @@
+(ii)'s comparator: exact_with_the_geometry_of(R) with R's _friction_F on each ExactTkFunctions (prompt 25's, ruling 1 there)
+(i) E'+all five vs R:
+   total         hybrid, D = {}   4.984962524787415e-12     0x1.5ec919fa5ab59p-38    | R unwrapped 4.984962524787415e-12     0x1.5ec919fa5ab59p-38    bit-identical
+   total_abserr  hybrid, D = {}   1.5495229911694613e-21    0x1.d45088d74b2bcp-70    | R unwrapped 1.5495229911694613e-21    0x1.d45088d74b2bcp-70    bit-identical
+   numeric_quad  hybrid, D = {}   7.035412082188595e-12     0x1.ef12b78886a0cp-38    | R unwrapped 7.035412082188595e-12     0x1.ef12b78886a0cp-38    bit-identical
+   WKB_Levin     hybrid, D = {}   -2.0504495574011797e-12   -0x1.20933b1c57d66p-39   | R unwrapped -2.0504495574011797e-12   -0x1.20933b1c57d66p-39   bit-identical
+(ii) R-all five vs E':
+   total         hybrid, D = all  4.9847338683714295e-12    0x1.5ec4fb7c816edp-38    | exact_with_the_geometry_of(R) 4.9847338683714295e-12    0x1.5ec4fb7c816edp-38    bit-identical
+   total_abserr  hybrid, D = all  6.39953176524549e-25      0x1.8c1ca0e827d56p-81    | exact_with_the_geometry_of(R) 6.39953176524549e-25      0x1.8c1ca0e827d56p-81    bit-identical
+   numeric_quad  hybrid, D = all  7.03545670992425e-12      0x1.ef138557a81aap-38    | exact_with_the_geometry_of(R) 7.03545670992425e-12      0x1.ef138557a81aap-38    bit-identical
+   WKB_Levin     hybrid, D = all  -2.0507228415528203e-12   -0x1.209d13b64d57ap-39   | exact_with_the_geometry_of(R) -2.0507228415528203e-12   -0x1.209d13b64d57ap-39   bit-identical
+disjointness (b2_cells.ACCESSORS), accessor -> term:
+   QuadSource.functions.source    f
+   T.T                            Tnum
+   T.dT_dz                        Tnum
+   T.phase                        Tphase
+   T.omega                        Tphase
+   T.M                            Tamp
+   T.dlnM_dz                      Tamp
+   Gk.phase                       G
+   Gk.sin_amplitude               G
+   9 accessors, 0 in two terms []
+== check check_completeness_b0.2_N4: HOLDS (102.8 s)

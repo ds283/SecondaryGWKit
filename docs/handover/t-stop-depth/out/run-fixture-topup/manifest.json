@@ -1,0 +1,87 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28/scripts/d28_topup_driver.py",
+    "--run-dir",
+    "<run dir>",
+    "--cells",
+    "0:3:together:10000:Ep+G,0:3:together:100000:Ep,0:3:together:100000:R,0:3:together:100000:Ep+f,0:3:together:100000:Ep+Tnum,0:3:together:100000:Ep+Tphase,0:3:together:100000:Ep+G,0:3:together:1e+06:Ep,0:3:together:1e+06:R,0:3:together:1e+06:Ep+f"
+  ],
+  "campaign": "handover",
+  "checkpoint": "var/runs/handover-28-depth-fixture-topup-20261220T075320/checkpoint.jsonl",
+  "created": "2026-12-20T07:53:20+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28",
+  "expected_units": 10,
+  "git_dirty": false,
+  "git_head": "f88fc000d1d307504b71f063b8c0161c160defd5",
+  "heartbeat_means": "Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each cell's record, and every 60 s by a thread of the driver while its process lives. A cell's checkpoint record means it ended: ok, not reachable (recorded from the construction check, not run), not reached (killed over its 1 h budget) or raised.",
+  "host": {
+    "id": "8d2b247824882486",
+    "machine": "arm64",
+    "name": "mps026088.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "28",
+  "purpose": "handover prompt 28, Part B, top-up of handover-28-depth-fixture-20261219T083139, on the laptop (Python 3.13.16) in the worktree SecondaryGWKit-handover-28 on the dispatch SHA f88fc000d: the ten cells that run recorded not reached (b = 0, N = 3, together: E'+G at 1e4; E', R, E'+f, E'+Tnum, E'+Tphase and E'+G at 1e5; E', R and E'+f at 1e6), re-run with the same d28_cells.py. They were frozen while the laptop slept from 2026-12-19 09:57:43 to about 15:30 as their 1 h wall-clock budget ran; the user chose this re-run. Each cell a child process, at most 2 at once, 1 h budget per cell (over budget = not reached); Ray-free, no datastore, no lock; estimate about 2-3 min of wall time at two cells at once (about 255 s of cell time), high case about 7 min: the same ten cells at b = 0, together, took 254 s of driver wall at N = 2.75 and 256 s at N = 3.25 in the original run (each 18-35 s a cell); the high case is three times that",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-28-depth-fixture-topup-20261220T075320",
+  "scope": "10 cells, each one of handover-28-depth-fixture-20261219T083139's planned cells, of d28_cells.py (imports docs/handover/residue-25/scripts/r25_cells.py b280e560, docs/handover/b2/scripts/b2_cells.py and docs/handover/realistic_large_x.py, unedited); REF_ATOL 1e-45, REF_RTOL 1e-12; no store, no Ray, no lock; records in this run directory only; terms fixed in var/handover-28/state/terms.md before this manifest",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28/scripts/d28_topup_driver.py",
+  "script_sha256": "c89f390ab00eb0659f73bcd0870d2df1926a0909b9b9c7d2a4a7cf31ffa4b322",
+  "unit": "cells"
+}

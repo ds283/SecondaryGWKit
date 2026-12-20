@@ -835,6 +835,40 @@ the repair has since removed the Liouville–Green term that made shallower wors
 measures it for $T$ and prompt 29 for $G$. "The hand-over stays at today's stop" above is the
 decision of 2026-12-15, not a bound on theirs.
 
+**D9 — the $T$ hand-over depth. DECIDED 2026-12-20 by the user: option (d) now, and a later prompt
+optimises where the hand-over happens, for $T$ and $G$ alike.** The evidence is prompt 28's
+[`docs/handover/T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md): §3 lists the options (a)–(d)
+with their figures, and Q8 says which gives the least $|D|$. The record recommended none.
+
+The user's words, exactly:
+
+> Q8: I think we should go with (d) now, but a future prompt should optimize where the handover happens, balancing the achievable numerical fidelity (both in terms of the solution obtained from the solver, and how it is represented before arriving at the consumer) on both sides of the handover. Exactly the same logic should apply to the Green's function `Gk`. The way the handover happens and the logic supporting the handover point should be the same, even if the `Gk` case is more complicated because we have to assumble values of `G(z_source, z_response)` from runs with many different values of `z_source`. We should consider the case that the handover happens a fixed number of e-folds inside the horizon, not just the established case where the handover happens at an extremum of the phase.
+
+> Sharing with `Gk`: yes, I don't see any reason to treat `Gk` differently, even if the way it is constructed means that we end up with a slightly different decision about exactly where the handover happens. We should use the same approach to decide where that handover point really is.
+
+**Context** (the orchestrator's and this record's, not the user's words):
+- **(d) is the minimum #1 of $T$'s phase:**
+  - $x_T \approx 5.8$ (LambdaCDM 5.76; QCD 5.76–5.98), 2.30 e-folds inside the horizon;
+  - 0.30 e-folds below $z_{e2}$, the top of the exact phase's domain;
+  - on the fixture, at $N = 2.25$, the median $|D|$ is $7.77\times10^{-7}$ ($b = 0$) and
+    $3.13\times10^{-7}$ ($b = 0.2$), against $7.97\times10^{-5}$ and $1.40\times10^{-5}$ at
+    today's 3.5. It is least there at 25 of 32 $(b, \text{shape}, \text{rung})$ (record §3).
+- **(d) needs `find_phase_extremum` to return a minimum.** That is C1's surface, in prompt 30.
+- **$z_{e2}$ is not a point of principle.** `TOP_EFOLDS = 2` was chosen by prompt 17 as one
+  e-fold of margin above $z_{e3}$, the user said. The optimisation the user asks for is to
+  consider a raised domain top, and a hand-over a fixed number of e-folds inside the horizon as well
+  as at an extremum.
+- **The rest of the sequence, 29 onward, is to be replanned** by the orchestrator with the user, in
+  a commit of its own. The records commit of prompt 28 does not change the plan rows.
+
+**What moved with it**, per prompt 28 §6, since today's window is not kept:
+- `[05-numeric-region-is-now-the-accuracy-floor]` and `[06-source-spline-residual-vs-handover]`
+  are **narrowed** with §3's figures and **assigned to prompt 30**, on `source-remediation`'s board.
+  The replanning may move them, and D9 widens their remedy to a measured optimisation of where the
+  hand-over happens;
+- `[17-kc-with-no-boundary-condition-does-not-solve-every-segment-of-qcds-domain]` is **Inert**,
+  because the junction stays at $z_{e5}$.
+
 ---
 
 ## 8. Reading order for a new agent

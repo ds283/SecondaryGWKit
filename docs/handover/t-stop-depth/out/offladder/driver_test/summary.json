@@ -1,0 +1,13 @@
+{
+ "recorded": 2,
+ "planned": 2,
+ "counts": {
+  "ok": 2
+ },
+ "problems": [],
+ "order": [
+  "b=0|N=3.5|E|together|300",
+  "b=0.2|N=2.25|R|together|300"
+ ],
+ "ended": "2026-12-19T08:31:21.712527+00:00"
+}

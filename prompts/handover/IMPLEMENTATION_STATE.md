@@ -1,6 +1,6 @@
 # Hand-over campaign — implementation state
 
-**Last updated:** 2026-12-18 (prompt 34 planned by the user: `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` opened and assigned to it) · Previously 2026-12-18 (prompt 28 written; no issue moves) · Previously 2026-12-18 (prompt 27 Part B, C2: `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` closed, three `[27-…]` issues opened) · Previously 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
+**Last updated:** 2026-12-20 (prompt 28 recorded with the user's decision, README §7 **D9**: option (d) now, the hand-over's place to be optimised later for $T$ and $G$; six `[28-…]` issues opened, two of them on the user's word; `[05-…]` and `[06-…]` narrowed and assigned to prompt 30 on `source-remediation`'s board; `[17-kc-…]` Inert) · Previously 2026-12-18 (prompt 34 planned by the user: `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` opened and assigned to it) · Previously 2026-12-18 (prompt 28 written; no issue moves) · Previously 2026-12-18 (prompt 27 Part B, C2: `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` closed, three `[27-…]` issues opened) · Previously 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
 which is outside them.** Prompt
 00 landed the reconnaissance as
 [`docs/handover/DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md); **prompt
@@ -515,7 +515,7 @@ other unused infrastructure from the old phase build, be cleaned up in a prompt 
 | 25 | [The seam's residue at the repaired code](25-the-seam-residue-at-the-repaired-code.md) | **25** — B2a rewritten (README §3, re-planned 2026-12-17); laptop, worktree, Ray-free | Opus 5.5 | ✍️ 2026-12-17 | ✅ 2026-12-18: on `handover-25-residue` in its laptop worktree (from `fa91dc6a8`). Part A reviewed 6/6. Part B: the residue run `handover-25-residue-20261218T094448` (208/208 `ok`) and the references run `handover-25-refs-20261218T102718` (32/32), both registered and `done`; two checks stood on the user's rulings of 2026-12-18 (log deviations 13 and 14) | Part A: `466d56816` *"Give the realistic fixture production's WKB producers"*; Part B: `c53204b67` *"Record the seam's residue at the repaired code"*. Landed 2026-12-18 on `handover-remedial` by fast-forward, after a rebase onto prompt 26's and 27 Part A's records (orchestrator review 9/9) | [`logs/25-…`](logs/25-the-seam-residue-at-the-repaired-code.md) |
 | 26 | [Levin at QCD's declared points](26-levin-at-qcds-declared-points.md) | **26** — `[24-qcds-…]`, `[19-levins-work-…]`; Mac Studio, read-only on prompt 24's QCD pairs, Ray-free | Opus | ✍️ 2026-12-17 | ✅ 2026-12-18 on the Mac Studio at `fa91dc6a8`, one session executing and then reviewing (a self-review, 8/8); stopped at §7's scatter condition (FCC-only references do not settle the declared error in 18 of 32 calls), ruled by the user a limit of the reference tool, no QAWO for the 18; on the laptop the copy (371 files) was checked by SHA-256 and review check 4's three rows re-checked over ssh with a reader of its own: the seed draws the same rows, and a re-run of the three from a copy of the scripts equals the store bit for bit in every total, flag and group value and abserr ([`qcd-levin/laptop_recheck/`](../../docs/handover/qcd-levin/laptop_recheck/README.md)) | *"Record handover prompt 26, Levin at QCD's declared points"* | [`logs/26-…`](logs/26-levin-at-qcds-declared-points.md) |
 | 27 | [The $G$ policy's contract and vocabulary](27-the-g-policys-contract-and-vocabulary.md) | **27** — C2 (delete `maximize-numeric`); B3 re-scoped to 30 on 2026-12-18 (§8 of the prompt); laptop, worktree; Part A a reading | Opus | ✍️ 2026-12-17; re-scoped 2026-12-18 | ✅ **Part A landed 2026-12-18** (`5301e4a05`); **re-scoped the same day by the user: Part B is C2 alone**. **Part B reviewed on the laptop 2026-12-18, 7/7** (the orchestrator compared `crossover_z` by `float.hex` on 103 `GkSource`s at the dispatch SHA and the final tree, re-ran two mutations and all eight roots): one legal `numeric_policy` in both classes, the warnings name the rejected value, the factories store the accepted one, `crossover_z` pinned, no pair. Record: [`READING.md`](../../docs/handover/g-policy/READING.md) | *"Record handover prompt 27 Part A, the G policy reading"* (Part A); *"Re-scope handover prompt 27's Part B to C2 alone"*; *"Allow one numeric_policy value in both policy classes"* (Part B) | [log](logs/27-the-g-policys-contract-and-vocabulary.md) (Parts A and B) |
-| 28 | [The $T$ hand-over depth after the repair](28-the-t-hand-over-depth-after-the-repair.md) | **28** — E1 + E2's measurement; after 25. Part A: the stop on production's LambdaCDM and QCD at the 50 $k$ ($f$, $T_{\rm num}$, the exact representation, at each maximum between $z_{e2}$ and $z_{e4}$); Part B: $D$ and its five terms on 25's fixture with $T$'s depth scanned over eight depths, $b = 0$ and $0.2$, A2's ladder; ends in the user's decision on the stop window (D9); laptop, worktree, Ray-free ([`orchestrator/prompt-28.md`](orchestrator/prompt-28.md)) | Opus | ✍️ 2026-12-18 | ⬜ | — | — |
+| 28 | [The $T$ hand-over depth after the repair](28-the-t-hand-over-depth-after-the-repair.md) | **28** — E1 + E2's measurement; after 25. Part A: the stop on production's LambdaCDM and QCD at the 50 $k$ ($f$, $T_{\rm num}$, the exact representation, at each maximum between $z_{e2}$ and $z_{e4}$); Part B: $D$ and its five terms on 25's fixture with $T$'s depth scanned over eight depths, $b = 0$ and $0.2$, A2's ladder; ends in the user's decision on the stop window (D9); laptop, worktree, Ray-free ([`orchestrator/prompt-28.md`](orchestrator/prompt-28.md)) | Opus 5.5 | ✍️ 2026-12-18 | ✅ **Measured 2026-12-20; decided 2026-12-20 by the user, README §7 D9: option (d), the minimum #1, now, and a later prompt optimises where the hand-over happens, for $T$ and $G$ alike.** On `handover-28-depth` in its laptop worktree (from `f88fc000d`). Part A `handover-28-depth-prod-20261219T000813` (100/100 `ok`, `done`); Part B `handover-28-depth-fixture-20261219T083139` **`failed`** (ten cells over budget while the laptop slept, 09:57:43–16:42:38 on 2026-12-19), its ten supplied by `handover-28-depth-fixture-topup-20261220T075320` (`done`, on the user's word); references `handover-28-refs-20261220T081846` (64/64, `done`). §0.1's exit-time object with $\max(z_{e3}, z_{\rm init})$ (the user's ruling of 2026-12-18) and Part B's in-process `Exit` swap (approved) are the only stand-ins. Record: [`T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md). Not yet landed on `handover-remedial` | *"Record handover prompt 28, the T hand-over depth"* | [`logs/28-…`](logs/28-the-t-hand-over-depth-after-the-repair.md) |
 | 29 | The $G$ geometry after the repair | **29** — D1 + B4's measurement; D7. Inputs from 27 Part A ([`READING.md`](../../docs/handover/g-policy/READING.md)): Q2's policy-free crossover rule, the top-of-grid `fail` rows, the dump | — | ⬜ no | ⬜ | — | — |
 | 30 | The hand-over geometry, implemented | **30** — 28's and 29's remedies, C1; B3 and the $G$ policy layer's removal (from 27, 2026-12-18) | — | ⬜ no | ⬜ | — | — |
 | 31 | B4's invariant | **31** — if 30 does not take it | — | ⬜ no | ⬜ | — | — |
@@ -528,8 +528,8 @@ other unused infrastructure from the old phase build, be cleaned up in a prompt 
 | C2 | The policy vocabulary | **C2** → prompt 27 | — | ✍️ in 27 | ✅ done in 27 Part B, 2026-12-18, reviewed 7/7 | — | [log](logs/27-the-g-policys-contract-and-vocabulary.md) |
 | D1 | The $G_k$ consumer spline | **D1** → prompt 29 (measurement), 30 | — | ⬜ no | ⬜ | — | — |
 | D2 | The phase as carried producer→consumer | **D2** → prompt 25 (README §7 D4 moot) | — | ⬜ no | ⬜ | — | — |
-| E1 | Re-take the trade-off on the current grid | **E1** → prompt 28 | — | ✍️ in 28 | ⬜ | — | — |
-| E2 | Choose the depth | **E2** → prompt 28 (measurement), 30 | — | ✍️ in 28 (measurement) | ⬜ | — | — |
+| E1 | Re-take the trade-off on the current grid | **E1** → prompt 28 | Opus 5.5 | ✍️ in 28 | ✅ measured 2026-12-20 ([`T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md)) | — | [`logs/28-…`](logs/28-the-t-hand-over-depth-after-the-repair.md) |
+| E2 | Choose the depth | **E2** → prompt 28 (measurement), 30 | Opus 5.5 | ✍️ in 28 (measurement) | ✅ measured and decided 2026-12-20 (D9: (d) now; the optimisation later); the remedy is prompt 30's, pending the replanning | — | [`logs/28-…`](logs/28-the-t-hand-over-depth-after-the-repair.md) |
 | 05 | [The Ray address default](05-ray-address-defaults-to-local.md) | **05** — not seam work; closes `[00-main-and-the-readers-default-to-ray-address-auto]` | Opus 5.5 | ✍️ yes | ✅ 2026-10-16 | *"Start a fresh Ray instance by default in main.py and the readers"* | [`logs/05-…`](logs/05-ray-address-defaults-to-local.md) |
 | 06 | [The A3 v2 host and R4](06-a3-v2-host-and-rehearsal.md) | **06** — not seam work; the Mac Studio's checkout and venv, and rehearsal R4 there | Opus 5.5, on the Mac Studio | ✍️ 2026-10-22 | ✅ 2026-10-22, reviewed | `319b14f` | [`logs/06-…`](logs/06-a3-v2-host-and-rehearsal.md) |
 | 07 | [Launch A3 v2](07-launch-a3-v2.md) | **07** — not seam work; the A3 v2 launch on the Mac Studio | Opus 5.5, on the Mac Studio | ✍️ 2026-10-22 | ✅ 2026-10-22, launched and reviewed; the build runs | `a6902b1` | [`logs/07-…`](logs/07-launch-a3-v2.md) |
@@ -580,8 +580,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 | C2 | **REMEDY** | One spelling of `numeric_policy` across both metadata objects, and the maximise-numeric branch either reachable or deleted; fix the two warning messages that lose the offending value. Changes a datastore key, which is free. | 27 | ✅ **Done 2026-12-18 by prompt 27 Part B, reviewed 7/7.** `_allowed_numeric_policies` is `["maximize-WKB"]` in both `MetadataConcepts` classes, and each warning names the value it rejected; `_classify_crossover`'s other branches are deleted; both factories store what the constructor accepted (`accepted_numeric_policy`); the fixture's two rows take the legal value. The branch was deleted, not made reachable (the user, prompt 27 §8.1). No production key and no stored value changed, so no key changed after all. Closed `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]`; the third issue, `[03-gk-classification-…]`, went to 30 with B3. *Before it ran:* ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 27** (README §3). Owns the three issues README §2 (o) and (p) record, which **prompt 03 opens formally**. |
 | D1 | **REMEDY** | The $G_k$ consumer spline at the hand-over: `GkSourcePolicyData.py:638-752` splines the numeric $G$ over source-grid nodes carrying up to 1.24 rad of oscillation per interval, at ×631–×37,700 the solver's error. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 29 and 30** (README §3). Needs A3 first (README §4 item 1). |
 | D2 | **SCOPE QUESTION** | The phase as carried producer→consumer, $\delta\theta\simeq h^4x/384$ growing linearly in $x$, plus the anchoring floor and the storage granularity beneath it. The largest scope question in the campaign — README §7 **D4**. | — | ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 25** (README §3). |
-| E1 | **MEASUREMENT** | Re-take `[06-source-spline-residual-vs-handover]`'s stale trade-off table on the curvature-criterion grid, at $b = 0$ **and** $b \ne 0$ — which A1 has now made scoreable. | 28 | ✍️ **Written 2026-12-18 as prompt 28**, not dispatched: Part A takes $f$ and $T_{\rm num}$ per stop on production's version-2 grids, Part B on 25's fixture at $b = 0$ and $0.2$. *Before that:* ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 28** (README §3). |
-| E2 | **DECISION** | Scan $x_T$ against both oracles at large response $x$, at $b = 0$ and $b = 0.2$, with the gap gone and the residue attributed. Move `TkNumericIntegration.py:148-149`'s window, or record on measurement that it stays. | 28, 30 | ✍️ **The measurement written 2026-12-18 as prompt 28**, not dispatched: $D$ against depth on 25's fixture (E certified by KT at $b = 0$ and the Domènech object at $b = 0.2$), ending in the user's decision on the window, recorded as README §7 D9; the remedy is prompt 30's. *Before that:* ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 28 and 30** (README §3). Last, by README §4 item 3. |
+| E1 | **MEASUREMENT** | Re-take `[06-source-spline-residual-vs-handover]`'s stale trade-off table on the curvature-criterion grid, at $b = 0$ **and** $b \ne 0$ — which A1 has now made scoreable. | 28 | ✅ **Measured 2026-12-20 by prompt 28** ([`T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md)). On production's grids, per stop ($x_T$ 5.76 to 31.5): $f$'s spline error per envelope is $1.3$–$2.6\times10^{-6}$ at the minimum #1, $1.6$–$2.7\times10^{-5}$ at the maximum #2, $2.3$–$3.5\times10^{-4}$ at today's #4 and to $1.4\times10^{-2}$ at #9 on LambdaCDM, $x_T^{5.1}$ between #2 and #8; the numerical $T$'s consumer spline $2.9\times10^{-7}$ (#1) to $4.8\times10^{-5}$ (today's). On 25's fixture at $b = 0$ and $0.2$, $|D|$ is least at the shallowest depth measured ($N = 2.25$, $x_T \approx 5.4$) at 20 of 32 (b, shape, rung): median $7.8\times10^{-7}$ against $8.0\times10^{-5}$ at $N = 3.5$ ($b = 0$), $3.1\times10^{-7}$ against $1.4\times10^{-5}$ ($b = 0.2$); `f` or `Tnum` bounds it at every depth. *Before that:* ✍️ **Written 2026-12-18 as prompt 28**, not dispatched: Part A takes $f$ and $T_{\rm num}$ per stop on production's version-2 grids, Part B on 25's fixture at $b = 0$ and $0.2$. *Before that:* ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 28** (README §3). |
+| E2 | **DECISION** | Scan $x_T$ against both oracles at large response $x$, at $b = 0$ and $b = 0.2$, with the gap gone and the residue attributed. Move `TkNumericIntegration.py:148-149`'s window, or record on measurement that it stays. | 28, 30 | ✅ **Decided 2026-12-20 by the user, README §7 D9: option (d), the minimum #1 ($x_T \approx 5.8$, 2.30 e-folds inside), now; a later prompt optimises where the hand-over happens, balancing the solver's and the representation's fidelity on both sides, for $T$ and $G$ alike, including a hand-over a fixed number of e-folds inside the horizon. (d) needs `find_phase_extremum` to return a minimum (C1, prompt 30); the sequence from 29 is to be replanned.** *Before that:* ⏸️ **Measured 2026-12-20 by prompt 28.** [`T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md) §3 lists (a) today's window (#4), (b) a window from $z_{e2.25}$ (the maximum #2), (c) the shallowest holding the bar on both models (no stop distinct from (a)) and (d) the minimum #1 (needs `find_phase_extremum`, C1's surface), each with its $D$, terms, representation figures, §0.1 lines and QCD's newly-in-band points; none recommended. *Before that:* ✍️ **The measurement written 2026-12-18 as prompt 28**, not dispatched: $D$ against depth on 25's fixture (E certified by KT at $b = 0$ and the Domènech object at $b = 0.2$), ending in the user's decision on the window, recorded as README §7 D9; the remedy is prompt 30's. *Before that:* ⬜ **Grouping only.** **Planned 2026-12-17 as prompt 28 and 30** (README §3). Last, by README §4 item 3. |
 | 05 | **REMEDY** | Make `main.py` and the six `extract_*.py` start their own Ray instance unless told otherwise: `--ray-address` defaults to `local`, not `auto`, which attaches to any Ray instance on the machine. The flag stays optional, because the A3 v2 launcher passes none. Assigned here by the user on 2026-10-12, to land before the A3 v2 launch or with it. | 05 | ✅ **Done, 2026-10-16.** `DEFAULT_RAY_ADDRESS` and the six readers' defaults read `local`, with their help text and the comment above each `ray.init` saying so; `ComputeTargets/tests/test_ray_address_default.py` (7 tests) reads the seven scripts with `ast` and pins Ray's own resolution of `local`. `quadsource_atol_sweep.py` unchanged (SHA-256 `2a985303…`). `ComputeTargets` 693 → **700**; the other six roots unchanged. |
 | 06 | **SET-UP** | Bring the Mac Studio's checkout to this branch and give it a Python 3.12 venv equal to the laptop's; run R3's four launches there (R4) at the current launcher and `datastorekit` 0.5.0, which no rehearsal build has run. Runs on the Mac Studio; the records are committed on the laptop. | 06 | ✅ **Done, 2026-10-22. R4 holds on the Mac Studio:** both stores `39809dca…`, equal to each other, their sidecars and R3's recorded `reference` and `resumed-c` (`compare_with_recorded.py` verdict `equal`). The venv is Python 3.12.15 with a `pip freeze` identical to the laptop's (101 lines); the three packages at their pins, none editable; the seven roots pass (`ObjectFactories` 280, the tree's count, where the prompt quoted the pre-`v0.5.0` 279; `RunDrivers` 115 with one skip, a test that reads a laptop-only gitignored manifest). Four manifests: `git_dirty` `false`, `HEAD` `3152af9`, host `d120d1cf03551e6f`, launcher `b2fa4ef1…`. The Mac Studio is 2–13 % faster per stage than the laptop at `--cpus 6`. One stop-and-ask before any launch (the venv not ignored), resolved by `.git/info/exclude`; ten deviations logged, four of them shell slips under zsh. Record: [`A3-V2-VERIFICATION.md`](../../docs/handover/A3-V2-VERIFICATION.md) §1. **R4's two stores were retired on 2026-10-25** (user's decision) with `store retire` at `b90752d`, each after a dry run in which a fresh fingerprint matched `39809dca…` and only R4's own runs named it: ten files went, the two sidecars stay as `retired` tombstones and R4's four run directories as the record; the 06 archive `var/handover-06.tar.gz` was deleted. |
 | 07 | **LAUNCH** | Launch A3 v2 on the Mac Studio by the launcher's production scope at (1e-32, 1e-7), `--cpus 6`, into `var/datastores/handover-A3-v2-lambdacdm.sqlite`; one check; end. | 07 | ✅ **Launched 2026-10-22 21:11:54 BST** as `handover-07-a3-v2-20261022T211155` (driver pid 84436, the lock's owner), at `b90752d`, clean, on host `d120d1cf03551e6f`. Scope `full build: main.py's own 9280-item QuadSourceIntegral work list at atol=1e-32 rtol=1e-07, 6 cpus, LambdaCDM, 8 log-spaced k over 100000-3e+08 /Mpc`; four `replaced 1 occurrence`, `--zend 0.1`, no `--no-prune-unvalidated`, local Ray. Estimate **39–44 h** (R4's QSI stage ×0.97 of R3's). The session's permission classifier refused the first launch attempt; the user approved it. **The build is running; the Mac Studio's checkout stays at `b90752d` until 08.** Record: [`A3-V2-VERIFICATION.md`](../../docs/handover/A3-V2-VERIFICATION.md) §2. |
@@ -697,6 +697,12 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   alone: why long top segments near the hand-over fail (on QCD, 2 of 50 $k$ for $T$ still fail
   from $e^5$; the mechanism for spans of 75–1480 rad is not established). Production never asks
   $K_c$ for such a segment. **Next step:** none scheduled.
+
+  **Inert 2026-12-20, prompt 28, on the user's decision** (README §7 **D9**). D9 moves the
+  hand-over shallower, to the minimum #1, and leaves $K_c$'s junction at $z_{e5}$, so production
+  never asks $K_c$ for a top segment near the hand-over. It is a trap only for a later prompt that
+  moves the junction, or starts $K_c$ above it; the optimisation D9 asks for must read it if it
+  does. The index row moves to its Inert section.
 
 - **[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]** *(opened
   2026-12-15 by prompt 19, its `issues.md`)* — Under option (d) with R1, $\alpha$ and the amplitude
@@ -1077,6 +1083,82 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   extended-precision exact phase. Then measure $A_G$ or (a) beyond $10^8$ on a fixture that
   reaches it. That belongs with the $G$ geometry, prompt 29, or with a prompt of its own.
   [`SEAM-RESIDUE.md`](../../docs/handover/SEAM-RESIDUE.md) §8.0 (6), §8.5. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+- **[28-a-declared-point-in-the-first-interval-below-a-stop-fails-the-bar-in-dt-dz]** *(opened
+  2026-12-20 by prompt 28, its `issues.md` I1)* — On QCD at $k = 3.696\times10^5$, the maximum #2
+  ($x_T = 9.10$) puts the declared point $z = 1.1872\times10^{10}$ in the first grid interval below
+  the stop, with no interval above it inside the WKB band. Read through `TkSourceFunctions`, the
+  representation's $dT/dz$ there is $2.51\times10^{-6}$ of $M\omega$, 10 times prompt 18's bar.
+  Its $T$ is $3.4\times10^{-9}$, inside the bar. Every other newly-in-band point, at every stop, is
+  $\le 4.1\times10^{-8}$ ($dT/dz$) and $\le 5.9\times10^{-9}$ ($T$) on its interval.
+  **Impact:** only if the decision moves the stop to #2 or shallower; it is one $(k, \text{stop})$
+  of 450. **Next step:** read the consumer's switch-node and overlap nodes against the point's
+  standoff there, and say whether the stop–point distance needs a rule of its own. Prompt 30 if the
+  window moves. [`T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md) Q4 and §3 (b);
+  [`t-stop-depth/issues.md`](../../docs/handover/t-stop-depth/issues.md) I1. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+- **[28-the-b02-target-is-farther-from-e-than-its-own-o1x-at-x-980]** *(opened 2026-12-20 by
+  prompt 28, its `issues.md` I2)* — At $b = 0.2$, $N = 3.5$, E is within the Domènech target's
+  $O(1/x)$ at 12 of 16 rungs. It is outside both the $b = 0$ figure and $1/(c_s\min(u,v)x)$ at:
+  - `together` 980, by $1.4\times$;
+  - `T-first` 980, by $33\times$ ($|N_E + K| = 4.0\times10^{-2}$);
+  - `q-smooth` 980, by $1.4\times$;
+  - `T-first` $10^5$, by $3.2\times$.
+
+  **Impact:** none on $D$, $A_i$ or $B_i$, since the reference cancels. E at $b = 0.2$ is
+  certified by nothing at those four rungs. **Next step:** say whether the excess is the target's,
+  the head's quadrature, or E's. A $b = 0.2$ reference exact at finite $x$ would settle it.
+  [`t-stop-depth/issues.md`](../../docs/handover/t-stop-depth/issues.md) I2. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+- **[28-q-smooths-f-term-does-not-move-with-the-t-depth]** *(opened 2026-12-20 by prompt 28, its
+  `issues.md` I3)* — `terms.md` predicted $|A_f| \propto x_T^4$ at fixed density. On `q-smooth`,
+  $|A_f(N)|/|A_f(3.5)|$ is 0.91–1.4 over all eight depths at $b = 0$, and 0.55–1.3 at $b = 0.2$,
+  across a factor of $10^3$ in $x_T^4$. On `together` and `T-first` it scatters around the
+  prediction. **Impact:** on `q-smooth` the stop's depth does not move $A_f$. $D$ there is bounded
+  by `Tnum`, and least at $N = 2.5$–3.25 on 9 of 10 rungs. **Next step:** locate `q-smooth`'s
+  $A_f$ in $z$; the prediction's basis puts it at the bottom of the smooth region, and it is not
+  there. [`t-stop-depth/issues.md`](../../docs/handover/t-stop-depth/issues.md) I3. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+- **[28-the-2theta-self-fit-reads-1e-7-to-8e-4-at-some-qcd-k-at-every-stop]** *(opened 2026-12-20
+  by prompt 28, its `issues.md` I4)* — Prompt 18's $2\theta$ self-fit for $K$'s admixture reads
+  $\le 1.3\times10^{-13}$ on LambdaCDM. On QCD it reads:
+  - $1$–$5\times10^{-7}$ at $k = 1.37$–$5.94\times10^6$;
+  - $6$–$8\times10^{-4}$ at $k \ge 9.56\times10^7$;
+  - $\le 3\times10^{-10}$ elsewhere.
+
+  The figure is the same at every stop of a $k$; $\max(\delta_j, B) \le 1.7\times10^{-10}$. At those
+  $k$ the fit's window ends at QCD's declared point $1.1872\times10^{10}$ or $8.6448\times10^{11}$.
+  (c)'s $T$ error there ($4\times10^{-9}$–$6\times10^{-8}$) is far below what an admixture of
+  $10^{-7}$ would give. **Impact:** what the fit reads there is not established; as a measure of
+  $K$'s start error it is not usable on QCD near a declared point. It does not vary with depth.
+  **Next step:** fit over a window that stops one standoff above the point, and read the residual's
+  frequency content. [`t-stop-depth/issues.md`](../../docs/handover/t-stop-depth/issues.md) I4.
+  Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[28-the-dt-dz-control-is-12-to-21-percent-above-prompt-23s-q12]** *(opened 2026-12-20 by prompt 28 on the user's word, its
+  `issues.md` I5)* — Part A's control of prompt 23's Q12 at today's stop agrees in $T$ to four
+  figures, but in $dT/dz$ reads $2.02\times10^{-9}$ against $1.797\times10^{-9}$ (LambdaCDM,
+  $k = 2.67\times10^5$, 1.12×) and $2.83\times10^{-4}$ against $2.342\times10^{-4}$ (QCD,
+  $3\times10^8$, 1.21×). `TkSourceFunctions.py` is unchanged since prompt 23's `1f53628bb`, and
+  `TkWKBIntegration.py` and `exact_phase.py` changed only in an error message and a cache key, so
+  the difference is in what is measured, not in the code. Not investigated. **Impact:** none on the
+  record's verdicts; the control is unreconciled. **Next step:** read (c) in $dT/dz$ on prompt 23's
+  own band and point set at the same two $k$.
+  [`T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md) Q7;
+  [`t-stop-depth/issues.md`](../../docs/handover/t-stop-depth/issues.md) I5. Indexed at
+  `docs/OPEN_ISSUES.md` §1.1.
+
+- **[28-which-outputs-a-record-keeps-is-not-decided]** *(opened 2026-12-20 by prompt 28 on the user's word, its `issues.md`
+  I6)* — On the user's answer, prompt 28 copied its runs' `cells/` into `out/`, taking
+  `docs/handover/t-stop-depth/out/` from 47 MB to 104 MB. The user: "for now, move the cells into `out/`. We should revisit the question of which outputs should be kept, though, so that we are not pointlessly storing data". No rule says which of a
+  registered run's outputs a record keeps. **Impact:** repository size, and a convention later
+  records inherit; nothing in the tree is wrong. **Next step:** the user decides what a record keeps
+  (checkpoints, `cells/`, logs) and whether this record's `out/` is trimmed to match.
+  [`t-stop-depth/issues.md`](../../docs/handover/t-stop-depth/issues.md) I6. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
 
 ---

@@ -1,0 +1,87 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28/scripts/refs_d28_driver.py",
+    "--run-dir",
+    "<run dir>",
+    "--workers",
+    "6"
+  ],
+  "campaign": "handover",
+  "checkpoint": "var/runs/handover-28-refs-20261220T081846/checkpoint.jsonl",
+  "created": "2026-12-20T08:18:46+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28",
+  "expected_units": 64,
+  "git_dirty": false,
+  "git_head": "f88fc000d1d307504b71f063b8c0161c160defd5",
+  "heartbeat_means": "Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each reading's start and record, and every 60 s by a thread of the driver while it lives. A checkpoint record means that reading was taken.",
+  "host": {
+    "id": "8d2b247824882486",
+    "machine": "arm64",
+    "name": "mps026088.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "28",
+  "purpose": "handover prompt 28 section 2.7, on the laptop (Python 3.13.16) in the worktree SecondaryGWKit-handover-28 at the dispatch SHA f88fc000d: Filon references (tools/filon_reference, route B, four readings each: QAWO and FCC at resolutions 1 and 2) for R's four G+-q+-r group calls at together 980, at N = 2.25 and 4.0 and b = 0 and 0.2 (16 calls), to score each call of the registered run handover-28-depth-fixture-20261219T083139 (whose R cells at those four (b, N) are b=B|N=N|R|together|980) honest, dishonest or between by B2-AT-HEAD section 7.2's rule. 64 readings, sequential, 6 spawned workers each; Ray-free, no datastore, no lock; projection about 53 min (range 40-100 min): one call timed at the dispatch SHA on the laptop (b = 0.2, N = 2.25, together 980, G+q+r, 1,267 edges; route B, 6 workers, its four readings 246 s), scaled by edges to the 16 calls (16,520 edges): 3,207 s; terms.md section C's figure was 3,070 s; see var/handover-28/state/refs_projection.md",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-28-refs-20261220T081846",
+  "scope": "64 units = 4 (b, N) x 4 calls x 4 readings at together 980, by refs_d28_driver.py through build_d28.py (d28_cells.py's R with its in-process exit-time swap, each G+-q+-r call captured with depth_max 1; edges = the call's own production knots, identical to B2-AT-HEAD's tolerant_edges on all 16); records in this run directory only; expectation (every referenced call honest) fixed in var/handover-28/state/terms.md section B.3 item 5",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit-handover-28/var/handover-28/scripts/refs_d28_driver.py",
+  "script_sha256": "6c4038963bbc46c2abf5cd92db6c4eb123ac59e8f8d2425d3a902b5ae87d0c99",
+  "unit": "readings"
+}

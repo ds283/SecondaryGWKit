@@ -1,0 +1,151 @@
+{
+ "verdicts": [
+  {
+   "point": "b=0, N=2.25",
+   "label": "G+q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.0004917672396088871,
+   "scatter_over_declared": 2.6408722439463113e-06
+  },
+  {
+   "point": "b=0, N=2.25",
+   "label": "G+q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0008657456185828764,
+   "scatter_over_declared": 0.0002651343180173928
+  },
+  {
+   "point": "b=0, N=2.25",
+   "label": "G-q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.0056572425629670365,
+   "scatter_over_declared": 0.0002552477359578592
+  },
+  {
+   "point": "b=0, N=2.25",
+   "label": "G-q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0008640301035163282,
+   "scatter_over_declared": 0.0001430140025917161
+  },
+  {
+   "point": "b=0, N=4",
+   "label": "G+q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.0019296956614711085,
+   "scatter_over_declared": 1.1114360788164082e-05
+  },
+  {
+   "point": "b=0, N=4",
+   "label": "G+q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.001125162902738201,
+   "scatter_over_declared": 0.000727281050160367
+  },
+  {
+   "point": "b=0, N=4",
+   "label": "G-q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.003288702655668378,
+   "scatter_over_declared": 0.00010828022718669211
+  },
+  {
+   "point": "b=0, N=4",
+   "label": "G-q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.013710507139560263,
+   "scatter_over_declared": 0.0015251279389339
+  },
+  {
+   "point": "b=0.2, N=2.25",
+   "label": "G+q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.0009283442327396672,
+   "scatter_over_declared": 1.482117199262637e-05
+  },
+  {
+   "point": "b=0.2, N=2.25",
+   "label": "G+q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0006094021248827957,
+   "scatter_over_declared": 5.298395736446484e-05
+  },
+  {
+   "point": "b=0.2, N=2.25",
+   "label": "G-q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.0005429890311009394,
+   "scatter_over_declared": 6.556692182520408e-05
+  },
+  {
+   "point": "b=0.2, N=2.25",
+   "label": "G-q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0067517293017437694,
+   "scatter_over_declared": 0.000452703346728578
+  },
+  {
+   "point": "b=0.2, N=4",
+   "label": "G+q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.0004397621933896015,
+   "scatter_over_declared": 1.9646784784266128e-05
+  },
+  {
+   "point": "b=0.2, N=4",
+   "label": "G+q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0077374201337818155,
+   "scatter_over_declared": 0.00011366622994856413
+  },
+  {
+   "point": "b=0.2, N=4",
+   "label": "G-q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.017848740928092514,
+   "scatter_over_declared": 0.0002236983112976565
+  },
+  {
+   "point": "b=0.2, N=4",
+   "label": "G-q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.009711697832223564,
+   "scatter_over_declared": 0.0005890435569720431
+  }
+ ],
+ "counts": {
+  "honest": 16,
+  "dishonest": 0,
+  "between": 0
+ },
+ "cells": {
+  "b=0|N=2.25|R|together|980": {
+   "unit": "b=0|N=2.25|R|together|980",
+   "cell_json_sha256": "d41739fd913c0cb9e3b0a9cc7f21570b24831feb20b42e97993529338350b4e5",
+   "script_sha256": "d2160f72c9c81d39dd0020c1b2a2f171be47d16ce38079709127f98879e09824",
+   "git_head": "f88fc000d1d307504b71f063b8c0161c160defd5",
+   "git_dirty": false
+  },
+  "b=0|N=4|R|together|980": {
+   "unit": "b=0|N=4|R|together|980",
+   "cell_json_sha256": "9ab0c05ea6d3a2a23754fb7d2ba0213769eec98ced3d5e4cdfba40a964226b1c",
+   "script_sha256": "d2160f72c9c81d39dd0020c1b2a2f171be47d16ce38079709127f98879e09824",
+   "git_head": "f88fc000d1d307504b71f063b8c0161c160defd5",
+   "git_dirty": false
+  },
+  "b=0.2|N=2.25|R|together|980": {
+   "unit": "b=0.2|N=2.25|R|together|980",
+   "cell_json_sha256": "57acf38b64eccf8058275d6452948b3e4a38d58b1c39335c2e8929d4cbeab6ef",
+   "script_sha256": "d2160f72c9c81d39dd0020c1b2a2f171be47d16ce38079709127f98879e09824",
+   "git_head": "f88fc000d1d307504b71f063b8c0161c160defd5",
+   "git_dirty": false
+  },
+  "b=0.2|N=4|R|together|980": {
+   "unit": "b=0.2|N=4|R|together|980",
+   "cell_json_sha256": "1ca387672a7c0ca8632874a9af54703bd3a3ebfc2f5e469b321b3c535eee882b",
+   "script_sha256": "d2160f72c9c81d39dd0020c1b2a2f171be47d16ce38079709127f98879e09824",
+   "git_head": "f88fc000d1d307504b71f063b8c0161c160defd5",
+   "git_dirty": false
+  }
+ }
+}

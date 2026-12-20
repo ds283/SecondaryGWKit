@@ -1,0 +1,21 @@
+{
+ "recorded": 10,
+ "planned": 10,
+ "counts": {
+  "ok": 10
+ },
+ "problems": [],
+ "order": [
+  "b=0|N=3|Ep|together|100000",
+  "b=0|N=3|Ep+G|together|10000",
+  "b=0|N=3|R|together|100000",
+  "b=0|N=3|Ep+f|together|100000",
+  "b=0|N=3|Ep+Tnum|together|100000",
+  "b=0|N=3|Ep+Tphase|together|100000",
+  "b=0|N=3|Ep+G|together|100000",
+  "b=0|N=3|Ep|together|1e+06",
+  "b=0|N=3|Ep+f|together|1e+06",
+  "b=0|N=3|R|together|1e+06"
+ ],
+ "ended": "2026-12-20T07:55:37.654032+00:00"
+}
