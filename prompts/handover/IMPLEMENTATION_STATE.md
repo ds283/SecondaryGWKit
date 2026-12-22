@@ -1196,10 +1196,11 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   `exact_phase.TOP_EFOLDS` is one constant read by both sectors' solves, with no recorded reason for
   sharing it. It is in the lookup key of both sectors' WKB rows. At top 0 the code reads
   `z_exit_subh_e0`, which production does not store: depth 0 is `z_exit`. **Impact:** raising the top for
-  $T$, which $N = 1.5$ needs, recomputes every $T$ and $G$ WKB row. No value below $z_{e2}$ moved, for $T$
+  $T$, which $N = 1.5$ needs (to 1 as the code stands, which takes whole numbers only), recomputes every
+  $T$ and $G$ WKB row. No value below $z_{e2}$ moved, for $T$
   on production's models and for both sectors on the fixture; $G$ on production's models was not
-  measured. **Next step:** prompt 29 measures $G$ at a raised top; prompt 30 decides whether the sectors
-  keep one top. [`T-HAND-OVER-PLACE.md`](../../docs/handover/T-HAND-OVER-PLACE.md) §4.1;
+  measured. **Next step:** prompt 29 measures $G$ at a raised top; prompt 30 derives each
+  sector's top from its declared depth, 1.5 for $T$ (README §7 D10). [`T-HAND-OVER-PLACE.md`](../../docs/handover/T-HAND-OVER-PLACE.md) §4.1;
   [`t-hand-over-place/issues.md`](../../docs/handover/t-hand-over-place/issues.md) I2. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
 

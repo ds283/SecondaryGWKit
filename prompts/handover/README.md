@@ -944,11 +944,16 @@ elision marks where it stood.
 - **For prompt 29:** $T$ is held at $N = 1.5$ in the end-to-end runs that move $G$. On the fixture the two
   errors add: over $T$'s nine depths, with $G$ fixed at $N = 3.5$, $G$'s term $A_G$ varies by at most 3.2 %
   at the eight rungs where it exceeds $10^{-10}$ (table B.10). This is shown at one depth of $G$ only.
-- **For prompt 30, suggested and not yet decided:**
+- **For prompt 30**, the orchestrator's suggestions, which the user called "fine" on 2026-12-22, asking why the
+  top should be 1 and not 1.5:
   - the declared depth is matched when a cosmology is looked up, so that a changed depth cannot reuse
     rows made at another. A new depth is then a new cosmology row, and everything under it is recomputed;
-  - the exact phase's domain top follows from the declared depth. $N = 1.5$ needs `TOP_EFOLDS` at 1, and
-    today that constant is shared by $T$ and $G$ (`[28a-t-and-g-share-one-top-efolds]`);
+  - the exact phase's domain top follows from the declared depth, per sector, so for $T$ it is 1.5 and not
+    1. Only today's code asks for a whole number: it takes `int(TOP_EFOLDS)` and reads the exit time by
+    name, and exit times are stored at whole depths. $K$ is integrated upward from $z_{e5}$, so the top is only
+    where it ends, and carries no boundary condition. 28a's `N=0` points handed over exactly at the top, at
+    every $k$ on both models. The two must be one stored number, because a read above the top is refused.
+    This removes the sharing in `[28a-t-and-g-share-one-top-efolds]`;
   - $T$'s numerical run ends at a fixed depth, so its search for an extremum, and C1's root tolerance for
     it, fall away. The exit time at a depth of 1.5 is not stored today.
 
