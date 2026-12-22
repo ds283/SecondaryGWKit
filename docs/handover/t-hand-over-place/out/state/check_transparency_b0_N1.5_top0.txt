@@ -1,0 +1,6 @@
+total          wrapped 9.263231273268427e-13      0x1.04bc9da8cb970p-40  unwrapped 9.263231273268427e-13      0x1.04bc9da8cb970p-40  bit-identical
+total_abserr   wrapped 1.6749902844909362e-22     0x1.94fce07e6fbaap-73  unwrapped 1.6749902844909362e-22     0x1.94fce07e6fbaap-73  bit-identical
+numeric_quad   wrapped -1.751967108027532e-11     -0x1.3435958ac648fp-36  unwrapped -1.751967108027532e-11     -0x1.3435958ac648fp-36  bit-identical
+WKB_Levin      wrapped 1.8445994207602164e-11     0x1.44815f6553026p-36  unwrapped 1.8445994207602164e-11     0x1.44815f6553026p-36  bit-identical
+Levin regions (metadata): wrapped 833, unwrapped 833; the wrapper's own count 833
+== check transparency b=0 N=1.5 top 0: HOLDS (60.4 s; 6 solves, failing sector None)

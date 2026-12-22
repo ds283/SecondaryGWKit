@@ -1,0 +1,28 @@
+together     1e+03 R         ok  G=ProducerGk Tq (a) 4.39e-13 Tr (a) 3.94e-13 G (a) 3.96e-13 exit changed [True, True] build 0.50 s
+together     1e+04 R         ok  G=ProducerGk Tq (a) 3.02e-12 Tr (a) 2.84e-12 G (a) 4.45e-12 exit changed [True, True] build 0.54 s
+together     1e+05 R         ok  G=ProducerGk Tq (a) 2.99e-11 Tr (a) 3.02e-11 G (a) 4.24e-11 exit changed [True, True] build 0.59 s
+together     1e+06 R         ok  G=ProducerGk Tq (a) 2.69e-10 Tr (a) 1.96e-10 G (a) 4.47e-10 exit changed [True, True] build 0.71 s
+together     1e+07 R         ok  G=ProducerGk Tq (a) 2.12e-09 Tr (a) 2.61e-09 G (a) 3.49e-09 exit changed [True, True] build 0.76 s
+together     1e+08 R         ok  G=ProducerGk Tq (a) 2.94e-08 Tr (a) 2.42e-08 G (a) 5.78e-08 exit changed [True, True] build 0.82 s
+T-first      1e+03 R         ok  G=ProducerGk Tq (a) 4.39e-13 Tr (a) 3.94e-13 G (a) 3.44e-14 exit changed [True, True] build 0.54 s
+T-first      1e+04 R         ok  G=ProducerGk Tq (a) 3.02e-12 Tr (a) 2.84e-12 G (a) 2.80e-13 exit changed [True, True] build 0.58 s
+T-first      1e+05 R         ok  G=ProducerGk Tq (a) 2.99e-11 Tr (a) 3.02e-11 G (a) 4.84e-12 exit changed [True, True] build 0.63 s
+T-first      1e+06 R         ok  G=ProducerGk Tq (a) 2.69e-10 Tr (a) 1.96e-10 G (a) 2.48e-11 exit changed [True, True] build 0.68 s
+T-first      1e+07 R         ok  G=ProducerGk Tq (a) 2.12e-09 Tr (a) 2.61e-09 G (a) 2.21e-10 exit changed [True, True] build 0.73 s
+q-smooth     1e+03 R         ok  G=ProducerGk Tq (a) 3.81e-13 Tr (a) 2.83e-13 G (a) 2.67e-13 exit changed [True, True] build 0.55 s
+q-smooth     1e+04 R         ok  G=ProducerGk Tq (a) 2.15e-13 Tr (a) 2.93e-12 G (a) 6.50e-12 exit changed [True, True] build 0.62 s
+q-smooth     1e+05 R         ok  G=ProducerGk Tq (a) 2.86e-13 Tr (a) 2.62e-11 G (a) 4.79e-11 exit changed [True, True] build 0.62 s
+q-smooth     1e+06 R         ok  G=ProducerGk Tq (a) 1.92e-12 Tr (a) 2.68e-10 G (a) 4.52e-10 exit changed [True, True] build 0.67 s
+q-smooth     1e+07 R         ok  G=ProducerGk Tq (a) 2.85e-11 Tr (a) 3.26e-09 G (a) 5.46e-09 exit changed [True, True] build 0.72 s
+   measured, not scored: together 100000 R: Tq: (a) 2.99e-11, 3.38e-11 against 7.6e-12; Tr: (a) 3.02e-11, 3.77e-11 against 7.6e-12; G: (a) 4.24e-11 against 7.6e-12
+   measured, not scored: together 1e+06 R: Tq: (a) 2.69e-10, 1.68e-10 against 7.6e-12; Tr: (a) 1.96e-10, 1.89e-10 against 7.6e-12; G: (a) 4.47e-10 against 7.6e-12
+   measured, not scored: together 1e+07 R: Tq: (a) 2.12e-09, 2.20e-09 against 7.6e-12; Tr: (a) 2.61e-09, 2.36e-09 against 7.6e-12; G: (a) 3.49e-09 against 7.6e-12
+   measured, not scored: together 1e+08 R: Tq: (a) 2.94e-08, 1.60e-08 against 7.6e-12; Tr: (a) 2.42e-08, 2.72e-08 against 7.6e-12; G: (a) 5.78e-08 against 7.6e-12
+   measured, not scored: T-first 100000 R: Tq: (a) 2.99e-11, 3.38e-11 against 7.6e-12; Tr: (a) 3.02e-11, 3.77e-11 against 7.6e-12
+   measured, not scored: T-first 1e+06 R: Tq: (a) 2.69e-10, 1.68e-10 against 7.6e-12; Tr: (a) 1.96e-10, 1.89e-10 against 7.6e-12; G: (a) 2.48e-11 against 7.6e-12
+   measured, not scored: T-first 1e+07 R: Tq: (a) 2.12e-09, 2.20e-09 against 7.6e-12; Tr: (a) 2.61e-09, 2.36e-09 against 7.6e-12; G: (a) 2.21e-10 against 7.6e-12
+   measured, not scored: q-smooth 100000 R: Tr: (a) 2.62e-11, 3.12e-11 against 7.6e-12; G: (a) 4.79e-11 against 7.6e-12
+   measured, not scored: q-smooth 1e+06 R: Tr: (a) 2.68e-10, 2.87e-10 against 7.6e-12; G: (a) 4.52e-10 against 7.6e-12
+   measured, not scored: q-smooth 1e+07 R: Tq: (a) 2.85e-11, 3.66e-11 against 7.6e-12; Tr: (a) 3.26e-09, 2.59e-09 against 7.6e-12; G: (a) 5.46e-09 against 7.6e-12
+136 objects built on 16 reachable rungs; 0 rungs not reachable; 0 with problems; reachable rungs above 1e4: [100000.0, 1000000.0, 10000000.0, 100000000.0]
+== check construction b=0.2 N=1.75 top 0: HOLDS (85.4 s; 396 solves, failing sector None)

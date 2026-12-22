@@ -2,7 +2,10 @@
 
 **Campaign:** [`README.md`](README.md) · **Source audit:** [`docs/spec-code-audit-2026-09.md`](../../docs/spec-code-audit-2026-09.md)
 **Baseline commit:** `e9a43a2` (`main`, clean)
-**Last updated:** 2026-12-20 — `[05-numeric-region-is-now-the-accuracy-floor]` and
+**Last updated:** 2026-12-22 — `[05-numeric-region-is-now-the-accuracy-floor]` and
+`[06-source-spline-residual-vs-handover]` **narrowed** by `prompts/handover` prompt 28a, which measured
+them up to horizon crossing; still assigned to its prompt 30 (`handover` README §7 D10).
+Previously 2026-12-20 — `[05-numeric-region-is-now-the-accuracy-floor]` and
 `[06-source-spline-residual-vs-handover]` **narrowed** by `prompts/handover` prompt 28, which
 measured them against the $T$ hand-over's depth, and **assigned** to its prompt 30 on the user's
 decision (`handover` README §7 D9).
@@ -251,6 +254,21 @@ Traceability from the audit's finding IDs to the prompt that discharges them.
   extrema to a measured optimisation of where the hand-over happens, balancing the solver's and
   the representation's fidelity on both sides, for $T$ and $G$ alike. `handover`'s sequence from
   prompt 29 is to be replanned, and that may move this entry to another prompt.
+  **Narrowed 2026-12-22 by `prompts/handover` prompt 28a: the numeric $T$'s error keeps falling above
+  $z_{e2}$, to a floor** ([`docs/handover/T-HAND-OVER-PLACE.md`](../../docs/handover/T-HAND-OVER-PLACE.md) Q3, Q5
+  and §1). The consumer's $T$, per envelope, medians over $k$:
+
+  | | today's stop | minimum #1 | $N = 1.5$ | $N = 1$ |
+  |---|---|---|---|---|
+  | LambdaCDM | $4.50\times10^{-5}$ | $7.35\times10^{-7}$ | $9.48\times10^{-9}$ | $7.42\times10^{-10}$ |
+  | QCD | $3.35\times10^{-5}$ | $4.51\times10^{-7}$ | $1.23\times10^{-8}$ | $7.38\times10^{-9}$ |
+
+  - On QCD the consumer's $dT/dz$ stops falling at about $10^{-6}$, beside the discontinuity
+    (`[28a-the-numerical-side-has-a-floor-at-qcds-discontinuity]`, on `handover`'s board).
+  - On LambdaCDM the numerical region is no longer the floor at $N \le 1.25$: the representation's $dT/dz$ is.
+  - **What stays open:** the remedy. The place is provisionally $N = 1.5$ on both models (`handover` README §7
+    **D10**, which supersedes D9's (d)). The grid's density is the other lever: refining by two divides this
+    error by about 15 at today's stop. **Still assigned to `handover` prompt 30.**
 
 - **[06-source-spline-residual-vs-handover]** *(opened by prompt 06, 2026-09-08)* — with the
   grid now truncated at the both-numeric hand-over, the spline of $f$ inside that region is
@@ -348,6 +366,16 @@ Traceability from the audit's finding IDs to the prompt that discharges them.
   extrema to a measured optimisation of where the hand-over happens, balancing the solver's and
   the representation's fidelity on both sides, for $T$ and $G$ alike. `handover`'s sequence from
   prompt 29 is to be replanned, and that may move this entry to another prompt.
+  **Narrowed 2026-12-22 by `prompts/handover` prompt 28a: $f$'s spline falls to a floor on production's grid,
+  and stops bounding $D$ on the fixture** ([`docs/handover/T-HAND-OVER-PLACE.md`](../../docs/handover/T-HAND-OVER-PLACE.md)
+  Q3, Q6, §1 and §2).
+  - **Production's grid**, medians at today's stop, the minimum #1 and $N = 1.5$: $2.52\times10^{-4}$,
+    $2.34\times10^{-6}$ and $5.75\times10^{-8}$ on LambdaCDM, with a floor of $1.91\times10^{-8}$; $2.25\times10^{-4}$,
+    $1.66\times10^{-5}$ and $1.24\times10^{-5}$ on QCD, where the discontinuity sets it
+    (`[28a-the-numerical-side-has-a-floor-at-qcds-discontinuity]`, on `handover`'s board).
+  - **The fixture:** `f` bounds $|D|$ at 11 of 16 rungs at $N = 2.25$, at both $b$, and at none at $N \le 0.75$.
+  - **What stays open:** the remedy, as `[05-numeric-region-is-now-the-accuracy-floor]`: the place is
+    provisionally $N = 1.5$ (`handover` README §7 **D10**). **Still assigned to `handover` prompt 30.**
 
 - **[12-phase-spline-error-grows-with-x]** *(measured in `docs/lg-phase-and-handover-followup-2026-09.md`
   §2, 2026-09-08; measured on real rows by prompt 12, 2026-09-09; **split out into its own issue

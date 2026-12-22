@@ -1,0 +1,2 @@
+RAISED ValueError: x=0.95189 too small (minimum value=1.4142)
+== check stationary b=0 N=0.5 top 0: FAILS (0.0 s; 0 solves, failing sector None)

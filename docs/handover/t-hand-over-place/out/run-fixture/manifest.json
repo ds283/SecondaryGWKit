@@ -1,0 +1,85 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-28a/scripts/d28a_fixture_driver.py",
+    "--run-dir",
+    "<run dir>"
+  ],
+  "campaign": "handover",
+  "checkpoint": "var/runs/handover-28a-place-fixture-20261221T113157/checkpoint.jsonl",
+  "created": "2026-12-21T11:31:57+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-28a",
+  "expected_units": 2472,
+  "git_dirty": false,
+  "git_head": "28a39abce36da236171babc9b5a4fe79e88ff878",
+  "heartbeat_means": "Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each cell's record, and every 60 s by a thread of the driver while its process lives. A cell's checkpoint record means it ended: ok, not reachable (recorded from the construction check, not run), not reached (killed over its 1 h budget) or raised.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "28a",
+  "purpose": "handover prompt 28a, Part B (section 2), on the Mac Studio (Python 3.13.16) in the main checkout on the dispatch SHA 28a39abce: D against T's hand-over depth on prompt 25's realistic fixture, shallower than prompt 28, with N in {0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 3.5} e-folds inside the horizon and b in {0, 0.2}, on prompt 25's 16 rungs (together 980-1e8, T-first 980-1e7, q-smooth 980-1e7). The exact phase's domain top at TOP_EFOLDS = 0 for both sectors (set in each cell's process only), G's exit object answering depth 0 (the user's decision of 2026-12-21), the exact phase's solves recorded by sector (failing_sector), and the fifth stand-in: the fixture's exact case E built with test_quadsource_integral.exact_Tk_inputs' unused output replaced by sentinels, so that E exists below the turning point (the user's decision (B') of 2026-12-21). E', R and the five add-one hybrids at every rung; E and the five remove-one hybrids at together 980 and each shape's top reached rung; E at every rung at N = 3.5 for the oracles. Each cell a child process, at most 2 at once, 1 h wall-clock budget per cell (over budget = not reached); Ray-free, no datastore, no lock; estimate about 11.1 h of wall time at two cells at once (about 79,600 s of cell time), high case about 33 h: prompt 28's per-(b, N) cell time at N = 2.25 (3,412 s at b = 0, 4,466 s at b = 0.2) and at 3.5 (2,990 s, 4,665 s), scaled per depth by R's cost at together 980 in the section 2.5 checks against prompt 28's (b = 0: x1.40 at N = 1.0, x1.25 at 1.25; b = 0.2: x1.35 at 1.25), and at N = 0.5 and 0.75 from R at together 300 off the ladder (x1.44-1.66), with the R-like cells taken as half of each (b, N); E, E' and the add-one hybrids do not change with N; the high case is three times that; see var/handover-28a/state/terms.md section D and the log",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-28a-place-fixture-20261221T113157",
+  "scope": "2472 units (2472 cells run, 0 not reachable) of d28a_fixture_cell.py (imports d28a_cells.py, prompt 28's d28_cells.py, and through it docs/handover/residue-25/scripts/r25_cells.py b280e560, docs/handover/b2/scripts/b2_cells.py and docs/handover/realistic_large_x.py, unedited); REF_ATOL 1e-45, REF_RTOL 1e-12; no store, no Ray, no lock; records in this run directory only; terms fixed in var/handover-28a/state/terms.md before Part A's manifest",
+  "script": "var/handover-28a/scripts/d28a_fixture_driver.py",
+  "script_sha256": "05bb462cae332b456729d5169c98f717c17c1d67b4cb75951b3e4596c69d394d",
+  "unit": "cells"
+}

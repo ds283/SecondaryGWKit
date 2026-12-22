@@ -1,0 +1,1 @@
+2472 units, 2472 cells to run, 0 not reachable; per b {'b=0': 1236, 'b=0.2': 1236}

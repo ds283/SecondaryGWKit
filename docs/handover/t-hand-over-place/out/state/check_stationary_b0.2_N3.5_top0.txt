@@ -1,0 +1,8 @@
+108 (rung, Levin sub-interval, group) rows, 4001 points each; 0 with a sign change
+   together  nearest approach: x_resp 1e+03, sub-interval 3 (Gqr), group G+q+r: min |theta'| = 2.2269e+00 per log(1+z) = 0.0600 of the largest constituent's |theta'| there, at z = 923.59
+   T-first   nearest approach: x_resp 1e+07, sub-interval 3 (Gqr), group G-q+r: min |theta'| = 1.6059e-01 per log(1+z) = 0.0084 of the largest constituent's |theta'| there, at z = 5.97705e+07
+   q-smooth  nearest approach: x_resp 1e+04, sub-interval 3 (Gqr), group G+q+r: min |theta'| = 1.6094e+03 per log(1+z) = 0.4768 of the largest constituent's |theta'| there, at z = 58.7693
+   together  smallest absolute min |theta'|: 2.2268e+00 per log(1+z) (x_resp 1e+08, Gqr, G+q+r; 0.0600 relative)
+   T-first   smallest absolute min |theta'|: 1.6059e-01 per log(1+z) (x_resp 1e+07, Gqr, G-q+r; 0.0084 relative)
+   q-smooth  smallest absolute min |theta'|: 3.3102e+00 per log(1+z) (x_resp 1e+05, G, G; 1.0000 relative)
+== check stationary b=0.2 N=3.5 top 0: HOLDS (14.5 s; 48 solves, failing sector None)

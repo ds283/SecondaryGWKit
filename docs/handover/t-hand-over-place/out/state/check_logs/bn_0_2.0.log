@@ -1,0 +1,70 @@
+together     1e+03 R         ok  G=ProducerGk Tq (a) 2.27e-13 Tr (a) 2.58e-13 G (a) 2.82e-13 exit changed [True, True] build 0.36 s
+together     1e+04 R         ok  G=ProducerGk Tq (a) 1.64e-12 Tr (a) 2.07e-12 G (a) 4.16e-12 exit changed [True, True] build 0.48 s
+together     1e+05 R         ok  G=ProducerGk Tq (a) 2.57e-11 Tr (a) 3.17e-11 G (a) 3.13e-11 exit changed [True, True] build 0.49 s
+together     1e+06 R         ok  G=ProducerGk Tq (a) 1.67e-10 Tr (a) 2.27e-10 G (a) 2.97e-10 exit changed [True, True] build 0.54 s
+together     1e+07 R         ok  G=ProducerGk Tq (a) 1.93e-09 Tr (a) 2.55e-09 G (a) 3.60e-09 exit changed [True, True] build 0.59 s
+together     1e+08 R         ok  G=ProducerGk Tq (a) 2.80e-08 Tr (a) 2.98e-08 G (a) 1.69e-08 exit changed [True, True] build 0.65 s
+T-first      1e+03 R         ok  G=ProducerGk Tq (a) 2.27e-13 Tr (a) 2.58e-13 G (a) 3.21e-14 exit changed [True, True] build 0.37 s
+T-first      1e+04 R         ok  G=ProducerGk Tq (a) 1.64e-12 Tr (a) 2.07e-12 G (a) 4.16e-13 exit changed [True, True] build 0.50 s
+T-first      1e+05 R         ok  G=ProducerGk Tq (a) 2.57e-11 Tr (a) 3.17e-11 G (a) 2.49e-12 exit changed [True, True] build 0.55 s
+T-first      1e+06 R         ok  G=ProducerGk Tq (a) 1.67e-10 Tr (a) 2.27e-10 G (a) 4.14e-11 exit changed [True, True] build 0.51 s
+T-first      1e+07 R         ok  G=ProducerGk Tq (a) 1.93e-09 Tr (a) 2.55e-09 G (a) 2.27e-10 exit changed [True, True] build 0.63 s
+q-smooth     1e+03 R         ok  G=ProducerGk Tq (a) 2.00e-13 Tr (a) 2.62e-13 G (a) 2.52e-13 exit changed [True, True] build 0.46 s
+q-smooth     1e+04 R         ok  G=ProducerGk Tq (a) 1.74e-13 Tr (a) 2.91e-12 G (a) 2.62e-12 exit changed [True, True] build 0.43 s
+q-smooth     1e+05 R         ok  G=ProducerGk Tq (a) 2.03e-13 Tr (a) 3.52e-11 G (a) 4.26e-11 exit changed [True, True] build 0.59 s
+q-smooth     1e+06 R         ok  G=ProducerGk Tq (a) 1.87e-12 Tr (a) 2.64e-10 G (a) 3.15e-10 exit changed [True, True] build 0.58 s
+q-smooth     1e+07 R         ok  G=ProducerGk Tq (a) 1.85e-11 Tr (a) 3.26e-09 G (a) 4.50e-09 exit changed [True, True] build 0.63 s
+   measured, not scored: together 100000 R: Tq: (a) 2.57e-11, 2.45e-11 against 7.6e-12; Tr: (a) 3.17e-11, 2.65e-11 against 7.6e-12; G: (a) 3.13e-11 against 7.6e-12
+   measured, not scored: together 1e+06 R: Tq: (a) 1.67e-10, 1.72e-10 against 7.6e-12; Tr: (a) 2.27e-10, 2.26e-10 against 7.6e-12; G: (a) 2.97e-10 against 7.6e-12
+   measured, not scored: together 1e+07 R: Tq: (a) 1.93e-09, 2.04e-09 against 7.6e-12; Tr: (a) 2.55e-09, 3.34e-09 against 7.6e-12; G: (a) 3.60e-09 against 7.6e-12
+   measured, not scored: together 1e+08 R: Tq: (a) 2.80e-08, 2.93e-08 against 7.6e-12; Tr: (a) 2.98e-08, 3.14e-08 against 7.6e-12; G: (a) 1.69e-08 against 7.6e-12
+   measured, not scored: T-first 100000 R: Tq: (a) 2.57e-11, 2.45e-11 against 7.6e-12; Tr: (a) 3.17e-11, 2.65e-11 against 7.6e-12
+   measured, not scored: T-first 1e+06 R: Tq: (a) 1.67e-10, 1.72e-10 against 7.6e-12; Tr: (a) 2.27e-10, 2.26e-10 against 7.6e-12; G: (a) 4.14e-11 against 7.6e-12
+   measured, not scored: T-first 1e+07 R: Tq: (a) 1.93e-09, 2.04e-09 against 7.6e-12; Tr: (a) 2.55e-09, 3.34e-09 against 7.6e-12; G: (a) 2.27e-10 against 7.6e-12
+   measured, not scored: q-smooth 100000 R: Tr: (a) 3.52e-11, 2.53e-11 against 7.6e-12; G: (a) 4.26e-11 against 7.6e-12
+   measured, not scored: q-smooth 1e+06 R: Tr: (a) 2.64e-10, 1.89e-10 against 7.6e-12; G: (a) 3.15e-10 against 7.6e-12
+   measured, not scored: q-smooth 1e+07 R: Tq: (a) 1.85e-11, 1.98e-11 against 7.6e-12; Tr: (a) 3.26e-09, 3.43e-09 against 7.6e-12; G: (a) 4.50e-09 against 7.6e-12
+136 objects built on 16 reachable rungs; 0 rungs not reachable; 0 with problems; reachable rungs above 1e4: [100000.0, 1000000.0, 10000000.0, 100000000.0]
+== check construction b=0 N=2 top 0: HOLDS (70.4 s; 396 solves, failing sector None)
+112 (rung, Levin sub-interval, group) rows, 4001 points each; 0 with a sign change
+   together  nearest approach: x_resp 1e+05, sub-interval 3 (Gqr), group G+q+r: min |theta'| = 4.9996e+00 per log(1+z) = 0.1515 of the largest constituent's |theta'| there, at z = 34012.6
+   T-first   nearest approach: x_resp 1e+07, sub-interval 3 (Gqr), group G-q+r: min |theta'| = 6.2598e-01 per log(1+z) = 0.0226 of the largest constituent's |theta'| there, at z = 2.55102e+06
+   q-smooth  nearest approach: x_resp 1e+05, sub-interval 3 (Gqr), group G+q+r: min |theta'| = 2.7177e+02 per log(1+z) = 0.3594 of the largest constituent's |theta'| there, at z = 1348.54
+   together  smallest absolute min |theta'|: 9.0656e-01 per log(1+z) (x_resp 1e+03, qr, q-r; 0.1794 relative)
+   T-first   smallest absolute min |theta'|: 6.2598e-01 per log(1+z) (x_resp 1e+07, Gqr, G-q+r; 0.0226 relative)
+   q-smooth  smallest absolute min |theta'|: 2.7260e+00 per log(1+z) (x_resp 1e+07, Gr, G+r; 0.3966 relative)
+== check stationary b=0 N=2 top 0: HOLDS (12.5 s; 48 solves, failing sector None)
+(ii)'s comparator: exact_with_the_geometry_of(R) with R's _friction_F on each ExactTkFunctions (prompt 25's, ruling 1 there)
+(i) E'+all five vs R:
+   total         hybrid, D = {}   9.263237145798279e-13     0x1.04bca87e04e2ep-40    | R unwrapped 9.263237145798279e-13     0x1.04bca87e04e2ep-40    bit-identical
+   total_abserr  hybrid, D = {}   3.238512461806823e-22     0x1.87831b29b08bcp-72    | R unwrapped 3.238512461806823e-22     0x1.87831b29b08bcp-72    bit-identical
+   numeric_quad  hybrid, D = {}   -2.4231249411161956e-12   -0x1.550646d2ddc60p-39   | R unwrapped -2.4231249411161956e-12   -0x1.550646d2ddc60p-39   bit-identical
+   WKB_Levin     hybrid, D = {}   3.3494486556960235e-12    0x1.d7649b11e0377p-39    | R unwrapped 3.3494486556960235e-12    0x1.d7649b11e0377p-39    bit-identical
+(ii) R-all five vs E':
+   total         hybrid, D = all  9.263229868106808e-13     0x1.04bc9b1139f94p-40    | exact_with_the_geometry_of(R) 9.263229868106808e-13     0x1.04bc9b1139f94p-40    bit-identical
+   total_abserr  hybrid, D = all  2.585936797009217e-24     0x1.902782a9bd836p-79    | exact_with_the_geometry_of(R) 2.585936797009217e-24     0x1.902782a9bd836p-79    bit-identical
+   numeric_quad  hybrid, D = all  -2.4231256205599448e-12   -0x1.55064d172851bp-39   | exact_with_the_geometry_of(R) -2.4231256205599448e-12   -0x1.55064d172851bp-39   bit-identical
+   WKB_Levin     hybrid, D = all  3.3494486073706256e-12    0x1.d7649a9fc54e5p-39    | exact_with_the_geometry_of(R) 3.3494486073706256e-12    0x1.d7649a9fc54e5p-39    bit-identical
+disjointness (b2_cells.ACCESSORS), accessor -> term:
+   QuadSource.functions.source    f
+   T.T                            Tnum
+   T.dT_dz                        Tnum
+   T.phase                        Tphase
+   T.omega                        Tphase
+   T.M                            Tamp
+   T.dlnM_dz                      Tamp
+   Gk.phase                       G
+   Gk.sin_amplitude               G
+   9 accessors, 0 in two terms []
+== check completeness b=0 N=2 top 0: HOLDS (76.8 s; 9 solves, failing sector None)
+E  : total 0x1.04bc9b1139ed8p-40 / 0x1.04bc9b1139ed8p-40, total_abserr 0x1.84316331d3abbp-79 / 0x1.84316331d3abbp-79, 7 groups, regions 12 / 12, max depth 2 / 2: bit-identical
+Ep : total 0x1.04bc9b1139f94p-40 / 0x1.04bc9b1139f94p-40, total_abserr 0x1.902782a9bd836p-79 / 0x1.902782a9bd836p-79, 7 groups, regions 12 / 12, max depth 2 / 2: bit-identical
+R  : total 0x1.04bca87e04e2ep-40 / 0x1.04bca87e04e2ep-40, total_abserr 0x1.87831b29b08bcp-72 / 0x1.87831b29b08bcp-72, 7 groups, regions 673 / 673, max depth 12 / 12: bit-identical
+== check determinism b=0 N=2 top 0: HOLDS (87.4 s; 12 solves, failing sector None)
+total          wrapped 9.263237145798279e-13      0x1.04bca87e04e2ep-40  unwrapped 9.263237145798279e-13      0x1.04bca87e04e2ep-40  bit-identical
+total_abserr   wrapped 3.238512461806823e-22      0x1.87831b29b08bcp-72  unwrapped 3.238512461806823e-22      0x1.87831b29b08bcp-72  bit-identical
+numeric_quad   wrapped -2.4231249411161956e-12    -0x1.550646d2ddc60p-39  unwrapped -2.4231249411161956e-12    -0x1.550646d2ddc60p-39  bit-identical
+WKB_Levin      wrapped 3.3494486556960235e-12     0x1.d7649b11e0377p-39  unwrapped 3.3494486556960235e-12     0x1.d7649b11e0377p-39  bit-identical
+Levin regions (metadata): wrapped 673, unwrapped 673; the wrapper's own count 673
+== check transparency b=0 N=2 top 0: HOLDS (51.1 s; 6 solves, failing sector None)
+== (b, N) = (0, 2): top 0

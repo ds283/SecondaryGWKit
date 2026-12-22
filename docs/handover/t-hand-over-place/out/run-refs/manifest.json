@@ -1,0 +1,87 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-28a/scripts/refs_d28a_driver.py",
+    "--run-dir",
+    "<run dir>",
+    "--workers",
+    "2"
+  ],
+  "campaign": "handover",
+  "checkpoint": "var/runs/handover-28a-refs-20261221T230621/checkpoint.jsonl",
+  "created": "2026-12-21T23:06:21+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-28a",
+  "expected_units": 64,
+  "git_dirty": false,
+  "git_head": "28a39abce36da236171babc9b5a4fe79e88ff878",
+  "heartbeat_means": "Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each reading's start and record, and every 60 s by a thread of the driver while it lives. A checkpoint record means that reading was taken.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "28a",
+  "purpose": "handover prompt 28a section 2.7, on the Mac Studio (Python 3.13.16) in the main checkout at the dispatch SHA 28a39abce: Filon references (tools/filon_reference, route B, four readings each: QAWO and FCC at resolutions 1 and 2) for R's four G+-q+-r group calls at together 980, at N = 0.5 (the shallowest reached) and N = 1.0 (the least median |D|) and b = 0 and 0.2 (16 calls), to score each call of the registered run handover-28a-place-fixture-20261221T113157 (whose R cells at those four (b, N) are b=B|N=N|R|together|980) honest, dishonest or between by B2-AT-HEAD section 7.2's rule. 64 readings, sequential, 2 spawned workers each; Ray-free, no datastore, no lock; projection about 2.4 h, high case about 4.7 h: one call timed at the dispatch SHA on this host (b = 0.2, N = 0.5, together 980, G+q+r, 1,268 edges; route B, 2 workers, its four readings 593 s), scaled by edges to the 16 calls (18,176 edges): 8,507 s; terms.md section D's figure, about 1 h, was prompt 28's elapsed time with 6 workers; see var/handover-28a/state/refs_projection.md",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-28a-refs-20261221T230621",
+  "scope": "64 units = 4 (b, N) x 4 calls x 4 readings at together 980, by refs_d28a_driver.py through build_d28a.py (Part B's R by d28a_fixture_cell.py with the same in-process stand-ins, TOP_EFOLDS = 0 and the E bypass included; each G+-q+-r call captured with depth_max 1 and checked bit for bit against the full cell, and the full cell against Part B's checkpoint: state/refs_capture_b*_N*.json); edges = the call's own production knots; records in this run directory only; expectation (every call honest) fixed in var/handover-28a/state/terms.md section B.3 item 6",
+  "script": "var/handover-28a/scripts/refs_d28a_driver.py",
+  "script_sha256": "4000679fb4ae37d372ce4cd1f31e4bc9141b95badc9231e04b8be310c81bf902",
+  "unit": "readings"
+}

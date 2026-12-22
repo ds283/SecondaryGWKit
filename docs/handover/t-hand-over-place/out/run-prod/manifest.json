@@ -1,0 +1,85 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-28a/scripts/d28a_prod_driver.py",
+    "--run-dir",
+    "<run dir>"
+  ],
+  "campaign": "handover",
+  "checkpoint": "var/runs/handover-28a-place-prod-20261220T234518/checkpoint.jsonl",
+  "created": "2026-12-20T23:45:18+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-28a",
+  "expected_units": 100,
+  "git_dirty": false,
+  "git_head": "28a39abce36da236171babc9b5a4fe79e88ff878",
+  "heartbeat_means": "Refreshed by the launcher once with the sh pid, by the driver at start with its own pid, at each cell's record, and every 60 s by a thread of the driver while its process lives. A cell's checkpoint record means it ended: ok, stop raised, not reached (killed over its 1 h budget) or raised.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "28a",
+  "purpose": "handover prompt 28a, Part A (section 1), on the Mac Studio (Python 3.13.16) in the main checkout on the dispatch SHA 28a39abce: where T's hand-over belongs. For LambdaCDM and QCD at production's 50 k (p2_backgrounds.K_INV_MPC): the exact phase's domain top at TOP_EFOLDS 2, 1 and 0 (set in the cell's process only; solve or reason, K's own error and 2 theta admixture against depth, Radau's steps, the change below z_e2), and at every candidate point -- every extremum of the numerical T from the highest top that solves down to z_e4, and the fixed depths N = 0, 0.25, ..., 3.5 below it -- prompt 28's readings (a) f's spline, (b) the numerical T and its consumer, (c) the representation at every top that covers the point, with (c)'s split into ln M, (1+z) dlnM/dz, phi and omega against the representation evaluated directly, and (a), (b) again on production's grid refined by two near the switch node; with prompt 28's points at top 2 compared bit for bit with its records. Three numerical levels (prod 1e-13/3e-11, tight 1e-15/3e-13, tightest 1e-16/3e-14). 100 cells, each a child process, at most 2 at once, 1 h wall-clock budget per cell (over budget = not reached); Ray-free, no datastore, no lock; estimate about 1.9 h of wall time at two cells at once (about 13,700 s of cell time), high case about 5.7 h: formed from off-list cells timed at the dispatch SHA on this host, two at once, as driver wall or cell wall (LambdaCDM 2e6 26 s; QCD 2e5 139 s, 3e7 205 s, 2.5e8 602 s), each against prompt 28's driver wall at the nearest of production's k (LambdaCDM x3.3; QCD x7.0, x6.6, x8.5), applied to prompt 28's 100 recorded cell walls piecewise in log k (LambdaCDM about 1,350 s, QCD about 12,300 s); the largest cell about 670 s, inside the 1 h budget; the high case is three times that; see var/handover-28a/state/terms.md section D",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-28a-place-prod-20261220T234518",
+  "scope": "100 cells = 2 models x 50 k of d28a_prod.py (imports prompt 28's d28_prod.py and docs/handover/collocation-domain/scripts/p2_backgrounds.py, unedited, hash-checked); no store, no Ray, no lock; records in this run directory only; terms fixed in var/handover-28a/state/terms.md before this manifest",
+  "script": "var/handover-28a/scripts/d28a_prod_driver.py",
+  "script_sha256": "79d8ff6490feb17cc9875c86de125f50dedac1bd8d33a2678fbd88d17206012d",
+  "unit": "cells"
+}

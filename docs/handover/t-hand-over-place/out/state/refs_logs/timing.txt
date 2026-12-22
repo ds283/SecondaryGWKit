@@ -1,0 +1,4 @@
+qawo 1: 48 s
+fcc 1: 115 s
+qawo 2: 52 s
+fcc 2: 378 s

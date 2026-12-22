@@ -1,0 +1,12 @@
+run id      handover-28a-place-prod-20261220T234518
+run dir     /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-28a-place-prod-20261220T234518
+manifest    /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-28a-place-prod-20261220T234518/manifest.json
+checkpoint  /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-28a-place-prod-20261220T234518/checkpoint.jsonl
+expected    100 cells
+scripts     {'d28a_common.py': 'd446e3032230f736c477bd94e8952b3ed2792f826636b6c5f546678f0bec2e46', 'd28a_prod.py': '2f05fcf3a5e660bf46ff40289deb5ca7b38fa0ba75321b13a9bd08e59c4d4d36', 'd28a_prod_driver.py': '79d8ff6490feb17cc9875c86de125f50dedac1bd8d33a2678fbd88d17206012d', 'd28a_prod_launch.py': 'f9e85288e4f23a624690660e9f7d7b570bcfbda3c247a36b25f26ea45e2386d7', 'd28a_cells.py': 'c081a642e6c5fc3dd830f21fb2f104f9c6df0ce29ab8fc498f8aa8859c996407', 't-stop-depth/scripts/d28_common.py': '6297b98cbffdab8989774fe66fe7cd134f9fc98358566474991b248dbf262010', 't-stop-depth/scripts/d28_prod.py': 'fba1a6511f2eec277172de3cdafee3c65ce2120da68c2e445b4608efb290bc90', 't-stop-depth/scripts/d28_cells.py': 'e446ec35063dbac7cae923a160fee7186c1563c18eef4df17e28944a68d4ccac', 't-stop-depth/scripts/d28_checks.py': '83aaa729fe2c3d3eca9b0e98314b246a1a799cefa1556defba91241cb81cc374', 'docs/handover/residue-25/scripts/r25_cells.py': 'b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544', 'docs/handover/b2/scripts/b2_cells.py': '0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931', 'docs/handover/realistic_large_x.py': 'c1cd3598c23a52051a0eb2695bf67977265383b5fa02977fb61d8251c2cd98a3', 'tools/filon_reference.py': 'd37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be', 'docs/handover/collocation-domain/scripts/p2_backgrounds.py': '03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025'}
+sh pid      48023 (nohup execs sh; sh runs the driver as its child)
+command     /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-28a/scripts/d28a_prod_driver.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-28a-place-prod-20261220T234518; exit $?
+launcher    pid 48015, exiting without waiting
+23:45  up 27 days, 13:31, 2 users, load averages: 2.45 2.79 3.04
+2026-12-20T23:45:07.720663 var/handover-28a/state/terms.md
+2026-12-20T23:45:18.844054 var/runs/handover-28a-place-prod-20261220T234518/manifest.json

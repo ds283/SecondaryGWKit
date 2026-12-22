@@ -1,0 +1,17 @@
+top 2 b=0|N=2.25|Ep|together|980       total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.04bc9b113a1e0p-40 p28 0x1.04bc9b113a1e0p-40
+top 2 b=0|N=2.25|R|together|980        total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.04bd029c07358p-40 p28 0x1.04bd029c07358p-40
+top 2 b=0|N=2.25|Ep|together|1e+08     total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.7e27bb831cc66p-87 p28 0x1.7e27bb831cc66p-87
+top 2 b=0|N=2.25|R|together|1e+08      total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.7e27a3c07ce27p-87 p28 0x1.7e27a3c07ce27p-87
+top 2 b=0|N=3.5|Ep|together|980        total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.04bc9b11399e2p-40 p28 0x1.04bc9b11399e2p-40
+top 2 b=0|N=3.5|R|together|980         total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.03ec3a32c88bep-40 p28 0x1.03ec3a32c88bep-40
+top 2 b=0|N=3.5|Ep|together|1e+08      total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.7e27bb831ce49p-87 p28 0x1.7e27bb831ce49p-87
+top 2 b=0|N=3.5|R|together|1e+08       total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.7e43f647ba8c5p-87 p28 0x1.7e43f647ba8c5p-87
+top 0 b=0|N=2.25|Ep|together|980       total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.04bc9b113a1e0p-40 p28 0x1.04bc9b113a1e0p-40
+top 0 b=0|N=2.25|R|together|980        total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.04bd029c07358p-40 p28 0x1.04bd029c07358p-40
+top 0 b=0|N=2.25|Ep|together|1e+08     total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.7e27bb831cc66p-87 p28 0x1.7e27bb831cc66p-87
+top 0 b=0|N=2.25|R|together|1e+08      total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.7e27a3c07ce27p-87 p28 0x1.7e27a3c07ce27p-87
+top 0 b=0|N=3.5|Ep|together|980        total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.04bc9b11399e2p-40 p28 0x1.04bc9b11399e2p-40
+top 0 b=0|N=3.5|R|together|980         total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.03ec3a32c88bep-40 p28 0x1.03ec3a32c88bep-40
+top 0 b=0|N=3.5|Ep|together|1e+08      total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.7e27bb831ce49p-87 p28 0x1.7e27bb831ce49p-87
+top 0 b=0|N=3.5|R|together|1e+08       total== total_abserr== numeric_quad== WKB_Levin== Levin_regions==  total ours 0x1.7e43f647ba8c5p-87 p28 0x1.7e43f647ba8c5p-87
+== check control b=0: top 2 bit-identical, top 0 bit-identical (281.9 s)

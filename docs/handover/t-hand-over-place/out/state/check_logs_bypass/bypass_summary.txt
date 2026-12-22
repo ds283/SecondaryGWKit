@@ -1,0 +1,113 @@
+b=0 N=0.5 * top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-3.271e-13 Ep=-5.014e-13 geo=N_E'-N_E=-1.743e-13 err=1.63e-11 within=True D=+2.194e-08
+  transparency: HOLDS 
+b=0 N=0.75 * top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-4.252e-13 Ep=-3.113e-13 geo=N_E'-N_E=+1.139e-13 err=1.05e-11 within=True D=+9.974e-09
+  transparency: HOLDS 
+b=0 N=1   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-3.908e-13 Ep=-4.181e-13 geo=N_E'-N_E=-2.731e-14 err=1.25e-11 within=True D=-4.693e-08
+  transparency: HOLDS 
+b=0 N=1.25   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-3.986e-13 Ep=-3.633e-13 geo=N_E'-N_E=+3.531e-14 err=6.86e-12 within=True D=-1.163e-07
+  transparency: HOLDS 
+b=0 N=1.5   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-4.299e-13 Ep=-4.496e-13 geo=N_E'-N_E=-1.976e-14 err=6.08e-12 within=True D=-1.707e-07
+  transparency: HOLDS 
+b=0 N=1.75   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-4.652e-13 Ep=-5.378e-13 geo=N_E'-N_E=-7.261e-14 err=8.86e-12 within=True D=-1.471e-06
+  transparency: HOLDS 
+b=0 N=2   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-3.573e-13 Ep=-4.035e-13 geo=N_E'-N_E=-4.619e-14 err=6.19e-12 within=True D=-8.839e-07
+  transparency: HOLDS 
+b=0 N=2.25   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-3.848e-13 Ep=-5.476e-13 geo=N_E'-N_E=-1.628e-13 err=6.83e-12 within=True D=-6.817e-06
+  transparency: HOLDS 
+b=0 N=3.5   top=0 dec_ok=True
+  construction: HOLDS cells=148 E_cells=16 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=+9.792e-14 Ep=-4.574e-14 geo=N_E'-N_E=-1.437e-13 err=5.75e-12 within=True D=+3.512e-03
+  transparency: HOLDS 
+b=0.2 N=0.5 * top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-2.147e-03 Ep=-2.147e-03 geo=N_E'-N_E=-5.995e-15 err=1.39e-12 within=True D=-6.251e-10
+  transparency: HOLDS 
+b=0.2 N=0.75 * top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-2.147e-03 Ep=-2.147e-03 geo=N_E'-N_E=+8.438e-15 err=2.20e-12 within=True D=-5.781e-10
+  transparency: HOLDS 
+b=0.2 N=1 * top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-2.147e-03 Ep=-2.147e-03 geo=N_E'-N_E=+8.882e-15 err=6.63e-13 within=True D=+8.081e-10
+  transparency: HOLDS 
+b=0.2 N=1.25   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-2.147e-03 Ep=-2.147e-03 geo=N_E'-N_E=-4.219e-15 err=4.18e-13 within=True D=+3.794e-09
+  transparency: HOLDS 
+b=0.2 N=1.5   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-2.147e-03 Ep=-2.147e-03 geo=N_E'-N_E=+7.994e-15 err=4.56e-13 within=True D=+4.932e-09
+  transparency: HOLDS 
+b=0.2 N=1.75   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-2.147e-03 Ep=-2.147e-03 geo=N_E'-N_E=-1.998e-15 err=1.09e-12 within=True D=+3.571e-08
+  transparency: HOLDS 
+b=0.2 N=2   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-2.147e-03 Ep=-2.147e-03 geo=N_E'-N_E=+7.772e-15 err=3.18e-13 within=True D=+4.746e-08
+  transparency: HOLDS 
+b=0.2 N=2.25   top=0 dec_ok=True
+  construction: HOLDS cells=136 E_cells=4 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-2.147e-03 Ep=-2.147e-03 geo=N_E'-N_E=-3.331e-15 err=4.76e-13 within=True D=+3.231e-07
+  transparency: HOLDS 
+b=0.2 N=3.5   top=0 dec_ok=True
+  construction: HOLDS cells=148 E_cells=16 E_rows_class=['Sentinel'] bad=0 solves=396
+  stationary: HOLDS 
+  completeness: HOLDS (i)=True (ii)=True none_delegated=True
+  determinism: HOLDS N_E+|K|... E=-2.147e-03 Ep=-2.147e-03 geo=N_E'-N_E=-1.776e-15 err=3.35e-13 within=True D=+2.163e-06
+  transparency: HOLDS 
+spread of N_E over N at b=0 (substitute 3): 5.631e-13
+spread of N_E over N at b=0.2 (substitute 3): 1.998e-14
+control b=0: ok=True bypass=True reads=[] {}
+control b=0.2: ok=True bypass=True reads=[] {}
+ALL HOLD

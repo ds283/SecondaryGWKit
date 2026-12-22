@@ -1,0 +1,61 @@
+### date
+Sun Dec 20 23:10:56 GMT 2026
+### pwd
+/Users/ds283/Documents/Code/SecondaryGWKit
+### hostname
+mps026298.phys.susx.ac.uk
+### git rev-parse HEAD
+28a39abce36da236171babc9b5a4fe79e88ff878
+### git status --short (empty expected)
+[end status]
+### uptime
+23:10  up 27 days, 12:56, 2 users, load averages: 5.11 4.33 3.49
+### sysctl hw.ncpu
+10
+### runregistrykit list
+   levin-phase-floor-04-remove-20261025T231110                done          28/28  55d 23h  levin-phase-floor prompt 04 on the Mac Studio (mps026298; Python 3.13.16): remove the floor. The code runs from the git worktree /Users/ds283/Documents/Code/SecondaryGWKit-lpf04-98e68d3 at 98e68d3e1b60e6de4378b7d9aded3a120d6088a9 (98e68d3, the tree prompt 03 ran at; this manifest's git_head is the main checkout's, where the scripts live). Re-runs the seven depth-20 A3 v2 QuadSourceIntegral rows R1-R7 of prompt 03 in-process, Ray-free on a read-only stand-in ShardedPool, under the arms of prompt 04 section 2 patched at PrimitivePhase.theta_mod_2pi: 28 units in order P@1e-7, X@1e-7, A@1e-7, X@1e-8 x R1..R7; M0 on P; X/A budget 3x the row's P wall; up to about 4 h  · unit X-1e-8-R7 done
+   handover-12-r8-reference-20261025T210551                   done              -  56d 02h  handover prompt 12, R8 on the Mac Studio (mps026298; tree 8a02f0c, B1 code 049c7c8; Python 3.13.16): reference rehearsal build (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint is expected to differ from R3's 39809dca (rrk-v020-adoption-03-reference-20261018T232838) in QuadSource and QuadSourceIntegral only  · CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete
+   levin-phase-floor-03-instrument-20261025T194950            done            7/7  56d 03h  levin-phase-floor prompt 03 on the Mac Studio (mps026298; tree 98e68d3; Python 3.13.16): re-run the seven depth-20 A3 v2 QuadSourceIntegral rows R1-R7 of prompt section 1 in-process, Ray-free on a read-only stand-in ShardedPool, with transparent wrappers on adaptive_levin_sincos and build_phase_groups; M0 bit-identity per row; per-row pickles in this run directory; about 25-30 min  · row R7 done: M0 holds
+   py313-venv-02-resumed-c-20261025T165549                    done              -  56d 06h  py313-venv prompt 02, R7 on the Mac Studio (mps026298; tree c9026af; Python 3.13.16, ray 2.59.0, SQLAlchemy 2.0.55; datastorekit 0.5.0 f47b9a2, raypoolkit 0.3.0 67a75b9, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py 5b984c75): third launch of the resumed rehearsal build, --resume, run to done; the resumed store must equal 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete
+   py313-venv-02-resumed-b-20261025T165402                    killed            -  56d 06h  py313-venv prompt 02, R7 on the Mac Studio (mps026298; tree c9026af; Python 3.13.16, ray 2.59.0, SQLAlchemy 2.0.55; datastorekit 0.5.0 f47b9a2, raypoolkit 0.3.0 67a75b9, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py 5b984c75): second launch of the resumed rehearsal build, --resume, to be killed by SIGTERM in CALCULATE QUADRATIC SOURCE INTEGRALS; the resumed store must equal 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS
+   py313-venv-02-resumed-a-20261025T165114                    killed            -  56d 06h  py313-venv prompt 02, R7 on the Mac Studio (mps026298; tree c9026af; Python 3.13.16, ray 2.59.0, SQLAlchemy 2.0.55; datastorekit 0.5.0 f47b9a2, raypoolkit 0.3.0 67a75b9, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py 5b984c75): first launch of the resumed rehearsal build (same scope as reference), to be killed by SIGTERM in CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT; the resumed store must equal 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT
+   py313-venv-02-reference-20261025T164631                    done              -  56d 06h  py313-venv prompt 02, R7 on the Mac Studio (mps026298; tree c9026af; Python 3.13.16, ray 2.59.0, SQLAlchemy 2.0.55; datastorekit 0.5.0 f47b9a2, raypoolkit 0.3.0 67a75b9, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py 5b984c75): reference rehearsal build (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint must equal 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete
+   py313-venv-02-reference-20261025T163202                    failed            -  56d 06h  py313-venv prompt 02, R7 on the Mac Studio (mps026298; tree aac52bc; Python 3.13.16, ray 2.59.0, SQLAlchemy 2.0.55; datastorekit 0.5.0 f47b9a2, raypoolkit 0.3.0 67a75b9, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py 5b984c75): reference rehearsal build (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint must equal 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · quadsource_atol_sweep --build: bootstrapping a local Ray instance (num_c
+   handover-07-a3-v2-20261022T211155                          done              -  59d 02h  handover prompt 07: A3 v2, the LambdaCDM store rebuilt from scratch at QuadSourceIntegral atol 1e-32 rtol 1e-7 (main.py 9280-item work list, 8 k over 1e5-3e8/Mpc, zend 0.1, 6 cpus) on the Mac Studio at b90752d; R4 (handover 06) reproduced 39809dca on this host; estimated 39-44 h  · CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete
+   handover-06-resumed-c-20261022T200159                      done              -  59d 04h  handover prompt 06, R4 on the Mac Studio (mps026298; tree 3152af9; datastorekit 0.5.0 f47b9a2, raypoolkit 0.2.0 eaef0ce6, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py b2fa4ef1): third launch of the resumed rehearsal build, --resume, run to done; the resumed store must end equal to 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete
+   handover-06-resumed-b-20261022T200009                      killed            -  59d 04h  handover prompt 06, R4 on the Mac Studio (mps026298; tree 3152af9; datastorekit 0.5.0 f47b9a2, raypoolkit 0.2.0 eaef0ce6, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py b2fa4ef1): second launch of the resumed rehearsal build, --resume, to be killed by SIGTERM in CALCULATE QUADRATIC SOURCE INTEGRALS; the resumed store must end equal to 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS
+   handover-06-resumed-a-20261022T195718                      killed            -  59d 04h  handover prompt 06, R4 on the Mac Studio (mps026298; tree 3152af9; datastorekit 0.5.0 f47b9a2, raypoolkit 0.2.0 eaef0ce6, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py b2fa4ef1): first launch of the resumed rehearsal build (same scope as reference), to be killed by SIGTERM in CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT; the resumed store must end equal to 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT
+   handover-06-reference-20261022T195228                      done              -  59d 04h  handover prompt 06, R4 on the Mac Studio (mps026298; tree 3152af9; datastorekit 0.5.0 f47b9a2, raypoolkit 0.2.0 eaef0ce6, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py b2fa4ef1): reference rehearsal build (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint must equal 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete
+
+152 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 152 finished; 0 with no host recorded.
+### shasum -c script_hashes
+### shasum -a 256 -c (16 scripts from out/script_hashes.md)
+scripts/build_d28.py: OK
+scripts/d28_cells.py: OK
+scripts/d28_checks.py: OK
+scripts/d28_common.py: OK
+scripts/d28_fixture_driver.py: OK
+scripts/d28_fixture_launch.py: OK
+scripts/d28_prod.py: OK
+scripts/d28_prod_driver.py: OK
+scripts/d28_prod_launch.py: OK
+scripts/d28_tables.py: OK
+scripts/d28_topup_driver.py: OK
+scripts/d28_topup_launch.py: OK
+scripts/refs_d28_driver.py: OK
+scripts/refs_d28_launch.py: OK
+scripts/refs_d28_score.py: OK
+scripts/refs_d28_time.py: OK
+exit 0
+### imported files
+b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544  docs/handover/residue-25/scripts/r25_cells.py
+0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931  docs/handover/b2/scripts/b2_cells.py
+c1cd3598c23a52051a0eb2695bf67977265383b5fa02977fb61d8251c2cd98a3  docs/handover/realistic_large_x.py
+d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  tools/filon_reference.py
+### git diff --stat 13d0b01ee 28a39abce
+ .../handover/28a-where-the-t-hand-over-belongs.md  | 420 +++++++++++++++++++++
+ prompts/handover/IMPLEMENTATION_STATE.md           |  14 +-
+ prompts/handover/README.md                         |  47 ++-
+ prompts/handover/orchestrator/README.md            |   1 +
+ prompts/handover/orchestrator/prompt-28a.md        | 180 +++++++++
+ 5 files changed, 648 insertions(+), 14 deletions(-)

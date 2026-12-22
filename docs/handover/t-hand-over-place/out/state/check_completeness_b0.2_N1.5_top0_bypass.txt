@@ -1,0 +1,23 @@
+(ii)'s comparator: exact_with_the_geometry_of(R) with R's _friction_F on each ExactTkFunctions (prompt 25's, ruling 1 there)
+(i) E'+all five vs R:
+   total         hybrid, D = {}   4.9847338478208695e-12    0x1.5ec4fb643e684p-38    | R unwrapped 4.9847338478208695e-12    0x1.5ec4fb643e684p-38    bit-identical
+   total_abserr  hybrid, D = {}   8.724288071332812e-23     0x1.a5e17486855e8p-74    | R unwrapped 8.724288071332812e-23     0x1.a5e17486855e8p-74    bit-identical
+   numeric_quad  hybrid, D = {}   4.641417386643231e-12     0x1.469c57aaec508p-38    | R unwrapped 4.641417386643231e-12     0x1.469c57aaec508p-38    bit-identical
+   WKB_Levin     hybrid, D = {}   3.4331646117763847e-13    0x1.828a3b95217b8p-42    | R unwrapped 3.4331646117763847e-13    0x1.828a3b95217b8p-42    bit-identical
+(ii) R-all five vs E':
+   total         hybrid, D = all  4.984733868371393e-12     0x1.5ec4fb7c816c0p-38    | exact_with_the_geometry_of(R) 4.984733868371393e-12     0x1.5ec4fb7c816c0p-38    bit-identical
+   total_abserr  hybrid, D = all  9.573362236916299e-25     0x1.2847fd6ad5ecdp-80    | exact_with_the_geometry_of(R) 9.573362236916299e-25     0x1.2847fd6ad5ecdp-80    bit-identical
+   numeric_quad  hybrid, D = all  4.641417403413615e-12     0x1.469c57beb8da2p-38    | exact_with_the_geometry_of(R) 4.641417403413615e-12     0x1.469c57beb8da2p-38    bit-identical
+   WKB_Levin     hybrid, D = all  3.4331646495777834e-13    0x1.828a3bdc891e0p-42    | exact_with_the_geometry_of(R) 3.4331646495777834e-13    0x1.828a3bdc891e0p-42    bit-identical
+disjointness (b2_cells.ACCESSORS), accessor -> term:
+   QuadSource.functions.source    f
+   T.T                            Tnum
+   T.dT_dz                        Tnum
+   T.phase                        Tphase
+   T.omega                        Tphase
+   T.M                            Tamp
+   T.dlnM_dz                      Tamp
+   Gk.phase                       G
+   Gk.sin_amplitude               G
+   9 accessors, 0 in two terms []
+== check completeness b=0.2 N=1.5 top 0: HOLDS (156.3 s; 9 solves, failing sector None)

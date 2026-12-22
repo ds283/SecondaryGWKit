@@ -1,0 +1,4 @@
+E  : total 0x1.5ec4fb7c81720p-38 / 0x1.5ec4fb7c81720p-38, total_abserr 0x1.35f9bcf5e4dcfp-80 / 0x1.35f9bcf5e4dcfp-80, 7 groups, regions 13 / 13, max depth 2 / 2: bit-identical
+Ep : total 0x1.5ec4fb7c81732p-38 / 0x1.5ec4fb7c81732p-38, total_abserr 0x1.303e6864392dep-80 / 0x1.303e6864392dep-80, 7 groups, regions 13 / 13, max depth 2 / 2: bit-identical
+R  : total 0x1.5ec4f546f8badp-38 / 0x1.5ec4f546f8badp-38, total_abserr 0x1.7ea880f104d5ap-75 / 0x1.7ea880f104d5ap-75, 7 groups, regions 572 / 572, max depth 12 / 12: bit-identical
+== check determinism b=0.2 N=2.25 top 0: HOLDS (170.1 s; 12 solves, failing sector None)

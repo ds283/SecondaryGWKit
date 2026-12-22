@@ -388,8 +388,8 @@ its decision questions and opens its record with direct numeric answers.
 | **27** | **The $G$ policy's contract and vocabulary** (B3 + C2) | laptop, worktree | C2 first, **decided 2026-12-17 by the user: delete** `maximize-numeric` and its unreachable branch. The user adds that `GkSourcePolicy`, and any $T$ equivalent, may not be needed at all after the repair, so the prompt first asks whether the policy layer still decides anything. If it does: B3's refusal at the point of detection, `_classify_crossover`'s missing tests, the gated dump, warnings that keep the offending value. If it does not: its removal, which subsumes B3 | its tests; a rehearsal pair if a stored value moves | B3, C2 |
 | **28** | **The $T$ hand-over depth after the repair** (E1 + E2) | laptop, Ray-free | As $x_T$ moves from $e^4$ through today's $\approx 15.5$ towards $z_{e2}$: $f$, $T_{\rm num}$, the exact representation and its consumer splines, on production's LambdaCDM and QCD at the 50 $k$; and $D$ end to end on 25's fixture at $b = 0$ and $0.2$, **at large response $x$** (D2, decided). Where is $D$ least, which term bounds it, and is the exact phase sound at the new stop (its margin below $z_{e2}$, $K$'s own error, the match)? Ends in the user's decision on the stop window | the depth's trade-off on the grid that ships | E1, E2 (measurement) |
 | **28a** | **Where the $T$ hand-over belongs** (D9's optimisation for $T$; added 2026-12-20) | **Mac Studio**, Ray-free, no lock; records committed on the laptop (moved 2026-12-20 by the user: its runs take most of a day) | With the exact phase's top raised to $z_{e1}$ and $z_{e0}$: does $K$ solve there, and what does it change below $z_{e2}$? At every extremum and every fixed depth $N$ in steps of 0.25: each side's error as the consumer receives it, the representation's split into its splines, and the depth where the two sides cross; position against grid density; $D$ on 25's fixture up towards horizon crossing. **Writes the method down for 29.** Ends in the user's choice of method and of $T$'s place, provisional until 30 (D10) | the method, and $T$'s side of the trade | E2 (measurement, completed) |
-| **29** | **The $G$ geometry after the repair** (D1, and B4's measurement; **re-scoped 2026-12-20**: $G$'s hand-over placed by 28a's method, as D9 asks) | Ray-free, with a read-only check against A3 v2's stored classification on the Mac Studio. **Its runs go on the Mac Studio if they take hours** (re-marked 2026-12-20: "laptop" was inherited from prompt 13, whose cells cost seconds); records on the laptop | Where on the grid that ships is numeric $G$ consumed near its cut, at how many rad per interval, and what does it hand on? What do L1–L3 moved shallower hand on against the exact WKB $G$? What is the overlap in grid intervals under each? Then 28a's method applied to $G$, assembled from its many $z_{\rm source}$: each side's error at extrema and at fixed depths. Ends in the user's choice of $G$'s levers and place, and in **D7** | $G$'s geometry | D1, B4 (measurement), D7 |
-| **30** | **The hand-over geometry, implemented** (28a's and 29's remedies as **one** remedy for $T$ and $G$, and C1) | laptop code in a worktree; rehearsal pairs on the Mac Studio under the lock | $T$'s and $G$'s places fixed together, with whatever they share (`TOP_EFOLDS`, `find_phase_extremum` or a fixed-depth stop, the consumers' switch). The stop's root tolerance justified by a perturbation measurement (C1), or retired if the place is a fixed depth; predictions fixed before the pairs | rule 7 pairs, LambdaCDM and QCD | E2 (remedy), C1, D1 (remedy) |
+| **29** | **The $G$ geometry after the repair** (D1, and B4's measurement; **re-scoped 2026-12-20**: $G$'s hand-over placed by 28a's method, as D9 asks) | Ray-free, with a read-only check against A3 v2's stored classification on the Mac Studio. **Its runs go on the Mac Studio if they take hours** (re-marked 2026-12-20: "laptop" was inherited from prompt 13, whose cells cost seconds); records on the laptop | Where on the grid that ships is numeric $G$ consumed near its cut, at how many rad per interval, and what does it hand on? What do L1–L3 moved shallower hand on against the exact WKB $G$? What is the overlap in grid intervals under each? Then 28a's method applied to $G$, assembled from its many $z_{\rm source}$: each side's error at extrema and at fixed depths. Ends in the user's choice of $G$'s levers and place, and in **D7**. **By D10 (2026-12-22):** every criterion that applies to $G$ is reported, none chosen beforehand, and $T$ is held at $N = 1.5$ | $G$'s geometry | D1, B4 (measurement), D7 |
+| **30** | **The hand-over geometry, implemented** (28a's and 29's remedies as **one** remedy for $T$ and $G$, and C1) | laptop code in a worktree; rehearsal pairs on the Mac Studio under the lock | $T$'s and $G$'s places fixed together, with whatever they share (`TOP_EFOLDS`, `find_phase_extremum` or a fixed-depth stop, the consumers' switch). The stop's root tolerance justified by a perturbation measurement (C1), or retired if the place is a fixed depth; predictions fixed before the pairs. **By D10 (2026-12-22):** each cosmology declares its hand-over depth in e-folds, stored with its other numbers; $T$'s is provisionally $N = 1.5$ on both models | rule 7 pairs, LambdaCDM and QCD | E2 (remedy), C1, D1 (remedy) |
 | **31** | **B4's invariant**, if 30 does not take it | as 30 | The overlap in grid intervals on 30's geometry; `[03-gksource-wkb-holes-…]` re-measured | a pair if values move | B4 |
 | **32** | **The acceptance build** | Mac Studio, lock, registered and detached | Production scope at the final tree, and the readers; **a QCD component** (§6 item 8), kept small in cost | the store §6 is scored on | — |
 | **33** | **Acceptance scoring** | read-only on the Mac Studio, records on the laptop | §6 items 1–8; the seam-band rows against a converged reference (A3 v2's are three code generations stale) | the campaign | — |
@@ -897,6 +897,60 @@ optimisation. Prompt **28a** completes $T$'s measurement; prompt **29** applies 
 prompt **30** fixes one remedy for both (§3, "Re-planned 2026-12-20"). The same day the user
 declined an issue for a feature narrower than the collocation solver's node spacing: declaring
 such a feature as a break point is the cosmology's responsibility.
+
+**Amended 2026-12-22 by D10:** 28a's measurement moves $T$'s provisional place from (d) to $N = 1.5$.
+
+**D10 — how the hand-over is placed, and $T$'s place. DECIDED 2026-12-22 by the user, provisionally until
+prompt 30: $T$ hands over at $N = 1.5$ e-folds inside the horizon, on LambdaCDM and on QCD.** The
+evidence is prompt 28a's [`docs/handover/T-HAND-OVER-PLACE.md`](../../docs/handover/T-HAND-OVER-PLACE.md):
+§4 is the method, §5 the criteria's picks and §7 the options. The record recommended none.
+
+The user's words, exactly:
+
+> I'm not sure I see a rationale for choosing any one criterion. The answer is a single number, where the handover happens (or a rule for fixing it), that produces the best compromise among all the criteria.
+
+> For the choice: it seems to me that we should allow each cosmology to declare where the handover happens, in terms of e-folds `N` inside the horizon. This should be stored in the datastore along with the other cosmology numbers, so that the datastore is self-documenting and does not need to be read in conjunction with the code (and the code's numbers may change anyway). For LambdaCDM it seems that we should put the `T` handover at `N=1.5` e-folds inside the horizon. [...] It seems practical to stay away from the `omega^2 < 0` regime without making that an immutable piece of dogma.
+
+> I am not sure I see a rationale for picking any particular choide for QCD, and probably `N=1.5` is sufficiently good also
+
+> I didn't mean to pre-judge what we would find in the measurement for `G`.
+
+The third quotation corrects a slip in the message the second comes from, which had `G` for QCD; the
+elision marks where it stood.
+
+**What it decides:**
+- **The method.** No single criterion places the hand-over. All of them are computed, and the place is
+  the best compromise among them. Prompt 29 reports every criterion that applies to $G$.
+- **$T$'s place:** $N = 1.5$ on both models. Prompt 30 may revisit it when it fixes $T$'s and $G$'s
+  places together.
+- **$G$'s place is open.** Prompt 29 measures it, and nothing here anticipates the answer.
+- **A requirement on prompt 30:** each cosmology declares its hand-over depth, as e-folds $N$ inside the
+  horizon, and the datastore stores it with the cosmology's other numbers.
+- **$\omega_{\rm eff}^2 < 0$ is avoided as a practical preference**, not as a rule.
+
+**Context** (the orchestrator's and the record's, not the user's words):
+- **At $N = 1.5$** ($x_T \approx 2.59$), medians over the 50 $k$, against today's stop. $\omega_{\rm eff}^2 > 0$ there at
+  every $k$ on both models.
+
+  | | LambdaCDM | QCD |
+  |---|---|---|
+  | worst consumer error in $T$ and $dT/dz$ | $4.50\times10^{-5} \to 6.92\times10^{-8}$ | $3.75\times10^{-5} \to 6.61\times10^{-6}$ |
+  | $f$'s spline | $2.52\times10^{-4} \to 5.75\times10^{-8}$ | $2.25\times10^{-4} \to 1.24\times10^{-5}$ |
+  | $k$ where the representation holds prompt 18's bar | $50 \to 50$ | $39 \to 33$ |
+
+- **On LambdaCDM all four model criteria pick $N = 1.5$.** On QCD the median worst error is the same from
+  $N = 0.75$ to 2.76, set by the discontinuity and the ripple above it, so the figures there do not single
+  out a depth.
+- **For prompt 29:** $T$ is held at $N = 1.5$ in the end-to-end runs that move $G$. On the fixture the two
+  errors add: over $T$'s nine depths, with $G$ fixed at $N = 3.5$, $G$'s term $A_G$ varies by at most 3.2 %
+  at the eight rungs where it exceeds $10^{-10}$ (table B.10). This is shown at one depth of $G$ only.
+- **For prompt 30, suggested and not yet decided:**
+  - the declared depth is matched when a cosmology is looked up, so that a changed depth cannot reuse
+    rows made at another. A new depth is then a new cosmology row, and everything under it is recomputed;
+  - the exact phase's domain top follows from the declared depth. $N = 1.5$ needs `TOP_EFOLDS` at 1, and
+    today that constant is shared by $T$ and $G$ (`[28a-t-and-g-share-one-top-efolds]`);
+  - $T$'s numerical run ends at a fixed depth, so its search for an extremum, and C1's root tolerance for
+    it, fall away. The exit time at a depth of 1.5 is not stored today.
 
 ---
 

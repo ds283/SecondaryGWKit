@@ -1,0 +1,3 @@
+(ii)'s comparator: exact_with_the_geometry_of(R) with R's _friction_F on each ExactTkFunctions (prompt 25's, ruling 1 there)
+RAISED ValueError: x=1.1976 too small (minimum value=1.6248)
+== check completeness b=0.2 N=0.75 top 0: FAILS (159.8 s; 9 solves, failing sector None)

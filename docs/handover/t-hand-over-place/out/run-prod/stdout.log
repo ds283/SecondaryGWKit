@@ -1,0 +1,203 @@
+# d28a_prod_driver header {"script": "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-28a/scripts/d28a_prod_driver.py", "scripts_sha256": {"d28a_common.py": "d446e3032230f736c477bd94e8952b3ed2792f826636b6c5f546678f0bec2e46", "d28a_prod.py": "2f05fcf3a5e660bf46ff40289deb5ca7b38fa0ba75321b13a9bd08e59c4d4d36", "d28a_prod_driver.py": "79d8ff6490feb17cc9875c86de125f50dedac1bd8d33a2678fbd88d17206012d", "d28a_prod_launch.py": "f9e85288e4f23a624690660e9f7d7b570bcfbda3c247a36b25f26ea45e2386d7", "d28a_cells.py": "c081a642e6c5fc3dd830f21fb2f104f9c6df0ce29ab8fc498f8aa8859c996407", "t-stop-depth/scripts/d28_common.py": "6297b98cbffdab8989774fe66fe7cd134f9fc98358566474991b248dbf262010", "t-stop-depth/scripts/d28_prod.py": "fba1a6511f2eec277172de3cdafee3c65ce2120da68c2e445b4608efb290bc90", "t-stop-depth/scripts/d28_cells.py": "e446ec35063dbac7cae923a160fee7186c1563c18eef4df17e28944a68d4ccac", "t-stop-depth/scripts/d28_checks.py": "83aaa729fe2c3d3eca9b0e98314b246a1a799cefa1556defba91241cb81cc374", "docs/handover/residue-25/scripts/r25_cells.py": "b280e560127db1cfbd574ff0cedd9606aead7b257b7bff5f280f4d7ab8469544", "docs/handover/b2/scripts/b2_cells.py": "0a8ae0ebdf6ff0727a46d3f8b02eca14ae2aa51df329a4d266674ca04519f931", "docs/handover/realistic_large_x.py": "c1cd3598c23a52051a0eb2695bf67977265383b5fa02977fb61d8251c2cd98a3", "tools/filon_reference.py": "d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be", "docs/handover/collocation-domain/scripts/p2_backgrounds.py": "03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025"}, "host": "mps026298.phys.susx.ac.uk", "python": "3.13.16 (main, Oct  3 2026, 08:14:15) [Clang 21.0.0 (clang-2100.3.34.2)]", "pid": 48024, "started": "2026-12-20T23:45:20.732851+00:00", "parallel": 2, "budget_s": 3600.0, "units": ["LambdaCDM|1.000000e+05", "LambdaCDM|1.177502e+05", "LambdaCDM|1.386511e+05", "LambdaCDM|1.632619e+05", "LambdaCDM|1.922413e+05", "LambdaCDM|2.263645e+05", "LambdaCDM|2.665446e+05", "LambdaCDM|3.138568e+05", "LambdaCDM|3.695671e+05", "LambdaCDM|4.351660e+05", "LambdaCDM|5.124088e+05", "LambdaCDM|6.033624e+05", "LambdaCDM|7.104604e+05", "LambdaCDM|8.365686e+05", "LambdaCDM|9.850612e+05", "LambdaCDM|1.159912e+06", "LambdaCDM|1.365798e+06", "LambdaCDM|1.608230e+06", "LambdaCDM|1.893694e+06", "LambdaCDM|2.229829e+06", "LambdaCDM|2.625628e+06", "LambdaCDM|3.091682e+06", "LambdaCDM|3.640462e+06", "LambdaCDM|4.286651e+06", "LambdaCDM|5.047540e+06", "LambdaCDM|5.943489e+06", "LambdaCDM|6.998470e+06", "LambdaCDM|8.240713e+06", "LambdaCDM|9.703456e+06", "LambdaCDM|1.142584e+07", "LambdaCDM|1.345395e+07", "LambdaCDM|1.584205e+07", "LambdaCDM|1.865405e+07", "LambdaCDM|2.196518e+07", "LambdaCDM|2.586404e+07", "LambdaCDM|3.045496e+07", "LambdaCDM|3.586078e+07", "LambdaCDM|4.222614e+07", "LambdaCDM|4.972136e+07", "LambdaCDM|5.854700e+07", "LambdaCDM|6.893921e+07", "LambdaCDM|8.117606e+07", "LambdaCDM|9.558498e+07", "LambdaCDM|1.125515e+08", "LambdaCDM|1.325296e+08", "LambdaCDM|1.560539e+08", "LambdaCDM|1.837538e+08", "LambdaCDM|2.163704e+08", "LambdaCDM|2.547766e+08", "LambdaCDM|3.000000e+08", "QCD|1.000000e+05", "QCD|1.177502e+05", "QCD|1.386511e+05", "QCD|1.632619e+05", "QCD|1.922413e+05", "QCD|2.263645e+05", "QCD|2.665446e+05", "QCD|3.138568e+05", "QCD|3.695671e+05", "QCD|4.351660e+05", "QCD|5.124088e+05", "QCD|6.033624e+05", "QCD|7.104604e+05", "QCD|8.365686e+05", "QCD|9.850612e+05", "QCD|1.159912e+06", "QCD|1.365798e+06", "QCD|1.608230e+06", "QCD|1.893694e+06", "QCD|2.229829e+06", "QCD|2.625628e+06", "QCD|3.091682e+06", "QCD|3.640462e+06", "QCD|4.286651e+06", "QCD|5.047540e+06", "QCD|5.943489e+06", "QCD|6.998470e+06", "QCD|8.240713e+06", "QCD|9.703456e+06", "QCD|1.142584e+07", "QCD|1.345395e+07", "QCD|1.584205e+07", "QCD|1.865405e+07", "QCD|2.196518e+07", "QCD|2.586404e+07", "QCD|3.045496e+07", "QCD|3.586078e+07", "QCD|4.222614e+07", "QCD|4.972136e+07", "QCD|5.854700e+07", "QCD|6.893921e+07", "QCD|8.117606e+07", "QCD|9.558498e+07", "QCD|1.125515e+08", "QCD|1.325296e+08", "QCD|1.560539e+08", "QCD|1.837538e+08", "QCD|2.163704e+08", "QCD|2.547766e+08", "QCD|3.000000e+08"], "tree_head": "28a39abce36da236171babc9b5a4fe79e88ff878", "tree_status_short": ""}
+# start LambdaCDM|1.000000e+05 pid 48031
+# start LambdaCDM|1.177502e+05 pid 48032
+[23:45:47] LambdaCDM|1.000000e+05: ok (wall 26.1 s)
+[23:45:47] LambdaCDM|1.177502e+05: ok (wall 26.5 s)
+# start LambdaCDM|1.386511e+05 pid 48085
+# start LambdaCDM|1.632619e+05 pid 48086
+[23:46:14] LambdaCDM|1.386511e+05: ok (wall 26.1 s)
+[23:46:14] LambdaCDM|1.632619e+05: ok (wall 26.5 s)
+# start LambdaCDM|1.922413e+05 pid 48291
+# start LambdaCDM|2.263645e+05 pid 48292
+[23:46:41] LambdaCDM|1.922413e+05: ok (wall 26.1 s)
+[23:46:41] LambdaCDM|2.263645e+05: ok (wall 26.5 s)
+# start LambdaCDM|2.665446e+05 pid 48384
+# start LambdaCDM|3.138568e+05 pid 48385
+[23:47:07] LambdaCDM|2.665446e+05: ok (wall 26.1 s)
+[23:47:08] LambdaCDM|3.138568e+05: ok (wall 26.5 s)
+# start LambdaCDM|3.695671e+05 pid 48802
+# start LambdaCDM|4.351660e+05 pid 48803
+[23:47:34] LambdaCDM|3.695671e+05: ok (wall 26.1 s)
+[23:47:34] LambdaCDM|4.351660e+05: ok (wall 26.5 s)
+# start LambdaCDM|5.124088e+05 pid 48897
+# start LambdaCDM|6.033624e+05 pid 48898
+[23:48:03] LambdaCDM|5.124088e+05: ok (wall 28.1 s)
+[23:48:03] LambdaCDM|6.033624e+05: ok (wall 28.5 s)
+# start LambdaCDM|7.104604e+05 pid 48921
+# start LambdaCDM|8.365686e+05 pid 48922
+[23:48:30] LambdaCDM|7.104604e+05: ok (wall 26.1 s)
+[23:48:30] LambdaCDM|8.365686e+05: ok (wall 26.5 s)
+# start LambdaCDM|9.850612e+05 pid 48958
+# start LambdaCDM|1.159912e+06 pid 48959
+[23:48:57] LambdaCDM|9.850612e+05: ok (wall 26.1 s)
+[23:48:57] LambdaCDM|1.159912e+06: ok (wall 26.6 s)
+# start LambdaCDM|1.365798e+06 pid 48979
+# start LambdaCDM|1.608230e+06 pid 48980
+[23:49:23] LambdaCDM|1.608230e+06: ok (wall 26.1 s)
+# start LambdaCDM|1.893694e+06 pid 49018
+[23:49:26] LambdaCDM|1.365798e+06: ok (wall 28.5 s)
+# start LambdaCDM|2.229829e+06 pid 49027
+[23:49:50] LambdaCDM|1.893694e+06: ok (wall 26.4 s)
+# start LambdaCDM|2.625628e+06 pid 49046
+[23:49:52] LambdaCDM|2.229829e+06: ok (wall 26.5 s)
+# start LambdaCDM|3.091682e+06 pid 49055
+[23:50:17] LambdaCDM|2.625628e+06: ok (wall 26.4 s)
+# start LambdaCDM|3.640462e+06 pid 49087
+[23:50:19] LambdaCDM|3.091682e+06: ok (wall 26.5 s)
+# start LambdaCDM|4.286651e+06 pid 49096
+[23:50:46] LambdaCDM|3.640462e+06: ok (wall 28.4 s)
+[23:50:46] LambdaCDM|4.286651e+06: ok (wall 26.5 s)
+# start LambdaCDM|5.047540e+06 pid 49114
+# start LambdaCDM|5.943489e+06 pid 49115
+[23:51:14] LambdaCDM|5.047540e+06: ok (wall 28.1 s)
+[23:51:15] LambdaCDM|5.943489e+06: ok (wall 28.5 s)
+# start LambdaCDM|6.998470e+06 pid 49317
+# start LambdaCDM|8.240713e+06 pid 49318
+[23:51:43] LambdaCDM|6.998470e+06: ok (wall 28.1 s)
+[23:51:43] LambdaCDM|8.240713e+06: ok (wall 28.5 s)
+# start LambdaCDM|9.703456e+06 pid 49343
+# start LambdaCDM|1.142584e+07 pid 49344
+[23:52:12] LambdaCDM|9.703456e+06: ok (wall 28.1 s)
+[23:52:12] LambdaCDM|1.142584e+07: ok (wall 28.5 s)
+# start LambdaCDM|1.345395e+07 pid 49394
+# start LambdaCDM|1.584205e+07 pid 49395
+[23:52:41] LambdaCDM|1.345395e+07: ok (wall 28.1 s)
+[23:52:41] LambdaCDM|1.584205e+07: ok (wall 28.5 s)
+# start LambdaCDM|1.865405e+07 pid 49476
+# start LambdaCDM|2.196518e+07 pid 49477
+[23:53:08] LambdaCDM|1.865405e+07: ok (wall 26.1 s)
+[23:53:08] LambdaCDM|2.196518e+07: ok (wall 26.4 s)
+# start LambdaCDM|2.586404e+07 pid 49498
+# start LambdaCDM|3.045496e+07 pid 49499
+[23:53:34] LambdaCDM|3.045496e+07: ok (wall 26.1 s)
+# start LambdaCDM|3.586078e+07 pid 49519
+[23:53:37] LambdaCDM|2.586404e+07: ok (wall 28.5 s)
+# start LambdaCDM|4.222614e+07 pid 49530
+[23:54:01] LambdaCDM|3.586078e+07: ok (wall 26.4 s)
+# start LambdaCDM|4.972136e+07 pid 49546
+[23:54:03] LambdaCDM|4.222614e+07: ok (wall 26.4 s)
+# start LambdaCDM|5.854700e+07 pid 49555
+[23:54:28] LambdaCDM|4.972136e+07: ok (wall 26.4 s)
+# start LambdaCDM|6.893921e+07 pid 49577
+[23:54:30] LambdaCDM|5.854700e+07: ok (wall 26.4 s)
+# start LambdaCDM|8.117606e+07 pid 49586
+[23:54:54] LambdaCDM|6.893921e+07: ok (wall 26.4 s)
+# start LambdaCDM|9.558498e+07 pid 49600
+[23:54:57] LambdaCDM|8.117606e+07: ok (wall 26.4 s)
+# start LambdaCDM|1.125515e+08 pid 49609
+[23:55:21] LambdaCDM|9.558498e+07: ok (wall 26.4 s)
+# start LambdaCDM|1.325296e+08 pid 49622
+[23:55:24] LambdaCDM|1.125515e+08: ok (wall 26.4 s)
+# start LambdaCDM|1.560539e+08 pid 49633
+[23:55:48] LambdaCDM|1.325296e+08: ok (wall 26.4 s)
+# start LambdaCDM|1.837538e+08 pid 49828
+[23:55:50] LambdaCDM|1.560539e+08: ok (wall 26.4 s)
+# start LambdaCDM|2.163704e+08 pid 49837
+[23:56:15] LambdaCDM|1.837538e+08: ok (wall 26.4 s)
+# start LambdaCDM|2.547766e+08 pid 49849
+[23:56:17] LambdaCDM|2.163704e+08: ok (wall 26.5 s)
+# start LambdaCDM|3.000000e+08 pid 49858
+[23:56:41] LambdaCDM|2.547766e+08: ok (wall 26.4 s)
+# start QCD|1.000000e+05 pid 49877
+[23:56:44] LambdaCDM|3.000000e+08: ok (wall 26.4 s)
+# start QCD|1.177502e+05 pid 49886
+[23:58:57] QCD|1.000000e+05: ok (wall 134.9 s)
+# start QCD|1.386511e+05 pid 50112
+[23:58:59] QCD|1.177502e+05: ok (wall 135.0 s)
+# start QCD|1.632619e+05 pid 50128
+[00:01:14] QCD|1.386511e+05: ok (wall 136.9 s)
+# start QCD|1.922413e+05 pid 50426
+[00:01:18] QCD|1.632619e+05: ok (wall 139.1 s)
+# start QCD|2.263645e+05 pid 50436
+[00:03:35] QCD|1.922413e+05: ok (wall 140.9 s)
+# start QCD|2.665446e+05 pid 50556
+[00:03:42] QCD|2.263645e+05: ok (wall 143.0 s)
+# start QCD|3.138568e+05 pid 50566
+[00:05:59] QCD|2.665446e+05: ok (wall 143.0 s)
+# start QCD|3.695671e+05 pid 50792
+[00:06:07] QCD|3.138568e+05: ok (wall 145.0 s)
+# start QCD|4.351660e+05 pid 50804
+[00:08:28] QCD|3.695671e+05: ok (wall 149.0 s)
+# start QCD|5.124088e+05 pid 50904
+[00:08:38] QCD|4.351660e+05: ok (wall 151.0 s)
+# start QCD|6.033624e+05 pid 50942
+[00:11:04] QCD|5.124088e+05: ok (wall 155.0 s)
+# start QCD|7.104604e+05 pid 51278
+[00:11:18] QCD|6.033624e+05: ok (wall 159.2 s)
+# start QCD|8.365686e+05 pid 51288
+[00:13:47] QCD|7.104604e+05: ok (wall 163.1 s)
+# start QCD|9.850612e+05 pid 51460
+[00:14:11] QCD|8.365686e+05: ok (wall 173.2 s)
+# start QCD|1.159912e+06 pid 51712
+[00:16:51] QCD|9.850612e+05: ok (wall 183.2 s)
+# start QCD|1.365798e+06 pid 52066
+[00:17:21] QCD|1.159912e+06: ok (wall 189.2 s)
+# start QCD|1.608230e+06 pid 52102
+[00:20:10] QCD|1.365798e+06: ok (wall 199.2 s)
+# start QCD|1.893694e+06 pid 52570
+[00:20:45] QCD|1.608230e+06: ok (wall 203.2 s)
+# start QCD|2.229829e+06 pid 52606
+[00:23:40] QCD|1.893694e+06: ok (wall 209.3 s)
+# start QCD|2.625628e+06 pid 53090
+[00:24:24] QCD|2.229829e+06: ok (wall 219.3 s)
+# start QCD|3.091682e+06 pid 53157
+[00:27:23] QCD|2.625628e+06: ok (wall 223.3 s)
+# start QCD|3.640462e+06 pid 53520
+[00:28:18] QCD|3.091682e+06: ok (wall 233.4 s)
+# start QCD|4.286651e+06 pid 53757
+[00:31:27] QCD|3.640462e+06: ok (wall 243.2 s)
+# start QCD|5.047540e+06 pid 54119
+[00:32:33] QCD|4.286651e+06: ok (wall 255.3 s)
+# start QCD|5.943489e+06 pid 54368
+[00:36:01] QCD|5.047540e+06: ok (wall 273.6 s)
+# start QCD|6.998470e+06 pid 54629
+[00:37:21] QCD|5.943489e+06: ok (wall 287.6 s)
+# start QCD|8.240713e+06 pid 54987
+[00:39:12] QCD|6.998470e+06: ok (wall 191.2 s)
+# start QCD|9.703456e+06 pid 55119
+[00:40:33] QCD|8.240713e+06: ok (wall 191.2 s)
+# start QCD|1.142584e+07 pid 55197
+[00:42:26] QCD|9.703456e+06: ok (wall 193.2 s)
+# start QCD|1.345395e+07 pid 55604
+[00:43:46] QCD|1.142584e+07: ok (wall 193.2 s)
+# start QCD|1.584205e+07 pid 55724
+[00:45:35] QCD|1.345395e+07: ok (wall 189.2 s)
+# start QCD|1.865405e+07 pid 55858
+[00:47:02] QCD|1.584205e+07: ok (wall 195.3 s)
+# start QCD|2.196518e+07 pid 56153
+[00:48:53] QCD|1.865405e+07: ok (wall 197.3 s)
+# start QCD|2.586404e+07 pid 56413
+[00:50:22] QCD|2.196518e+07: ok (wall 199.3 s)
+# start QCD|3.045496e+07 pid 56520
+[00:52:15] QCD|2.586404e+07: ok (wall 201.2 s)
+# start QCD|3.586078e+07 pid 56854
+[00:53:51] QCD|3.045496e+07: ok (wall 209.3 s)
+# start QCD|4.222614e+07 pid 57037
+[00:55:50] QCD|3.586078e+07: ok (wall 215.2 s)
+# start QCD|4.972136e+07 pid 57348
+[00:57:35] QCD|4.222614e+07: ok (wall 223.3 s)
+# start QCD|5.854700e+07 pid 57532
+[00:59:50] QCD|4.972136e+07: ok (wall 239.4 s)
+# start QCD|6.893921e+07 pid 57745
+[01:01:55] QCD|5.854700e+07: ok (wall 259.5 s)
+# start QCD|8.117606e+07 pid 58082
+[01:04:34] QCD|6.893921e+07: ok (wall 283.6 s)
+# start QCD|9.558498e+07 pid 58342
+[01:06:57] QCD|8.117606e+07: ok (wall 301.7 s)
+# start QCD|1.125515e+08 pid 58659
+[01:10:06] QCD|9.558498e+07: ok (wall 331.9 s)
+# start QCD|1.325296e+08 pid 59144
+[01:13:01] QCD|1.125515e+08: ok (wall 363.9 s)
+# start QCD|1.560539e+08 pid 59311
+[01:16:50] QCD|1.325296e+08: ok (wall 404.1 s)
+# start QCD|1.837538e+08 pid 59886
+[01:20:18] QCD|1.560539e+08: ok (wall 436.1 s)
+# start QCD|2.163704e+08 pid 60324
+[01:24:53] QCD|1.837538e+08: ok (wall 482.7 s)
+# start QCD|2.547766e+08 pid 60578
+[01:29:23] QCD|2.163704e+08: ok (wall 544.7 s)
+# start QCD|3.000000e+08 pid 60973
+[01:35:24] QCD|2.547766e+08: ok (wall 629.4 s)
+[01:41:08] QCD|3.000000e+08: ok (wall 703.8 s)
+
+== run ends: 100 of 100 cells recorded; {'ok': 100}; problems []

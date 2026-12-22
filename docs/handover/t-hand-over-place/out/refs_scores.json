@@ -1,0 +1,151 @@
+{
+ "verdicts": [
+  {
+   "point": "b=0, N=0.5",
+   "label": "G+q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.0008676012442713094,
+   "scatter_over_declared": 2.2964269369273e-05
+  },
+  {
+   "point": "b=0, N=0.5",
+   "label": "G+q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.002994132406856468,
+   "scatter_over_declared": 0.00017490922429294907
+  },
+  {
+   "point": "b=0, N=0.5",
+   "label": "G-q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.0018846980622727434,
+   "scatter_over_declared": 0.0001415325253869232
+  },
+  {
+   "point": "b=0, N=0.5",
+   "label": "G-q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0030369876261983828,
+   "scatter_over_declared": 0.0006888814654941578
+  },
+  {
+   "point": "b=0, N=1",
+   "label": "G+q+r",
+   "verdict": "honest",
+   "true_over_declared": 1.0205061449567007e-05,
+   "scatter_over_declared": 5.7123189385462535e-06
+  },
+  {
+   "point": "b=0, N=1",
+   "label": "G+q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0024695566353215895,
+   "scatter_over_declared": 0.00018661140995142035
+  },
+  {
+   "point": "b=0, N=1",
+   "label": "G-q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.00070443217534223,
+   "scatter_over_declared": 0.00018854055689697773
+  },
+  {
+   "point": "b=0, N=1",
+   "label": "G-q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0004026664510961623,
+   "scatter_over_declared": 0.0002003417057723683
+  },
+  {
+   "point": "b=0.2, N=0.5",
+   "label": "G+q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.00043983920435665836,
+   "scatter_over_declared": 5.403510098585237e-06
+  },
+  {
+   "point": "b=0.2, N=0.5",
+   "label": "G+q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0005762146889181288,
+   "scatter_over_declared": 0.000133389534575463
+  },
+  {
+   "point": "b=0.2, N=0.5",
+   "label": "G-q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.001015317731287062,
+   "scatter_over_declared": 5.587529638748765e-05
+  },
+  {
+   "point": "b=0.2, N=0.5",
+   "label": "G-q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0017799604753122203,
+   "scatter_over_declared": 0.00024933038815864214
+  },
+  {
+   "point": "b=0.2, N=1",
+   "label": "G+q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.0004845157198701018,
+   "scatter_over_declared": 2.165488682099698e-06
+  },
+  {
+   "point": "b=0.2, N=1",
+   "label": "G+q-r",
+   "verdict": "honest",
+   "true_over_declared": 0.0008725800122654693,
+   "scatter_over_declared": 4.6053474564687034e-05
+  },
+  {
+   "point": "b=0.2, N=1",
+   "label": "G-q+r",
+   "verdict": "honest",
+   "true_over_declared": 0.00042206652729873996,
+   "scatter_over_declared": 4.2956990080196164e-06
+  },
+  {
+   "point": "b=0.2, N=1",
+   "label": "G-q-r",
+   "verdict": "honest",
+   "true_over_declared": 4.3993692782687984e-05,
+   "scatter_over_declared": 5.184593410461441e-05
+  }
+ ],
+ "counts": {
+  "honest": 16,
+  "dishonest": 0,
+  "between": 0
+ },
+ "cells": {
+  "b=0|N=0.5|R|together|980": {
+   "unit": "b=0|N=0.5|R|together|980",
+   "cell_json_sha256": "522e627db3d06de96875f38283489cc6b3c110fa173e0ed9e6b37aa00f6503b9",
+   "script_sha256": "05bb462cae332b456729d5169c98f717c17c1d67b4cb75951b3e4596c69d394d",
+   "git_head": "28a39abce36da236171babc9b5a4fe79e88ff878",
+   "git_dirty": false
+  },
+  "b=0|N=1|R|together|980": {
+   "unit": "b=0|N=1|R|together|980",
+   "cell_json_sha256": "faac8ac3775ebfee7f72e17478a98106fc6a1a3286f6f114b8c96f1b69de0740",
+   "script_sha256": "05bb462cae332b456729d5169c98f717c17c1d67b4cb75951b3e4596c69d394d",
+   "git_head": "28a39abce36da236171babc9b5a4fe79e88ff878",
+   "git_dirty": false
+  },
+  "b=0.2|N=0.5|R|together|980": {
+   "unit": "b=0.2|N=0.5|R|together|980",
+   "cell_json_sha256": "2dd9b6e8afb5f643e961ffe3d97377a0d19b7922fcb43a4bda234f76e5e8fb8d",
+   "script_sha256": "05bb462cae332b456729d5169c98f717c17c1d67b4cb75951b3e4596c69d394d",
+   "git_head": "28a39abce36da236171babc9b5a4fe79e88ff878",
+   "git_dirty": false
+  },
+  "b=0.2|N=1|R|together|980": {
+   "unit": "b=0.2|N=1|R|together|980",
+   "cell_json_sha256": "cd12d907ba65f3477631d80ed946dbf39f4cdd2d1a370d33c9498cfdec8e1770",
+   "script_sha256": "05bb462cae332b456729d5169c98f717c17c1d67b4cb75951b3e4596c69d394d",
+   "git_head": "28a39abce36da236171babc9b5a4fe79e88ff878",
+   "git_dirty": false
+  }
+ }
+}

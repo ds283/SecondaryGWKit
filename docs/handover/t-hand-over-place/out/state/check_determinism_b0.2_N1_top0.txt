@@ -1,0 +1,2 @@
+RAISED ValueError: x=1.5377 too small (minimum value=1.6248)
+== check determinism b=0.2 N=1 top 0: FAILS (0.0 s; 0 solves, failing sector None)

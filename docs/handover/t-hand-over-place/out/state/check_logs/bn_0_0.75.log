@@ -1,0 +1,16 @@
+RAISED ValueError: x=1.2223 too small (minimum value=1.4142)
+== check construction b=0 N=0.75 top 0: FAILS (0.0 s; 0 solves, failing sector None)
+RAISED ValueError: x=1.2223 too small (minimum value=1.4142)
+== check stationary b=0 N=0.75 top 0: FAILS (0.0 s; 0 solves, failing sector None)
+(ii)'s comparator: exact_with_the_geometry_of(R) with R's _friction_F on each ExactTkFunctions (prompt 25's, ruling 1 there)
+RAISED ValueError: x=1.2223 too small (minimum value=1.4142)
+== check completeness b=0 N=0.75 top 0: FAILS (85.5 s; 9 solves, failing sector None)
+RAISED ValueError: x=1.2223 too small (minimum value=1.4142)
+== check determinism b=0 N=0.75 top 0: FAILS (0.0 s; 0 solves, failing sector None)
+total          wrapped 9.263229785983477e-13      0x1.04bc9aea71df4p-40  unwrapped 9.263229785983477e-13      0x1.04bc9aea71df4p-40  bit-identical
+total_abserr   wrapped 3.219431871466587e-22      0x1.85349726d0494p-72  unwrapped 3.219431871466587e-22      0x1.85349726d0494p-72  bit-identical
+numeric_quad   wrapped -4.4231154853421354e-12    -0x1.373fc3d775d99p-38  unwrapped -4.4231154853421354e-12    -0x1.373fc3d775d99p-38  bit-identical
+WKB_Levin      wrapped 5.349438463940483e-12      0x1.786eea9212516p-38  unwrapped 5.349438463940483e-12      0x1.786eea9212516p-38  bit-identical
+Levin regions (metadata): wrapped 1020, unwrapped 1020; the wrapper's own count 1020
+== check transparency b=0 N=0.75 top 0: HOLDS (72.6 s; 6 solves, failing sector None)
+== (b, N) = (0, 0.75): top None -- the checks do not hold

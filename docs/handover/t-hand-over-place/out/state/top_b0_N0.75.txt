@@ -1,0 +1,1 @@
+{"b": 0.0, "N": 0.75, "top": null, "ok": false, "attempts": [{"top": 0, "holds": {"construction": false, "stationary": false, "completeness": false, "determinism": false, "transparency": true}, "failed_solves": [], "failing_sectors": []}], "fallback_cause_sectors": []}
