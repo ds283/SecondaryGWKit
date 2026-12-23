@@ -18,6 +18,9 @@ in exact radiation), [`fpt_trapezoid_scan.py`](fpt_trapezoid_scan.py) (the small
 `AdaptiveLevin`). Run from the repository root with `PYTHONPATH=.`; none needs Ray or a datastore.
 Every number in §4.2 and §5.2 comes from them.
 
+**Added 2026-12-23.** [`ACCURACY-COMPARISON.md`](ACCURACY-COMPARISON.md) scores their whole numerical
+route against ours in radiation domination, and corrects two statements in §4.2 and §4.3 here.
+
 **Companion.** The one defect this review found on our side is audited separately, in
 [`prompts/perturbation-sound-speed/AUDIT.md`](../../prompts/perturbation-sound-speed/AUDIT.md).
 
