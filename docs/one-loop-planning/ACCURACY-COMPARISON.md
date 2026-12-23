@@ -6,10 +6,11 @@ for the collaborators' report. No production file changed. Companion to
 [`QCD-CROSSOVER-KERNELS-REVIEW.md`](QCD-CROSSOVER-KERNELS-REVIEW.md), which scored only their
 trapezoid rule.
 
-**Amended the same day**, after the paper's published kernel table was read: §2a is new, and answer 1,
-§4 and §5 were rewritten to match.
+**Amended twice the same day.** First, after the paper's published kernel table was read: §2a is new, and
+answer 1, §4 and §5 were rewritten to match. Then §2b, answers 6 and 7 and the row "interpolation
+removed" were added.
 
-Everything outside §2a is **exact radiation domination**, where Kohri and Terada's integral is a
+Everything outside §2a and §2b's source term is **exact radiation domination**, where Kohri and Terada's integral is a
 reference good to $3\times10^{-14}$. §2a scores the paper on its own thermal history, QCD crossover
 included. Nothing here measures **our** code on the QCD background.
 
@@ -29,6 +30,7 @@ included. Nothing here measures **our** code on the QCD background.
 | | median | largest |
 |---|---|---|
 | the paper, everything together | $1.2\times10^{-2}$ | $5.0\times10^{-2}$ |
+| the paper, interpolation removed | $9.0\times10^{-4}$ | $7.8\times10^{-3}$ |
 | the paper, trapezoid rule alone | $7.1\times10^{-4}$ | $7.1\times10^{-3}$ |
 | **ours, as the code is today** | $3.4\times10^{-5}$ | $4.9\times10^{-4}$ |
 | **ours, hand-over at $N=1.5$** (prompt 30, not built) | $5.0\times10^{-6}$ | $5.3\times10^{-6}$ |
@@ -40,7 +42,8 @@ re-implementation. The figure is the kernel's error over its oscillation envelop
 over the code's own integration range; the piece above that range is §3's "head".
 
 **3. Are we doing better?** Yes: by about 330 times today in the median, and by about 2,300 once
-prompt 30 lands. Against their quadrature alone the factor today is about 20.
+prompt 30 lands. If they removed the interpolation error, the factors would be about 26 and 180.
+Against their quadrature alone the factor today is about 20.
 
 **4. Is $10^{-6}$ to $10^{-7}$ our accuracy?** Not quite, in either direction.
 - It is what 28a's fixture shows with $T$ handed over near $N = 2.25$. The code today is worse.
@@ -53,6 +56,15 @@ prompt 30 lands. Against their quadrature alone the factor today is about 20.
 - Ours today: splining the oscillating numerical $T$ and source before the hand-over.
 - Ours after prompt 30: starting $T$ from $T = 1$, $T' = 0$ five e-folds outside the horizon, which is
   `[00-tk-superhorizon-ic-series]` in [`docs/OPEN_ISSUES.md`](../OPEN_ISSUES.md).
+
+**6. Does their source term matter?** Not in radiation, where their coefficients are the correct ones. On
+their own background it is their **largest error in the PTA band**: it lowers the flat-spectrum
+integral by 12 % at 9.6 nHz and 10 % at 27 nHz (§2b). This rests on the September review's derivation of
+the correct source.
+
+**7. Is $k\tau = 400$ late enough?** Not to better than a few per cent. In radiation the averaged kernel there
+is typically 3.7 % from its late-time value, and the flat-spectrum integral is 1.3 % low (§2b). This is a
+choice of when to evaluate, and it would affect us equally if we stopped there.
 
 ## 1. What is scored
 
@@ -136,6 +148,51 @@ is mostly the 1,040 of 1,444 $t$ values packed around the resonance, so do not q
   agreement with 19.7 at a few per mille does not bound the kernels' error. Which node or
   calculation the paper's own check used is not known here.
 
+## 2b. Two errors that are not numerical
+
+`accuracy_fpt_beyond_numerics.py`; output in
+[`accuracy-comparison/beyond-numerics.md`](accuracy-comparison/beyond-numerics.md) and
+[`beyond-numerics-band.md`](accuracy-comparison/beyond-numerics-band.md). Neither error is in any figure of §2
+or §2a, where both sides share the source and the stopping time.
+
+**The source term.** The review's §4.1 finds their three coefficients right only at $w = 1/3$. Here both
+their source and the correct one go through §2a's accurate reference, on their background, so only the
+coefficients differ. Averaged kernel, theirs over correct, minus one:
+
+| $f$ / nHz | flat spectrum | typical size (median weighted by share of a flat spectrum) | $w$ at $k\tau$ = 1, 10 |
+|---|---|---|---|
+| $10^{-3}$ | −0.3 % | 0.2 % | 0.325, 0.333 |
+| 3.40 | −3.4 % | 3 % | 0.235, 0.325 |
+| 9.59 | **−12 %** | 11 % | 0.287, 0.304 |
+| 27.0 | **−10 %** | 11 % | 0.311, 0.267 |
+| 65.5 | −18 % | 17 to 24 % | 0.323, 0.266 |
+
+- **NANOGrav's 14 bins run from 2.0 to 27.7 nHz**, so the last row is above the band.
+- **It is largest where $w$ dips after the mode has entered**, not at entry. The coefficient furthest from
+  right multiplies $\Phi'\Phi'/\mathcal H^2$, which dominates inside the horizon.
+- **Sampling.** Halving the steps in $t$ and $s$ moves the flat-spectrum figure by at most 0.002 at the three
+  frequencies tried ($10^{-3}$, 3.40 and 65.5 nHz). The typical size at 65.5 nHz moves from 17 to 24 %. The
+  other two rows were not repeated.
+- **Normalisation.** The correct source uses $N = (2/3)^2$, which assumes the mode starts in radiation.
+  At their starting time $w$ is 0.322 to 0.333. Using that $w$ instead changes $N$ by 0.6 % at most, and the kernel by twice
+  that, which does not alter the picture.
+- **What it rests on.** The correct coefficients are the review's. `QuadSource.source_function` has the same
+  ratios, but it comes from the same project's derivation, so it is not an independent check.
+
+**Stopping at $k\tau = 400$**, in exact radiation. Half of a flat spectrum comes from averaged kernels more
+than 3.7 % from the late-time value, and a tenth from ones more than 19 % away. The gap falls roughly as
+$1/k\tau$, unevenly, at $s = 0.5$:
+
+| $k\tau$ | $t$ = 0.1 | 0.3 | 0.6 | 1 | 1.6 | 3 | 10 |
+|---|---|---|---|---|---|---|---|
+| 400 | +5.3e-2 | −8.1e-2 | −8.2e-2 | +9.7e-3 | −4.3e-2 | −2.1e-3 | +9.7e-4 |
+| 1600 | −2.2e-2 | −1.3e-2 | +8.3e-3 | +1.5e-3 | −1.2e-2 | −1.1e-3 | −2.3e-5 |
+| 6400 | −3.3e-3 | +4.1e-3 | −4.3e-3 | +2.2e-3 | +2.4e-3 | +4.2e-4 | +1.0e-4 |
+
+Their number of points grows in proportion to $k\tau$, so reaching a late-time value to $10^{-5}$ by their
+method would need of order a thousand times more. This, rather than accuracy at $k\tau = 400$, is where
+Levin quadrature should pay. That was not measured here: our own kernels were scored only at 400.
+
 ## 3. Ours, one ingredient at a time
 
 `accuracy_our_pipeline.py`; output in [`accuracy-comparison/ours.txt`](accuracy-comparison/ours.txt).
@@ -190,7 +247,9 @@ each, exact samples of $T$):
 - $\Omega_{\rm GW}$ for a peaked spectrum was not computed. A narrow spectrum samples few kernels, so it
   averages the error less than a flat one does.
 - Their background and source coefficients were taken as given. The review's §4.1 finds the coefficients
-  wrong away from $w = 1/3$. That is separate from, and on top of, everything here.
+  wrong away from $w = 1/3$. That is separate from, and on top of, everything in §2 and §2a; §2b
+  measures it.
+- The correct source has not been checked by anyone outside this project.
 - Not reported to the authors.
 
 **About ours.**
@@ -210,6 +269,8 @@ each, exact samples of $T$):
 3. Decide whether to take the series start for $T$ first. It is worth a factor of 25 to 6,000 here.
 4. For the paper, quote §2a: it is their own table. The fix on their side is small (more samples per
    oscillation, or a cubic), and they may want to hear of it before the comparison is circulated.
+5. Have §2b's source term derived independently first. It is the larger finding, and the one that would
+   change their spectra.
 
 ## 6. Corrections to the September review
 
@@ -227,9 +288,11 @@ PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/o
 PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_our_pipeline.py --processes 8
 PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_our_pipeline.py --known-cell
 PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_fpt_published_table.py DIRECTORY
+PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_fpt_beyond_numerics.py DIRECTORY --fine 2
+PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_fpt_beyond_numerics.py DIRECTORY --source-only --nodes 9.58631 26.9894
 ```
 
-About two minutes, four minutes, half a minute and seven minutes. The last needs `DIRECTORY` to hold
-`kernel_f0.001nHz.npz`, `kernel_f3.40494nHz.npz` and `kernel_f65.5411nHz.npz` from their `kernels_data/`, and
+About two minutes, four minutes, half a minute, seven, nine and two minutes. The last three need `DIRECTORY` to
+hold `kernel_f<f>nHz.npz` from their `kernels_data/`, for `<f>` = 0.001, 3.40494, 9.58631, 26.9894 and 65.5411, and
 `lattice_gstar_table.txt` from their `core/`. None needs Ray or a datastore. `--json FILE` saves
 the numbers; those behind this page are in [`accuracy-comparison/`](accuracy-comparison/). `accuracy_our_pipeline.py` imports 28a's harness from `docs/handover/t-hand-over-place/scripts/`.

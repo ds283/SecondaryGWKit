@@ -283,14 +283,8 @@ class Node:
         I = (g[0](x) * J[1] - g[1](x) * J[0]) / a
         return np.trapezoid(x * x * I * I, x) / (x[-1] - x[0])
 
-    def kernel(self, t, s):
-        u, v = (t + s + 1) / 2, (t - s + 1) / 2
-        x_in = ETA_IN / max(u, v, 1.0)
-        sol = {q: self.solve(q, x_in, [1.0, 0.0]) for q in {u, v}}
-        exact_g = [lambda x, y=y: y(x)[0] for y in self.g]
-
-        # geometric panels while the source is smooth, uniform ones once it oscillates
-        top = max(u, v, 1.0)
+    def panels_to_400(self, x_in, top):
+        """Gauss-Legendre: geometric panels while the source is smooth, then uniform ones."""
         edges = np.concatenate(
             [np.geomspace(x_in, 1 / top, 40)[:-1]]
             + [np.linspace(1 / top, X_C, int(X_C * top / (2 * pi) * self.panels) + 8)]
@@ -298,7 +292,17 @@ class Node:
         n, wt = np.polynomial.legendre.leggauss(16)
         h = 0.5 * np.diff(edges)
         x = ((edges[:-1] + h)[:, None] + h[:, None] * n).ravel()
-        f = np.outer(h, wt).ravel() * self.source(x, *sol[u](x), *sol[v](x), True)
+        return x, np.outer(h, wt).ravel()
+
+    def kernel(self, t, s):
+        u, v = (t + s + 1) / 2, (t - s + 1) / 2
+        x_in = ETA_IN / max(u, v, 1.0)
+        sol = {q: self.solve(q, x_in, [1.0, 0.0]) for q in {u, v}}
+        exact_g = [lambda x, y=y: y(x)[0] for y in self.g]
+
+        top = max(u, v, 1.0)
+        x, wt = self.panels_to_400(x_in, top)
+        f = wt * self.source(x, *sol[u](x), *sol[v](x), True)
         J = [f @ g(x) for g in exact_g]
         ref = self.averaged(J, exact_g)
 
