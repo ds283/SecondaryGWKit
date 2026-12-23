@@ -24,9 +24,9 @@ E_kernel, one of their approximations at a time, then all together
 | 100 | 0.5 | 50.8 | 50.2 | 8.3e-06 | 9.7e-03 | 1.6e-04 | 8.1e-06 | 9.8e-03 | 1.5e-04 | 1.4e-02 | 2e-14 |
 | 1000 | 0.5 | 501 | 500 | 9.2e-06 | 2.6e-02 | 1.8e-03 | 6.6e-04 | 2.5e-02 | 2.4e-03 | 4.9e-02 | 3e-15 |
 
-Scale-invariant spectrum on their (t, s) grid (1443 x 24), x_c^2 P_h/A^2:
-  late-time closed form 19.7476 (Kohri-Terada: 24 x 0.8222 = 19.7328)
-  exact kernel at x_c = 400 19.4940 (-1.3e-02 of the late-time value)
-  trapezoid: 19.4939 (-5.4e-06 of the exact kernel's); E_kernel at the 10/50/90 % points, weighted by contribution to the integral: 1.0e-04 / 3.8e-04 / 1.1e-03
-  all but interp: 19.4961 (+1.1e-04 of the exact kernel's); E_kernel at the 10/50/90 % points, weighted by contribution to the integral: 1.4e-04 / 7.3e-04 / 1.6e-03
-  all: 19.3022 (-9.8e-03 of the exact kernel's); E_kernel at the 10/50/90 % points, weighted by contribution to the integral: 1.4e-03 / 9.4e-03 / 3.6e-02
+Scale-invariant spectrum on their (t, s) grid (1444 x 24), x_c^2 P_h/A^2:
+  late-time closed form 19.7478 (Kohri-Terada: 24 x 0.8222 = 19.7328)
+  exact kernel at x_c = 400 19.4935 (-1.3e-02 of the late-time value)
+  trapezoid: 19.4929 (-3.1e-05 of the exact kernel's); E_kernel at the 10/50/90 % points, weighted by contribution to the integral: 9.7e-05 / 3.8e-04 / 1.1e-03
+  all but interp: 19.4951 (+8.2e-05 of the exact kernel's); E_kernel at the 10/50/90 % points, weighted by contribution to the integral: 1.4e-04 / 7.3e-04 / 1.6e-03
+  all: 19.3010 (-9.9e-03 of the exact kernel's); E_kernel at the 10/50/90 % points, weighted by contribution to the integral: 1.5e-03 / 9.4e-03 / 3.6e-02

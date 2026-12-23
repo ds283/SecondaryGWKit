@@ -224,8 +224,8 @@ def t_grid():
     tr = np.sqrt(3.0) - 1
     d = np.geomspace(1e-6, 0.2, 520)
     a = np.geomspace(1e-3, tr - 0.2, 177)
-    b = np.geomspace(tr + 0.2, 3000.0, 228)
-    return np.unique(np.concatenate([a, tr - d, tr + d, b]))
+    b = np.geomspace(tr + 0.2, 3000.0, 227)
+    return np.sort(np.concatenate([a, tr - d, tr + d, b]))
 
 
 def one(ts):

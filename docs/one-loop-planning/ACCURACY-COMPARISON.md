@@ -1,19 +1,28 @@
 # How accurate is our source integral, and how accurate is arXiv:2609.29078's?
 
-**Date:** 2026-12-23 · **Tree:** `handover-remedial` at `9329bfa54` plus the two scripts below ·
+**Date:** 2026-12-23 · **Tree:** `handover-remedial` at `9329bfa54` plus the scripts below ·
 **Author:** Claude Opus 5.6 · **Status:** measurement, taken before `handover` prompt 30, as material
 for the collaborators' report. No production file changed. Companion to
 [`QCD-CROSSOVER-KERNELS-REVIEW.md`](QCD-CROSSOVER-KERNELS-REVIEW.md), which scored only their
 trapezoid rule.
 
-Everything here is **exact radiation domination**, where Kohri and Terada's integral is a reference
-good to $3\times10^{-14}$. Nothing here measures the QCD background.
+**Amended the same day**, after the paper's published kernel table was read: §2a is new, and answer 1,
+§4 and §5 were rewritten to match.
+
+Everything outside §2a is **exact radiation domination**, where Kohri and Terada's integral is a
+reference good to $3\times10^{-14}$. §2a scores the paper on its own thermal history, QCD crossover
+included. Nothing here measures **our** code on the QCD background.
 
 ## The answers
 
-**1. How accurate are the paper's kernels?** About **1 %**: $1.2\times10^{-2}$ in the median over 20
-kernels, from $1.3\times10^{-3}$ to $5\times10^{-2}$. This is from **our re-implementation** of their
-published code, not from their code or their tables (§4).
+**1. How accurate are the paper's kernels?** About **1 %**.
+- **Their published table, against an accurate solution on their own background:** half of a flat
+  spectrum comes from kernels that are wrong by more than $0.9\times10^{-2}$ at $10^{-3}$ nHz,
+  $1.0\times10^{-2}$ at 3.4 nHz and $0.3\times10^{-2}$ at 66 nHz. The flat-spectrum integral itself is low by
+  0.9 to 1.1 % at all three (§2a).
+- **In exact radiation**, from our re-implementation of their method: $1.2\times10^{-2}$ in the median over 20
+  kernels, from $1.3\times10^{-3}$ to $5\times10^{-2}$ (§2).
+- The re-implementation reproduces their table to $3\times10^{-5}$ or better in the median, so the two agree.
 
 **2. How accurate are ours, on the same kernels?**
 
@@ -26,8 +35,9 @@ published code, not from their code or their tables (§4).
 | ours, that and a series start for $T$ (not built, not scheduled) | $2.0\times10^{-8}$ | $2.0\times10^{-7}$ |
 | ours, Levin quadrature alone, exact ingredients | $5\times10^{-15}$ | $1\times10^{-13}$ |
 
-Ten kernels, $x_c = k\tau = 400$. The figure is the kernel's error over its oscillation envelope. Ours
-is scored over the code's own integration range; the piece above that range is §3's "head".
+Ten kernels in exact radiation, $x_c = k\tau = 400$. The paper's rows are the
+re-implementation. The figure is the kernel's error over its oscillation envelope. Ours is scored
+over the code's own integration range; the piece above that range is §3's "head".
 
 **3. Are we doing better?** Yes: by about 330 times today in the median, and by about 2,300 once
 prompt 30 lands. Against their quadrature alone the factor today is about 20.
@@ -75,19 +85,56 @@ All together, $E_{\rm power}$ is 1.3e-2 in the median and 5.3e-2 at worst.
 - **The interpolation.** `eval_fast` reads the modes with `np.interp` from about 1,130 points spaced
   geometrically up to the WKB matching time. At the end of that range there are about 2.6 points per
   oscillation. More samples or a cubic would remove it, and would leave them near $10^{-3}$.
-- **For a scale-invariant spectrum**, on their $(t,s)$ grid of 1,443 × 24, $x_c^2\mathcal P_h/A^2$ is:
+- **For a scale-invariant spectrum**, on their $(t,s)$ grid of 1,444 × 24, $x_c^2\mathcal P_h/A^2$ is:
 
   | kernel | value | against the exact kernel at $x_c = 400$ |
   |---|---|---|
   | exact, $x_c = 400$ | 19.494 | |
-  | trapezoid rule alone | 19.494 | $-5\times10^{-6}$ |
-  | all but the interpolation | 19.496 | $+1.1\times10^{-4}$ |
-  | all together | 19.302 | $-9.8\times10^{-3}$ |
+  | trapezoid rule alone | 19.493 | $-3\times10^{-5}$ |
+  | all but the interpolation | 19.495 | $+8\times10^{-5}$ |
+  | all together | 19.301 | $-9.9\times10^{-3}$ |
   | exact, late-time average | 19.748 | $+1.3\times10^{-2}$ |
 
   The trapezoid's errors cancel over the grid, so a smooth spectrum hides them; a narrow one would
   not. Stopping at $x_c = 400$ is a separate 1.3 % effect: a choice of when to evaluate, not a
   numerical error, but it counts if the result is quoted as the late-time value.
+
+## 2a. The paper's published table, on its own background
+
+`accuracy_fpt_published_table.py`; output in
+[`accuracy-comparison/published-table.md`](accuracy-comparison/published-table.md), with every kernel and
+the SHA-256 of each file read in the `.json` beside it. The table is `kernels_data/` of
+`github.com/gfranciolini/QCD-SIGW` at commit `e9898f15`. The files are not copied here. Their code was read,
+not run.
+
+It is scored against an accurate calculation of the same thing: their $g_*(T)$, background, source
+term, starting times and averaging window, with modes solved to $x = 400$ at `rtol` 1e-11 and
+Gauss–Legendre quadrature. So only the numerical method differs. The reference agrees with a tighter one to
+$10^{-6}$ at the six kernels tried. The score is $E_{\rm power}$, since the table holds averaged kernels.
+
+| 1,320 kernels each, $t \le 28$ | $10^{-3}$ nHz | 3.40 nHz | 65.5 nHz |
+|---|---|---|---|
+| table's error, median weighted by share of a flat spectrum | 9.1e-3 | 1.0e-2 | 3.3e-3 |
+| table's error in the flat-spectrum integral | −9.5e-3 | −1.1e-2 | −8.8e-3 |
+| the same two without the interpolation (re-implementation) | 8.1e-4, +1.3e-4 | 9.2e-4, −6.2e-4 | 1.3e-3, −1.1e-3 |
+| table against the re-implementation, median | 2.8e-5 | 4.8e-6 | 8.2e-6 |
+
+By range of $t$, median over kernels: 3 to 4 % for $t < 0.3$ (2 % in one case), 5 to 7 % for $0.3 < t < 1$,
+0.4 to 0.6 % for $1 < t < 3$ and 0.1 to 0.3 % above. The unweighted median over the whole grid, 5 to 6 %,
+is mostly the 1,040 of 1,444 $t$ values packed around the resonance, so do not quote it.
+
+- **The interpolation is the cause.** Reading the modes exactly, with every other approximation of theirs
+  kept, brings the error down by 8 to 70 times in the integral and by 2.5 to 11 times in the weighted median.
+- **Not every kernel is reproduced.** 278 of the 3,960 differ from the re-implementation by more than
+  $10^{-3}$, by up to 0.4. The table's error at those points is as large as elsewhere. The likely reason is
+  their sample count, which jumps between fixed sizes, so a rounding difference in the matching point changes
+  the whole sample grid. That was not traced.
+- **Their 19.7 benchmark is not in conflict.** Integrated on their full grid, the $10^{-3}$ nHz table gives
+  19.65, 0.4 % below 19.73. In exact radiation their method gives 19.30. The difference is that node's
+  background: it enters the horizon near 70 keV, with $e^+e^-$ annihilation not quite over ($w = 0.325$),
+  which raises the integral by about as much as the interpolation and the finite $x_c$ lower it. So
+  agreement with 19.7 at a few per mille does not bound the kernels' error. Which node or
+  calculation the paper's own check used is not known here.
 
 ## 3. Ours, one ingredient at a time
 
@@ -139,15 +186,12 @@ each, exact samples of $T$):
 ## 4. What this does not establish
 
 **About the paper.**
-- **Their code was not run and their tables were not read.** §2 is a re-implementation from
-  `core/modes.py`, `core/kernel_table.py`, `core/kernel.py` and the export settings, read on 2026-12-23.
-- **There is a tension with what they report.** They quote agreement with the 19.7 benchmark at the
-  few-per-mille level. Our version of their method gives 19.30, about 2 % low: 1 % from the interpolation and
-  1.3 % from stopping at $x_c = 400$. Either their benchmark was evaluated differently or our version
-  is missing something. **Do not quote the 1 % to collaborators as the paper's error until this is
-  settled.** Comparing their published radiation-era table with the closed form would settle it.
-- Without the interpolation finding, what stands is about $8\times10^{-4}$ in the median and $10^{-2}$ at worst.
-- Their tensor modes and their background were taken as exact, so those errors are not charged.
+- Three of its 110 frequencies were scored, on every eighth $t$ and third $s$, up to $t = 28$.
+- $\Omega_{\rm GW}$ for a peaked spectrum was not computed. A narrow spectrum samples few kernels, so it
+  averages the error less than a flat one does.
+- Their background and source coefficients were taken as given. The review's §4.1 finds the coefficients
+  wrong away from $w = 1/3$. That is separate from, and on top of, everything here.
+- Not reported to the authors.
 
 **About ours.**
 - The background is constant-$w$, the grid is uniform at 100 per decade, and $G$'s seeds are exact.
@@ -164,7 +208,8 @@ each, exact samples of $T$):
 2. Quote kernels against the envelope. A fraction of the total at one response time diverges at each zero
    of the oscillation.
 3. Decide whether to take the series start for $T$ first. It is worth a factor of 25 to 6,000 here.
-4. Settle §4's tension.
+4. For the paper, quote §2a: it is their own table. The fix on their side is small (more samples per
+   oscillation, or a cubic), and they may want to hear of it before the comparison is circulated.
 
 ## 6. Corrections to the September review
 
@@ -181,8 +226,10 @@ The review is left as written.
 PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_fpt_pipeline.py --grid --processes 9
 PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_our_pipeline.py --processes 8
 PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_our_pipeline.py --known-cell
+PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_fpt_published_table.py DIRECTORY
 ```
 
-About two minutes, four minutes and half a minute. None needs Ray or a datastore. `--json FILE` saves
-the numbers; those behind this page are in [`accuracy-comparison/`](accuracy-comparison/). The second
-script imports 28a's harness from `docs/handover/t-hand-over-place/scripts/`.
+About two minutes, four minutes, half a minute and seven minutes. The last needs `DIRECTORY` to hold
+`kernel_f0.001nHz.npz`, `kernel_f3.40494nHz.npz` and `kernel_f65.5411nHz.npz` from their `kernels_data/`, and
+`lattice_gstar_table.txt` from their `core/`. None needs Ray or a datastore. `--json FILE` saves
+the numbers; those behind this page are in [`accuracy-comparison/`](accuracy-comparison/). `accuracy_our_pipeline.py` imports 28a's harness from `docs/handover/t-hand-over-place/scripts/`.
