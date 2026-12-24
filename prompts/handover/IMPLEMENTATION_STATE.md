@@ -1,6 +1,6 @@
 # Hand-over campaign — implementation state
 
-**Last updated:** 2026-12-24 (prompt 29 recorded with the user's decisions, README §7 **D11** and **D7**: $G$ hands over at $N = 0$ on both models, deeper numerical values stored and not read, `GkSourcePolicyData` to go, and a row $G$ cannot represent stops the run; four `[29-…]` issues opened, five narrowed) · Previously 2026-12-24 (prompt 31, where $T$ starts, added to the plan with the user; B4's becomes 31a; `[31-qcds-t-depends-on-where-it-starts]` opened, and `[00-tk-superhorizon-ic-series]` assigned to 31 on its own board) · Previously 2026-12-22 (prompt 29 written; no issue moves) · Previously 2026-12-22 (prompt 28a recorded with the user's decision, README §7 **D10**: $T$ hands over at $N = 1.5$ on both models, provisionally, and each cosmology is to declare its depth; seven `[28a-…]` issues opened; `[05-…]`, `[06-…]` and two `[28-…]` issues narrowed) · Previously 2026-12-20 (prompt 28a moved to the Mac Studio by the user; no issue moves) · Previously 2026-12-20 (re-planned with the user: prompt 28a added and written, 29 re-scoped to 28a's method for $G$, 30 one remedy for both; no issue moves) · Previously 2026-12-20 (prompt 28 landed as `e6fc7b1f3`; no issue moves) · Previously 2026-12-20 (prompt 28 recorded with the user's decision, README §7 **D9**: option (d) now, the hand-over's place to be optimised later for $T$ and $G$; six `[28-…]` issues opened, two of them on the user's word; `[05-…]` and `[06-…]` narrowed and assigned to prompt 30 on `source-remediation`'s board; `[17-kc-…]` Inert) · Previously 2026-12-18 (prompt 34 planned by the user: `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` opened and assigned to it) · Previously 2026-12-18 (prompt 28 written; no issue moves) · Previously 2026-12-18 (prompt 27 Part B, C2: `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` closed, three `[27-…]` issues opened) · Previously 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
+**Last updated:** 2026-12-24 (re-planned with the user, README §3: the sound speed before 30; 29a and 31b added; 30 split into 30a and 30b; one issue narrowed, eleven assigned or re-assigned, none opened or closed) · Previously 2026-12-24 (prompt 29 recorded with the user's decisions, README §7 **D11** and **D7**: $G$ hands over at $N = 0$ on both models, deeper numerical values stored and not read, `GkSourcePolicyData` to go, and a row $G$ cannot represent stops the run; four `[29-…]` issues opened, five narrowed) · Previously 2026-12-24 (prompt 31, where $T$ starts, added to the plan with the user; B4's becomes 31a; `[31-qcds-t-depends-on-where-it-starts]` opened, and `[00-tk-superhorizon-ic-series]` assigned to 31 on its own board) · Previously 2026-12-22 (prompt 29 written; no issue moves) · Previously 2026-12-22 (prompt 28a recorded with the user's decision, README §7 **D10**: $T$ hands over at $N = 1.5$ on both models, provisionally, and each cosmology is to declare its depth; seven `[28a-…]` issues opened; `[05-…]`, `[06-…]` and two `[28-…]` issues narrowed) · Previously 2026-12-20 (prompt 28a moved to the Mac Studio by the user; no issue moves) · Previously 2026-12-20 (re-planned with the user: prompt 28a added and written, 29 re-scoped to 28a's method for $G$, 30 one remedy for both; no issue moves) · Previously 2026-12-20 (prompt 28 landed as `e6fc7b1f3`; no issue moves) · Previously 2026-12-20 (prompt 28 recorded with the user's decision, README §7 **D9**: option (d) now, the hand-over's place to be optimised later for $T$ and $G$; six `[28-…]` issues opened, two of them on the user's word; `[05-…]` and `[06-…]` narrowed and assigned to prompt 30 on `source-remediation`'s board; `[17-kc-…]` Inert) · Previously 2026-12-18 (prompt 34 planned by the user: `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` opened and assigned to it) · Previously 2026-12-18 (prompt 28 written; no issue moves) · Previously 2026-12-18 (prompt 27 Part B, C2: `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` closed, three `[27-…]` issues opened) · Previously 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
 which is outside them.** Prompt
 00 landed the reconnaissance as
 [`docs/handover/DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md); **prompt
@@ -428,9 +428,13 @@ decisions:
 | 28 | done 2026-12-20: `[05-numeric-region-…]` and `[06-source-spline-…]` narrowed and assigned to 30; `[17-kc-with-no-boundary-condition-…]` Inert |
 | 28a | done 2026-12-22: `[05-…]` and `[06-…]` narrowed again (30 keeps the remedy); `[28-a-declared-point-in-the-first-interval-below-a-stop-…]` (I1) and `[28-q-smooths-f-term-…]` (I3) narrowed; seven `[28a-…]` issues opened |
 | 29 | done 2026-12-24: four `[29-…]` issues opened; `[03-the-g-crossover-is-one-…]`, `[03-numeric-g-consumer-spline-…]`, `[27-the-default-lambdacdm-grid-stores-…]`, `[28a-t-and-g-share-one-top-efolds]` and `[28a-g-seed-comment-…]` narrowed; the remedies are 30's |
-| 30 | `[11-stop-point-root-tolerance]`, and 28a's and 29's remedies as one; `[03-gk-classification-is-diagnosed-and-ignored]` with the $G$ policy layer's removal (from 27, 2026-12-18); `[27-classify-levin-builds-…]` with `Levin_z`; from 28a: `[28a-the-stop-search-jumps-…]`, `[28a-t-and-g-share-one-top-efolds]`, `[28a-the-consumers-omega-…]`, `[28a-the-numerical-side-has-a-floor-…]` |
+| the sound-speed campaign | `[00-perturbation-sound-speed-…]` (index §1.16), before everything below |
+| 29a | `[29-shallower-hand-overs-…]`; re-reads `[28a-the-numerical-side-has-a-floor-…]` and D10 on QCD |
+| 30a | `[11-stop-point-root-tolerance]`, `[28a-the-stop-search-jumps-…]`, `[28a-t-and-g-share-one-top-efolds]`, `[28a-the-consumers-omega-…]`, and $T$'s part of `[05-…]` and `[06-…]` |
+| 30b | `[03-gk-classification-is-diagnosed-and-ignored]`, `[03-the-g-crossover-is-one-…]`, `[03-numeric-g-consumer-spline-…]`, `[03-gksource-wkb-holes-…]`, `[27-the-default-lambdacdm-grid-stores-…]`, `[27-classify-levin-builds-…]`, `[29-a-source-node-…]`, `[28a-g-seed-comment-…]` |
 | 31 | `[31-qcds-t-depends-on-where-it-starts]`, and `[00-tk-superhorizon-ic-series]` on `GkTk-remedial`'s board (added 2026-12-24) |
-| 31a | `[03-gksource-wkb-holes-above-the-primary-run]` (31 until 2026-12-24) |
+| 31a | expected to fall away; `[03-gksource-wkb-holes-…]` goes to 30b (2026-12-24) |
+| 31b | `[29-the-ripple-of-qcds-lower-step-…]`, `[19-the-ripple-above-…]`, `[28a-the-numerical-side-has-a-floor-…]` |
 | 32 | `[06-ray-task-output-does-not-reach-the-launch-log]` |
 | 33 | `[11-seam-band-rows-deviate-…]`, `[15-analytic-rad-is-unconverged-…]` |
 | 34 | `[28-the-wkb-rows-keep-the-two-stage-…]` (added 2026-12-18 by the user) |
@@ -488,6 +492,8 @@ other unused infrastructure from the old phase build, be cleaned up in a prompt 
 
 **Prompt 29 was recorded on 2026-12-24**, records only, with the user's decisions (README §7 **D11** and **D7**). $G$ hands over at $N = 0$ on both models, with every setting joined there. The deeper numerical values are still stored and the source integral does not read them, so `GkSourcePolicyData` goes. A row $G$ cannot represent stops the run. It opened four `[29-…]` issues and narrowed five. §3 holds **thirty-nine**; the index, **159**.
 
+**Re-planned 2026-12-24, with the user** (README §3, "Re-planned 2026-12-24, with the user, after prompt 29"). The sound-speed campaign now comes before 30. **29a** is added after it, to re-take $T$'s depth on QCD and count the stationary points; **30** is split into **30a** ($T$, the declared depths, what the sectors share) and **30b** ($G$, and the policy layer's removal); **31b** is added for QCD's ripples; **31a** is expected to fall away. None is written. No issue is opened or closed; §3 holds **thirty-nine**; the index, **159**.
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -530,9 +536,12 @@ other unused infrastructure from the old phase build, be cleaned up in a prompt 
 | 28 | [The $T$ hand-over depth after the repair](28-the-t-hand-over-depth-after-the-repair.md) | **28** — E1 + E2's measurement; after 25. Part A: the stop on production's LambdaCDM and QCD at the 50 $k$ ($f$, $T_{\rm num}$, the exact representation, at each maximum between $z_{e2}$ and $z_{e4}$); Part B: $D$ and its five terms on 25's fixture with $T$'s depth scanned over eight depths, $b = 0$ and $0.2$, A2's ladder; ends in the user's decision on the stop window (D9); laptop, worktree, Ray-free ([`orchestrator/prompt-28.md`](orchestrator/prompt-28.md)) | Opus 5.5 | ✍️ 2026-12-18 | ✅ **Measured 2026-12-20; decided 2026-12-20 by the user, README §7 D9: option (d), the minimum #1, now, and a later prompt optimises where the hand-over happens, for $T$ and $G$ alike.** On `handover-28-depth` in its laptop worktree (from `f88fc000d`). Part A `handover-28-depth-prod-20261219T000813` (100/100 `ok`, `done`); Part B `handover-28-depth-fixture-20261219T083139` **`failed`** (ten cells over budget while the laptop slept, 09:57:43–16:42:38 on 2026-12-19), its ten supplied by `handover-28-depth-fixture-topup-20261220T075320` (`done`, on the user's word); references `handover-28-refs-20261220T081846` (64/64, `done`). §0.1's exit-time object with $\max(z_{e3}, z_{\rm init})$ (the user's ruling of 2026-12-18) and Part B's in-process `Exit` swap (approved) are the only stand-ins. Record: [`T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md). | `e6fc7b1f3` *"Record handover prompt 28, the T hand-over depth"*. Landed 2026-12-20 on `handover-remedial` by fast-forward, after a rebase onto prompt 34's plan (orchestrator review 9/9) | [`logs/28-…`](logs/28-the-t-hand-over-depth-after-the-repair.md) |
 | 28a | [Where the $T$ hand-over belongs](28a-where-the-t-hand-over-belongs.md) | **28a** — D9's optimisation for $T$, added 2026-12-20 by the user's sequence; after 28. Part A: production's LambdaCDM and QCD at the 50 $k$ with the exact phase's top raised to $z_{e1}$ and $z_{e0}$ (in-process), each side's consumer error at every extremum and every fixed depth, position against density; Part B: $D$ on 25's fixture from $N = 0.5$ to 2.25; writes the method for 29; ends in D10; **Mac Studio**, Ray-free, no lock, records committed on the laptop (moved there 2026-12-20 by the user) | Opus 5.5, and Opus 5.6 from the references on | ✍️ 2026-12-20 | ✅ **Measured and decided 2026-12-22, README §7 D10: $T$ at $N = 1.5$ on both models, provisionally until 30; each cosmology is to declare its depth.** On the Mac Studio at `28a39abce`: Part A `handover-28a-place-prod-20261220T234518` (100/100), Part B `handover-28a-place-fixture-20261221T113157` (2472/2472), references `handover-28a-refs-20261221T230621` (64/64), all `done`. Two stand-ins beyond §0.2's four, both approved by the user on 2026-12-21: $G$'s exit object answers depth 0, and the bypass that lets the exact case be built above the fixture's turning point. Review: 8 of 9 checks; the ninth found errors of wording in the record, corrected on the laptop before the commit. Record: [`T-HAND-OVER-PLACE.md`](../../docs/handover/T-HAND-OVER-PLACE.md). | *"Record handover prompt 28a, where the T hand-over belongs"* | [`logs/28a-…`](logs/28a-where-the-t-hand-over-belongs.md) |
 | 29 | [Where the $G$ hand-over belongs](29-where-the-g-hand-over-belongs.md) | **29** — D1 + B4's measurement; D7; $G$'s hand-over placed by 28a's method (D9, D10); after 28a. Part A: the row geometry today and with every setting joined at one depth; Part B: both sides' consumer errors against depth on LambdaCDM and QCD at the 50 $k$; Part C: $G$'s term of $D$ on 25's fixture with $T$ at $N = 1.5$, and whether the sectors' errors are independent; ends in **D11** and D7; **Mac Studio**, Ray-free, no store, no lock | Opus | ✍️ 2026-12-22 | ✅ **Measured 2026-12-23; decided 2026-12-24 by the user, README §7 D11 and D7: $G$ at $N = 0$ on both models, every setting joined there; the deeper numerical values are stored and not read; a row $G$ cannot represent stops the run.** On the Mac Studio at `9329bfa54`, 13 registered runs: Part B over 50 $k$ on both models, Part C `handover-29-g-fixture-20261223T052227` (3,306/3,306), references `handover-29-g-refs-20261223T052336` (128/128; 32 of 32 honest). Review: PASS. The laptop checked 238 of 238 files and re-ran one Part B cell bit for bit. Record: [`G-HAND-OVER-PLACE.md`](../../docs/handover/G-HAND-OVER-PLACE.md). | *"Record handover prompt 29, where the G hand-over belongs"* | [`logs/29-…`](logs/29-where-the-g-hand-over-belongs.md) |
-| 30 | The hand-over geometry, implemented | **30** — 28a's and 29's remedies as one remedy for $T$ and $G$, C1; B3 and the $G$ policy layer's removal (from 27, 2026-12-18) | — | ⬜ no | ⬜ | — | — |
+| 29a | $T$ on QCD at the corrected sound speed, and the stationary points | **29a** — added 2026-12-24; after the sound-speed campaign, before 30a | — | ⬜ no | ⬜ | — | — |
+| 30a | The declared hand-over, and $T$ on it | **30a** — 30's first half (split 2026-12-24): declared and stored depths, $T$ at $N = 1.5$, per-sector tops, the phase rate, C1 | — | ⬜ no | ⬜ | — | — |
+| 30b | $G$ at one depth, and the policy layer's removal | **30b** — 30's second half: $G$ at $N = 0$ (D11), D7's check, B3, B4, `GkSourcePolicyData` gone | — | ⬜ no | ⬜ | — | — |
 | 31 | Where $T$ starts | **31** — `[00-tk-superhorizon-ic-series]`, `[31-qcds-…]`; added 2026-12-24 by the user; after 30, and its QCD half after the sound-speed campaign | — | ⬜ no | ⬜ | — | — |
-| 31a | B4's invariant | **31a** (31 until 2026-12-24) — if 30 does not take it | — | ⬜ no | ⬜ | — | — |
+| 31a | B4's invariant | **31a** — expected to fall away; only if 30b does not take it | — | ⬜ no | ⬜ | — | — |
+| 31b | QCD's ripples | **31b** — added 2026-12-24; fix or accept; after the late-time evaluation redshift is settled on paper | — | ⬜ no | ⬜ | — | — |
 | 32 | The acceptance build | **32** — with a QCD component | — | ⬜ no | ⬜ | — | — |
 | 33 | Acceptance scoring | **33** — README §6 items 1–8 | — | ⬜ no | ⬜ | — | — |
 | 34 | The old phase build's leftovers | **34** — `[28-the-wkb-rows-keep-the-two-stage-…]`; added 2026-12-18 by the user; laptop, worktree | — | ⬜ no | ⬜ | — | — |
@@ -628,6 +637,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   a decision of D8's kind, or source nodes that resolve the ripple, or a smooth phase chosen on each side of the step.
   [`G-HAND-OVER-PLACE.md`](../../docs/handover/G-HAND-OVER-PLACE.md) Q5; [`g-hand-over-place/issues.md`](../../docs/handover/g-hand-over-place/issues.md) I2. Indexed at `docs/OPEN_ISSUES.md` §1.1.
 
+  **Assigned (2026-12-24):** prompt 31b.
+
 - **[29-the-test-oracles-exact-bessel-phase-miscounts-turns-at-small-x]** *(opened 2026-12-24 by prompt 29, its
   `issues.md` I3)* — `bessel_modulus_phase` in `ComputeTargets/tests/test_phase_groups.py` counts whole turns from a large-$x$
   formula. For $\nu \ne 1/2$ the count is wrong at small $x$: it raises over part of the range and is silently wrong over the
@@ -642,6 +653,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   within their declared errors. **Impact:** how many production $(k, q, r)$ gain a point at D10's and D11's places is not
   measured, nor whether their declared errors hold. **Next step:** count them on LambdaCDM and QCD, and take references on a
   sample. [`G-HAND-OVER-PLACE.md`](../../docs/handover/G-HAND-OVER-PLACE.md); [`g-hand-over-place/issues.md`](../../docs/handover/g-hand-over-place/issues.md) I4. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Assigned (2026-12-24):** prompt 29a.
 
 - **[31-qcds-t-depends-on-where-it-starts]** *(opened 2026-12-24, planning prompt 31)* — On `QCD_Cosmology`, $T$ at
   horizon crossing changes by $1.9\times10^{-3}$ (median over the 50 $k$; largest $5.8\times10^{-3}$) between a start 5 e-folds
@@ -802,6 +815,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   errs by $1.8\times10^{-2}$ at re-matched sources and carries the ripple a few intervals into the
   one-piece sources beside a point, decaying by $2-\sqrt3$ per interval. The comment is at
   `GkSourcePolicyData`'s spline.
+
+  **Assigned (2026-12-24):** prompt 31b, which re-takes D8's choice at the new hand-over; the ripple stays accepted until then.
 
 - **[19-the-phase-differs-across-junction-depths-where-a-break-point-changes-side]** *(opened
   2026-12-15 by prompt 19, its `issues.md`)* — Under option (d) with R1, $R$ from the stop down
@@ -1041,6 +1056,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   none until B4. Measurement: `POLICY-GEOMETRY.md` §8; `issues.md` item 6. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
 
+  **Assigned (2026-12-24):** prompt 30b (31a until then).
+
 - **[27-wkb-reference-production-z-init-lambdacdm-is-stale]** *(opened 2026-12-18 by prompt 27 Part B, from Part
   A's log observation 5)* — `ComputeTargets/tests/wkb_reference.PRODUCTION_Z_INIT_LAMBDACDM` is
   $2.0636395964161516\times10^{16}$. At `e59d650ef`, `_solve_horizon_exit(LambdaCDM, k = 3\times10^8, -5)` gives
@@ -1256,6 +1273,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   [`t-hand-over-place/issues.md`](../../docs/handover/t-hand-over-place/issues.md) I1. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
 
+  **Assigned (2026-12-24):** prompt 30a, where a fixed depth retires the search.
+
 - **[28a-t-and-g-share-one-top-efolds]** *(opened 2026-12-22 by prompt 28a, its `issues.md` I2)* —
   `exact_phase.TOP_EFOLDS` is one constant read by both sectors' solves, with no recorded reason for
   sharing it. It is in the lookup key of both sectors' WKB rows. At top 0 the code reads
@@ -1272,6 +1291,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   $-1$ at 50 of 50 $k$, and no value below $z_{e2}$ changes. The declared depths are now $T$ 1.5 (D10) and $G$ 0 (D11), so the two
   tops differ and 30 must separate them.
 
+  **Assigned (2026-12-24):** prompt 30a.
+
 - **[28a-the-consumers-omega-is-worst-at-its-first-node]** *(opened 2026-12-22 by prompt 28a, its
   `issues.md` I3)* — The consumer's $\omega$ comes from the derivative of its $\phi$ spline. Its largest
   error is mostly at the switch node, the spline's end, and grows towards the horizon: on LambdaCDM the
@@ -1284,6 +1305,11 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   phase's own samples. [`T-HAND-OVER-PLACE.md`](../../docs/handover/T-HAND-OVER-PLACE.md) Q4;
   [`t-hand-over-place/issues.md`](../../docs/handover/t-hand-over-place/issues.md) I3. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
+
+  **Narrowed 2026-12-24** (a plan check, [`plan-checks-2026-12-24/`](../../docs/handover/plan-checks-2026-12-24/), 25 $k$ a model): a spline of the stored exact rate, read with no
+  derivative, has a worst error of 3 to $5\times10^{-9}$ at $N = 1.5$ on LambdaCDM against $3.8\times10^{-7}$ today, and
+  $1.1\times10^{-7}$ against $1.4\times10^{-6}$ on QCD (medians). Beside QCD's discontinuity it does not help: the worst $k$ stays
+  near $3\times10^{-4}$. **Next step:** make that change. **Assigned (2026-12-24):** prompt 30a.
 
 - **[28a-tphase-passes-prompt-25s-level-on-q-smooth-at-shallow-depth]** *(opened 2026-12-22 by prompt
   28a, its `issues.md` I4)* — On the fixture's `q-smooth` rungs, `Tphase` is above prompt 25's level at
@@ -1308,6 +1334,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   [`T-HAND-OVER-PLACE.md`](../../docs/handover/T-HAND-OVER-PLACE.md) Q3, Q5;
   [`t-hand-over-place/issues.md`](../../docs/handover/t-hand-over-place/issues.md) I5. Indexed at
   `docs/OPEN_ISSUES.md` §1.1.
+
+  **Assigned (2026-12-24):** prompt 31b; 29a re-reads it at the corrected sound speed.
 
 - **[28a-compute-refuses-a-hand-over-above-the-turning-point]** *(opened 2026-12-22 by prompt 28a, its
   `issues.md` I6)* — `TkWKBIntegration.compute()` raises where the Liouville–Green

@@ -1,0 +1,14 @@
+worst relative error of omega, median / largest over 25 k
+model      N     today              ln-ratio           diff
+LambdaCDM  0.0   1.1e-05 / 1.2e-05  3.7e-09 / 4.0e-09  4.4e-09 / 6.0e-09
+LambdaCDM  1.0   1.5e-06 / 1.5e-06  4.5e-09 / 4.8e-09  8.3e-10 / 1.2e-09
+LambdaCDM  1.5   3.8e-07 / 3.9e-07  4.5e-09 / 4.6e-09  3.3e-09 / 3.4e-09
+LambdaCDM  2.0   1.2e-08 / 1.5e-08  3.9e-09 / 4.0e-09  7.1e-10 / 7.5e-10
+QCD        0.0   1.6e-04 / 6.7e-04  2.6e-04 / 2.8e-04  2.7e-04 / 1.1e-03
+QCD        1.0   1.3e-04 / 2.7e-04  2.6e-04 / 2.8e-04  2.6e-04 / 3.2e-04
+QCD        1.5   1.4e-06 / 2.7e-04  1.1e-07 / 2.8e-04  1.1e-07 / 2.9e-04
+QCD        2.0   6.4e-08 / 2.7e-04  1.1e-08 / 2.8e-04  1.1e-08 / 2.8e-04
+p/rho     deepest N with omega^2 < 0: median 0.911, largest 1.007; omega^2/leading at N = 1.5: median 0.679, least 0.613; 50 k
+adiabatic deepest N with omega^2 < 0: median 0.915, largest 1.055; omega^2/leading at N = 1.5: median 0.678, least 0.572; 50 k
+step in ln c_s at T = 0.002 GeV: p/rho 1.07e-09, adiabatic 1.69e-07
+step in ln c_s at T = 0.12 GeV: p/rho -3.84e-04, adiabatic -2.34e-03
