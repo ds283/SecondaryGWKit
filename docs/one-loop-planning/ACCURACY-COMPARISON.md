@@ -6,13 +6,13 @@ for the collaborators' report. No production file changed. Companion to
 [`QCD-CROSSOVER-KERNELS-REVIEW.md`](QCD-CROSSOVER-KERNELS-REVIEW.md), which scored only their
 trapezoid rule.
 
-**Amended twice the same day.** First, after the paper's published kernel table was read: §2a is new, and
+**Amended twice on 2026-12-23.** First, after the paper's published kernel table was read: §2a is new, and
 answer 1, §4 and §5 were rewritten to match. Then §2b, answers 6 and 7 and the row "interpolation
-removed" were added.
+removed" were added. **Amended 2026-12-24:** §3a is new, with answer 8 and items 3 and 6 of §5.
 
 Everything outside §2a and §2b's source term is **exact radiation domination**, where Kohri and Terada's integral is a
 reference good to $3\times10^{-14}$. §2a scores the paper on its own thermal history, QCD crossover
-included. Nothing here measures **our** code on the QCD background.
+included. Only §3a touches **our** code on the QCD background, and only for where $T$ starts.
 
 ## The answers
 
@@ -65,6 +65,11 @@ the correct source.
 **7. Is $k\tau = 400$ late enough?** Not to better than a few per cent. In radiation the averaged kernel there
 is typically 3.7 % from its late-time value, and the flat-spectrum integral is 1.3 % low (§2b). This is a
 choice of when to evaluate, and it would affect us equally if we stopped there.
+
+**8. Is $5\times10^{-6}$ our limit after prompt 30?** Not in radiation: starting $T$ eight e-folds outside the
+horizon instead of five gives $2\times10^{-8}$ to $3\times10^{-7}$ (§3a). **On QCD the start matters at $2\times10^{-3}$ in the
+median and $6\times10^{-3}$ at worst**, and an earlier start alone does not cure that: the sound speed has to
+be corrected too.
 
 ## 1. What is scored
 
@@ -240,6 +245,56 @@ each, exact samples of $T$):
 | **1.5** | 1.5e-8 / 1.7e-7 | 3.5e-9 / 1.1e-6 |
 | 1.0 | 1.7e-9 / 7.8e-6 | 5.3e-10 / 1.1e-5 |
 
+## 3a. Where $T$ starts (added 2026-12-24)
+
+**In radiation the $5\times10^{-6}$ is not a floor.** `accuracy_our_pipeline.py --start`, output in
+[`accuracy-comparison/t-start.md`](accuracy-comparison/t-start.md): both hand-overs at $N = 1.5$, $T$ and the
+grid started $n$ e-folds outside the horizon. The error is over the code's own range; in
+brackets, with the head counted.
+
+| | $t=1$, $s=0.5$ | $t=1.5$, $s=0$ | $t=0.1$, $s=0.5$ |
+|---|---|---|---|
+| $n = 5$, as production | 5.0e-6 (4e-6) | 5.3e-6 (1e-4) | 5.1e-6 (3e-5) |
+| $n = 6$ | 6.8e-7 | 8.3e-7 | 6.8e-7 |
+| $n = 7$ | 9.3e-8 | 2.6e-7 | 9.1e-8 |
+| $n = 8$ | 2.5e-8 (1e-8) | 2.8e-7 (6e-7) | 2.2e-8 (8e-8) |
+| $n = 9$ | 2.1e-8 | 8.2e-8 | 1.5e-8 |
+| $n = 8$, grid twice as dense | 1.4e-8 | 1.5e-7 | 6.9e-9 |
+| $n = 5$ with the series | 2.1e-8 (6e-6) | 2.0e-7 (1e-4) | 2.0e-8 (3e-5) |
+| the series, grid twice as dense | 6.5e-9 | 2.1e-7 | 1.2e-8 |
+| the series, grid four times as dense | 5.3e-9 | 2.7e-7 | 1.4e-8 |
+
+- An earlier start removes the error with no series, and shrinks the head too, which the series does not.
+- Past about $2\times10^{-8}$ something else limits the error. It was not traced. $T$'s solver tolerance is a candidate.
+
+**On QCD the start is a $10^{-3}$ effect, and starting earlier does not cure it.** `accuracy_t_start.py`,
+output in [`accuracy-comparison/t-start-production.md`](accuracy-comparison/t-start-production.md): $T$ at
+horizon crossing against a start at $n = 11$, on production's two backgrounds, its right-hand side and its
+tolerances. Median / largest over the 50 $k$:
+
+| $n$ | LambdaCDM | QCD | QCD, times $c_*(w^*)$ | QCD, that and a consistent $c_s^2$ |
+|---|---|---|---|---|
+| 5 | 2.5e-6 / 2.5e-6 | **1.9e-3 / 5.8e-3** | 1.3e-3 / 3.5e-3 | 2.5e-6 / 2.6e-6 |
+| 7 | 4.6e-8 / 5.2e-8 | 5.9e-4 / 4.9e-3 | 8.3e-4 / 3.5e-3 | 4.5e-8 / 1.0e-7 |
+| 8 | 6.2e-9 / 1.2e-8 | 2.4e-4 / 5.4e-3 | 2.7e-4 / 4.3e-3 | 5.9e-9 / 5.9e-8 |
+| 9 | 8.3e-10 / 7.7e-9 | 1.7e-4 / 2.9e-3 | 1.6e-4 / 3.1e-3 | 1.5e-9 / 6.1e-8 |
+
+Two causes, and both have to go:
+- **$T = 1$ means something different at each $w$.** Outside the horizon the curvature perturbation is
+  conserved, not $\phi$, so $\phi = c_*\zeta$ with $c_* \propto (1+w^*)/(5+3w^*)$. Spec 03 §0.2 applies $c_*$ outside $T$
+  and requires $z_{\rm init}$ to sit deep in an epoch of constant $w$. On QCD five e-folds does not do that, and
+  the two legs of one integral start at different $w^*$. `OneLoopIntegral` is a stub, so nothing applies $c_*$ yet.
+- **The sound speed.** `wPerturbations` is $p/\rho$, not $dp/d\rho$
+  (`[00-perturbation-sound-speed-is-p-over-rho-not-dp-drho]`). With it the curvature perturbation is not
+  conserved outside the horizon, so the answer depends on the path as well as on $w^*$.
+
+The sound speed alone would leave the change in $c_*$, up to $4.5\times10^{-3}$ at $n = 5$; $c_*$ alone leaves the third
+column. With both put right, QCD behaves as LambdaCDM does. The last column takes $w$ and $c_s^2$ from the
+background's own $H(z)$; it is a check, not a proposal for how to compute them.
+
+**So our $T$ on QCD is uncertain at the few $10^{-3}$ level today**, before any effect of the sound speed inside the
+horizon, which the audit puts at 0.05 to 0.6 rad across the PTA band. `handover` prompt 31 takes the start.
+
 ## 4. What this does not establish
 
 **About the paper.**
@@ -266,11 +321,13 @@ each, exact samples of $T$):
 1. Repeat §3 after prompt 30, on production's code and grid. The "planned" column is a prediction.
 2. Quote kernels against the envelope. A fraction of the total at one response time diverges at each zero
    of the oscillation.
-3. Decide whether to take the series start for $T$ first. It is worth a factor of 25 to 6,000 here.
+3. Take `handover` prompt 31 first (§3a). In radiation the start of $T$ is worth a factor of 20 to 230 at the
+   three kernels tried.
 4. For the paper, quote §2a: it is their own table. The fix on their side is small (more samples per
    oscillation, or a cubic), and they may want to hear of it before the comparison is circulated.
 5. Have §2b's source term derived independently first. It is the larger finding, and the one that would
    change their spectra.
+6. Quote no accuracy for our QCD kernels until the sound speed is corrected and prompt 31 has run (§3a).
 
 ## 6. Corrections to the September review
 
@@ -292,7 +349,15 @@ PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/o
 PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_fpt_beyond_numerics.py DIRECTORY --source-only --nodes 9.58631 26.9894
 ```
 
-About two minutes, four minutes, half a minute, seven, nine and two minutes. The last three need `DIRECTORY` to
+About two minutes, four minutes, half a minute, seven, nine and two minutes. §3a's two take nine minutes and
+half a minute:
+
+```bash
+PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_our_pipeline.py --start --processes 8
+PYTHONPATH=. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ./venv/bin/python docs/one-loop-planning/accuracy_t_start.py
+```
+
+The three `accuracy_fpt_published_table.py` and `accuracy_fpt_beyond_numerics.py` commands need `DIRECTORY` to
 hold `kernel_f<f>nHz.npz` from their `kernels_data/`, for `<f>` = 0.001, 3.40494, 9.58631, 26.9894 and 65.5411, and
 `lattice_gstar_table.txt` from their `core/`. None needs Ray or a datastore. `--json FILE` saves
 the numbers; those behind this page are in [`accuracy-comparison/`](accuracy-comparison/). `accuracy_our_pipeline.py` imports 28a's harness from `docs/handover/t-hand-over-place/scripts/`.

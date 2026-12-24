@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-22 · **154 open** across twenty-two campaigns.
+**Last updated:** 2026-12-24 · **155 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -146,6 +146,8 @@ opened three `[27-…]` rows from its reading.
 | `[28a-the-numerical-side-has-a-floor-at-qcds-discontinuity]` | handover | On QCD the numerical side's $dT/dz$ and $f$ splines are worst beside $z = 8.64\times10^{11}$; neither the hand-over's depth nor the grid near it moves that. |
 | `[28a-compute-refuses-a-hand-over-above-the-turning-point]` | handover | `TkWKBIntegration.compute()` refuses where the Liouville–Green $\omega_{\rm eff}^2 < 0$, though the exact phase solves there. No effect at $N = 1.5$. |
 | `[28a-g-seed-comment-no-longer-describes-the-fixture]` | handover | `G_SEED_EFOLDS_SUBH`'s comment says both factors hand over at one depth; in 28 and 28a $T$ moves and $G$ does not. |
+| `[31-qcds-t-depends-on-where-it-starts]` | handover — prompt 31 (assigned 2026-12-24) | On QCD, $T$ moves by $1.9\times10^{-3}$ (median) to $5.8\times10^{-3}$ between a start 5 and 11 e-folds outside the horizon: $w$ varies there, and $c_s^2 = p/\rho$ does not conserve the curvature perturbation. Needs §1.16's fix first. |
+| `[00-tk-superhorizon-ic-series]` | GkTk-remedial — `handover` prompt 31 (assigned 2026-12-24) | $T = 1$, $T' = 0$ at 5 e-folds costs $2.5\times10^{-6}$ in $T$, the largest known error in the source integral away from QCD once 30 lands. A start at 8, or the series, removes it. |
 | `[08-quadsource-knots-read-through-private-attributes]` | levin-phase-floor | `QuadSourceIntegral` reads the knots through private attributes; an object of another shape would give a short list silently (X10 checked the census) |
 | `[06-ray-task-output-does-not-reach-the-launch-log]` | levin-phase-floor | A Ray task's warning may never reach a build's launch log; 06's warning grep found 0 lines, but no task printed, so it was not tested |
 
@@ -850,7 +852,7 @@ The one row below is recorded here until the board exists.
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[00-perturbation-sound-speed-is-p-over-rho-not-dp-drho]` | perturbation-sound-speed (audit) | `LambdaCDM_GenericEOS.wPerturbations:1182` returns `eos.w(T)`$\,\rho_r/(\rho_r+\rho_m)$ with `w` $= 4g_s/3g_\rho - 1 = p/\rho$; the adiabatic $c_s^2 = 1/(3 + d\ln g_s/d\ln T)$ dips to **0.217** where $w$ dips to **0.250**, gap **0.050** at $T = 0.143$ GeV. Sound-phase error after horizon entry **0.05–0.6 rad** across the PTA band, **17 rad** at $k = 3\times10^8$/Mpc, against a $5\times10^{-12}$ rad declared floor; the mass term is 7 % of $\omega^2$ at $k/aH = 3$ in the dip. Every stored $T_k$ on QCD is affected; radiation, ΛCDM, the tensor sector and the source term's $w_0$ are not. The fit's `T_120_MEV` join puts a 0.5 % step in $c_s^2$ and breaks any straddling finite difference. Four decisions for the user in AUDIT.md §6. |
+| `[00-perturbation-sound-speed-is-p-over-rho-not-dp-drho]` | perturbation-sound-speed (audit) | `LambdaCDM_GenericEOS.wPerturbations:1182` returns `eos.w(T)`$\,\rho_r/(\rho_r+\rho_m)$ with `w` $= 4g_s/3g_\rho - 1 = p/\rho$; the adiabatic $c_s^2 = 1/(3 + d\ln g_s/d\ln T)$ dips to **0.217** where $w$ dips to **0.250**, gap **0.050** at $T = 0.143$ GeV. Sound-phase error after horizon entry **0.05–0.6 rad** across the PTA band, **17 rad** at $k = 3\times10^8$/Mpc, against a $5\times10^{-12}$ rad declared floor; the mass term is 7 % of $\omega^2$ at $k/aH = 3$ in the dip. Every stored $T_k$ on QCD is affected; radiation, ΛCDM, the tensor sector and the source term's $w_0$ are not. The fit's `T_120_MEV` join puts a 0.5 % step in $c_s^2$ and breaks any straddling finite difference. **2026-12-24:** it also makes $T$ on QCD depend on where it starts, at $10^{-3}$ (AUDIT.md §8; §1.1's `[31-…]`). Four decisions for the user in AUDIT.md §6. |
 
 ### 1.17 The A3 v2 readiness campaign
 
@@ -1084,7 +1086,6 @@ No action defined. These are floors on what a test may *assert*, not on what the
 | Issue | Board | Hook |
 |---|---|---|
 | `[03-derivative-pad-clamp-on-coarse-grids]` | source-remediation | The background derivative-fit padding is clamped near $z=0$; harmless at the shipped 100 samples/decade, binds at 50. A trap only if `source_samples_log10z` is lowered. |
-| `[00-tk-superhorizon-ic-series]` | GkTk-remedial | Once the $T_k$ numeric `atol` is fixed (prompt 12), the floor is the super-horizon initial condition $T=1,T'=0$ at $2.5\times10^{-6}$; removable with the series $T\approx1-x^2/10$, a spec-level decision. |
 | `[01-lambdacdm-hubble-rounding-floor]` | GkTk-remedial | `LambdaCDM.Hubble` carries 2–9e-15 relative in double precision, which floors $\Delta\tau$ over one grid interval at $4$–$6\times10^{-5}$ rad at $k=3\times10^8$ whatever the Gauss order or storage width. |
 | `[02-qcd-reference-floor]` | GkTk-remedial | The QCD $\tau$/$\tau_s$ references in `wkb_reference_data.json` are themselves good only to 1.9e-14 relative, which is exactly where prompt 02's order-4 tables land. Do not assert tighter for QCD $\tau$ at the nodes. **Narrowed by `qcd-background-audit` prompt 06 (2026-09-14):** the circularity is gone — the references are now built on a background that reproduces the defining equation to 6.807e-11 — and the model-against-JSON agreement is 2.104e-15 / 2.212e-15, an order *below* the recorded floor. The floor itself needs prompt 08's `residual_convergence.py` re-run before this can close. |
 | `[03-qcd-short-baseline-reference-endpoint-rounding]` | GkTk-remedial | The QCD short-baseline references in `wkb_reference_data.json` integrate between rounded `log1p(z)` endpoints and carry up to ulp(u)/W ≈ 1e-13 relative on the 37 % fractions; the shipped table agrees with an exact-endpoint `quad` to ≤ 8.8e-16. Assert README §6's 1e-13 for QCD short baselines, not the JSON's self-agreement. |

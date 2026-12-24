@@ -12,6 +12,7 @@ so nothing is subtracted for where the integral starts.
   exact     exact T, G and f through the same quadrature: the quadrature's own error
   today     T handed over at x_T = 15.5, where production's stop is now, and G 3.5 e-folds inside
   planned   T and G handed over N = 1.5 e-folds inside the horizon (handover D10; not built yet)
+  --start   how far out T has to start, and what limits the error after that (START, below)
   series    `planned`, with the solve started from T = 1 - y^2/10 (y = k c_s tau) instead of T = 1
             ([00-tk-superhorizon-ic-series]; not built)
 
@@ -48,6 +49,14 @@ VARIANTS = ("exact", "today", "planned", "series")
 DEPTH = {"exact": 1.5, "today": log(15.5 / CS), "planned": 1.5, "series": 1.5}
 # x_G = k tau at which G hands over: 3.5 e-folds inside today, 1.5 when joined to T's (D7, D10)
 G_CROSS = {v: exp(3.5 if v == "today" else 1.5) for v in VARIANTS}
+# --start: what is left once T's starting condition is dealt with. Each entry is the e-folds outside
+# the horizon where T starts, whether it starts from the series, the depth of both hand-overs, and
+# the grid's density in units of production's.
+START = {f"from {n}": (n, False, 1.5, 1) for n in (5, 6, 7, 8, 9)}
+START |= {"from 8, 2x grid": (8, False, 1.5, 2), "series, 1x grid": (5, True, 1.5, 1)}
+START |= {f"series, {d}x grid": (5, True, 1.5, d) for d in (2, 4)}
+START["series, N=1.25, 2x"] = (5, True, 1.25, 2)
+START_KERNELS = [(1.0, 0.5), (1.5, 0.0), (0.1, 0.5)]
 KERNELS = [(t, 0.5) for t in (0.1, 0.3, 0.7, 1.0, 1.5, 3.0, 10.0, 30.0)]
 KERNELS += [(0.7, 0.0), (1.5, 0.0)]
 
@@ -112,20 +121,39 @@ def cell(job):
     # the package exports the class under the name of its module
     QSI = importlib.import_module("ComputeTargets.QuadSourceIntegral")
     from ComputeTargets.tests.test_quadsource_integral import Shape
-    from ComputeTargets.tests.test_tk_source_functions import Fixture
+    from ComputeTargets.tests.test_tk_source_functions import (
+        Fixture,
+        PRODUCTION_SAMPLES_PER_LOG10Z,
+    )
 
     t0 = time.time()
     k = 1.0e4
+    if variant in START:
+        start, series, N, density = START[variant]
+    else:
+        start, series, N, density = 5, variant == "series", DEPTH[variant], 1
+    samples = density * PRODUCTION_SAMPLES_PER_LOG10Z
     u, v = (t + s + 1) / 2, (t - s + 1) / 2
     v, u = u, v  # r is the larger leg, as in the fixture's shapes
-    shape = Shape("acc", k=k, q=u * k, r=v * k, G_cross_x=G_CROSS[variant])
+    shape = Shape(
+        "acc",
+        k=k,
+        q=u * k,
+        r=v * k,
+        G_cross_x=exp(N) if variant in START else G_CROSS[variant],
+    )
     x_resp = v * CS * x
-    N = DEPTH[variant]
     w = 1.0 / 3.0
     Case._fixtures, Case._production_fixtures = {}, {}
     for kk in {shape.q, shape.r}:
         Case._fixtures[(w, kk)] = Fixture(
-            w, k=kk, x_max=max(1e3, 1.05 * x_resp * kk / shape.r), efolds_subh=N
+            w,
+            k=kk,
+            x_max=max(1e3, 1.05 * x_resp * kk / shape.r),
+            efolds_subh=N,
+            efolds_suph=float(start),
+            numeric_samples=samples,
+            WKB_samples=samples,
         )
     solved = {}
 
@@ -148,7 +176,7 @@ def cell(job):
             z_init_of[float(kk)] = P.crossover_z
             top = P.z_numeric[0]
             low = exp(log(1 + P.z_numeric_below[-1]) - 0.5) - 1
-            sol = solve_T(P.model, kk, top, low, variant == "series")
+            sol = solve_T(P.model, kk, top, low, series)
             solved[kk] = (sol, top)
             for value in P.Tk_numeric.values:
                 value.T, value.Tprime = (float(q) for q in sol(value.z.z))
@@ -228,6 +256,25 @@ def summarise(rows):
                 wall=sum(q["wall"] for q in pair),
             )
         )
+    variants = (
+        VARIANTS if any(q["variant"] in VARIANTS for q in table) else tuple(START)
+    )
+    if variants != VARIANTS:
+        print(
+            "| variant | "
+            + " | ".join(f"t={t:g}, s={s:g}" for t, s in START_KERNELS)
+            + " |"
+        )
+        print("|---" * (len(START_KERNELS) + 1) + "|")
+        got = {(q["variant"], q["t"], q["s"]): q for q in table}
+        for v in variants:
+            row = [got[(v, t, s)] for t, s in START_KERNELS if (v, t, s) in got]
+            cells = [f"{q['E_less_head']:.1e} ({q['E_kernel']:.0e})" for q in row]
+            print(f"| {v} | " + " | ".join(cells) + " |")
+        print(
+            "error over the code's own range (and with the missing start of the integral)"
+        )
+        return table
     for column in ("E_kernel", "E_less_head"):
         print(f"\n{column} at rtol 1e-7")
         print(f"{'t':>6} {'s':>4}" + "".join(f"{v:>10}" for v in VARIANTS))
@@ -263,6 +310,7 @@ def main():
         action="store_true",
         help="only 28a's worst cell (`together`, x_resp 980, N = 3.5: -3.1e-3 of the total)",
     )
+    ap.add_argument("--start", action="store_true", help="the START table")
     ap.add_argument("--quick", action="store_true", help="one kernel only")
     a = ap.parse_args()
     if a.known_cell:
@@ -285,6 +333,11 @@ def main():
             (t, 0.5, x, "series", 1e-10)
             for t in (0.3, 3.0)
             for x in (X_C, X_C + pi / 2)
+        ]
+    if a.start:
+        times = (X_C, X_C + pi / 2)
+        jobs = [
+            (t, s, x, v, 1e-7) for v in START for t, s in START_KERNELS for x in times
         ]
     with get_context("spawn").Pool(a.processes, maxtasksperchild=8) as pool:
         rows = pool.map(guarded, jobs, chunksize=1)

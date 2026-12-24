@@ -2,7 +2,9 @@
 
 **Campaign:** [`README.md`](README.md) · **Source review:** [`docs/gk-wkb-review-fable-2026-09-09.md`](../../docs/gk-wkb-review-fable-2026-09-09.md) · **Reconciliation:** [`RECONCILIATION.md`](RECONCILIATION.md)
 **Baseline commit:** `9ff59d5` (`main`, clean)
-**Last updated:** 2026-12-18 — `[00-tk-lg-truncation-floor]` **CLOSED** (§4) by `prompts/handover`
+**Last updated:** 2026-12-24 — `[00-tk-superhorizon-ic-series]` narrowed and **assigned** to `prompts/handover`
+prompt 31 (§3): an earlier start removes the floor without the series.
+Previously 2026-12-18 — `[00-tk-lg-truncation-floor]` **CLOSED** (§4) by `prompts/handover`
 prompt 25: on production's repaired producers, the Liouville–Green terms are below the level fixed
 in advance at every rung, at most $2.9\times10^{-10}$ of the scale in $N$.
 Previously 2026-10-27 — `[00-tk-lg-truncation-floor]` narrowed by `prompts/handover` prompt
@@ -494,11 +496,18 @@ Opened by the planning pass, 2026-09-10, before any prompt runs.
   the six blocks with prompt 10's measured values, which needs only the user's confirmation that
   `8ba9159`'s text may be rewritten now that both campaigns have landed.
 
-- **[00-tk-superhorizon-ic-series]** *(planning, 2026-09-10; inert)* — once prompt 12 lands, the
+- **[00-tk-superhorizon-ic-series]** *(planning, 2026-09-10; inert until 2026-12-24)* — once prompt 12 lands, the
   $T_k$ numeric floor is the super-horizon initial condition $T=1,T'=0$ at $2.5\times10^{-6}$
   (review §12.5; audit TK-7), removable with the series $T\approx1-x^2/10$ for $w=1/3$ (general $w$
   needs the spec). **Impact:** a floor on what `test_tk_numeric_atol.py` may assert. **Next step:**
   a spec-level decision by the author; not scheduled.
+  **Narrowed 2026-12-24:** the series is not the only remedy. Starting further out removes the floor with $T = 1$, $T' = 0$
+  unchanged: on production's LambdaCDM the error in $T$ goes from $2.5\times10^{-6}$ at 5 e-folds to $6.2\times10^{-9}$ at 8 (medians over
+  the 50 $k$), and in radiation the source integral's goes from $5\times10^{-6}$ to between $2\times10^{-8}$ and $3\times10^{-7}$. **Impact, wider than
+  recorded above:** after `handover` prompt 30 it will be the largest error known in the source integral away from QCD. On QCD the start is a
+  larger and different problem, `[31-qcds-t-depends-on-where-it-starts]` on `handover`'s board. **Record:**
+  [`ACCURACY-COMPARISON.md`](../../docs/one-loop-planning/ACCURACY-COMPARISON.md) §3a.
+  **Assigned (2026-12-24):** to `prompts/handover` prompt 31, which chooses between the two on both sides' measurement.
 
 - **[03-qcd-short-baseline-reference-endpoint-rounding]** *(opened by prompt 03, 2026-09-11;
   inert)* — the QCD short-baseline references in `wkb_reference_data.json` (`delta_tau_full`,

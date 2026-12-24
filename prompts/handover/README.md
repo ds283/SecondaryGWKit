@@ -390,7 +390,8 @@ its decision questions and opens its record with direct numeric answers.
 | **28a** | **Where the $T$ hand-over belongs** (D9's optimisation for $T$; added 2026-12-20) | **Mac Studio**, Ray-free, no lock; records committed on the laptop (moved 2026-12-20 by the user: its runs take most of a day) | With the exact phase's top raised to $z_{e1}$ and $z_{e0}$: does $K$ solve there, and what does it change below $z_{e2}$? At every extremum and every fixed depth $N$ in steps of 0.25: each side's error as the consumer receives it, the representation's split into its splines, and the depth where the two sides cross; position against grid density; $D$ on 25's fixture up towards horizon crossing. **Writes the method down for 29.** Ends in the user's choice of method and of $T$'s place, provisional until 30 (D10) | the method, and $T$'s side of the trade | E2 (measurement, completed) |
 | **29** | **The $G$ geometry after the repair** (D1, and B4's measurement; **re-scoped 2026-12-20**: $G$'s hand-over placed by 28a's method, as D9 asks) | **Mac Studio**, Ray-free, no store, no lock; records committed on the laptop. **Written 2026-12-22**: [`29-where-the-g-hand-over-belongs.md`](29-where-the-g-hand-over-belongs.md). A3 v2's classification is not read again: 27 Part A's reproduction equals its census in every cell | Where on the grid that ships is numeric $G$ consumed near its cut, at how many rad per interval, and what does it hand on? What do L1–L3 moved shallower hand on against the exact WKB $G$? What is the overlap in grid intervals under each? Then 28a's method applied to $G$, assembled from its many $z_{\rm source}$: each side's error at extrema and at fixed depths. Ends in the user's choice of $G$'s levers and place, and in **D7**. **By D10 (2026-12-22):** every criterion that applies to $G$ is reported, none chosen beforehand, and $T$ is held at $N = 1.5$ | $G$'s geometry | D1, B4 (measurement), D7 |
 | **30** | **The hand-over geometry, implemented** (28a's and 29's remedies as **one** remedy for $T$ and $G$, and C1) | laptop code in a worktree; rehearsal pairs on the Mac Studio under the lock | $T$'s and $G$'s places fixed together, with whatever they share (`TOP_EFOLDS`, `find_phase_extremum` or a fixed-depth stop, the consumers' switch). The stop's root tolerance justified by a perturbation measurement (C1), or retired if the place is a fixed depth; predictions fixed before the pairs. **By D10 (2026-12-22):** each cosmology declares its hand-over depth in e-folds, stored with its other numbers; $T$'s is provisionally $N = 1.5$ on both models | rule 7 pairs, LambdaCDM and QCD | E2 (remedy), C1, D1 (remedy) |
-| **31** | **B4's invariant**, if 30 does not take it | as 30 | The overlap in grid intervals on 30's geometry; `[03-gksource-wkb-holes-…]` re-measured | a pair if values move | B4 |
+| **31** | **Where $T$ starts** (added 2026-12-24 by the user) | laptop code in a worktree; rehearsal pairs on the Mac Studio under the lock | $T$ starts as $T = 1$, $T' = 0$ five e-folds outside the horizon. **LambdaCDM:** at which depth does the start stop limiting $T$ and the source integral on production's grid, and does the grid (so the integral's own start) move with it, or only $T$'s solve? An earlier start against the series, measured both ways. **QCD:** the start is a $10^{-3}$ effect there, and an earlier one alone does not cure it. With $c_s^2$ corrected, is $T\,c_*(w^*)$ independent of the start at all 50 $k$; and where is $c_*(w^*)$ applied, per leg, given that `OneLoopIntegral` is a stub? Ends in the user's choice of the start | rule 7 pairs, LambdaCDM and QCD | `[00-tk-superhorizon-ic-series]`, `[31-qcds-t-depends-on-where-it-starts]` |
+| **31a** | **B4's invariant**, if 30 does not take it (31 until 2026-12-24) | as 30 | The overlap in grid intervals on 30's geometry; `[03-gksource-wkb-holes-…]` re-measured | a pair if values move | B4 |
 | **32** | **The acceptance build** | Mac Studio, lock, registered and detached | Production scope at the final tree, and the readers; **a QCD component** (§6 item 8), kept small in cost | the store §6 is scored on | — |
 | **33** | **Acceptance scoring** | read-only on the Mac Studio, records on the laptop | §6 items 1–8; the seam-band rows against a converged reference (A3 v2's are three code generations stale) | the campaign | — |
 | **34** | **The old phase build's leftovers** (added 2026-12-18 by the user) | laptop, worktree | What do the producers, the factories, `LiouvilleGreen/` and their tests still carry from the two-stage phase ODE and the residual phase $\rho$, which nothing in production reads? Remove each, or rename it for what it now holds, with the schema change that follows (free) | no computed value; a rehearsal pair only if a stored value could move | `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` |
@@ -405,6 +406,21 @@ the user agreed the same day that a measurement whose runs take most of a day be
 that is always on, and that the laptop placement of 13, 14, 25 and 28 was a habit from prompt 13,
 whose cells cost seconds. **29** is re-scoped to apply
 that method to $G$, and **30** fixes one remedy for both. 31–34 are unchanged.
+
+**Prompt 31 added 2026-12-24, with the user.** Once 30 lands, the largest error known in the source integral
+away from QCD will be $T$'s starting condition, $5\times10^{-6}$ of the envelope at every kernel tried. Prompts 28 and 28a could not
+see it: their references started from the same data, and 28a's end-to-end runs fed exact samples of $T$. The
+measurement is [`ACCURACY-COMPARISON.md`](../../docs/one-loop-planning/ACCURACY-COMPARISON.md) §3a:
+- **Radiation and LambdaCDM:** the error falls by about 7 for each e-fold. At eight, the integral is good to $2\times10^{-8}$ to
+  $3\times10^{-7}$ in radiation.
+- **QCD:** moving the start from 11 e-folds to 5 changes $T$ by $1.9\times10^{-3}$ in the median and $5.8\times10^{-3}$ at worst. Spec 03
+  §0.2 requires $z_{\rm init}$ deep in an epoch of constant $w$, and five e-folds is not. The remedy needs $c_*(w^*)$ **and** the
+  adiabatic sound speed: with both, QCD's start behaves as LambdaCDM's does.
+
+So 31's QCD half waits on the sound-speed campaign (`docs/OPEN_ISSUES.md` §1.16); its LambdaCDM half needs only 30. What the
+code fixes today, for whoever writes it: exit times are stored at whole depths up to five; `main.py` tops the source grid
+at the largest $k$'s fifth and cuts each $k$'s $T$ grid at its own; the integral starts ten nodes below the grid's top;
+and a higher grid top adds $G$ rows. B4's conditional prompt, 31 until now, becomes **31a**.
 
 **Order.** 25, 26 and 27 have no dependency among them. 28 needs 25. **Re-planned 2026-12-20, by
 the user (§7 D9, its sequence):** 28a needs 28, and 29 needs 28a, whose method it applies to $G$.
@@ -562,17 +578,18 @@ A3 ──┬──────► D1, D2 ─────────┘
 
 ```
 25 ──► 28 ──► 28a ──► 29 ──┐
-                          ├──► 30 ──► (31) ──► 32 ──► 33
-26 ──► (26R) ─────────────┘
-27  (independent)
+                          ├──► 30 ──► 31 ──► (31a) ──► 32 ──► 33
+26 ──► (26R) ─────────────┘           ▲
+27  (independent)                     └── the sound-speed campaign (31's QCD half only)
 ```
 
-(Re-drawn 2026-12-20 for 28a; before, 28 and 29 ran side by side into 30.)
+(Re-drawn 2026-12-20 for 28a; before, 28 and 29 ran side by side into 30. Re-drawn 2026-12-24 for 31.)
 
 Sequenced by epistemic dependency alone, as before. 25 before 28, because 28's end-to-end figure
 is scored on 25's fixture and against 25's attribution. 28a after 28, because it extends 28's
 scan past the domain top 28 stopped at. 29 after 28a, because it applies 28a's method to $G$. 28a
-and 29 before 30, because the stop point C1 has to justify is the one they choose. 26 before the acceptance build, because QCD's
+and 29 before 30, because the stop point C1 has to justify is the one they choose. 31 after 30, because until the
+hand-over moves its error hides the start's in the source integral. 26 before the acceptance build, because QCD's
 flags are what §6 item 8 reads. Not before E: E's fixtures declare no break point.
 
 ### 4.1 Natural stopping points

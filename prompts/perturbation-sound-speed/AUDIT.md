@@ -263,3 +263,24 @@ speed, so the size of the change in $T_k$ itself is predicted from the phase err
 measured; that is prompt 03's job. The e$^\pm$ annihilation region below `EOS_T_LO` was not
 examined beyond confirming that the unclamped $c_s^2$ there differs from the clamped $w$ by up to
 $7\times10^{-4}$, which is why §3.3 clamps.
+
+---
+
+## 8. Outside the horizon (added 2026-12-24)
+
+Measured while planning `handover` prompt 31, and not in the sections above, which are about the phase after
+entry. The scalar equation conserves the curvature perturbation outside the horizon only if $c_s^2$ is the adiabatic one of
+the same background. With $p/\rho$ it does not, so the value of $T$ inside the horizon depends on where the solve starts.
+
+On `QCD_Cosmology`, $T$ at horizon crossing, multiplied by spec 03's $c_*(w^*)$ and compared with a start 11 e-folds outside
+(median / largest over production's 50 $k$):
+
+| start, e-folds outside | $c_s^2 = p/\rho$, as today | $w$ and adiabatic $c_s^2$ from the background's own $H$ |
+|---|---|---|
+| 5 | 1.3e-3 / 3.5e-3 | 2.5e-6 / 2.6e-6 |
+| 8 | 2.7e-4 / 4.3e-3 | 5.9e-9 / 5.9e-8 |
+
+The right-hand column is what LambdaCDM gives. **This is a second test for the fix, and one that needs no reference
+solution:** with the corrected $c_s^2$, $T\,c_*(w^*)$ must not depend on the start beyond the gradient term. The script is
+`docs/one-loop-planning/accuracy_t_start.py`, and the record is
+[`ACCURACY-COMPARISON.md`](../../docs/one-loop-planning/ACCURACY-COMPARISON.md) §3a.
