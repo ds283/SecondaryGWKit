@@ -1,0 +1,4 @@
+run id  handover-29-geometry-repro-20261222T131707
+run dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29-geometry-repro-20261222T131707
+sh pid  54174
+command /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29/scripts/a29_run_driver.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29-geometry-repro-20261222T131707 --stage repro --workers 4; exit $?

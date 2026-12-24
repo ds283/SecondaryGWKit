@@ -1,0 +1,76 @@
+# run handover-29-g-q3-20261222T144617: 100 cells
+# git {'9329bfa543607e0f09ee93bf7f84d313a084a149'} script {'468ee96441f6509948bef38acaaf064ade458c2543b23abc93e2dbd3851646a7'}
+
+## LambdaCDM: 50 k; grid equal at 50; depth 0 is z_exit at 50
+top 2: solved 50, passed 50, K tight ok 50, K rerun equal 50, failures Counter(), K steps 131-196
+top 1: solved 50, passed 50, K tight ok 50, K rerun equal 50, failures Counter(), K steps 174-247
+   nodes from z_e2 to z_e6 against top 2: 9805, bit-identical 9805; largest change alpha 0.00e+00, R 0.00e+00
+top 0: solved 50, passed 50, K tight ok 50, K rerun equal 50, failures Counter(), K steps 218-315
+   nodes from z_e2 to z_e6 against top 2: 9805, bit-identical 9805; largest change alpha 0.00e+00, R 0.00e+00
+top -1: solved 50, passed 50, K tight ok 50, K rerun equal 50, failures Counter(), K steps 261-372
+   nodes from z_e2 to z_e6 against top 2: 9805, bit-identical 9805; largest change alpha 0.00e+00, R 0.00e+00
+at top -1, against depth: K's own error (alpha relative, largest and median over k), 2 theta admixture (largest, median, k with a figure), |alpha/leading - 1| largest
+  N -1.00  K 5.55e-16 0.00e+00  2theta 3.94e-16 5.67e-17 (50)  leading 2.67e-08
+  N -0.75  K 4.44e-16 0.00e+00  2theta 3.93e-16 5.75e-17 (50)  leading 2.35e-08
+  N -0.50  K 5.55e-16 0.00e+00  2theta 3.89e-16 5.79e-17 (50)  leading 2.04e-08
+  N -0.25  K 4.44e-16 0.00e+00  2theta 3.89e-16 5.71e-17 (50)  leading 1.74e-08
+  N  0.00  K 4.44e-16 0.00e+00  2theta 3.90e-16 5.68e-17 (50)  leading 1.47e-08
+  N  0.25  K 4.44e-16 0.00e+00  2theta 3.80e-16 5.66e-17 (50)  leading 1.21e-08
+  N  0.50  K 4.44e-16 0.00e+00  2theta 3.76e-16 5.29e-17 (50)  leading 9.92e-09
+  N  0.75  K 6.66e-16 0.00e+00  2theta 3.68e-16 5.11e-17 (50)  leading 8.01e-09
+  N  1.00  K 3.33e-16 0.00e+00  2theta 3.66e-16 5.03e-17 (50)  leading 6.40e-09
+  N  1.25  K 5.55e-16 0.00e+00  2theta 3.61e-16 4.78e-17 (50)  leading 5.08e-09
+  N  1.50  K 4.44e-16 0.00e+00  2theta 3.51e-16 4.38e-17 (50)  leading 4.01e-09
+  N  1.75  K 2.22e-16 0.00e+00  2theta 3.35e-16 4.12e-17 (50)  leading 3.15e-09
+  N  2.00  K 4.44e-16 0.00e+00  2theta 3.14e-16 4.15e-17 (50)  leading 2.46e-09
+  N  2.25  K 5.55e-16 0.00e+00  2theta 3.09e-16 3.61e-17 (50)  leading 1.92e-09
+  N  2.50  K 4.44e-16 0.00e+00  2theta 3.07e-16 3.07e-17 (50)  leading 1.50e-09
+  N  2.75  K 4.44e-16 0.00e+00  2theta 3.09e-16 2.68e-17 (50)  leading 1.17e-09
+  N  3.00  K 5.55e-16 0.00e+00  2theta 2.97e-16 2.46e-17 (50)  leading 9.13e-10
+  N  3.25  K 7.77e-16 0.00e+00  2theta 2.66e-16 2.01e-17 (50)  leading 7.11e-10
+  N  3.50  K 8.88e-16 0.00e+00  2theta 2.01e-16 1.37e-17 (50)  leading 5.54e-10
+  N  3.75  K 9.99e-16 0.00e+00  2theta 1.48e-16 1.03e-17 (50)  leading 4.32e-10
+  N  4.00  K 6.66e-16 0.00e+00  2theta 2.58e-16 5.87e-18 (50)  leading 3.36e-10
+  N  4.25  K 9.99e-16 0.00e+00  2theta 3.65e-16 1.58e-17 (41)  leading 2.62e-10
+  N  4.50  K 1.44e-15 0.00e+00  2theta 1.73e-15 6.74e-16 (15)  leading 2.04e-10
+  N  4.75  K 1.33e-15 0.00e+00  2theta - - (0)  leading 1.59e-10
+  N  5.00  K 0.00e+00 0.00e+00  2theta - - (0)  leading 1.24e-10
+candidate depths whose z_init lies above their own nearest top: []
+smallest (1+z)^2 omega_eff^2 over k: {-1.0: '0.135', -0.5: '0.368', 0.0: '1', 0.25: '1.65', 0.5: '2.72', 0.75: '4.48', 1.0: '7.39', 1.25: '12.2', 1.5: '20.1', 1.75: '33.1', 2.0: '54.6', 2.25: '90', 2.5: '148', 2.75: '245', 3.0: '403', 3.25: '665', 3.5: '1.1e+03'}
+
+## QCD: 50 k; grid equal at 50; depth 0 is z_exit at 50
+top 2: solved 50, passed 50, K tight ok 50, K rerun equal 50, failures Counter(), K steps 536-17982
+top 1: solved 50, passed 50, K tight ok 50, K rerun equal 50, failures Counter(), K steps 726-18282
+   nodes from z_e2 to z_e6 against top 2: 13584, bit-identical 13584; largest change alpha 0.00e+00, R 0.00e+00
+top 0: solved 50, passed 50, K tight ok 50, K rerun equal 50, failures Counter(), K steps 905-18429
+   nodes from z_e2 to z_e6 against top 2: 13584, bit-identical 13584; largest change alpha 0.00e+00, R 0.00e+00
+top -1: solved 50, passed 50, K tight ok 50, K rerun equal 50, failures Counter(), K steps 1097-18639
+   nodes from z_e2 to z_e6 against top 2: 13584, bit-identical 13584; largest change alpha 0.00e+00, R 0.00e+00
+at top -1, against depth: K's own error (alpha relative, largest and median over k), 2 theta admixture (largest, median, k with a figure), |alpha/leading - 1| largest
+  N -1.00  K 7.98e-13 2.19e-13  2theta 1.44e-04 1.39e-04 (13)  leading 1.31e-01
+  N -0.75  K 7.19e-13 1.96e-13  2theta 1.44e-04 1.38e-04 (15)  leading 1.08e-01
+  N -0.50  K 5.75e-13 1.86e-13  2theta 1.44e-04 1.38e-04 (16)  leading 8.52e-02
+  N -0.25  K 4.52e-13 2.00e-13  2theta 1.44e-04 1.38e-04 (17)  leading 6.60e-02
+  N  0.00  K 4.45e-13 1.62e-13  2theta 1.44e-04 1.38e-04 (18)  leading 4.95e-02
+  N  0.25  K 4.98e-13 1.81e-13  2theta 1.44e-04 1.38e-04 (20)  leading 3.57e-02
+  N  0.50  K 7.83e-13 1.79e-13  2theta 1.44e-04 1.38e-04 (21)  leading 2.49e-02
+  N  0.75  K 5.50e-13 1.61e-13  2theta 1.44e-04 1.38e-04 (23)  leading 1.69e-02
+  N  1.00  K 4.82e-13 1.80e-13  2theta 1.44e-04 1.38e-04 (24)  leading 1.11e-02
+  N  1.25  K 7.49e-13 2.01e-13  2theta 1.44e-04 6.89e-05 (26)  leading 7.07e-03
+  N  1.50  K 6.03e-13 1.83e-13  2theta 1.44e-04 1.11e-10 (29)  leading 4.35e-03
+  N  1.75  K 4.51e-13 1.96e-13  2theta 1.42e-04 8.50e-11 (29)  leading 2.50e-03
+  N  2.00  K 4.60e-13 1.85e-13  2theta 1.42e-04 7.44e-11 (33)  leading 1.47e-03
+  N  2.25  K 8.10e-13 1.53e-13  2theta 1.42e-04 5.84e-11 (35)  leading 9.67e-04
+  N  2.50  K 4.69e-13 1.36e-13  2theta 1.41e-04 5.22e-11 (37)  leading 6.60e-04
+  N  2.75  K 7.70e-13 1.76e-13  2theta 1.40e-04 4.97e-11 (38)  leading 4.29e-04
+  N  3.00  K 5.85e-13 1.59e-13  2theta 1.40e-04 5.87e-11 (41)  leading 3.15e-04
+  N  3.25  K 4.82e-13 1.39e-13  2theta 1.39e-04 5.83e-11 (42)  leading 2.24e-04
+  N  3.50  K 7.78e-13 1.86e-13  2theta 1.39e-04 5.24e-11 (43)  leading 1.82e-04
+  N  3.75  K 7.53e-13 1.97e-13  2theta 1.39e-04 5.32e-11 (45)  leading 1.61e-04
+  N  4.00  K 3.80e-13 1.86e-13  2theta 1.38e-04 5.44e-11 (46)  leading 1.18e-04
+  N  4.25  K 3.64e-13 1.51e-13  2theta 1.38e-04 5.13e-11 (46)  leading 1.47e-04
+  N  4.50  K 2.42e-13 1.02e-13  2theta 1.38e-04 4.83e-11 (47)  leading 1.06e-04
+  N  4.75  K 1.42e-13 6.53e-14  2theta 1.38e-04 3.51e-11 (47)  leading 1.27e-04
+  N  5.00  K 6.74e-14 0.00e+00  2theta 1.38e-04 5.42e-12 (3)  leading 5.95e-05
+candidate depths whose z_init lies above their own nearest top: []
+smallest (1+z)^2 omega_eff^2 over k: {-1.0: '0.0275', -0.5: '0.259', 0.0: '0.891', 0.25: '1.54', 0.5: '2.61', 0.75: '4.38', 1.0: '7.28', 1.25: '12.1', 1.5: '20', 1.75: '33', 2.0: '54.5', 2.25: '89.9', 2.5: '148', 2.75: '245', 3.0: '403', 3.25: '665', 3.5: '1.1e+03'}

@@ -1,0 +1,4011 @@
+{
+ "prod-lcdm": {
+  "today/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2326,
+    "mixed": 493,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 5,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     132529623.26417387,
+     1673165756328.5137
+    ],
+    "nodata": 0,
+    "gap_rows": 125,
+    "gap_sources": 4291,
+    "both": 613,
+    "few": [
+     0,
+     19
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 488,
+     "minimal": 5
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(0)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1604,
+    "mixed": 1215,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 217,
+    "least_at": [
+     300000000.0000001,
+     105686818369967.6
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 1215,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 1215
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(0)/N": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1604,
+    "mixed": 0,
+    "phase": 5796,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(0)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1717,
+    "mixed": 1102,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 246,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     5047540.336676426,
+     1269132143811.5635
+    ],
+    "nodata": 0,
+    "gap_rows": 63,
+    "gap_sources": 3323,
+    "both": 1121,
+    "few": [
+     0,
+     19
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 246,
+     "marginal": 8,
+     "complete": 848
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(0)/N+3": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1717,
+    "mixed": 489,
+    "phase": 5194,
+    "fail": 0,
+    "minimal": 246,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     5047540.336676426,
+     1269132143811.5635
+    ],
+    "nodata": 0,
+    "gap_rows": 63,
+    "gap_sources": 3323,
+    "both": 508,
+    "few": [
+     0,
+     19
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 246,
+     "marginal": 8,
+     "complete": 235
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(0.5)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1698,
+    "mixed": 1121,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 238,
+    "least_at": [
+     300000000.0000001,
+     80165720499101.72
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 1121,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 1121
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(0.5)/N": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1698,
+    "mixed": 0,
+    "phase": 5702,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(0.5)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1816,
+    "mixed": 1003,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 181,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     3640461.82872687,
+     553873354141.9288
+    ],
+    "nodata": 0,
+    "gap_rows": 94,
+    "gap_sources": 5209,
+    "both": 1022,
+    "few": [
+     0,
+     19
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 181,
+     "complete": 817,
+     "marginal": 5
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(0.5)/N+3": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1816,
+    "mixed": 491,
+    "phase": 5093,
+    "fail": 0,
+    "minimal": 181,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     3640461.82872687,
+     553873354141.9288
+    ],
+    "nodata": 0,
+    "gap_rows": 94,
+    "gap_sources": 5209,
+    "both": 510,
+    "few": [
+     0,
+     19
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 181,
+     "complete": 305,
+     "marginal": 5
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(1)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1797,
+    "mixed": 1022,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 260,
+    "least_at": [
+     300000000.0000001,
+     46123733343762.95
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 1022,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 1022
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(1)/N": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1797,
+    "mixed": 0,
+    "phase": 5603,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(1)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1917,
+    "mixed": 902,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 123,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     117750.20130253679,
+     11039652062.469328
+    ],
+    "nodata": 0,
+    "gap_rows": 138,
+    "gap_sources": 8106,
+    "both": 919,
+    "few": [
+     0,
+     17
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 123,
+     "marginal": 6,
+     "complete": 773
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(1)/N+3": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1917,
+    "mixed": 493,
+    "phase": 4990,
+    "fail": 0,
+    "minimal": 123,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     117750.20130253679,
+     11039652062.469328
+    ],
+    "nodata": 0,
+    "gap_rows": 138,
+    "gap_sources": 8106,
+    "both": 510,
+    "few": [
+     0,
+     17
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 123,
+     "marginal": 6,
+     "complete": 364
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(1.5)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1900,
+    "mixed": 919,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 282,
+    "least_at": [
+     300000000.0000001,
+     26537512097709.89
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 919,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 919
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(1.5)/N": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 1900,
+    "mixed": 0,
+    "phase": 5500,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(1.5)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2019,
+    "mixed": 800,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 81,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     985061.2054411147,
+     57298966672.556496
+    ],
+    "nodata": 0,
+    "gap_rows": 192,
+    "gap_sources": 11243,
+    "both": 911,
+    "few": [
+     0,
+     17
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 81,
+     "complete": 719
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(1.5)/N+3": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2019,
+    "mixed": 494,
+    "phase": 4887,
+    "fail": 0,
+    "minimal": 81,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     985061.2054411147,
+     57298966672.556496
+    ],
+    "nodata": 0,
+    "gap_rows": 192,
+    "gap_sources": 11243,
+    "both": 605,
+    "few": [
+     0,
+     17
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 81,
+     "complete": 413
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(2)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2002,
+    "mixed": 817,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 303,
+    "least_at": [
+     300000000.0000001,
+     15268485382294.666
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 817,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 817
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(2)/N": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2002,
+    "mixed": 0,
+    "phase": 5398,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(2)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2121,
+    "mixed": 698,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 49,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     1608230.1155625912,
+     57298966672.556496
+    ],
+    "nodata": 0,
+    "gap_rows": 168,
+    "gap_sources": 6569,
+    "both": 817,
+    "few": [
+     0,
+     16
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 49,
+     "complete": 649
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(2)/N+3": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2121,
+    "mixed": 495,
+    "phase": 4784,
+    "fail": 0,
+    "minimal": 49,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     1608230.1155625912,
+     57298966672.556496
+    ],
+    "nodata": 0,
+    "gap_rows": 168,
+    "gap_sources": 6569,
+    "both": 614,
+    "few": [
+     0,
+     16
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 49,
+     "complete": 446
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(2.5)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2105,
+    "mixed": 714,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 325,
+    "least_at": [
+     300000000.0000001,
+     8784796593252.012
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 714,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 714
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(2.5)/N": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2105,
+    "mixed": 0,
+    "phase": 5295,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(2.5)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2223,
+    "mixed": 596,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 25,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     100000.0,
+     2102628967.7433903
+    ],
+    "nodata": 0,
+    "gap_rows": 143,
+    "gap_sources": 5734,
+    "both": 714,
+    "few": [
+     0,
+     17
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 25,
+     "complete": 571
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(2.5)/N+3": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2223,
+    "mixed": 494,
+    "phase": 4683,
+    "fail": 0,
+    "minimal": 25,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     100000.0,
+     2102628967.7433903
+    ],
+    "nodata": 0,
+    "gap_rows": 143,
+    "gap_sources": 5734,
+    "both": 612,
+    "few": [
+     0,
+     17
+    ],
+    "fewest": 14,
+    "qualities": {
+     "minimal": 25,
+     "complete": 469
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(3)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2206,
+    "mixed": 613,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 347,
+    "least_at": [
+     300000000.0000001,
+     6663456798092.253
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 613,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 613
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(3)/N": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2206,
+    "mixed": 0,
+    "phase": 5194,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 14,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(3)/6": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2326,
+    "mixed": 493,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 5,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     132529623.26417387,
+     1673165756328.5137
+    ],
+    "nodata": 0,
+    "gap_rows": 125,
+    "gap_sources": 4291,
+    "both": 613,
+    "few": [
+     0,
+     19
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 488,
+     "minimal": 5
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "differs_from_today": 0
+  },
+  "shifted(3)/N+3": {
+   "consumed": {
+    "rows": 7400,
+    "numeric": 2326,
+    "mixed": 493,
+    "phase": 4581,
+    "fail": 0,
+    "minimal": 5,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     132529623.26417387,
+     1673165756328.5137
+    ],
+    "nodata": 0,
+    "gap_rows": 125,
+    "gap_sources": 4291,
+    "both": 613,
+    "few": [
+     0,
+     19
+    ],
+    "fewest": 14,
+    "qualities": {
+     "complete": 488,
+     "minimal": 5
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 0,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 50,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     50,
+     0
+    ],
+    "fewest": null,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "differs_from_today": 0
+  },
+  "closest": {
+   "0.0": {
+    "source": [
+     0.00026243451127783146,
+     1893694.1984829674,
+     1887199948975.0,
+     877938333579.4421
+    ],
+    "response": [
+     0.0020527658591475983,
+     300000000.0000001,
+     18286334575898.0,
+     139332666227226.56
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "0.5": {
+    "source": [
+     7.157162756854518e-05,
+     1159911.5523601081,
+     382379140920.0,
+     326098575725.6408
+    ],
+    "response": [
+     0.00030925764090383723,
+     216370444.9635334,
+     -2407432620663.0,
+     60807419905889.77
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "1.0": {
+    "source": [
+     0.00011929096836382769,
+     710460.4377920298,
+     -946993919512.0,
+     121125000496.0275
+    ],
+    "response": [
+     0.0009699649400509713,
+     4286651.131667902,
+     -5804959831007.0,
+     730201290710.2693
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "1.5": {
+    "source": [
+     0.0001596647359214387,
+     13453948.09298436,
+     910021884323.0,
+     1391610034684.4546
+    ],
+    "response": [
+     0.0033319820690209667,
+     3091682.0425413917,
+     -17425793029422.0,
+     318673701597.2328
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "2.0": {
+    "source": [
+     3.121000899497517e-05,
+     8240712.692897953,
+     -264315755674.0,
+     516895131376.61273
+    ],
+    "response": [
+     0.004780926387486062,
+     183753779.24629703,
+     28281868612140.0,
+     11581473929103.338
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "2.5": {
+    "source": [
+     0.00022207586694378278,
+     5047540.336676426,
+     -1397290983552.0,
+     191993856167.77945
+    ],
+    "response": [
+     0.0024189038281932085,
+     132529623.26417387,
+     12504342728997.0,
+     5054375024932.154
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "3.0": {
+    "source": [
+     5.688258803004942e-05,
+     95584978.52172911,
+     256961488515.0,
+     2205825186763.2354
+    ],
+    "response": [
+     5.688258803004942e-05,
+     95584978.52172911,
+     256961488515.0,
+     2205825186763.2354
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "3.5": {
+    "source": [
+     0.00013399555779258776,
+     58547003.47514616,
+     -899425969167.0,
+     819324574620.7615
+    ],
+    "response": [
+     0.002305149484271851,
+     68939214.44858767,
+     -18199707593637.0,
+     962663975379.3091
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "4.0": {
+    "source": [
+     5.700331794145086e-05,
+     192241.27272730862,
+     390194243869.0,
+     1632049010.8105187
+    ],
+    "response": [
+     0.0013766567815238773,
+     985061.2054411147,
+     12079527616391.0,
+     8373813076.189048
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "4.5": {
+    "source": [
+     0.00013210267655949792,
+     117750.20130253679,
+     -671812825275.0,
+     606203007.1860316
+    ],
+    "response": [
+     0.0009851049042062243,
+     710460.4377920298,
+     -7553586579282.0,
+     3654490951.223603
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "5.0": {
+    "source": [
+     4.63427158230445e-05,
+     30454960.396664713,
+     -288853183669.0,
+     95105511039.28674
+    ],
+    "response": [
+     0.002785047530849738,
+     58547003.47514616,
+     16709363190720.0,
+     183350448853.0767
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "5.5": {
+    "source": [
+     4.6161659255972154e-05,
+     1365798.1878354067,
+     -250442528663.0,
+     2586942264.248737
+    ],
+    "response": [
+     0.005707184776813534,
+     369567.06939815456,
+     -33418416823858.0,
+     696039919.8197308
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "6.0": {
+    "source": [
+     0.00023220051340899772,
+     25864041.046024654,
+     1808935879708.0,
+     29721484411.436176
+    ],
+    "response": [
+     0.003063571851505742,
+     49721361.6855913,
+     22973105682580.0,
+     57298966672.556496
+    ],
+    "equal": 0,
+    "between": 0
+   }
+  },
+  "ctl-overlap(0)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(0)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(0)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(0.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(0.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 49,
+    "numeric/incomplete": 1
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(0.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(1)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(1)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 38,
+    "numeric/incomplete": 12
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(1)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(1.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(1.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 32,
+    "numeric/incomplete": 18
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(1.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(2)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(2)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 31,
+    "numeric/incomplete": 19
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(2)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(2.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(2.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "numeric/incomplete": 26,
+    "mixed/complete": 24
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(2.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(3)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(3)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 25,
+    "numeric/incomplete": 25
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(3)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "walk": {
+   "0.0": {
+    "production": [
+     21952,
+     50
+    ]
+   },
+   "0.5": {
+    "production": [
+     23172,
+     50
+    ]
+   },
+   "1.0": {
+    "production": [
+     24396,
+     50
+    ]
+   },
+   "1.5": {
+    "production": [
+     25619,
+     50
+    ]
+   },
+   "2.0": {
+    "production": [
+     26842,
+     50
+    ]
+   },
+   "2.5": {
+    "production": [
+     28067,
+     50
+    ]
+   },
+   "3.0": {
+    "production": [
+     29290,
+     50
+    ]
+   }
+  }
+ },
+ "prod-qcd": {
+  "today/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 3106,
+    "mixed": 727,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 16,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     192241.27272730862,
+     2600685591.3661776
+    ],
+    "nodata": 0,
+    "gap_rows": 191,
+    "gap_sources": 9652,
+    "both": 902,
+    "few": [
+     0,
+     20
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 711,
+     "minimal": 16
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(0)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2011,
+    "mixed": 1822,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 249,
+    "least_at": [
+     300000000.0000001,
+     180906172348017.2
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 1822,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 1822
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(0)/N": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2011,
+    "mixed": 0,
+    "phase": 6839,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(0)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2168,
+    "mixed": 1665,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 365,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     117750.20130253679,
+     33933824072.781483
+    ],
+    "nodata": 0,
+    "gap_rows": 97,
+    "gap_sources": 6871,
+    "both": 1685,
+    "few": [
+     0,
+     20
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 365,
+     "marginal": 16,
+     "complete": 1284
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(0)/N+3": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2168,
+    "mixed": 762,
+    "phase": 5920,
+    "fail": 0,
+    "minimal": 365,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     117750.20130253679,
+     33933824072.781483
+    ],
+    "nodata": 0,
+    "gap_rows": 97,
+    "gap_sources": 6871,
+    "both": 782,
+    "few": [
+     0,
+     20
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 365,
+     "marginal": 16,
+     "complete": 381
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(0.5)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2147,
+    "mixed": 1686,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 271,
+    "least_at": [
+     300000000.0000001,
+     104072523597928.73
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 1686,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 1686
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(0.5)/N": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2147,
+    "mixed": 0,
+    "phase": 6703,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(0.5)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2314,
+    "mixed": 1519,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 266,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     313856.84721559234,
+     53793593056.91135
+    ],
+    "nodata": 0,
+    "gap_rows": 148,
+    "gap_sources": 11028,
+    "both": 1541,
+    "few": [
+     0,
+     22
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 266,
+     "marginal": 20,
+     "complete": 1233
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(0.5)/N+3": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2314,
+    "mixed": 773,
+    "phase": 5763,
+    "fail": 0,
+    "minimal": 266,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     313856.84721559234,
+     53793593056.91135
+    ],
+    "nodata": 0,
+    "gap_rows": 148,
+    "gap_sources": 11028,
+    "both": 795,
+    "few": [
+     0,
+     22
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 266,
+     "marginal": 20,
+     "complete": 487
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(1)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2292,
+    "mixed": 1541,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 293,
+    "least_at": [
+     300000000.0000001,
+     65650545090867.086
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 1541,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 1541
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(1)/N": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2292,
+    "mixed": 0,
+    "phase": 6558,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(1)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2467,
+    "mixed": 1366,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 185,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     435165.9681642129,
+     46849097435.0065
+    ],
+    "nodata": 0,
+    "gap_rows": 220,
+    "gap_sources": 17671,
+    "both": 1389,
+    "few": [
+     0,
+     22
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 185,
+     "marginal": 20,
+     "complete": 1161
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(1)/N+3": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2467,
+    "mixed": 777,
+    "phase": 5606,
+    "fail": 0,
+    "minimal": 185,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     435165.9681642129,
+     46849097435.0065
+    ],
+    "nodata": 0,
+    "gap_rows": 220,
+    "gap_sources": 17671,
+    "both": 800,
+    "few": [
+     0,
+     22
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 185,
+     "marginal": 20,
+     "complete": 572
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(1.5)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2445,
+    "mixed": 1388,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 323,
+    "least_at": [
+     300000000.0000001,
+     43868502113210.164
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 1388,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 1388
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(1.5)/N": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2445,
+    "mixed": 0,
+    "phase": 6405,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(1.5)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2630,
+    "mixed": 1203,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 128,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     266544.6374984929,
+     17397669142.10055
+    ],
+    "nodata": 0,
+    "gap_rows": 304,
+    "gap_sources": 24210,
+    "both": 1378,
+    "few": [
+     0,
+     25
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 128,
+     "complete": 1074,
+     "marginal": 1
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(1.5)/N+3": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2630,
+    "mixed": 769,
+    "phase": 5451,
+    "fail": 0,
+    "minimal": 128,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     266544.6374984929,
+     17397669142.10055
+    ],
+    "nodata": 0,
+    "gap_rows": 304,
+    "gap_sources": 24210,
+    "both": 944,
+    "few": [
+     0,
+     25
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 128,
+     "complete": 640,
+     "marginal": 1
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(2)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2609,
+    "mixed": 1224,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 353,
+    "least_at": [
+     300000000.0000001,
+     23824472182389.92
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 1224,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 1224
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(2)/N": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2609,
+    "mixed": 0,
+    "phase": 6241,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(2)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2790,
+    "mixed": 1043,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 78,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     512408.80351349385,
+     19976545658.47905
+    ],
+    "nodata": 0,
+    "gap_rows": 259,
+    "gap_sources": 15349,
+    "both": 1224,
+    "few": [
+     0,
+     20
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 78,
+     "complete": 965
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(2)/N+3": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2790,
+    "mixed": 764,
+    "phase": 5296,
+    "fail": 0,
+    "minimal": 78,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     512408.80351349385,
+     19976545658.47905
+    ],
+    "nodata": 0,
+    "gap_rows": 259,
+    "gap_sources": 15349,
+    "both": 945,
+    "few": [
+     0,
+     20
+    ],
+    "fewest": 18,
+    "qualities": {
+     "minimal": 78,
+     "complete": 686
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(2.5)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2771,
+    "mixed": 1062,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 384,
+    "least_at": [
+     300000000.0000001,
+     16104238768077.6
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 1062,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 1062
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(2.5)/N": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2771,
+    "mixed": 0,
+    "phase": 6079,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(2.5)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2950,
+    "mixed": 883,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 44,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     512408.80351349385,
+     12314527572.392746
+    ],
+    "nodata": 0,
+    "gap_rows": 223,
+    "gap_sources": 12669,
+    "both": 1062,
+    "few": [
+     0,
+     20
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 839,
+     "minimal": 44
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "shifted(2.5)/N+3": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2950,
+    "mixed": 747,
+    "phase": 5153,
+    "fail": 0,
+    "minimal": 44,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     512408.80351349385,
+     12314527572.392746
+    ],
+    "nodata": 0,
+    "gap_rows": 223,
+    "gap_sources": 12669,
+    "both": 926,
+    "few": [
+     0,
+     20
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 703,
+     "minimal": 44
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(3)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2930,
+    "mixed": 903,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 416,
+    "least_at": [
+     300000000.0000001,
+     8448961904448.924
+    ],
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 903,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 903
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   }
+  },
+  "joined(3)/N": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 2930,
+    "mixed": 0,
+    "phase": 5920,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 18,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "one_side_exceptions": []
+  },
+  "shifted(3)/6": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 3106,
+    "mixed": 727,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 16,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     192241.27272730862,
+     2600685591.3661776
+    ],
+    "nodata": 0,
+    "gap_rows": 191,
+    "gap_sources": 9652,
+    "both": 902,
+    "few": [
+     0,
+     20
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 711,
+     "minimal": 16
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "differs_from_today": 0
+  },
+  "shifted(3)/N+3": {
+   "consumed": {
+    "rows": 8850,
+    "numeric": 3106,
+    "mixed": 727,
+    "phase": 5017,
+    "fail": 0,
+    "minimal": 16,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": 4,
+    "least_at": [
+     192241.27272730862,
+     2600685591.3661776
+    ],
+    "nodata": 0,
+    "gap_rows": 191,
+    "gap_sources": 9652,
+    "both": 902,
+    "few": [
+     0,
+     20
+    ],
+    "fewest": 18,
+    "qualities": {
+     "complete": 711,
+     "minimal": 16
+    },
+    "incomplete": 0
+   },
+   "unconsumed": {
+    "rows": 50,
+    "numeric": 50,
+    "mixed": 0,
+    "phase": 0,
+    "fail": 0,
+    "minimal": 0,
+    "fallback": 0,
+    "no_overlap": 0,
+    "least_overlap": null,
+    "least_at": null,
+    "nodata": 0,
+    "gap_rows": 0,
+    "gap_sources": 0,
+    "both": 0,
+    "few": [
+     0,
+     0
+    ],
+    "fewest": 6,
+    "qualities": {},
+    "incomplete": 0
+   },
+   "differs_from_today": 0
+  },
+  "closest": {
+   "0.0": {
+    "source": [
+     0.00039670574539840686,
+     100000.0,
+     2640040628835.0,
+     50782997824.87535
+    ],
+    "response": [
+     0.0008983070103028012,
+     254776634.5037557,
+     5197962018069.0,
+     180906172348017.2
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "0.5": {
+    "source": [
+     0.000299158295980817,
+     313856.84721559234,
+     1897453777981.0,
+     96795503587.24216
+    ],
+    "response": [
+     0.0005767754477936649,
+     1159911.5523601081,
+     -3521219156653.0,
+     372512714327.34894
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "1.0": {
+    "source": [
+     0.0002159555686311876,
+     18654046.898944814,
+     -1003188740784.0,
+     4535982708826.802
+    ],
+    "response": [
+     0.002002464280216998,
+     42226137.31066302,
+     -10917466491331.0,
+     10637809935830.117
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "1.5": {
+    "source": [
+     7.590075773578064e-05,
+     710460.4377920298,
+     -400459506519.0,
+     80503744975.57884
+    ],
+    "response": [
+     0.00034452589344269313,
+     6998470.15269639,
+     -2419196561885.0,
+     857007317936.8185
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "2.0": {
+    "source": [
+     3.220624214961276e-05,
+     42226137.31066302,
+     245976070690.0,
+     3729321688551.2715
+    ],
+    "response": [
+     0.001424265947459702,
+     30454960.396664713,
+     7606167686912.0,
+     2609480712443.751
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "2.5": {
+    "source": [
+     0.00039597729801243986,
+     266544.6374984929,
+     2304358179461.0,
+     11101860396.505722
+    ],
+    "response": [
+     0.0024010239883303086,
+     13453948.09298436,
+     11735631513914.0,
+     597367090705.7378
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "3.0": {
+    "source": [
+     9.920143961039685e-05,
+     30454960.396664713,
+     675353348617.0,
+     831083538874.2612
+    ],
+    "response": [
+     0.0003002347323217691,
+     68939214.44858767,
+     2607749015652.0,
+     2120850734769.509
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "3.5": {
+    "source": [
+     3.971337143582332e-06,
+     3091682.0425413917,
+     -24668981461.0,
+     47391851084.45058
+    ],
+    "response": [
+     0.003712089394731777,
+     68939214.44858767,
+     18095078482522.0,
+     1192306515898.9788
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "4.0": {
+    "source": [
+     1.3090684085170778e-05,
+     138651.09906787938,
+     68320471868.0,
+     1244318197.9375777
+    ],
+    "response": [
+     0.0017068913218700743,
+     5047540.336676426,
+     -10490295563657.0,
+     46849097435.0065
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "4.5": {
+    "source": [
+     0.000500366624240911,
+     132529623.26417387,
+     3302740551413.0,
+     805943933186.6752
+    ],
+    "response": [
+     0.0012523186726980384,
+     6998470.15269639,
+     -6473830447839.0,
+     39415276043.11233
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "5.0": {
+    "source": [
+     0.00014985376996179411,
+     1893694.1984829674,
+     -1015268784963.0,
+     6460719803.57578
+    ],
+    "response": [
+     0.00021347137749572198,
+     49721361.6855913,
+     1204260949810.0,
+     172177885609.05658
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "5.5": {
+    "source": [
+     0.0002647431411872958,
+     1159911.5523601081,
+     -1316983754475.0,
+     2371746681.979839
+    ],
+    "response": [
+     0.0006052765490309753,
+     5943488.907263223,
+     -3909065627972.0,
+     12314527572.392746
+    ],
+    "equal": 0,
+    "between": 0
+   },
+   "6.0": {
+    "source": [
+     5.652065723893429e-06,
+     435165.9681642129,
+     48047048476.0,
+     506688259.6769915
+    ],
+    "response": [
+     0.0023761508550421695,
+     15842050.962627893,
+     12428492400057.0,
+     19976545658.47905
+    ],
+    "equal": 0,
+    "between": 0
+   }
+  },
+  "ctl-overlap(0)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(0)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(0)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(0.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(0.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(0.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(1)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(1)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 42,
+    "numeric/incomplete": 8
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(1)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(1.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(1.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "numeric/incomplete": 16,
+    "mixed/complete": 34
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(1.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(2)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(2)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "numeric/incomplete": 21,
+    "mixed/complete": 29
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(2)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(2.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(2.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 24,
+    "numeric/incomplete": 26
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(2.5)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-overlap(3)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-tie(3)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "mixed/complete": 26,
+    "numeric/incomplete": 24
+   },
+   "first": 1,
+   "last": 1
+  },
+  "ctl-hole(3)": {
+   "per_k": {
+    "1": 50
+   },
+   "kinds": {
+    "raised/hole": 50
+   },
+   "first": 1,
+   "last": 1
+  },
+  "walk": {
+   "0.0": {
+    "production": [
+     27564,
+     50
+    ]
+   },
+   "0.5": {
+    "production": [
+     29303,
+     50
+    ]
+   },
+   "1.0": {
+    "production": [
+     31090,
+     50
+    ]
+   },
+   "1.5": {
+    "production": [
+     32875,
+     50
+    ]
+   },
+   "2.0": {
+    "production": [
+     34643,
+     50
+    ]
+   },
+   "2.5": {
+    "production": [
+     36375,
+     50
+    ]
+   },
+   "3.0": {
+    "production": [
+     38105,
+     50
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+b = 0, together 980, R on the whole-phase row: identical at the two N_G: G+q+r, G+q-r, G-q+r, G-q-r; different: G, G+r, G-r
+b = 0, q-smooth 980, R on the whole-phase row: identical at the two N_G: G+q+r, G+q-r, G-q+r, G-q-r; different: G, G+r, G-r
+b = 0.2, together 980, R on the whole-phase row: identical at the two N_G: G+q+r, G+q-r, G-q+r, G-q-r; different: G, G+r, G-r
+b = 0.2, q-smooth 980, R on the whole-phase row: identical at the two N_G: G+q+r, G+q-r, G-q+r, G-q-r; different: G, G+r, G-r
+The 32 calls are 16 different ones, each taken at two N_G. Reference readings identical at the two N_G: 64 of 64 pairs

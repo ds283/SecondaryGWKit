@@ -1,0 +1,498 @@
+===== lcdm lines 372500 k 50 disagree with production class 0 joined/N off expected 0 []
+shifted(3) differs from today: 0 of 14900
+ctl-hole(0)      consumed numeric=1554 mixed=0 phase=5796 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+ctl-hole(0.5)    consumed numeric=1648 mixed=0 phase=5702 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+ctl-hole(1)      consumed numeric=1747 mixed=0 phase=5603 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+ctl-hole(1.5)    consumed numeric=1850 mixed=0 phase=5500 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+ctl-hole(2)      consumed numeric=1952 mixed=0 phase=5398 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+ctl-hole(2.5)    consumed numeric=2055 mixed=0 phase=5295 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+ctl-hole(3)      consumed numeric=2156 mixed=0 phase=5194 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+ctl-overlap(0)   consumed numeric=1604 mixed=50 phase=5746 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 217 | unconsumed short=50 fewnodes=50
+ctl-overlap(0.5) consumed numeric=1698 mixed=50 phase=5652 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 238 | unconsumed short=50 fewnodes=50
+ctl-overlap(1)   consumed numeric=1797 mixed=50 phase=5553 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 260 | unconsumed short=50 fewnodes=50
+ctl-overlap(1.5) consumed numeric=1900 mixed=50 phase=5450 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 282 | unconsumed short=50 fewnodes=50
+ctl-overlap(2)   consumed numeric=2002 mixed=50 phase=5348 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 303 | unconsumed short=50 fewnodes=50
+ctl-overlap(2.5) consumed numeric=2105 mixed=50 phase=5245 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 325 | unconsumed short=50 fewnodes=50
+ctl-overlap(3)   consumed numeric=2206 mixed=50 phase=5144 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 347 | unconsumed short=50 fewnodes=50
+ctl-tie(0)       consumed numeric=1604 mixed=50 phase=5746 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 228 | unconsumed short=50 fewnodes=50
+ctl-tie(0.5)     consumed numeric=1699 mixed=49 phase=5652 hole=0 short=0 bothkinds=50 fewnodes=1 | ov<=0 0 minimal 0 incomplete 0 complete 49 minov 240 | unconsumed short=50 fewnodes=50
+ctl-tie(1)       consumed numeric=1809 mixed=38 phase=5553 hole=0 short=0 bothkinds=50 fewnodes=12 | ov<=0 0 minimal 0 incomplete 0 complete 38 minov 264 | unconsumed short=50 fewnodes=50
+ctl-tie(1.5)     consumed numeric=1918 mixed=32 phase=5450 hole=0 short=0 bothkinds=50 fewnodes=18 | ov<=0 0 minimal 0 incomplete 0 complete 32 minov 288 | unconsumed short=50 fewnodes=50
+ctl-tie(2)       consumed numeric=2021 mixed=31 phase=5348 hole=0 short=0 bothkinds=50 fewnodes=19 | ov<=0 0 minimal 0 incomplete 0 complete 31 minov 312 | unconsumed short=50 fewnodes=50
+ctl-tie(2.5)     consumed numeric=2131 mixed=24 phase=5245 hole=0 short=0 bothkinds=50 fewnodes=26 | ov<=0 0 minimal 0 incomplete 0 complete 24 minov 336 | unconsumed short=50 fewnodes=50
+ctl-tie(3)       consumed numeric=2231 mixed=25 phase=5144 hole=0 short=0 bothkinds=50 fewnodes=25 | ov<=0 0 minimal 0 incomplete 0 complete 25 minov 360 | unconsumed short=50 fewnodes=50
+joined(0)/6      consumed numeric=1604 mixed=1215 phase=4581 hole=0 short=0 bothkinds=1215 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 1215 minov 217 | unconsumed short=50 fewnodes=50
+joined(0.5)/6    consumed numeric=1698 mixed=1121 phase=4581 hole=0 short=0 bothkinds=1121 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 1121 minov 238 | unconsumed short=50 fewnodes=50
+joined(1)/6      consumed numeric=1797 mixed=1022 phase=4581 hole=0 short=0 bothkinds=1022 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 1022 minov 260 | unconsumed short=50 fewnodes=50
+joined(1.5)/6    consumed numeric=1900 mixed=919 phase=4581 hole=0 short=0 bothkinds=919 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 919 minov 282 | unconsumed short=50 fewnodes=50
+joined(2)/6      consumed numeric=2002 mixed=817 phase=4581 hole=0 short=0 bothkinds=817 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 817 minov 303 | unconsumed short=50 fewnodes=50
+joined(2.5)/6    consumed numeric=2105 mixed=714 phase=4581 hole=0 short=0 bothkinds=714 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 714 minov 325 | unconsumed short=50 fewnodes=50
+joined(3)/6      consumed numeric=2206 mixed=613 phase=4581 hole=0 short=0 bothkinds=613 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 613 minov 347 | unconsumed short=50 fewnodes=50
+joined(0)/N      consumed numeric=1604 mixed=0 phase=5796 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+joined(0.5)/N    consumed numeric=1698 mixed=0 phase=5702 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+joined(1)/N      consumed numeric=1797 mixed=0 phase=5603 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+joined(1.5)/N    consumed numeric=1900 mixed=0 phase=5500 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+joined(2)/N      consumed numeric=2002 mixed=0 phase=5398 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+joined(2.5)/N    consumed numeric=2105 mixed=0 phase=5295 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+joined(3)/N      consumed numeric=2206 mixed=0 phase=5194 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed short=50 fewnodes=50
+shifted(0)/6     consumed numeric=1717 mixed=1102 phase=4581 hole=0 short=0 bothkinds=1121 fewnodes=19 | ov<=0 0 minimal 246 incomplete 0 complete 848 minov 4 | unconsumed short=50 fewnodes=50
+shifted(0.5)/6   consumed numeric=1816 mixed=1003 phase=4581 hole=0 short=0 bothkinds=1022 fewnodes=19 | ov<=0 0 minimal 181 incomplete 0 complete 817 minov 4 | unconsumed short=50 fewnodes=50
+shifted(1)/6     consumed numeric=1917 mixed=902 phase=4581 hole=0 short=0 bothkinds=919 fewnodes=17 | ov<=0 0 minimal 123 incomplete 0 complete 773 minov 4 | unconsumed short=50 fewnodes=50
+shifted(1.5)/6   consumed numeric=2019 mixed=800 phase=4581 hole=0 short=0 bothkinds=911 fewnodes=111 | ov<=0 0 minimal 81 incomplete 0 complete 719 minov 4 | unconsumed short=50 fewnodes=50
+shifted(2)/6     consumed numeric=2121 mixed=698 phase=4581 hole=0 short=0 bothkinds=817 fewnodes=119 | ov<=0 0 minimal 49 incomplete 0 complete 649 minov 4 | unconsumed short=50 fewnodes=50
+shifted(2.5)/6   consumed numeric=2223 mixed=596 phase=4581 hole=0 short=0 bothkinds=714 fewnodes=118 | ov<=0 0 minimal 25 incomplete 0 complete 571 minov 4 | unconsumed short=50 fewnodes=50
+shifted(3)/6     consumed numeric=2326 mixed=493 phase=4581 hole=0 short=0 bothkinds=613 fewnodes=120 | ov<=0 0 minimal 5 incomplete 0 complete 488 minov 4 | unconsumed short=50 fewnodes=50
+shifted(0)/N+3   consumed numeric=1717 mixed=489 phase=5194 hole=0 short=0 bothkinds=508 fewnodes=19 | ov<=0 0 minimal 246 incomplete 0 complete 235 minov 4 | unconsumed short=50 fewnodes=50
+shifted(0.5)/N+3 consumed numeric=1816 mixed=491 phase=5093 hole=0 short=0 bothkinds=510 fewnodes=19 | ov<=0 0 minimal 181 incomplete 0 complete 305 minov 4 | unconsumed short=50 fewnodes=50
+shifted(1)/N+3   consumed numeric=1917 mixed=493 phase=4990 hole=0 short=0 bothkinds=510 fewnodes=17 | ov<=0 0 minimal 123 incomplete 0 complete 364 minov 4 | unconsumed short=50 fewnodes=50
+shifted(1.5)/N+3 consumed numeric=2019 mixed=494 phase=4887 hole=0 short=0 bothkinds=605 fewnodes=111 | ov<=0 0 minimal 81 incomplete 0 complete 413 minov 4 | unconsumed short=50 fewnodes=50
+shifted(2)/N+3   consumed numeric=2121 mixed=495 phase=4784 hole=0 short=0 bothkinds=614 fewnodes=119 | ov<=0 0 minimal 49 incomplete 0 complete 446 minov 4 | unconsumed short=50 fewnodes=50
+shifted(2.5)/N+3 consumed numeric=2223 mixed=494 phase=4683 hole=0 short=0 bothkinds=612 fewnodes=118 | ov<=0 0 minimal 25 incomplete 0 complete 469 minov 4 | unconsumed short=50 fewnodes=50
+shifted(3)/N+3   consumed numeric=2326 mixed=493 phase=4581 hole=0 short=0 bothkinds=613 fewnodes=120 | ov<=0 0 minimal 5 incomplete 0 complete 488 minov 4 | unconsumed short=50 fewnodes=50
+today/6          consumed numeric=2326 mixed=493 phase=4581 hole=0 short=0 bothkinds=613 fewnodes=120 | ov<=0 0 minimal 5 incomplete 0 complete 488 minov 4 | unconsumed short=50 fewnodes=50
+ctl-hole(0) Counter({1: 50})
+ctl-hole(0.5) Counter({1: 50})
+ctl-hole(1) Counter({1: 50})
+ctl-hole(1.5) Counter({1: 50})
+ctl-hole(2) Counter({1: 50})
+ctl-hole(2.5) Counter({1: 50})
+ctl-hole(3) Counter({1: 50})
+ctl-overlap(0) Counter({1: 50})
+ctl-overlap(0.5) Counter({1: 50})
+ctl-overlap(1) Counter({1: 50})
+ctl-overlap(1.5) Counter({1: 50})
+ctl-overlap(2) Counter({1: 50})
+ctl-overlap(2.5) Counter({1: 50})
+ctl-overlap(3) Counter({1: 50})
+ctl-tie(0) Counter({1: 50})
+ctl-tie(0.5) Counter({1: 50})
+ctl-tie(1) Counter({1: 50})
+ctl-tie(1.5) Counter({1: 50})
+ctl-tie(2) Counter({1: 50})
+ctl-tie(2.5) Counter({1: 50})
+ctl-tie(3) Counter({1: 50})
+closest {('source',): (3.121000899497517e-05, 8240712.692897953, '2.0'), ('response',): (5.688258803004942e-05, 95584978.52172911, '3.0')} between 0 walk_bad 0 edges Counter({('ctl-tie', 'above the switch with no run'): 350})
+omega_sq(1+z)^2 min per N {'0.0': 0.9999999632774494, '0.5': 2.7182817679138074, '1.0': 7.3890559991084785, '1.5': 20.085536664300708, '2.0': 54.59814934088919, '2.5': 148.41315724728315, '3.0': 403.42878851701835}
+runs per k 391 785
+===== qcd lines 445000 k 50 disagree with production class 0 joined/N off expected 0 []
+shifted(3) differs from today: 0 of 17800
+ctl-hole(0)      consumed numeric=1961 mixed=0 phase=6839 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+ctl-hole(0.5)    consumed numeric=2097 mixed=0 phase=6703 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+ctl-hole(1)      consumed numeric=2242 mixed=0 phase=6558 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+ctl-hole(1.5)    consumed numeric=2395 mixed=0 phase=6405 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+ctl-hole(2)      consumed numeric=2559 mixed=0 phase=6241 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+ctl-hole(2.5)    consumed numeric=2721 mixed=0 phase=6079 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+ctl-hole(3)      consumed numeric=2880 mixed=0 phase=5920 hole=50 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+ctl-overlap(0)   consumed numeric=2011 mixed=50 phase=6789 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 249 | unconsumed numeric=50
+ctl-overlap(0.5) consumed numeric=2147 mixed=50 phase=6653 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 271 | unconsumed numeric=50
+ctl-overlap(1)   consumed numeric=2292 mixed=50 phase=6508 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 293 | unconsumed numeric=50
+ctl-overlap(1.5) consumed numeric=2445 mixed=50 phase=6355 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 323 | unconsumed numeric=50
+ctl-overlap(2)   consumed numeric=2609 mixed=50 phase=6191 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 353 | unconsumed numeric=50
+ctl-overlap(2.5) consumed numeric=2771 mixed=50 phase=6029 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 384 | unconsumed numeric=50
+ctl-overlap(3)   consumed numeric=2930 mixed=50 phase=5870 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 416 | unconsumed numeric=50
+ctl-tie(0)       consumed numeric=2011 mixed=50 phase=6789 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 256 | unconsumed numeric=50
+ctl-tie(0.5)     consumed numeric=2147 mixed=50 phase=6653 hole=0 short=0 bothkinds=50 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 50 minov 280 | unconsumed numeric=50
+ctl-tie(1)       consumed numeric=2300 mixed=42 phase=6508 hole=0 short=0 bothkinds=50 fewnodes=8 | ov<=0 0 minimal 0 incomplete 0 complete 42 minov 304 | unconsumed numeric=50
+ctl-tie(1.5)     consumed numeric=2461 mixed=34 phase=6355 hole=0 short=0 bothkinds=50 fewnodes=16 | ov<=0 0 minimal 0 incomplete 0 complete 34 minov 352 | unconsumed numeric=50
+ctl-tie(2)       consumed numeric=2630 mixed=29 phase=6191 hole=0 short=0 bothkinds=50 fewnodes=21 | ov<=0 0 minimal 0 incomplete 0 complete 29 minov 376 | unconsumed numeric=50
+ctl-tie(2.5)     consumed numeric=2797 mixed=24 phase=6029 hole=0 short=0 bothkinds=50 fewnodes=26 | ov<=0 0 minimal 0 incomplete 0 complete 24 minov 412 | unconsumed numeric=50
+ctl-tie(3)       consumed numeric=2954 mixed=26 phase=5870 hole=0 short=0 bothkinds=50 fewnodes=24 | ov<=0 0 minimal 0 incomplete 0 complete 26 minov 424 | unconsumed numeric=50
+joined(0)/6      consumed numeric=2011 mixed=1822 phase=5017 hole=0 short=0 bothkinds=1822 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 1822 minov 249 | unconsumed numeric=50
+joined(0.5)/6    consumed numeric=2147 mixed=1686 phase=5017 hole=0 short=0 bothkinds=1686 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 1686 minov 271 | unconsumed numeric=50
+joined(1)/6      consumed numeric=2292 mixed=1541 phase=5017 hole=0 short=0 bothkinds=1541 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 1541 minov 293 | unconsumed numeric=50
+joined(1.5)/6    consumed numeric=2445 mixed=1388 phase=5017 hole=0 short=0 bothkinds=1388 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 1388 minov 323 | unconsumed numeric=50
+joined(2)/6      consumed numeric=2609 mixed=1224 phase=5017 hole=0 short=0 bothkinds=1224 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 1224 minov 353 | unconsumed numeric=50
+joined(2.5)/6    consumed numeric=2771 mixed=1062 phase=5017 hole=0 short=0 bothkinds=1062 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 1062 minov 384 | unconsumed numeric=50
+joined(3)/6      consumed numeric=2930 mixed=903 phase=5017 hole=0 short=0 bothkinds=903 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 903 minov 416 | unconsumed numeric=50
+joined(0)/N      consumed numeric=2011 mixed=0 phase=6839 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+joined(0.5)/N    consumed numeric=2147 mixed=0 phase=6703 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+joined(1)/N      consumed numeric=2292 mixed=0 phase=6558 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+joined(1.5)/N    consumed numeric=2445 mixed=0 phase=6405 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+joined(2)/N      consumed numeric=2609 mixed=0 phase=6241 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+joined(2.5)/N    consumed numeric=2771 mixed=0 phase=6079 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+joined(3)/N      consumed numeric=2930 mixed=0 phase=5920 hole=0 short=0 bothkinds=0 fewnodes=0 | ov<=0 0 minimal 0 incomplete 0 complete 0 minov None | unconsumed numeric=50
+shifted(0)/6     consumed numeric=2168 mixed=1665 phase=5017 hole=0 short=0 bothkinds=1685 fewnodes=20 | ov<=0 0 minimal 365 incomplete 0 complete 1284 minov 4 | unconsumed numeric=50
+shifted(0.5)/6   consumed numeric=2314 mixed=1519 phase=5017 hole=0 short=0 bothkinds=1541 fewnodes=22 | ov<=0 0 minimal 266 incomplete 0 complete 1233 minov 4 | unconsumed numeric=50
+shifted(1)/6     consumed numeric=2467 mixed=1366 phase=5017 hole=0 short=0 bothkinds=1389 fewnodes=23 | ov<=0 0 minimal 185 incomplete 0 complete 1161 minov 4 | unconsumed numeric=50
+shifted(1.5)/6   consumed numeric=2630 mixed=1203 phase=5017 hole=0 short=0 bothkinds=1378 fewnodes=175 | ov<=0 0 minimal 128 incomplete 0 complete 1074 minov 4 | unconsumed numeric=50
+shifted(2)/6     consumed numeric=2790 mixed=1043 phase=5017 hole=0 short=0 bothkinds=1224 fewnodes=181 | ov<=0 0 minimal 78 incomplete 0 complete 965 minov 4 | unconsumed numeric=50
+shifted(2.5)/6   consumed numeric=2950 mixed=883 phase=5017 hole=0 short=0 bothkinds=1062 fewnodes=179 | ov<=0 0 minimal 44 incomplete 0 complete 839 minov 4 | unconsumed numeric=50
+shifted(3)/6     consumed numeric=3106 mixed=727 phase=5017 hole=0 short=0 bothkinds=902 fewnodes=175 | ov<=0 0 minimal 16 incomplete 0 complete 711 minov 4 | unconsumed numeric=50
+shifted(0)/N+3   consumed numeric=2168 mixed=762 phase=5920 hole=0 short=0 bothkinds=782 fewnodes=20 | ov<=0 0 minimal 365 incomplete 0 complete 381 minov 4 | unconsumed numeric=50
+shifted(0.5)/N+3 consumed numeric=2314 mixed=773 phase=5763 hole=0 short=0 bothkinds=795 fewnodes=22 | ov<=0 0 minimal 266 incomplete 0 complete 487 minov 4 | unconsumed numeric=50
+shifted(1)/N+3   consumed numeric=2467 mixed=777 phase=5606 hole=0 short=0 bothkinds=800 fewnodes=23 | ov<=0 0 minimal 185 incomplete 0 complete 572 minov 4 | unconsumed numeric=50
+shifted(1.5)/N+3 consumed numeric=2630 mixed=769 phase=5451 hole=0 short=0 bothkinds=944 fewnodes=175 | ov<=0 0 minimal 128 incomplete 0 complete 640 minov 4 | unconsumed numeric=50
+shifted(2)/N+3   consumed numeric=2790 mixed=764 phase=5296 hole=0 short=0 bothkinds=945 fewnodes=181 | ov<=0 0 minimal 78 incomplete 0 complete 686 minov 4 | unconsumed numeric=50
+shifted(2.5)/N+3 consumed numeric=2950 mixed=747 phase=5153 hole=0 short=0 bothkinds=926 fewnodes=179 | ov<=0 0 minimal 44 incomplete 0 complete 703 minov 4 | unconsumed numeric=50
+shifted(3)/N+3   consumed numeric=3106 mixed=727 phase=5017 hole=0 short=0 bothkinds=902 fewnodes=175 | ov<=0 0 minimal 16 incomplete 0 complete 711 minov 4 | unconsumed numeric=50
+today/6          consumed numeric=3106 mixed=727 phase=5017 hole=0 short=0 bothkinds=902 fewnodes=175 | ov<=0 0 minimal 16 incomplete 0 complete 711 minov 4 | unconsumed numeric=50
+ctl-hole(0) Counter({1: 50})
+ctl-hole(0.5) Counter({1: 50})
+ctl-hole(1) Counter({1: 50})
+ctl-hole(1.5) Counter({1: 50})
+ctl-hole(2) Counter({1: 50})
+ctl-hole(2.5) Counter({1: 50})
+ctl-hole(3) Counter({1: 50})
+ctl-overlap(0) Counter({1: 50})
+ctl-overlap(0.5) Counter({1: 50})
+ctl-overlap(1) Counter({1: 50})
+ctl-overlap(1.5) Counter({1: 50})
+ctl-overlap(2) Counter({1: 50})
+ctl-overlap(2.5) Counter({1: 50})
+ctl-overlap(3) Counter({1: 50})
+ctl-tie(0) Counter({1: 50})
+ctl-tie(0.5) Counter({1: 50})
+ctl-tie(1) Counter({1: 50})
+ctl-tie(1.5) Counter({1: 50})
+ctl-tie(2) Counter({1: 50})
+ctl-tie(2.5) Counter({1: 50})
+ctl-tie(3) Counter({1: 50})
+closest {('source',): (3.971337143582332e-06, 3091682.0425413917, '3.5'), ('response',): (0.00021347137749572198, 49721361.6855913, '5.0')} between 0 walk_bad 0 edges Counter({('ctl-tie', 'above the switch with no run'): 350})
+omega_sq(1+z)^2 min per N {'0.0': 0.8909362545654365, '0.5': 2.6087759115168314, '1.0': 7.2792401453185205, '1.5': 19.975558634492206, '2.0': 54.48817197694028, '2.5': 148.30335851522554, '3.0': 403.31936146798654}
+runs per k 469 1024
+
+[exited with code 0]
+b 0 G-q+r late rate/k -0.15470056724676307
+   zero: x_G 0.12627212311969185 N_G -2.0693 N_q 0.2333 N_r 0.4156 G rate/k 0.9999999999999996 slope d rate/dlntau /k -0.7863042897215561
+b 0 G+q-r late rate/k 2.154700567246763
+b 0 G+q+r late rate/k -11.70170560462913
+   zero: x_G 0.04552627647797503 N_G -3.0895 N_q -0.7869 N_r -0.6046 G rate/k 0.9999999999999998 slope d rate/dlntau /k -1.8383290890690918
+b 0.2 G-q+r late rate/k 0.057190791749061644
+   zero: x_G 0.14093291405145045 N_G -2.1418 N_q 0.1608 N_r 0.3431 G rate/k 0.6052244427596131 slope d rate/dlntau /k -0.622319661028705
+   zero: x_G 1.5099528684560255 N_G 0.2298 N_q 2.5323 N_r 2.7147 G rate/k 0.9624032777129627 slope d rate/dlntau /k 0.09587284556830084
+b 0.2 G+q-r late rate/k 1.9428089682512846
+b 0.2 G+q+r late rate/k -9.370899064043012
+   zero: x_G 0.06096606735562708 N_G -2.9798 N_q -0.6772 N_r -0.4949 G rate/k 0.4509057718983358 slope d rate/dlntau /k -0.8451953921130068
+b 0 deepest N_G (-99,)
+b 0.05 deepest N_G (-99,)
+b 0.1 deepest N_G (np.float64(-3.7124999999999995), np.float64(127.38937260910122), np.float64(128.3893726091012))
+b 0.2 deepest N_G (np.float64(-2.4749999999999996), np.float64(38.99458610963635), np.float64(39.99458610963635))
+b 0.3 deepest N_G (np.float64(-2.0149999999999997), np.float64(25.619549302801463), np.float64(26.619549302801463))
+figures compared 6750 different 0
+@@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.139e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3403
+|  matter-Lambda equality at z = 0.3034
+numeric z_s 424990955101.58813 z_r 420124829045.576 mine -4921237127.585044 its ref -4921237127.581556 diff/A -2.77e-14 error by mine 1.401043e-07 by theirs 1.401043e-07
+WKB z_s 848125257083.8939 z_r 109199775477.03142 mine 454749881596.16077 its ref 454749881593.0259 diff/A 6.25e-12 error by mine 4.685869e-08 by theirs 4.685244e-08
+LambdaCDM 1.6326e+05 recorded 0x1.6f0f474b94b60p+31 reproduced by ['stop_deltaz_subh']
+LambdaCDM 5.0475e+06 recorded 0x1.62a4544e0fe00p+36 reproduced by ['stop_deltaz_subh']
+LambdaCDM 1.3253e+08 recorded 0x1.2304b6ebfdf90p+41 reproduced by ['stop_deltaz_subh']
+QCD 1.6326e+05 recorded 0x1.9103cfe3bab80p+31 reproduced by ['stop_deltaz_subh']
+QCD 5.0475e+06 recorded 0x1.94c76fea20c00p+36 reproduced by ['stop_deltaz_subh']
+QCD 1.3253e+08 recorded 0x1.a9f53363ada00p+41 reproduced by ['stop_deltaz_subh']
+figures compared 6750 different 0
+minimax and crossing picks compared 120 different 0
+joined/N bar counts compared 54 different 0 [] today [50, 50, 50] {'5x': 'joined(-1)/N', '10x': 'joined(-1)/N', '20x': 'joined(-1)/N'}
+joined/6 bar counts compared 54 different 0 [] today [50, 50, 50] {'5x': 'joined(-1)/6', '10x': 'joined(-1)/6', '20x': 'joined(-1)/6'}
+data identical True
+summary keys differing ['seconds', 'provenance']
+
+[exited with code 0]
+=== r12_cells_refs
+re-run mixed total True groups 7 non-timing differences 0 []
+re-run phase total True groups 7 non-timing differences 0 []
+q-smooth 0.0 -0.5 G+q+r 4 err/declared 0.00136 scatter/declared 0.000252 honest
+q-smooth 0.0 -0.5 G+q-r 4 err/declared 0.016 scatter/declared 0.00386 honest
+q-smooth 0.0 -0.5 G-q+r 4 err/declared 0.00104 scatter/declared 9.75e-05 honest
+q-smooth 0.0 -0.5 G-q-r 4 err/declared 0.0226 scatter/declared 0.000562 honest
+q-smooth 0.0 1.5 G+q+r 4 err/declared 0.00136 scatter/declared 0.000252 honest
+q-smooth 0.0 1.5 G+q-r 4 err/declared 0.016 scatter/declared 0.00386 honest
+q-smooth 0.0 1.5 G-q+r 4 err/declared 0.00104 scatter/declared 9.75e-05 honest
+q-smooth 0.0 1.5 G-q-r 4 err/declared 0.0226 scatter/declared 0.000562 honest
+q-smooth 0.2 -0.5 G+q+r 4 err/declared 0.00232 scatter/declared 0.000266 honest
+q-smooth 0.2 -0.5 G+q-r 4 err/declared 0.00536 scatter/declared 0.00104 honest
+q-smooth 0.2 -0.5 G-q+r 4 err/declared 0.00834 scatter/declared 0.000469 honest
+q-smooth 0.2 -0.5 G-q-r 4 err/declared 0.00598 scatter/declared 0.000983 honest
+q-smooth 0.2 1.5 G+q+r 4 err/declared 0.00232 scatter/declared 0.000266 honest
+q-smooth 0.2 1.5 G+q-r 4 err/declared 0.00536 scatter/declared 0.00104 honest
+q-smooth 0.2 1.5 G-q+r 4 err/declared 0.00834 scatter/declared 0.000469 honest
+q-smooth 0.2 1.5 G-q-r 4 err/declared 0.00598 scatter/declared 0.000983 honest
+together 0.0 -0.5 G+q+r 4 err/declared 0.000295 scatter/declared 8.36e-06 honest
+together 0.0 -0.5 G+q-r 4 err/declared 0.00125 scatter/declared 1.37e-05 honest
+together 0.0 -0.5 G-q+r 4 err/declared 0.00117 scatter/declared 1.89e-05 honest
+together 0.0 -0.5 G-q-r 4 err/declared 0.00163 scatter/declared 0.000112 honest
+together 0.0 1.5 G+q+r 4 err/declared 0.000295 scatter/declared 8.36e-06 honest
+together 0.0 1.5 G+q-r 4 err/declared 0.00125 scatter/declared 1.37e-05 honest
+together 0.0 1.5 G-q+r 4 err/declared 0.00117 scatter/declared 1.89e-05 honest
+together 0.0 1.5 G-q-r 4 err/declared 0.00163 scatter/declared 0.000112 honest
+together 0.2 -0.5 G+q+r 4 err/declared 0.000594 scatter/declared 6.58e-06 honest
+together 0.2 -0.5 G+q-r 4 err/declared 0.00105 scatter/declared 6.19e-05 honest
+together 0.2 -0.5 G-q+r 4 err/declared 0.00168 scatter/declared 3.93e-05 honest
+together 0.2 -0.5 G-q-r 4 err/declared 0.00256 scatter/declared 0.000137 honest
+together 0.2 1.5 G+q+r 4 err/declared 0.000594 scatter/declared 6.58e-06 honest
+together 0.2 1.5 G+q-r 4 err/declared 0.00105 scatter/declared 6.19e-05 honest
+together 0.2 1.5 G-q+r 4 err/declared 0.00168 scatter/declared 3.93e-05 honest
+together 0.2 1.5 G-q-r 4 err/declared 0.00256 scatter/declared 0.000137 honest
+32 {'honest': 32}
+=== r13_provenance
+handover-29-g-controls-20261222T153258 done exit 0 | dirty False 9329bfa54 | records 150 bad 0 | driver now the same True | hashes of no present script {}
+    created 2026-12-22T15:32:58+00:00
+handover-29-g-fixture-20261223T052227 done exit 0 | dirty False 9329bfa54 | records 3306 bad 0 | driver now the same True | hashes of no present script {}
+    created 2026-12-23T05:22:27+00:00
+handover-29-g-fixture-checks-20261222T221521 done exit 0 | dirty False 9329bfa54 | records 26 bad 0 | driver now the same False | hashes of no present script {'script_sha256': 26, 'checkpoint_sha256': 26}
+    created 2026-12-22T22:15:21+00:00
+handover-29-g-fixture-checks-phase-20261222T225757 failed exit 2 | dirty False 9329bfa54 | records 34 bad 0 | driver now the same False | hashes of no present script {'script_sha256': 34}
+    created 2026-12-22T22:57:57+00:00
+handover-29-g-fixture-checks-turns-20261223T002905 failed exit 2 | dirty False 9329bfa54 | records 18 bad 0 | driver now the same True | hashes of no present script {}
+    created 2026-12-23T00:29:05+00:00
+handover-29-g-prod-20261222T155430 failed exit 2 | dirty False 9329bfa54 | records 100 bad 0 | driver now the same True | hashes of no present script {}
+    created 2026-12-22T15:54:30+00:00
+handover-29-g-prod-rerun-20261222T213353 done exit 0 | dirty False 9329bfa54 | records 2 bad 0 | driver now the same True | hashes of no present script {}
+    created 2026-12-22T21:33:53+00:00
+handover-29-g-q3-20261222T144617 done exit 0 | dirty False 9329bfa54 | records 100 bad 0 | driver now the same True | hashes of no present script {}
+    created 2026-12-22T14:46:17+00:00
+handover-29-g-refs-20261223T052336 done exit 0 | dirty False 9329bfa54 | records 128 bad 0 | driver now the same True | hashes of no present script {'filon_reference.py': 128}
+    created 2026-12-23T05:23:36+00:00
+handover-29-g-refs-point-20261223T025115 done exit 0 | dirty False 9329bfa54 | records 256 bad 0 | driver now the same True | hashes of no present script {}
+    created 2026-12-23T02:51:15+00:00
+handover-29-g-refs-stationary-20261223T003834 done exit 0 | dirty False 9329bfa54 | records 66 bad 0 | driver now the same True | hashes of no present script {}
+    created 2026-12-23T00:38:34+00:00
+handover-29-geometry-arrangements-20261222T140120 done exit 0 | dirty False 9329bfa54 | records 2 bad 0 | driver now the same True | hashes of no present script {}
+    created 2026-12-22T14:01:20+00:00
+handover-29-geometry-repro-20261222T131707 done exit 0 | dirty False 9329bfa54 | records 3 bad 0 | driver now the same True | hashes of no present script {'q2q3_geometry_a3v2.txt': 1, 'q2q3_geometry_prod-lcdm.txt': 1, 'q2q3_geometry_prod-qcd.txt': 1}
+    created 2026-12-22T13:17:07+00:00
+terms-addition-2026-12-22.md 2026-12-22T21:33:41 ee180376
+terms-addition-partC-2-2026-12-22.md 2026-12-22T23:10:35 4852b7ee
+terms-addition-partC-2026-12-22.md 2026-12-22T22:57:55 70cb7311
+terms-addition-partC-3-2026-12-23.md 2026-12-23T00:32:02 2bac0c55
+terms-addition-partC-4-2026-12-23.md 2026-12-23T02:47:08 376fb95f
+terms.md 2026-12-22T15:54:19 9b7c3ec8
+=== r14_arith
+3306
+Counter({('phase', 'R'): 506, ('mixed', 'Ep'): 400, ('mixed', 'Ep+G'): 400, ('mixed', 'R'): 400, ('phase', 'Ep'): 400, ('phase', 'Ep+G'): 400, ('phase', 'Ep+f'): 100, ('phase', 'Ep+Tnum'): 100, ('phase', 'Ep+Tamp'): 100, ('phase', 'Ep+Tphase'): 100, ('mixed', 'Ep+f'): 76, ('mixed', 'Ep+Tnum'): 76, ('mixed', 'Ep+Tamp'): 76, ('mixed', 'Ep+Tphase'): 76, ('phase', 'R-G'): 36, ('mixed', 'R-G'): 28, ('numeric', 'Ep'): 16, ('numeric', 'R'): 16})
+mixed 0.0 together 980 1.0 0.5 A_G/E -5.76e-14 D/E 4.17e-08 (D-sum)/E 2.9e-12 err/E 2e-09
+mixed 0.0 together 980 1.0 1.5 A_G/E -5.76e-14 D/E 4.17e-08 (D-sum)/E 2.9e-12 err/E 2e-09
+mixed 0.0 together 980 1.0 2.5 A_G/E -5.76e-14 D/E 4.17e-08 (D-sum)/E 2.9e-12 err/E 2e-09
+mixed 0.0 together 980 1.5 0.5 A_G/E -1.74e-14 D/E 1.52e-07 (D-sum)/E -2.6e-13 err/E 7.5e-10
+mixed 0.0 together 980 1.5 1.5 A_G/E -1.74e-14 D/E 1.52e-07 (D-sum)/E -2.6e-13 err/E 7.5e-10
+mixed 0.0 together 980 1.5 2.5 A_G/E -1.74e-14 D/E 1.52e-07 (D-sum)/E -2.6e-13 err/E 7.5e-10
+mixed 0.0 together 980 2.25 0.5 A_G/E -8.02e-14 D/E 6.06e-06 (D-sum)/E 2.5e-13 err/E 1.1e-09
+mixed 0.0 together 980 2.25 1.5 A_G/E -8.02e-14 D/E 6.06e-06 (D-sum)/E 2.5e-13 err/E 1.1e-09
+mixed 0.0 together 980 2.25 2.5 A_G/E -8.02e-14 D/E 6.06e-06 (D-sum)/E 2.5e-13 err/E 1.1e-09
+mixed 0.0 q-smooth 980 1.0 0.5 A_G/E 1.63e-13 D/E -3.58e-06 (D-sum)/E -2e-11 err/E 1.6e-09
+mixed 0.0 q-smooth 980 1.0 1.5 A_G/E 1.53e-13 D/E -3.58e-06 (D-sum)/E -2e-11 err/E 1.6e-09
+mixed 0.0 q-smooth 980 1.0 2.5 A_G/E 2.03e-13 D/E -3.58e-06 (D-sum)/E -2.1e-11 err/E 1.6e-09
+mixed 0.0 q-smooth 980 1.5 0.5 A_G/E 2.83e-13 D/E 1.38e-07 (D-sum)/E 2.6e-12 err/E 1.7e-09
+mixed 0.0 q-smooth 980 1.5 1.5 A_G/E 2.76e-13 D/E 1.38e-07 (D-sum)/E 2.6e-12 err/E 1.7e-09
+mixed 0.0 q-smooth 980 1.5 2.5 A_G/E 2.64e-13 D/E 1.38e-07 (D-sum)/E 2.6e-12 err/E 1.7e-09
+mixed 0.0 q-smooth 980 2.25 0.5 A_G/E 3.08e-13 D/E -6.23e-07 (D-sum)/E -4.3e-13 err/E 1.9e-09
+mixed 0.0 q-smooth 980 2.25 1.5 A_G/E 3.08e-13 D/E -6.23e-07 (D-sum)/E -4.3e-13 err/E 1.9e-09
+mixed 0.0 q-smooth 980 2.25 2.5 A_G/E 3.7e-13 D/E -6.23e-07 (D-sum)/E -4.8e-13 err/E 1.9e-09
+mixed 0.0 T-first 980 1.0 0.5 A_G/E -1.11e-14 D/E 1.12e-09 (D-sum)/E -5.1e-14 err/E 4e-10
+mixed 0.0 T-first 980 1.0 1.5 A_G/E -1.14e-14 D/E 1.12e-09 (D-sum)/E -5.1e-14 err/E 4e-10
+mixed 0.0 T-first 980 1.0 2.5 A_G/E -7.27e-15 D/E 1.12e-09 (D-sum)/E -5.5e-14 err/E 4e-10
+mixed 0.0 T-first 980 1.5 0.5 A_G/E -2.77e-14 D/E -6.55e-09 (D-sum)/E 4e-14 err/E 3e-10
+mixed 0.0 T-first 980 1.5 1.5 A_G/E -3.32e-14 D/E -6.55e-09 (D-sum)/E 4.5e-14 err/E 3e-10
+mixed 0.0 T-first 980 1.5 2.5 A_G/E -2.84e-14 D/E -6.55e-09 (D-sum)/E 4.2e-14 err/E 3e-10
+mixed 0.0 T-first 980 2.25 0.5 A_G/E -1.38e-14 D/E 7.58e-07 (D-sum)/E 2.8e-14 err/E 2e-10
+mixed 0.0 T-first 980 2.25 1.5 A_G/E -1.66e-14 D/E 7.58e-07 (D-sum)/E 2.9e-14 err/E 2e-10
+mixed 0.0 T-first 980 2.25 2.5 A_G/E -1.25e-14 D/E 7.58e-07 (D-sum)/E 2.6e-14 err/E 2e-10
+mixed 0.0 together 1e+08 1.0 0.5 A_G/E 2.44e-09 D/E -1.76e-09 (D-sum)/E -1.2e-13 err/E 4.4e-10
+mixed 0.0 together 1e+08 1.0 1.5 A_G/E 2.44e-09 D/E -1.76e-09 (D-sum)/E -1.2e-13 err/E 4.4e-10
+mixed 0.0 together 1e+08 1.0 2.5 A_G/E 2.44e-09 D/E -1.76e-09 (D-sum)/E -1.2e-13 err/E 4.4e-10
+mixed 0.0 together 1e+08 1.5 0.5 A_G/E 2.44e-09 D/E -1.91e-08 (D-sum)/E -1.2e-13 err/E 2.1e-10
+mixed 0.0 together 1e+08 1.5 1.5 A_G/E 2.44e-09 D/E -1.91e-08 (D-sum)/E -1.2e-13 err/E 2.1e-10
+mixed 0.0 together 1e+08 1.5 2.5 A_G/E 2.44e-09 D/E -1.91e-08 (D-sum)/E -1.2e-13 err/E 2.1e-10
+mixed 0.0 together 1e+08 2.25 0.5 A_G/E 2.44e-09 D/E -9.49e-07 (D-sum)/E 3.4e-14 err/E 1.8e-10
+mixed 0.0 together 1e+08 2.25 1.5 A_G/E 2.44e-09 D/E -9.49e-07 (D-sum)/E 3.4e-14 err/E 1.8e-10
+mixed 0.0 together 1e+08 2.25 2.5 A_G/E 2.44e-09 D/E -9.49e-07 (D-sum)/E 3.4e-14 err/E 1.8e-10
+mixed 0.2 together 980 1.0 0.5 A_G/E -3.22e-13 D/E -6.75e-10 (D-sum)/E -7e-15 err/E 1.4e-10
+mixed 0.2 together 980 1.0 1.5 A_G/E -3.22e-13 D/E -6.75e-10 (D-sum)/E -7e-15 err/E 1.4e-10
+mixed 0.2 together 980 1.0 2.5 A_G/E -3.22e-13 D/E -6.75e-10 (D-sum)/E -7e-15 err/E 1.4e-10
+mixed 0.2 together 980 1.5 0.5 A_G/E -3.25e-13 D/E -4.12e-09 (D-sum)/E 2.1e-14 err/E 8.5e-11
+mixed 0.2 together 980 1.5 1.5 A_G/E -3.25e-13 D/E -4.12e-09 (D-sum)/E 2.1e-14 err/E 8.5e-11
+mixed 0.2 together 980 1.5 2.5 A_G/E -3.25e-13 D/E -4.12e-09 (D-sum)/E 2.1e-14 err/E 8.5e-11
+mixed 0.2 together 980 2.25 0.5 A_G/E -3.28e-13 D/E -2.7e-07 (D-sum)/E -1.8e-14 err/E 3.8e-11
+mixed 0.2 together 980 2.25 1.5 A_G/E -3.28e-13 D/E -2.7e-07 (D-sum)/E -1.8e-14 err/E 3.8e-11
+mixed 0.2 together 980 2.25 2.5 A_G/E -3.28e-13 D/E -2.7e-07 (D-sum)/E -1.8e-14 err/E 3.8e-11
+mixed 0.2 q-smooth 980 1.0 0.5 A_G/E 1.01e-11 D/E -9.2e-07 (D-sum)/E -1.7e-12 err/E 1.7e-09
+mixed 0.2 q-smooth 980 1.0 1.5 A_G/E 1.01e-11 D/E -9.2e-07 (D-sum)/E -1.7e-12 err/E 1.7e-09
+mixed 0.2 q-smooth 980 1.0 2.5 A_G/E 2.4e-11 D/E -9.2e-07 (D-sum)/E -1.6e-11 err/E 1.7e-09
+mixed 0.2 q-smooth 980 1.5 0.5 A_G/E 2.05e-11 D/E -3.73e-07 (D-sum)/E -9.1e-12 err/E 1.2e-09
+mixed 0.2 q-smooth 980 1.5 1.5 A_G/E 2.05e-11 D/E -3.73e-07 (D-sum)/E -9.1e-12 err/E 1.2e-09
+mixed 0.2 q-smooth 980 1.5 2.5 A_G/E 2.05e-11 D/E -3.73e-07 (D-sum)/E -9.1e-12 err/E 1.2e-09
+mixed 0.2 q-smooth 980 2.25 0.5 A_G/E 9.17e-12 D/E 9.75e-07 (D-sum)/E 6.9e-13 err/E 9.5e-10
+mixed 0.2 q-smooth 980 2.25 1.5 A_G/E 9.15e-12 D/E 9.75e-07 (D-sum)/E 6.9e-13 err/E 9.5e-10
+mixed 0.2 q-smooth 980 2.25 2.5 A_G/E 9.22e-12 D/E 9.75e-07 (D-sum)/E 6.9e-13 err/E 9.5e-10
+mixed 0.2 T-first 980 1.0 0.5 A_G/E -1.43e-12 D/E -5.74e-11 (D-sum)/E 2.2e-14 err/E 8.7e-11
+mixed 0.2 T-first 980 1.0 1.5 A_G/E -1.43e-12 D/E -5.74e-11 (D-sum)/E 2.2e-14 err/E 8.7e-11
+mixed 0.2 T-first 980 1.0 2.5 A_G/E -1.39e-12 D/E -5.73e-11 (D-sum)/E 2.2e-14 err/E 8.7e-11
+mixed 0.2 T-first 980 1.5 0.5 A_G/E -1.43e-12 D/E 6.69e-13 (D-sum)/E 3.4e-14 err/E 6.9e-11
+mixed 0.2 T-first 980 1.5 1.5 A_G/E -1.43e-12 D/E 6.73e-13 (D-sum)/E 3.4e-14 err/E 6.9e-11
+mixed 0.2 T-first 980 1.5 2.5 A_G/E -1.39e-12 D/E 7.11e-13 (D-sum)/E 3.4e-14 err/E 6.9e-11
+mixed 0.2 T-first 980 2.25 0.5 A_G/E -1.43e-12 D/E -1.07e-07 (D-sum)/E 1.3e-13 err/E 4.1e-11
+mixed 0.2 T-first 980 2.25 1.5 A_G/E -1.43e-12 D/E -1.07e-07 (D-sum)/E 1.3e-13 err/E 4.1e-11
+mixed 0.2 T-first 980 2.25 2.5 A_G/E -1.39e-12 D/E -1.07e-07 (D-sum)/E 1.3e-13 err/E 4.1e-11
+mixed 0.2 together 1e+08 1.0 0.5 A_G/E 1.8e-09 D/E 1.64e-09 (D-sum)/E 3.4e-15 err/E 6.4e-11
+mixed 0.2 together 1e+08 1.0 1.5 A_G/E 1.8e-09 D/E 1.64e-09 (D-sum)/E 3.4e-15 err/E 6.4e-11
+mixed 0.2 together 1e+08 1.0 2.5 A_G/E 1.8e-09 D/E 1.64e-09 (D-sum)/E 3.4e-15 err/E 6.4e-11
+mixed 0.2 together 1e+08 1.5 0.5 A_G/E 1.8e-09 D/E -1.52e-09 (D-sum)/E 2.7e-14 err/E 7.7e-11
+mixed 0.2 together 1e+08 1.5 1.5 A_G/E 1.8e-09 D/E -1.52e-09 (D-sum)/E 2.7e-14 err/E 7.7e-11
+mixed 0.2 together 1e+08 1.5 2.5 A_G/E 1.8e-09 D/E -1.52e-09 (D-sum)/E 2.7e-14 err/E 7.7e-11
+mixed 0.2 together 1e+08 2.25 0.5 A_G/E 1.8e-09 D/E -2.54e-07 (D-sum)/E 2.6e-14 err/E 6.9e-11
+mixed 0.2 together 1e+08 2.25 1.5 A_G/E 1.8e-09 D/E -2.54e-07 (D-sum)/E 2.6e-14 err/E 6.9e-11
+mixed 0.2 together 1e+08 2.25 2.5 A_G/E 1.8e-09 D/E -2.54e-07 (D-sum)/E 2.6e-14 err/E 6.9e-11
+phase 0.0 together 980 1.0 0.5 A_G/E 6.32e-12 D/E -2.31e-08 (D-sum)/E 1.1e-12 err/E 1.5e-09
+phase 0.0 together 980 1.0 1.5 A_G/E 6.39e-12 D/E -2.31e-08 (D-sum)/E 1.1e-12 err/E 1.5e-09
+phase 0.0 together 980 1.0 2.5 A_G/E 5.75e-12 D/E -2.31e-08 (D-sum)/E 1.7e-12 err/E 1.5e-09
+phase 0.0 together 980 1.5 0.5 A_G/E 6.44e-12 D/E 7.2e-08 (D-sum)/E -1.2e-13 err/E 2.5e-09
+phase 0.0 together 980 1.5 1.5 A_G/E 6.47e-12 D/E 7.2e-08 (D-sum)/E -1.2e-13 err/E 2.5e-09
+phase 0.0 together 980 1.5 2.5 A_G/E 6.39e-12 D/E 7.2e-08 (D-sum)/E -4.5e-14 err/E 2.5e-09
+phase 0.0 together 980 2.25 0.5 A_G/E 6.27e-12 D/E 4.32e-06 (D-sum)/E 3.9e-13 err/E 5.9e-09
+phase 0.0 together 980 2.25 1.5 A_G/E 6.29e-12 D/E 4.32e-06 (D-sum)/E 3.9e-13 err/E 5.9e-09
+phase 0.0 together 980 2.25 2.5 A_G/E 6.41e-12 D/E 4.32e-06 (D-sum)/E 2.6e-13 err/E 5.9e-09
+phase 0.0 q-smooth 980 1.0 0.5 A_G/E 8.26e-14 D/E -3.59e-06 (D-sum)/E 3e-13 err/E 2.2e-09
+phase 0.0 q-smooth 980 1.0 1.5 A_G/E 8.99e-14 D/E -3.59e-06 (D-sum)/E 2.9e-13 err/E 2.2e-09
+phase 0.0 q-smooth 980 1.0 2.5 A_G/E 1.5e-13 D/E -3.59e-06 (D-sum)/E 2.7e-13 err/E 2.2e-09
+phase 0.0 q-smooth 980 1.5 0.5 A_G/E 4.76e-13 D/E 1.28e-07 (D-sum)/E 2.6e-12 err/E 1.7e-09
+phase 0.0 q-smooth 980 1.5 1.5 A_G/E 4.66e-13 D/E 1.28e-07 (D-sum)/E 2.6e-12 err/E 1.7e-09
+phase 0.0 q-smooth 980 1.5 2.5 A_G/E 4.89e-13 D/E 1.28e-07 (D-sum)/E 2.6e-12 err/E 1.7e-09
+phase 0.0 q-smooth 980 2.25 0.5 A_G/E 4.39e-13 D/E -6.32e-07 (D-sum)/E -5.5e-13 err/E 1.9e-09
+phase 0.0 q-smooth 980 2.25 1.5 A_G/E 4.36e-13 D/E -6.32e-07 (D-sum)/E -5.5e-13 err/E 1.9e-09
+phase 0.0 q-smooth 980 2.25 2.5 A_G/E 5.26e-13 D/E -6.32e-07 (D-sum)/E -6.1e-13 err/E 1.9e-09
+phase 0.0 T-first 980 1.0 0.5 A_G/E 3.62e-13 D/E 5.44e-11 (D-sum)/E 2.9e-14 err/E 1.7e-10
+phase 0.0 T-first 980 1.0 1.5 A_G/E 3.54e-13 D/E 5.44e-11 (D-sum)/E 3.1e-14 err/E 1.7e-10
+phase 0.0 T-first 980 1.0 2.5 A_G/E 3.43e-13 D/E 5.43e-11 (D-sum)/E 2.4e-14 err/E 1.7e-10
+phase 0.0 T-first 980 1.5 0.5 A_G/E 3.68e-13 D/E -2.87e-09 (D-sum)/E 1.8e-14 err/E 4.7e-10
+phase 0.0 T-first 980 1.5 1.5 A_G/E 3.62e-13 D/E -2.87e-09 (D-sum)/E 1.9e-14 err/E 4.7e-10
+phase 0.0 T-first 980 1.5 2.5 A_G/E 3.44e-13 D/E -2.87e-09 (D-sum)/E 1.9e-14 err/E 4.7e-10
+phase 0.0 T-first 980 2.25 0.5 A_G/E 3.68e-13 D/E 2.57e-07 (D-sum)/E 5.7e-13 err/E 5.4e-10
+phase 0.0 T-first 980 2.25 1.5 A_G/E 3.57e-13 D/E 2.57e-07 (D-sum)/E 5.7e-13 err/E 5.4e-10
+phase 0.0 T-first 980 2.25 2.5 A_G/E 3.52e-13 D/E 2.57e-07 (D-sum)/E 5.6e-13 err/E 5.4e-10
+phase 0.0 together 1e+08 1.0 0.5 A_G/E -3.02e-08 D/E -2.78e-08 (D-sum)/E 2.9e-14 err/E 2e-10
+phase 0.0 together 1e+08 1.0 1.5 A_G/E -3.02e-08 D/E -2.78e-08 (D-sum)/E 1.3e-14 err/E 2e-10
+phase 0.0 together 1e+08 1.0 2.5 A_G/E -3.02e-08 D/E -2.78e-08 (D-sum)/E 2.1e-14 err/E 2e-10
+phase 0.0 together 1e+08 1.5 0.5 A_G/E -3.02e-08 D/E -3.66e-08 (D-sum)/E -7.9e-14 err/E 2.6e-10
+phase 0.0 together 1e+08 1.5 1.5 A_G/E -3.02e-08 D/E -3.66e-08 (D-sum)/E -7.8e-14 err/E 2.6e-10
+phase 0.0 together 1e+08 1.5 2.5 A_G/E -3.02e-08 D/E -3.66e-08 (D-sum)/E -9.8e-14 err/E 2.6e-10
+phase 0.0 together 1e+08 2.25 0.5 A_G/E -3.02e-08 D/E -5.11e-07 (D-sum)/E 8.4e-14 err/E 1.8e-10
+phase 0.0 together 1e+08 2.25 1.5 A_G/E -3.02e-08 D/E -5.11e-07 (D-sum)/E 8.3e-14 err/E 1.8e-10
+phase 0.0 together 1e+08 2.25 2.5 A_G/E -3.02e-08 D/E -5.11e-07 (D-sum)/E 6.8e-14 err/E 1.8e-10
+phase 0.2 together 980 1.0 0.5 A_G/E -1.75e-13 D/E 4.21e-10 (D-sum)/E -4.6e-14 err/E 1.7e-10
+phase 0.2 together 980 1.0 1.5 A_G/E -1.93e-13 D/E 4.21e-10 (D-sum)/E -4.6e-14 err/E 1.7e-10
+phase 0.2 together 980 1.0 2.5 A_G/E -2e-13 D/E 4.21e-10 (D-sum)/E -4.5e-14 err/E 1.7e-10
+phase 0.2 together 980 1.5 0.5 A_G/E -2.42e-13 D/E -1.64e-09 (D-sum)/E 4.2e-14 err/E 1e-10
+phase 0.2 together 980 1.5 1.5 A_G/E -2.61e-13 D/E -1.64e-09 (D-sum)/E 4.5e-14 err/E 1e-10
+phase 0.2 together 980 1.5 2.5 A_G/E -2.62e-13 D/E -1.64e-09 (D-sum)/E 4e-14 err/E 1e-10
+phase 0.2 together 980 2.25 0.5 A_G/E -3.16e-14 D/E -8.76e-08 (D-sum)/E -1.9e-13 err/E 7.7e-11
+phase 0.2 together 980 2.25 1.5 A_G/E -4.94e-14 D/E -8.76e-08 (D-sum)/E -1.9e-13 err/E 7.7e-11
+phase 0.2 together 980 2.25 2.5 A_G/E -5.44e-14 D/E -8.76e-08 (D-sum)/E -1.9e-13 err/E 7.7e-11
+phase 0.2 q-smooth 980 1.0 0.5 A_G/E 4.16e-12 D/E -1.12e-06 (D-sum)/E -2.7e-12 err/E 1.7e-09
+phase 0.2 q-smooth 980 1.0 1.5 A_G/E 4.1e-12 D/E -1.12e-06 (D-sum)/E -2.7e-12 err/E 1.7e-09
+phase 0.2 q-smooth 980 1.0 2.5 A_G/E 4.14e-12 D/E -1.12e-06 (D-sum)/E -2.7e-12 err/E 1.7e-09
+phase 0.2 q-smooth 980 1.5 0.5 A_G/E 4.02e-13 D/E -5.75e-07 (D-sum)/E 2.4e-12 err/E 1.2e-09
+phase 0.2 q-smooth 980 1.5 1.5 A_G/E 3.42e-13 D/E -5.75e-07 (D-sum)/E 2.4e-12 err/E 1.2e-09
+phase 0.2 q-smooth 980 1.5 2.5 A_G/E 3.87e-13 D/E -5.75e-07 (D-sum)/E 2.4e-12 err/E 1.2e-09
+phase 0.2 q-smooth 980 2.25 0.5 A_G/E 5.95e-13 D/E 7.73e-07 (D-sum)/E 4.7e-13 err/E 9.5e-10
+phase 0.2 q-smooth 980 2.25 1.5 A_G/E 5.32e-13 D/E 7.73e-07 (D-sum)/E 4.7e-13 err/E 9.5e-10
+phase 0.2 q-smooth 980 2.25 2.5 A_G/E 5.78e-13 D/E 7.73e-07 (D-sum)/E 4.7e-13 err/E 9.5e-10
+phase 0.2 T-first 980 1.0 0.5 A_G/E 4.68e-12 D/E -1.18e-10 (D-sum)/E -2.6e-14 err/E 1.4e-10
+phase 0.2 T-first 980 1.0 1.5 A_G/E 4.73e-12 D/E -1.18e-10 (D-sum)/E 1.2e-14 err/E 1.3e-10
+phase 0.2 T-first 980 1.0 2.5 A_G/E 4.89e-12 D/E -1.18e-10 (D-sum)/E -2.7e-14 err/E 1.4e-10
+phase 0.2 T-first 980 1.5 0.5 A_G/E 4.68e-12 D/E -2.6e-10 (D-sum)/E 1.4e-14 err/E 6.7e-11
+phase 0.2 T-first 980 1.5 1.5 A_G/E 4.77e-12 D/E -2.6e-10 (D-sum)/E 1.5e-14 err/E 6.6e-11
+phase 0.2 T-first 980 1.5 2.5 A_G/E 4.89e-12 D/E -2.6e-10 (D-sum)/E 1.6e-14 err/E 6.8e-11
+phase 0.2 T-first 980 2.25 0.5 A_G/E 4.67e-12 D/E -3.12e-08 (D-sum)/E 1.5e-14 err/E 4.8e-11
+phase 0.2 T-first 980 2.25 1.5 A_G/E 4.76e-12 D/E -3.12e-08 (D-sum)/E 1.4e-14 err/E 4.8e-11
+phase 0.2 T-first 980 2.25 2.5 A_G/E 4.87e-12 D/E -3.12e-08 (D-sum)/E 2.7e-14 err/E 5.2e-11
+phase 0.2 together 1e+08 1.0 0.5 A_G/E -5.21e-09 D/E -5.13e-09 (D-sum)/E 2.8e-14 err/E 9.8e-11
+phase 0.2 together 1e+08 1.0 1.5 A_G/E -5.21e-09 D/E -5.13e-09 (D-sum)/E 2.7e-14 err/E 9.8e-11
+phase 0.2 together 1e+08 1.0 2.5 A_G/E -5.21e-09 D/E -5.13e-09 (D-sum)/E 2.8e-14 err/E 9.8e-11
+phase 0.2 together 1e+08 1.5 0.5 A_G/E -5.21e-09 D/E -7.98e-09 (D-sum)/E 5.9e-15 err/E 7.9e-11
+phase 0.2 together 1e+08 1.5 1.5 A_G/E -5.21e-09 D/E -7.98e-09 (D-sum)/E 5.5e-15 err/E 7.9e-11
+phase 0.2 together 1e+08 1.5 2.5 A_G/E -5.21e-09 D/E -7.98e-09 (D-sum)/E 7.2e-15 err/E 7.9e-11
+phase 0.2 together 1e+08 2.25 0.5 A_G/E -5.21e-09 D/E -1.17e-07 (D-sum)/E -8.2e-15 err/E 1.6e-10
+phase 0.2 together 1e+08 2.25 1.5 A_G/E -5.21e-09 D/E -1.17e-07 (D-sum)/E -6.3e-15 err/E 1.6e-10
+phase 0.2 together 1e+08 2.25 2.5 A_G/E -5.21e-09 D/E -1.17e-07 (D-sum)/E -9.7e-15 err/E 1.6e-10
+mixed 0.0 -0.5 16 median 9e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 0.0 16 median 9e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 0.5 16 median 9e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 1.0 16 median 9e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 1.25 16 median 9e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 1.5 16 median 9e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 1.75 16 median 9.001e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 2.0 16 median 9.001e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 2.5 16 median 9e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 3.0 16 median 9.002e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.0 3.5 16 median 9e-12 max 6.793e-09 at ('q-smooth', 10000000.0) D median 1.523e-08 max 1.674e-07
+mixed 0.2 -0.5 16 median 1.662e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 0.0 16 median 1.662e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 0.5 16 median 1.662e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 1.0 16 median 1.662e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 1.25 16 median 1.662e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 1.5 16 median 1.661e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 1.75 16 median 1.658e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 2.0 16 median 1.657e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 2.5 16 median 1.665e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 3.0 16 median 1.666e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+mixed 0.2 3.5 16 median 1.665e-11 max 1.799e-09 at ('together', 100000000.0) D median 3.487e-09 max 1.129e-06
+phase 0.0 -0.5 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 0.0 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 0.5 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 1.0 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 1.25 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 1.5 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 1.75 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 2.0 16 median 4.205e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 2.5 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 3.0 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.0 3.5 16 median 4.206e-11 max 3.015e-08 at ('together', 100000000.0) D median 2e-08 max 3.103e-07
+phase 0.2 -0.5 16 median 5.246e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.585e-09 max 1.033e-06
+phase 0.2 0.0 16 median 5.244e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.585e-09 max 1.033e-06
+phase 0.2 0.5 16 median 5.242e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.585e-09 max 1.033e-06
+phase 0.2 1.0 16 median 5.232e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.585e-09 max 1.033e-06
+phase 0.2 1.25 16 median 5.241e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.585e-09 max 1.033e-06
+phase 0.2 1.5 16 median 5.287e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.585e-09 max 1.033e-06
+phase 0.2 1.75 16 median 5.21e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.585e-09 max 1.033e-06
+phase 0.2 2.0 16 median 5.285e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.585e-09 max 1.033e-06
+phase 0.2 2.5 16 median 5.355e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.585e-09 max 1.033e-06
+phase 0.2 3.0 16 median 5.323e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.586e-09 max 1.033e-06
+phase 0.2 3.5 16 median 5.31e-12 max 5.21e-09 at ('together', 100000000.0) D median 2.586e-09 max 1.033e-06
+16 rungs
+b 0.0 pairs beyond errors 0 moves A_G 2.8e-13 D 1.7e-13 A_G below error at 4 median 4.21e-11 max 3.02e-08 G largest at [('together', 10000000.0, 1.09), ('together', 100000000.0, 4.73)]
+16 rungs
+b 0.0 pairs beyond errors 0 moves A_G 2.8e-13 D 1.7e-13 A_G below error at 4 median 4.21e-11 max 3.02e-08 G largest at [('together', 10000000.0, 1.09), ('together', 100000000.0, 4.73)]
+b 0.2 pairs beyond errors 0 moves A_G 1e-12 D 1e-12 A_G below error at 8 median 5.29e-12 max 5.21e-09 G largest at [('together', 100000000.0, 1.9)]
+A_G over N_T moves 3.3e-12 | adds up 72 of 72 | T cells that change with N_G 0 | R cross difference 2.1e-14
+numerical rows:
+0.0 T-first 3.0 N_r -0.84 rad 0.00985 row err 4.7e-08 in total no phase row; vs exact 1.3e-08
+0.0 T-first 10.0 N_r 0.37 rad 0.0329 row err 1.2e-07 in total 6.8e-09..6.8e-09
+0.0 T-first 30.0 N_r 1.47 rad 0.0985 row err 4.9e-07 in total 8.6e-09..8.6e-09
+0.0 T-first 100.0 N_r 2.67 rad 0.329 row err 5.8e-05 in total 5.4e-08..5.4e-08
+0.0 together 3.0 N_r 1.56 rad 0.108 row err 6.9e-07 in total 2.5e-08..2.5e-08
+0.0 together 10.0 N_r 2.76 rad 0.361 row err 0.0001 in total 5.1e-06..5.1e-06
+0.0 together 30.0 N_r 3.86 rad 1.08 row err 0.03 in total 0.00034..0.00034
+0.0 together 100.0 N_r 5.07 rad 3.61 row err 2 in total 0.063..0.063
+0.2 T-first 3.0 N_r -0.82 rad 0.0101 row err 4.4e-08 in total no phase row; vs exact 1.2e-08
+0.2 T-first 10.0 N_r 0.39 rad 0.0336 row err 1e-07 in total 6.9e-09..6.9e-09
+0.2 T-first 30.0 N_r 1.49 rad 0.101 row err 7.9e-07 in total 6.6e-09..6.6e-09
+0.2 T-first 100.0 N_r 2.69 rad 0.336 row err 6e-05 in total 2.5e-07..2.5e-07
+0.2 together 3.0 N_r 1.58 rad 0.111 row err 1.1e-06 in total 5.2e-08..5.2e-08
+0.2 together 10.0 N_r 2.79 rad 0.37 row err 0.00011 in total 1.2e-05..1.2e-05
+0.2 together 30.0 N_r 3.88 rad 1.11 row err 0.034 in total 6.4e-05..6.4e-05
+0.2 together 100.0 N_r 5.09 rad 3.7 row err 2.1 in total 0.037..0.037
+LambdaCDM joined(1.5)/N plain: near 5.1e-09/2.9e-08 rest 3.6e-08/7.2e-08 near larger at 0
+QCD joined(1.5)/N plain: near 2.4e-06/0.0021 rest 2.4e-06/0.0027 near larger at 15
+ largest beyond the 7 low k:
+  k 2.264e+05 err 0.00212 z_s 4.3323e+07 z_r 3.1927e+07
+  k 1.922e+05 err 0.00207 z_s 5.8787e+07 z_r 3.1927e+07
+  k 2.665e+05 err 0.00207 z_s 1.3166e+08 z_r 4.2286e+07
+  k 1.633e+05 err 0.00207 z_s 8.1162e+07 z_r 2.4216e+07
+  k 1.387e+05 err 0.00205 z_s 6.9075e+07 z_r 2.4216e+07
+  k 3e+08 err 0.000148 z_s 1.704e+12 z_r 5.3794e+10
+group calls 22950 different 456 no G or single {'r': 1160, 'q+r': 1110, 'q-r': 1110, 'G': 2146}
+  ('phase', 'T-first', 0.2, 'G+q-r', '', 1, 1.51) 256
+  ('phase', 'together', 0.0, 'G-q-r', 'N_T=1', 1, 4.413) 21
+  ('phase', 'together', 0.0, 'G-q-r', 'N_T=1', 1, 4.414) 21
+cells with a point 298
+{'mixed': (1532, 582), 'phase': (1742, 1130), 'numeric': (32, 32)}
+group calls 22950 different 456 no G or single {'r': 1160, 'q+r': 1110, 'q-r': 1110, 'G': 2146}
+  ('phase', 'T-first', 0.2, 'G-q+r', '', 1, 1.51) 256
+  ('phase', 'together', 0.0, 'G+q+r', 'N_T=1', 1, 4.413) 21
+  ('phase', 'together', 0.0, 'G+q+r', 'N_T=1', 1, 4.414) 21
+cells with a point 298
+{'mixed': (1532, 582), 'phase': (1742, 1178), 'numeric': (32, 32)}

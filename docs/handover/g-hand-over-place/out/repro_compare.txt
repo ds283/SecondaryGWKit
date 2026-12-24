@@ -1,0 +1,4 @@
+a3v2: counts (1160, 363, 71, 1, 725, 0, 1160) EQUAL to READING.md (1160, 363, 71, 1, 725, 0, 1160); lines 130 / 130, differing 0; sha256 fde4ab59d750a120f3847ac7efa505424cf59a7c6f1fdb5e96d0d13f65c63db5
+prod-lcdm: counts (7450, 2326, 488, 5, 4581, 50, 7450) EQUAL to READING.md (7450, 2326, 488, 5, 4581, 50, 7450); lines 638 / 638, differing 0; sha256 e013f90b7e5ce9dea0a37a18644ebcdcac6dd4e47a82cda5d296166cd461d940
+prod-qcd: counts (8900, 3156, 711, 16, 5017, 0, 8900) EQUAL to READING.md (8900, 3156, 711, 16, 5017, 0, 8900); lines 831 / 831, differing 0; sha256 ad02e967fa93cd441585acefeae3981f57f9fcceee0205b25e11e53d81ef2c13
+REPRODUCED

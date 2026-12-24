@@ -1,0 +1,272 @@
+
+######## LambdaCDM, 50 k
+## 1. mixed core rows, summed over k (terms.md E.1)
+   joined(-1)/N {'numeric': 90, 'mixed': 0, 'WKB': 1245, 'fail': 0}
+   joined(-0.5)/N {'numeric': 182, 'mixed': 0, 'WKB': 1153, 'fail': 0}
+   joined(0)/N {'numeric': 276, 'mixed': 0, 'WKB': 1059, 'fail': 0}
+   joined(0.25)/N {'numeric': 323, 'mixed': 0, 'WKB': 1012, 'fail': 0}
+   joined(0.5)/N {'numeric': 370, 'mixed': 0, 'WKB': 965, 'fail': 0}
+   joined(0.75)/N {'numeric': 420, 'mixed': 0, 'WKB': 915, 'fail': 0}
+   joined(1)/N {'numeric': 469, 'mixed': 0, 'WKB': 866, 'fail': 0}
+   joined(1.25)/N {'numeric': 521, 'mixed': 0, 'WKB': 814, 'fail': 0}
+   joined(1.5)/N {'numeric': 572, 'mixed': 0, 'WKB': 763, 'fail': 0}
+   joined(1.75)/N {'numeric': 623, 'mixed': 0, 'WKB': 712, 'fail': 0}
+   joined(2)/N {'numeric': 674, 'mixed': 0, 'WKB': 661, 'fail': 0}
+   joined(2.25)/N {'numeric': 725, 'mixed': 0, 'WKB': 610, 'fail': 0}
+   joined(2.5)/N {'numeric': 777, 'mixed': 0, 'WKB': 558, 'fail': 0}
+   joined(2.75)/N {'numeric': 827, 'mixed': 0, 'WKB': 508, 'fail': 0}
+   joined(3)/N {'numeric': 878, 'mixed': 0, 'WKB': 457, 'fail': 0}
+   joined(3.25)/N {'numeric': 928, 'mixed': 0, 'WKB': 407, 'fail': 0}
+   joined(3.5)/N {'numeric': 979, 'mixed': 0, 'WKB': 356, 'fail': 0}
+   joined(-1)/6 {'numeric': 90, 'mixed': 1169, 'WKB': 76, 'fail': 0}
+   joined(-0.5)/6 {'numeric': 182, 'mixed': 1077, 'WKB': 76, 'fail': 0}
+   joined(0)/6 {'numeric': 276, 'mixed': 983, 'WKB': 76, 'fail': 0}
+   joined(0.25)/6 {'numeric': 323, 'mixed': 936, 'WKB': 76, 'fail': 0}
+   joined(0.5)/6 {'numeric': 370, 'mixed': 889, 'WKB': 76, 'fail': 0}
+   joined(0.75)/6 {'numeric': 420, 'mixed': 839, 'WKB': 76, 'fail': 0}
+   joined(1)/6 {'numeric': 469, 'mixed': 790, 'WKB': 76, 'fail': 0}
+   joined(1.25)/6 {'numeric': 521, 'mixed': 738, 'WKB': 76, 'fail': 0}
+   joined(1.5)/6 {'numeric': 572, 'mixed': 687, 'WKB': 76, 'fail': 0}
+   joined(1.75)/6 {'numeric': 623, 'mixed': 636, 'WKB': 76, 'fail': 0}
+   joined(2)/6 {'numeric': 674, 'mixed': 585, 'WKB': 76, 'fail': 0}
+   joined(2.25)/6 {'numeric': 725, 'mixed': 534, 'WKB': 76, 'fail': 0}
+   joined(2.5)/6 {'numeric': 777, 'mixed': 482, 'WKB': 76, 'fail': 0}
+   joined(2.75)/6 {'numeric': 827, 'mixed': 432, 'WKB': 76, 'fail': 0}
+   joined(3)/6 {'numeric': 878, 'mixed': 381, 'WKB': 76, 'fail': 0}
+   joined(3.25)/6 {'numeric': 928, 'mixed': 331, 'WKB': 76, 'fail': 0}
+   joined(3.5)/6 {'numeric': 979, 'mixed': 280, 'WKB': 76, 'fail': 0}
+   shifted(0.5)/N+3 {'numeric': 488, 'mixed': 491, 'WKB': 356, 'fail': 0}
+   shifted(1)/N+3 {'numeric': 589, 'mixed': 493, 'WKB': 253, 'fail': 0}
+   shifted(1.5)/N+3 {'numeric': 691, 'mixed': 494, 'WKB': 150, 'fail': 0}
+   shifted(2)/N+3 {'numeric': 793, 'mixed': 419, 'WKB': 123, 'fail': 0}
+   shifted(2.5)/N+3 {'numeric': 895, 'mixed': 340, 'WKB': 100, 'fail': 0}
+   shifted(0.5)/6 {'numeric': 488, 'mixed': 771, 'WKB': 76, 'fail': 0}
+   shifted(1)/6 {'numeric': 589, 'mixed': 670, 'WKB': 76, 'fail': 0}
+   shifted(1.5)/6 {'numeric': 691, 'mixed': 568, 'WKB': 76, 'fail': 0}
+   shifted(2)/6 {'numeric': 793, 'mixed': 466, 'WKB': 76, 'fail': 0}
+   shifted(2.5)/6 {'numeric': 895, 'mixed': 364, 'WKB': 76, 'fail': 0}
+   today/6 {'numeric': 998, 'mixed': 261, 'WKB': 76, 'fail': 0}
+## 2. storage depth: rows where storing to 6 changes the row. worst consumed error in the row, away reading: stored to N | stored to 6; rows where 6 is >2x worse / >2x better / within 2x; at the crossover, numerical | phase
+   joined(-1)    rows 1169 | median 2.1e-08 largest 3.8e-08 | median 7.3e-08 largest 2.6e-07 | 1101 / 0 / 68 (0 unread) | plain median 2.1e-08 largest 3.8e-08 | median 7.3e-08 largest 2.6e-07 | above the crossover median 2.1e-08 largest 3.8e-08 | median 7.3e-08 largest 2.6e-07 | at it median 1.6e-08 largest 2.5e-07 | median 7.8e-09 largest 3.5e-08
+   joined(-0.5)  rows 1077 | median 4.1e-08 largest 1.2e-07 | median 7.8e-08 largest 2.6e-07 | 434 / 0 / 643 (0 unread) | plain median 4.1e-08 largest 1.2e-07 | median 7.8e-08 largest 2.6e-07 | above the crossover median 8.2e-09 largest 1.8e-08 | median 7.6e-08 largest 2.6e-07 | at it median 1.7e-08 largest 2.5e-07 | median 4.3e-09 largest 1.3e-08
+   joined(0)     rows  983 | median 9.9e-09 largest 1.9e-08 | median 7.7e-08 largest 2.6e-07 | 966 / 0 / 17 (0 unread) | plain median 9.9e-09 largest 1.9e-08 | median 7.7e-08 largest 2.6e-07 | above the crossover median 9.1e-09 largest 1.9e-08 | median 7.7e-08 largest 2.6e-07 | at it median 1.7e-08 largest 2.5e-07 | median 5.3e-09 largest 1.5e-08
+   joined(0.25)  rows  936 | median 9.6e-09 largest 1.9e-08 | median 7.5e-08 largest 2.6e-07 | 917 / 0 / 19 (0 unread) | plain median 9.6e-09 largest 1.9e-08 | median 7.5e-08 largest 2.6e-07 | above the crossover median 8.9e-09 largest 1.9e-08 | median 7.5e-08 largest 2.6e-07 | at it median 1.8e-08 largest 2.5e-07 | median 4.8e-09 largest 1.4e-08
+   joined(0.5)   rows  889 | median 1.3e-08 largest 2.2e-08 | median 7.3e-08 largest 2.6e-07 | 828 / 0 / 61 (0 unread) | plain median 1.3e-08 largest 2.2e-08 | median 7.3e-08 largest 2.6e-07 | above the crossover median 8.3e-09 largest 1.8e-08 | median 7.3e-08 largest 2.6e-07 | at it median 1.7e-08 largest 2.5e-07 | median 3.7e-09 largest 1.3e-08
+   joined(0.75)  rows  839 | median 2.4e-08 largest 4.4e-08 | median 7.1e-08 largest 2.6e-07 | 540 / 0 / 299 (0 unread) | plain median 2.4e-08 largest 4.4e-08 | median 7.1e-08 largest 2.6e-07 | above the crossover median 7.6e-09 largest 1.8e-08 | median 7.1e-08 largest 2.6e-07 | at it median 1.7e-08 largest 2.5e-07 | median 4.1e-09 largest 1.3e-08
+   joined(1)     rows  790 | median 2.6e-08 largest 5.5e-08 | median 7.1e-08 largest 2.6e-07 | 488 / 0 / 302 (0 unread) | plain median 2.6e-08 largest 5.5e-08 | median 7.1e-08 largest 2.6e-07 | above the crossover median 1.3e-08 largest 2.8e-08 | median 7.1e-08 largest 2.6e-07 | at it median 1.8e-08 largest 2.5e-07 | median 4.1e-09 largest 2.1e-08
+   joined(1.25)  rows  738 | median 3.8e-08 largest 7.5e-08 | median 7.3e-08 largest 2.6e-07 | 357 / 4 / 377 (0 unread) | plain median 3.8e-08 largest 7.5e-08 | median 7.3e-08 largest 2.6e-07 | above the crossover median 3.3e-08 largest 7.5e-08 | median 7.3e-08 largest 2.6e-07 | at it median 1.8e-08 largest 2.5e-07 | median 1.1e-08 largest 7.2e-08
+   joined(1.5)   rows  687 | median 2.2e-08 largest 7.2e-08 | median 7.2e-08 largest 2.6e-07 | 463 / 0 / 224 (0 unread) | plain median 2.2e-08 largest 7.2e-08 | median 7.2e-08 largest 2.6e-07 | above the crossover median 9.0e-09 largest 1.9e-08 | median 7.2e-08 largest 2.6e-07 | at it median 1.9e-08 largest 2.5e-07 | median 5.4e-09 largest 1.5e-08
+   joined(1.75)  rows  636 | median 4.3e-08 largest 8.3e-08 | median 7.1e-08 largest 2.6e-07 | 110 / 0 / 526 (0 unread) | plain median 4.3e-08 largest 8.3e-08 | median 7.1e-08 largest 2.6e-07 | above the crossover median 4.0e-08 largest 8.3e-08 | median 7.1e-08 largest 2.6e-07 | at it median 1.9e-08 largest 2.5e-07 | median 1.3e-08 largest 5.4e-08
+   joined(2)     rows  585 | median 1.6e-08 largest 2.5e-08 | median 7.3e-08 largest 2.6e-07 | 479 / 0 / 106 (0 unread) | plain median 1.6e-08 largest 2.5e-08 | median 7.3e-08 largest 2.6e-07 | above the crossover median 1.2e-08 largest 2.1e-08 | median 7.3e-08 largest 2.6e-07 | at it median 1.9e-08 largest 2.5e-07 | median 6.6e-09 largest 1.6e-08
+   joined(2.25)  rows  534 | median 2.0e-08 largest 3.2e-08 | median 7.2e-08 largest 2.6e-07 | 467 / 0 / 67 (0 unread) | plain median 2.0e-08 largest 3.2e-08 | median 7.2e-08 largest 2.6e-07 | above the crossover median 1.5e-08 largest 2.8e-08 | median 7.2e-08 largest 2.6e-07 | at it median 2.0e-08 largest 2.5e-07 | median 7.8e-09 largest 2.5e-08
+   joined(2.5)   rows  482 | median 1.4e-08 largest 2.3e-08 | median 7.1e-08 largest 2.6e-07 | 412 / 0 / 70 (0 unread) | plain median 1.4e-08 largest 2.3e-08 | median 7.1e-08 largest 2.6e-07 | above the crossover median 1.1e-08 largest 2.2e-08 | median 7.1e-08 largest 2.6e-07 | at it median 2.1e-08 largest 2.5e-07 | median 5.6e-09 largest 1.6e-08
+   joined(2.75)  rows  432 | median 1.4e-08 largest 2.2e-08 | median 7.2e-08 largest 2.6e-07 | 388 / 0 / 44 (0 unread) | plain median 1.4e-08 largest 2.2e-08 | median 7.2e-08 largest 2.6e-07 | above the crossover median 1.3e-08 largest 2.2e-08 | median 7.2e-08 largest 2.6e-07 | at it median 2.3e-08 largest 2.5e-07 | median 7.5e-09 largest 1.8e-08
+   joined(3)     rows  381 | median 1.5e-08 largest 2.2e-08 | median 7.3e-08 largest 2.6e-07 | 334 / 0 / 47 (0 unread) | plain median 1.5e-08 largest 2.2e-08 | median 7.3e-08 largest 2.6e-07 | above the crossover median 1.2e-08 largest 2.2e-08 | median 7.3e-08 largest 2.6e-07 | at it median 2.5e-08 largest 2.5e-07 | median 8.4e-09 largest 1.8e-08
+   joined(3.25)  rows  331 | median 1.5e-08 largest 2.4e-08 | median 7.3e-08 largest 2.6e-07 | 294 / 0 / 37 (0 unread) | plain median 1.5e-08 largest 2.4e-08 | median 7.3e-08 largest 2.6e-07 | above the crossover median 1.3e-08 largest 2.4e-08 | median 7.3e-08 largest 2.6e-07 | at it median 2.7e-08 largest 2.5e-07 | median 9.6e-09 largest 2.0e-08
+   joined(3.5)   rows  280 | median 1.9e-08 largest 2.7e-08 | median 7.5e-08 largest 2.6e-07 | 231 / 0 / 49 (0 unread) | plain median 1.9e-08 largest 2.7e-08 | median 7.5e-08 largest 2.6e-07 | above the crossover median 1.5e-08 largest 2.7e-08 | median 7.5e-08 largest 2.6e-07 | at it median 3.0e-08 largest 2.5e-07 | median 1.2e-08 largest 2.3e-08
+   shifted(0.5)  rows  280 | median 9.1e-09 largest 1.9e-08 | median 7.5e-08 largest 2.6e-07 | 271 / 0 / 9 (0 unread) | plain median 9.1e-09 largest 1.9e-08 | median 7.5e-08 largest 2.6e-07 | above the crossover median 8.8e-09 largest 1.9e-08 | median 7.5e-08 largest 2.6e-07 | at it median 3.0e-08 largest 2.5e-07 | median 5.3e-09 largest 1.4e-08
+   shifted(1)    rows  177 | median 1.1e-08 largest 1.8e-08 | median 8.0e-08 largest 2.6e-07 | 172 / 0 / 5 (0 unread) | plain median 1.1e-08 largest 1.8e-08 | median 8.0e-08 largest 2.6e-07 | above the crossover median 8.9e-09 largest 1.8e-08 | median 8.0e-08 largest 2.6e-07 | at it median 3.7e-08 largest 2.5e-07 | median 5.4e-09 largest 1.4e-08
+   shifted(1.5)  rows   74 | median 1.1e-08 largest 1.8e-08 | median 1.0e-07 largest 2.6e-07 | 74 / 0 / 0 (0 unread) | plain median 1.1e-08 largest 1.8e-08 | median 1.0e-07 largest 2.6e-07 | above the crossover median 8.3e-09 largest 1.8e-08 | median 1.0e-07 largest 2.6e-07 | at it median 7.4e-08 largest 2.5e-07 | median 5.3e-09 largest 1.4e-08
+   shifted(2)    rows   47 | median 1.1e-08 largest 1.8e-08 | median 1.2e-07 largest 2.6e-07 | 47 / 0 / 0 (0 unread) | plain median 1.1e-08 largest 1.8e-08 | median 1.2e-07 largest 2.6e-07 | above the crossover median 8.2e-09 largest 1.8e-08 | median 1.2e-07 largest 2.6e-07 | at it median 8.6e-08 largest 2.5e-07 | median 5.0e-09 largest 1.3e-08
+   shifted(2.5)  rows   24 | median 1.1e-08 largest 2.0e-08 | median 2.2e-07 largest 2.6e-07 | 24 / 0 / 0 (0 unread) | plain median 1.1e-08 largest 2.0e-08 | median 2.2e-07 largest 2.6e-07 | above the crossover median 1.0e-08 largest 2.0e-08 | median 2.2e-07 largest 2.6e-07 | at it median 1.9e-07 largest 2.5e-07 | median 7.8e-09 largest 1.7e-08
+## 3. the join, joined(N)/N: k with < 5 sources in the shallowest phase row below z_eN, against the rest
+   N= -0.5 <5   16 k: step median 3.4e-14 largest 1.9e-12; with the tight seed median 3.6e-15 largest 7.1e-15; seed's own error median 4.0e-14 largest 2.3e-12; consumer on that row median 1.7e-08 largest 2.7e-08; beside z_eN median 4.4e-11 largest 1.3e-10
+   N= -0.5 >=5  34 k: step median 1.2e-14 largest 6.8e-12; with the tight seed median 3.6e-15 largest 7.1e-15; seed's own error median 1.3e-14 largest 8.6e-12; consumer on that row median 2.3e-08 largest 4.7e-08; beside z_eN median 7.7e-11 largest 2.2e-10
+   N=    0 <5   16 k: step median 9.3e-15 largest 2.5e-12; with the tight seed median 3.6e-15 largest 7.1e-15; seed's own error median 1.1e-14 largest 3.2e-12; consumer on that row median 1.1e-08 largest 1.5e-08; beside z_eN median 2.4e-10 largest 2.6e-09
+   N=    0 >=5  34 k: step median 7.1e-15 largest 4.4e-12; with the tight seed median 3.6e-15 largest 7.1e-15; seed's own error median 8.7e-16 largest 5.5e-12; consumer on that row median 1.2e-08 largest 1.7e-08; beside z_eN median 4.0e-10 largest 1.7e-09
+   N= 0.25 <5   15 k: step median 4.2e-14 largest 1.4e-11; with the tight seed median 3.6e-15 largest 7.1e-15; seed's own error median 5.3e-14 largest 1.6e-11; consumer on that row median 1.2e-08 largest 1.7e-08; beside z_eN median 3.4e-10 largest 1.1e-09
+   N= 0.25 >=5  35 k: step median 4.4e-15 largest 1.1e-11; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 4.3e-15 largest 1.4e-11; consumer on that row median 1.3e-08 largest 1.8e-08; beside z_eN median 3.3e-10 largest 1.9e-09
+   N=  0.5 <5   19 k: step median 1.4e-13 largest 9.9e-12; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 1.6e-13 largest 1.0e-11; consumer on that row median 1.5e-08 largest 2.2e-08; beside z_eN median 3.4e-10 largest 8.9e-10
+   N=  0.5 >=5  31 k: step median 5.3e-15 largest 9.9e-12; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 4.9e-15 largest 1.1e-11; consumer on that row median 1.7e-08 largest 2.2e-08; beside z_eN median 3.0e-10 largest 1.2e-09
+   N= 0.75 <5   15 k: step median 1.2e-14 largest 1.9e-11; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 1.2e-14 largest 1.9e-11; consumer on that row median 3.7e-08 largest 4.3e-08; beside z_eN median 3.4e-10 largest 1.2e-09
+   N= 0.75 >=5  35 k: step median 3.6e-15 largest 2.9e-11; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 8.8e-16 largest 2.9e-11; consumer on that row median 3.6e-08 largest 4.4e-08; beside z_eN median 3.8e-10 largest 1.2e-09
+   N=    1 <5   19 k: step median 3.6e-15 largest 3.0e-11; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 3.2e-15 largest 3.0e-11; consumer on that row median 3.6e-08 largest 5.1e-08; beside z_eN median 4.9e-10 largest 2.2e-09
+   N=    1 >=5  31 k: step median 8.4e-15 largest 3.5e-11; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 8.1e-15 largest 3.5e-11; consumer on that row median 2.3e-08 largest 4.3e-08; beside z_eN median 5.0e-10 largest 1.3e-09
+   N= 1.25 <5   15 k: step median 1.7e-14 largest 2.2e-11; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 1.7e-14 largest 2.2e-11; consumer on that row median 4.2e-08 largest 5.5e-08; beside z_eN median 4.4e-10 largest 1.2e-09
+   N= 1.25 >=5  35 k: step median 5.6e-14 largest 3.3e-11; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 5.5e-14 largest 3.4e-11; consumer on that row median 2.4e-08 largest 4.3e-08; beside z_eN median 5.0e-10 largest 1.5e-09
+   N=  1.5 <5   17 k: step median 2.8e-14 largest 2.8e-10; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 3.0e-14 largest 2.8e-10; consumer on that row median 1.9e-08 largest 3.6e-08; beside z_eN median 7.3e-10 largest 2.0e-09
+   N=  1.5 >=5  33 k: step median 1.1e-13 largest 3.7e-10; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 1.1e-13 largest 3.7e-10; consumer on that row median 1.4e-08 largest 2.1e-08; beside z_eN median 1.1e-09 largest 5.7e-09
+   N= 1.75 <5   15 k: step median 3.6e-15 largest 3.1e-10; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 1.1e-15 largest 3.2e-10; consumer on that row median 1.5e-08 largest 2.7e-08; beside z_eN median 6.3e-10 largest 1.5e-09
+   N= 1.75 >=5  35 k: step median 2.1e-13 largest 6.0e-10; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 2.1e-13 largest 6.2e-10; consumer on that row median 3.5e-08 largest 7.0e-08; beside z_eN median 2.1e-09 largest 5.6e-09
+   N=    2 <5   17 k: step median 8.5e-12 largest 2.2e-10; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 8.7e-12 largest 2.3e-10; consumer on that row median 1.5e-08 largest 2.0e-08; beside z_eN median 1.6e-09 largest 5.0e-09
+   N=    2 >=5  33 k: step median 1.2e-12 largest 3.9e-10; with the tight seed median 3.6e-15 largest 3.6e-15; seed's own error median 1.2e-12 largest 3.9e-10; consumer on that row median 1.7e-08 largest 2.4e-08; beside z_eN median 3.3e-09 largest 1.0e-08
+   N= 2.25 <5   16 k: step median 1.2e-13 largest 5.9e-10; with the tight seed median 3.6e-15 largest 2.2e-14; seed's own error median 1.2e-13 largest 5.9e-10; consumer on that row median 1.8e-08 largest 2.5e-08; beside z_eN median 2.1e-09 largest 4.4e-09
+   N= 2.25 >=5  34 k: step median 1.0e-12 largest 5.7e-10; with the tight seed median 3.6e-15 largest 4.0e-14; seed's own error median 1.0e-12 largest 5.7e-10; consumer on that row median 2.3e-08 largest 3.0e-08; beside z_eN median 3.6e-09 largest 7.2e-09
+   N=  2.5 <5   16 k: step median 6.7e-12 largest 5.2e-10; with the tight seed median 3.6e-15 largest 1.0e-13; seed's own error median 7.5e-12 largest 5.7e-10; consumer on that row median 1.5e-08 largest 1.8e-08; beside z_eN median 2.5e-09 largest 4.8e-09
+   N=  2.5 >=5  34 k: step median 8.2e-12 largest 4.6e-10; with the tight seed median 3.6e-15 largest 5.1e-14; seed's own error median 8.5e-12 largest 5.0e-10; consumer on that row median 1.5e-08 largest 2.2e-08; beside z_eN median 2.0e-09 largest 4.4e-09
+   N= 2.75 <5   16 k: step median 9.4e-12 largest 4.1e-10; with the tight seed median 3.6e-15 largest 9.6e-14; seed's own error median 1.2e-11 largest 5.0e-10; consumer on that row median 1.4e-08 largest 2.0e-08; beside z_eN median 2.0e-09 largest 4.1e-09
+   N= 2.75 >=5  34 k: step median 4.8e-12 largest 6.1e-10; with the tight seed median 3.6e-15 largest 7.5e-14; seed's own error median 5.8e-12 largest 7.9e-10; consumer on that row median 1.4e-08 largest 2.1e-08; beside z_eN median 1.8e-09 largest 5.0e-09
+   N=    3 <5   17 k: step median 7.1e-11 largest 5.8e-10; with the tight seed median 3.6e-15 largest 6.4e-14; seed's own error median 7.6e-11 largest 5.9e-10; consumer on that row median 1.7e-08 largest 2.2e-08; beside z_eN median 2.3e-09 largest 6.6e-09
+   N=    3 >=5  33 k: step median 2.0e-11 largest 8.1e-10; with the tight seed median 1.4e-14 largest 9.6e-14; seed's own error median 2.0e-11 largest 8.1e-10; consumer on that row median 1.4e-08 largest 2.0e-08; beside z_eN median 2.6e-09 largest 1.4e-08
+   N= 3.25 <5   17 k: step median 8.0e-12 largest 5.8e-10; with the tight seed median 1.4e-14 largest 2.3e-13; seed's own error median 1.1e-11 largest 7.1e-10; consumer on that row median 1.6e-08 largest 2.2e-08; beside z_eN median 2.7e-09 largest 1.3e-08
+   N= 3.25 >=5  33 k: step median 6.4e-11 largest 1.6e-09; with the tight seed median 2.8e-14 largest 2.7e-13; seed's own error median 8.2e-11 largest 1.9e-09; consumer on that row median 1.5e-08 largest 2.2e-08; beside z_eN median 2.8e-09 largest 1.3e-08
+   N=  3.5 <5   19 k: step median 7.6e-11 largest 3.5e-09; with the tight seed median 5.0e-14 largest 5.9e-13; seed's own error median 9.5e-11 largest 5.0e-09; consumer on that row median 1.9e-08 largest 2.7e-08; beside z_eN median 2.9e-09 largest 5.3e-09
+   N=  3.5 >=5  31 k: step median 2.1e-10 largest 2.2e-09; with the tight seed median 4.0e-14 largest 7.4e-13; seed's own error median 2.7e-10 largest 3.0e-09; consumer on that row median 2.0e-08 largest 2.7e-08; beside z_eN median 2.7e-09 largest 7.8e-09
+## 4. density: the factor by which halving the interval lowers a row's worst error, where it is above 1e-6 (numerical) or at all (phase)
+   today         num: 364 rows, median factor 16.2, 10-90% 7.2 to 43.6; coarse median 1.2e-07 largest 6.5e-03; fine median 3.1e-08 largest 2.2e-04
+   today         rep: 26 rows, median factor 1.0, 10-90% 1.0 to 1.0; coarse median 7.1e-09 largest 8.1e-09; fine median 7.1e-09 largest 8.1e-09
+   joined(0)     rep: 1009 rows, median factor 0.9, 10-90% 0.7 to 1.3; coarse median 7.8e-09 largest 2.1e-08; fine median 8.7e-09 largest 1.8e-08
+   joined(0.25)  rep: 962 rows, median factor 1.0, 10-90% 0.8 to 1.1; coarse median 7.3e-09 largest 1.4e-08; fine median 7.6e-09 largest 1.4e-08
+   joined(0.5)   rep: 915 rows, median factor 1.0, 10-90% 0.8 to 1.3; coarse median 9.0e-09 largest 2.3e-08; fine median 9.3e-09 largest 2.2e-08
+   joined(0.75)  rep: 865 rows, median factor 1.0, 10-90% 0.8 to 1.1; coarse median 2.6e-08 largest 4.4e-08; fine median 2.8e-08 largest 5.1e-08
+   joined(1)     rep: 816 rows, median factor 1.0, 10-90% 0.8 to 1.2; coarse median 2.9e-08 largest 5.3e-08; fine median 3.1e-08 largest 5.6e-08
+   joined(1.25)  rep: 764 rows, median factor 1.0, 10-90% 0.7 to 1.2; coarse median 7.5e-09 largest 2.2e-08; fine median 8.2e-09 largest 2.2e-08
+   joined(1.5)   rep: 713 rows, median factor 1.0, 10-90% 0.8 to 1.3; coarse median 1.7e-08 largest 4.6e-08; fine median 1.8e-08 largest 3.9e-08
+   joined(1.75)  rep: 662 rows, median factor 0.9, 10-90% 0.7 to 1.1; coarse median 2.4e-08 largest 7.2e-08; fine median 2.7e-08 largest 7.4e-08
+   joined(2)     rep: 611 rows, median factor 0.9, 10-90% 0.7 to 1.3; coarse median 9.9e-09 largest 2.7e-08; fine median 1.0e-08 largest 3.1e-08
+   joined(2.25)  rep: 560 rows, median factor 0.9, 10-90% 0.7 to 1.3; coarse median 1.4e-08 largest 2.9e-08; fine median 1.4e-08 largest 3.2e-08
+   joined(2.5)   rep: 508 rows, median factor 0.9, 10-90% 0.7 to 1.1; coarse median 1.1e-08 largest 2.4e-08; fine median 1.3e-08 largest 2.5e-08
+   joined(2.75)  rep: 458 rows, median factor 0.9, 10-90% 0.7 to 1.2; coarse median 1.0e-08 largest 1.7e-08; fine median 1.1e-08 largest 2.0e-08
+   joined(3)     rep: 407 rows, median factor 1.0, 10-90% 0.7 to 1.3; coarse median 1.1e-08 largest 1.9e-08; fine median 1.1e-08 largest 2.1e-08
+   joined(3.25)  num: 50 rows, median factor 35.3, 10-90% 11.2 to 38.4; coarse median 6.2e-04 largest 1.4e-03; fine median 1.7e-05 largest 4.3e-05
+   joined(3.25)  rep: 357 rows, median factor 1.0, 10-90% 0.7 to 1.3; coarse median 1.1e-08 largest 1.9e-08; fine median 1.1e-08 largest 1.8e-08
+   joined(3.5)   num: 51 rows, median factor 31.5, 10-90% 10.6 to 33.2; coarse median 2.3e-03 largest 5.4e-03; fine median 7.3e-05 largest 1.7e-04
+   joined(3.5)   rep: 306 rows, median factor 1.1, 10-90% 0.8 to 1.3; coarse median 1.1e-08 largest 1.7e-08; fine median 1.1e-08 largest 2.4e-08
+## 5. picks with the lowest row in; T's place
+   N with the lowest row: median {'least_at': 'joined(-1)/N', 'least': 3.8673058590530834e-08, 'tied': ['joined(-1)/N'], 'named': 'joined(-1)/N'} largest {'least_at': 'joined(-1)/N', 'least': 1.1406747367612094e-06, 'tied': ['joined(-1)/N', 'joined(-0.5)/N', 'joined(0)/N', 'joined(0.25)/N', 'joined(0.5)/N', 'joined(0.75)/N', 'joined(1)/N', 'joined(1.25)/N', 'joined(1.5)/N', 'joined(1.75)/N', 'joined(2)/N'], 'named': 'joined(-1)/N'}
+     crossing ratio E_rep/E_num: {'joined(-1)/N': 1.06, 'joined(-0.5)/N': 1.34, 'joined(0)/N': 0.24, 'joined(0.25)/N': 0.2, 'joined(0.5)/N': 0.19, 'joined(0.75)/N': 0.35, 'joined(1)/N': 0.4, 'joined(1.25)/N': 0.59, 'joined(1.5)/N': 0.17, 'joined(1.75)/N': 0.09, 'joined(2)/N': 0.02, 'joined(2.25)/N': 0.02, 'joined(2.5)/N': 0.0, 'joined(2.75)/N': 0.0, 'joined(3)/N': 0.0, 'joined(3.25)/N': 0.0, 'joined(3.5)/N': 0.0}
+     N=1.5: median E_cons 2.80e-07, 7.8 times the least; largest 5.43e-07, 13.5 times the least
+     per k, the shallowest N from which E_rep <= E_num at every deeper N: {-1.0: 12, -0.5: 4, 0.0: 34}
+   6 with the lowest row: median {'least_at': 'joined(-1)/6', 'least': 1.7314790730065913e-07, 'tied': ['joined(-1)/6', 'joined(-0.5)/6', 'joined(0)/6', 'joined(0.25)/6', 'joined(0.5)/6', 'joined(0.75)/6', 'joined(1)/6', 'joined(1.25)/6', 'joined(1.5)/6'], 'named': 'joined(-1)/6'} largest {'least_at': 'joined(-1)/6', 'least': 1.1406747367612094e-06, 'tied': ['joined(-1)/6', 'joined(-0.5)/6', 'joined(0)/6', 'joined(0.25)/6', 'joined(0.5)/6', 'joined(0.75)/6', 'joined(1)/6', 'joined(1.25)/6', 'joined(1.5)/6', 'joined(1.75)/6', 'joined(2)/6'], 'named': 'joined(-1)/6'}
+     crossing ratio E_rep/E_num: {'joined(-1)/6': 0.98, 'joined(-0.5)/6': 1.34, 'joined(0)/6': 0.24, 'joined(0.25)/6': 0.2, 'joined(0.5)/6': 0.19, 'joined(0.75)/6': 0.35, 'joined(1)/6': 0.4, 'joined(1.25)/6': 0.59, 'joined(1.5)/6': 0.17, 'joined(1.75)/6': 0.09, 'joined(2)/6': 0.02, 'joined(2.25)/6': 0.02, 'joined(2.5)/6': 0.0, 'joined(2.75)/6': 0.0, 'joined(3)/6': 0.0, 'joined(3.25)/6': 0.0, 'joined(3.5)/6': 0.0}
+     N=1.5: median E_cons 2.80e-07, 2.5 times the least; largest 5.43e-07, 2.1 times the least
+     per k, the shallowest N from which E_rep <= E_num at every deeper N: {-1.0: 15, -0.5: 1, 0.0: 34}
+## 6. E_rep's trend in N (away, joined/N): median over k at each N, and the median over k of the sd of ln E_rep over N
+   {-1: '3.1e-08', -0.5: '6.9e-08', 0: '1.4e-08', 0.25: '1.3e-08', 0.5: '1.7e-08', 0.75: '3.7e-08', 1: '4.0e-08', 1.25: '6.0e-08', 1.5: '3.6e-08', 1.75: '6.3e-08', 2: '1.9e-08', 2.25: '2.8e-08', 2.5: '1.8e-08', 2.75: '1.7e-08', 3: '1.9e-08', 3.25: '1.9e-08', 3.5: '2.2e-08'} sd 0.54
+## 7. the solver-side reference: largest own error over all cells, core rows to N=6: 
+######## QCD, 50 k
+## 1. mixed core rows, summed over k (terms.md E.1)
+   joined(-1)/N {'numeric': 137, 'mixed': 0, 'WKB': 1808, 'fail': 0}
+   joined(-0.5)/N {'numeric': 271, 'mixed': 0, 'WKB': 1674, 'fail': 0}
+   joined(0)/N {'numeric': 407, 'mixed': 0, 'WKB': 1538, 'fail': 0}
+   joined(0.25)/N {'numeric': 477, 'mixed': 0, 'WKB': 1468, 'fail': 0}
+   joined(0.5)/N {'numeric': 543, 'mixed': 0, 'WKB': 1402, 'fail': 0}
+   joined(0.75)/N {'numeric': 621, 'mixed': 0, 'WKB': 1324, 'fail': 0}
+   joined(1)/N {'numeric': 688, 'mixed': 0, 'WKB': 1257, 'fail': 0}
+   joined(1.25)/N {'numeric': 769, 'mixed': 0, 'WKB': 1176, 'fail': 0}
+   joined(1.5)/N {'numeric': 841, 'mixed': 0, 'WKB': 1104, 'fail': 0}
+   joined(1.75)/N {'numeric': 926, 'mixed': 0, 'WKB': 1019, 'fail': 0}
+   joined(2)/N {'numeric': 1005, 'mixed': 0, 'WKB': 940, 'fail': 0}
+   joined(2.25)/N {'numeric': 1086, 'mixed': 0, 'WKB': 859, 'fail': 0}
+   joined(2.5)/N {'numeric': 1167, 'mixed': 0, 'WKB': 778, 'fail': 0}
+   joined(2.75)/N {'numeric': 1246, 'mixed': 0, 'WKB': 699, 'fail': 0}
+   joined(3)/N {'numeric': 1326, 'mixed': 0, 'WKB': 619, 'fail': 0}
+   joined(3.25)/N {'numeric': 1406, 'mixed': 0, 'WKB': 539, 'fail': 0}
+   joined(3.5)/N {'numeric': 1483, 'mixed': 0, 'WKB': 462, 'fail': 0}
+   joined(-1)/6 {'numeric': 137, 'mixed': 1735, 'WKB': 73, 'fail': 0}
+   joined(-0.5)/6 {'numeric': 271, 'mixed': 1601, 'WKB': 73, 'fail': 0}
+   joined(0)/6 {'numeric': 407, 'mixed': 1465, 'WKB': 73, 'fail': 0}
+   joined(0.25)/6 {'numeric': 477, 'mixed': 1395, 'WKB': 73, 'fail': 0}
+   joined(0.5)/6 {'numeric': 543, 'mixed': 1329, 'WKB': 73, 'fail': 0}
+   joined(0.75)/6 {'numeric': 621, 'mixed': 1251, 'WKB': 73, 'fail': 0}
+   joined(1)/6 {'numeric': 688, 'mixed': 1184, 'WKB': 73, 'fail': 0}
+   joined(1.25)/6 {'numeric': 769, 'mixed': 1103, 'WKB': 73, 'fail': 0}
+   joined(1.5)/6 {'numeric': 841, 'mixed': 1031, 'WKB': 73, 'fail': 0}
+   joined(1.75)/6 {'numeric': 926, 'mixed': 946, 'WKB': 73, 'fail': 0}
+   joined(2)/6 {'numeric': 1005, 'mixed': 867, 'WKB': 73, 'fail': 0}
+   joined(2.25)/6 {'numeric': 1086, 'mixed': 786, 'WKB': 73, 'fail': 0}
+   joined(2.5)/6 {'numeric': 1167, 'mixed': 705, 'WKB': 73, 'fail': 0}
+   joined(2.75)/6 {'numeric': 1246, 'mixed': 626, 'WKB': 73, 'fail': 0}
+   joined(3)/6 {'numeric': 1326, 'mixed': 546, 'WKB': 73, 'fail': 0}
+   joined(3.25)/6 {'numeric': 1406, 'mixed': 466, 'WKB': 73, 'fail': 0}
+   joined(3.5)/6 {'numeric': 1483, 'mixed': 389, 'WKB': 73, 'fail': 0}
+   shifted(0.5)/N+3 {'numeric': 710, 'mixed': 773, 'WKB': 462, 'fail': 0}
+   shifted(1)/N+3 {'numeric': 863, 'mixed': 777, 'WKB': 305, 'fail': 0}
+   shifted(1.5)/N+3 {'numeric': 1026, 'mixed': 769, 'WKB': 150, 'fail': 0}
+   shifted(2)/N+3 {'numeric': 1186, 'mixed': 638, 'WKB': 121, 'fail': 0}
+   shifted(2.5)/N+3 {'numeric': 1346, 'mixed': 499, 'WKB': 100, 'fail': 0}
+   shifted(0.5)/6 {'numeric': 710, 'mixed': 1162, 'WKB': 73, 'fail': 0}
+   shifted(1)/6 {'numeric': 863, 'mixed': 1009, 'WKB': 73, 'fail': 0}
+   shifted(1.5)/6 {'numeric': 1026, 'mixed': 846, 'WKB': 73, 'fail': 0}
+   shifted(2)/6 {'numeric': 1186, 'mixed': 686, 'WKB': 73, 'fail': 0}
+   shifted(2.5)/6 {'numeric': 1346, 'mixed': 526, 'WKB': 73, 'fail': 0}
+   today/6 {'numeric': 1502, 'mixed': 370, 'WKB': 73, 'fail': 0}
+## 2. storage depth: rows where storing to 6 changes the row. worst consumed error in the row, away reading: stored to N | stored to 6; rows where 6 is >2x worse / >2x better / within 2x; at the crossover, numerical | phase
+   joined(-1)    rows 1735 | median 2.3e-08 largest 8.0e-08 | median 7.3e-08 largest 2.9e-07 | 1307 / 0 / 428 (0 unread) | plain median 8.9e-07 largest 1.5e-04 | median 8.9e-07 largest 1.5e-04 | above the crossover median 1.9e-08 largest 7.5e-08 | median 7.3e-08 largest 2.9e-07 | at it median 1.6e-08 largest 2.7e-07 | median 7.5e-09 largest 4.9e-08
+   joined(-0.5)  rows 1601 | median 4.6e-08 largest 1.3e-07 | median 8.0e-08 largest 2.9e-07 | 547 / 0 / 1054 (0 unread) | plain median 1.1e-06 largest 1.5e-04 | median 1.1e-06 largest 1.5e-04 | above the crossover median 7.5e-09 largest 4.2e-08 | median 7.6e-08 largest 2.9e-07 | at it median 1.6e-08 largest 2.7e-07 | median 4.2e-09 largest 4.2e-08
+   joined(0)     rows 1465 | median 1.2e-08 largest 4.7e-08 | median 7.7e-08 largest 2.9e-07 | 1304 / 0 / 161 (0 unread) | plain median 1.2e-06 largest 1.5e-04 | median 1.2e-06 largest 1.5e-04 | above the crossover median 8.6e-09 largest 3.7e-08 | median 7.7e-08 largest 2.9e-07 | at it median 1.7e-08 largest 2.7e-07 | median 4.6e-09 largest 3.7e-08
+   joined(0.25)  rows 1395 | median 1.1e-08 largest 3.7e-08 | median 7.5e-08 largest 2.9e-07 | 1274 / 0 / 121 (0 unread) | plain median 1.3e-06 largest 1.5e-04 | median 1.3e-06 largest 1.5e-04 | above the crossover median 8.3e-09 largest 3.4e-08 | median 7.5e-08 largest 2.9e-07 | at it median 1.7e-08 largest 2.7e-07 | median 4.3e-09 largest 2.9e-08
+   joined(0.5)   rows 1329 | median 1.5e-08 largest 3.2e-08 | median 7.3e-08 largest 2.9e-07 | 1165 / 0 / 164 (0 unread) | plain median 1.3e-06 largest 1.5e-04 | median 1.3e-06 largest 1.5e-04 | above the crossover median 7.7e-09 largest 3.0e-08 | median 7.3e-08 largest 2.9e-07 | at it median 1.7e-08 largest 2.7e-07 | median 3.4e-09 largest 2.9e-08
+   joined(0.75)  rows 1251 | median 2.5e-08 largest 5.4e-08 | median 7.0e-08 largest 2.9e-07 | 782 / 0 / 469 (0 unread) | plain median 1.3e-06 largest 1.5e-04 | median 1.3e-06 largest 1.5e-04 | above the crossover median 7.3e-09 largest 2.6e-08 | median 7.0e-08 largest 2.9e-07 | at it median 1.7e-08 largest 2.7e-07 | median 3.5e-09 largest 1.9e-08
+   joined(1)     rows 1184 | median 2.5e-08 largest 8.1e-08 | median 7.1e-08 largest 2.9e-07 | 705 / 0 / 479 (0 unread) | plain median 1.3e-06 largest 1.5e-04 | median 1.3e-06 largest 1.5e-04 | above the crossover median 1.1e-08 largest 2.7e-08 | median 7.1e-08 largest 2.9e-07 | at it median 1.8e-08 largest 2.7e-07 | median 5.8e-09 largest 2.1e-08
+   joined(1.25)  rows 1103 | median 3.9e-08 largest 7.9e-08 | median 7.4e-08 largest 2.9e-07 | 521 / 0 / 582 (0 unread) | plain median 1.4e-06 largest 1.5e-04 | median 1.4e-06 largest 1.5e-04 | above the crossover median 1.9e-08 largest 6.4e-08 | median 7.3e-08 largest 2.9e-07 | at it median 1.8e-08 largest 2.7e-07 | median 1.1e-08 largest 5.7e-08
+   joined(1.5)   rows 1031 | median 2.7e-08 largest 8.7e-08 | median 7.4e-08 largest 2.9e-07 | 602 / 0 / 429 (0 unread) | plain median 1.5e-06 largest 1.5e-04 | median 1.5e-06 largest 1.5e-04 | above the crossover median 9.0e-09 largest 2.8e-08 | median 7.2e-08 largest 2.9e-07 | at it median 1.8e-08 largest 2.7e-07 | median 4.9e-09 largest 1.5e-08
+   joined(1.75)  rows  946 | median 3.7e-08 largest 1.1e-07 | median 7.1e-08 largest 2.9e-07 | 281 / 0 / 665 (0 unread) | plain median 1.5e-06 largest 1.5e-04 | median 1.5e-06 largest 1.5e-04 | above the crossover median 1.3e-08 largest 8.5e-08 | median 7.1e-08 largest 2.9e-07 | at it median 1.9e-08 largest 2.7e-07 | median 6.7e-09 largest 8.1e-08
+   joined(2)     rows  867 | median 1.6e-08 largest 3.1e-08 | median 7.2e-08 largest 2.9e-07 | 682 / 0 / 185 (0 unread) | plain median 1.6e-06 largest 1.5e-04 | median 1.6e-06 largest 1.5e-04 | above the crossover median 1.1e-08 largest 3.1e-08 | median 7.2e-08 largest 2.9e-07 | at it median 1.9e-08 largest 2.7e-07 | median 5.9e-09 largest 2.3e-08
+   joined(2.25)  rows  786 | median 2.0e-08 largest 3.7e-08 | median 7.2e-08 largest 2.9e-07 | 699 / 0 / 87 (0 unread) | plain median 1.7e-06 largest 1.5e-04 | median 1.7e-06 largest 1.5e-04 | above the crossover median 1.1e-08 largest 2.6e-08 | median 7.2e-08 largest 2.9e-07 | at it median 2.0e-08 largest 2.7e-07 | median 4.6e-09 largest 2.1e-08
+   joined(2.5)   rows  705 | median 1.6e-08 largest 3.5e-08 | median 7.1e-08 largest 2.9e-07 | 625 / 0 / 80 (0 unread) | plain median 1.7e-06 largest 1.5e-04 | median 1.7e-06 largest 1.5e-04 | above the crossover median 1.1e-08 largest 3.5e-08 | median 7.1e-08 largest 2.9e-07 | at it median 2.1e-08 largest 2.7e-07 | median 4.9e-09 largest 2.0e-08
+   joined(2.75)  rows  626 | median 1.4e-08 largest 2.9e-08 | median 7.2e-08 largest 2.9e-07 | 558 / 0 / 68 (0 unread) | plain median 1.8e-06 largest 1.5e-04 | median 1.8e-06 largest 1.5e-04 | above the crossover median 1.0e-08 largest 2.9e-08 | median 7.2e-08 largest 2.9e-07 | at it median 2.2e-08 largest 2.7e-07 | median 5.8e-09 largest 1.7e-08
+   joined(3)     rows  546 | median 1.5e-08 largest 3.0e-08 | median 7.2e-08 largest 2.9e-07 | 474 / 0 / 72 (0 unread) | plain median 1.9e-06 largest 1.5e-04 | median 1.9e-06 largest 1.5e-04 | above the crossover median 1.2e-08 largest 3.0e-08 | median 7.2e-08 largest 2.9e-07 | at it median 2.4e-08 largest 2.7e-07 | median 7.5e-09 largest 1.8e-08
+   joined(3.25)  rows  466 | median 1.7e-08 largest 3.5e-08 | median 7.3e-08 largest 2.9e-07 | 399 / 0 / 67 (0 unread) | plain median 2.0e-06 largest 1.5e-04 | median 2.0e-06 largest 1.5e-04 | above the crossover median 1.4e-08 largest 3.5e-08 | median 7.3e-08 largest 2.9e-07 | at it median 2.6e-08 largest 2.7e-07 | median 9.4e-09 largest 2.1e-08
+   joined(3.5)   rows  389 | median 2.0e-08 largest 3.6e-08 | median 7.5e-08 largest 2.9e-07 | 314 / 0 / 75 (0 unread) | plain median 2.0e-06 largest 1.5e-04 | median 2.0e-06 largest 1.5e-04 | above the crossover median 1.6e-08 largest 3.6e-08 | median 7.5e-08 largest 2.9e-07 | at it median 2.8e-08 largest 2.7e-07 | median 1.1e-08 largest 2.4e-08
+   shifted(0.5)  rows  389 | median 1.0e-08 largest 2.7e-08 | median 7.5e-08 largest 2.9e-07 | 373 / 0 / 16 (0 unread) | plain median 2.0e-06 largest 1.5e-04 | median 2.0e-06 largest 1.5e-04 | above the crossover median 8.3e-09 largest 2.7e-08 | median 7.5e-08 largest 2.9e-07 | at it median 2.8e-08 largest 2.7e-07 | median 4.3e-09 largest 1.5e-08
+   shifted(1)    rows  232 | median 1.2e-08 largest 2.6e-08 | median 7.8e-08 largest 2.9e-07 | 222 / 0 / 10 (0 unread) | plain median 2.2e-06 largest 1.5e-04 | median 2.2e-06 largest 1.5e-04 | above the crossover median 7.9e-09 largest 2.6e-08 | median 7.8e-08 largest 2.9e-07 | at it median 3.5e-08 largest 2.7e-07 | median 4.1e-09 largest 1.4e-08
+   shifted(1.5)  rows   77 | median 1.2e-08 largest 2.0e-08 | median 1.1e-07 largest 2.9e-07 | 77 / 0 / 0 (0 unread) | plain median 1.8e-06 largest 1.5e-04 | median 1.8e-06 largest 1.5e-04 | above the crossover median 7.2e-09 largest 1.6e-08 | median 1.1e-07 largest 2.9e-07 | at it median 7.5e-08 largest 2.7e-07 | median 3.1e-09 largest 1.2e-08
+   shifted(2)    rows   48 | median 1.3e-08 largest 2.1e-08 | median 1.5e-07 largest 2.9e-07 | 48 / 0 / 0 (0 unread) | plain median 1.6e-06 largest 1.2e-04 | median 1.6e-06 largest 1.2e-04 | above the crossover median 7.3e-09 largest 1.6e-08 | median 1.5e-07 largest 2.9e-07 | at it median 1.0e-07 largest 2.7e-07 | median 4.1e-09 largest 1.0e-08
+   shifted(2.5)  rows   27 | median 1.1e-08 largest 1.8e-08 | median 2.3e-07 largest 2.9e-07 | 27 / 0 / 0 (0 unread) | plain median 1.4e-06 largest 8.3e-05 | median 1.4e-06 largest 8.3e-05 | above the crossover median 8.2e-09 largest 1.8e-08 | median 2.3e-07 largest 2.9e-07 | at it median 2.2e-07 largest 2.7e-07 | median 5.7e-09 largest 1.1e-08
+## 3. the join, joined(N)/N: k with < 5 sources in the shallowest phase row below z_eN, against the rest
+   N= -0.5 <5   16 k: step median 1.9e-12 largest 1.4e-10; with the tight seed median 1.7e-12 largest 1.5e-10; seed's own error median 1.1e-15 largest 5.2e-12; consumer on that row median 1.7e-08 largest 3.0e-08; beside z_eN median 6.2e-11 largest 2.7e-10
+   N= -0.5 >=5  34 k: step median 1.5e-12 largest 3.3e-10; with the tight seed median 1.6e-12 largest 3.3e-10; seed's own error median 3.0e-14 largest 8.8e-12; consumer on that row median 2.3e-08 largest 3.6e-08; beside z_eN median 8.3e-11 largest 3.5e-10
+   N=    0 <5   15 k: step median 2.4e-12 largest 8.5e-11; with the tight seed median 2.3e-12 largest 8.4e-11; seed's own error median 1.4e-13 largest 1.6e-12; consumer on that row median 1.1e-08 largest 1.8e-08; beside z_eN median 3.4e-10 largest 1.9e-09
+   N=    0 >=5  35 k: step median 4.6e-13 largest 3.5e-11; with the tight seed median 4.6e-13 largest 3.2e-11; seed's own error median 4.4e-16 largest 3.6e-12; consumer on that row median 1.2e-08 largest 1.7e-08; beside z_eN median 3.3e-10 largest 3.6e-09
+   N= 0.25 <5   17 k: step median 7.6e-12 largest 3.0e-10; with the tight seed median 7.4e-12 largest 3.1e-10; seed's own error median 1.9e-14 largest 1.1e-11; consumer on that row median 1.2e-08 largest 1.7e-08; beside z_eN median 3.4e-10 largest 1.0e-09
+   N= 0.25 >=5  33 k: step median 3.7e-12 largest 5.6e-11; with the tight seed median 3.7e-12 largest 5.6e-11; seed's own error median 1.7e-14 largest 1.2e-11; consumer on that row median 1.3e-08 largest 2.1e-08; beside z_eN median 4.3e-10 largest 1.8e-09
+   N=  0.5 <5   21 k: step median 3.1e-13 largest 4.3e-11; with the tight seed median 4.4e-13 largest 3.8e-11; seed's own error median 4.4e-16 largest 8.8e-12; consumer on that row median 1.9e-08 largest 3.0e-08; beside z_eN median 2.5e-10 largest 1.1e-09
+   N=  0.5 >=5  29 k: step median 7.3e-13 largest 3.3e-10; with the tight seed median 7.3e-13 largest 3.3e-10; seed's own error median 2.4e-15 largest 1.0e-11; consumer on that row median 1.9e-08 largest 2.4e-08; beside z_eN median 3.6e-10 largest 1.1e-09
+   N= 0.75 <5   15 k: step median 9.8e-13 largest 1.6e-11; with the tight seed median 2.7e-13 largest 1.6e-11; seed's own error median 1.5e-14 largest 1.1e-11; consumer on that row median 3.7e-08 largest 4.1e-08; beside z_eN median 4.3e-10 largest 1.7e-09
+   N= 0.75 >=5  35 k: step median 1.2e-12 largest 2.5e-10; with the tight seed median 1.2e-12 largest 2.6e-10; seed's own error median 5.7e-15 largest 1.9e-11; consumer on that row median 3.6e-08 largest 5.4e-08; beside z_eN median 5.0e-10 largest 1.5e-09
+   N=    1 <5   24 k: step median 4.6e-13 largest 6.3e-11; with the tight seed median 4.6e-13 largest 5.9e-11; seed's own error median 4.4e-16 largest 1.1e-11; consumer on that row median 3.6e-08 largest 4.7e-08; beside z_eN median 6.6e-10 largest 2.5e-09
+   N=    1 >=5  26 k: step median 7.4e-13 largest 4.0e-11; with the tight seed median 7.2e-13 largest 2.4e-11; seed's own error median 2.1e-15 largest 4.0e-11; consumer on that row median 2.9e-08 largest 8.1e-08; beside z_eN median 6.8e-10 largest 1.9e-09
+   N= 1.25 <5   12 k: step median 3.5e-13 largest 3.3e-11; with the tight seed median 3.4e-13 largest 3.3e-11; seed's own error median 6.9e-15 largest 2.3e-11; consumer on that row median 4.9e-08 largest 6.4e-08; beside z_eN median 9.4e-10 largest 1.5e-09
+   N= 1.25 >=5  38 k: step median 1.8e-12 largest 6.5e-11; with the tight seed median 1.8e-12 largest 6.6e-11; seed's own error median 3.5e-15 largest 3.8e-11; consumer on that row median 3.2e-08 largest 6.1e-08; beside z_eN median 7.2e-10 largest 2.1e-09
+   N=  1.5 <5   24 k: step median 9.0e-13 largest 2.1e-10; with the tight seed median 9.0e-13 largest 2.7e-11; seed's own error median 1.5e-15 largest 2.0e-10; consumer on that row median 2.4e-08 largest 5.1e-08; beside z_eN median 1.2e-09 largest 4.1e-09
+   N=  1.5 >=5  26 k: step median 6.3e-13 largest 3.2e-10; with the tight seed median 6.1e-13 largest 3.2e-10; seed's own error median 3.1e-15 largest 7.4e-11; consumer on that row median 1.5e-08 largest 3.7e-08; beside z_eN median 1.6e-09 largest 4.9e-09
+   N= 1.75 <5   13 k: step median 6.4e-13 largest 1.1e-10; with the tight seed median 6.2e-13 largest 1.6e-11; seed's own error median 8.8e-16 largest 1.2e-10; consumer on that row median 1.7e-08 largest 3.8e-08; beside z_eN median 9.2e-10 largest 9.7e-09
+   N= 1.75 >=5  37 k: step median 1.4e-12 largest 3.2e-10; with the tight seed median 6.8e-13 largest 3.2e-10; seed's own error median 6.8e-16 largest 3.5e-10; consumer on that row median 1.9e-08 largest 5.9e-08; beside z_eN median 2.3e-09 largest 1.2e-08
+   N=    2 <5   20 k: step median 1.7e-11 largest 2.3e-10; with the tight seed median 1.9e-12 largest 4.6e-11; seed's own error median 8.6e-13 largest 2.0e-10; consumer on that row median 1.7e-08 largest 2.3e-08; beside z_eN median 1.3e-09 largest 7.1e-09
+   N=    2 >=5  30 k: step median 8.4e-13 largest 3.9e-10; with the tight seed median 4.2e-13 largest 2.2e-11; seed's own error median 2.0e-13 largest 3.7e-10; consumer on that row median 1.7e-08 largest 2.5e-08; beside z_eN median 2.7e-09 largest 7.7e-09
+   N= 2.25 <5   15 k: step median 1.9e-12 largest 1.4e-10; with the tight seed median 3.1e-13 largest 3.5e-11; seed's own error median 3.4e-13 largest 1.1e-10; consumer on that row median 1.7e-08 largest 2.3e-08; beside z_eN median 4.3e-09 largest 1.0e-08
+   N= 2.25 >=5  35 k: step median 2.1e-12 largest 2.2e-10; with the tight seed median 8.9e-13 largest 6.1e-11; seed's own error median 2.5e-13 largest 2.1e-10; consumer on that row median 2.5e-08 largest 3.2e-08; beside z_eN median 4.3e-09 largest 9.4e-09
+   N=  2.5 <5   19 k: step median 3.5e-12 largest 7.3e-10; with the tight seed median 1.7e-12 largest 5.4e-11; seed's own error median 2.3e-12 largest 7.5e-10; consumer on that row median 1.6e-08 largest 2.4e-08; beside z_eN median 4.1e-09 largest 7.0e-09
+   N=  2.5 >=5  31 k: step median 1.5e-11 largest 6.8e-10; with the tight seed median 8.2e-13 largest 3.2e-10; seed's own error median 6.1e-12 largest 7.0e-10; consumer on that row median 1.6e-08 largest 2.6e-08; beside z_eN median 2.1e-09 largest 9.1e-09
+   N= 2.75 <5   14 k: step median 4.1e-12 largest 5.2e-10; with the tight seed median 8.3e-13 largest 3.8e-11; seed's own error median 2.0e-12 largest 6.4e-10; consumer on that row median 1.4e-08 largest 1.6e-08; beside z_eN median 1.7e-09 largest 3.1e-09
+   N= 2.75 >=5  36 k: step median 2.0e-12 largest 4.3e-10; with the tight seed median 6.0e-13 largest 3.3e-10; seed's own error median 5.3e-13 largest 4.4e-10; consumer on that row median 1.4e-08 largest 2.3e-08; beside z_eN median 1.6e-09 largest 9.4e-09
+   N=    3 <5   21 k: step median 2.9e-12 largest 4.2e-10; with the tight seed median 7.1e-13 largest 3.5e-11; seed's own error median 1.9e-12 largest 4.3e-10; consumer on that row median 1.6e-08 largest 2.8e-08; beside z_eN median 2.8e-09 largest 5.0e-09
+   N=    3 >=5  29 k: step median 1.3e-12 largest 7.7e-10; with the tight seed median 2.8e-13 largest 4.1e-11; seed's own error median 9.1e-13 largest 8.0e-10; consumer on that row median 1.5e-08 largest 2.4e-08; beside z_eN median 2.1e-09 largest 6.3e-09
+   N= 3.25 <5   15 k: step median 7.9e-12 largest 4.9e-10; with the tight seed median 1.8e-12 largest 3.8e-11; seed's own error median 6.7e-12 largest 6.1e-10; consumer on that row median 1.8e-08 largest 2.4e-08; beside z_eN median 4.0e-09 largest 1.0e-08
+   N= 3.25 >=5  35 k: step median 7.6e-12 largest 1.6e-09; with the tight seed median 4.5e-13 largest 5.5e-11; seed's own error median 8.4e-12 largest 1.7e-09; consumer on that row median 1.8e-08 largest 3.2e-08; beside z_eN median 2.8e-09 largest 1.1e-08
+   N=  3.5 <5   20 k: step median 6.1e-11 largest 3.5e-09; with the tight seed median 3.3e-12 largest 2.3e-10; seed's own error median 1.2e-10 largest 4.8e-09; consumer on that row median 2.0e-08 largest 2.7e-08; beside z_eN median 4.8e-09 largest 6.8e-09
+   N=  3.5 >=5  30 k: step median 4.5e-11 largest 2.7e-09; with the tight seed median 1.2e-12 largest 1.2e-10; seed's own error median 5.1e-11 largest 3.6e-09; consumer on that row median 2.0e-08 largest 3.6e-08; beside z_eN median 4.4e-09 largest 9.4e-09
+## 4. density: the factor by which halving the interval lowers a row's worst error, where it is above 1e-6 (numerical) or at all (phase)
+   today         num: 488 rows, median factor 11.3, 10-90% 9.0 to 37.3; coarse median 9.0e-08 largest 6.1e-03; fine median 2.5e-08 largest 2.0e-04
+   today         rep: 23 rows, median factor 1.0, 10-90% 0.9 to 1.1; coarse median 6.8e-09 largest 8.5e-09; fine median 6.8e-09 largest 8.7e-09
+   joined(0)     rep: 1488 rows, median factor 0.9, 10-90% 0.8 to 1.2; coarse median 1.0e-08 largest 5.0e-08; fine median 1.1e-08 largest 4.5e-08
+   joined(0.25)  rep: 1418 rows, median factor 1.0, 10-90% 0.9 to 1.1; coarse median 9.1e-09 largest 3.3e-08; fine median 9.2e-09 largest 3.4e-08
+   joined(0.5)   rep: 1352 rows, median factor 1.0, 10-90% 0.8 to 1.1; coarse median 1.1e-08 largest 3.2e-08; fine median 1.1e-08 largest 3.0e-08
+   joined(0.75)  rep: 1274 rows, median factor 1.0, 10-90% 0.8 to 1.1; coarse median 2.7e-08 largest 5.2e-08; fine median 2.8e-08 largest 5.2e-08
+   joined(1)     rep: 1207 rows, median factor 0.9, 10-90% 0.8 to 1.2; coarse median 2.8e-08 largest 7.9e-08; fine median 3.1e-08 largest 6.4e-08
+   joined(1.25)  rep: 1126 rows, median factor 1.0, 10-90% 0.7 to 1.2; coarse median 7.6e-09 largest 2.0e-08; fine median 8.0e-09 largest 2.3e-08
+   joined(1.5)   rep: 1054 rows, median factor 1.0, 10-90% 0.8 to 1.2; coarse median 1.9e-08 largest 6.6e-08; fine median 1.9e-08 largest 8.3e-08
+   joined(1.75)  rep: 969 rows, median factor 1.0, 10-90% 0.7 to 1.3; coarse median 2.3e-08 largest 1.0e-07; fine median 2.4e-08 largest 1.0e-07
+   joined(2)     rep: 890 rows, median factor 1.0, 10-90% 0.8 to 1.3; coarse median 1.0e-08 largest 3.6e-08; fine median 1.1e-08 largest 3.9e-08
+   joined(2.25)  rep: 809 rows, median factor 0.9, 10-90% 0.8 to 1.2; coarse median 1.2e-08 largest 3.0e-08; fine median 1.2e-08 largest 3.2e-08
+   joined(2.5)   rep: 728 rows, median factor 0.9, 10-90% 0.8 to 1.1; coarse median 1.0e-08 largest 2.4e-08; fine median 1.1e-08 largest 2.5e-08
+   joined(2.75)  rep: 581 rows, median factor 1.0, 10-90% 0.8 to 1.3; coarse median 8.9e-09 largest 1.9e-08; fine median 9.3e-09 largest 1.9e-08
+   joined(3.25)  num: 79 rows, median factor 12.3, 10-90% 9.5 to 37.4; coarse median 1.3e-04 largest 1.4e-03; fine median 1.1e-05 largest 4.5e-05
+   joined(3.25)  rep: 274 rows, median factor 0.9, 10-90% 0.8 to 1.2; coarse median 1.1e-08 largest 2.3e-08; fine median 1.1e-08 largest 1.8e-08
+   joined(3.5)   num: 77 rows, median factor 12.5, 10-90% 10.3 to 33.0; coarse median 4.0e-04 largest 5.2e-03; fine median 3.1e-05 largest 1.8e-04
+   joined(3.5)   rep: 184 rows, median factor 1.0, 10-90% 0.9 to 1.2; coarse median 1.3e-08 largest 2.1e-08; fine median 1.2e-08 largest 2.0e-08
+   joined(3)     rep: 344 rows, median factor 1.0, 10-90% 0.8 to 1.4; coarse median 1.1e-08 largest 1.9e-08; fine median 1.0e-08 largest 2.2e-08
+## 5. picks with the lowest row in; T's place
+   N with the lowest row: median {'least_at': 'joined(-1)/N', 'least': 0.002264140100517324, 'tied': ['joined(-1)/N', 'joined(-0.5)/N', 'joined(0)/N', 'joined(0.25)/N', 'joined(0.5)/N', 'joined(0.75)/N', 'joined(1)/N', 'joined(1.25)/N', 'joined(1.5)/N', 'joined(1.75)/N', 'joined(2)/N', 'joined(2.25)/N', 'joined(2.5)/N', 'joined(2.75)/N', 'joined(3)/N', 'joined(3.25)/N', 'joined(3.5)/N'], 'named': 'joined(-1)/N'} largest {'least_at': 'joined(-1)/N', 'least': 0.002768964841506976, 'tied': ['joined(-1)/N', 'joined(-0.5)/N', 'joined(0)/N', 'joined(0.25)/N', 'joined(0.5)/N', 'joined(0.75)/N', 'joined(1)/N', 'joined(1.25)/N', 'joined(1.5)/N', 'joined(1.75)/N', 'joined(2)/N', 'joined(2.25)/N', 'joined(2.5)/N', 'joined(2.75)/N', 'joined(3)/N', 'joined(3.25)/N', 'joined(3.5)/N'], 'named': 'joined(-1)/N'}
+     crossing ratio E_rep/E_num: {'joined(-1)/N': 64750.87, 'joined(-0.5)/N': 41803.14, 'joined(0)/N': 27072.64, 'joined(0.25)/N': 22941.97, 'joined(0.5)/N': 20880.03, 'joined(0.75)/N': 20719.91, 'joined(1)/N': 20719.91, 'joined(1.25)/N': 20606.28, 'joined(1.5)/N': 15668.25, 'joined(1.75)/N': 4229.75, 'joined(2)/N': 2379.55, 'joined(2.25)/N': 1124.0, 'joined(2.5)/N': 349.75, 'joined(2.75)/N': 87.53, 'joined(3)/N': 23.52, 'joined(3.25)/N': 5.61, 'joined(3.5)/N': 1.31}
+     N=1.5: median E_cons 1.98e-07, 4.9 times the least; largest 6.37e-07, 1.0 times the least
+     per k, the shallowest N from which E_rep <= E_num at every deeper N: {-1.0: 3, -0.5: 6, 0.0: 26, 0.5: 1, 2.0: 2, 2.25: 1, 2.5: 1}
+   6 with the lowest row: median {'least_at': 'joined(-1)/6', 'least': 0.002264140100517324, 'tied': ['joined(-1)/6', 'joined(-0.5)/6', 'joined(0)/6', 'joined(0.25)/6', 'joined(0.5)/6', 'joined(0.75)/6', 'joined(1)/6', 'joined(1.25)/6', 'joined(1.5)/6', 'joined(1.75)/6', 'joined(2)/6', 'joined(2.25)/6', 'joined(2.5)/6', 'joined(2.75)/6', 'joined(3)/6', 'joined(3.25)/6', 'joined(3.5)/6'], 'named': 'joined(-1)/6'} largest {'least_at': 'joined(-1)/6', 'least': 0.002768964841506976, 'tied': ['joined(-1)/6', 'joined(-0.5)/6', 'joined(0)/6', 'joined(0.25)/6', 'joined(0.5)/6', 'joined(0.75)/6', 'joined(1)/6', 'joined(1.25)/6', 'joined(1.5)/6', 'joined(1.75)/6', 'joined(2)/6', 'joined(2.25)/6', 'joined(2.5)/6', 'joined(2.75)/6', 'joined(3)/6', 'joined(3.25)/6', 'joined(3.5)/6'], 'named': 'joined(-1)/6'}
+     crossing ratio E_rep/E_num: {'joined(-1)/6': 64750.87, 'joined(-0.5)/6': 41803.14, 'joined(0)/6': 27072.64, 'joined(0.25)/6': 22941.97, 'joined(0.5)/6': 20880.03, 'joined(0.75)/6': 20719.91, 'joined(1)/6': 20719.91, 'joined(1.25)/6': 20606.28, 'joined(1.5)/6': 15668.25, 'joined(1.75)/6': 4229.75, 'joined(2)/6': 2379.55, 'joined(2.25)/6': 1124.0, 'joined(2.5)/6': 349.75, 'joined(2.75)/6': 87.53, 'joined(3)/6': 23.52, 'joined(3.25)/6': 5.61, 'joined(3.5)/6': 1.31}
+     N=1.5: median E_cons 2.63e-07, 1.4 times the least; largest 6.37e-07, 1.0 times the least
+     per k, the shallowest N from which E_rep <= E_num at every deeper N: {-1.0: 3, -0.5: 6, 0.0: 26, 0.5: 1, 2.0: 2, 2.25: 1, 2.5: 1}
+## 6. E_rep's trend in N (away, joined/N): median over k at each N, and the median over k of the sd of ln E_rep over N
+   {-1: '4.0e-08', -0.5: '8.1e-08', 0: '1.8e-08', 0.25: '1.7e-08', 0.5: '2.2e-08', 0.75: '3.8e-08', 1: '4.4e-08', 1.25: '6.4e-08', 1.5: '5.4e-08', 1.75: '5.7e-08', 2: '2.3e-08', 2.25: '2.9e-08', 2.5: '2.3e-08', 2.75: '1.9e-08', 3: '2.0e-08', 3.25: '2.2e-08', 3.5: '2.5e-08'} sd 0.49
+## 7. the solver-side reference: largest own error over all cells, core rows to N=6: 
+reference's own error, rows to N = 6.5, largest: (7.65051000824894e-09, 'QCD', 1893694.1984829674, 4.3875700394793435) median over rows 6.34092719423116e-10

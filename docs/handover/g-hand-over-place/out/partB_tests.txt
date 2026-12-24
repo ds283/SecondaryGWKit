@@ -1,0 +1,32 @@
+LambdaCDM halving, numerical rows with error above 1e-6: 364 midpoint of the interval / midpoint of the half: median 18.0, 10-90% 8.0 to 45.3 | same points 16.2
+   power of the error in the largest radians per interval: 5.17
+   errors 1e-06 to 1e-05: 139 rows, factor 10.4, radians 0.12 to 0.26
+   errors 1e-05 to 0.0001: 76 rows, factor 31.3, radians 0.25 to 0.40
+   errors 0.0001 to 0.001: 87 rows, factor 39.2, radians 0.36 to 0.66
+   errors 0.001 to 1: 62 rows, factor 32.7, radians 0.54 to 0.79
+   numerical side at N=0: median over k 8.7e-08 -> 1.3e-08 with the interval halved
+   numerical side at N=1: median over k 1.2e-07 -> 3.9e-08 with the interval halved
+   numerical side at N=1.5: median over k 2.8e-07 -> 4.1e-08 with the interval halved
+   numerical side at N=2: median over k 1.4e-06 -> 1.4e-07 with the interval halved
+   numerical side at N=2.5: median over k 6.4e-06 -> 3.6e-07 with the interval halved
+   numerical side at N=3: median over k 1.7e-04 -> 3.9e-06 with the interval halved
+   numerical side at N=3.5: median over k 2.4e-03 -> 7.4e-05 with the interval halved
+QCD halving, numerical rows with error above 1e-6: 499 midpoint of the interval / midpoint of the half: median 16.4, 10-90% 10.5 to 38.4 | same points 11.3
+   power of the error in the largest radians per interval: 4.75
+   errors 1e-06 to 1e-05: 189 rows, factor 15.8, radians 0.12 to 0.29
+   errors 1e-05 to 0.0001: 151 rows, factor 16.4, radians 0.23 to 0.47
+   errors 0.0001 to 0.001: 111 rows, factor 17.5, radians 0.36 to 0.72
+   errors 0.001 to 1: 48 rows, factor 32.5, radians 0.55 to 0.78
+   numerical side at N=0: median over k 7.9e-08 -> 1.5e-08 with the interval halved
+   numerical side at N=1: median over k 1.1e-07 -> 4.3e-08 with the interval halved
+   numerical side at N=1.5: median over k 1.3e-07 -> 4.4e-08 with the interval halved
+   numerical side at N=2: median over k 1.1e-06 -> 1.2e-07 with the interval halved
+   numerical side at N=2.5: median over k 6.7e-06 -> 3.9e-07 with the interval halved
+   numerical side at N=3: median over k 1.1e-04 -> 3.9e-06 with the interval halved
+   numerical side at N=3.5: median over k 1.7e-03 -> 6.6e-05 with the interval halved
+LambdaCDM join step with the tight seed: beside a declared point 0  | elsewhere 1100 median 3.6e-15 largest (2.963940204381288e-11, 226364.48562296468, 'shifted(0.5)', False, np.float64(24.39152018097357))
+QCD join step with the tight seed: beside a declared point 54 (1.0280674977991566e-08, 5943488.907263223, 'shifted(0.5)', True) | elsewhere 1046 median 4.0e-12 largest (2.6114683748801326e-09, 15842050.962627893, 'shifted(0.5)', False, np.float64(28.958766032479502))
+LambdaCDM plain E_rep, joined(1.5)/N by k: 1.00e+05:3.8e-08 1.18e+05:2.4e-08 1.39e+05:3.7e-08 1.63e+05:4.1e-08 1.92e+05:4.7e-08 2.26e+05:3.1e-08 2.67e+05:4.0e-08 3.14e+05:5.9e-08 3.70e+05:3.0e-08 4.35e+05:4.1e-08 5.12e+05:3.6e-08 6.03e+05:7.2e-08 7.10e+05:4.4e-08 8.37e+05:2.3e-08 9.85e+05:3.7e-08 1.16e+06:3.5e-08 1.37e+06:2.3e-08 1.61e+06:2.3e-08 1.89e+06:3.7e-08 2.23e+06:3.1e-08 2.63e+06:2.9e-08 3.09e+06:4.7e-08 3.64e+06:2.1e-08 4.29e+06:5.2e-08 5.05e+06:4.1e-08 5.94e+06:2.0e-08 7.00e+06:1.8e-08 8.24e+06:4.1e-08 9.70e+06:7.2e-08 1.14e+07:3.9e-08 1.35e+07:6.5e-08 1.58e+07:3.4e-08 1.87e+07:2.9e-08 2.20e+07:2.2e-08 2.59e+07:6.1e-08 3.05e+07:2.3e-08 3.59e+07:3.6e-08 4.22e+07:4.1e-08 4.97e+07:3.4e-08 5.85e+07:2.7e-08 6.89e+07:2.6e-08 8.12e+07:3.4e-08 9.56e+07:4.5e-08 1.13e+08:2.8e-08 1.33e+08:3.1e-08 1.56e+08:2.4e-08 1.84e+08:4.1e-08 2.16e+08:2.3e-08 2.55e+08:3.0e-08 3.00e+08:3.6e-08
+QCD plain E_rep, joined(1.5)/N by k: 1.00e+05:2.7e-03 1.18e+05:2.0e-03 1.39e+05:2.1e-03 1.63e+05:2.1e-03 1.92e+05:2.1e-03 2.26e+05:2.1e-03 2.67e+05:2.1e-03 3.14e+05:2.4e-06 3.70e+05:2.4e-06 4.35e+05:2.4e-06 5.12e+05:2.4e-06 6.03e+05:2.4e-06 7.10e+05:2.4e-06 8.37e+05:2.4e-06 9.85e+05:2.4e-06 1.16e+06:2.4e-06 1.37e+06:2.4e-06 1.61e+06:2.4e-06 1.89e+06:2.4e-06 2.23e+06:2.4e-06 2.63e+06:2.4e-06 3.09e+06:2.4e-06 3.64e+06:2.4e-06 4.29e+06:2.4e-06 5.05e+06:2.4e-06 5.94e+06:2.4e-06 7.00e+06:2.4e-06 8.24e+06:2.4e-06 9.70e+06:2.4e-06 1.14e+07:2.4e-06 1.35e+07:2.4e-06 1.58e+07:2.5e-06 1.87e+07:2.5e-06 2.20e+07:2.4e-06 2.59e+07:2.5e-06 3.05e+07:2.5e-06 3.59e+07:2.5e-06 4.22e+07:2.5e-06 4.97e+07:2.5e-06 5.85e+07:2.9e-06 6.89e+07:3.5e-06 8.12e+07:4.2e-06 9.56e+07:5.0e-06 1.13e+08:8.9e-06 1.33e+08:2.0e-05 1.56e+08:4.5e-05 1.84e+08:8.7e-05 2.16e+08:1.2e-04 2.55e+08:1.5e-04 3.00e+08:1.5e-04
+joined(-1)/N median E_cons away, 40 k: 4.014433060285655e-08
+joined(-0.5)/N median E_cons away, 40 k: 8.053004527571388e-08

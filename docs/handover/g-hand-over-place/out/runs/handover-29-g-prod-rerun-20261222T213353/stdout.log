@@ -1,0 +1,4 @@
+2 cells, 0 already done, stamp {'g29_rerun.py': '8da5f72a46932727a0559b5fad794f09aaaabbd0043de95d9d10f16a4cac5819', 'g29_prod.py': 'fce8a599bafdb4045f89e86e5ea4e394348f7f9daa52c469593d72988d646121', 'g29_common.py': '48e7e5183fc21094520e8ead52322737f66a66ce69e5cedb8ee124d131f2b2da'}
+21:58:55 QCD|2.263645e+05 ok 1500 s
+21:59:31 QCD|1.922413e+05 ok 1536 s
+bad: []

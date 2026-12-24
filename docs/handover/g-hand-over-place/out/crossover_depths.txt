@@ -1,0 +1,60 @@
+prod-lcdm
+  joined(0)/6: crossover, log(1+z) above z_e0: 3.11 to 11.12; of minimal rows -; inside the horizon 0 of 1215
+  joined(0.5)/6: crossover, log(1+z) above z_e0: 3.11 to 11.12; of minimal rows -; inside the horizon 0 of 1121
+  shifted(0)/6: crossover, log(1+z) above z_e0: -0.76 to 11.12; of minimal rows -0.55 to -0.51; inside the horizon 254 of 1102
+  shifted(0)/N+3: crossover, log(1+z) above z_e0: -0.76 to 11.12; of minimal rows -0.55 to -0.51; inside the horizon 254 of 489
+  joined(1)/6: crossover, log(1+z) above z_e0: 3.11 to 11.12; of minimal rows -; inside the horizon 0 of 1022
+  shifted(0.5)/6: crossover, log(1+z) above z_e0: -1.25 to 11.12; of minimal rows -1.05 to -1.02; inside the horizon 186 of 1003
+  shifted(0.5)/N+3: crossover, log(1+z) above z_e0: -1.25 to 11.12; of minimal rows -1.05 to -1.02; inside the horizon 186 of 491
+  shifted(1)/6: crossover, log(1+z) above z_e0: -1.76 to 11.12; of minimal rows -1.55 to -1.52; inside the horizon 129 of 902
+  shifted(1)/N+3: crossover, log(1+z) above z_e0: -1.76 to 11.12; of minimal rows -1.55 to -1.52; inside the horizon 129 of 493
+  joined(1.5)/6: crossover, log(1+z) above z_e0: 3.11 to 11.12; of minimal rows -; inside the horizon 0 of 919
+  shifted(1.5)/6: crossover, log(1+z) above z_e0: -2.05 to 11.12; of minimal rows -2.05 to -2.02; inside the horizon 81 of 800
+  shifted(1.5)/N+3: crossover, log(1+z) above z_e0: -2.05 to 11.12; of minimal rows -2.05 to -2.02; inside the horizon 81 of 494
+  joined(2)/6: crossover, log(1+z) above z_e0: 3.11 to 11.12; of minimal rows -; inside the horizon 0 of 817
+  joined(2.5)/6: crossover, log(1+z) above z_e0: 3.11 to 11.12; of minimal rows -; inside the horizon 0 of 714
+  shifted(2)/6: crossover, log(1+z) above z_e0: -2.55 to 11.12; of minimal rows -2.55 to -2.52; inside the horizon 49 of 698
+  shifted(2)/N+3: crossover, log(1+z) above z_e0: -2.55 to 11.12; of minimal rows -2.55 to -2.52; inside the horizon 49 of 495
+  shifted(2.5)/6: crossover, log(1+z) above z_e0: -3.05 to 11.12; of minimal rows -3.05 to -3.02; inside the horizon 25 of 596
+  shifted(2.5)/N+3: crossover, log(1+z) above z_e0: -3.05 to 11.12; of minimal rows -3.05 to -3.02; inside the horizon 25 of 494
+  joined(3)/6: crossover, log(1+z) above z_e0: 3.11 to 11.12; of minimal rows -; inside the horizon 0 of 613
+  today/6: crossover, log(1+z) above z_e0: -3.53 to 11.12; of minimal rows -3.53 to -3.52; inside the horizon 5 of 493
+  shifted(3)/6: crossover, log(1+z) above z_e0: -3.53 to 11.12; of minimal rows -3.53 to -3.52; inside the horizon 5 of 493
+  shifted(3)/N+3: crossover, log(1+z) above z_e0: -3.53 to 11.12; of minimal rows -3.53 to -3.52; inside the horizon 5 of 493
+  joined(0)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 16; least seeded 218
+  joined(0.5)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 19; least seeded 239
+  joined(1)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 19; least seeded 261
+  joined(1.5)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 17; least seeded 283
+  joined(2)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 17; least seeded 304
+  joined(2.5)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 16; least seeded 326
+  joined(3)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 17; least seeded 348
+prod-qcd
+  joined(0)/6: crossover, log(1+z) above z_e0: 3.13 to 11.47; of minimal rows -; inside the horizon 0 of 1822
+  joined(0.5)/6: crossover, log(1+z) above z_e0: 3.13 to 11.47; of minimal rows -; inside the horizon 0 of 1686
+  shifted(0)/6: crossover, log(1+z) above z_e0: -0.76 to 11.47; of minimal rows -0.62 to -0.51; inside the horizon 381 of 1665
+  shifted(0)/N+3: crossover, log(1+z) above z_e0: -0.76 to 11.47; of minimal rows -0.62 to -0.51; inside the horizon 381 of 762
+  shifted(0.5)/6: crossover, log(1+z) above z_e0: -1.26 to 11.47; of minimal rows -1.15 to -1.01; inside the horizon 286 of 1519
+  shifted(0.5)/N+3: crossover, log(1+z) above z_e0: -1.26 to 11.47; of minimal rows -1.15 to -1.01; inside the horizon 286 of 773
+  joined(1)/6: crossover, log(1+z) above z_e0: 3.13 to 11.47; of minimal rows -; inside the horizon 0 of 1541
+  joined(1.5)/6: crossover, log(1+z) above z_e0: 3.13 to 11.47; of minimal rows -; inside the horizon 0 of 1388
+  shifted(1)/6: crossover, log(1+z) above z_e0: -1.93 to 11.47; of minimal rows -1.71 to -1.51; inside the horizon 205 of 1366
+  shifted(1)/N+3: crossover, log(1+z) above z_e0: -1.93 to 11.47; of minimal rows -1.71 to -1.51; inside the horizon 205 of 777
+  shifted(1.5)/6: crossover, log(1+z) above z_e0: -2.24 to 11.47; of minimal rows -2.24 to -2.02; inside the horizon 129 of 1203
+  shifted(1.5)/N+3: crossover, log(1+z) above z_e0: -2.24 to 11.47; of minimal rows -2.24 to -2.02; inside the horizon 129 of 769
+  joined(2)/6: crossover, log(1+z) above z_e0: 3.13 to 11.47; of minimal rows -; inside the horizon 0 of 1224
+  shifted(2)/6: crossover, log(1+z) above z_e0: -2.77 to 11.47; of minimal rows -2.77 to -2.52; inside the horizon 78 of 1043
+  shifted(2)/N+3: crossover, log(1+z) above z_e0: -2.77 to 11.47; of minimal rows -2.77 to -2.52; inside the horizon 78 of 764
+  joined(2.5)/6: crossover, log(1+z) above z_e0: 3.13 to 11.47; of minimal rows -; inside the horizon 0 of 1062
+  shifted(2.5)/6: crossover, log(1+z) above z_e0: -3.29 to 11.47; of minimal rows -3.29 to -3.02; inside the horizon 44 of 883
+  shifted(2.5)/N+3: crossover, log(1+z) above z_e0: -3.29 to 11.47; of minimal rows -3.29 to -3.02; inside the horizon 44 of 747
+  joined(3)/6: crossover, log(1+z) above z_e0: 3.13 to 11.47; of minimal rows -; inside the horizon 0 of 903
+  today/6: crossover, log(1+z) above z_e0: -3.81 to 11.47; of minimal rows -3.81 to -3.54; inside the horizon 16 of 727
+  shifted(3)/6: crossover, log(1+z) above z_e0: -3.81 to 11.47; of minimal rows -3.81 to -3.54; inside the horizon 16 of 727
+  shifted(3)/N+3: crossover, log(1+z) above z_e0: -3.81 to 11.47; of minimal rows -3.81 to -3.54; inside the horizon 16 of 727
+  joined(0)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 15; least seeded 250
+  joined(0.5)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 21; least seeded 272
+  joined(1)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 24; least seeded 294
+  joined(1.5)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 24; least seeded 324
+  joined(2)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 20; least seeded 354
+  joined(2.5)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 19; least seeded 385
+  joined(3)/N: shallowest phase row of each k: sources below z_eN 1 to 12; k with fewer than 5: 21; least seeded 417

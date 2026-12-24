@@ -1,0 +1,106 @@
+b=0 N_T=1.5 N_G=-0.5 T-first 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0 T-first 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=-0.5 T-first 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0 T-first 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0.5 T-first 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1 T-first 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.25 T-first 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=-0.5 T-first 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0 T-first 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0.5 T-first 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1 T-first 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.25 T-first 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.5 T-first 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.75 T-first 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=2 T-first 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=2.5 T-first 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=-0.5 together 3 R: 3 rows, no sign change
+b=0 N_T=1.5 N_G=0 together 3 R: 3 rows, no sign change
+b=0 N_T=1.5 N_G=0.5 together 3 R: 3 rows, no sign change
+b=0 N_T=1.5 N_G=1 together 3 R: 3 rows, no sign change
+b=0 N_T=1.5 N_G=1.25 together 3 R: 3 rows, no sign change
+b=0 N_T=1.5 N_G=1.5 together 3 R: 3 rows, no sign change
+b=0 N_T=1.5 N_G=-0.5 together 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0 together 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0.5 together 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1 together 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.25 together 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.5 together 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.75 together 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=2 together 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=2.5 together 10 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=-0.5 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0.5 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.25 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.5 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.75 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=2 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=2.5 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=3 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=3.5 together 30 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=-0.5 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=0.5 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.25 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.5 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=1.75 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=2 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=2.5 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=3 together 100 R: 7 rows, no sign change
+b=0 N_T=1.5 N_G=3.5 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=-0.5 T-first 10 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 11.327 in [9.20085, 40.5733]
+b=0.2 N_T=1.5 N_G=0 T-first 10 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 11.327 in [9.20085, 40.5733]
+b=0.2 N_T=1.5 N_G=-0.5 T-first 30 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 45.0547 in [9.20085, 154.367]
+b=0.2 N_T=1.5 N_G=0 T-first 30 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 45.0547 in [9.20085, 154.367]
+b=0.2 N_T=1.5 N_G=0.5 T-first 30 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 45.0547 in [9.20085, 154.367]
+b=0.2 N_T=1.5 N_G=1 T-first 30 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 45.0547 in [9.20085, 154.367]
+b=0.2 N_T=1.5 N_G=1.25 T-first 30 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 45.0547 in [9.20085, 154.367]
+b=0.2 N_T=1.5 N_G=-0.5 T-first 100 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 194.297 in [9.20085, 657.892]
+b=0.2 N_T=1.5 N_G=0 T-first 100 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 194.297 in [9.20085, 657.892]
+b=0.2 N_T=1.5 N_G=0.5 T-first 100 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 194.297 in [9.20085, 657.892]
+b=0.2 N_T=1.5 N_G=1 T-first 100 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 194.297 in [9.20085, 657.892]
+b=0.2 N_T=1.5 N_G=1.25 T-first 100 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 194.297 in [9.20085, 657.892]
+b=0.2 N_T=1.5 N_G=1.5 T-first 100 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 194.297 in [9.20085, 657.892]
+b=0.2 N_T=1.5 N_G=1.75 T-first 100 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 194.297 in [9.20085, 657.892]
+b=0.2 N_T=1.5 N_G=2 T-first 100 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 194.297 in [9.20085, 657.892]
+b=0.2 N_T=1.5 N_G=2.5 T-first 100 R: 7 rows, SIGN CHANGE G-q+r (Gqr) z = 194.297 in [9.20085, 657.892]
+b=0.2 N_T=1.5 N_G=-0.5 together 3 R: 3 rows, no sign change
+b=0.2 N_T=1.5 N_G=0 together 3 R: 3 rows, no sign change
+b=0.2 N_T=1.5 N_G=0.5 together 3 R: 3 rows, no sign change
+b=0.2 N_T=1.5 N_G=1 together 3 R: 3 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.25 together 3 R: 3 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.5 together 3 R: 3 rows, no sign change
+b=0.2 N_T=1.5 N_G=-0.5 together 10 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=0 together 10 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=0.5 together 10 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1 together 10 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.25 together 10 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.5 together 10 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.75 together 10 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=2 together 10 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=2.5 together 10 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=-0.5 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=0 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=0.5 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.25 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.5 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.75 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=2 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=2.5 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=3 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=3.5 together 30 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=-0.5 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=0 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=0.5 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.25 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.5 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=1.75 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=2 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=2.5 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=3 together 100 R: 7 rows, no sign change
+b=0.2 N_T=1.5 N_G=3.5 together 100 R: 7 rows, no sign change

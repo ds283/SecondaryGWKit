@@ -1,0 +1,19 @@
+Kept on the Mac Studio, main checkout /Users/ds283/Documents/Code/SecondaryGWKit, 2026-12-23. Not to be committed.
+Every file's sha256 is in out/kept_sha256.txt.gz. Files: number, size, directory, what they are.
+
+298 files, 1.6G  var/runs/handover-29-g-prod-20261222T155430/cells  -- Part B, one cell a (model, k): saved values behind every Part B table
+6 files, 47M  var/runs/handover-29-g-prod-rerun-20261222T213353/cells  -- Part B, the cell run again (deviation 13), and its check
+6612 files, 66M  var/runs/handover-29-g-fixture-20261223T052227/cells  -- Part C, one a cell: groups, regions, seeds, reads
+512 files, 74M  var/runs/handover-29-g-refs-point-20261223T025115/cells  -- references for stop 20
+132 files, 28M  var/runs/handover-29-g-refs-stationary-20261223T003834/cells  -- references for stop 19
+200 files, 4.6M  var/runs/handover-29-g-q3-20261222T144617/cells  -- Q3's solves
+300 files, 1.2M  var/runs/handover-29-g-controls-20261222T153258/cells  -- Part B's controls
+52 files, 7.2M  var/runs/handover-29-g-fixture-checks-20261222T221521/cells  -- Part C's checks before the launch
+68 files, 13M  var/runs/handover-29-g-fixture-checks-phase-20261222T225757/cells  -- Part C's checks before the launch
+54 files, 6.7M  var/runs/handover-29-g-fixture-checks-turns-20261223T002905/cells  -- Part C's checks before the launch
+Part A: var/runs/handover-29-geometry-arrangements-20261222T140120/arrangements_prod-*.json(l.gz), var/runs/handover-29-geometry-repro-20261222T131707/q2q3_geometry_*.txt
+var/handover-29/state/partB_cells/  -- links to the 100 Part B cells read by the tables
+var/handover-29/scratch/ (156M)  -- off-list trials; nothing in the record rests on them alone except where the log names a file
+
+Large, and regenerated from the cells above by the script named: out/partB.json (g29_tables.py), out/partB_more.json (g29_partb_more.py), out/partB_three.json (g29_partb_three.py).
+out/runs/ holds each run's manifest, status, logs and checkpoint (gzipped if over 1 MB).

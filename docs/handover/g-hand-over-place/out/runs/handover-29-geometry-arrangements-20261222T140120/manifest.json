@@ -1,0 +1,89 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29/scripts/a29_run_driver.py",
+    "--run-dir",
+    "<run dir>",
+    "--stage",
+    "arr",
+    "--workers",
+    "5"
+  ],
+  "campaign": "handover",
+  "checkpoint": "var/runs/handover-29-geometry-arrangements-20261222T140120/checkpoint.jsonl",
+  "created": "2026-12-22T14:01:20+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit",
+  "expected_units": 2,
+  "git_dirty": false,
+  "git_head": "9329bfa543607e0f09ee93bf7f84d313a084a149",
+  "heartbeat_means": "Refreshed every 60 s by a thread of the driver while its process lives.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "29",
+  "purpose": "handover prompt 29, Part A item 2 (section 1), on the Mac Studio, main checkout at 9329bfa54: the coverage of today's arrangement, joined(N) (runs stored to 6 and to N) and shifted(N) (stored to 6 and to N + 3) at N = 0, 0.5, ..., 3 on prod-lcdm and prod-qcd, every k and every response node, through the production integrator, assemble_GkSource_values and _classify_crossover, with the overlap, hole and tie controls at every k; the storage depth is a stand-in approved for Part A by the laptop session. Estimate about 45 min at 5 workers, from single k of p24-l and p24-q timed on this host (38 s and 127 s). Ray-free, no datastore, no lock.",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-29-geometry-arrangements-20261222T140120",
+  "scope": "records in this run directory only",
+  "script": "var/handover-29/scripts/a29_run_driver.py",
+  "script_sha256": "5739f5c513bd9a0f8f71057e64e1efe24dddc9ad2dfa995a6a2f99f2db3cfdfa",
+  "unit": "scopes"
+}

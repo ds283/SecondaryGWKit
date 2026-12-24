@@ -1,0 +1,40 @@
+k=1.0000e+05 row N=8.11 z=1.3931e+07; the step in interval 1162
+  interval  +0 [4.25809591e+07, 4.22858788e+07] consumer 7.89e-04 stored rows 2.70e-10 spline of ln A 1.17e-03 of phi 4.43e-04 reference's own 6.2e-11 started kept False
+  interval  +1 [4.22858788e+07, 4.20933020e+07] consumer 1.10e-04 stored rows 2.80e-10 spline of ln A 1.58e-04 of phi 5.94e-05 reference's own 5.9e-11 started kept False
+  interval  +2 [4.20933020e+07, 4.16112298e+07] consumer 2.30e-05 stored rows 6.51e-11 spline of ln A 1.37e-04 of phi 5.15e-05 reference's own 1.2e-10 started kept False
+  interval  +3 [4.16112298e+07, 4.11346785e+07] consumer 1.63e-05 stored rows 1.77e-10 spline of ln A 3.67e-05 of phi 1.38e-05 reference's own 9.1e-11 started kept False
+  interval  +4 [4.11346785e+07, 4.06635850e+07] consumer 7.87e-06 stored rows 3.22e-10 spline of ln A 9.83e-06 of phi 3.70e-06 reference's own 4.0e-11 started kept False
+  interval  +5 [4.06635850e+07, 4.01978866e+07] consumer 2.78e-06 stored rows 4.26e-10 spline of ln A 2.63e-06 of phi 9.92e-07 reference's own 3.9e-11 started kept False
+  interval  +6 [4.01978866e+07, 3.97375216e+07] consumer 6.37e-07 stored rows 3.63e-10 spline of ln A 7.06e-07 of phi 2.66e-07 reference's own 1.2e-10 started kept True
+  interval  +7 [3.97375216e+07, 3.92824289e+07] consumer 2.61e-08 stored rows 5.49e-11 spline of ln A 1.89e-07 of phi 7.12e-08 reference's own 1.3e-10 started kept True
+  interval  +8 [3.92824289e+07, 3.88325481e+07] consumer 4.28e-08 stored rows 3.37e-10 spline of ln A 5.07e-08 of phi 1.91e-08 reference's own 3.1e-11 started kept True
+  interval  +9 [3.88325481e+07, 3.83878196e+07] consumer 1.22e-08 stored rows 3.71e-10 spline of ln A 1.36e-08 of phi 5.11e-09 reference's own 1.1e-10 started kept True
+  interval +10 [3.83878196e+07, 3.79481843e+07] consumer 1.27e-09 stored rows 1.27e-10 spline of ln A 3.66e-09 of phi 1.38e-09 reference's own 1.0e-10 started kept True
+  interval +11 [3.79481843e+07, 3.75135840e+07] consumer 6.89e-10 stored rows 4.15e-10 spline of ln A 1.06e-09 of phi 4.00e-10 reference's own 8.3e-11 started kept True
+  interval +12 [3.75135840e+07, 3.66592580e+07] consumer 1.10e-09 stored rows 3.98e-10 spline of ln A 6.96e-10 of phi 2.62e-10 reference's own 1.3e-11 started kept True
+k=1.1775e+05 row N=8.00 z=1.8367e+07; the step in interval 1162
+  interval  +0 [4.25809591e+07, 4.22858788e+07] consumer 7.85e-04 stored rows 1.85e-10 spline of ln A 9.77e-04 of phi 7.48e-05 reference's own 5.0e-11 started kept False
+  interval  +1 [4.22858788e+07, 4.20933020e+07] consumer 1.05e-04 stored rows 3.10e-10 spline of ln A 1.21e-04 of phi 6.38e-06 reference's own 6.6e-11 started kept False
+  interval  +2 [4.20933020e+07, 4.16112298e+07] consumer 1.64e-06 stored rows 1.06e-10 spline of ln A 1.05e-04 of phi 5.54e-06 reference's own 1.1e-10 started kept False
+  interval  +3 [4.16112298e+07, 4.11346785e+07] consumer 1.61e-05 stored rows 2.53e-10 spline of ln A 2.81e-05 of phi 1.48e-06 reference's own 9.4e-11 started kept False
+  interval  +4 [4.11346785e+07, 4.06635850e+07] consumer 6.46e-06 stored rows 3.07e-10 spline of ln A 7.54e-06 of phi 3.98e-07 reference's own 6.5e-11 started kept False
+  interval  +5 [4.06635850e+07, 4.01978866e+07] consumer 1.93e-06 stored rows 3.14e-10 spline of ln A 2.02e-06 of phi 1.07e-07 reference's own 4.4e-11 started kept False
+  interval  +6 [4.01978866e+07, 3.97375216e+07] consumer 5.27e-07 stored rows 3.12e-10 spline of ln A 5.41e-07 of phi 2.85e-08 reference's own 3.7e-11 started kept True
+  interval  +7 [3.97375216e+07, 3.92824289e+07] consumer 1.36e-07 stored rows 3.12e-10 spline of ln A 1.45e-07 of phi 7.65e-09 reference's own 4.8e-11 started kept True
+  interval  +8 [3.92824289e+07, 3.88325481e+07] consumer 3.10e-08 stored rows 2.92e-10 spline of ln A 3.89e-08 of phi 2.05e-09 reference's own 7.2e-11 started kept True
+  interval  +9 [3.88325481e+07, 3.83878196e+07] consumer 4.04e-09 stored rows 2.06e-10 spline of ln A 1.04e-08 of phi 5.49e-10 reference's own 9.6e-11 started kept True
+  interval +10 [3.83878196e+07, 3.79481843e+07] consumer 6.99e-10 stored rows 1.47e-11 spline of ln A 2.81e-09 of phi 1.48e-10 reference's own 9.1e-11 started kept True
+  interval +11 [3.79481843e+07, 3.75135840e+07] consumer 5.09e-10 stored rows 2.26e-10 spline of ln A 8.15e-10 of phi 4.30e-11 reference's own 3.1e-11 started kept True
+  interval +12 [3.75135840e+07, 3.66592580e+07] consumer 7.39e-10 stored rows 2.38e-10 spline of ln A 5.34e-10 of phi 2.82e-11 reference's own 2.2e-11 started kept True
+joined(-1)/N cut  5: largest 6.37e-07 at k=1.0000e+05 z_s=3.9967e+07 N_r=8.11, +6 intervals from the step; median 3.77e-08
+joined(-1)/N cut  8: largest 8.12e-08 at k=8.3657e+05 z_s=1.0528e+14 N_r=8.04, -882 intervals from the step; median 3.59e-08
+joined(-1)/N cut 12: largest 8.12e-08 at k=8.3657e+05 z_s=1.0528e+14 N_r=8.04, -882 intervals from the step; median 3.59e-08
+joined(0)/N cut  5: largest 6.37e-07 at k=1.0000e+05 z_s=3.9967e+07 N_r=8.11, +6 intervals from the step; median 1.73e-08
+joined(0)/N cut  8: largest 4.70e-08 at k=1.6082e+06 z_s=2.4634e+12 N_r=4.31, -674 intervals from the step; median 1.66e-08
+joined(0)/N cut 12: largest 4.70e-08 at k=1.6082e+06 z_s=2.4634e+12 N_r=4.31, -674 intervals from the step; median 1.66e-08
+joined(1)/N cut  5: largest 6.37e-07 at k=1.0000e+05 z_s=3.9967e+07 N_r=8.11, +6 intervals from the step; median 4.15e-08
+joined(1)/N cut  8: largest 8.13e-08 at k=5.0475e+06 z_s=1.5902e+12 N_r=7.95, -649 intervals from the step; median 4.08e-08
+joined(1)/N cut 12: largest 8.13e-08 at k=5.0475e+06 z_s=1.5902e+12 N_r=7.95, -649 intervals from the step; median 4.08e-08
+joined(1.5)/N cut  5: largest 6.37e-07 at k=1.0000e+05 z_s=3.9967e+07 N_r=8.11, +6 intervals from the step; median 4.90e-08
+joined(1.5)/N cut  8: largest 8.74e-08 at k=1.5842e+07 z_s=6.3349e+12 N_r=6.00, -723 intervals from the step; median 4.66e-08
+joined(1.5)/N cut 12: largest 8.74e-08 at k=1.5842e+07 z_s=6.3349e+12 N_r=6.00, -723 intervals from the step; median 4.66e-08

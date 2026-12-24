@@ -1,0 +1,127 @@
+LambdaCDM/joined/N, away from declared points (the pick); of 50 k; today/6 50 / 50 / 50; picks {'5x': 'joined(-1)/N', '10x': 'joined(-1)/N', '20x': 'joined(-1)/N'}
+  joined(-1)/N       50 / 50 / 50
+  joined(-0.5)/N     22 / 48 / 50
+  joined(0)/N        50 / 50 / 50
+  joined(0.25)/N     50 / 50 / 50
+  joined(0.5)/N      50 / 50 / 50
+  joined(0.75)/N     49 / 50 / 50
+  joined(1)/N        48 / 50 / 50
+  joined(1.25)/N     18 / 50 / 50
+  joined(1.5)/N      42 / 49 / 50
+  joined(1.75)/N     31 / 50 / 50
+  joined(2)/N        50 / 50 / 50
+  joined(2.25)/N     50 / 50 / 50
+  joined(2.5)/N      50 / 50 / 50
+  joined(2.75)/N     50 / 50 / 50
+  joined(3)/N        50 / 50 / 50
+  joined(3.25)/N     50 / 50 / 50
+  joined(3.5)/N      50 / 50 / 50
+  at 5x: deeper than the pick and short of today's count at 6 depths: joined(-0.5)/N, joined(0.75)/N, joined(1)/N, joined(1.25)/N, joined(1.5)/N, joined(1.75)/N
+  at 10x: deeper than the pick and short of today's count at 2 depths: joined(-0.5)/N, joined(1.5)/N
+  at 20x: deeper than the pick and short of today's count at 0 depths: none
+
+LambdaCDM/joined/6, away from declared points (the pick); of 50 k; today/6 50 / 50 / 50; picks {'5x': 'joined(-1)/6', '10x': 'joined(-1)/6', '20x': 'joined(-1)/6'}
+  joined(-1)/6       50 / 50 / 50
+  joined(-0.5)/6     14 / 44 / 50
+  joined(0)/6        50 / 50 / 50
+  joined(0.25)/6     50 / 50 / 50
+  joined(0.5)/6      50 / 50 / 50
+  joined(0.75)/6     48 / 50 / 50
+  joined(1)/6        46 / 50 / 50
+  joined(1.25)/6     31 / 50 / 50
+  joined(1.5)/6      38 / 49 / 50
+  joined(1.75)/6     21 / 48 / 50
+  joined(2)/6        50 / 50 / 50
+  joined(2.25)/6     50 / 50 / 50
+  joined(2.5)/6      50 / 50 / 50
+  joined(2.75)/6     50 / 50 / 50
+  joined(3)/6        50 / 50 / 50
+  joined(3.25)/6     50 / 50 / 50
+  joined(3.5)/6      50 / 50 / 50
+  at 5x: deeper than the pick and short of today's count at 6 depths: joined(-0.5)/6, joined(0.75)/6, joined(1)/6, joined(1.25)/6, joined(1.5)/6, joined(1.75)/6
+  at 10x: deeper than the pick and short of today's count at 3 depths: joined(-0.5)/6, joined(1.5)/6, joined(1.75)/6
+  at 20x: deeper than the pick and short of today's count at 0 depths: none
+
+LambdaCDM/shifted/N+3, away from declared points (the pick); of 50 k; today/6 50 / 50 / 50; picks {'5x': 'shifted(0.5)/N+3', '10x': 'shifted(0.5)/N+3', '20x': 'shifted(0.5)/N+3'}
+  shifted(0.5)/N+3   50 / 50 / 50
+  shifted(1)/N+3     50 / 50 / 50
+  shifted(1.5)/N+3   50 / 50 / 50
+  shifted(2)/N+3     50 / 50 / 50
+  shifted(2.5)/N+3   50 / 50 / 50
+  at 5x: deeper than the pick and short of today's count at 0 depths: none
+  at 10x: deeper than the pick and short of today's count at 0 depths: none
+  at 20x: deeper than the pick and short of today's count at 0 depths: none
+
+LambdaCDM/shifted/6, away from declared points (the pick); of 50 k; today/6 50 / 50 / 50; picks {'5x': 'shifted(0.5)/6', '10x': 'shifted(0.5)/6', '20x': 'shifted(0.5)/6'}
+  shifted(0.5)/6     50 / 50 / 50
+  shifted(1)/6       50 / 50 / 50
+  shifted(1.5)/6     50 / 50 / 50
+  shifted(2)/6       50 / 50 / 50
+  shifted(2.5)/6     50 / 50 / 50
+  at 5x: deeper than the pick and short of today's count at 0 depths: none
+  at 10x: deeper than the pick and short of today's count at 0 depths: none
+  at 20x: deeper than the pick and short of today's count at 0 depths: none
+
+QCD/joined/N, away from declared points (the pick); of 40 k; today/6 40 / 40 / 40; picks {'5x': 'joined(-1)/N', '10x': 'joined(-1)/N', '20x': 'joined(-1)/N'}
+  joined(-1)/N       40 / 40 / 40
+  joined(-0.5)/N     12 / 37 / 40
+  joined(0)/N        40 / 40 / 40
+  joined(0.25)/N     40 / 40 / 40
+  joined(0.5)/N      40 / 40 / 40
+  joined(0.75)/N     39 / 40 / 40
+  joined(1)/N        33 / 40 / 40
+  joined(1.25)/N     13 / 39 / 40
+  joined(1.5)/N      26 / 38 / 40
+  joined(1.75)/N     32 / 40 / 40
+  joined(2)/N        40 / 40 / 40
+  joined(2.25)/N     40 / 40 / 40
+  joined(2.5)/N      40 / 40 / 40
+  joined(2.75)/N     40 / 40 / 40
+  joined(3)/N        40 / 40 / 40
+  joined(3.25)/N     40 / 40 / 40
+  joined(3.5)/N      40 / 40 / 40
+  at 5x: deeper than the pick and short of today's count at 6 depths: joined(-0.5)/N, joined(0.75)/N, joined(1)/N, joined(1.25)/N, joined(1.5)/N, joined(1.75)/N
+  at 10x: deeper than the pick and short of today's count at 3 depths: joined(-0.5)/N, joined(1.25)/N, joined(1.5)/N
+  at 20x: deeper than the pick and short of today's count at 0 depths: none
+
+QCD/joined/6, away from declared points (the pick); of 40 k; today/6 40 / 40 / 40; picks {'5x': 'joined(0)/6', '10x': 'joined(-1)/6', '20x': 'joined(-1)/6'}
+  joined(-1)/6       39 / 40 / 40
+  joined(-0.5)/6     11 / 37 / 40
+  joined(0)/6        40 / 40 / 40
+  joined(0.25)/6     40 / 40 / 40
+  joined(0.5)/6      40 / 40 / 40
+  joined(0.75)/6     37 / 40 / 40
+  joined(1)/6        32 / 40 / 40
+  joined(1.25)/6     13 / 39 / 40
+  joined(1.5)/6      25 / 37 / 40
+  joined(1.75)/6     30 / 39 / 40
+  joined(2)/6        40 / 40 / 40
+  joined(2.25)/6     40 / 40 / 40
+  joined(2.5)/6      40 / 40 / 40
+  joined(2.75)/6     40 / 40 / 40
+  joined(3)/6        40 / 40 / 40
+  joined(3.25)/6     40 / 40 / 40
+  joined(3.5)/6      40 / 40 / 40
+  at 5x: deeper than the pick and short of today's count at 5 depths: joined(0.75)/6, joined(1)/6, joined(1.25)/6, joined(1.5)/6, joined(1.75)/6
+  at 10x: deeper than the pick and short of today's count at 4 depths: joined(-0.5)/6, joined(1.25)/6, joined(1.5)/6, joined(1.75)/6
+  at 20x: deeper than the pick and short of today's count at 0 depths: none
+
+QCD/shifted/N+3, away from declared points (the pick); of 40 k; today/6 40 / 40 / 40; picks {'5x': None, '10x': None, '20x': 'shifted(2.5)/N+3'}
+  shifted(0.5)/N+3   38 / 38 / 39
+  shifted(1)/N+3     29 / 33 / 37
+  shifted(1.5)/N+3   36 / 36 / 36
+  shifted(2)/N+3     38 / 38 / 39
+  shifted(2.5)/N+3   39 / 39 / 40
+  at 5x: deeper than the pick and short of today's count at 0 depths: none
+  at 10x: deeper than the pick and short of today's count at 0 depths: none
+  at 20x: deeper than the pick and short of today's count at 0 depths: none
+
+QCD/shifted/6, away from declared points (the pick); of 40 k; today/6 40 / 40 / 40; picks {'5x': None, '10x': None, '20x': 'shifted(2.5)/6'}
+  shifted(0.5)/6     38 / 38 / 39
+  shifted(1)/6       29 / 33 / 37
+  shifted(1.5)/6     36 / 36 / 36
+  shifted(2)/6       38 / 38 / 39
+  shifted(2.5)/6     39 / 39 / 40
+  at 5x: deeper than the pick and short of today's count at 0 depths: none
+  at 10x: deeper than the pick and short of today's count at 0 depths: none
+  at 20x: deeper than the pick and short of today's count at 0 depths: none

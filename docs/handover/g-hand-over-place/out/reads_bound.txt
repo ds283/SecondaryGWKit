@@ -1,0 +1,79 @@
+1564 cells, 64 geometries
+0.0 1.0 T-first 980.0 mixed 21 {'G': 4.0, 'Tq': 1.606, 'Tr': 1.606, 'G at z_resp': 141.5}
+0.0 1.0 q-smooth 980.0 mixed 21 {'G': 4.0, 'Tq': 1.606, 'Tr': 1.606, 'G at z_resp': 1543.0}
+0.0 1.0 together 980.0 mixed 21 {'G': 33.0, 'Tq': 1.606, 'Tr': 1.606, 'G at z_resp': 1556.0}
+0.0 1.0 together 100000000.0 mixed 21 {'G': 33.0, 'Tq': 1.606, 'Tr': 1.606, 'G at z_resp': 158800000.0}
+0.0 1.5 T-first 3.0 numeric 2 {'G': None, 'Tq': None, 'Tr': 2.648, 'G at z_resp': 0.433}
+0.0 1.5 T-first 10.0 numeric 2 {'G': None, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 1.443}
+0.0 1.5 T-first 30.0 numeric 2 {'G': None, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 4.33}
+0.0 1.5 T-first 100.0 numeric 2 {'G': None, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 14.43}
+0.0 1.5 T-first 980.0 mixed 46 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 141.5}
+0.0 1.5 T-first 10000.0 mixed 34 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 1443.0}
+0.0 1.5 T-first 100000.0 mixed 34 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 14430.0}
+0.0 1.5 T-first 1000000.0 mixed 34 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 144300.0}
+0.0 1.5 T-first 10000000.0 mixed 33 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 1443000.0}
+0.0 1.5 q-smooth 980.0 mixed 46 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 1543.0}
+0.0 1.5 q-smooth 10000.0 mixed 34 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 15750.0}
+0.0 1.5 q-smooth 100000.0 mixed 34 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 157500.0}
+0.0 1.5 q-smooth 1000000.0 mixed 34 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 1575000.0}
+0.0 1.5 q-smooth 10000000.0 mixed 33 {'G': 4.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 15750000.0}
+0.0 1.5 together 3.0 numeric 2 {'G': None, 'Tq': None, 'Tr': 2.648, 'G at z_resp': 4.763}
+0.0 1.5 together 10.0 numeric 2 {'G': None, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 15.88}
+0.0 1.5 together 30.0 numeric 2 {'G': None, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 47.63}
+0.0 1.5 together 100.0 numeric 2 {'G': None, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 158.8}
+0.0 1.5 together 980.0 mixed 55 {'G': 33.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 1556.0}
+0.0 1.5 together 10000.0 mixed 34 {'G': 33.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 15880.0}
+0.0 1.5 together 100000.0 mixed 34 {'G': 33.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 158800.0}
+0.0 1.5 together 1000000.0 mixed 34 {'G': 33.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 1588000.0}
+0.0 1.5 together 10000000.0 mixed 34 {'G': 33.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 15880000.0}
+0.0 1.5 together 100000000.0 mixed 45 {'G': 33.0, 'Tq': 2.648, 'Tr': 2.648, 'G at z_resp': 158800000.0}
+0.0 2.25 T-first 980.0 mixed 21 {'G': 4.0, 'Tq': 5.605, 'Tr': 5.606, 'G at z_resp': 141.5}
+0.0 2.25 q-smooth 980.0 mixed 21 {'G': 4.0, 'Tq': 5.605, 'Tr': 5.606, 'G at z_resp': 1543.0}
+0.0 2.25 together 980.0 mixed 21 {'G': 33.0, 'Tq': 5.605, 'Tr': 5.606, 'G at z_resp': 1556.0}
+0.0 2.25 together 100000000.0 mixed 21 {'G': 33.0, 'Tq': 5.605, 'Tr': 5.605, 'G at z_resp': 158800000.0}
+0.2 1.0 T-first 980.0 mixed 21 {'G': 4.0, 'Tq': 1.567, 'Tr': 1.567, 'G at z_resp': 173.2}
+0.2 1.0 q-smooth 980.0 mixed 21 {'G': 4.0, 'Tq': 1.567, 'Tr': 1.567, 'G at z_resp': 1890.0}
+0.2 1.0 together 980.0 mixed 21 {'G': 33.0, 'Tq': 1.567, 'Tr': 1.567, 'G at z_resp': 1906.0}
+0.2 1.0 together 100000000.0 mixed 21 {'G': 33.0, 'Tq': 1.567, 'Tr': 1.567, 'G at z_resp': 194500000.0}
+0.2 1.5 T-first 3.0 numeric 2 {'G': None, 'Tq': None, 'Tr': 2.584, 'G at z_resp': 0.5303}
+0.2 1.5 T-first 10.0 numeric 2 {'G': None, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 1.768}
+0.2 1.5 T-first 30.0 numeric 2 {'G': None, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 5.303}
+0.2 1.5 T-first 100.0 numeric 2 {'G': None, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 17.68}
+0.2 1.5 T-first 980.0 mixed 46 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 173.2}
+0.2 1.5 T-first 10000.0 mixed 34 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 1768.0}
+0.2 1.5 T-first 100000.0 mixed 34 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 17680.0}
+0.2 1.5 T-first 1000000.0 mixed 34 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 176800.0}
+0.2 1.5 T-first 10000000.0 mixed 33 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 1768000.0}
+0.2 1.5 q-smooth 980.0 mixed 46 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 1890.0}
+0.2 1.5 q-smooth 10000.0 mixed 34 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 19280.0}
+0.2 1.5 q-smooth 100000.0 mixed 34 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 192800.0}
+0.2 1.5 q-smooth 1000000.0 mixed 34 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 1928000.0}
+0.2 1.5 q-smooth 10000000.0 mixed 33 {'G': 4.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 19280000.0}
+0.2 1.5 together 3.0 numeric 2 {'G': None, 'Tq': None, 'Tr': 2.584, 'G at z_resp': 5.834}
+0.2 1.5 together 10.0 numeric 2 {'G': None, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 19.45}
+0.2 1.5 together 30.0 numeric 2 {'G': None, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 58.34}
+0.2 1.5 together 100.0 numeric 2 {'G': None, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 194.5}
+0.2 1.5 together 980.0 mixed 55 {'G': 33.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 1906.0}
+0.2 1.5 together 10000.0 mixed 34 {'G': 33.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 19450.0}
+0.2 1.5 together 100000.0 mixed 34 {'G': 33.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 194500.0}
+0.2 1.5 together 1000000.0 mixed 34 {'G': 33.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 1945000.0}
+0.2 1.5 together 10000000.0 mixed 34 {'G': 33.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 19450000.0}
+0.2 1.5 together 100000000.0 mixed 45 {'G': 33.0, 'Tq': 2.584, 'Tr': 2.584, 'G at z_resp': 194500000.0}
+0.2 2.25 T-first 980.0 mixed 21 {'G': 4.0, 'Tq': 5.471, 'Tr': 5.471, 'G at z_resp': 173.2}
+0.2 2.25 q-smooth 980.0 mixed 21 {'G': 4.0, 'Tq': 5.471, 'Tr': 5.471, 'G at z_resp': 1890.0}
+0.2 2.25 together 980.0 mixed 21 {'G': 33.0, 'Tq': 5.471, 'Tr': 5.471, 'G at z_resp': 1906.0}
+0.2 2.25 together 100000000.0 mixed 21 {'G': 33.0, 'Tq': 5.471, 'Tr': 5.471, 'G at z_resp': 194500000.0}
+LEAST (0.0, 'mixed', 'G') 4 N_T=1.5 q-smooth 1e+07 Ep
+LEAST (0.0, 'mixed', 'G at z_resp') 141.45 N_T=1 T-first 980 Ep
+LEAST (0.0, 'mixed', 'Tq') 1.6059 N_T=1 together 1e+08 Ep
+LEAST (0.0, 'mixed', 'Tr') 1.6059 N_T=1 q-smooth 980 Ep
+LEAST (0.0, 'numeric', 'G at z_resp') 0.43301 N_T=1.5 T-first 3 Ep
+LEAST (0.0, 'numeric', 'Tq') 2.6477 N_T=1.5 T-first 10 Ep
+LEAST (0.0, 'numeric', 'Tr') 2.6477 N_T=1.5 T-first 30 Ep
+LEAST (0.2, 'mixed', 'G') 4 N_T=1 T-first 980 Ep
+LEAST (0.2, 'mixed', 'G at z_resp') 173.24 N_T=1 T-first 980 Ep
+LEAST (0.2, 'mixed', 'Tq') 1.5674 N_T=1 q-smooth 980 Ep
+LEAST (0.2, 'mixed', 'Tr') 1.5675 N_T=1 together 1e+08 Ep
+LEAST (0.2, 'numeric', 'G at z_resp') 0.53033 N_T=1.5 T-first 3 Ep
+LEAST (0.2, 'numeric', 'Tq') 2.5843 N_T=1.5 T-first 10 Ep
+LEAST (0.2, 'numeric', 'Tr') 2.5843 N_T=1.5 T-first 3 Ep

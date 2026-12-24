@@ -1,0 +1,4 @@
+run id  handover-29-g-prod-20261222T155430
+run dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29-g-prod-20261222T155430
+sh pid  71464
+command /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python -B /Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29/scripts/g29_driver.py --run-dir /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29-g-prod-20261222T155430 --script g29_prod.py --stamp g29_prod.py,g29_common.py --models LambdaCDM,QCD --workers 5

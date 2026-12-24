@@ -1,0 +1,1668 @@
+{
+ "refs": [
+  {
+   "x": "980",
+   "N_G": "0.5",
+   "same_as": "0.5",
+   "reference": "2.169158721866872452331178e-12",
+   "raw_value": 2.169158721867052e-12,
+   "raw_abserr": 3.2582253136599567e-23,
+   "err": 1.7945231583510057e-25,
+   "e_ref": 7.4728125243644e-28,
+   "scatter": 7.4728125243644e-28,
+   "noise": 6.018452549156881e-29,
+   "halved": 3.738531817223e-31,
+   "direct": 2.3407018269987965e-29,
+   "verdict": "confirmed",
+   "verdict_scatter": "confirmed",
+   "root_z": 2492.1430958905794,
+   "tmap": {
+    "qawo1": {
+     "max_sigma": 1.1208239477591652e-14,
+     "max_branch_margin": 5.918731762183836e-13,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.5817675942950533e-14
+    },
+    "qawo2": {
+     "max_sigma": 1.0834440319878943e-14,
+     "max_branch_margin": 5.927613546380837e-13,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.142218773730141e-14
+    },
+    "fcc1": {
+     "max_sigma": 1.1208239477591652e-14,
+     "max_branch_margin": 5.918731762183836e-13,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.5817675942950533e-14,
+     "max_eps_t": 5.051307494961773e-14,
+     "max_rel_correction": 1.301591820451489e-13,
+     "fit_noise_1sigma": 6.731257122928827e-29
+    },
+    "fcc2": {
+     "max_sigma": 1.0834440319878943e-14,
+     "max_branch_margin": 5.927613546380837e-13,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.142218773730141e-14,
+     "max_eps_t": 5.085101800951416e-14,
+     "max_rel_correction": 1.4211202423064082e-13,
+     "fit_noise_1sigma": 6.018452549156881e-29
+    }
+   },
+   "guard": {
+    "label": "G+q+r",
+    "x_span": [
+     "0x1.f4af84f443e24p+0",
+     "0x1.05fe3172d9ba8p+3"
+    ],
+    "value": "0x1.31482de615ac7p-39",
+    "abserr": "0x1.3b1dc05f69384p-75",
+    "converged": false,
+    "phase_limited": true,
+    "regions": 123,
+    "stationary_points": [
+     "{'x': 7.821299480949932, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.969815764408, 'theta_deriv': -1.1102230246251565e-15, 'own_window': [5.404918666342056, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666342056, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.5776186178198515, 'theta_second_deriv': -7.718563830041104, 'theta_deriv_sq_over_second': 7.439247142537947}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928950684916, 'theta_deriv': -0.3841504903802564, 'theta_second_deriv': -0.9076803725075453, 'theta_deriv_sq_over_second': 0.16258101830682115}], 'window_index': 0, 'window': [5.404918666342056, 8.187279438321482], 'window_pieces': 2}"
+    ],
+    "window_pieces": 70,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0,
+    "windows": "[{'lo': 5.404918666342056, 'hi': 8.187279438321482, 'cuts': [5.404918666342056, 7.821299480949932, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 84, 'leaves_at_stop': 70, 'leaves_falling_at_stop': 63, 'max_depth_at_stop': 7}]"
+   },
+   "max_depth": 11,
+   "num_regions": 123
+  },
+  {
+   "x": "980",
+   "N_G": "1.5",
+   "same_as": "1.5",
+   "reference": "2.169158721866870282755296e-12",
+   "raw_value": 2.1691587218670503e-12,
+   "raw_abserr": 3.258541709121705e-23,
+   "err": 1.8000630458351992e-25,
+   "e_ref": 5.17258530562348e-27,
+   "scatter": 5.17258530562348e-27,
+   "noise": 6.01731868704341e-29,
+   "halved": 6.435559285796e-31,
+   "direct": 8.105481855602609e-30,
+   "verdict": "confirmed",
+   "verdict_scatter": "confirmed",
+   "root_z": 2492.143095890881,
+   "tmap": {
+    "qawo1": {
+     "max_sigma": 1.1208239477591652e-14,
+     "max_branch_margin": 5.918731762183836e-13,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.5817675942950533e-14
+    },
+    "qawo2": {
+     "max_sigma": 1.0834440319878943e-14,
+     "max_branch_margin": 5.927613546380837e-13,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.142218773730141e-14
+    },
+    "fcc1": {
+     "max_sigma": 1.1208239477591652e-14,
+     "max_branch_margin": 5.918731762183836e-13,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.5817675942950533e-14,
+     "max_eps_t": 5.051307494961773e-14,
+     "max_rel_correction": 1.340606304482786e-13,
+     "fit_noise_1sigma": 6.730662797755986e-29
+    },
+    "fcc2": {
+     "max_sigma": 1.0834440319878943e-14,
+     "max_branch_margin": 5.927613546380837e-13,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.142218773730141e-14,
+     "max_eps_t": 5.085101800951416e-14,
+     "max_rel_correction": 1.4354314612207888e-13,
+     "fit_noise_1sigma": 6.01731868704341e-29
+    }
+   },
+   "guard": {
+    "label": "G+q+r",
+    "x_span": [
+     "0x1.f4af84f443e24p+0",
+     "0x1.05fe3172d9ba8p+3"
+    ],
+    "value": "0x1.31482de615ac3p-39",
+    "abserr": "0x1.3b2595c4662fep-75",
+    "converged": false,
+    "phase_limited": true,
+    "regions": 122,
+    "stationary_points": [
+     "{'x': 7.821299480950053, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157644077, 'theta_deriv': -1.3322676295501878e-15, 'own_window': [5.4049186663420965, 8.187279438321482], 'own_window_edges': [{'x': 5.4049186663420965, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618617819535, 'theta_second_deriv': -7.718563830041104, 'theta_deriv_sq_over_second': 7.439247142537327}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928950707654, 'theta_deriv': -0.38415049038027904, 'theta_second_deriv': -0.9076803725095887, 'theta_deriv_sq_over_second': 0.1625810183064743}], 'window_index': 0, 'window': [5.4049186663420965, 8.187279438321482], 'window_pieces': 2}"
+    ],
+    "window_pieces": 70,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0,
+    "windows": "[{'lo': 5.4049186663420965, 'hi': 8.187279438321482, 'cuts': [5.4049186663420965, 7.821299480950053, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 84, 'leaves_at_stop': 70, 'leaves_falling_at_stop': 63, 'max_depth_at_stop': 7}]"
+   },
+   "max_depth": 11,
+   "num_regions": 122
+  },
+  {
+   "x": "980",
+   "N_G": "2.5",
+   "same_as": "2.5",
+   "reference": "2.169158721866878488357877e-12",
+   "raw_value": 2.1691587218670584e-12,
+   "raw_abserr": 3.271035814865725e-23,
+   "err": 1.7987863767191982e-25,
+   "e_ref": 3.10910298539987e-27,
+   "scatter": 3.10910298539987e-27,
+   "noise": 6.016168930249944e-29,
+   "halved": 3.4373748922846e-30,
+   "direct": 4.481816547623509e-30,
+   "verdict": "confirmed",
+   "verdict_scatter": "confirmed",
+   "root_z": 2492.1430958906126,
+   "tmap": {
+    "qawo1": {
+     "max_sigma": 1.1208239477591652e-14,
+     "max_branch_margin": 5.918731762183836e-13,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.5817675942950533e-14
+    },
+    "qawo2": {
+     "max_sigma": 1.0834440319878943e-14,
+     "max_branch_margin": 5.927613546380837e-13,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.142218773730141e-14
+    },
+    "fcc1": {
+     "max_sigma": 1.1208239477591652e-14,
+     "max_branch_margin": 5.918731762183836e-13,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.5817675942950533e-14,
+     "max_eps_t": 5.051307494961773e-14,
+     "max_rel_correction": 1.3902363281832396e-13,
+     "fit_noise_1sigma": 6.726680404229526e-29
+    },
+    "fcc2": {
+     "max_sigma": 1.0834440319878943e-14,
+     "max_branch_margin": 5.927613546380837e-13,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.142218773730141e-14,
+     "max_eps_t": 5.085101800951416e-14,
+     "max_rel_correction": 1.475054933950233e-13,
+     "fit_noise_1sigma": 6.016168930249944e-29
+    }
+   },
+   "guard": {
+    "label": "G+q+r",
+    "x_span": [
+     "0x1.f4af84f443e24p+0",
+     "0x1.05fe3172d9ba8p+3"
+    ],
+    "value": "0x1.31482de615ad7p-39",
+    "abserr": "0x1.3c5aec920693cp-75",
+    "converged": false,
+    "phase_limited": true,
+    "regions": 123,
+    "stationary_points": [
+     "{'x': 7.821299480949945, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.969815764408, 'theta_deriv': -2.220446049250313e-16, 'own_window': [5.404918666342056, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666342056, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.5776186178198515, 'theta_second_deriv': -7.718563830041104, 'theta_deriv_sq_over_second': 7.439247142537947}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928950684916, 'theta_deriv': -0.38415049038027993, 'theta_second_deriv': -0.9076803725101724, 'theta_deriv_sq_over_second': 0.1625810183063705}], 'window_index': 0, 'window': [5.404918666342056, 8.187279438321482], 'window_pieces': 2}"
+    ],
+    "window_pieces": 70,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0,
+    "windows": "[{'lo': 5.404918666342056, 'hi': 8.187279438321482, 'cuts': [5.404918666342056, 7.821299480949945, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 84, 'leaves_at_stop': 70, 'leaves_falling_at_stop': 63, 'max_depth_at_stop': 7}]"
+   },
+   "max_depth": 11,
+   "num_regions": 123
+  },
+  {
+   "x": "1e8",
+   "N_G": "0.5",
+   "same_as": "0.5",
+   "reference": "1.72170064328304986901788e-28",
+   "raw_value": 1.7217006432836337e-28,
+   "raw_abserr": 2.434596085540583e-38,
+   "err": 5.838582731725433e-41,
+   "e_ref": 5.354902536680314e-42,
+   "scatter": 5.354902536680314e-42,
+   "noise": 4.4268758203976594e-42,
+   "halved": 2.6260748293818e-45,
+   "direct": 9.719824509077643e-45,
+   "verdict": "confirmed",
+   "verdict_scatter": "confirmed",
+   "root_z": 254402357.16246542,
+   "tmap": {
+    "qawo1": {
+     "max_sigma": 1.0872420513520775e-09,
+     "max_branch_margin": 6.287236695440084e-08,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.0696433761844948e-09
+    },
+    "qawo2": {
+     "max_sigma": 1.119709698030941e-09,
+     "max_branch_margin": 6.28173815696637e-08,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.1470012821704963e-09
+    },
+    "fcc1": {
+     "max_sigma": 1.0872420513520775e-09,
+     "max_branch_margin": 6.287236695440084e-08,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.0696433761844948e-09,
+     "max_eps_t": 5.1612482744757205e-09,
+     "max_rel_correction": 6.970094883110681e-13,
+     "fit_noise_1sigma": 4.204325859787875e-42
+    },
+    "fcc2": {
+     "max_sigma": 1.119709698030941e-09,
+     "max_branch_margin": 6.28173815696637e-08,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.1470012821704963e-09,
+     "max_eps_t": 5.167251176121532e-09,
+     "max_rel_correction": 7.856615278442405e-13,
+     "fit_noise_1sigma": 4.4268758203976594e-42
+    }
+   },
+   "guard": {
+    "label": "G+q+r",
+    "x_span": [
+     "0x1.f4af84f443e24p+0",
+     "0x1.3b86fa866469cp+4"
+    ],
+    "value": "0x1.b480c2b152be4p-93",
+    "abserr": "0x1.091aa23a923aep-125",
+    "converged": false,
+    "phase_limited": true,
+    "regions": 168,
+    "stationary_points": [
+     "{'x': 19.354427658893826, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.03798744, 'theta_deriv': -1.1102230246251565e-15, 'own_window': [16.938046839814323, 19.720453762979204], 'own_window_edges': [{'x': 16.938046839814323, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618609668146, 'theta_second_deriv': -7.718568238204672, 'theta_deriv_sq_over_second': 7.439242877892195}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.07331699132919312, 'theta_deriv': -0.3841923295595888, 'theta_second_deriv': -0.9088503668476098, 'theta_deriv_sq_over_second': 0.16240709304480366}], 'window_index': 0, 'window': [16.938046839814323, 19.720453762979204], 'window_pieces': 2}"
+    ],
+    "window_pieces": 79,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0,
+    "windows": "[{'lo': 16.938046839814323, 'hi': 19.720453762979204, 'cuts': [16.938046839814323, 19.354427658893826, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 102, 'leaves_at_stop': 79, 'leaves_falling_at_stop': 73, 'max_depth_at_stop': 8}]"
+   },
+   "max_depth": 13,
+   "num_regions": 168
+  },
+  {
+   "x": "1e8",
+   "N_G": "1.5",
+   "same_as": "1.5",
+   "reference": "1.721700643283065339626132e-28",
+   "raw_value": 1.7217006432836288e-28,
+   "raw_abserr": 2.4341347179854753e-38,
+   "err": 5.63455094325497e-41,
+   "e_ref": 5.314172153331396e-42,
+   "scatter": 5.314172153331396e-42,
+   "noise": 4.4268756318384667e-42,
+   "halved": 2.2221489738926e-45,
+   "direct": 3.7389129036939236e-45,
+   "verdict": "confirmed",
+   "verdict_scatter": "confirmed",
+   "root_z": 254402357.1625079,
+   "tmap": {
+    "qawo1": {
+     "max_sigma": 1.0872420513520775e-09,
+     "max_branch_margin": 6.287236695440084e-08,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.0696433761844948e-09
+    },
+    "qawo2": {
+     "max_sigma": 1.119709698030941e-09,
+     "max_branch_margin": 6.28173815696637e-08,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.1470012821704963e-09
+    },
+    "fcc1": {
+     "max_sigma": 1.0872420513520775e-09,
+     "max_branch_margin": 6.287236695440084e-08,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.0696433761844948e-09,
+     "max_eps_t": 5.1612482744757205e-09,
+     "max_rel_correction": 7.081422868428587e-13,
+     "fit_noise_1sigma": 4.20432622548868e-42
+    },
+    "fcc2": {
+     "max_sigma": 1.119709698030941e-09,
+     "max_branch_margin": 6.28173815696637e-08,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.1470012821704963e-09,
+     "max_eps_t": 5.167251176121532e-09,
+     "max_rel_correction": 7.690832645842823e-13,
+     "fit_noise_1sigma": 4.4268756318384667e-42
+    }
+   },
+   "guard": {
+    "label": "G+q+r",
+    "x_span": [
+     "0x1.f4af84f443e24p+0",
+     "0x1.3b86fa866469cp+4"
+    ],
+    "value": "0x1.b480c2b152bcep-93",
+    "abserr": "0x1.090dc5ccc6536p-125",
+    "converged": false,
+    "phase_limited": true,
+    "regions": 168,
+    "stationary_points": [
+     "{'x': 19.354427658893993, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.03798744, 'theta_deriv': 1.3322676295501878e-15, 'own_window': [16.938046839814323, 19.720453762979204], 'own_window_edges': [{'x': 16.938046839814323, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618609668146, 'theta_second_deriv': -7.718568238204672, 'theta_deriv_sq_over_second': 7.439242877892195}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.07331699132919312, 'theta_deriv': -0.3841923295595884, 'theta_second_deriv': -0.9088503668478145, 'theta_deriv_sq_over_second': 0.1624070930447667}], 'window_index': 0, 'window': [16.938046839814323, 19.720453762979204], 'window_pieces': 2}"
+    ],
+    "window_pieces": 79,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0,
+    "windows": "[{'lo': 16.938046839814323, 'hi': 19.720453762979204, 'cuts': [16.938046839814323, 19.354427658893993, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 102, 'leaves_at_stop': 79, 'leaves_falling_at_stop': 73, 'max_depth_at_stop': 8}]"
+   },
+   "max_depth": 13,
+   "num_regions": 168
+  },
+  {
+   "x": "1e8",
+   "N_G": "2.5",
+   "same_as": "2.5",
+   "reference": "1.721700643283161956176265e-28",
+   "raw_value": 1.7217006432837288e-28,
+   "raw_abserr": 2.434234038522422e-38,
+   "err": 5.668352026064298e-41,
+   "e_ref": 5.971769132014477e-42,
+   "scatter": 5.971769132014477e-42,
+   "noise": 4.426875530655897e-42,
+   "halved": 4.3206495940298e-45,
+   "direct": 1.0929729820722293e-44,
+   "verdict": "confirmed",
+   "verdict_scatter": "confirmed",
+   "root_z": 254402357.16249794,
+   "tmap": {
+    "qawo1": {
+     "max_sigma": 1.0872420513520775e-09,
+     "max_branch_margin": 6.287236695440084e-08,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.0696433761844948e-09
+    },
+    "qawo2": {
+     "max_sigma": 1.119709698030941e-09,
+     "max_branch_margin": 6.28173815696637e-08,
+     "all_monotone": false,
+     "direct_segments": 1,
+     "max_edge_jump_unconstrained": 1.1470012821704963e-09
+    },
+    "fcc1": {
+     "max_sigma": 1.0872420513520775e-09,
+     "max_branch_margin": 6.287236695440084e-08,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.0696433761844948e-09,
+     "max_eps_t": 5.1612482744757205e-09,
+     "max_rel_correction": 7.708083214860974e-13,
+     "fit_noise_1sigma": 4.2043259761141615e-42
+    },
+    "fcc2": {
+     "max_sigma": 1.119709698030941e-09,
+     "max_branch_margin": 6.28173815696637e-08,
+     "all_monotone": false,
+     "direct_segments": 3,
+     "max_edge_jump_unconstrained": 1.1470012821704963e-09,
+     "max_eps_t": 5.167251176121532e-09,
+     "max_rel_correction": 7.894660699798927e-13,
+     "fit_noise_1sigma": 4.426875530655897e-42
+    }
+   },
+   "guard": {
+    "label": "G+q+r",
+    "x_span": [
+     "0x1.f4af84f443e24p+0",
+     "0x1.3b86fa866469cp+4"
+    ],
+    "value": "0x1.b480c2b152d8cp-93",
+    "abserr": "0x1.09108a932f156p-125",
+    "converged": false,
+    "phase_limited": true,
+    "regions": 168,
+    "stationary_points": [
+     "{'x': 19.354427658893954, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.03798744, 'theta_deriv': 1.3322676295501878e-15, 'own_window': [16.938046839814323, 19.720453762979204], 'own_window_edges': [{'x': 16.938046839814323, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618609668146, 'theta_second_deriv': -7.718568238204672, 'theta_deriv_sq_over_second': 7.439242877892195}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.07331699132919312, 'theta_deriv': -0.3841923295596239, 'theta_second_deriv': -0.9088503668505792, 'theta_deriv_sq_over_second': 0.1624070930443027}], 'window_index': 0, 'window': [16.938046839814323, 19.720453762979204], 'window_pieces': 2}"
+    ],
+    "window_pieces": 79,
+    "guarded_regions": 0,
+    "guard_at_depth_max": 0,
+    "windows": "[{'lo': 16.938046839814323, 'hi': 19.720453762979204, 'cuts': [16.938046839814323, 19.354427658893954, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 102, 'leaves_at_stop': 79, 'leaves_falling_at_stop': 73, 'max_depth_at_stop': 8}]"
+   },
+   "max_depth": 13,
+   "num_regions": 168
+  }
+ ],
+ "guards": [
+  {
+   "x": "980",
+   "N_G": "0.5",
+   "object": "R",
+   "z": [
+    2492.1430958905794
+   ],
+   "others": 0,
+   "depth": 11,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de615ac7p-39",
+   "abserr": "0x1.3b1dc05f69384p-75",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 123,
+   "stationary_points": [
+    "{'x': 7.821299480949932, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.969815764408, 'theta_deriv': -1.1102230246251565e-15, 'own_window': [5.404918666342056, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666342056, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.5776186178198515, 'theta_second_deriv': -7.718563830041104, 'theta_deriv_sq_over_second': 7.439247142537947}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928950684916, 'theta_deriv': -0.3841504903802564, 'theta_second_deriv': -0.9076803725075453, 'theta_deriv_sq_over_second': 0.16258101830682115}], 'window_index': 0, 'window': [5.404918666342056, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 70,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666342056, 'hi': 8.187279438321482, 'cuts': [5.404918666342056, 7.821299480949932, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 84, 'leaves_at_stop': 70, 'leaves_falling_at_stop': 63, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "980",
+   "N_G": "0.5",
+   "object": "Ep",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de586bdap-39",
+   "abserr": "0x1.3888c9ed16b4ap-83",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 12,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 11,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 5, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "0.5",
+   "object": "Ep+f",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de586bdap-39",
+   "abserr": "0x1.3888c9ed16b4ap-83",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 12,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 11,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 5, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "0.5",
+   "object": "Ep+Tnum",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de586bdap-39",
+   "abserr": "0x1.3888c9ed16b4ap-83",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 12,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 11,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 5, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "0.5",
+   "object": "Ep+Tphase",
+   "z": [
+    2492.1430958907126
+   ],
+   "others": 0,
+   "depth": 11,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de66c8b0p-39",
+   "abserr": "0x1.8fc2b5ef3cd1dp-76",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 142,
+   "stationary_points": [
+    "{'x': 7.821299480949985, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157644075, 'theta_deriv': 2.220446049250313e-15, 'own_window': [5.4049186663420725, 8.187279438321482], 'own_window_edges': [{'x': 5.4049186663420725, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618617819706, 'theta_second_deriv': -7.718563830024757, 'theta_deriv_sq_over_second': 7.439247142553417}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928950662179, 'theta_deriv': -0.38415049038025506, 'theta_second_deriv': -0.9076803725078373, 'theta_deriv_sq_over_second': 0.16258101830676772}], 'window_index': 0, 'window': [5.4049186663420725, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 68,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.4049186663420725, 'hi': 8.187279438321482, 'cuts': [5.4049186663420725, 7.821299480949985, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 84, 'leaves_at_stop': 68, 'leaves_falling_at_stop': 63, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "980",
+   "N_G": "0.5",
+   "object": "Ep+Tamp",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 7,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de52f393p-39",
+   "abserr": "0x1.4958d7f19e5dbp-79",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 63,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 60,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 60, 'leaves_at_stop': 60, 'leaves_falling_at_stop': 52, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "980",
+   "N_G": "0.5",
+   "object": "Ep+G",
+   "z": [
+    2492.143267477505
+   ],
+   "others": 0,
+   "depth": 1,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de587601p-39",
+   "abserr": "0x1.b1b8c1ef480f6p-83",
+   "converged": true,
+   "phase_limited": false,
+   "regions": 4,
+   "stationary_points": [
+    "{'x': 7.8212995497734665, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642454, 'theta_deriv': 1.3322676295501878e-15, 'own_window': [5.404918666366835, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366835, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839252, 'theta_second_deriv': -7.71856392932564, 'theta_deriv_sq_over_second': 7.439247037066986}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963281418, 'theta_deriv': -0.3841487719910621, 'theta_second_deriv': -0.9073870473835108, 'theta_deriv_sq_over_second': 0.16263211982997358}], 'window_index': 0, 'window': [5.404918666366835, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 3,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366835, 'hi': 8.187279438321482, 'cuts': [5.404918666366835, 7.8212995497734665, 8.187279438321482], 'points': [0], 'iroff1_count': 0, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "1.5",
+   "object": "R",
+   "z": [
+    2492.143095890881
+   ],
+   "others": 0,
+   "depth": 11,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de615ac3p-39",
+   "abserr": "0x1.3b2595c4662fep-75",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 122,
+   "stationary_points": [
+    "{'x': 7.821299480950053, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157644077, 'theta_deriv': -1.3322676295501878e-15, 'own_window': [5.4049186663420965, 8.187279438321482], 'own_window_edges': [{'x': 5.4049186663420965, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618617819535, 'theta_second_deriv': -7.718563830041104, 'theta_deriv_sq_over_second': 7.439247142537327}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928950707654, 'theta_deriv': -0.38415049038027904, 'theta_second_deriv': -0.9076803725095887, 'theta_deriv_sq_over_second': 0.1625810183064743}], 'window_index': 0, 'window': [5.4049186663420965, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 70,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.4049186663420965, 'hi': 8.187279438321482, 'cuts': [5.4049186663420965, 7.821299480950053, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 84, 'leaves_at_stop': 70, 'leaves_falling_at_stop': 63, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "980",
+   "N_G": "1.5",
+   "object": "Ep",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de586bdap-39",
+   "abserr": "0x1.3888c9ed16b4ap-83",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 12,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 11,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 5, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "1.5",
+   "object": "Ep+f",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de586bdap-39",
+   "abserr": "0x1.3888c9ed16b4ap-83",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 12,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 11,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 5, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "1.5",
+   "object": "Ep+Tnum",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de586bdap-39",
+   "abserr": "0x1.3888c9ed16b4ap-83",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 12,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 11,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 5, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "1.5",
+   "object": "Ep+Tphase",
+   "z": [
+    2492.1430958907126
+   ],
+   "others": 0,
+   "depth": 11,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de66c8b0p-39",
+   "abserr": "0x1.8fc2b5ef3cd1dp-76",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 142,
+   "stationary_points": [
+    "{'x': 7.821299480949985, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157644075, 'theta_deriv': 2.220446049250313e-15, 'own_window': [5.4049186663420725, 8.187279438321482], 'own_window_edges': [{'x': 5.4049186663420725, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618617819706, 'theta_second_deriv': -7.718563830024757, 'theta_deriv_sq_over_second': 7.439247142553417}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928950662179, 'theta_deriv': -0.38415049038025506, 'theta_second_deriv': -0.9076803725078373, 'theta_deriv_sq_over_second': 0.16258101830676772}], 'window_index': 0, 'window': [5.4049186663420725, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 68,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.4049186663420725, 'hi': 8.187279438321482, 'cuts': [5.4049186663420725, 7.821299480949985, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 84, 'leaves_at_stop': 68, 'leaves_falling_at_stop': 63, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "980",
+   "N_G": "1.5",
+   "object": "Ep+Tamp",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 7,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de52f393p-39",
+   "abserr": "0x1.4958d7f19e5dbp-79",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 63,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 60,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 60, 'leaves_at_stop': 60, 'leaves_falling_at_stop': 52, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "980",
+   "N_G": "1.5",
+   "object": "Ep+G",
+   "z": [
+    2492.1432674778084
+   ],
+   "others": 0,
+   "depth": 2,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de5875fep-39",
+   "abserr": "0x1.b0afddf3b2f9bp-83",
+   "converged": true,
+   "phase_limited": false,
+   "regions": 7,
+   "stationary_points": [
+    "{'x': 7.821299549773588, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642454, 'theta_deriv': 2.6645352591003757e-15, 'own_window': [5.404918666366835, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366835, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839252, 'theta_second_deriv': -7.71856392932564, 'theta_deriv_sq_over_second': 7.439247037066986}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963281418, 'theta_deriv': -0.38414877199108477, 'theta_second_deriv': -0.9073870473855542, 'theta_deriv_sq_over_second': 0.16263211982962653}], 'window_index': 0, 'window': [5.404918666366835, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 6,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366835, 'hi': 8.187279438321482, 'cuts': [5.404918666366835, 7.821299549773588, 8.187279438321482], 'points': [0], 'iroff1_count': 2, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "2.5",
+   "object": "R",
+   "z": [
+    2492.1430958906126
+   ],
+   "others": 0,
+   "depth": 11,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de615ad7p-39",
+   "abserr": "0x1.3c5aec920693cp-75",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 123,
+   "stationary_points": [
+    "{'x': 7.821299480949945, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.969815764408, 'theta_deriv': -2.220446049250313e-16, 'own_window': [5.404918666342056, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666342056, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.5776186178198515, 'theta_second_deriv': -7.718563830041104, 'theta_deriv_sq_over_second': 7.439247142537947}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928950684916, 'theta_deriv': -0.38415049038027993, 'theta_second_deriv': -0.9076803725101724, 'theta_deriv_sq_over_second': 0.1625810183063705}], 'window_index': 0, 'window': [5.404918666342056, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 70,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666342056, 'hi': 8.187279438321482, 'cuts': [5.404918666342056, 7.821299480949945, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 84, 'leaves_at_stop': 70, 'leaves_falling_at_stop': 63, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "980",
+   "N_G": "2.5",
+   "object": "Ep",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de586bdap-39",
+   "abserr": "0x1.3888c9ed16b4ap-83",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 12,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 11,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 5, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "2.5",
+   "object": "Ep+f",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de586bdap-39",
+   "abserr": "0x1.3888c9ed16b4ap-83",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 12,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 11,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 5, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "2.5",
+   "object": "Ep+Tnum",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de586bdap-39",
+   "abserr": "0x1.3888c9ed16b4ap-83",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 12,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 11,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 5, 'stopped': False}]"
+  },
+  {
+   "x": "980",
+   "N_G": "2.5",
+   "object": "Ep+Tphase",
+   "z": [
+    2492.1430958907126
+   ],
+   "others": 0,
+   "depth": 11,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de66c8b0p-39",
+   "abserr": "0x1.8fc2b5ef3cd1dp-76",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 142,
+   "stationary_points": [
+    "{'x': 7.821299480949985, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157644075, 'theta_deriv': 2.220446049250313e-15, 'own_window': [5.4049186663420725, 8.187279438321482], 'own_window_edges': [{'x': 5.4049186663420725, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618617819706, 'theta_second_deriv': -7.718563830024757, 'theta_deriv_sq_over_second': 7.439247142553417}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928950662179, 'theta_deriv': -0.38415049038025506, 'theta_second_deriv': -0.9076803725078373, 'theta_deriv_sq_over_second': 0.16258101830676772}], 'window_index': 0, 'window': [5.4049186663420725, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 68,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.4049186663420725, 'hi': 8.187279438321482, 'cuts': [5.4049186663420725, 7.821299480949985, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 84, 'leaves_at_stop': 68, 'leaves_falling_at_stop': 63, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "980",
+   "N_G": "2.5",
+   "object": "Ep+Tamp",
+   "z": [
+    2492.14326747764
+   ],
+   "others": 0,
+   "depth": 7,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de52f393p-39",
+   "abserr": "0x1.4958d7f19e5dbp-79",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 63,
+   "stationary_points": [
+    "{'x': 7.821299549773521, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': 4.440892098500626e-16, 'own_window': [5.404918666366825, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366825, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612839348, 'theta_second_deriv': -7.718563929337316, 'theta_deriv_sq_over_second': 7.43924703705592}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963235943, 'theta_deriv': -0.3841487719910608, 'theta_second_deriv': -0.9073870473838028, 'theta_deriv_sq_over_second': 0.1626321198299201}], 'window_index': 0, 'window': [5.404918666366825, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 60,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366825, 'hi': 8.187279438321482, 'cuts': [5.404918666366825, 7.821299549773521, 8.187279438321482], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 60, 'leaves_at_stop': 60, 'leaves_falling_at_stop': 52, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "980",
+   "N_G": "2.5",
+   "object": "Ep+G",
+   "z": [
+    2492.1432674775497
+   ],
+   "others": 0,
+   "depth": 4,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.05fe3172d9ba8p+3"
+   ],
+   "value": "0x1.31482de587615p-39",
+   "abserr": "0x1.562e0ae3027a2p-83",
+   "converged": true,
+   "phase_limited": false,
+   "regions": 7,
+   "stationary_points": [
+    "{'x': 7.821299549773484, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -1547.9698157642451, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [5.404918666366871, 8.187279438321482], 'own_window_edges': [{'x': 5.404918666366871, 'theta_minus_theta_point': -6.283185307179565, 'theta_deriv': 7.577618612838993, 'theta_second_deriv': -7.718563929309293, 'theta_deriv_sq_over_second': 7.4392470370822315}, {'x': 8.187279438321482, 'theta_minus_theta_point': -0.07329928963304155, 'theta_deriv': -0.38414877199108566, 'theta_second_deriv': -0.907387047386138, 'theta_deriv_sq_over_second': 0.1626321198295226}], 'window_index': 0, 'window': [5.404918666366871, 8.187279438321482], 'window_pieces': 2}"
+   ],
+   "window_pieces": 6,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 5.404918666366871, 'hi': 8.187279438321482, 'cuts': [5.404918666366871, 7.821299549773484, 8.187279438321482], 'points': [0], 'iroff1_count': 1, 'stopped': False}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "0.5",
+   "object": "R",
+   "z": [
+    254402357.16246542
+   ],
+   "others": 0,
+   "depth": 13,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480c2b152be4p-93",
+   "abserr": "0x1.091aa23a923aep-125",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 168,
+   "stationary_points": [
+    "{'x': 19.354427658893826, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.03798744, 'theta_deriv': -1.1102230246251565e-15, 'own_window': [16.938046839814323, 19.720453762979204], 'own_window_edges': [{'x': 16.938046839814323, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618609668146, 'theta_second_deriv': -7.718568238204672, 'theta_deriv_sq_over_second': 7.439242877892195}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.07331699132919312, 'theta_deriv': -0.3841923295595888, 'theta_second_deriv': -0.9088503668476098, 'theta_deriv_sq_over_second': 0.16240709304480366}], 'window_index': 0, 'window': [16.938046839814323, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 79,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046839814323, 'hi': 19.720453762979204, 'cuts': [16.938046839814323, 19.354427658893826, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 102, 'leaves_at_stop': 79, 'leaves_falling_at_stop': 73, 'max_depth_at_stop': 8}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "0.5",
+   "object": "Ep",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cec75dcc4p-93",
+   "abserr": "0x1.dc61d0047a988p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 28,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 15,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 25, 'leaves_at_stop': 15, 'leaves_falling_at_stop': 7, 'max_depth_at_stop': 6}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "0.5",
+   "object": "Ep+f",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cec75dcc4p-93",
+   "abserr": "0x1.dc61d0047a988p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 28,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 15,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 25, 'leaves_at_stop': 15, 'leaves_falling_at_stop': 7, 'max_depth_at_stop': 6}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "0.5",
+   "object": "Ep+Tnum",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cec75dcc4p-93",
+   "abserr": "0x1.dc61d0047a988p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 28,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 15,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 25, 'leaves_at_stop': 15, 'leaves_falling_at_stop': 7, 'max_depth_at_stop': 6}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "0.5",
+   "object": "Ep+Tphase",
+   "z": [
+    254402357.16247895
+   ],
+   "others": 0,
+   "depth": 14,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cebcc5900p-93",
+   "abserr": "0x1.f23f2a1c65085p-126",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 176,
+   "stationary_points": [
+    "{'x': 19.35442765889388, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -4.440892098500626e-16, 'own_window': [16.93804683772353, 19.720453762979204], 'own_window_edges': [{'x': 16.93804683772353, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618625806064, 'theta_second_deriv': -7.7185682540453975, 'theta_deriv_sq_over_second': 7.439242894311168}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841923295595897, 'theta_second_deriv': -0.9088503668480193, 'theta_deriv_sq_over_second': 0.16240709304473122}], 'window_index': 0, 'window': [16.93804683772353, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 79,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.93804683772353, 'hi': 19.720453762979204, 'cuts': [16.93804683772353, 19.35442765889388, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 102, 'leaves_at_stop': 79, 'leaves_falling_at_stop': 73, 'max_depth_at_stop': 8}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "0.5",
+   "object": "Ep+Tamp",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 7,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cebf2de39p-93",
+   "abserr": "0x1.33e2295f0d1dap-128",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 69,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 52,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 55, 'leaves_at_stop': 52, 'leaves_falling_at_stop': 49, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "0.5",
+   "object": "Ep+G",
+   "z": [
+    254402373.23239833
+   ],
+   "others": 0,
+   "depth": 5,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480c2c41b800p-93",
+   "abserr": "0x1.c4d817be2cbe7p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 15,
+   "stationary_points": [
+    "{'x': 19.354427722061214, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.03798744, 'theta_deriv': 1.7763568394002505e-15, 'own_window': [16.938046839814525, 19.720453762979204], 'own_window_edges': [{'x': 16.938046839814525, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618603886162, 'theta_second_deriv': -7.7185692241796025, 'theta_deriv_sq_over_second': 7.439241916245792}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.07331699132919312, 'theta_deriv': -0.38419061805416543, 'theta_second_deriv': -0.9085897123716796, 'theta_deriv_sq_over_second': 0.16245223668178785}], 'window_index': 0, 'window': [16.938046839814525, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 3,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046839814525, 'hi': 19.720453762979204, 'cuts': [16.938046839814525, 19.354427722061214, 19.720453762979204], 'points': [0], 'iroff1_count': 0, 'stopped': False}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "1.5",
+   "object": "R",
+   "z": [
+    254402357.1625079
+   ],
+   "others": 0,
+   "depth": 13,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480c2b152bcep-93",
+   "abserr": "0x1.090dc5ccc6536p-125",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 168,
+   "stationary_points": [
+    "{'x': 19.354427658893993, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.03798744, 'theta_deriv': 1.3322676295501878e-15, 'own_window': [16.938046839814323, 19.720453762979204], 'own_window_edges': [{'x': 16.938046839814323, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618609668146, 'theta_second_deriv': -7.718568238204672, 'theta_deriv_sq_over_second': 7.439242877892195}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.07331699132919312, 'theta_deriv': -0.3841923295595884, 'theta_second_deriv': -0.9088503668478145, 'theta_deriv_sq_over_second': 0.1624070930447667}], 'window_index': 0, 'window': [16.938046839814323, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 79,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046839814323, 'hi': 19.720453762979204, 'cuts': [16.938046839814323, 19.354427658893993, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 102, 'leaves_at_stop': 79, 'leaves_falling_at_stop': 73, 'max_depth_at_stop': 8}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "1.5",
+   "object": "Ep",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cec75dcc4p-93",
+   "abserr": "0x1.dc61d0047a988p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 28,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 15,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 25, 'leaves_at_stop': 15, 'leaves_falling_at_stop': 7, 'max_depth_at_stop': 6}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "1.5",
+   "object": "Ep+f",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cec75dcc4p-93",
+   "abserr": "0x1.dc61d0047a988p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 28,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 15,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 25, 'leaves_at_stop': 15, 'leaves_falling_at_stop': 7, 'max_depth_at_stop': 6}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "1.5",
+   "object": "Ep+Tnum",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cec75dcc4p-93",
+   "abserr": "0x1.dc61d0047a988p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 28,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 15,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 25, 'leaves_at_stop': 15, 'leaves_falling_at_stop': 7, 'max_depth_at_stop': 6}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "1.5",
+   "object": "Ep+Tphase",
+   "z": [
+    254402357.16247895
+   ],
+   "others": 0,
+   "depth": 14,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cebcc5900p-93",
+   "abserr": "0x1.f23f2a1c65085p-126",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 176,
+   "stationary_points": [
+    "{'x': 19.35442765889388, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -4.440892098500626e-16, 'own_window': [16.93804683772353, 19.720453762979204], 'own_window_edges': [{'x': 16.93804683772353, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618625806064, 'theta_second_deriv': -7.7185682540453975, 'theta_deriv_sq_over_second': 7.439242894311168}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841923295595897, 'theta_second_deriv': -0.9088503668480193, 'theta_deriv_sq_over_second': 0.16240709304473122}], 'window_index': 0, 'window': [16.93804683772353, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 79,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.93804683772353, 'hi': 19.720453762979204, 'cuts': [16.93804683772353, 19.35442765889388, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 102, 'leaves_at_stop': 79, 'leaves_falling_at_stop': 73, 'max_depth_at_stop': 8}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "1.5",
+   "object": "Ep+Tamp",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 7,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cebf2de39p-93",
+   "abserr": "0x1.33e2295f0d1dap-128",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 69,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 52,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 55, 'leaves_at_stop': 52, 'leaves_falling_at_stop': 49, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "1.5",
+   "object": "Ep+G",
+   "z": [
+    254402373.23244262
+   ],
+   "others": 0,
+   "depth": 5,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480c2c41ba00p-93",
+   "abserr": "0x1.beee60c877ebap-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 22,
+   "stationary_points": [
+    "{'x': 19.354427722061388, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.03798744, 'theta_deriv': -3.552713678800501e-15, 'own_window': [16.938046839814525, 19.720453762979204], 'own_window_edges': [{'x': 16.938046839814525, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618603886162, 'theta_second_deriv': -7.7185692241796025, 'theta_deriv_sq_over_second': 7.439241916245792}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.07331699132919312, 'theta_deriv': -0.384190618054165, 'theta_second_deriv': -0.9085897123718845, 'theta_deriv_sq_over_second': 0.16245223668175082}], 'window_index': 0, 'window': [16.938046839814525, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 10,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046839814525, 'hi': 19.720453762979204, 'cuts': [16.938046839814525, 19.354427722061388, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 19, 'leaves_at_stop': 10, 'leaves_falling_at_stop': 3, 'max_depth_at_stop': 4}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "2.5",
+   "object": "R",
+   "z": [
+    254402357.16249794
+   ],
+   "others": 0,
+   "depth": 13,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480c2b152d8cp-93",
+   "abserr": "0x1.09108a932f156p-125",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 168,
+   "stationary_points": [
+    "{'x': 19.354427658893954, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.03798744, 'theta_deriv': 1.3322676295501878e-15, 'own_window': [16.938046839814323, 19.720453762979204], 'own_window_edges': [{'x': 16.938046839814323, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618609668146, 'theta_second_deriv': -7.718568238204672, 'theta_deriv_sq_over_second': 7.439242877892195}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.07331699132919312, 'theta_deriv': -0.3841923295596239, 'theta_second_deriv': -0.9088503668505792, 'theta_deriv_sq_over_second': 0.1624070930443027}], 'window_index': 0, 'window': [16.938046839814323, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 79,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046839814323, 'hi': 19.720453762979204, 'cuts': [16.938046839814323, 19.354427658893954, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 102, 'leaves_at_stop': 79, 'leaves_falling_at_stop': 73, 'max_depth_at_stop': 8}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "2.5",
+   "object": "Ep",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cec75dcc4p-93",
+   "abserr": "0x1.dc61d0047a988p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 28,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 15,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 25, 'leaves_at_stop': 15, 'leaves_falling_at_stop': 7, 'max_depth_at_stop': 6}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "2.5",
+   "object": "Ep+f",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cec75dcc4p-93",
+   "abserr": "0x1.dc61d0047a988p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 28,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 15,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 25, 'leaves_at_stop': 15, 'leaves_falling_at_stop': 7, 'max_depth_at_stop': 6}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "2.5",
+   "object": "Ep+Tnum",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 6,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cec75dcc4p-93",
+   "abserr": "0x1.dc61d0047a988p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 28,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 15,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 25, 'leaves_at_stop': 15, 'leaves_falling_at_stop': 7, 'max_depth_at_stop': 6}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "2.5",
+   "object": "Ep+Tphase",
+   "z": [
+    254402357.16247895
+   ],
+   "others": 0,
+   "depth": 14,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cebcc5900p-93",
+   "abserr": "0x1.f23f2a1c65085p-126",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 176,
+   "stationary_points": [
+    "{'x': 19.35442765889388, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -4.440892098500626e-16, 'own_window': [16.93804683772353, 19.720453762979204], 'own_window_edges': [{'x': 16.93804683772353, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618625806064, 'theta_second_deriv': -7.7185682540453975, 'theta_deriv_sq_over_second': 7.439242894311168}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841923295595897, 'theta_second_deriv': -0.9088503668480193, 'theta_deriv_sq_over_second': 0.16240709304473122}], 'window_index': 0, 'window': [16.93804683772353, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 79,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.93804683772353, 'hi': 19.720453762979204, 'cuts': [16.93804683772353, 19.35442765889388, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 102, 'leaves_at_stop': 79, 'leaves_falling_at_stop': 73, 'max_depth_at_stop': 8}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "2.5",
+   "object": "Ep+Tamp",
+   "z": [
+    254402373.2324128
+   ],
+   "others": 0,
+   "depth": 7,
+   "cell_converged": false,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480cebf2de39p-93",
+   "abserr": "0x1.33e2295f0d1dap-128",
+   "converged": false,
+   "phase_limited": true,
+   "regions": 69,
+   "stationary_points": [
+    "{'x': 19.35442772206127, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.0379874, 'theta_deriv': -3.1086244689504383e-15, 'own_window': [16.938046837723732, 19.720453762979204], 'own_window_edges': [{'x': 16.938046837723732, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618620024108, 'theta_second_deriv': -7.718569240031795, 'theta_deriv_sq_over_second': 7.439241932653769}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.0733170211315155, 'theta_deriv': -0.3841906180541663, 'theta_second_deriv': -0.9085897123720892, 'theta_deriv_sq_over_second': 0.16245223668171535}], 'window_index': 0, 'window': [16.938046837723732, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 52,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046837723732, 'hi': 19.720453762979204, 'cuts': [16.938046837723732, 19.35442772206127, 19.720453762979204], 'points': [0], 'iroff1_count': 6, 'stopped': True, 'stopped_after_split': 55, 'leaves_at_stop': 52, 'leaves_falling_at_stop': 49, 'max_depth_at_stop': 7}]"
+  },
+  {
+   "x": "1e8",
+   "N_G": "2.5",
+   "object": "Ep+G",
+   "z": [
+    254402373.23243177
+   ],
+   "others": 0,
+   "depth": 5,
+   "cell_converged": true,
+   "status": "ok",
+   "label": "G+q+r",
+   "x_span": [
+    "0x1.f4af84f443e24p+0",
+    "0x1.3b86fa866469cp+4"
+   ],
+   "value": "0x1.b480c2c41bb24p-93",
+   "abserr": "0x1.c733e5afce610p-133",
+   "converged": true,
+   "phase_limited": true,
+   "regions": 15,
+   "stationary_points": [
+    "{'x': 19.354427722061345, 'kind': 'root', 'phase': 0, 'found_as': 'root', 'theta': -158771316.03798744, 'theta_deriv': 0.0, 'own_window': [16.938046839814525, 19.720453762979204], 'own_window_edges': [{'x': 16.938046839814525, 'theta_minus_theta_point': -6.283185303211212, 'theta_deriv': 7.577618603886162, 'theta_second_deriv': -7.7185692241796025, 'theta_deriv_sq_over_second': 7.439241916245792}, {'x': 19.720453762979204, 'theta_minus_theta_point': -0.07331699132919312, 'theta_deriv': -0.3841906180542005, 'theta_second_deriv': -0.908589712374649, 'theta_deriv_sq_over_second': 0.16245223668128658}], 'window_index': 0, 'window': [16.938046839814525, 19.720453762979204], 'window_pieces': 2}"
+   ],
+   "window_pieces": 3,
+   "guarded_regions": 0,
+   "guard_at_depth_max": 0,
+   "windows": "[{'lo': 16.938046839814525, 'hi': 19.720453762979204, 'cuts': [16.938046839814525, 19.354427722061345, 19.720453762979204], 'points': [0], 'iroff1_count': 1, 'stopped': False}]"
+  }
+ ]
+}

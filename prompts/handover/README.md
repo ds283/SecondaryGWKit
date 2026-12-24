@@ -801,6 +801,12 @@ B3 is correct under all three, and is the whole of option 2.
 **Deferred 2026-12-17, on the user's word, to prompt 29's measurement** of $G$'s geometry after the
 repair. That prompt ends in this decision.
 
+**DECIDED 2026-12-24 by the user: option 2, stop the run with an error.** The question put was "If a $G$ row ever can't be
+represented, should the run stop with an error (D7)?", and the answer "Yes to all three". Under D11 the case does not arise on the
+grids measured: with every setting joined at one depth no consumed row is mixed, incomplete or without data
+([`G-HAND-OVER-PLACE.md`](../../docs/handover/G-HAND-OVER-PLACE.md), "D7, in one sentence"). So it is a check against another grid or $k$
+list, and must not fire on a row nobody reads (`[27-the-default-lambdacdm-grid-stores-unconsumed-fail-rows]`).
+
 ---
 
 **D6 — is a resonance-capable general-$b$ oracle worth building?** Recon §10 item 3. At
@@ -973,6 +979,45 @@ elision marks where it stood.
     This removes the sharing in `[28a-t-and-g-share-one-top-efolds]`;
   - $T$'s numerical run ends at a fixed depth, so its search for an extremum, and C1's root tolerance for
     it, fall away. The exit time at a depth of 1.5 is not stored today.
+
+**D11 — where $G$ hands over. DECIDED 2026-12-24 by the user: at $N = 0$, horizon crossing, on LambdaCDM and on QCD, with
+one depth for each $k$.** The evidence is prompt 29's
+[`docs/handover/G-HAND-OVER-PLACE.md`](../../docs/handover/G-HAND-OVER-PLACE.md), which recommended nothing.
+
+The user's words, exactly, in order:
+
+> I see. So then we can remove the `GkSourcePolicyData` concept because it is not needed. I think there is value in still storing the deeper numerical values in the database, so that they can be compared with the Liouville–Green representation if there is any doubt about its accuracy.
+
+> Move `G`'s handover to somewhere between `N=-1` and `N=0`, with a uniform handover depth for each `k`. That allows `GkSourcePolicyData` to be removed, as you say.
+
+The laptop session then proposed $N = 0$, and asked: "Is G at N = 0 on both models right, with the deeper numerical values stored but
+never read by the integral?" The user:
+
+> Yes to all three, commit prompt 29's record and update the plan
+
+**What it decides:**
+- **$G$'s place:** $N = 0$ on both models. Stop, switch, cut and sample limit are all there (`joined(0)`).
+- **`GkSourcePolicyData` goes**, with `GkSourcePolicy`.
+- **Deeper numerical values are still stored**, as a check on the representation. The source integral never reads them: it
+  chooses by the hand-over's depth, not by which values exist.
+- **D7**, above: a row $G$ cannot represent stops the run.
+
+**Context** (the record's and the laptop session's, not the user's words):
+- **Typical worst error of $G$** as the consumer reads it, medians over $k$, of $G$'s amplitude (QCD away from its discontinuities):
+
+  | | $N = -1$ | $N = 0$ | $N = 1.5$ | today |
+  |---|---|---|---|---|
+  | LambdaCDM | 3.6e-8 | 8.7e-8 | 2.8e-7 | 3.9e-3 |
+  | QCD | 4.0e-8 | 8.5e-8 | 2.0e-7 | 2.6e-3 |
+
+- **Why 0 and not −1:** −1 is the edge of what was measured, and the join could not be checked there. The time of horizon crossing
+  is already stored, so $N = 0$ needs no new exit time. The criterion that asks where the two sides cross names 0.
+- **What no depth changes:** on QCD the splines miss the kinks and ripples of its two discontinuities (issue I2, and D8's).
+- **Why "stored and not read" matters:** if the integral read the deeper values, $G$ would typically be 2 to 8 times worse in
+  the rows they change, though still below $3\times10^{-7}$.
+- **$T$ and $G$ need not share a depth.** In radiation $G$ is exactly $\sin k\tau$, with no correction to its phase even outside the
+  horizon. $T$'s phase rate is $x^2/(1+x^2)$, and its source term needs $dT/dz$.
+- **For prompt 30:** the sample limit in `GkWKBIntegration` refuses values above $z_{e3}$, and the exact phase's top must be $G$'s own.
 
 ---
 

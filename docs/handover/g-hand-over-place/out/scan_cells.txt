@@ -1,0 +1,24 @@
+3306 cells, status {'ok': 3306}; 22950 (cell, sub-interval, group) calls, 674 distinct intervals scanned at 4,001 points; the lowest end is z_resp in {True: 3306}
+298 points in 298 cells
+
+| group | b | N_T | shape | x_resp | row | cells | N_G | z | k tau of the point |
+|---|---|---|---|---|---|---|---|---|---|
+| G+q+r | 0 | 1 | together | 980 | phase | 21 | 0.5, 1.5, 2.5 | 2492.14 to 2492.14 | 4.41210 to 4.41210 |
+| G+q+r | 0 | 1 | together | 1e+08 | phase | 21 | 0.5, 1.5, 2.5 | 2.54402e+08 to 2.54402e+08 | 4.41210 to 4.41210 |
+| G-q+r | 0.2 | 1 | T-first | 980 | phase | 21 | 0.5, 1.5, 2.5 | 3020.77 to 3020.77 | 1.50995 to 1.50995 |
+| G-q+r | 0.2 | 1.5 | T-first | 10 | phase | 2 | -0.5, 0 | 11.3251 to 11.3251 | 1.50995 to 1.50995 |
+| G-q+r | 0.2 | 1.5 | T-first | 30 | phase | 5 | -0.5, 0, 0.5, 1, 1.25 | 45.0612 to 45.0612 | 1.50995 to 1.50995 |
+| G-q+r | 0.2 | 1.5 | T-first | 100 | phase | 9 | -0.5, 0, 0.5, 1, 1.25, 1.5, 1.75, 2, 2.5 | 194.34 to 194.34 | 1.50995 to 1.50995 |
+| G-q+r | 0.2 | 1.5 | T-first | 980 | phase | 46 | -0.5, 0, 0.5, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5 | 3020.77 to 3020.77 | 1.50995 to 1.50995 |
+| G-q+r | 0.2 | 1.5 | T-first | 10000 | phase | 38 | -0.5, 0, 0.5, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5 | 49066.1 to 49066.1 | 1.50995 to 1.50995 |
+| G-q+r | 0.2 | 1.5 | T-first | 100000 | phase | 38 | -0.5, 0, 0.5, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5 | 777660 to 777660 | 1.50995 to 1.50995 |
+| G-q+r | 0.2 | 1.5 | T-first | 1e+06 | phase | 38 | -0.5, 0, 0.5, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5 | 1.23251e+07 to 1.23251e+07 | 1.50995 to 1.50995 |
+| G-q+r | 0.2 | 1.5 | T-first | 1e+07 | phase | 38 | -0.5, 0, 0.5, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5 | 1.9534e+08 to 1.9534e+08 | 1.50995 to 1.50995 |
+| G-q+r | 0.2 | 2.25 | T-first | 980 | phase | 21 | 0.5, 1.5, 2.5 | 3020.77 to 3020.77 | 1.50995 to 1.50995 |
+
+**Points other than the two confirmed: 0** []
+Cells found and not in out/marked_cells.json: [] (0); marked and not found: [] (0)
+
+Nearest approach of each group's rate to zero where it has no sign change (fraction of the largest rate in it): G 1 (3.1-rest__b0.2__NT1.5__NG1.5__q-smooth__100000__R-G__mixed); G+q+r 0.0324 (3.2__b0__NT1.5__NG-0.5__together__30__R__phase); G+q-r 0.311 (3.1__b0__NT1.5__NG-0.5__T-first__1ep07__Ep__mixed); G+r 0.365 (3.3__b0__NT2.25__NG0.5__q-smooth__980__Ep__mixed); G-q+r 0.00839 (3.1__b0.2__NT1.5__NG-0.5__T-first__1ep07__Ep__mixed); G-q-r 1.52 (3.3__b0.2__NT1__NG0.5__q-smooth__980__Ep__mixed); G-r 1.15 (3.3p__b0__NT2.25__NG0.5__T-first__980__Ep__phase); q+r 1.73 (3.3__b0.2__NT1__NG0.5__T-first__980__Ep__mixed); q-r 0.167 (3.2__b0__NT1.5__NG0__T-first__100__Ep__numeric); r 1 (3.1-T__b0.2__NT1.5__NG-0.5__together__980__EppTamp__mixed)
+
+References: 128 readings of 32 calls; (all segments monotone, segments integrated directly): {(True, 0): 128}; readings with either: []

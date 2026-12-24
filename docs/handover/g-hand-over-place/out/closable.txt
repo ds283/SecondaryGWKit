@@ -1,0 +1,11 @@
+control, T-first (d = 2, q = 10): b = 0.2 -> N_G, N_q, zeros: (0.22868988230548176, 2.5312749752995276, 2)
+b = 0, any depth of T: none of 1491 triples
+b = 0, N_q >= 1: none of 1491 triples
+b = 0.05, any depth of T: 99 of 1491 triples have a point; the deepest is at N_G = -5.968 (r - q)/k = 1.00, q/k = 1259, N_q = 1.17
+b = 0.05, N_q >= 1: 99 of 1491 triples have a point; the deepest is at N_G = -5.968 (r - q)/k = 1.00, q/k = 1259, N_q = 1.17
+b = 0.1, any depth of T: 333 of 1491 triples have a point; the deepest is at N_G = -3.714 (r - q)/k = 1.00, q/k = 125.9, N_q = 1.12
+b = 0.1, N_q >= 1: 330 of 1491 triples have a point; the deepest is at N_G = -3.714 (r - q)/k = 1.00, q/k = 125.9, N_q = 1.12
+b = 0.2, any depth of T: 607 of 1491 triples have a point; the deepest is at N_G = -2.473 (r - q)/k = 1.00, q/k = 39.81, N_q = 1.21
+b = 0.2, N_q >= 1: 606 of 1491 triples have a point; the deepest is at N_G = -2.473 (r - q)/k = 1.00, q/k = 39.81, N_q = 1.21
+b = 0.3, any depth of T: 734 of 1491 triples have a point; the deepest is at N_G = -2.017 (r - q)/k = 1.00, q/k = 25.12, N_q = 1.21
+b = 0.3, N_q >= 1: 731 of 1491 triples have a point; the deepest is at N_G = -2.017 (r - q)/k = 1.00, q/k = 25.12, N_q = 1.21

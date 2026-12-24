@@ -1,0 +1,20 @@
+18 units, 0 already done, stamp {'g29_fix.py': '9b81237165e467a3d3355d754ec3ca20b968e7caa1c93b61ddfe4063c1f75fc6', 'g29_fix_checks.py': '395aab05fa7989bd0e6ae5d1f2a2d5da175f92a021235c055aee5999410a77ab', 'g29_fix_rows.py': '969cfd50fa90579c8e9a747241359e2eac1b8d4ce73e5c9ffe648e90d603b23a', 'g29_fix_checks_rows.py': '92cb5bf7f98a9068b9bd2cf46e819e9f4003a21cb91bf40e7aa0dd2fb1c384f0', 'g29_fix_turns.py': '8197cf678f681f3c567672a769972264a076fc6974117182ca110e94b1bd5c99', 'g29_fix_cell.py': 'c1369fb0636da33e1130fd69cf00201fa809dcde324b6caa42d1ba1e3cfaed0a', 'g29_fix_checks_turns.py': '1d13f1c8e0abbe1638d1016c7f6bd951b193e91b7cb0c4e0c860f9370fafb18e', 'g29_prod.py': 'fce8a599bafdb4045f89e86e5ea4e394348f7f9daa52c469593d72988d646121', 'g29_common.py': '48e7e5183fc21094520e8ead52322737f66a66ce69e5cedb8ee124d131f2b2da'}
+00:46:27 p:0.2:1.5:0 raised 1040 s
+00:46:36 p:0.2:1.5:-0.5 raised 1049 s
+00:46:41 p:0.2:1.5:0.5 raised 1054 s
+00:46:45 p:0.2:1.5:1.25 raised 1058 s
+00:46:51 p:0.2:1.5:1 raised 1064 s
+01:04:05 p:0.2:1.5:1.75 raised 1049 s
+01:04:09 p:0.2:1.5:1.5 raised 1062 s
+01:04:13 p:0.2:1.5:2.5 raised 1049 s
+01:04:15 p:0.2:1.5:2 raised 1055 s
+01:04:33 p:0.2:1.5:3 raised 1061 s
+01:18:12 p:0:1.5:1.5 ok 844 s
+01:21:54 p:0.2:1.5:3.5 raised 1068 s
+01:28:03 p:0.2:1:0.5 raised 1429 s
+01:28:03 p:0.2:1:1.5 raised 1427 s
+01:28:27 p:0.2:1:2.5 raised 1435 s
+01:36:29 p:0.2:2.25:0.5 raised 1097 s
+01:40:20 p:0.2:2.25:1.5 raised 1106 s
+01:46:16 p:0.2:2.25:2.5 raised 1093 s
+bad: ['p:0.2:1.5:0', 'p:0.2:1.5:-0.5', 'p:0.2:1.5:0.5', 'p:0.2:1.5:1.25', 'p:0.2:1.5:1', 'p:0.2:1.5:1.75', 'p:0.2:1.5:1.5', 'p:0.2:1.5:2.5', 'p:0.2:1.5:2', 'p:0.2:1.5:3', 'p:0.2:1.5:3.5', 'p:0.2:1:0.5', 'p:0.2:1:1.5', 'p:0.2:1:2.5', 'p:0.2:2.25:0.5', 'p:0.2:2.25:1.5', 'p:0.2:2.25:2.5']

@@ -1,0 +1,1194 @@
+[
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=-0.5|T-first|10|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=0|T-first|10|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=-0.5|T-first|30|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=0|T-first|30|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=0.5|T-first|30|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=1|T-first|30|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=1.25|T-first|30|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=-0.5|T-first|100|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=0|T-first|100|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=0.5|T-first|100|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=1|T-first|100|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=1.25|T-first|100|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=1.5|T-first|100|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=1.75|T-first|100|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=2|T-first|100|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.2|b=0.2|NT=1.5|NG=2.5|T-first|100|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=-0.5|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=0.5|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.25|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.5|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=1.75|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=2.5|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|10000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|10000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|10000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|100000|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|100000|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|100000|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|1e+06|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|1e+06|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|1e+06|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|1e+07|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|1e+07|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p|b=0.2|NT=1.5|NG=3.5|T-first|1e+07|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|980|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|980|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|980|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|980|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|980|R-G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|10000|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|10000|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|10000|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|10000|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|10000|R-G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|100000|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|100000|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|100000|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|100000|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|100000|R-G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+06|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+06|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+06|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+06|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+06|R-G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+07|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+07|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+07|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+07|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.1p-T|b=0.2|NT=1.5|NG=1.5|T-first|1e+07|R-G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|980|Ep|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|980|R|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|980|Ep+f|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|980|Ep+Tnum|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|980|Ep+Tphase|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|980|Ep+Tamp|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|980|Ep+G|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|1e+08|Ep|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|1e+08|R|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|1e+08|Ep+f|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|1e+08|Ep+Tnum|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|1e+08|Ep+Tphase|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|1e+08|Ep+Tamp|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=0.5|together|1e+08|Ep+G|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|980|Ep|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|980|R|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|980|Ep+f|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|980|Ep+Tnum|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|980|Ep+Tphase|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|980|Ep+Tamp|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|980|Ep+G|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|1e+08|Ep|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|1e+08|R|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|1e+08|Ep+f|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|1e+08|Ep+Tnum|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|1e+08|Ep+Tphase|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|1e+08|Ep+Tamp|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=1.5|together|1e+08|Ep+G|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|980|Ep|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|980|R|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|980|Ep+f|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|980|Ep+Tnum|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|980|Ep+Tphase|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|980|Ep+Tamp|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|980|Ep+G|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|1e+08|Ep|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|1e+08|R|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|1e+08|Ep+f|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|1e+08|Ep+Tnum|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|1e+08|Ep+Tphase|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|1e+08|Ep+Tamp|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0|NT=1|NG=2.5|together|1e+08|Ep+G|phase",
+"point": "G+q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=0.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=0.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=0.5|T-first|980|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=0.5|T-first|980|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=0.5|T-first|980|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=0.5|T-first|980|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=0.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=1.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=1.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=1.5|T-first|980|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=1.5|T-first|980|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=1.5|T-first|980|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=1.5|T-first|980|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=1.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=2.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=2.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=2.5|T-first|980|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=2.5|T-first|980|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=2.5|T-first|980|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=2.5|T-first|980|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1|NG=2.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1.5|NG=0.5|T-first|980|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1.5|NG=0.5|T-first|980|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1.5|NG=0.5|T-first|980|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1.5|NG=0.5|T-first|980|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1.5|NG=2.5|T-first|980|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1.5|NG=2.5|T-first|980|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1.5|NG=2.5|T-first|980|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=1.5|NG=2.5|T-first|980|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=0.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=0.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=0.5|T-first|980|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=0.5|T-first|980|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=0.5|T-first|980|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=0.5|T-first|980|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=0.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=1.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=1.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=1.5|T-first|980|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=1.5|T-first|980|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=1.5|T-first|980|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=1.5|T-first|980|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=1.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=2.5|T-first|980|Ep|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=2.5|T-first|980|R|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=2.5|T-first|980|Ep+f|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=2.5|T-first|980|Ep+Tnum|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=2.5|T-first|980|Ep+Tphase|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=2.5|T-first|980|Ep+Tamp|phase",
+"point": "G-q+r"
+},
+{
+"unit": "3.3p|b=0.2|NT=2.25|NG=2.5|T-first|980|Ep+G|phase",
+"point": "G-q+r"
+}
+]

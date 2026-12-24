@@ -653,6 +653,12 @@ Opened by **prompt 03**, 2026-09-17:
   effect rather than its interior spacing. Evidence:
   `docs/tolerance-convergence/GK-NUMERIC-SWEEP.md` §7, §8.
 
+  **Narrowed 2026-12-24 by `handover` prompt 29** ([`G-HAND-OVER-PLACE.md`](../../docs/handover/G-HAND-OVER-PLACE.md) Q1): consumed rows still carry it. The worst numerical row
+  errs by $3.9\times10^{-3}$ on LambdaCDM and $2.6\times10^{-3}$ on QCD (medians over 50 $k$), over about 0.7 rad in one interval. With
+  every setting joined at $N = 0$ the consumer's worst is $8.7\times10^{-8}$ and $8.5\times10^{-8}$ (QCD away from its
+  discontinuities). The user chose that place (`handover` README §7 D11). **Assigned (2026-12-24):** `handover` prompt 30,
+  whose change closes this.
+
 - **[03-outermost-z-source-is-not-the-least-favourable]** *(prompt 03, 2026-09-17; **unassigned —
   prompt 03 §2.2's stop condition, the user decides**)* — `gk_geometry`
   (`ComputeTargets/tests/convergence_reference.py`) takes one source redshift per wavenumber, the

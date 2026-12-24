@@ -1,0 +1,36 @@
+cells 150
+
+(a) today's stop against prompt 23's seeded anchor, bit for bit
+  LambdaCDM: 50 of 50 equal
+  QCD: 50 of 50 equal
+
+(b) prompt 23's Q2 figure: |G consumer - tight reference| / envelope, worst over the band
+  model k | recorded (z) | this harness, all started (z) | relative difference | today's arrangement (z), sources seeded | below the switch
+  LambdaCDM 1.0000e+05 | 7.105086e-10 (1.769060e+09) | 7.105086e-10 (1.769060e+09) | +1.6e-15, same point True, points 225/225 | 4.506e-09 (1.6894e+09), 21 | 1.261e-09
+  LambdaCDM 1.3454e+07 | 6.969273e-10 (2.179225e+11) | 6.969273e-10 (2.179225e+11) | +1.3e-15, same point True, points 270/270 | 3.034e-09 (1.9089e+11), 21 | 6.731e-10
+  LambdaCDM 3.0000e+08 | 7.166600e-10 (4.910934e+12) | 7.166600e-10 (4.910934e+12) | -1.1e-16, same point True, points 225/225 | 2.599e-09 (5.2320e+12), 21 | 8.674e-10
+  LambdaCDM 3.6405e+06 | 7.114513e-10 (6.392335e+10) | 7.114513e-10 (6.392335e+10) | -5.6e-16, same point True, points 339/339 | 1.806e-09 (5.1956e+10), 23 | 6.784e-10
+  LambdaCDM 5.1241e+05 | 7.104797e-10 (9.129212e+09) | 7.104797e-10 (9.129212e+09) | -1.1e-16, same point True, points 225/225 | 3.697e-09 (8.6184e+09), 21 | 6.878e-10
+  LambdaCDM 6.8939e+07 | 7.191197e-10 (1.111710e+12) | 7.191197e-10 (1.111710e+12) | +1.1e-15, same point True, points 225/225 | 4.531e-09 (1.1776e+12), 20 | 7.154e-10
+  QCD 1.0000e+05 | 2.502506e-09 (3.233297e+08) | 2.502506e-09 (3.233297e+08) | -5.3e-15, same point True, points 234/234 | 3.907e-09 (1.7478e+09), 22 | 2.503e-09
+  QCD 1.3454e+07 | 8.500334e-10 (2.596557e+11) | 8.500334e-10 (2.596557e+11) | -4.3e-14, same point True, points 357/357 | 4.511e-09 (2.1554e+11), 32 | 7.882e-10
+  QCD 3.0000e+08 | 1.422591e-04 (1.417179e+12) | 1.422591e-04 (1.417179e+12) | +1.3e-15, same point True, points 408/408 | 1.423e-04 (1.4172e+12), 22 | 1.423e-04
+  QCD 3.6405e+06 | 9.056840e-10 (6.812094e+10) | 9.056840e-10 (6.812094e+10) | -1.0e-13, same point True, points 462/462 | 3.556e-09 (6.4309e+10), 26 | 1.034e-09
+  QCD 5.1241e+05 | 1.093414e-09 (9.696546e+09) | 1.093414e-09 (9.696546e+09) | -3.7e-14, same point True, points 279/279 | 3.797e-09 (8.1579e+09), 30 | 1.151e-09
+  QCD 6.8939e+07 | 2.315517e-06 (8.625687e+11) | 2.315517e-06 (8.625687e+11) | -1.7e-14, same point True, points 423/423 | 2.316e-06 (8.6257e+11), 30 | 2.316e-06
+
+(c) the numeric spline's table, maximum over k: printed / the sweep's own function / this harness
+  Radiation (50 k)
+    printed 4.57e-04 1.64e-04 3.39e-06 3.08e-08 4.93e-08 2.24e-08
+    sweep   4.57e-04 1.64e-04 3.39e-06 3.08e-08 4.93e-08 2.24e-08   equal: True
+    sweep, median  8.26e-05 1.92e-06 7.69e-08 9.35e-10 5.14e-10 1.08e-09
+  LambdaCDM (50 k)
+    printed 9.35e-03 1.73e-04 3.63e-06 3.26e-08 1.01e-07 3.01e-08
+    sweep   9.35e-03 1.73e-04 3.63e-06 3.26e-08 1.01e-07 3.01e-08   equal: True
+    sweep, median  4.88e-03 1.14e-04 2.17e-06 2.00e-08 1.16e-08 1.23e-08
+    harness 9.35e-03 1.73e-04 3.63e-06 3.26e-08 1.01e-07 3.01e-08   equal: True; bit-identical 300 of 300, largest relative difference 0.0e+00
+  QCD (50 k)
+    printed 7.79e-03 1.86e-04 3.61e-06 2.20e-06 1.96e-07 3.90e-08
+    sweep   7.79e-03 1.86e-04 3.61e-06 2.20e-06 1.96e-07 3.90e-08   equal: True
+    sweep, median  3.71e-03 1.14e-04 1.24e-06 1.45e-08 9.41e-09 1.18e-08
+    harness 7.79e-03 1.86e-04 3.61e-06 2.20e-06 1.96e-07 3.90e-08   equal: True; bit-identical 300 of 300, largest relative difference 0.0e+00

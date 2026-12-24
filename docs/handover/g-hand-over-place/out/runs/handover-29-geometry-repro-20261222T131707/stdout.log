@@ -1,0 +1,120 @@
+script q2q3_geometry.py sha256 7c6c0d36b44e0ac37b99b238b96412019e734141933e61d7d157b7d90d7caa03
+python 3.13.16; argv ['a3v2', '--workers', '4', '--out', '/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29-geometry-repro-20261222T131707/q2q3_geometry_a3v2.txt']
+scope a3v2: A3 v2 (handover-07-a3-v2, 8 k over 1e5-3e8/Mpc, zend 0.1; census docs/handover/a3-v2/policy-geometry/out/policy_geometry_03.txt)
+model LambdaCDM; z_init 2.0636395964154036e+16 (wkb_reference's production constants: LambdaCDM 2.0636395964161516e+16, QCD 3.30033444460513e+16); z_end 0.1
+source grid: 1740 nodes, digest 8d1d43b6, protected 0; response grid: 145 nodes, digest c51d43ac
+top response node z=1.6017856757741672e+16; source nodes at or above it: 12; (N_source - 1) mod 12 = 11
+QuadSourceIntegral consumes responses strictly below z_source_sample[10] = 1.6391061605324032e+16 (main.py:3296-3304): responses excluded = 0
+wavenumbers 8; wall 92.2 s
+
+## classification (type, quality): rows
+  WKB      complete    725
+  mixed    complete    71
+  mixed    minimal     1
+  numeric  complete    363
+  total 1160
+
+## Q2: _classify_crossover against the policy-free rule
+  rows compared 1160; equal on type, quality, crossover float (==) and crossover node store id: 1160; differing: 0
+  crossover nodes recovered by exact float equality: 72 of 72 mixed rows (each exactly one node)
+  first non-empty band reached on mixed rows: {'0': 71, '9': 1}
+  mixed rows with more than one candidate in that band: 72 of 72
+  distinct crossover_z over mixed/complete rows: 1 ['3.1218666e+15']
+  | k (/Mpc) | z_response | quality | band | candidates | crossover_z (highest, chosen) | lowest candidate | overlap nodes |
+  |---|---|---|---|---|---|---|---|
+  | 1.000000e+05 | 1.209758e+09 | complete | 0 | 604 | 3.1218665904e+15 | 3.4899687397e+09 | 732 |
+  | 1.000000e+05 | 9.176272e+08 | complete | 0 | 617 | 3.1218665904e+15 | 2.5869422642e+09 | 744 |
+  | 1.000000e+05 | 6.960399e+08 | complete | 0 | 620 | 3.1218665904e+15 | 2.4142303498e+09 | 747 |
+  | 1.000000e+05 | 5.279612e+08 | complete | 0 | 620 | 3.1218665904e+15 | 2.4142303498e+09 | 747 |
+  | 1.000000e+05 | 4.004699e+08 | complete | 0 | 620 | 3.1218665904e+15 | 2.4142303498e+09 | 747 |
+  | 1.000000e+05 | 3.037650e+08 | complete | 0 | 620 | 3.1218665904e+15 | 2.4142303498e+09 | 747 |
+  | 1.000000e+05 | 2.304123e+08 | complete | 0 | 620 | 3.1218665904e+15 | 2.4142303498e+09 | 747 |
+  | 1.000000e+05 | 1.747727e+08 | complete | 0 | 620 | 3.1218665904e+15 | 2.4142303498e+09 | 747 |
+  | 1.000000e+05 | 1.325688e+08 | complete | 0 | 620 | 3.1218665904e+15 | 2.4142303498e+09 | 747 |
+  | 3.138568e+05 | 3.654491e+09 | complete | 0 | 554 | 3.1218665904e+15 | 1.1039652062e+10 | 684 |
+  | 3.138568e+05 | 2.772010e+09 | complete | 0 | 566 | 3.1218665904e+15 | 8.3738130762e+09 | 696 |
+  | 3.138568e+05 | 2.102629e+09 | complete | 0 | 567 | 3.1218665904e+15 | 8.1831513785e+09 | 697 |
+  | 3.138568e+05 | 1.594889e+09 | complete | 0 | 567 | 3.1218665904e+15 | 8.1831513785e+09 | 697 |
+  | 3.138568e+05 | 1.209758e+09 | complete | 0 | 567 | 3.1218665904e+15 | 8.1831513785e+09 | 697 |
+  | 3.138568e+05 | 9.176272e+08 | complete | 0 | 567 | 3.1218665904e+15 | 8.1831513785e+09 | 697 |
+  | 3.138568e+05 | 6.960399e+08 | complete | 0 | 567 | 3.1218665904e+15 | 8.1831513785e+09 | 697 |
+script q2q3_geometry.py sha256 7c6c0d36b44e0ac37b99b238b96412019e734141933e61d7d157b7d90d7caa03
+python 3.13.16; argv ['prod-lcdm', '--workers', '4', '--out', '/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29-geometry-repro-20261222T131707/q2q3_geometry_prod-lcdm.txt']
+scope prod-lcdm: main.py's defaults: 50 k over 1e5-3e8/Mpc, zend 0.1 (DEFAULT_ZEND)
+model LambdaCDM; z_init 2.0636395964154036e+16 (wkb_reference's production constants: LambdaCDM 2.0636395964161516e+16, QCD 3.30033444460513e+16); z_end 0.1
+source grid: 1778 nodes, digest f08361c7, protected 0; response grid: 149 nodes, digest 133d1bb2
+top response node z=2.0166529936199572e+16; source nodes at or above it: 2; (N_source - 1) mod 12 = 1
+QuadSourceIntegral consumes responses strictly below z_source_sample[10] = 1.6391061605324032e+16 (main.py:3296-3304): responses excluded = 1
+wavenumbers 50; wall 592.2 s
+
+## classification (type, quality): rows
+  WKB      complete    4581
+  fail     incomplete  50
+  mixed    complete    488
+  mixed    minimal     5
+  numeric  complete    2326
+  total 7450
+
+## Q2: _classify_crossover against the policy-free rule
+  rows compared 7450; equal on type, quality, crossover float (==) and crossover node store id: 7450; differing: 0
+  crossover nodes recovered by exact float equality: 493 of 493 mixed rows (each exactly one node)
+  first non-empty band reached on mixed rows: {'0': 488, '9': 5}
+  mixed rows with more than one candidate in that band: 493 of 493
+  distinct crossover_z over mixed/complete rows: 1 ['3.1218666e+15']
+  | k (/Mpc) | z_response | quality | band | candidates | crossover_z (highest, chosen) | lowest candidate | overlap nodes |
+  |---|---|---|---|---|---|---|---|
+  | 1.000000e+05 | 1.209758e+09 | complete | 0 | 642 | 3.1218665904e+15 | 3.4899687397e+09 | 770 |
+  | 1.000000e+05 | 9.176272e+08 | complete | 0 | 655 | 3.1218665904e+15 | 2.5869422642e+09 | 782 |
+  | 1.000000e+05 | 6.960399e+08 | complete | 0 | 658 | 3.1218665904e+15 | 2.4142303498e+09 | 785 |
+  | 1.000000e+05 | 5.279612e+08 | complete | 0 | 658 | 3.1218665904e+15 | 2.4142303498e+09 | 785 |
+  | 1.000000e+05 | 4.004699e+08 | complete | 0 | 658 | 3.1218665904e+15 | 2.4142303498e+09 | 785 |
+  | 1.000000e+05 | 3.037650e+08 | complete | 0 | 658 | 3.1218665904e+15 | 2.4142303498e+09 | 785 |
+  | 1.000000e+05 | 2.304123e+08 | complete | 0 | 658 | 3.1218665904e+15 | 2.4142303498e+09 | 785 |
+  | 1.000000e+05 | 1.747727e+08 | complete | 0 | 658 | 3.1218665904e+15 | 2.4142303498e+09 | 785 |
+  | 1.000000e+05 | 1.325688e+08 | complete | 0 | 658 | 3.1218665904e+15 | 2.4142303498e+09 | 785 |
+  | 1.177502e+05 | 1.209758e+09 | complete | 0 | 642 | 3.1218665904e+15 | 3.4899687397e+09 | 770 |
+  | 1.177502e+05 | 9.176272e+08 | complete | 0 | 650 | 3.1218665904e+15 | 2.9026864197e+09 | 778 |
+  | 1.177502e+05 | 6.960399e+08 | complete | 0 | 650 | 3.1218665904e+15 | 2.9026864197e+09 | 778 |
+  | 1.177502e+05 | 5.279612e+08 | complete | 0 | 650 | 3.1218665904e+15 | 2.9026864197e+09 | 778 |
+  | 1.177502e+05 | 4.004699e+08 | complete | 0 | 650 | 3.1218665904e+15 | 2.9026864197e+09 | 778 |
+  | 1.177502e+05 | 3.037650e+08 | complete | 0 | 650 | 3.1218665904e+15 | 2.9026864197e+09 | 778 |
+script q2q3_geometry.py sha256 7c6c0d36b44e0ac37b99b238b96412019e734141933e61d7d157b7d90d7caa03
+python 3.13.16; argv ['prod-qcd', '--workers', '4', '--out', '/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29-geometry-repro-20261222T131707/q2q3_geometry_prod-qcd.txt']
+scope prod-qcd: main.py's defaults: 50 k over 1e5-3e8/Mpc, zend 0.1 (DEFAULT_ZEND)
+model QCD; z_init 3.30033444460513e+16 (wkb_reference's production constants: LambdaCDM 2.0636395964161516e+16, QCD 3.30033444460513e+16); z_end 0.1
+source grid: 2034 nodes, digest 21ffc126, protected 8; response grid: 178 nodes, digest 8610f1c8
+top response node z=2.941260663381532e+16; source nodes at or above it: 6; (N_source - 1) mod 12 = 5
+QuadSourceIntegral consumes responses strictly below z_source_sample[10] = 2.6212538259862692e+16 (main.py:3296-3304): responses excluded = 1
+wavenumbers 50; wall 1860.0 s
+
+## classification (type, quality): rows
+  WKB      complete    5017
+  mixed    complete    711
+  mixed    minimal     16
+  numeric  complete    3156
+  total 8900
+
+## Q2: _classify_crossover against the policy-free rule
+  rows compared 8900; equal on type, quality, crossover float (==) and crossover node store id: 8900; differing: 0
+  crossover nodes recovered by exact float equality: 727 of 727 mixed rows (each exactly one node)
+  first non-empty band reached on mixed rows: {'0': 711, '9': 16}
+  mixed rows with more than one candidate in that band: 727 of 727
+  distinct crossover_z over mixed/complete rows: 1 ['4.8769948e+15']
+  | k (/Mpc) | z_response | quality | band | candidates | crossover_z (highest, chosen) | lowest candidate | overlap nodes |
+  |---|---|---|---|---|---|---|---|
+  | 1.000000e+05 | 1.134781e+09 | complete | 0 | 885 | 4.8769947984e+15 | 3.2744376572e+09 | 1014 |
+  | 1.000000e+05 | 8.607029e+08 | complete | 0 | 896 | 4.8769947984e+15 | 2.5414581587e+09 | 1024 |
+  | 1.000000e+05 | 6.528217e+08 | complete | 0 | 896 | 4.8769947984e+15 | 2.5414581587e+09 | 1024 |
+  | 1.000000e+05 | 4.951491e+08 | complete | 0 | 896 | 4.8769947984e+15 | 2.5414581587e+09 | 1024 |
+  | 1.000000e+05 | 3.755582e+08 | complete | 0 | 896 | 4.8769947984e+15 | 2.5414581587e+09 | 1024 |
+  | 1.000000e+05 | 2.848516e+08 | complete | 0 | 896 | 4.8769947984e+15 | 2.5414581587e+09 | 1024 |
+  | 1.000000e+05 | 2.160529e+08 | complete | 0 | 896 | 4.8769947984e+15 | 2.5414581587e+09 | 1024 |
+  | 1.000000e+05 | 1.638707e+08 | complete | 0 | 896 | 4.8769947984e+15 | 2.5414581587e+09 | 1024 |
+  | 1.000000e+05 | 1.242919e+08 | complete | 0 | 896 | 4.8769947984e+15 | 2.5414581587e+09 | 1024 |
+  | 1.177502e+05 | 1.496134e+09 | complete | 0 | 873 | 4.8769947984e+15 | 4.3171324772e+09 | 1002 |
+  | 1.177502e+05 | 1.134781e+09 | complete | 0 | 885 | 4.8769947984e+15 | 3.2744376572e+09 | 1014 |
+  | 1.177502e+05 | 8.607029e+08 | complete | 0 | 888 | 4.8769947984e+15 | 3.0557798570e+09 | 1017 |
+  | 1.177502e+05 | 6.528217e+08 | complete | 0 | 888 | 4.8769947984e+15 | 3.0557798570e+09 | 1017 |
+  | 1.177502e+05 | 4.951491e+08 | complete | 0 | 888 | 4.8769947984e+15 | 3.0557798570e+09 | 1017 |
+  | 1.177502e+05 | 3.755582e+08 | complete | 0 | 888 | 4.8769947984e+15 | 3.0557798570e+09 | 1017 |
+  | 1.177502e+05 | 2.848516e+08 | complete | 0 | 888 | 4.8769947984e+15 | 3.0557798570e+09 | 1017 |

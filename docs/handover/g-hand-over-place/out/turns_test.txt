@@ -1,0 +1,12 @@
+nu=0.5: 220102 x from 1e-5 to 1e6; shipped: count right 220102, silently wrong 0 (largest x 0), raises 0 (largest x 0)
+    corrected against shipped where the count is right: 0 differ in any of the four values; amplitude, rate, dln m/dx differ at 0 of all points shipped returns; corrected phase off the unwrapped one at 0
+nu=0.69999999999999996: 220102 x from 1e-5 to 1e6; shipped: count right 146702, silently wrong 20256 (largest x 0.021498), raises 53144 (largest x 0.095575)
+    corrected against shipped where the count is right: 0 differ in any of the four values; amplitude, rate, dln m/dx differ at 0 of all points shipped returns; corrected phase off the unwrapped one at 0
+nu=0.69999999999999996: 220102 x from 1e-5 to 1e6; shipped: count right 146579, silently wrong 20459 (largest x 0.0215), raises 53064 (largest x 0.095552)
+    corrected against shipped where the count is right: 0 differ in any of the four values; amplitude, rate, dln m/dx differ at 0 of all points shipped returns; corrected phase off the unwrapped one at 0
+nu=1.5: 220102 x from 1e-5 to 1e6; shipped: count right 126213, silently wrong 26053 (largest x 0.14911), raises 67836 (largest x 0.46895)
+    corrected against shipped where the count is right: 0 differ in any of the four values; amplitude, rate, dln m/dx differ at 0 of all points shipped returns; corrected phase off the unwrapped one at 26053
+nu=1.7: 220102 x from 1e-5 to 1e6; shipped: count right 122727, silently wrong 27098 (largest x 0.18909), raises 70277 (largest x 0.56195)
+    corrected against shipped where the count is right: 0 differ in any of the four values; amplitude, rate, dln m/dx differ at 0 of all points shipped returns; corrected phase off the unwrapped one at 27098
+nu=0.7 through x=0.5, 4001 neighbouring doubles: largest step 3.3306690738754696e-16 end to end 3.748668042646841e-13 expected 3.7481893220234383e-13
+nu=0.7 from 1e-5 to 60, 200001 points: smallest step 1.1027373179282107e-11 (increasing) largest step over rate*dx 1.0000156076475613
