@@ -1,7 +1,8 @@
 # The perturbation sound speed — implementation state
 
 **Last updated:** 2026-12-26 · **Status: 1 / 2 prompts landed.** Prompt 01 made the switch on 2026-12-26: `wPerturbations` on `QCD_Cosmology`
-is $dp/d\rho$ of the plasma, with no clamp (README §7 D2), and nothing outside $c_s^2$ moved. Prompt 02, the rehearsal pairs, can now be written.
+is $dp/d\rho$ of the plasma, with no clamp (README §7 D2), and nothing outside $c_s^2$ moved. Prompt 02, the rehearsal pairs, was written the same day. It runs once
+01 and this plan are pushed and the user gives a Mac Studio window of about 13 hours.
 
 **Campaign:** [`README.md`](README.md) · **Audit:** [`AUDIT.md`](AUDIT.md)
 
@@ -10,7 +11,7 @@ is $dp/d\rho$ of the plasma, with no clamp (README §7 D2), and nothing outside 
 | # | Prompt | Covers | Model | Written? | Landed? | Commit | Log |
 |---|---|---|---|---|---|---|---|
 | 01 | [The adiabatic sound speed](01-the-adiabatic-sound-speed.md) | **S1**, **S2** | Opus | ✍️ 2026-12-24 | ✅ 2026-12-26 | *"Give the transfer function the plasma's dp/drho"* | [log](logs/01-the-adiabatic-sound-speed.md) |
-| 02 | Certify the switch with rehearsal pairs | **S3** | Opus to write; Sonnet to run | ⬜ next | ⬜ | — | — |
+| 02 | [Certify the switch with rehearsal pairs](02-certify-the-switch-with-rehearsal-pairs.md) | **S3** | Sonnet to run | ✍️ 2026-12-26 | ⬜ next | — | — |
 
 ## 2. Items
 

@@ -844,7 +844,7 @@ to DatastoreKit, where it stays open (`docs/OPEN_ISSUES.md` §1.2 there); its ro
 ### 1.16 The perturbation sound-speed campaign
 
 [`prompts/perturbation-sound-speed/`](../prompts/perturbation-sound-speed/README.md) was seeded on 2026-09-29 with an audit and
-planned on 2026-12-24: two prompts, the first landed on 2026-12-26. It switches the $c_s^2$ that the transfer function reads from $p/\rho$ to
+planned on 2026-12-24: two prompts. The first landed on 2026-12-26 and the second is written. It switches the $c_s^2$ that the transfer function reads from $p/\rho$ to
 $dp/d\rho$, and nothing else. **It comes before `handover` 29a, 30a and 30b** (`handover` README §3). The second row below is a separate
 error that the switch does not cure, and is settled after the campaign and before 29a.
 

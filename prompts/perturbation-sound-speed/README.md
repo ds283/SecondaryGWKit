@@ -49,15 +49,16 @@ value that moves on QCD moves because of $c_s^2$.
 | # | Prompt | Where | What it decides or certifies | Written? |
 |---|---|---|---|---|
 | 01 | [The adiabatic sound speed](01-the-adiabatic-sound-speed.md) | laptop, worktree, Ray-free | the switch, its tests, the recorded values that follow it, and the start test of AUDIT.md §8 as a measurement | ✍️ yes |
-| 02 | Certify the switch with rehearsal pairs | Mac Studio, under the lock | rule 7: LambdaCDM bit-identical; on QCD only the $T$ side moves | held until 01 lands |
+| 02 | [Certify the switch with rehearsal pairs](02-certify-the-switch-with-rehearsal-pairs.md) | Mac Studio, under the lock, about 13 h | rule 7: LambdaCDM bit-identical; on QCD only the $T$ side moves; how far the source integral moves | ✍️ yes |
 
-**02, in brief.** It is written once 01 has landed, because its predictions come from 01's tree.
+**02, in brief.** It was written on 2026-12-26, once 01 had landed, because its predictions come from 01's tree.
 - **Two pairs**, before and after 01, through `RunDrivers/scoped_pipeline_run.py`, with `handover` 24's `main.py` arguments. LambdaCDM: three $k$
   from $10^5$ to $10^6$/Mpc. QCD: three $k$ from $2\times10^6$ to $3\times10^8$/Mpc, not 24's $3.6405\times10^6$, where one grid node moves.
 - **The comparison.** 01 changes `T_z_representation` from 6 to 7, so every QCD identity changes. Read each store at its own tree with `--read`, then use
   `--compare` with `--pair 'row:QCD_Cosmology:T_z_representation=6->T_z_representation=7'`. A `key:` spec is refused, because both stores have the column.
-  Checked on two fixture stores: every class but `QCD_Cosmology` pairs.
-- **Predictions fixed before the builds:** LambdaCDM is bit-identical in every class. On QCD the background's $H$, $\epsilon$, $w$ and $\tau$,
+  Checked on two fixture stores: every class but `QCD_Cosmology` pairs. The LambdaCDM pair is compared without it: the tool refuses a spec that pairs no row.
+- **Predictions fixed before the builds:** LambdaCDM is bit-identical in every class, but for two things that are not values of that model: the unused `QCD_Cosmology`
+  row that every store holds, and the key `reused` in `GkWKBIntegration`'s metadata, which depends on scheduling. On QCD the background's $H$, $\epsilon$, $w$ and $\tau$,
   the exit times and every $G$ class are bit-identical. The background's $c_s^2$ columns, `cs_tau` and `friction_F`, and every $T$, `QuadSource`
   and `QuadSourceIntegral` value may move.
 - **It reports** how far the source integral moves on QCD. Nothing has measured that yet.
@@ -75,7 +76,7 @@ the board and [`docs/OPEN_ISSUES.md`](../../docs/OPEN_ISSUES.md) in the same com
 ## 5. Acceptance
 
 1. `wPerturbations` on `QCD_Cosmology` is $\rho_r/(\rho_r+\rho_m)$ times $1/(3 + d\ln g_s/d\ln T)$, and all eight test roots pass.
-2. 02's LambdaCDM pair is bit-identical, and its QCD pair moves nothing outside the predicted classes.
+2. 02's LambdaCDM pair is bit-identical but for the two exceptions named in §3, and its QCD pair moves nothing outside the predicted classes.
 3. The start test's result at the 50 $k$ is recorded, whatever it is. **It is not a pass condition:** the switch cannot reach LambdaCDM's
    $2.5\times10^{-6}$ while the two fits disagree (AUDIT.md §9.3). *Measured 2026-12-26: it comes within a factor of about two in the
    median, 5.4e-6, and 3.0e-5 at most (log 01, Q4).*
