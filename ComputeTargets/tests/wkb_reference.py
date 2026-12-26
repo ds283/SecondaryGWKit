@@ -89,7 +89,7 @@ PRODUCTION_K_GRID_INV_MPC = np.logspace(
 # **There is one anchor per cosmology, not one for both.** This constant's comment used to say
 # it was "the top of the universal source grid on both production cosmologies", and that was
 # false: the value is LambdaCDM's. QCD's own anchor is 60% higher, and the difference is not
-# cosmetic -- the version-2 density criterion guards 53 nodes at QCD's anchor and none at
+# cosmetic -- the version-2 density criterion guards 52 nodes at QCD's anchor and none at
 # LambdaCDM's, and before prompt 02a of ``prompts/tolerance-convergence`` it raised outright, so
 # a QCD production run could not build its source grid
 # (``[01-v2-density-raises-at-the-qcd-production-anchor]``). Prompts 03, 04 and 06 are chartered

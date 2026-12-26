@@ -86,6 +86,18 @@ class GenericEOSBase(ABC):
         """
         raise NotImplementedError
 
+    @abstractmethod
+    def dlnGs_dlnT(self, T: float) -> float:
+        """
+        Compute d ln g_S / d ln T at temperature T, the logarithmic slope of Gs(T).
+        Abstract, with no default: zero would silently make cs2(T) the radiation value 1/3 for an
+        equation of state whose g_S runs.
+        T should be regarded as a dimensionful quantity, measured in the given UnitsLike system
+        :param T: dimensionful temperature T
+        :return: dimensionless slope
+        """
+        raise NotImplementedError
+
     @property
     def break_temperatures_GeV(self) -> tuple:
         """
@@ -153,3 +165,23 @@ class GenericEOSBase(ABC):
         # )
 
         return w
+
+    def cs2(self, T: float) -> float:
+        """
+        Squared sound speed of the plasma, c_s^2 = dp/drho = 1 / (3 + d ln g_S/d ln T).
+
+        In thermal equilibrium with no chemical potential, rho + p = T s and dp = s dT, so
+        drho = T ds. With s proportional to g_S T^3,
+
+            dp/drho = s / (T ds/dT) = 1 / (3 + d ln g_S/d ln T).
+
+        This is not w(T) = p/rho. They differ by dp/drho - p/rho = rho dw/drho, which vanishes only
+        while w is constant. A pressure perturbation of the plasma responds with dp/drho, so this is
+        what the transfer-function equation needs; the background's p/rho is w(T).
+        ([00-perturbation-sound-speed-is-p-over-rho-not-dp-drho], prompts/perturbation-sound-speed)
+
+        T should be regarded as a dimensionful quantity, measured in the given UnitsLike system
+        :param T: dimensionful temperature T
+        :return: dimensionless c_s^2
+        """
+        return 1.0 / (3.0 + self.dlnGs_dlnT(T))

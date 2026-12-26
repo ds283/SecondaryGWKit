@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-24 · **161 open** across twenty-two campaigns.
+**Last updated:** 2026-12-26 · **161 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -844,13 +844,13 @@ to DatastoreKit, where it stays open (`docs/OPEN_ISSUES.md` §1.2 there); its ro
 ### 1.16 The perturbation sound-speed campaign
 
 [`prompts/perturbation-sound-speed/`](../prompts/perturbation-sound-speed/README.md) was seeded on 2026-09-29 with an audit and
-planned on 2026-12-24: two prompts, the first written. It switches the $c_s^2$ that the transfer function reads from $p/\rho$ to
+planned on 2026-12-24: two prompts, the first landed on 2026-12-26. It switches the $c_s^2$ that the transfer function reads from $p/\rho$ to
 $dp/d\rho$, and nothing else. **It comes before `handover` 29a, 30a and 30b** (`handover` README §3). The second row below is a separate
 error that the switch does not cure, and is settled after the campaign and before 29a.
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[00-perturbation-sound-speed-is-p-over-rho-not-dp-drho]` | perturbation-sound-speed | `wPerturbations` returns $p/\rho$ where $T$ needs $dp/d\rho = 1/(3 + d\ln g_s/d\ln T)$. On QCD, $T$ at 0.02 GeV is wrong by 2 % to 8 %. Prompts 01 and 02. |
+| `[00-perturbation-sound-speed-is-p-over-rho-not-dp-drho]` | perturbation-sound-speed | **Narrowed 2026-12-26** by prompt 01: `wPerturbations` now returns $dp/d\rho = 1/(3 + d\ln g_s/d\ln T)$, not $p/\rho$. Existing QCD stores hold the old $T$, wrong by 2 % to 8 % at 0.02 GeV. Closes with prompt 02's rehearsal pairs. |
 | `[00-the-g-rho-and-g-s-fits-disagree]` | perturbation-sound-speed | The $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together: the $w$ implied by the code's own $H$ is off `wBackground` by up to 0.032 at 0.144 GeV. Leaves up to 0.9 % in $T$ after the switch. Needs the user's decision before `handover` 29a, since a repair changes $H$ and every QCD value. |
 | `[00-the-matter-weighting-of-cs2-is-p-over-rho]` | perturbation-sound-speed | `wPerturbations` weights the plasma by $\rho_r/(\rho_r+\rho_m)$ on every model, which is $p/\rho$ and not $dp/d\rho$. Left alone by the user's decision; effect on the source integral not measured. |
 

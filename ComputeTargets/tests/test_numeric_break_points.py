@@ -455,6 +455,9 @@ class TestDeclaration(unittest.TestCase):
             def Gs(self, T: float) -> float:
                 return 1.0
 
+            def dlnGs_dlnT(self, T: float) -> float:
+                return 0.0
+
         eos = _Smooth(self.units)
         self.assertEqual(eos.break_temperatures_GeV, ())
         self.assertEqual(eos.discontinuity_temperatures_GeV, ())

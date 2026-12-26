@@ -86,6 +86,9 @@ class PureRadiationEOS(GenericEOSBase):
     def Gs(self, T: float) -> float:
         return self._g
 
+    def dlnGs_dlnT(self, T: float) -> float:
+        return 0.0
+
 
 def lambdaCDM_gstar(Neff: float) -> float:
     """

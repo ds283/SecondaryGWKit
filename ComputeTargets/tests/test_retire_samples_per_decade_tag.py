@@ -48,8 +48,8 @@ Four things are asserted here, in the order prompt 16 section 3 states them:
 
 4. **Neither version constant moved.** ``SOURCE_GRID_CONSTRUCTION_VERSION`` is still 2 -- nothing
    about how the grid is built changes here, only what is said about it -- and
-   ``LambdaCDM_GenericEOS.T_Z_REPRESENTATION_VERSION`` is still 6, since no ``CosmologyModels/``
-   file is touched.
+   ``LambdaCDM_GenericEOS.T_Z_REPRESENTATION_VERSION`` was still 6, since no ``CosmologyModels/``
+   file was touched. ``prompts/perturbation-sound-speed`` prompt 01 has since raised it to 7.
 
 Nothing here needs Ray or a datastore: item 3 runs against a real in-memory SQLite database built
 from the production factories' own ``register()``, exactly as ``test_run_identity.py`` does.
@@ -113,7 +113,7 @@ class TestNeitherVersionConstantMoved(unittest.TestCase):
         self.assertEqual(SOURCE_GRID_CONSTRUCTION_VERSION, 2)
 
     def test_the_representation_version_is_unchanged(self):
-        self.assertEqual(LambdaCDM_GenericEOS.T_Z_REPRESENTATION_VERSION, 6)
+        self.assertEqual(LambdaCDM_GenericEOS.T_Z_REPRESENTATION_VERSION, 7)
 
 
 class TestRemovingATagFromTheLookupBroadensIt(unittest.TestCase):

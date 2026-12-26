@@ -35,7 +35,8 @@ def _Tk_correction_terms(
 def Tk_omegaEff_sq_leading(model: BackgroundModel, k: float, z: float) -> float:
     """
     The leading part of the transfer-function Liouville-Green frequency, ``w (k/H)^2`` with
-    ``w = c_s^2 = wPerturbations`` (the author's convention in this sector).
+    ``w = c_s^2 = wPerturbations``: the sound speed of the perturbed fluid, and not the
+    background's ``w``, from which it differs wherever ``g_*`` runs.
 
     Its square root is ``k c_s/H``, so the leading part of the transfer-function phase is ``k``
     times the **sound horizon** ``tau_s = int c_s dz/H``: again a ``k``-independent function of

@@ -987,7 +987,7 @@ def source_grid_spacing_profile(
         # Not a warning to be ignored: this count is the direct measure of how far
         # residual_node_range's band overreaches the region where the Liouville-Green expansion
         # exists, and [01-density-criterion-imposed-outside-the-wkb-region] is the decision it
-        # feeds. Zero on both published grids, 53 on QCD at QCD's own anchor.
+        # feeds. Zero on both published grids, 52 on QCD at QCD's own anchor.
         print(
             f"   @@ the curvature criterion guarded {guarded_total} node(s) of {band_total} "
             f"band-node evaluation(s) ({guarded_total / band_total:.3e}) where the "

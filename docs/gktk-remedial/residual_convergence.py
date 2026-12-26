@@ -280,15 +280,15 @@ def integrand_keys():
 #   QCD_EOS.G / Gs switch between the Saikawa-Shirai fit and an asymptotic constant at T_LO,
 #   T_120_MEV and T_HI, and the pieces do not match, so rho_r -- and therefore H(z) -- is
 #   discontinuous there;
-#   QCD_EOS.w clamps its argument to EOS_T_LO below EOS_T_LO, so wPerturbations (the campaign's
-#   c_s^2) has a break there, which reaches c_s/H, the friction integrand and rho_T.
+#   QCD_EOS.w clamps its argument to EOS_T_LO below EOS_T_LO, so wBackground has a kink there.
 #
 # EOS_T_LO is *not* one of the two boundaries prompt 01 found: it is a third break point in range,
-# above T_LO, that only the c_s^2-dependent integrands see, and it is a kink rather than a jump
-# (measured: the value of c_s^2 is continuous to 7e-15, its u-derivative is not).
+# above T_LO. None of the integrands measured here sees it. Until 2026-12-26 wPerturbations (the
+# campaign's c_s^2) was p/rho, from w, and so had the same kink; it is now dp/drho, which is not
+# clamped (prompts/perturbation-sound-speed prompt 01).
 QCD_BREAK_TEMPERATURES_GEV = (
     ("T_LO", QCD_EOS.T_LO, "G(T), Gs(T) -> H(z)"),
-    ("EOS_T_LO", QCD_EOS.EOS_T_LO, "w(T) -> c_s^2"),
+    ("EOS_T_LO", QCD_EOS.EOS_T_LO, "w(T) -> wBackground"),
     ("T_120_MEV", QCD_EOS.T_120_MEV, "G(T), Gs(T) -> H(z)"),
     ("T_HI", QCD_EOS.T_HI, "G(T), Gs(T) -> H(z)"),
 )
@@ -1937,8 +1937,8 @@ def main(args):
     # one-sided u-derivative of c_s^2. Everything is evaluated a hair either side of the crossing,
     # far closer than the T(z) spline's own knot spacing, so what is measured is the EOS branch
     # change and not the smooth variation with z. The derivative column is what separates a jump
-    # (G, Gs at T_LO and T_120_MEV) from a kink (w clamped at EOS_T_LO, where the value is
-    # continuous to rounding but the slope is not).
+    # (G, Gs at T_LO and T_120_MEV) from a kink. c_s^2 has neither at EOS_T_LO, where only w is
+    # clamped.
     for entry in geometry["branch_boundaries"]:
         u = entry["u"]
         z_below, z_above = expm1(u - 1.0e-10), expm1(u + 1.0e-10)

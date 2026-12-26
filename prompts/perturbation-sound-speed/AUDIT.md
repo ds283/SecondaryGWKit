@@ -373,6 +373,10 @@ and phase difference in rad. That version obeys $d\rho = T\,ds$; it is a referen
 construction, but with these fits that $c_s^2$ falls from 0.291 to 0.198 across the join at 0.12 GeV, so it is not a usable
 definition there. The switch goes from 0.2714 to 0.2701.
 
+*Corrected 2026-12-26 by prompt 01: the 1.7e-3 comes from the $w$ used to normalise the start, not from $T$. This section divides out
+$c_*(w)$ at $w_H$; §8's script does it at `wBackground`, and then the switch gives 5.4e-6 in the median and 3.0e-5 at most over the
+50 $k$ (log 01, Q4). With `wBackground`, $H^2(1+w) \propto Ts$ obeys $d\ln/dN = -3(1+c_s^2)$ exactly, whatever $g_\rho$ is.*
+
 ### 9.4 Below 2 MeV the clamp is the wrong choice
 
 $g_s$ is constant below `T_LO` $= 10^{-5}$ GeV, where $c_s^2$ must be 1/3. Holding $c_s^2$ at its 2 MeV value (0.3324) keeps it from

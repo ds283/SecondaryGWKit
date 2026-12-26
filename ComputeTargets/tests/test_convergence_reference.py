@@ -80,7 +80,9 @@ from Units import Mpc_units
 GRID_FINGERPRINTS = {
     (SOURCE_GRID_V0, None): (1732, "0960e169"),
     (SOURCE_GRID_V1, "QCD"): (1773, "81c6e682"),
-    (SOURCE_GRID_V2, "QCD"): (1996, "4849552b"),
+    # 1996 / 4849552b until prompts/perturbation-sound-speed prompt 01 made c_s^2 dp/drho: the
+    # density criterion reads it
+    (SOURCE_GRID_V2, "QCD"): (2001, "54563f76"),
     (SOURCE_GRID_V1, "LambdaCDM"): (1732, "0960e169"),
     (SOURCE_GRID_V2, "LambdaCDM"): (1778, "60a3205a"),
 }

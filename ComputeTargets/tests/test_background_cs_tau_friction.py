@@ -679,8 +679,8 @@ class TestProductionModels(unittest.TestCase):
         """
         Prompt 04 §3 test 3: the JSON's three short baselines *and* the production intervals
         that carry the equation-of-state break points -- the two Hubble branch boundaries, the
-        c_s^2 kink at EOS_T_LO, and the steepest c_s^2 transition -- read from prompt 02's
-        geometry block.
+        declared point EOS_T_LO (a c_s^2 kink until ``prompts/perturbation-sound-speed`` prompt
+        01), and the steepest c_s^2 transition -- read from prompt 02's geometry block.
         """
         block = self.s.references["models"]["QCDModel"]
         geometry = self.s.references["convergence"]["geometry"]["QCDModel"]

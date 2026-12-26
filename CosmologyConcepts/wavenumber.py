@@ -260,13 +260,13 @@ SOURCE_GRID_SPLINE_EDGE_FACTOR = 10.0
 # Measured, at production geometry -- fifty wavenumbers, both sectors, 100 samples per decade of z:
 #
 #     cosmology / anchor                       guarded    band    worst single band
-#     QCD at LambdaCDM's anchor (1996 samples)       0   136492            0
+#     QCD at LambdaCDM's anchor (2001 samples)       0   136477            0
 #     LambdaCDM at its own anchor (1778)             0   150932            0
-#     QCD at its own anchor (2034)                  53   136453     7.716e-04
+#     QCD at its own anchor (2034)                  52   136444     7.704e-04
 #
-# The only production case that guards anything reaches **7.716e-04** of a band -- one node of
-# 1,304, on 53 of the 100 (k, sector) cases -- and that figure is stable at every relative
-# perturbation of z_init from 1e-16 to 1e-8, so it is not one float's accident. 0.05 sits **64.8x**
+# The only production case that guards anything reaches **7.704e-04** of a band -- one node of
+# 1,298, on 52 of the 100 (k, sector) cases -- and that figure is stable at every relative
+# perturbation of z_init from 1e-16 to 1e-8, so it is not one float's accident. 0.05 sits **64.9x**
 # above it. The margin is deliberately large in that direction and small in the other: at 5% of a
 # band, 95% of its nodes remain to fit the log-interpolation from, so anything that trips this
 # ceiling is a misplaced band rather than a boundary effect, which is the distinction the constant

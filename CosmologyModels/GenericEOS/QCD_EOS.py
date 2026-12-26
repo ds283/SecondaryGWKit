@@ -1,5 +1,5 @@
 from math import exp, log, pow
-from typing import Mapping
+from typing import Mapping, Tuple
 
 from CosmologyModels.GenericEOS.GenericEOS import (
     GenericEOSBase,
@@ -90,6 +90,11 @@ def polynomial_sum(coeffs: Mapping[int, float], x: float) -> float:
     return sum(c * pow(x, i) for i, c in coeffs.items())
 
 
+def polynomial_slope(coeffs: Mapping[int, float], x: float) -> float:
+    """Derivative of polynomial_sum with respect to x"""
+    return sum(i * c * pow(x, i - 1) for i, c in coeffs.items() if i > 0)
+
+
 # Fitting functions for energy density
 def f_rho(x: float) -> float:
     """Low-temperature fitting function for fermion energy density"""
@@ -105,24 +110,56 @@ def b_rho(x: float) -> float:
     )
 
 
-# Fitting functions for entropy density
+# Fitting functions for entropy density, exp(-r x) (1 + p1 x + p2 x^2 + p3 x^3), as (r, p1, p2, p3).
+# Gs and dlnGs_dlnT both read these, and GS_LOW_* below, so that the value and its derivative cannot
+# come from different numbers.
+f_s_coeffs = (1.04190, 1.03400, 0.456426, 0.0595249)
+b_s_coeffs = (1.03365, 1.03397, 0.342548, 0.0506182)
+
+
+def exp_cubic(coeffs: Tuple[float, float, float, float], x: float) -> float:
+    """exp(-r x) (1 + p1 x + p2 x^2 + p3 x^3)"""
+    r, p1, p2, p3 = coeffs
+    return exp(-r * x) * (1.0 + p1 * x + p2 * (x * x) + p3 * (x * x * x))
+
+
+def exp_cubic_slope(coeffs: Tuple[float, float, float, float], x: float) -> float:
+    """Derivative of exp_cubic with respect to x"""
+    r, p1, p2, p3 = coeffs
+    return exp(-r * x) * (
+        (p1 + 2.0 * p2 * x + 3.0 * p3 * (x * x))
+        - r * (1.0 + p1 * x + p2 * (x * x) + p3 * (x * x * x))
+    )
+
+
 def f_s(x: float) -> float:
     """Low-temperature fitting function for fermion entropy"""
-    return exp(-1.04190 * x) * (
-        1.0 + 1.03400 * x + 0.456426 * (x * x) + 0.0595249 * (x * x * x)
-    )
+    return exp_cubic(f_s_coeffs, x)
 
 
-def b_s(x: float) -> float:
-    """Low-temperature fitting function for boson entropy"""
-    return exp(-1.03365 * x) * (
-        1.0 + 1.03397 * x + 0.342548 * (x * x) + 0.0506182 * (x * x * x)
-    )
+# S_fit = 1 + S_FIT_FERMION f_s
+S_FIT_FERMION = 7.0 / 4.0
 
 
 def S_fit(x: float) -> float:
     """Combined entropy fitting function"""
-    return 1.0 + (7.0 / 4.0) * f_s(x)
+    return 1.0 + S_FIT_FERMION * f_s(x)
+
+
+# Eq. (C.4) of 1803.01038 v2, g_S below 120 MeV:
+#   GS_LOW_CONSTANT + GS_LOW_S_FIT S_fit(M_e/T) + sum of (coefficient) (function)(mass/T)
+GS_LOW_CONSTANT = 2.008
+GS_LOW_S_FIT = 1.923
+GS_LOW_TERMS = (
+    (3.442, M_e, f_s_coeffs),
+    (3.468, M_mu, f_s_coeffs),
+    (1.034, M_pi0, b_s_coeffs),
+    (2.068, M_piplus, b_s_coeffs),
+    (4.16, M_1, b_s_coeffs),
+    (30.55, M_2, b_s_coeffs),
+    (90.0, M_3, b_s_coeffs),
+    (6209.0, M_4, b_s_coeffs),
+)
 
 
 class QCD_EOS(GenericEOSBase):
@@ -159,9 +196,9 @@ class QCD_EOS(GenericEOSBase):
         """
         Where this parametrization changes analytic form. G and Gs switch pieces at T_LO,
         T_120_MEV and T_HI and the pieces do not join continuously (H(z) jumps by 4.4e-4 at T_LO
-        and 1.0e-4 at T_120_MEV on the production grid); w clamps its argument at EOS_T_LO, so
-        c_s^2 is continuous there but its slope is not. Measured in
-        docs/gktk-remedial/RESIDUAL-CONVERGENCE.md §2.
+        and 1.0e-4 at T_120_MEV on the production grid); w clamps its argument at EOS_T_LO, so it
+        is continuous there but its slope is not. cs2 does not clamp, and is smooth at EOS_T_LO.
+        Measured in docs/gktk-remedial/RESIDUAL-CONVERGENCE.md §2.
         """
         return (
             QCD_EOS.T_LO,
@@ -175,7 +212,7 @@ class QCD_EOS(GenericEOSBase):
         """
         Which of the four break temperatures are *jumps*: T_LO, T_120_MEV and T_HI, where G and Gs
         change analytic form and the pieces do not meet. EOS_T_LO is not one of them -- w clamps
-        its argument there, so w, and hence c_s^2, is continuous and only its slope is not.
+        its argument there, so w is continuous and only its slope is not.
 
         Measured across each temperature at a relative separation of 1e-12 in T
         (prompts/GkTk-remedial, log 18; the numbers below are that measurement, not the prose of
@@ -189,6 +226,10 @@ class QCD_EOS(GenericEOSBase):
 
         At EOS_T_LO the differences scale linearly with the separation, which is what identifies
         them as rounding of a continuous function rather than a step.
+
+        cs2, measured the same way (prompts/perturbation-sound-speed, log 01), steps by -4.61e-3
+        relative at T_120_MEV and +1.15e-4 at T_HI, and is continuous at T_LO and EOS_T_LO, so it
+        adds nothing to this set.
         """
         return (
             QCD_EOS.T_LO,
@@ -252,20 +293,61 @@ class QCD_EOS(GenericEOSBase):
             )
         elif QCD_EOS.T_LO <= T_in_GeV <= QCD_EOS.T_120_MEV:
             # Eq. (C.4) of 1803.01038 v2
-            return (
-                2.008
-                + 1.923 * S_fit(M_e / T_in_GeV)
-                + 3.442 * f_s(M_e / T_in_GeV)
-                + 3.468 * f_s(M_mu / T_in_GeV)
-                + 1.034 * b_s(M_pi0 / T_in_GeV)
-                + 2.068 * b_s(M_piplus / T_in_GeV)
-                + 4.16 * b_s(M_1 / T_in_GeV)
-                + 30.55 * b_s(M_2 / T_in_GeV)
-                + 90.0 * b_s(M_3 / T_in_GeV)
-                + 6209.0 * b_s(M_4 / T_in_GeV)
-            )
+            g_s = GS_LOW_CONSTANT + GS_LOW_S_FIT * S_fit(M_e / T_in_GeV)
+            # a plain loop: sum() of floats is compensated since Python 3.12, which could move g_s
+            # by an ulp
+            for coefficient, mass, coeffs in GS_LOW_TERMS:
+                g_s += coefficient * exp_cubic(coeffs, mass / T_in_GeV)
+            return g_s
         else:
             return LOW_T_G_S_STAR  # Low temperature limit
+
+    def dlnGs_dlnT(self, T: float) -> float:
+        """
+        Compute d ln g_S / d ln T, the analytic derivative of the piece of the fit that Gs(T) uses at
+        the same T. The comparisons are the same as in Gs, so value and derivative never come from
+        different pieces. At T_120_MEV the pieces' slopes differ, and so c_s^2 steps there; a finite
+        difference that straddles the join is wrong by far more than the step.
+
+        Unlike w, this does not clamp T at EOS_T_LO. The formula c_s^2 = 1/(3 + d ln g_S/d ln T) is
+        not right between T_LO and EOS_T_LO, where neutrinos and photons have separate temperatures,
+        but it does return to exactly 1/3 below T_LO, where g_S is constant. Held at its value at
+        EOS_T_LO, 0.3324, c_s^2 would never return to 1/3, and the sound phase k int c_s dz/H would
+        drift without limit: at k = 10^6/Mpc it is off by -352 rad by z = 10^6, against a constant
+        -31 rad without the clamp (prompts/perturbation-sound-speed, AUDIT.md section 9.4, and
+        README.md section 7 D2).
+        :param T: dimensionful temperature T
+        :return: dimensionless slope
+        """
+
+        T_in_GeV = T / self._units.GeV
+
+        if T_in_GeV > QCD_EOS.T_HI:
+            return 0.0
+        elif QCD_EOS.T_120_MEV <= T_in_GeV <= QCD_EOS.T_HI:
+            # g_s = (a/b) / (1 + c/d), with a, b, c, d polynomials in log T
+            x = log(T_in_GeV)
+            a, b, c, d = (
+                polynomial_sum(coeffs, x)
+                for coeffs in (a_coeffs, b_coeffs, c_coeffs, d_coeffs)
+            )
+            da, db, dc, dd = (
+                polynomial_slope(coeffs, x)
+                for coeffs in (a_coeffs, b_coeffs, c_coeffs, d_coeffs)
+            )
+            return da / a - db / b - (dc * d - c * dd) / (d * (c + d))
+        elif QCD_EOS.T_LO <= T_in_GeV <= QCD_EOS.T_120_MEV:
+            # d/d ln T of f(m/T) is -(m/T) f'(m/T)
+            x_e = M_e / T_in_GeV
+            slope = (
+                -GS_LOW_S_FIT * S_FIT_FERMION * x_e * exp_cubic_slope(f_s_coeffs, x_e)
+            )
+            for coefficient, mass, coeffs in GS_LOW_TERMS:
+                x = mass / T_in_GeV
+                slope -= coefficient * x * exp_cubic_slope(coeffs, x)
+            return slope / self.Gs(T)
+        else:
+            return 0.0
 
     # override equation of state implementation
     def w(self, T: float) -> float:

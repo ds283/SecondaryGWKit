@@ -34,8 +34,10 @@ from Units.base import UnitsLike
 TAU_GAUSS_ORDER = 4
 
 # Gauss-Legendre orders for the two transfer-function primitives, fixed by the same measurement
-# (N_cs_tau = N_F = 4; maximum increment error at order 4 under the break-point scheme is
-# 4.55e-15 for c_s/H and 7.53e-16 for the friction integrand on QCD_Cosmology). They are named
+# (N_cs_tau = N_F = 4). On QCD_Cosmology the largest relative increment error at order 4 is 7.9e-14
+# for c_s/H and 7.9e-15 for the friction integrand with the intervals split at the break points, as
+# here, and 6.4e-15 and 9.9e-16 with them split at the knots of T(z) as well (the convergence block
+# of ComputeTargets/tests/wkb_reference_data.json, with c_s^2 = dp/drho). They are named
 # separately from TAU_GAUSS_ORDER so that a future re-measurement can move one without the
 # others, but while all three agree the tables share main.py's single IntegrationSolver
 # registration (see TAU_SOLVER_LABEL below, and [03-integrationsolver-stepping-minimum-lookup]).
@@ -307,9 +309,12 @@ ModelFunctions = namedtuple(
 
 def _sound_speed_sq(cosmology, z: float) -> float:
     """
-    ``c_s^2 = wPerturbations(z)`` (the author's convention in the transfer-function sector),
-    refused if negative: a negative squared sound speed has no sound horizon, and silently
-    propagating a NaN through the table would be worse than stopping here.
+    ``c_s^2 = wPerturbations(z)``, refused if negative: a negative squared sound speed has no sound
+    horizon, and silently propagating a NaN through the table would be worse than stopping here.
+
+    It is ``delta p / delta rho`` of the perturbed fluid. That equals ``p/rho`` only for constant
+    ``w``; on an equation of state whose ``g_*`` runs, ``wPerturbations`` is built from the plasma's
+    ``dp/drho`` (``GenericEOSBase.cs2``).
     """
     cs_sq = cosmology.wPerturbations(z)
     if cs_sq < 0.0:

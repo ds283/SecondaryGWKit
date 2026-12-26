@@ -77,7 +77,8 @@ the board and [`docs/OPEN_ISSUES.md`](../../docs/OPEN_ISSUES.md) in the same com
 1. `wPerturbations` on `QCD_Cosmology` is $\rho_r/(\rho_r+\rho_m)$ times $1/(3 + d\ln g_s/d\ln T)$, and all eight test roots pass.
 2. 02's LambdaCDM pair is bit-identical, and its QCD pair moves nothing outside the predicted classes.
 3. The start test's result at the 50 $k$ is recorded, whatever it is. **It is not a pass condition:** the switch cannot reach LambdaCDM's
-   $2.5\times10^{-6}$ while the two fits disagree (AUDIT.md §9.3).
+   $2.5\times10^{-6}$ while the two fits disagree (AUDIT.md §9.3). *Measured 2026-12-26: it comes within a factor of about two in the
+   median, 5.4e-6, and 3.0e-5 at most (log 01, Q4).*
 
 ## 6. After this campaign
 

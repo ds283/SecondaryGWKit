@@ -1084,11 +1084,13 @@ class TestTheConstructionVersionNamesThisAlgorithm(unittest.TestCase):
         self.assertEqual(redshift_grid_digest(smooth.z_values), "0960e169")
 
         production_qcd = _production_grid(cosmology)
-        self.assertEqual(len(production_qcd.z_values), 1996)
-        # a2c32f67 until prompt 09, for the same single moved sample as above; the count is
-        # unchanged, and LambdaCDM's digest below is unchanged, because its closed form *is* its
-        # answer and it never reaches the feature path at all
-        self.assertEqual(redshift_grid_digest(production_qcd.z_values), "4849552b")
+        # 1996 samples / a2c32f67 until prompt 09, for the same single moved sample as above, and
+        # 1996 / 4849552b until prompts/perturbation-sound-speed prompt 01, which made c_s^2
+        # dp/drho: the density criterion reads it in the transfer-function sector. LambdaCDM's
+        # digest below did not move either time: its equality redshifts are closed forms, and its
+        # c_s^2 did not change
+        self.assertEqual(len(production_qcd.z_values), 2001)
+        self.assertEqual(redshift_grid_digest(production_qcd.z_values), "54563f76")
 
         production_lcdm = _production_grid(
             LambdaCDM(store_id=0, units=Mpc_units(), params=Planck2018())
@@ -1143,7 +1145,7 @@ class TestTheCriterionBuildsAtEveryProductionAnchor(unittest.TestCase):
 
     def test_the_published_grids_are_bit_identical_and_guard_nothing(self):
         for label, cosmology, samples, digest in (
-            ("QCD at LambdaCDM's anchor", self.qcd, 1996, "4849552b"),
+            ("QCD at LambdaCDM's anchor", self.qcd, 2001, "54563f76"),
             ("LambdaCDM at its own anchor", self.lcdm, 1778, "60a3205a"),
         ):
             with self.subTest(label):
@@ -1181,25 +1183,27 @@ class TestTheCriterionBuildsAtEveryProductionAnchor(unittest.TestCase):
     def test_the_guarded_nodes_are_counted_and_attributed(self):
         census = self._census(self.qcd, PRODUCTION_Z_INIT_QCD)
 
-        self.assertEqual(census["guarded"], 53)
-        self.assertEqual(sum(g for _, _, g, _ in census["detail"]), 53)
+        # 53, with 19 of them in the transfer-function sector, until
+        # prompts/perturbation-sound-speed prompt 01 made c_s^2 dp/drho
+        self.assertEqual(census["guarded"], 52)
+        self.assertEqual(sum(g for _, _, g, _ in census["detail"]), 52)
 
-        # 34 in the Green's-function sector and 19 in the transfer-function sector, over 53 of the
+        # 34 in the Green's-function sector and 18 in the transfer-function sector, over 52 of the
         # 100 (k, sector) cases -- exactly one node each, which is what says this is the band
         # reaching past where the expansion exists and not a region of breakdown
         by_sector = {"Gk": 0, "Tk": 0}
         for _, sector, guarded, _ in census["detail"]:
             by_sector[sector] += guarded
             self.assertEqual(guarded, 1)
-        self.assertEqual(by_sector, {"Gk": 34, "Tk": 19})
-        self.assertEqual(len(census["detail"]), 53)
+        self.assertEqual(by_sector, {"Gk": 34, "Tk": 18})
+        self.assertEqual(len(census["detail"]), 52)
 
     def test_the_worst_production_band_is_far_below_the_refusal(self):
         census = self._census(self.qcd, PRODUCTION_Z_INIT_QCD)
         worst = max(g / b for _, _, g, b in census["detail"])
 
-        # 7.716e-04, and SOURCE_GRID_MAX_GUARDED_FRACTION is 0.05: the margin the constant's
-        # comment claims is 64.8x, and this is the assertion that keeps that claim honest if
+        # 7.704e-04, and SOURCE_GRID_MAX_GUARDED_FRACTION is 0.05: the margin the constant's
+        # comment claims is 64.9x, and this is the assertion that keeps that claim honest if
         # either the band or the constant ever moves
         self.assertLess(worst, 1.0e-3)
         self.assertGreater(SOURCE_GRID_MAX_GUARDED_FRACTION / worst, 50.0)

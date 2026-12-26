@@ -401,6 +401,11 @@ class LambdaCDM_GenericEOS(BaseCosmology):
     #      6    |   13   | BackgroundModel splines its derivative fields one per branch, not across
     #           |        | the declared crossings; every stored omega_eff, and so every stored
     #           |        | phase, moves
+    #      7    |  PSS 01| wPerturbations returns the plasma's dp/drho, not its p/rho; every stored
+    #           |        | c_s^2, cs_tau and friction_F, and so every T, moves
+    #
+    # (PSS 01 is prompt 01 of prompts/perturbation-sound-speed/. T(z) and H(z) are bit-identical
+    # between versions 6 and 7.)
     #
     # (prompt 08 appends a row here if it moves a per-sector break-point policy; it did not.)
     #
@@ -425,7 +430,7 @@ class LambdaCDM_GenericEOS(BaseCosmology):
     #
     # This follows TkNumericIntegration.BREAK_POINT_KIND: a single declaration, readable from the
     # class without an instance, so that the factory can filter on it before any model is built.
-    T_Z_REPRESENTATION_VERSION: int = 6
+    T_Z_REPRESENTATION_VERSION: int = 7
 
     def __init__(
         self,
@@ -892,8 +897,8 @@ class LambdaCDM_GenericEOS(BaseCosmology):
 
         * ``kind = BREAK_POINT_ALL`` (the default) gives the redshifts at which T(z) reaches one
           of break_temperatures_GeV, where G, Gs or w change analytic form -- a jump in H(z) at a
-          G/Gs boundary, a kink in c_s^2 at a w clamp. On the production range of QCD_Cosmology
-          that is **3** points.
+          G/Gs boundary, a kink in wBackground at a w clamp. On the production range of
+          QCD_Cosmology that is **3** points.
         * ``kind = BREAK_POINT_DISCONTINUITY`` gives the subset at which a quantity actually
           *jumps*, the crossings of discontinuity_temperatures_GeV: **2** on the same range.
 
@@ -1180,14 +1185,27 @@ class LambdaCDM_GenericEOS(BaseCosmology):
         return numerator / denominator
 
     def wPerturbations(self, z: float) -> float:
+        """
+        c_s^2 = delta p / delta rho of the perturbed fluid at redshift z: the plasma's
+        dp/drho = 1/(3 + d ln g_S/d ln T), from GenericEOSBase.cs2, weighted by
+        rho_r / (rho_r + rho_m).
+
+        It is not the p/rho of the perturbed fluid, which is what the name says and what this method
+        returned until T_Z_REPRESENTATION_VERSION 7. The two agree only while g_* is constant. The
+        name is kept because it is also the name of a stored column
+        (prompts/perturbation-sound-speed, README.md section 7 D1).
+
+        The weighting is the author's LambdaCDM convention, and was not changed with it
+        ([00-the-matter-weighting-of-cs2-is-p-over-rho]).
+        """
         rho = self._rho_fluid(z)
         T = rho["T"]
 
-        # perturbations w(z) includes contributions from radiation and matter, but not the cosmological constant,
+        # perturbations c_s^2(z) includes contributions from radiation and matter, but not the cosmological constant,
         # which we take not to have perturbations. (Possibly we shouldn't do that, but instead allow the cosmological
         # constant to cluster with c_s=1?)
-        # As for the background, matter has w=0 and drops out.
-        numerator = self._eos.w(T) * rho["radiation"]
+        # Matter has no pressure and drops out of the numerator.
+        numerator = self._eos.cs2(T) * rho["radiation"]
         denominator = rho["matter"] + rho["radiation"]
 
         return numerator / denominator
