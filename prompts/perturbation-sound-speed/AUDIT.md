@@ -12,6 +12,11 @@ review is [`docs/one-loop-planning/QCD-CROSSOVER-KERNELS-REVIEW.md`](../../docs/
 **Status:** audit only. No production code has been changed. This folder is seeded with the audit
 and its script; the campaign README, prompts and board do not exist yet.
 
+**Corrected 2026-12-24, in §9.** Four statements below are wrong or out of date, and each carries a pointer: the mass
+term is not zero in the code (§0, §3.4), $\Lambda$CDM does not agree "to rounding" (§2, §4), the source term's $w_0$ is not
+right as it stands (§4), and $c_s^2$ must not be clamped below 2 MeV (§3.3, §5 item 2). The campaign now has a
+[`README.md`](README.md) and a [board](IMPLEMENTATION_STATE.md).
+
 ---
 
 ## 0. The one-paragraph version
@@ -31,6 +36,8 @@ rad. It also sets the mass term $3\mathcal H^2(c_s^2 - w)$ identically to zero, 
 $\omega^2$ three e-folds inside the horizon at the bottom of the dip. The fix is small — one
 log-derivative of a fit the code already has — but it changes every stored $T_k$ on the QCD
 background, and the fit's branch joins make the derivative need care.
+
+*Corrected 2026-12-24: the code's mass term is not zero; it has the wrong sign (§9.2).*
 
 ---
 
@@ -92,6 +99,8 @@ constant and only then. That is why every check the project has ever run passed:
 on ΛCDM and on any constant-$w$ fixture the two definitions coincide to rounding, and the
 $3\mathcal H^2(c_s^2 - w)$ bracket is genuinely zero. The QCD background is the first model in the
 tree on which they differ, and it is the model whose whole purpose is the running of $g_*$.
+
+*Corrected 2026-12-24: on ΛCDM the two differ by $\rho_m/4\rho_r$, not by rounding (§9.5).*
 
 The literature the project measures itself against uses $dp/d\rho$: Franciolini, Pritchard and
 Tada solve $\Phi'' + 3\mathcal H(1+c_s^2)\Phi' + [c_s^2k^2 + 3\mathcal H^2(c_s^2-w)]\Phi = 0$ with
@@ -188,6 +197,8 @@ This is the term arXiv:2609.29078 identifies as the origin of the boost-then-dip
 relative to radiation for modes crossing the horizon near the transition. Under the closure it is
 identically zero for every $k$.
 
+*Corrected 2026-12-24: in the code it is $3(p/\rho - w_H)$, up to $+0.096$ (§9.2).*
+
 ---
 
 ## 4. Impact
@@ -202,6 +213,8 @@ identically zero for every $k$.
   which is `wBackground(z')`, the background $p/\rho$, and is correct as such (spec 03 §0.2). The
   constant-$w$ analytic comparators `compute_analytic_T` and friends, which are exact for the
   constant $w$ they are given.
+  *Corrected 2026-12-24: on ΛCDM they differ by $\rho_m/4\rho_r$ (§9.5), and `wBackground` disagrees with the code's own $H$
+  on QCD by up to 0.032 (§9.1).*
 - **Datastore.** Nothing to migrate: the schema is unchanged. The QCD products are wrong and must
   be recomputed; whether the existing QCD stores are retired through `store retire` is the user's
   call.
@@ -220,6 +233,7 @@ identically zero for every $k$.
 2. **Below `EOS_T_LO`.** The equilibrium formula is invalid once the neutrinos decouple, for
    $c_s^2$ as for $w$. `QCD_EOS.w` clamps at `EOS_T_LO`; the same clamp on $c_s^2$ is the minimal
    consistent choice, and §3.3 used it. A sector-by-sector treatment is out of scope.
+   *Corrected 2026-12-24: the clamp is the wrong choice, because it never lets $c_s^2$ reach 1/3 (§9.4).*
 3. **The matter admixture.** `LambdaCDM_GenericEOS.wPerturbations` weights the plasma value by
    $\rho_r/(\rho_r+\rho_m)$. For an adiabatic radiation-plus-dust mixture the sound speed is
    $c_{s,\rm pl}^2/(1 + 3\rho_m/4\rho_r)$, not $c_{s,\rm pl}^2/(1 + \rho_m/\rho_r)$. The difference is
@@ -236,10 +250,13 @@ identically zero for every $k$.
    knots, so it inherits the fix for free, but its quoted increment error ($4.55\times10^{-15}$ for
    $c_s/H$, `BackgroundModel.py:37`) was measured for the smooth $p/\rho$ and must be re-measured
    for a $c_s$ with a step at `T_120_MEV`.
+   *Done 2026-12-24 on a prototype: order 4 is still enough (§9.6).*
 
 ---
 
 ## 6. A campaign sketch, for the README to take or leave
+
+*Superseded 2026-12-24 by [`README.md`](README.md) §3.*
 
 Correctness is the only objective; the order is by epistemic dependency.
 
@@ -284,3 +301,114 @@ The right-hand column is what LambdaCDM gives. **This is a second test for the f
 solution:** with the corrected $c_s^2$, $T\,c_*(w^*)$ must not depend on the start beyond the gradient term. The script is
 `docs/one-loop-planning/accuracy_t_start.py`, and the record is
 [`ACCURACY-COMPARISON.md`](../../docs/one-loop-planning/ACCURACY-COMPARISON.md) §3a.
+
+*Added later the same day: the switch to $1/(3 + d\ln g_s/d\ln T)$ does not pass this test on its own. The right-hand column took
+$c_s^2$ from $H$, not from $g_s$ (§9.3).*
+
+---
+
+## 9. Corrections, and what the switch does and does not cure (added 2026-12-24)
+
+Taken at `bc9311305` while planning the campaign. Scripts, neither needing Ray nor a datastore:
+[`measure_fit_mismatch.py`](measure_fit_mismatch.py) for §9.1 to §9.3 (ten seconds) and [`plan_checks.py`](plan_checks.py)
+for §9.4 to §9.6 (ten seconds). Sections 1 to 8 are left as they were taken, with pointers.
+
+**Two separate things are wrong.** The code uses $c_s^2 = p/\rho$ where it needs $dp/d\rho$. That is this campaign's subject.
+Separately, the $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together. The first is cured by the switch to
+$c_s^2 = 1/(3 + d\ln g_s/d\ln T)$; the second is not, and is `[00-the-g-rho-and-g-s-fits-disagree]` on the board.
+
+### 9.1 The two fits disagree
+
+The code takes $T(z)$ from $g_sT^3 \propto (1+z)^3$ and $H$ from $g_\rho T^4$. So its own $H$ implies an equation of state
+$w_H = \tfrac23\epsilon - 1$, which equals $4g_s/3g_\rho - 1$ only if $d\rho = T\,ds$.
+
+| $T$ [GeV] | `wBackground` | $w_H$ |
+|---|---|---|
+| 0.05 | 0.3055 | 0.3054 |
+| 0.13 | 0.2801 | 0.2590 |
+| 0.144 | 0.2692 | 0.2373 |
+| 0.17 | 0.2545 | 0.2372 |
+| 0.2 | 0.2504 | 0.2472 |
+| 1 | 0.3148 | 0.3127 |
+
+- The largest difference is **0.0319**, at 0.144 GeV. The source term's $1/(1+w_0)$ reads `wBackground`, so it is **2.5 %** too
+  small there.
+- **It is not a transcription error.** The coefficients in `QCD_EOS.py` were compared with Table 1 and Eqs. (C.1) to (C.9) of
+  arXiv:1803.01038v2 and agree. (The paper prints the last coefficient of $f_s$ as 0.0595248 in (C.7) and 0.0595249 in (C.9).)
+  The paper notes that $g_\rho$ and $g_s$ both follow from the pressure (its Appendix B). The two fits were made separately.
+- Rebuilding $\rho$ from $g_s$ by $d\rho = T\,ds$ moves it by at most **1.7 %**, at 0.165 GeV, and lowers the least $w$ from 0.250 to 0.233.
+
+### 9.2 The mass term in the code is not zero
+
+The equation is spec 01 R14 (NUM 01 p. 3), $3(1+c_s^2) - 2\epsilon$, with $\epsilon = -\dot H/H^2$ exact and $c_s^2$ free. It is
+right for any $c_s^2$. The substitution $c_s^2 \to w$ enters one page later (NUM 01 p. 4, beside R16; also R4). Sections 0 and
+3.4 took $\epsilon = \tfrac32(1+w)$ with the fits' $w$. The code takes $\epsilon$ from $H$, so its term is $3(c_s^2 - w_H)$:
+
+| $T$ [GeV] | today | with the switch | $\rho$ rebuilt from $g_s$ |
+|---|---|---|---|
+| 0.13 | +0.064 | −0.059 | −0.116 |
+| 0.144 | +0.096 | −0.055 | −0.109 |
+| 0.17 | +0.052 | −0.034 | −0.024 |
+| 0.2 | +0.010 | +0.008 | +0.039 |
+| 0.3 | +0.012 | +0.049 | +0.052 |
+
+**Today's has the wrong sign** in the dip. The switch restores the sign, but not the size.
+
+### 9.3 What the switch cures in $T$
+
+$T$ at 0.02 GeV from a start 11 e-folds outside, against the version with $\rho$ rebuilt from $g_s$: amplitude ratio less one,
+and phase difference in rad. That version obeys $d\rho = T\,ds$; it is a reference in that sense only.
+
+| $k$ [1/Mpc] | today | with the switch |
+|---|---|---|
+| $5\times10^5$ | −2.0e-2, +0.008 | −4.6e-5, +0.0001 |
+| $10^6$ | −2.6e-2, +0.008 | −3.1e-4, +0.0001 |
+| $2\times10^6$ | −4.5e-2, +0.037 | −1.3e-3, +0.001 |
+| $3\times10^6$ | −6.8e-2, +0.038 | −2.1e-3, +0.001 |
+| $5\times10^6$ | −7.7e-2, +0.14 | −3.5e-3, +0.004 |
+| $10^7$ | −3.6e-2, +0.39 | −8.8e-3, +0.017 |
+
+**§8's test is not met by the switch.** Between starts 5 and 11 e-folds outside, the amplitude moves by up to 4.1e-3 today and
+1.7e-3 with the switch, against 2.5e-6 with $\rho$ rebuilt. §8's right-hand column took $c_s^2$ from $H$, which passes by
+construction, but with these fits that $c_s^2$ falls from 0.291 to 0.198 across the join at 0.12 GeV, so it is not a usable
+definition there. The switch goes from 0.2714 to 0.2701.
+
+### 9.4 Below 2 MeV the clamp is the wrong choice
+
+$g_s$ is constant below `T_LO` $= 10^{-5}$ GeV, where $c_s^2$ must be 1/3. Holding $c_s^2$ at its 2 MeV value (0.3324) keeps it from
+ever getting there. Below 2 MeV the reference is $dp/d\rho$ with $p$ from the conservation law of the code's own $\rho$, which is smooth there. Sound
+phase accumulated from 2 MeV, less the reference, at $k = 10^6$/Mpc, in rad; it scales with $k$:
+
+| down to $z$ | today | held at 2 MeV | the formula, not clamped |
+|---|---|---|---|
+| $4.3\times10^7$ (`T_LO`) | +41 | +30 | −31 |
+| $10^7$ | +48 | 0 | −31 |
+| $10^6$ | +135 | −352 | −31 |
+
+The unclamped formula is the only one of the three whose error stops growing, and it is continuous at 2 MeV. It is still wrong between
+`T_LO` and 2 MeV, because the photons and neutrinos have separate temperatures there. That residue goes with
+`[00-the-g-rho-and-g-s-fits-disagree]`. At these redshifts the mode is thousands of radians inside the horizon; the effect on the
+source integral was not measured.
+
+### 9.5 ΛCDM and the matter weighting
+
+For radiation and matter moving together, $p/\rho = \tfrac13/(1 + \rho_m/\rho_r)$ and $dp/d\rho = \tfrac13/(1 + 3\rho_m/4\rho_r)$. They
+differ by $\rho_m/4\rho_r$. The sound phase since entry would change, at $k = 10^6$/Mpc, by $5.7\times10^{-5}$ rad at $z = 10^9$,
+0.0057 at $10^8$, 0.57 at $10^7$ and 57 at $10^6$, in proportion to $k$. Neither form is exact deep inside the horizon,
+where cold dark matter does not move with the radiation. The effect on the source integral was not measured. The campaign keeps today's
+weighting (README §7 D3); the question is `[00-the-matter-weighting-of-cs2-is-p-over-rho]`.
+
+### 9.6 What the switch does to the code around it
+
+- **Analytic derivatives of $c_s^2$ are not needed** (§5 item 1, §6 prompt 02). `BackgroundModel` has fitted its derivative
+  splines one per branch since `qcd-background-audit` prompt 13. With the switch the largest error of $dc_s^2/du$ at the nodes is
+  1.3e-11, against 3.1e-12 today.
+- **The tables' Gauss order stands** (§5 item 6): the largest relative increment error at order 4 is 5.0e-15 for $c_s/H$
+  (6.2e-15 today) and 1.6e-15 for the friction.
+- **Production's source grid on QCD does not move**, although its density criterion reads $c_s^2$: all 2034 nodes are the same. A
+  three-$k$ rehearsal's can: with `handover` prompt 24's scope one node moves, and the grid's digest is part of the background's
+  identity. From $2\times10^6$ to $3\times10^8$/Mpc nothing moves.
+- **One grid that only tests use does move:** QCD at LambdaCDM's anchor, from 1996 nodes to 2001. Six tests hold values recorded with today's
+  $c_s^2$ and fail on the prototype; prompt 01 §0 lists them.
+- **§1's tables are out of date.** `ComputeTargets/exact_phase.py` reads $c_s^2$ and its derivative, `TkSourceFunctions.py`
+  reads $c_s^2$, and `main.py`'s finite differences are at lines 753 to 763.

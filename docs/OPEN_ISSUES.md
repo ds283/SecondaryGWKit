@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-24 · **159 open** across twenty-two campaigns.
+**Last updated:** 2026-12-24 · **161 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -39,7 +39,7 @@ the two disagree, the board is right.
 [`rrk-v020-adoption`](../prompts/rrk-v020-adoption/IMPLEMENTATION_STATE.md) ·
 [`py313-venv`](../prompts/py313-venv/IMPLEMENTATION_STATE.md) ·
 [`levin-phase-floor`](../prompts/levin-phase-floor/IMPLEMENTATION_STATE.md) ·
-[`perturbation-sound-speed`](../prompts/perturbation-sound-speed/AUDIT.md) (audit only; no board yet)
+[`perturbation-sound-speed`](../prompts/perturbation-sound-speed/IMPLEMENTATION_STATE.md)
 
 **Two** of these hold no open issue and are listed for their §4. `test-suite-runtime` closed
 `transfer-remedial`'s `[08-3bessel-plot-cost-dominates-the-suite]` on 2026-09-19;
@@ -150,7 +150,7 @@ opened three `[27-…]` rows from its reading.
 | `[29-the-ripple-of-qcds-lower-step-is-aliased-by-gs-splines]` | handover — prompt 31b (assigned 2026-12-24) | On QCD, rows below $z = 4.253\times10^7$ carry a ripple in $G$ that the splines miss: 2.0e-3 to 2.8e-3 of the envelope at all 50 $k$, 14–20 times D8's figure. No depth moves it; its effect on the source integral is not measured. |
 | `[29-the-test-oracles-exact-bessel-phase-miscounts-turns-at-small-x]` | handover | A test helper's whole-turn count is wrong at small $x$ for $\nu \ne 1/2$, partly in silence. No committed figure found affected. Not assigned. |
 | `[29-shallower-hand-overs-bring-more-stationary-points-into-the-phase-region]` | handover — prompt 29a (assigned 2026-12-24) | At the new places more of the Kohri–Terada resonance falls to the Levin integrator. How many production triples, and whether their declared errors hold, is not measured. |
-| `[31-qcds-t-depends-on-where-it-starts]` | handover — prompt 31 (assigned 2026-12-24) | On QCD, $T$ moves by $1.9\times10^{-3}$ (median) to $5.8\times10^{-3}$ between a start 5 and 11 e-folds outside the horizon: $w$ varies there, and $c_s^2 = p/\rho$ does not conserve the curvature perturbation. Needs §1.16's fix first. |
+| `[31-qcds-t-depends-on-where-it-starts]` | handover — prompt 31 (assigned 2026-12-24) | On QCD, $T$ moves by $1.9\times10^{-3}$ (median) to $5.8\times10^{-3}$ between a start 5 and 11 e-folds outside the horizon: $w$ varies there, and $c_s^2 = p/\rho$ does not conserve the curvature perturbation. Needs §1.16's first two rows settled: the sound speed alone leaves up to $1.7\times10^{-3}$. |
 | `[00-tk-superhorizon-ic-series]` | GkTk-remedial — `handover` prompt 31 (assigned 2026-12-24) | $T = 1$, $T' = 0$ at 5 e-folds costs $2.5\times10^{-6}$ in $T$, the largest known error in the source integral away from QCD once 30 lands. A start at 8, or the series, removes it. |
 | `[08-quadsource-knots-read-through-private-attributes]` | levin-phase-floor | `QuadSourceIntegral` reads the knots through private attributes; an object of another shape would give a short list silently (X10 checked the census) |
 | `[06-ray-task-output-does-not-reach-the-launch-log]` | levin-phase-floor | A Ray task's warning may never reach a build's launch log; 06's warning grep found 0 lines, but no task printed, so it was not tested |
@@ -843,21 +843,16 @@ to DatastoreKit, where it stays open (`docs/OPEN_ISSUES.md` §1.2 there); its ro
 
 ### 1.16 The perturbation sound-speed campaign
 
-`prompts/perturbation-sound-speed/` was seeded on 2026-09-29 with an audit and its measurement
-script only; its README, prompts and board do not exist yet. The audit,
-[`prompts/perturbation-sound-speed/AUDIT.md`](../prompts/perturbation-sound-speed/AUDIT.md),
-found that the $c_s^2$ the transfer-function sector reads from `wPerturbations` is $p/\rho$ of
-the plasma, which is the adiabatic sound speed only while $g_*$ is constant. On `QCD_Cosmology`
-the adiabatic $dp/d\rho = 1/(3 + d\ln g_s/d\ln T)$ differs from it by up to 23 %, and the
-$3\mathcal H^2(c_s^2 - w)$ term of the scalar equation is set identically to zero. Found while
-reviewing arXiv:2609.29078; the review is
-[`docs/one-loop-planning/QCD-CROSSOVER-KERNELS-REVIEW.md`](one-loop-planning/QCD-CROSSOVER-KERNELS-REVIEW.md).
-The one row below is recorded here until the board exists. **Since 2026-12-24 this campaign comes next**, before `handover`
-prompts 29a, 30a and 30b (`handover` README §3), because every later QCD result depends on it.
+[`prompts/perturbation-sound-speed/`](../prompts/perturbation-sound-speed/README.md) was seeded on 2026-09-29 with an audit and
+planned on 2026-12-24: two prompts, the first written. It switches the $c_s^2$ that the transfer function reads from $p/\rho$ to
+$dp/d\rho$, and nothing else. **It comes before `handover` 29a, 30a and 30b** (`handover` README §3). The second row below is a separate
+error that the switch does not cure, and is settled after the campaign and before 29a.
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[00-perturbation-sound-speed-is-p-over-rho-not-dp-drho]` | perturbation-sound-speed (audit) | `LambdaCDM_GenericEOS.wPerturbations:1182` returns `eos.w(T)`$\,\rho_r/(\rho_r+\rho_m)$ with `w` $= 4g_s/3g_\rho - 1 = p/\rho$; the adiabatic $c_s^2 = 1/(3 + d\ln g_s/d\ln T)$ dips to **0.217** where $w$ dips to **0.250**, gap **0.050** at $T = 0.143$ GeV. Sound-phase error after horizon entry **0.05–0.6 rad** across the PTA band, **17 rad** at $k = 3\times10^8$/Mpc, against a $5\times10^{-12}$ rad declared floor; the mass term is 7 % of $\omega^2$ at $k/aH = 3$ in the dip. Every stored $T_k$ on QCD is affected; radiation, ΛCDM, the tensor sector and the source term's $w_0$ are not. The fit's `T_120_MEV` join puts a 0.5 % step in $c_s^2$ and breaks any straddling finite difference. **2026-12-24:** it also makes $T$ on QCD depend on where it starts, at $10^{-3}$ (AUDIT.md §8; §1.1's `[31-…]`). Four decisions for the user in AUDIT.md §6. |
+| `[00-perturbation-sound-speed-is-p-over-rho-not-dp-drho]` | perturbation-sound-speed | `wPerturbations` returns $p/\rho$ where $T$ needs $dp/d\rho = 1/(3 + d\ln g_s/d\ln T)$. On QCD, $T$ at 0.02 GeV is wrong by 2 % to 8 %. Prompts 01 and 02. |
+| `[00-the-g-rho-and-g-s-fits-disagree]` | perturbation-sound-speed | The $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together: the $w$ implied by the code's own $H$ is off `wBackground` by up to 0.032 at 0.144 GeV. Leaves up to 0.9 % in $T$ after the switch. Needs the user's decision before `handover` 29a, since a repair changes $H$ and every QCD value. |
+| `[00-the-matter-weighting-of-cs2-is-p-over-rho]` | perturbation-sound-speed | `wPerturbations` weights the plasma by $\rho_r/(\rho_r+\rho_m)$ on every model, which is $p/\rho$ and not $dp/d\rho$. Left alone by the user's decision; effect on the source integral not measured. |
 
 ### 1.17 The A3 v2 readiness campaign
 

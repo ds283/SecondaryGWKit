@@ -418,7 +418,8 @@ measurement is [`ACCURACY-COMPARISON.md`](../../docs/one-loop-planning/ACCURACY-
   $3\times10^{-7}$ in radiation.
 - **QCD:** moving the start from 11 e-folds to 5 changes $T$ by $1.9\times10^{-3}$ in the median and $5.8\times10^{-3}$ at worst. Spec 03
   §0.2 requires $z_{\rm init}$ deep in an epoch of constant $w$, and five e-folds is not. The remedy needs $c_*(w^*)$ **and** the
-  adiabatic sound speed: with both, QCD's start behaves as LambdaCDM's does.
+  adiabatic sound speed: with both, QCD's start behaves as LambdaCDM's does. *(Corrected 2026-12-24: that run took $c_s^2$ from the background's own $H$. The formula from
+  $g_s$ leaves up to $1.7\times10^{-3}$ until the two fits agree; [`AUDIT.md`](../perturbation-sound-speed/AUDIT.md) §9.3.)*
 
 So 31's QCD half waits on the sound-speed campaign (`docs/OPEN_ISSUES.md` §1.16); its LambdaCDM half needs only 30. What the
 code fixes today, for whoever writes it: exit times are stored at whole depths up to five; `main.py` tops the source grid
@@ -430,6 +431,8 @@ and a higher grid top adds $G$ rows. B4's conditional prompt, 31 until now, beco
 
 1. **Prompt 29's record** (done), with D11 and D7.
 2. **The sound-speed campaign** (`docs/OPEN_ISSUES.md` §1.16; [`AUDIT.md`](../perturbation-sound-speed/AUDIT.md)), a short one of its own.
+   **Planned 2026-12-24** ([`README.md`](../perturbation-sound-speed/README.md)): two prompts, for the sound speed alone. Its planning found a second error, that the $g_\rho$ and $g_s$
+   fits disagree (`[00-the-g-rho-and-g-s-fits-disagree]`). **The user settles that before 29a:** a repair changes $H$, and so every QCD value, $G$'s included.
 3. **29a**, then **30a**, then **30b**, then **31**.
 4. **31b**, once the late-time evaluation redshift is settled on paper.
 5. **34**, then **32** and **33**. **31a** probably falls away.

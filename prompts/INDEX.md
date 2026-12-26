@@ -8,7 +8,7 @@ change its status when the board closes it. The open-issue column is a snapshot 
 [`docs/OPEN_ISSUES.md`](../docs/OPEN_ISSUES.md) on the date in the header; the section pointer
 is the durable part.
 
-**Last updated:** 2026-10-25 · 31 campaigns: 3 live, 1 seeded, 27 closed or complete.
+**Last updated:** 2026-12-24 · 31 campaigns: 4 live, 27 closed or complete.
 Open-issue counts were last taken on 2026-09-29, except `a3-v2-readiness`'s and
 `datastore-integrity`'s, taken on 2026-10-02, `datastore-generic`'s, taken on 2026-10-06, and
 `datastore-generic-followup`'s, taken on 2026-10-07, `dk-and-rpk-migration`'s, taken on
@@ -25,7 +25,7 @@ Open-issue counts were last taken on 2026-09-29, except `a3-v2-readiness`'s and
 | [`rrk-v020-adoption`](rrk-v020-adoption/IMPLEMENTATION_STATE.md) | closed 5 / 5, 2026-10-19 (closed at 04, reopened for 05: C3 reversed, clean refusals) | 2026-10-18 → 2026-10-19 | SGK's move from `runregistrykit` `v0.1.0` to `v0.2.0`; the route after a hard kill (`end`, then the resume) in `CLAUDE.md`; rehearsal R3 and the hard-kill pair on the A3 v2 launcher | §1.1, §1.22; 1 (opened by 03, narrowed by 04, assigned to `handover` 2026-10-19; the one assigned from `handover` closed by 03) |
 | [`runregistry-extraction`](runregistry-extraction/IMPLEMENTATION_STATE.md) | closed 10 / 10, 2026-10-16 | 2026-10-12 → 2026-10-16 | `RunRegistry/` frozen, then replaced by the pinned `runregistrykit`; the fingerprint's encoding versioned in DatastoreKit; SGK's `config/fingerprint.py`; rehearsals R0–R2; the two briefs; `tools/rehearsal_lock.py` | §1.1, §1.21; 1 |
 | [`dk-and-rpk-migration`](dk-and-rpk-migration/IMPLEMENTATION_STATE.md) | closed 9 / 9, 2026-10-12 | 2026-10-11 → 2026-10-12 | SGK's adoption of `datastorekit` `v0.2.2` and `raypoolkit` `v0.2.0`, DatastoreKit first; the fingerprint rehearsals R0–R2; each package's gate G2 | §1.20; 2 |
-| [`perturbation-sound-speed`](perturbation-sound-speed/AUDIT.md) | **seeded** — audit and script only, no README or board | 2026-09-29 | the $c_s^2$ the transfer-function sector reads: $dp/d\rho$, not $p/\rho$, on the QCD background | §1.16; 1 |
+| [`perturbation-sound-speed`](perturbation-sound-speed/IMPLEMENTATION_STATE.md) | **live** — planned 2026-12-24, 0 / 2; prompt 01 written | 2026-09-29 → 2026-12-24 | the $c_s^2$ the transfer-function sector reads: $dp/d\rho$, not $p/\rho$, on the QCD background | §1.16; 3 |
 | [`datastore-generic-followup`](datastore-generic-followup/IMPLEMENTATION_STATE.md) | closed 3 / 3, 2026-10-07 | 2026-10-06 → 2026-10-07 | the user's decisions on `datastore-generic`'s three open issues: a `--drop` that leaves references refused; `resolve()`'s absent parent as `None`; the closed-store prefix stated once | §1.19; 0 |
 | [`datastore-generic`](datastore-generic/IMPLEMENTATION_STATE.md) | closed 9 / 9, 2026-10-06 | 2026-10-04 → 2026-10-07 | the datastore layer made generic again (no project table named in the layer, guarded by `test_layer_is_generic`); every old-store fallback deleted | §1.18, §1.19; 0 |
 | [`a3-v2-readiness`](a3-v2-readiness/IMPLEMENTATION_STATE.md) | closed 10 / 10, 2026-10-04 | 2026-10-02 → 2026-10-04 | the seven defects a build or a reader of the A3 v2 store would meet; `DEFAULT_QUADRATURE_RTOL = 1e-7` | §1.17; 2 |

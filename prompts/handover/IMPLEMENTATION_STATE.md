@@ -428,7 +428,7 @@ decisions:
 | 28 | done 2026-12-20: `[05-numeric-region-…]` and `[06-source-spline-…]` narrowed and assigned to 30; `[17-kc-with-no-boundary-condition-…]` Inert |
 | 28a | done 2026-12-22: `[05-…]` and `[06-…]` narrowed again (30 keeps the remedy); `[28-a-declared-point-in-the-first-interval-below-a-stop-…]` (I1) and `[28-q-smooths-f-term-…]` (I3) narrowed; seven `[28a-…]` issues opened |
 | 29 | done 2026-12-24: four `[29-…]` issues opened; `[03-the-g-crossover-is-one-…]`, `[03-numeric-g-consumer-spline-…]`, `[27-the-default-lambdacdm-grid-stores-…]`, `[28a-t-and-g-share-one-top-efolds]` and `[28a-g-seed-comment-…]` narrowed; the remedies are 30's |
-| the sound-speed campaign | `[00-perturbation-sound-speed-…]` (index §1.16), before everything below |
+| the sound-speed campaign | `[00-perturbation-sound-speed-…]` (index §1.16), before everything below. Then the user settles `[00-the-g-rho-and-g-s-fits-disagree]`, before 29a |
 | 29a | `[29-shallower-hand-overs-…]`; re-reads `[28a-the-numerical-side-has-a-floor-…]` and D10 on QCD |
 | 30a | `[11-stop-point-root-tolerance]`, `[28a-the-stop-search-jumps-…]`, `[28a-t-and-g-share-one-top-efolds]`, `[28a-the-consumers-omega-…]`, and $T$'s part of `[05-…]` and `[06-…]` |
 | 30b | `[03-gk-classification-is-diagnosed-and-ignored]`, `[03-the-g-crossover-is-one-…]`, `[03-numeric-g-consumer-spline-…]`, `[03-gksource-wkb-holes-…]`, `[27-the-default-lambdacdm-grid-stores-…]`, `[27-classify-levin-builds-…]`, `[29-a-source-node-…]`, `[28a-g-seed-comment-…]` |
@@ -668,7 +668,8 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   the change in $c_*$, up to $4.5\times10^{-3}$. **Impact:** every
   stored QCD $T$, and what is built on it. The size in the source integral is not measured. **Record:**
   [`ACCURACY-COMPARISON.md`](../../docs/one-loop-planning/ACCURACY-COMPARISON.md) §3a. **Next step:** the sound speed, by its own campaign,
-  then prompt 31.
+  then prompt 31. **Added 2026-12-24:** the "shown" result took $c_s^2$ from $H$. The formula that campaign installs, from $g_s$, leaves up to $1.7\times10^{-3}$
+  between starts 5 and 11 e-folds outside, until `[00-the-g-rho-and-g-s-fits-disagree]` is settled ([its board](../perturbation-sound-speed/IMPLEMENTATION_STATE.md)).
   **Assigned (2026-12-24):** prompt 31.
 
 - **[11-seam-band-rows-deviate-from-the-oracle-by-up-to-two-orders]** *(opened 2026-10-25 by prompt
