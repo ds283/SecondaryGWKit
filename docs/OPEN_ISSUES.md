@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-28 · **162 open** across twenty-two campaigns.
+**Last updated:** 2026-12-28 · **163 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -1067,6 +1067,7 @@ published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c
 
 | Issue | Board | Hook |
 |---|---|---|
+| `[02-the-exact-phase-refuses-construction-1]` | qcd-consistent-eos | The exact phase refuses the new equation of state as 01 built it at 48 of 50 $k$ for $T$; degree 8 and a junction 6 e-folds inside cure it. For its prompt 02 |
 | `[00-the-g-rho-and-g-s-fits-disagree]` | perturbation-sound-speed | The $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together: the $w$ implied by the code's own $H$ is off `wBackground` by up to 0.032 at 0.145 GeV. Assigned 2026-12-28. |
 
 ---

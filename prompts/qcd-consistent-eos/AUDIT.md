@@ -133,3 +133,15 @@ The table's quoted error there is 1e-3 in both.
 **How firm the construction is.** Other degrees (5 and 7), knots shifted by half a spacing, and knot spacings of 0.05 to 0.14 at the QCD crossover move $w$ by at most 6.4e-4 and $c_s^2$ by at most 5.1e-3, away from the table's steps.
 
 **In `LambdaCDM_GenericEOS`, unchanged:** no break points; `wBackground` equal to the $w$ from its own $H$ to 2.9e-7; $T(z)$ splined to 9.2e-10 at worst (`QCD_Cosmology`: 5.6e-10); matter-radiation equality moved by −9.1e-4 in $z$; `G` 1.0 µs a call against 3.8, and `cs2` 2.1 against 13.
+
+## 8. The exact phase and construction 1
+
+Added 2026-12-28, by writing prompt 02 ([`plan-checks/exact_phase_scan.py`](plan-checks/exact_phase_scan.py), [`third_cosmology.py`](plan-checks/third_cosmology.py)). Sections 4 to 7 describe the degree-6 fit and stand as measured.
+
+**The degree-6 fit is good enough for $H$ and not for $T$.** §7 ran it inside `LambdaCDM_GenericEOS` but never solved a phase on it. `build_exact_phase` refuses it at 48 of the 50 production $k$ for $T$ and 4 for $G$. The table is in [02](02-the-third-cosmology.md) §0:
+from degree 7 up, with the junction 6 e-folds inside the horizon in place of 5, nothing is refused.
+
+**Moving the junction from 5 to 6 e-folds on the two old cosmologies** changes the phase at the nodes below both depths by at most 2.2e-16 rad on LambdaCDM and 3.7e-11 rad on `QCD_Cosmology` (17 of the 50 $k$). The band between the depths was not compared; there `handover` found up to
+2.2e-4 rad on QCD, where a break point changes side (`[19-the-phase-differs-across-junction-depths-where-a-break-point-changes-side]`).
+
+**The order-4 background tables,** accumulated above $z = 10^7$ at $k = 3\times10^8$/Mpc: `cs_tau` is off by 1.3e-6 rad on the degree-6 fit, 1.1e-9 on degree 8 and 1.4e-9 on `QCD_Cosmology`.

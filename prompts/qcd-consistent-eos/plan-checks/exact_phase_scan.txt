@@ -1,0 +1,35 @@
+cosmology, junction, k: refused of the number tried (why); deepest bisection (limit 6); largest condition number (limit 1e4)
+QCD_Cosmology  e5 production Tk:  0 of 50 ; 1; 9.0e+01
+QCD_Cosmology  e5 production Gk:  0 of 50 ; 1; 2.1e+01
+degree 6       e5 production Tk: 48 of 50 {'depth': 39, 'strict': 9}; 6; 7.8e+11
+degree 6       e5 production Gk:  4 of 50 {'strict': 4}; 5; 1.1e+08
+degree 7       e5 production Tk: 25 of 50 {'strict': 18, 'depth': 7}; 6; 2.0e+10
+degree 7       e5 production Gk:  3 of 50 {'strict': 3}; 5; 9.6e+07
+degree 8       e5 production Tk:  6 of 50 {'strict': 2, 'depth': 4}; 6; 7.2e+09
+degree 8       e5 production Gk:  0 of 50 ; 3; 1.0e+02
+degree 9       e5 production Tk:  4 of 50 {'depth': 4}; 6; 2.3e+10
+degree 9       e5 production Gk:  0 of 50 ; 3; 1.0e+02
+degree 10      e5 production Tk:  3 of 50 {'depth': 2, 'ValueError': 1}; 6; 1.2e+05
+degree 10      e5 production Gk:  0 of 50 ; 2; 1.6e+01
+degree 6       e6 production Tk: 35 of 50 {'depth': 35}; 6; 1.9e+09
+degree 6       e6 production Gk:  0 of 50 ; 3; 8.3e+00
+degree 7       e6 production Tk:  0 of 50 ; 5; 1.1e+03
+degree 7       e6 production Gk:  0 of 50 ; 2; 2.1e+00
+degree 8       e6 production Tk:  0 of 50 ; 4; 1.2e+02
+degree 8       e6 production Gk:  0 of 50 ; 2; 2.1e+00
+degree 9       e6 production Tk:  0 of 50 ; 3; 4.8e+01
+degree 9       e6 production Gk:  0 of 50 ; 2; 2.1e+00
+degree 10      e6 production Tk:  0 of 50 ; 3; 2.5e+02
+degree 10      e6 production Gk:  0 of 50 ; 2; 2.8e+00
+degree 7       e6 half-way   Tk:  0 of 49 ; 5; 1.1e+03
+degree 7       e6 half-way   Gk:  0 of 49 ; 2; 2.1e+00
+degree 8       e6 half-way   Tk:  0 of 49 ; 4; 1.1e+02
+degree 8       e6 half-way   Gk:  0 of 49 ; 2; 2.1e+00
+degree 9       e6 half-way   Tk:  0 of 49 ; 3; 2.6e+02
+degree 9       e6 half-way   Gk:  0 of 49 ; 2; 2.1e+00
+
+The junction moved from 5 to 6 e-folds, 17 k, nodes below it: largest spread of the change in R [rad], in ln omega
+LambdaCDM      Tk: 2.2e-16 2.2e-16
+LambdaCDM      Gk: 8.6e-17 1.1e-16
+QCD_Cosmology  Tk: 7.3e-12 1.7e-13
+QCD_Cosmology  Gk: 3.7e-11 2.9e-12
