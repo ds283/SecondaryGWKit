@@ -33,7 +33,7 @@ that the other two cosmologies have not moved.
 | 01 | [The consistent equation of state](01-the-consistent-equation-of-state.md) | laptop, worktree, Ray-free | the build tool, the coefficients, the class and its tests. Nothing is registered, so no store can change | ✍️ yes |
 | 02 | [The third cosmology](02-the-third-cosmology.md) | laptop, worktree, Ray-free | construction 2 of the fit and a junction of its own (D8, D9), the wrapper, its factory and table, and its registration everywhere a cosmology is named | ✅ landed 2026-12-28 ([log](logs/02-the-third-cosmology.md)) |
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | laptop, worktree, Ray-free | `QCD_Consistent` gives its own derivatives of $H$ and $c_s^2$ in place of splines of them (D10) | ✅ landed 2026-12-28 ([log](logs/02a-exact-derivatives.md)) |
-| 03 | What each difference does | laptop, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | after 02a |
+| 03 | [What each difference does](03-what-each-difference-does.md) | laptop, worktree, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | ✍️ yes |
 | 04 | Certify, and compare the source integral | Mac Studio, under the lock, about 15 h | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | after 03 |
 
 **01, in brief.** Written 2026-12-28.
@@ -54,10 +54,13 @@ that the other two cosmologies have not moved.
 - **Writing it found that the source grid follows differencing noise:** with exact derivatives it has 1828 nodes in place of 2011. `QCD_Cosmology`'s has the same noise and is left (`[02a-the-qcd-source-grid-follows-differencing-noise]`).
 - It comes before 03, whose chain ends on this cosmology.
 
-**03, in brief.** It answers the user's question, what the inconsistency does. The chain changes one thing at a time:
+**03, in brief.** Written 2026-12-28. It answers the user's question, what the inconsistency does. The chain changes one thing at a time:
 `QCD_Cosmology` → the value of $g_s$ today → the fits made consistent → the table for the fits → the treatment below 10 MeV. The middle variants live in the measurement script and are never
 registered. It also measures both forms of $c_s^2$ below 10 MeV (D2), a neighbouring knot spacing and weight, and Abe, Tada and Ueda's $c_s^2$ on `QCD_Cosmology`.
 A middle variant may be refused by the exact phase, as construction 1 was: 03 checks that before it relies on one.
+- **Writing it split two of the steps,** since each changed two things: today's $g_s$ and today's $g_\rho$, which act on opposite sides of 10 keV; and below 10 MeV $w$, which only the source sees, and $c_s^2$. The exact phase refuses none of the variants at the 50 production $k$.
+- **The largest change to $T$ is D2's.** With $dp/d\rho$ below 10 MeV its amplitude ends 7.5 % lower, which is $\sqrt{g_\rho/g_s}$ today. D2 was decided on the phase alone.
+- **How much belongs to "the fits made consistent" and how much to "the table" is partly a choice;** only their sum is fixed. 03 measures it both ways.
 
 **04, in brief.**
 - The *before* side already exists: `sound-speed-02-lcdm-after` and `sound-speed-02-qcd-after`, on the Mac Studio. 04 first checks their recorded SHA-256, and that nothing but this campaign changed

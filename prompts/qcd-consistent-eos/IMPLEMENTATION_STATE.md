@@ -1,6 +1,6 @@
 # Status board: a consistent QCD equation of state
 
-**Last updated:** 2026-12-28 · **3 / 5 landed,** all on 2026-12-28. The third cosmology exists, `main.py` builds it by default, it gives its own exact derivatives, and the exact phase accepts it at every $k$ tried. No store holds it yet. 03 comes next, and is not written. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 ([`README.md`](README.md) §6). It comes before `handover` 29a.
+**Last updated:** 2026-12-28 · **3 / 5 landed,** all on 2026-12-28. The third cosmology exists, `main.py` builds it by default, it gives its own exact derivatives, and the exact phase accepts it at every $k$ tried. No store holds it yet. 03 comes next: it is written, and its plan check found no variant refused. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 ([`README.md`](README.md) §6). It comes before `handover` 29a.
 
 **Campaign:** [`README.md`](README.md) · **Measurements:** [`AUDIT.md`](AUDIT.md)
 
@@ -11,7 +11,7 @@
 | 01 | [The consistent equation of state](01-the-consistent-equation-of-state.md) | **E1**, **E2** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Add a consistent QCD equation of state"* | [log](logs/01-the-consistent-equation-of-state.md) |
 | 02 | [The third cosmology](02-the-third-cosmology.md) | **E3** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Add the consistent QCD cosmology"* | [log](logs/02-the-third-cosmology.md) |
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | **E3a** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Give the consistent cosmology exact derivatives"* | [log](logs/02a-exact-derivatives.md) |
-| 03 | What each difference does | **E4** | after 02a | — | — | — |
+| 03 | [What each difference does](03-what-each-difference-does.md) | **E4** | ✍️ 2026-12-28 | — | — | — |
 | 04 | Certify, and compare the source integral | **E5**, **E6** | after 03 | — | — | — |
 
 ## 2. Items
@@ -36,6 +36,12 @@
   derivative, and the grid's density takes three more derivatives of the result. The count then follows the step: on `QCD_Cosmology` 2603 nodes at 3e-5, **2034** at today's 1e-4, 1843 at 1e-3 and 1862 at 1e-2. On `QCD_Consistent` the counts fall to 1828, which is the grid from exact derivatives.
   **Impact:** about 190 of `QCD_Cosmology`'s 2034 nodes are placed by noise. The grid is denser than its criterion asks, so no stored value is less accurate for it; but its size and digest depend on a step that should not matter. `LambdaCDM` gives its own derivatives and is
   not affected. **Next step:** a larger step, or derivatives by a method that is not a plain difference, once `QCD_Cosmology` may move, which is after 04. Prompt 02a cured `QCD_Consistent`, which has 1828 nodes. Records: [`plan-checks/exact_derivatives.txt`](plan-checks/exact_derivatives.txt), "grid".
+
+- **[03-the-recorded-steps-in-h-leave-out-the-step-in-t]** *(opened 2026-12-28, by writing prompt 03)* — The docstrings of `QCD_EOS.break_temperatures_GeV` and `discontinuity_temperatures_GeV`, and `docs/gktk-remedial/RESIDUAL-CONVERGENCE.md` §2, say that $H(z)$ on `QCD_Cosmology`
+  steps by 4.4e-4 at 10 keV and 1.0e-4 at 120 MeV. Measured across each crossing it steps by **1.97e-3** and **1.38e-4**. The recorded figures are half the step in $g_\rho$. $g_s$ steps too, so entropy conservation makes $T(z)$ step, by 7.6e-4 and 1.0e-4, and $\rho_r$ goes as $T^4$.
+  `handover` prompt 23's re-match term at 120 MeV, −2.370e-9, is that of 1.377e-4 and not of 1.0e-4.
+  **Impact:** on the text only. Both points are declared as discontinuities, so every solver already splits there, and no value is wrong. A tolerance argued from the 10 keV figure would be 4.5 times too small. **Next step:** correct the two docstrings, and add a subsection to that
+  document, in the next commit that touches `QCD_EOS.py`. Records: [`plan-checks/chain.txt`](plan-checks/chain.txt), "Across 10 keV"; the 120 MeV figure is the same difference of $\ln T$ and $\ln H$, over 2e-7 in $\ln(1+z)$.
 
 **Assigned here:** `[00-the-g-rho-and-g-s-fits-disagree]`, which stays on
 [`perturbation-sound-speed`](../perturbation-sound-speed/IMPLEMENTATION_STATE.md)'s board.

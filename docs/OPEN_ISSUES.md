@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-28 · **164 open** across twenty-two campaigns.
+**Last updated:** 2026-12-28 · **165 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -1068,6 +1068,7 @@ published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c
 | Issue | Board | Hook |
 |---|---|---|
 | `[02a-the-qcd-source-grid-follows-differencing-noise]` | qcd-consistent-eos | `main.py` differences $H$ and $c_s^2$ to set the grid's density, and about 190 of `QCD_Cosmology`'s 2034 nodes come from the noise. Denser than needed, not less accurate; for after 04, when that cosmology may move |
+| `[03-the-recorded-steps-in-h-leave-out-the-step-in-t]` | qcd-consistent-eos | `QCD_EOS`'s docstrings say $H$ steps by 4.4e-4 at 10 keV and 1.0e-4 at 120 MeV; it steps by 2.0e-3 and 1.4e-4, because $T(z)$ steps too. Text only: both points are declared, so no value is wrong |
 | `[02-two-levin-test-modules-import-each-other]` | qcd-consistent-eos | `test_levin_chase_stop` and `test_levin_cc_estimate` import each other, so the first cannot be run alone; the root's own command passes |
 | `[00-the-g-rho-and-g-s-fits-disagree]` | perturbation-sound-speed | The $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together: the $w$ implied by the code's own $H$ is off `wBackground` by up to 0.032 at 0.145 GeV. Assigned 2026-12-28. |
 
