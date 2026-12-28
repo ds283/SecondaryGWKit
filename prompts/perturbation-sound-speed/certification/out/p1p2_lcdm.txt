@@ -1,0 +1,76 @@
+# P1/P2 by class, pair lcdm
+# report out/lcdm.json
+# A /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-before.sqlite
+# B /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite
+# identical overall: False; tables not compared: []
+
+class / value table | identical (volatile only) | differ | only A | only B | unmatched | compared rows
+version | 1 (0) | 0 | 0 | 0 | 0 | 1
+store_tag | 10 (0) | 0 | 0 | 0 | 0 | 10
+redshift | 1159 (0) | 0 | 0 | 0 | 0 | 1159
+wavenumber | 3 (0) | 0 | 0 | 0 | 0 | 3
+tolerance | 7 (0) | 0 | 0 | 0 | 0 | 7
+LambdaCDM | 1 (0) | 0 | 0 | 0 | 0 | 1
+QCD_Cosmology | 0 (0) | 0 | 1 | 1 | 0 | 0
+IntegrationSolver | 7 (0) | 0 | 0 | 0 | 0 | 7
+GkSourcePolicy | 2 (0) | 0 | 0 | 0 | 0 | 2
+QuadSourcePolicy | 2 (0) | 0 | 0 | 0 | 0 | 2
+wavenumber_exit_time | 3 (3) | 0 | 0 | 0 | 0 | 3
+BackgroundModel | 1 (1) | 0 | 0 | 0 | 0 | 1
+BackgroundModel.BackgroundModelValue | 1159 (0) | 0 | 0 | 0 | 0 | 1159
+TkNumericIntegration | 3 (3) | 0 | 0 | 0 | 0 | 3
+TkNumericIntegration.TkNumericValue | 1478 (0) | 0 | 0 | 0 | 0 | 1478
+TkWKBIntegration | 3 (3) | 0 | 0 | 0 | 0 | 3
+TkWKBIntegration.TkWKBPiece | 3 (0) | 0 | 0 | 0 | 0 | 3
+TkWKBIntegration.TkWKBValue | 2209 (0) | 0 | 0 | 0 | 0 | 2209
+GkNumericIntegration | 1368 (1368) | 0 | 0 | 0 | 0 | 1368
+GkNumericIntegration.GkNumericValue | 35874 (0) | 0 | 0 | 0 | 0 | 35874
+GkWKBIntegration | 3453 (3453) | 24 | 0 | 0 | 0 | 3477
+GkWKBIntegration.GkWKBPiece | 3477 (0) | 0 | 0 | 0 | 0 | 3477
+GkWKBIntegration.GkWKBValue | 147642 (0) | 0 | 0 | 0 | 0 | 147642
+GkSource | 291 (291) | 0 | 0 | 0 | 0 | 291
+GkSource.GkSourceValue | 169653 (0) | 0 | 0 | 0 | 0 | 169653
+GkSourcePolicyData | 291 (0) | 0 | 0 | 0 | 0 | 291
+QuadSource | 6 (6) | 0 | 0 | 0 | 0 | 6
+QuadSource.QuadSourceValue | 2447 (0) | 0 | 0 | 0 | 0 | 2447
+QuadSourceIntegral | 864 (864) | 0 | 0 | 0 | 0 | 864
+OneLoopIntegral | 0 (0) | 0 | 0 | 0 | 0 | 0
+
+## columns and JSON keys that differ and are not declared volatile
+  GkWKBIntegration.metadata: {'count': 24, 'json_keys': {'reused': 24}}
+
+## volatile columns that differ (declared by the factories)
+  wavenumber_exit_time.compute_time: 3
+  BackgroundModel.compute_time: 1
+  BackgroundModel.max_RHS_time: 1
+  BackgroundModel.mean_RHS_time: 1
+  BackgroundModel.min_RHS_time: 1
+  TkNumericIntegration.compute_time: 3
+  TkNumericIntegration.label: 3
+  TkNumericIntegration.max_RHS_time: 3
+  TkNumericIntegration.mean_RHS_time: 3
+  TkNumericIntegration.min_RHS_time: 2
+  TkWKBIntegration.label: 3
+  TkWKBIntegration.stage_1_compute_time: 3
+  TkWKBIntegration.stage_2_compute_time: 3
+  GkNumericIntegration.compute_time: 1368
+  GkNumericIntegration.label: 1368
+  GkNumericIntegration.max_RHS_time: 1368
+  GkNumericIntegration.mean_RHS_time: 1368
+  GkNumericIntegration.min_RHS_time: 972
+  GkWKBIntegration.label: 3477
+  GkWKBIntegration.stage_1_compute_time: 3477
+  GkWKBIntegration.stage_2_compute_time: 3476
+  GkSource.label: 291
+  GkSource.parents_digest: 291
+  QuadSource.compute_time: 6
+  QuadSource.label: 6
+  QuadSourceIntegral.WKB_Levin_elapsed: 573
+  QuadSourceIntegral.analytic_compute_time: 864
+  QuadSourceIntegral.compute_time: 864
+  QuadSourceIntegral.label: 864
+  QuadSourceIntegral.metadata: 864 keys {'WKB_Levin.subintervals[0].groups[0].elapsed': 573, 'WKB_Levin.subintervals[0].groups[1].elapsed': 26, 'WKB_Levin.subintervals[1].groups[0].elapsed': 546, 'WKB_Levin.subintervals[1].groups[1].elapsed': 546, 'WKB_Levin.subintervals[1].groups[2].elapsed': 355, 'WKB_Levin.subintervals[1].groups[3].elapsed': 355, 'WKB_Levin.subintervals[2].groups[0].elapsed': 176, 'WKB_Levin.subintervals[2].groups[1].elapsed': 176, 'WKB_Levin.subintervals[2].groups[2].elapsed': 176, 'WKB_Levin.subintervals[2].groups[3].elapsed': 176, 'analytic.0pt5.Levin.J1_data.elapsed': 659, 'analytic.0pt5.Levin.J2_data.elapsed': 659, 'analytic.0pt5.Levin.J3_data.elapsed': 659, 'analytic.0pt5.Levin.J4_data.elapsed': 659, 'analytic.0pt5.Levin.Y1_data.elapsed': 659, 'analytic.0pt5.Levin.Y2_data.elapsed': 659, 'analytic.0pt5.Levin.Y3_data.elapsed': 659, 'analytic.0pt5.Levin.Y4_data.elapsed': 659, 'analytic.0pt5.compute_time': 864, 'analytic.2pt5.Levin.J1_data.elapsed': 600, 'analytic.2pt5.Levin.J2_data.elapsed': 600, 'analytic.2pt5.Levin.J3_data.elapsed': 600, 'analytic.2pt5.Levin.J4_data.elapsed': 600, 'analytic.2pt5.Levin.Y1_data.elapsed': 600, 'analytic.2pt5.Levin.Y2_data.elapsed': 600, 'analytic.2pt5.Levin.Y3_data.elapsed': 600, 'analytic.2pt5.Levin.Y4_data.elapsed': 600, 'analytic.2pt5.compute_time': 863}
+  QuadSourceIntegral.numeric_quad_compute_time: 396
+  QuadSourceIntegral.numeric_quad_max_RHS_time: 392
+  QuadSourceIntegral.numeric_quad_mean_RHS_time: 396
+  QuadSourceIntegral.numeric_quad_min_RHS_time: 371

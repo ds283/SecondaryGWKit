@@ -61,7 +61,9 @@ value that moves on QCD moves because of $c_s^2$.
   row that every store holds, and the key `reused` in `GkWKBIntegration`'s metadata, which depends on scheduling. On QCD the background's $H$, $\epsilon$, $w$ and $\tau$,
   the exit times and every $G$ class are bit-identical. The background's $c_s^2$ columns, `cs_tau` and `friction_F`, and every $T$, `QuadSource`
   and `QuadSourceIntegral` value may move.
-- **It reports** how far the source integral moves on QCD. Nothing has measured that yet.
+- **It reports** how far the source integral moves on QCD. Nothing had measured that.
+- **Done 2026-12-28.** Every prediction held. Over the 445 QCD rows converged and not phase-limited, the source integral moved by 3.6e-3 in the median and by up to
+  4.7 % of its peak ([`CERTIFICATION.md`](CERTIFICATION.md)).
 
 ## 4. Rules
 
@@ -76,7 +78,8 @@ the board and [`docs/OPEN_ISSUES.md`](../../docs/OPEN_ISSUES.md) in the same com
 ## 5. Acceptance
 
 1. `wPerturbations` on `QCD_Cosmology` is $\rho_r/(\rho_r+\rho_m)$ times $1/(3 + d\ln g_s/d\ln T)$, and all eight test roots pass.
-2. 02's LambdaCDM pair is bit-identical but for the two exceptions named in §3, and its QCD pair moves nothing outside the predicted classes.
+2. 02's LambdaCDM pair is bit-identical but for the two exceptions named in §3, and its QCD pair moves nothing outside the predicted classes. *Met 2026-12-28
+   ([`CERTIFICATION.md`](CERTIFICATION.md)).*
 3. The start test's result at the 50 $k$ is recorded, whatever it is. **It is not a pass condition:** the switch cannot reach LambdaCDM's
    $2.5\times10^{-6}$ while the two fits disagree (AUDIT.md §9.3). *Measured 2026-12-26: it comes within a factor of about two in the
    median, 5.4e-6, and 3.0e-5 at most (log 01, Q4).*

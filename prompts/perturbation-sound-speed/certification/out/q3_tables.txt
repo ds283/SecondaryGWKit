@@ -1,0 +1,56 @@
+# Q3 step 2, P3's tables from the two QCD readings
+# before: store /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-before.sqlite
+#   reading readings/Q-b.jsonl.gz sha256 2a45401f23e6684d5af2212e57f7ac0511c7bc8218fecd8ef4748af4935528f4
+# after: store /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+#   reading readings/Q-a.jsonl.gz sha256 32af37b74f62b138dc8d7dcd54561d5c07e5f0d4ba7e27edf37a86e38764d137
+# dumps (phase's lead term only) dumps/before.npz dumps/after.npz
+
+grid (BackgroundModelValue) nodes: before 1468, after 1468, same z: True
+TkNumericValue rows: before 1565, after 1565
+TkWKBValue rows: before 2903, after 2902
+T pieces (TkWKBPiece rows): before 10, after 10
+QuadSourceValue rows: before 2768, after 2770
+
+## hand-over z, TkWKBValue rows, largest change in numerical T
+k = 2e+06: hand-over z 3.76345e+10 -> 3.74964e+10; numerical rows 527 -> 527 (z the same: True); WKB rows 845 -> 845; pieces 3 -> 3; largest |change| in numerical T 1.77e-02 at z = 4.06e+11
+k = 2.449e+07: hand-over z 4.88265e+11 -> 4.78306e+11; numerical rows 522 -> 522 (z the same: True); WKB rows 961 -> 960; pieces 3 -> 3; largest |change| in numerical T 9.63e-03 at z = 2.13e+12
+    WKB z in one store only (before): z = 487917700287.53156
+k = 3e+08: hand-over z 7.58119e+12 -> 7.5923e+12; numerical rows 516 -> 516 (z the same: True); WKB rows 1097 -> 1097; pieces 4 -> 4; largest |change| in numerical T 3.25e-03 at z = 9.52e+14
+
+## amplitude M after/before - 1 and phase after - before [rad], at the node nearest each temperature
+phase = -(lead_after - lead_before) + theta_residual_after - theta_residual_before
+
+k = 2e+06/Mpc (845 shared nodes)
+  wanted           T [GeV]    z          M after/before - 1   phase after - before
+  first shared   6.23e-03   3.70e+10   +3.215e-02           +0.056773
+  20 MeV         6.23e-03   3.70e+10   +3.215e-02           +0.056773  (above the hand-over: the first shared node)
+  2 MeV          1.99e-03   1.18e+10   +3.396e-02           +0.092693
+  0.1 MeV        1.00e-04   4.55e+08   +2.368e-01           +85.028
+  10 keV         9.98e-06   4.25e+07   +2.208e-01           +143.33
+  z = 250        5.90e-11   2.50e+02   +2.249e-01           +1.5136e+05
+
+k = 2.449e+07/Mpc (960 shared nodes)
+  wanted           T [GeV]    z          M after/before - 1   phase after - before
+  first shared   7.08e-02   4.77e+11   +1.703e-02           +0.30659
+  20 MeV         1.99e-02   1.20e+11   +3.053e-02           +0.63139
+  2 MeV          1.99e-03   1.18e+10   +3.079e-02           +1.4179
+  0.1 MeV        1.00e-04   4.55e+08   +2.330e-01           +1041.7
+  10 keV         9.98e-06   4.25e+07   +2.198e-01           +1755.8
+  z = 250        5.90e-11   2.50e+02   +2.239e-01           +1.8537e+06
+
+k = 3e+08/Mpc (1097 shared nodes)
+  wanted           T [GeV]    z          M after/before - 1   phase after - before
+  first shared   7.00e-01   7.56e+12   -3.987e-03           -0.020846
+  20 MeV         1.99e-02   1.20e+11   +3.514e-02           +14.012
+  2 MeV          1.99e-03   1.18e+10   +3.541e-02           +17.362
+  0.1 MeV        1.00e-04   4.55e+08   +2.386e-01           +12758
+  10 keV         9.98e-06   4.25e+07   +2.228e-01           +21504
+  z = 250        5.90e-11   2.50e+02   +2.270e-01           +2.2703e+07
+
+## QuadSource rows by (q, r)
+(q, r) = ('2e+06', '2e+06'): 626 -> 626; z only before []; z only after []
+(q, r) = ('2e+06', '2.449e+07'): 510 -> 511; z only before []; z only after [455349915662.98126]
+(q, r) = ('2e+06', '3e+08'): 374 -> 374; z only before []; z only after []
+(q, r) = ('2.449e+07', '2.449e+07'): 510 -> 511; z only before []; z only after [455349915662.98126]
+(q, r) = ('2.449e+07', '3e+08'): 374 -> 374; z only before []; z only after []
+(q, r) = ('3e+08', '3e+08'): 374 -> 374; z only before []; z only after []

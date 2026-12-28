@@ -1,0 +1,4 @@
+launched: 2026-12-27 20:43:07 +0000
+cwd: /Users/ds283/Documents/Code/SecondaryGWKit-ss02-before  (HEAD b0baf4f24740fdef351401b1b1919cb10073c0af)
+command: PYTHONPATH=. nohup ./venv/bin/python RunDrivers/scoped_pipeline_run.py --k-min 1e5 --k-max 1e6 --k-count 3 --cpus 6 --models LambdaCDM --register L-b --purpose perturbation-sound-speed\ prompt\ 02\,\ L-b\ on\ the\ Mac\ Studio:\ LambdaCDM\ rehearsal\ build\ at\ b0baf4f24\,\ before\ the\ sound-speed\ switch --campaign perturbation-sound-speed --prompt 02 -- --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-before.sqlite --job-name sound-speed-02-L-b --shards 4 --zend 250 --source-samples-log10z 100
+pid: 12846

@@ -1,0 +1,8 @@
+acquired the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock) for SecondaryGWKit: perturbation-sound-speed prompt 02: four rehearsal builds, L-b L-a Q-b Q-a, about 13 h
+recorded pid 12846 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+recorded pid 17584 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+recorded pid 20272 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+recorded pid 48289 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+released the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock)
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes: no temp dir given

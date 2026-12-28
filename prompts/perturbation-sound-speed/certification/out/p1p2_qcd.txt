@@ -1,0 +1,157 @@
+# P1/P2 by class, pair qcd
+# report out/qcd.json
+# A /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-before.sqlite
+# B /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+# identical overall: False; tables not compared: []
+
+class / value table | identical (volatile only) | differ | only A | only B | unmatched | compared rows
+version | 1 (0) | 0 | 0 | 0 | 0 | 1
+store_tag | 10 (0) | 0 | 0 | 0 | 0 | 10
+redshift | 1468 (0) | 0 | 0 | 0 | 0 | 1468
+wavenumber | 3 (0) | 0 | 0 | 0 | 0 | 3
+tolerance | 7 (0) | 0 | 0 | 0 | 0 | 7
+LambdaCDM | 1 (0) | 0 | 0 | 0 | 0 | 1
+QCD_Cosmology | 0 (0) | 0 | 1 | 1 | 0 | 0
+IntegrationSolver | 7 (0) | 0 | 0 | 0 | 0 | 7
+GkSourcePolicy | 2 (0) | 0 | 0 | 0 | 0 | 2
+QuadSourcePolicy | 2 (0) | 0 | 0 | 0 | 0 | 2
+wavenumber_exit_time | 3 (3) | 0 | 0 | 0 | 0 | 3
+BackgroundModel | 1 (1) | 0 | 0 | 0 | 0 | 1
+BackgroundModel.BackgroundModelValue | 0 (0) | 1468 | 0 | 0 | 0 | 1468
+TkNumericIntegration | 0 (0) | 3 | 0 | 0 | 0 | 3
+TkNumericIntegration.TkNumericValue | 0 (0) | 1565 | 0 | 0 | 0 | 1565
+TkWKBIntegration | 0 (0) | 3 | 0 | 0 | 0 | 3
+TkWKBIntegration.TkWKBPiece | 0 (0) | 10 | 0 | 0 | 0 | 10
+TkWKBIntegration.TkWKBValue | 0 (0) | 2902 | 1 | 0 | 0 | 2902
+GkNumericIntegration | 1601 (1601) | 0 | 0 | 0 | 0 | 1601
+GkNumericIntegration.GkNumericValue | 54198 (0) | 0 | 0 | 0 | 0 | 54198
+GkWKBIntegration | 4368 (4368) | 36 | 0 | 0 | 0 | 4404
+GkWKBIntegration.GkWKBPiece | 9728 (0) | 0 | 0 | 0 | 0 | 9728
+GkWKBIntegration.GkWKBValue | 254056 (0) | 0 | 0 | 0 | 0 | 254056
+GkSource | 390 (390) | 0 | 0 | 0 | 0 | 390
+GkSource.GkSourceValue | 288210 (0) | 0 | 0 | 0 | 0 | 288210
+GkSourcePolicyData | 390 (0) | 0 | 0 | 0 | 0 | 390
+QuadSource | 4 (4) | 2 | 0 | 0 | 0 | 6
+QuadSource.QuadSourceValue | 448 (0) | 2320 | 0 | 2 | 0 | 2768
+QuadSourceIntegral | 0 (0) | 1161 | 0 | 0 | 0 | 1161
+OneLoopIntegral | 0 (0) | 0 | 0 | 0 | 0 | 0
+
+## columns and JSON keys that differ and are not declared volatile
+  BackgroundModel.BackgroundModelValue.cs_tau_Mpc: {'count': 1468, 'max_abs_delta': 0.0756781174711989, 'max_rel_delta': 0.07053874155205211}
+  BackgroundModel.BackgroundModelValue.cs_tau_lo_Mpc: {'count': 1467, 'max_abs_delta': 2.550764315754245e-14, 'max_rel_delta': 719.6659103476455}
+  BackgroundModel.BackgroundModelValue.d2_wPerturbations_dz2: {'count': 1468, 'max_abs_delta': 3.332647665259317e-11, 'max_rel_delta': 66278.82570313111}
+  BackgroundModel.BackgroundModelValue.d_wPerturbations_dz: {'count': 1468, 'max_abs_delta': 6.096527205600767e-08, 'max_rel_delta': 58359.30119757456}
+  BackgroundModel.BackgroundModelValue.friction_F: {'count': 1467, 'max_abs_delta': 0.20943374608130227, 'max_rel_delta': 0.005479214092306533}
+  BackgroundModel.BackgroundModelValue.wPerturbations: {'count': 1468, 'max_abs_delta': 0.06348778247819581, 'max_rel_delta': 0.1903276653192504}
+  TkNumericIntegration.RHS_evaluations: {'count': 3}
+  TkNumericIntegration.compute_steps: {'count': 3}
+  TkNumericIntegration.stop_T: {'count': 3, 'max_abs_delta': 0.0002907946367413407, 'max_rel_delta': 0.024626569138997453}
+  TkNumericIntegration.stop_Tprime: {'count': 3, 'max_abs_delta': 4.753202533074003e-17, 'max_rel_delta': 1.3808229252486706}
+  TkNumericIntegration.stop_deltaz_subh: {'count': 3, 'max_abs_delta': 11111556717.875, 'max_rel_delta': 0.000602269065632111}
+  TkNumericIntegration.TkNumericValue.T: {'count': 1562, 'max_abs_delta': 0.017656222689238832, 'max_rel_delta': 50.5048287172092}
+  TkNumericIntegration.TkNumericValue.Tprime: {'count': 1562, 'max_abs_delta': 8.356144573411011e-12, 'max_rel_delta': 533.1690673525189}
+  TkNumericIntegration.TkNumericValue.WKB_criterion: {'count': 1565, 'max_abs_delta': 10465.867965404137, 'max_rel_delta': 2.351946091083941}
+  TkNumericIntegration.TkNumericValue.analytic_T_w: {'count': 1565, 'max_abs_delta': 0.03936564474686732, 'max_rel_delta': 644.456539522322}
+  TkNumericIntegration.TkNumericValue.analytic_Tprime_w: {'count': 1565, 'max_abs_delta': 9.932768998230784e-12, 'max_rel_delta': 455.81354368271985}
+  TkNumericIntegration.TkNumericValue.omega_WKB_sq: {'count': 1565, 'max_abs_delta': 4.6792394755162345e-16, 'max_rel_delta': 1.506731582904186}
+  TkWKBIntegration.T_init: {'count': 3, 'max_abs_delta': 0.0002907946367413407, 'max_rel_delta': 0.024626569138997453}
+  TkWKBIntegration.Tprime_init: {'count': 3, 'max_abs_delta': 4.753202533074003e-17, 'max_rel_delta': 1.3808229252486706}
+  TkWKBIntegration.init_efolds_subh: {'count': 3, 'max_abs_delta': 0.019818188960373018, 'max_rel_delta': 0.006022439676657122}
+  TkWKBIntegration.metadata: {'count': 3, 'json_keys': {'K_steps': 3, 'kc_intervals': 3}}
+  TkWKBIntegration.sin_coeff: {'count': 3, 'max_abs_delta': 6.795708488630837e-09, 'max_rel_delta': 0.02811101756178489}
+  TkWKBIntegration.stage_1_RHS_evaluations: {'count': 3}
+  TkWKBIntegration.stage_1_compute_steps: {'count': 3}
+  TkWKBIntegration.stage_2_compute_steps: {'count': 1}
+  TkWKBIntegration.z_init: {'count': 3, 'max_abs_delta': 11111556717.875, 'max_rel_delta': 0.02039758994475876}
+  TkWKBIntegration.z_samples: {'count': 1}
+  TkWKBIntegration.TkWKBPiece.B: {'count': 10, 'max_abs_delta': 6.795708488630837e-09, 'max_rel_delta': 0.22262058457398085}
+  TkWKBIntegration.TkWKBPiece.H_anchor: {'count': 3, 'max_abs_delta': 2.4375192372384563e+17, 'max_rel_delta': 0.039620425558679354}
+  TkWKBIntegration.TkWKBPiece.R_anchor: {'count': 10, 'max_abs_delta': 0.0016547585460739561, 'max_rel_delta': 0.024434067035813002}
+  TkWKBIntegration.TkWKBPiece.bottom_end_M: {'count': 7, 'max_abs_delta': 4.013727614710018e-05, 'max_rel_delta': 0.22477552227225808}
+  TkWKBIntegration.TkWKBPiece.bottom_end_dlnM_dz: {'count': 7, 'max_abs_delta': 8.444908090422307e-12, 'max_rel_delta': 0.0041933557691292}
+  TkWKBIntegration.TkWKBPiece.bottom_end_omega: {'count': 7, 'max_abs_delta': 1.5913185807174546e-05, 'max_rel_delta': 0.02978374329310928}
+  TkWKBIntegration.TkWKBPiece.bottom_end_phi: {'count': 7, 'max_abs_delta': 6.284027508726046, 'max_rel_delta': 1.393355998343198}
+  TkWKBIntegration.TkWKBPiece.c: {'count': 7, 'max_abs_delta': 3.3881048377877825, 'max_rel_delta': 1.0187775774439556}
+  TkWKBIntegration.TkWKBPiece.delta: {'count': 10, 'max_abs_delta': 2.8959633738593378, 'max_rel_delta': 85.01452556706963}
+  TkWKBIntegration.TkWKBPiece.t_anchor: {'count': 3, 'max_abs_delta': 0.020608493662884086, 'max_rel_delta': 0.0007657129412495361}
+  TkWKBIntegration.TkWKBPiece.t_top: {'count': 3, 'max_abs_delta': 0.020608493662884086, 'max_rel_delta': 0.0007657129412495361}
+  TkWKBIntegration.TkWKBPiece.top_end_M: {'count': 7, 'max_abs_delta': 4.013727614675042e-05, 'max_rel_delta': 0.2228401213818963}
+  TkWKBIntegration.TkWKBPiece.top_end_dlnM_dz: {'count': 7, 'max_abs_delta': 8.444905462581997e-12, 'max_rel_delta': 0.004193355749993972}
+  TkWKBIntegration.TkWKBPiece.top_end_omega: {'count': 7, 'max_abs_delta': 1.5944531561173925e-05, 'max_rel_delta': 0.02978374329297669}
+  TkWKBIntegration.TkWKBPiece.top_end_phi: {'count': 7, 'max_abs_delta': 6.284068211647121, 'max_rel_delta': 1.390519531825972}
+  TkWKBIntegration.TkWKBPiece.z_anchor: {'count': 3, 'max_abs_delta': 11111556717.875, 'max_rel_delta': 0.02039758994475876}
+  TkWKBIntegration.TkWKBPiece.z_top: {'count': 3, 'max_abs_delta': 11111556717.875, 'max_rel_delta': 0.02039758994475876}
+  TkWKBIntegration.TkWKBValue.H_ratio: {'count': 2902, 'max_abs_delta': 4.699408905784525e+17, 'max_rel_delta': 0.03962042555867955}
+  TkWKBIntegration.TkWKBValue.M: {'count': 2902, 'max_abs_delta': 0.0003701428565034085, 'max_rel_delta': 0.24308329315699137}
+  TkWKBIntegration.TkWKBValue.T_WKB: {'count': 2902, 'max_abs_delta': 0.00239267838746005, 'max_rel_delta': 3980.4059019446527}
+  TkWKBIntegration.TkWKBValue.WKB_criterion: {'count': 2902, 'max_abs_delta': 0.006191748400125926, 'max_rel_delta': 0.30160788150312395}
+  TkWKBIntegration.TkWKBValue.analytic_T_w: {'count': 2902, 'max_abs_delta': 0.0015334390874856307, 'max_rel_delta': 834.733765128059}
+  TkWKBIntegration.TkWKBValue.analytic_Tprime_w: {'count': 2902, 'max_abs_delta': 1.1064143819511815e-11, 'max_rel_delta': 455.81354368271985}
+  TkWKBIntegration.TkWKBValue.dlnM_dz: {'count': 2902, 'max_abs_delta': 9.818372356373145e-08, 'max_rel_delta': 0.2453926345456602}
+  TkWKBIntegration.TkWKBValue.friction: {'count': 2902, 'max_abs_delta': 0.22434934352508407, 'max_rel_delta': 0.8680567769051286}
+  TkWKBIntegration.TkWKBValue.omega: {'count': 2902, 'max_abs_delta': 31413.457559004426, 'max_rel_delta': 0.10018236165839751}
+  TkWKBIntegration.TkWKBValue.omega_WKB_sq: {'count': 2902, 'max_abs_delta': 5496102604891.0, 'max_rel_delta': 0.19032805252296647}
+  TkWKBIntegration.TkWKBValue.theta_div_2pi: {'count': 2402}
+  TkWKBIntegration.TkWKBValue.theta_mod_2pi: {'count': 2902, 'max_abs_delta': 6.1721898722175546, 'max_rel_delta': 3261.8203789304503}
+  TkWKBIntegration.TkWKBValue.theta_residual: {'count': 2902, 'max_abs_delta': 6.284099217239694, 'max_rel_delta': 1.3933557554879616}
+  GkWKBIntegration.metadata: {'count': 36, 'json_keys': {'reused': 36}}
+  QuadSource.z_samples: {'count': 2}
+  QuadSource.QuadSourceValue.analytic_diff_w: {'count': 2320, 'max_abs_delta': 0.12962056044954218, 'max_rel_delta': 51.63553315872748}
+  QuadSource.QuadSourceValue.analytic_source_w: {'count': 2320, 'max_abs_delta': 0.1432025894813229, 'max_rel_delta': 60.52557748029328}
+  QuadSource.QuadSourceValue.analytic_undiff_w: {'count': 2320, 'max_abs_delta': 0.058317731194578365, 'max_rel_delta': 1390.937549801311}
+  QuadSource.QuadSourceValue.diff: {'count': 2314, 'max_abs_delta': 0.038005266035791116, 'max_rel_delta': 452.35996155096024}
+  QuadSource.QuadSourceValue.source: {'count': 2314, 'max_abs_delta': 0.050077057110222034, 'max_rel_delta': 35.1381583329936}
+  QuadSource.QuadSourceValue.undiff: {'count': 2314, 'max_abs_delta': 0.04320404813483547, 'max_rel_delta': 2449.728066320221}
+  QuadSourceIntegral.WKB_Levin: {'count': 826, 'max_abs_delta': 1.3193836717490323e-15, 'max_rel_delta': 91.55054575553396}
+  QuadSourceIntegral.WKB_Levin_evaluations: {'count': 801}
+  QuadSourceIntegral.WKB_Levin_max_depth: {'count': 404}
+  QuadSourceIntegral.WKB_Levin_num_regions: {'count': 799}
+  QuadSourceIntegral.WKB_Levin_simple_regions: {'count': 782}
+  QuadSourceIntegral.metadata: {'count': 1161, 'json_keys': {'A_row': 30, 'WKB_Levin.abserr': 826, 'WKB_Levin.converged': 42, 'WKB_Levin.phase_limited': 29, 'WKB_Levin.subintervals[0].abserr': 826, 'WKB_Levin.subintervals[0].groups[0].abserr': 826, 'WKB_Levin.subintervals[0].groups[0].evaluations': 222, 'WKB_Levin.subintervals[0].groups[0].phase_limited': 1, 'WKB_Levin.subintervals[0].groups[0].regions': 222, 'WKB_Levin.subintervals[0].groups[0].simple_regions': 225, 'WKB_Levin.subintervals[0].groups[0].value': 826, 'WKB_Levin.subintervals[0].groups[1].abserr': 52, 'WKB_Levin.subintervals[0].groups[1].evaluations': 37, 'WKB_Levin.subintervals[0].groups[1].regions': 37, 'WKB_Levin.subintervals[0].groups[1].simple_regions': 37, 'WKB_Levin.subintervals[0].groups[1].value': 52, 'WKB_Levin.subintervals[0].phase_limited': 1, 'WKB_Levin.subintervals[0].value': 826, 'WKB_Levin.subintervals[0].z_max': 12, 'WKB_Levin.subintervals[1].abserr': 790, 'WKB_Levin.subintervals[1].groups[0].abserr': 790, 'WKB_Levin.subintervals[1].groups[0].evaluations': 578, 'WKB_Levin.subintervals[1].groups[0].phase_limited': 67, 'WKB_Levin.subintervals[1].groups[0].regions': 577, 'WKB_Levin.subintervals[1].groups[0].simple_regions': 584, 'WKB_Levin.subintervals[1].groups[0].stationary_points': 98, 'WKB_Levin.subintervals[1].groups[0].value': 790, 'WKB_Levin.subintervals[1].groups[0].window_pieces': 85, 'WKB_Levin.subintervals[1].groups[1].abserr': 472, 'WKB_Levin.subintervals[1].groups[1].evaluations': 370, 'WKB_Levin.subintervals[1].groups[1].regions': 370, 'WKB_Levin.subintervals[1].groups[1].simple_regions': 253, 'WKB_Levin.subintervals[1].groups[1].value': 472, 'WKB_Levin.subintervals[1].groups[2].abserr': 257, 'WKB_Levin.subintervals[1].groups[2].evaluations': 200, 'WKB_Levin.subintervals[1].groups[2].regions': 200, 'WKB_Levin.subintervals[1].groups[2].simple_regions': 164, 'WKB_Levin.subintervals[1].groups[2].value': 257, 'WKB_Levin.subintervals[1].groups[3].abserr': 257, 'WKB_Levin.subintervals[1].groups[3].evaluations': 213, 'WKB_Levin.subintervals[1].groups[3].regions': 213, 'WKB_Levin.subintervals[1].groups[3].simple_regions': 136, 'WKB_Levin.subintervals[1].groups[3].value': 257, 'WKB_Levin.subintervals[1].phase_limited': 67, 'WKB_Levin.subintervals[1].value': 790, 'WKB_Levin.subintervals[1].z_min': 243, 'WKB_Levin.subintervals[2].abserr': 744, 'WKB_Levin.subintervals[2].groups[0].abserr': 744, 'WKB_Levin.subintervals[2].groups[0].evaluations': 561, 'WKB_Levin.subintervals[2].groups[0].phase_limited': 82, 'WKB_Levin.subintervals[2].groups[0].regions': 557, 'WKB_Levin.subintervals[2].groups[0].simple_regions': 477, 'WKB_Levin.subintervals[2].groups[0].stationary_points': 81, 'WKB_Levin.subintervals[2].groups[0].value': 744, 'WKB_Levin.subintervals[2].groups[0].window_pieces': 170, 'WKB_Levin.subintervals[2].groups[1].abserr': 744, 'WKB_Levin.subintervals[2].groups[1].evaluations': 493, 'WKB_Levin.subintervals[2].groups[1].phase_limited': 92, 'WKB_Levin.subintervals[2].groups[1].regions': 493, 'WKB_Levin.subintervals[2].groups[1].simple_regions': 421, 'WKB_Levin.subintervals[2].groups[1].value': 744, 'WKB_Levin.subintervals[2].groups[2].abserr': 482, 'WKB_Levin.subintervals[2].groups[2].evaluations': 321, 'WKB_Levin.subintervals[2].groups[2].phase_limited': 37, 'WKB_Levin.subintervals[2].groups[2].regions': 321, 'WKB_Levin.subintervals[2].groups[2].simple_regions': 295, 'WKB_Levin.subintervals[2].groups[2].value': 482, 'WKB_Levin.subintervals[2].groups[3].abserr': 482, 'WKB_Levin.subintervals[2].groups[3].evaluations': 447, 'WKB_Levin.subintervals[2].groups[3].phase_limited': 127, 'WKB_Levin.subintervals[2].groups[3].regions': 447, 'WKB_Levin.subintervals[2].groups[3].simple_regions': 380, 'WKB_Levin.subintervals[2].groups[3].value': 482, 'WKB_Levin.subintervals[2].phase_limited': 119, 'WKB_Levin.subintervals[2].value': 744, 'WKB_Levin.subintervals[2].z_max': 243, 'WKB_Levin.subintervals[2].z_min': 85, 'WKB_Levin.subintervals[3].abserr': 657, 'WKB_Levin.subintervals[3].groups[0].abserr': 657, 'WKB_Levin.subintervals[3].groups[0].evaluations': 566, 'WKB_Levin.subintervals[3].groups[0].phase_limited': 237, 'WKB_Levin.subintervals[3].groups[0].regions': 566, 'WKB_Levin.subintervals[3].groups[0].simple_regions': 377, 'WKB_Levin.subintervals[3].groups[0].value': 657, 'WKB_Levin.subintervals[3].groups[0].window_pieces': 37, 'WKB_Levin.subintervals[3].groups[1].abserr': 657, 'WKB_Levin.subintervals[3].groups[1].evaluations': 413, 'WKB_Levin.subintervals[3].groups[1].phase_limited': 91, 'WKB_Levin.subintervals[3].groups[1].regions': 413, 'WKB_Levin.subintervals[3].groups[1].simple_regions': 309, 'WKB_Levin.subintervals[3].groups[1].value': 657, 'WKB_Levin.subintervals[3].groups[2].abserr': 657, 'WKB_Levin.subintervals[3].groups[2].evaluations': 415, 'WKB_Levin.subintervals[3].groups[2].phase_limited': 94, 'WKB_Levin.subintervals[3].groups[2].regions': 415, 'WKB_Levin.subintervals[3].groups[2].simple_regions': 324, 'WKB_Levin.subintervals[3].groups[2].value': 657, 'WKB_Levin.subintervals[3].groups[3].abserr': 657, 'WKB_Levin.subintervals[3].groups[3].evaluations': 563, 'WKB_Levin.subintervals[3].groups[3].phase_limited': 235, 'WKB_Levin.subintervals[3].groups[3].regions': 563, 'WKB_Levin.subintervals[3].groups[3].simple_regions': 366, 'WKB_Levin.subintervals[3].groups[3].value': 657, 'WKB_Levin.subintervals[3].phase_limited': 84, 'WKB_Levin.subintervals[3].value': 657, 'WKB_Levin.subintervals[3].z_max': 85, 'WKB_Levin.subintervals[4].abserr': 492, 'WKB_Levin.subintervals[4].converged': 21, 'WKB_Levin.subintervals[4].groups[0].abserr': 492, 'WKB_Levin.subintervals[4].groups[0].converged': 24, 'WKB_Levin.subintervals[4].groups[0].evaluations': 381, 'WKB_Levin.subintervals[4].groups[0].phase_limited': 78, 'WKB_Levin.subintervals[4].groups[0].regions': 381, 'WKB_Levin.subintervals[4].groups[0].simple_regions': 250, 'WKB_Levin.subintervals[4].groups[0].value': 492, 'WKB_Levin.subintervals[4].groups[0].window_pieces': 41, 'WKB_Levin.subintervals[4].groups[1].abserr': 492, 'WKB_Levin.subintervals[4].groups[1].converged': 2, 'WKB_Levin.subintervals[4].groups[1].evaluations': 304, 'WKB_Levin.subintervals[4].groups[1].phase_limited': 88, 'WKB_Levin.subintervals[4].groups[1].regions': 300, 'WKB_Levin.subintervals[4].groups[1].simple_regions': 181, 'WKB_Levin.subintervals[4].groups[1].value': 492, 'WKB_Levin.subintervals[4].groups[2].abserr': 492, 'WKB_Levin.subintervals[4].groups[2].converged': 2, 'WKB_Levin.subintervals[4].groups[2].evaluations': 309, 'WKB_Levin.subintervals[4].groups[2].phase_limited': 84, 'WKB_Levin.subintervals[4].groups[2].regions': 305, 'WKB_Levin.subintervals[4].groups[2].simple_regions': 196, 'WKB_Levin.subintervals[4].groups[2].value': 492, 'WKB_Levin.subintervals[4].groups[3].abserr': 492, 'WKB_Levin.subintervals[4].groups[3].converged': 34, 'WKB_Levin.subintervals[4].groups[3].evaluations': 364, 'WKB_Levin.subintervals[4].groups[3].phase_limited': 87, 'WKB_Levin.subintervals[4].groups[3].regions': 362, 'WKB_Levin.subintervals[4].groups[3].simple_regions': 201, 'WKB_Levin.subintervals[4].groups[3].value': 492, 'WKB_Levin.subintervals[4].phase_limited': 9, 'WKB_Levin.subintervals[4].value': 492, 'WKB_Levin.subintervals[5].abserr': 141, 'WKB_Levin.subintervals[5].converged': 21, 'WKB_Levin.subintervals[5].groups[0].abserr': 141, 'WKB_Levin.subintervals[5].groups[0].converged': 5, 'WKB_Levin.subintervals[5].groups[0].evaluations': 118, 'WKB_Levin.subintervals[5].groups[0].regions': 118, 'WKB_Levin.subintervals[5].groups[0].simple_regions': 68, 'WKB_Levin.subintervals[5].groups[0].value': 141, 'WKB_Levin.subintervals[5].groups[1].abserr': 141, 'WKB_Levin.subintervals[5].groups[1].converged': 16, 'WKB_Levin.subintervals[5].groups[1].evaluations': 117, 'WKB_Levin.subintervals[5].groups[1].regions': 117, 'WKB_Levin.subintervals[5].groups[1].simple_regions': 45, 'WKB_Levin.subintervals[5].groups[1].value': 141, 'WKB_Levin.subintervals[5].groups[2].abserr': 141, 'WKB_Levin.subintervals[5].groups[2].converged': 7, 'WKB_Levin.subintervals[5].groups[2].evaluations': 115, 'WKB_Levin.subintervals[5].groups[2].regions': 115, 'WKB_Levin.subintervals[5].groups[2].simple_regions': 73, 'WKB_Levin.subintervals[5].groups[2].value': 141, 'WKB_Levin.subintervals[5].groups[3].abserr': 141, 'WKB_Levin.subintervals[5].groups[3].converged': 20, 'WKB_Levin.subintervals[5].groups[3].evaluations': 114, 'WKB_Levin.subintervals[5].groups[3].regions': 114, 'WKB_Levin.subintervals[5].groups[3].simple_regions': 49, 'WKB_Levin.subintervals[5].groups[3].value': 141, 'WKB_Levin.subintervals[5].value': 141, 'numeric_quad.abserr': 412, 'numeric_quad.subintervals[0].abserr': 412, 'numeric_quad.subintervals[0].quad_message': 2, 'numeric_quad.subintervals[0].value': 412, 'numeric_quad.subintervals[0].z_min': 12, 'partition.breakpoints[0].z': 353, 'partition.breakpoints[1].z': 391, 'partition.breakpoints[2].z': 30, 'partition.crossover_z_q': 387, 'partition.crossover_z_r': 387, 'partition.handover.Tq.handover_continuity[0].dT_rel': 1161, 'partition.handover.Tq.handover_continuity[0].dTprime_rel': 1161, 'partition.handover.Tq.handover_continuity[0].z': 387, 'partition.handover.Tq.handover_continuity[1].dT_rel': 1161, 'partition.handover.Tq.handover_continuity[1].dTprime_rel': 1161, 'partition.handover.Tq.handover_continuity[1].z': 387, 'partition.handover.Tq.handover_continuity[2].dT_rel': 1161, 'partition.handover.Tq.handover_continuity[2].dTprime_rel': 1161, 'partition.handover.Tq.handover_continuity[2].z': 387, 'partition.handover.Tq.z_init': 1161, 'partition.handover.Tq.z_switch': 387, 'partition.handover.Tr.handover_continuity[0].dT_rel': 1161, 'partition.handover.Tr.handover_continuity[0].dTprime_rel': 1161, 'partition.handover.Tr.handover_continuity[0].z': 387, 'partition.handover.Tr.handover_continuity[1].dT_rel': 1161, 'partition.handover.Tr.handover_continuity[1].dTprime_rel': 1161, 'partition.handover.Tr.handover_continuity[1].z': 387, 'partition.handover.Tr.handover_continuity[2].dT_rel': 1161, 'partition.handover.Tr.handover_continuity[2].dTprime_rel': 1161, 'partition.handover.Tr.handover_continuity[2].z': 387, 'partition.handover.Tr.z_init': 1161, 'partition.handover.Tr.z_switch': 387, 'partition.skipped[0].z': 170, 'partition.subintervals[0].z_min': 12, 'partition.subintervals[1].z_max': 12, 'partition.subintervals[1].z_min': 213, 'partition.subintervals[2].z_max': 213, 'partition.subintervals[2].z_min': 115, 'partition.subintervals[3].z_max': 115}}
+  QuadSourceIntegral.numeric_quad: {'count': 412, 'max_abs_delta': 1.0797080931974395e-14, 'max_rel_delta': 10.336363488660364}
+  QuadSourceIntegral.numeric_quad_RHS_evaluations: {'count': 28}
+  QuadSourceIntegral.numeric_quad_compute_steps: {'count': 28}
+  QuadSourceIntegral.numeric_quad_converged: {'count': 2}
+  QuadSourceIntegral.total: {'count': 1123, 'max_abs_delta': 1.0797080931974395e-14, 'max_rel_delta': 91.55054575553396}
+  QuadSourceIntegral.total_abserr: {'count': 1123, 'max_abs_delta': 4.097172355353374e-20, 'max_rel_delta': 204.2361987144243}
+  QuadSourceIntegral.total_converged: {'count': 42}
+  QuadSourceIntegral.total_phase_limited: {'count': 29}
+  QuadSourceIntegral.total_within_request: {'count': 16}
+
+## volatile columns that differ (declared by the factories)
+  wavenumber_exit_time.compute_time: 3
+  BackgroundModel.compute_time: 1
+  BackgroundModel.max_RHS_time: 1
+  BackgroundModel.mean_RHS_time: 1
+  BackgroundModel.min_RHS_time: 1
+  TkNumericIntegration.compute_time: 3
+  TkNumericIntegration.label: 3
+  TkNumericIntegration.max_RHS_time: 3
+  TkNumericIntegration.mean_RHS_time: 3
+  TkNumericIntegration.min_RHS_time: 3
+  TkWKBIntegration.label: 3
+  TkWKBIntegration.stage_1_compute_time: 3
+  TkWKBIntegration.stage_2_compute_time: 3
+  GkNumericIntegration.compute_time: 1601
+  GkNumericIntegration.label: 1601
+  GkNumericIntegration.max_RHS_time: 1601
+  GkNumericIntegration.mean_RHS_time: 1601
+  GkNumericIntegration.min_RHS_time: 1503
+  GkWKBIntegration.label: 4404
+  GkWKBIntegration.stage_1_compute_time: 4404
+  GkWKBIntegration.stage_2_compute_time: 4403
+  GkSource.label: 390
+  GkSource.parents_digest: 390
+  QuadSource.compute_time: 6
+  QuadSource.label: 6
+  QuadSourceIntegral.WKB_Levin_elapsed: 826
+  QuadSourceIntegral.analytic_compute_time: 1161
+  QuadSourceIntegral.compute_time: 1161
+  QuadSourceIntegral.label: 1161
+  QuadSourceIntegral.metadata: 1161 keys {'WKB_Levin.subintervals[0].groups[0].elapsed': 826, 'WKB_Levin.subintervals[0].groups[1].elapsed': 52, 'WKB_Levin.subintervals[1].groups[0].elapsed': 790, 'WKB_Levin.subintervals[1].groups[1].elapsed': 472, 'WKB_Levin.subintervals[1].groups[2].elapsed': 257, 'WKB_Levin.subintervals[1].groups[3].elapsed': 257, 'WKB_Levin.subintervals[2].groups[0].elapsed': 744, 'WKB_Levin.subintervals[2].groups[1].elapsed': 744, 'WKB_Levin.subintervals[2].groups[2].elapsed': 482, 'WKB_Levin.subintervals[2].groups[3].elapsed': 482, 'WKB_Levin.subintervals[3].groups[0].elapsed': 657, 'WKB_Levin.subintervals[3].groups[1].elapsed': 657, 'WKB_Levin.subintervals[3].groups[2].elapsed': 657, 'WKB_Levin.subintervals[3].groups[3].elapsed': 657, 'WKB_Levin.subintervals[4].groups[0].elapsed': 492, 'WKB_Levin.subintervals[4].groups[1].elapsed': 492, 'WKB_Levin.subintervals[4].groups[2].elapsed': 492, 'WKB_Levin.subintervals[4].groups[3].elapsed': 492, 'WKB_Levin.subintervals[5].groups[0].elapsed': 141, 'WKB_Levin.subintervals[5].groups[1].elapsed': 141, 'WKB_Levin.subintervals[5].groups[2].elapsed': 141, 'WKB_Levin.subintervals[5].groups[3].elapsed': 141, 'analytic.0pt5.Levin.J1_data.elapsed': 882, 'analytic.0pt5.Levin.J2_data.elapsed': 882, 'analytic.0pt5.Levin.J3_data.elapsed': 882, 'analytic.0pt5.Levin.J4_data.elapsed': 882, 'analytic.0pt5.Levin.Y1_data.elapsed': 882, 'analytic.0pt5.Levin.Y2_data.elapsed': 882, 'analytic.0pt5.Levin.Y3_data.elapsed': 882, 'analytic.0pt5.Levin.Y4_data.elapsed': 882, 'analytic.0pt5.compute_time': 1161, 'analytic.2pt5.Levin.J1_data.elapsed': 809, 'analytic.2pt5.Levin.J2_data.elapsed': 809, 'analytic.2pt5.Levin.J3_data.elapsed': 809, 'analytic.2pt5.Levin.J4_data.elapsed': 809, 'analytic.2pt5.Levin.Y1_data.elapsed': 809, 'analytic.2pt5.Levin.Y2_data.elapsed': 809, 'analytic.2pt5.Levin.Y3_data.elapsed': 809, 'analytic.2pt5.Levin.Y4_data.elapsed': 809, 'analytic.2pt5.compute_time': 1161}
+  QuadSourceIntegral.numeric_quad_compute_time: 488
+  QuadSourceIntegral.numeric_quad_max_RHS_time: 484
+  QuadSourceIntegral.numeric_quad_mean_RHS_time: 492
+  QuadSourceIntegral.numeric_quad_min_RHS_time: 473
+
+## pairing: {"spec": "row:QCD_Cosmology:T_z_representation=6->T_z_representation=7", "kind": "row", "class": "QCD_Cosmology", "a": {"T_z_representation": 6}, "b": {"T_z_representation": 7}, "classes": {"wavenumber_exit_time": {"rows": 3, "rows_paired": 3, "value_rows": 0, "value_rows_paired": 0}, "BackgroundModel": {"rows": 1, "rows_paired": 1, "value_rows": 1468, "value_rows_paired": 1468}, "TkNumericIntegration": {"rows": 3, "rows_paired": 3, "value_rows": 1565, "value_rows_paired": 1565}, "TkWKBIntegration": {"rows": 3, "rows_paired": 3, "value_rows": 2913, "value_rows_paired": 2912}, "GkNumericIntegration": {"rows": 1601, "rows_paired": 1601, "value_rows": 54198, "value_rows_paired": 54198}, "GkWKBIntegration": {"rows": 4404, "rows_paired": 4404, "value_rows": 263784, "value_rows_paired": 263784}, "GkSource": {"rows": 390, "rows_paired": 390, "value_rows": 288210, "value_rows_paired": 288210}, "GkSourcePolicyData": {"rows": 390, "rows_paired": 390, "value_rows": 0, "value_rows_paired": 0}, "QuadSource": {"rows": 6, "rows_paired": 6, "value_rows": 2768, "value_rows_paired": 2768}, "QuadSourceIntegral": {"rows": 1161, "rows_paired": 1161, "value_rows": 0, "value_rows_paired": 0}}, "rows_paired": 622867, "row_of_a": "cc3a59be83d87d69bbcd3c9aebef4d66bf450413f14e5bfe5e0af709e92d2770", "row_of_b": "a9ac6d778350fa0dd2449960329dd34b92fa43a172aae202c5a1aecf14c38670"}

@@ -1,0 +1,88 @@
+=== extract_Gk_data: 2026-12-28 10:33:14 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_Gk_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/Q-a/extract_Gk_data/
+exit 0; wall 26 s; files written 405
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  48de8157f6471a902085c9d4b59000f524e7111d39ff6d66349073471f750adb  2026-12-28T03:30:45 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+  d66e471ebe53f303cc142cb6cc8aad9f13aeb6ae5df8d013c0cbc951b9e4cff6  2026-12-28T10:24:57 47046656 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0000.sqlite
+  8af6c2f4d55c3dfd264ef29ce70d357ba6495b10bddc4b0959ab3f42728ca957  2026-12-28T10:24:57 47439872 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0001.sqlite
+  f497aee981d86962527673832744150a3af5f67886d51bd3dc7c59615a1d2035  2026-12-28T03:30:45 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0002.sqlite
+  750a656a7b47a120f9d32f67e04f84144e39cb118c54314a0dc8e6212656c256  2026-12-28T10:24:57 45989888 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+20:      Queue summary: 3 lookup (avg 659.4/sec)
+25:      Queue summary: 3 lookup (avg 476/sec)
+32:      Queue summary: 147 lookup (avg 11.7/sec)
+=== extract_GkWKB_data: 2026-12-28 10:33:41 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/Q-a/extract_GkWKB_data/
+exit 0; wall 51 s; files written 3087
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  48de8157f6471a902085c9d4b59000f524e7111d39ff6d66349073471f750adb  2026-12-28T03:30:45 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+  d66e471ebe53f303cc142cb6cc8aad9f13aeb6ae5df8d013c0cbc951b9e4cff6  2026-12-28T10:24:57 47046656 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0000.sqlite
+  8af6c2f4d55c3dfd264ef29ce70d357ba6495b10bddc4b0959ab3f42728ca957  2026-12-28T10:24:57 47439872 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0001.sqlite
+  f497aee981d86962527673832744150a3af5f67886d51bd3dc7c59615a1d2035  2026-12-28T03:30:45 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0002.sqlite
+  750a656a7b47a120f9d32f67e04f84144e39cb118c54314a0dc8e6212656c256  2026-12-28T10:24:57 45989888 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+22:      Queue summary: 3 lookup (avg 583.8/sec)
+27:      Queue summary: 3 lookup (avg 989.5/sec)
+32:      Queue summary: 441 lookup (avg 11.68/sec)
+=== extract_GkSource_data: 2026-12-28 10:34:34 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkSource_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/Q-a/extract_GkSource_data/
+exit 0; wall 20 s; files written 208
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  48de8157f6471a902085c9d4b59000f524e7111d39ff6d66349073471f750adb  2026-12-28T03:30:45 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+  d66e471ebe53f303cc142cb6cc8aad9f13aeb6ae5df8d013c0cbc951b9e4cff6  2026-12-28T10:24:57 47046656 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0000.sqlite
+  8af6c2f4d55c3dfd264ef29ce70d357ba6495b10bddc4b0959ab3f42728ca957  2026-12-28T10:24:57 47439872 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0001.sqlite
+  f497aee981d86962527673832744150a3af5f67886d51bd3dc7c59615a1d2035  2026-12-28T03:30:45 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0002.sqlite
+  750a656a7b47a120f9d32f67e04f84144e39cb118c54314a0dc8e6212656c256  2026-12-28T10:24:57 45989888 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+8:** reading run "default", the only run in this datastore (no --run-label given)
+17:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+22:      Queue summary: 3 lookup (avg 743.5/sec)
+27:      Queue summary: 3 lookup (avg 997.9/sec)
+34:      Queue summary: 14 lookup (avg 116.9/min)
+=== extract_TkWKB_data: 2026-12-28 10:34:56 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_TkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/Q-a/extract_TkWKB_data/
+exit 0; wall 16 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  48de8157f6471a902085c9d4b59000f524e7111d39ff6d66349073471f750adb  2026-12-28T03:30:45 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+  d66e471ebe53f303cc142cb6cc8aad9f13aeb6ae5df8d013c0cbc951b9e4cff6  2026-12-28T10:24:57 47046656 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0000.sqlite
+  8af6c2f4d55c3dfd264ef29ce70d357ba6495b10bddc4b0959ab3f42728ca957  2026-12-28T10:24:57 47439872 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0001.sqlite
+  f497aee981d86962527673832744150a3af5f67886d51bd3dc7c59615a1d2035  2026-12-28T03:30:45 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0002.sqlite
+  750a656a7b47a120f9d32f67e04f84144e39cb118c54314a0dc8e6212656c256  2026-12-28T10:24:57 45989888 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+20:      Queue summary: 3 lookup (avg 490.8/sec)
+33:      Queue summary: 3 lookup (avg 76.28/min)
+=== extract_tensor_source_data: 2026-12-28 10:35:13 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_tensor_source_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/Q-a/extract_tensor_source_data/
+exit 0; wall 14 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  48de8157f6471a902085c9d4b59000f524e7111d39ff6d66349073471f750adb  2026-12-28T03:30:45 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+  d66e471ebe53f303cc142cb6cc8aad9f13aeb6ae5df8d013c0cbc951b9e4cff6  2026-12-28T10:24:57 47046656 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0000.sqlite
+  8af6c2f4d55c3dfd264ef29ce70d357ba6495b10bddc4b0959ab3f42728ca957  2026-12-28T10:24:57 47439872 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0001.sqlite
+  f497aee981d86962527673832744150a3af5f67886d51bd3dc7c59615a1d2035  2026-12-28T03:30:45 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0002.sqlite
+  750a656a7b47a120f9d32f67e04f84144e39cb118c54314a0dc8e6212656c256  2026-12-28T10:24:57 45989888 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+22:      Queue summary: 3 lookup (avg 614.6/sec)
+27:      Queue summary: 6 lookup (avg 154.7/min)
+=== extract_QuadSourceIntegral_data: 2026-12-28 10:35:29 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_QuadSourceIntegral_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/Q-a/extract_QuadSourceIntegral_data/
+exit 0; wall 16 s; files written 70
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  48de8157f6471a902085c9d4b59000f524e7111d39ff6d66349073471f750adb  2026-12-28T03:30:45 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+  d66e471ebe53f303cc142cb6cc8aad9f13aeb6ae5df8d013c0cbc951b9e4cff6  2026-12-28T10:24:57 47046656 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0000.sqlite
+  8af6c2f4d55c3dfd264ef29ce70d357ba6495b10bddc4b0959ab3f42728ca957  2026-12-28T10:24:57 47439872 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0001.sqlite
+  f497aee981d86962527673832744150a3af5f67886d51bd3dc7c59615a1d2035  2026-12-28T03:30:45 1220608 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0002.sqlite
+  750a656a7b47a120f9d32f67e04f84144e39cb118c54314a0dc8e6212656c256  2026-12-28T10:24:57 45989888 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+8:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+22:      Queue summary: 3 lookup (avg 557.6/sec)
+27:      Queue summary: 3 lookup (avg 560.8/sec)
+32:      Queue summary: 24 lookup (avg 347.5/min)

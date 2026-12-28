@@ -1,0 +1,61 @@
+# Q4, the source integral, pair qcd
+# before: store /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-before.sqlite
+#   reading readings/Q-b.jsonl.gz sha256 2a45401f23e6684d5af2212e57f7ac0511c7bc8218fecd8ef4748af4935528f4
+# after: store /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+#   reading readings/Q-a.jsonl.gz sha256 32af37b74f62b138dc8d7dcd54561d5c07e5f0d4ba7e27edf37a86e38764d137
+
+rows before 1161, after 1161, paired 1161, unpaired 0
+
+group row counts:
+  converged, not phase-limited, in both: 445
+  phase-limited in either: 716
+  rest: 0
+  total: 1161
+
+## group 1 (converged, not phase-limited, in both): median, 90th percentile, largest of each measure
+rows with total_before == 0 (relative measure infinite if they moved): 0
+all                                   445   relative: 3.616e-03 1.965e-01 1.034e+01   against peak: 2.271e-04 5.579e-03 4.717e-02
+
+### by (k, q, r)
+k=    2e+06 q=    2e+06 r=    2e+06      55   relative: 3.483e-03 7.642e-02 4.881e-01   against peak: 7.661e-06 1.368e-02 4.304e-02
+k=    2e+06 q=2.449e+07 r=2.449e+07      55   relative: 3.976e-03 9.615e-03 1.711e-02   against peak: 1.062e-04 2.230e-03 6.324e-03
+k=    2e+06 q=    3e+08 r=    3e+08      51   relative: 3.008e-03 8.049e-03 1.112e-02   against peak: 2.859e-04 3.350e-03 4.800e-03
+k=2.449e+07 q=    2e+06 r=2.449e+07      50   relative: 2.288e-03 4.992e-01 1.034e+01   against peak: 1.404e-04 1.849e-02 4.717e-02
+k=2.449e+07 q=2.449e+07 r=2.449e+07      52   relative: 7.067e-03 7.219e-02 1.411e+00   against peak: 4.816e-04 5.584e-03 1.593e-02
+k=2.449e+07 q=    3e+08 r=    3e+08      45   relative: 2.564e-03 7.367e-03 2.714e-02   against peak: 8.320e-05 1.262e-03 1.799e-03
+k=    3e+08 q=    2e+06 r=    3e+08      48   relative: 2.763e-03 1.271e+00 5.051e+00   against peak: 4.726e-04 1.011e-02 1.702e-02
+k=    3e+08 q=2.449e+07 r=    3e+08      45   relative: 5.487e-03 4.423e-01 1.652e+00   against peak: 3.273e-04 3.834e-03 8.469e-03
+k=    3e+08 q=    3e+08 r=    3e+08      44   relative: 4.751e-03 2.498e-01 8.341e-01   against peak: 7.360e-04 3.874e-03 1.074e-02
+
+### by decade of z_response
+z_response in [1e16, 1e17)                  36   relative: 3.949e-05 1.692e-04 2.790e-04   against peak: 1.124e-11 4.065e-09 2.220e-08
+z_response in [1e15, 1e16)                  72   relative: 4.671e-04 2.955e-03 4.771e-03   against peak: 2.959e-08 5.200e-06 4.691e-05
+z_response in [1e14, 1e15)                  81   relative: 2.517e-03 5.693e-03 8.399e-03   against peak: 1.291e-05 4.146e-04 4.029e-03
+z_response in [1e13, 1e14)                  72   relative: 3.882e-03 1.341e-02 3.018e+00   against peak: 6.779e-04 2.606e-03 5.923e-03
+z_response in [1e12, 1e13)                  81   relative: 8.486e-03 3.245e-01 5.051e+00   against peak: 1.421e-03 1.074e-02 2.918e-02
+z_response in [1e11, 1e12)                  86   relative: 4.616e-02 8.947e-01 1.034e+01   against peak: 2.994e-03 1.716e-02 4.717e-02
+z_response in [1e10, 1e11)                  17   relative: 2.476e-02 1.872e-01 4.881e-01   against peak: 5.395e-04 1.059e-02 1.715e-02
+
+### the ten rows with the largest move against the peak
+k | q | r | z_response | total before | total_abserr before | total after | total_abserr after | relative | against peak
+2.449e+07 | 2e+06 | 2.449e+07 | 8.0049e+11 | 9.262442e-18 | 4.635e-21 | -8.647753e-17 | 7.436e-22 | 1.034e+01 | 4.717e-02
+2e+06 | 2e+06 | 2e+06 | 2.90628e+11 | -2.331693e-13 | 1.480e-20 | -2.439663e-13 | 1.328e-20 | 4.631e-02 | 4.304e-02
+2e+06 | 2e+06 | 2e+06 | 2.33525e+11 | -1.456936e-13 | 5.909e-21 | -1.552704e-13 | 1.029e-20 | 6.573e-02 | 3.818e-02
+2.449e+07 | 2e+06 | 2.449e+07 | 8.59444e+11 | -2.841165e-16 | 5.061e-21 | -3.576857e-16 | 4.953e-21 | 2.589e-01 | 3.625e-02
+2.449e+07 | 2e+06 | 2.449e+07 | 8.69512e+11 | -3.129489e-16 | 5.477e-21 | -3.774309e-16 | 5.028e-21 | 2.060e-01 | 3.177e-02
+2e+06 | 2e+06 | 2e+06 | 3.70119e+11 | -2.508647e-13 | 8.873e-21 | -2.586703e-13 | 9.133e-21 | 3.111e-02 | 3.111e-02
+2.449e+07 | 2e+06 | 2.449e+07 | 6.43209e+11 | 1.939757e-17 | 1.260e-21 | 7.977997e-17 | 4.595e-21 | 3.113e+00 | 2.975e-02
+2.449e+07 | 2e+06 | 2.449e+07 | 1.09235e+12 | -3.495840e-17 | 1.971e-22 | 2.426509e-17 | 3.680e-22 | 1.694e+00 | 2.918e-02
+2e+06 | 2e+06 | 2e+06 | 1.01933e+11 | -6.706678e-14 | 5.120e-21 | -7.233873e-14 | 4.231e-21 | 7.861e-02 | 2.102e-02
+2.449e+07 | 2e+06 | 2.449e+07 | 8.98169e+11 | -3.560957e-16 | 4.374e-21 | -3.912014e-16 | 3.933e-21 | 9.859e-02 | 1.730e-02
+
+rows moved by more than the sum of the two total_abserr: 382 of 445
+
+## the other two groups, the same two measures, for completeness
+phase-limited in either                     716   relative: 1.861e-02 4.367e-01 9.155e+01   against peak: 1.246e-08 7.240e-05 9.877e-03   beyond summed abserr: 586
+rest                                     no rows
+
+## changes of the three flags, over all paired rows
+  total_converged        False->True   18   True->False   24   (True before 1040, after 1034, of 1161)
+  total_within_request   False->True   15   True->False    1   (True before 1091, after 1105, of 1161)
+  total_phase_limited    False->True   13   True->False   16   (True before 703, after 700, of 1161)

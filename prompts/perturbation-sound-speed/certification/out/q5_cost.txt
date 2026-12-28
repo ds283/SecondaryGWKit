@@ -1,0 +1,20 @@
+# Q5: wall times and stage times
+
+run | run directory | tree | created (UTC) | last heartbeat (UTC) | wall (created to last heartbeat) | state | exit
+L-b | var/runs/perturbation-sound-speed-02-L-b-20261227T204307 | b0baf4f24 | 2026-12-27 20:43:07 | 2026-12-27 21:15:28 | 0h 32m 21s | done | 0
+L-a | var/runs/perturbation-sound-speed-02-L-a-20261227T211603 | cf34a7deb | 2026-12-27 21:16:03 | 2026-12-27 21:48:33 | 0h 32m 30s | done | 0
+Q-b | var/runs/perturbation-sound-speed-02-Q-b-20261227T214847 | b0baf4f24 | 2026-12-27 21:48:47 | 2026-12-28 03:29:26 | 5h 40m 39s | done | 0
+Q-a | var/runs/perturbation-sound-speed-02-Q-a-20261228T033032 | cf34a7deb | 2026-12-28 03:30:32 | 2026-12-28 10:25:01 | 6h 54m 29s | done | 0
+
+stage times (seconds), in the order main.py runs them (stages with no work-item summary omitted):
+stage | L-b | L-a | Q-b | Q-a
+CALCULATE HORIZON EXIT TIMES FOR LambdaCDM SOURCE K-SAMPLE | 0.505 | 0.44 | - | -
+CALCULATE HORIZON EXIT TIMES FOR LambdaCDM RESPONSE K-SAMPLE | 0.0125 | 0.0122 | - | -
+CALCULATE NUMERICAL PART OF MATTER TRANSFER FUNCTIONS | 1.03 | 0.989 | 1.55 | 1.65
+CALCULATE WKB PART OF MATTER TRANSFER FUNCTIONS | 0.338 | 0.329 | 6.19 | 10.1
+CALCULATE QUADRATIC SOURCE TERMS | 1.02 | 0.99 | 1.1 | 1.13
+CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS | 21.2 | 21.2 | 56.3 | 61.02
+CALCULATE WKB PART OF TENSOR GREEN FUNCTIONS | 59.9 | 59.9 | 144 | 149.2
+CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT | 23.5 | 23.3 | 41.4 | 43.1
+APPLY GKSOURCE POLICIES | 8.86 | 8.73 | 15.2 | 16.6
+CALCULATE QUADRATIC SOURCE INTEGRALS | 1810 | 1821 | 2.016e+04 | 2.457e+04

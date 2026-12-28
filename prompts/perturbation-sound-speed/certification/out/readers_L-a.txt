@@ -1,0 +1,88 @@
+=== extract_Gk_data: 2026-12-28 10:30:57 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_Gk_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/L-a/extract_Gk_data/
+exit 0; wall 24 s; files written 459
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  ccd1634f62a7c21c9ed09d3390bbfbb3d053d43e314a3208098c0477a5ecf093  2026-12-27T21:16:14 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite
+  3c3b1097d61aebedbf787b138f7792f72b0cc980a9498e2a3e52bd7c16d4fd6a  2026-12-27T21:48:30 28311552 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0000.sqlite
+  94707c87323567a8e07ac110dc54b3c48ee5c66125888b11cb36188257119f9c  2026-12-27T21:48:30 28528640 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0001.sqlite
+  fa1b1ddb8e1de159b12dcb26d7060cbf7ceb276e8dadb58f47721a2a5ab8e620  2026-12-27T21:16:14 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0002.sqlite
+  e05f06fb9b240ec4b8df463f0164b95438863ce0ea281d71426d077755469f02  2026-12-27T21:48:30 27566080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+22:      Queue summary: 3 lookup (avg 1081/sec)
+27:      Queue summary: 3 lookup (avg 1319/sec)
+32:      Queue summary: 116 lookup (avg 10.34/sec)
+=== extract_GkWKB_data: 2026-12-28 10:31:22 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/L-a/extract_GkWKB_data/
+exit 0; wall 44 s; files written 2436
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  ccd1634f62a7c21c9ed09d3390bbfbb3d053d43e314a3208098c0477a5ecf093  2026-12-27T21:16:14 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite
+  3c3b1097d61aebedbf787b138f7792f72b0cc980a9498e2a3e52bd7c16d4fd6a  2026-12-27T21:48:30 28311552 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0000.sqlite
+  94707c87323567a8e07ac110dc54b3c48ee5c66125888b11cb36188257119f9c  2026-12-27T21:48:30 28528640 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0001.sqlite
+  fa1b1ddb8e1de159b12dcb26d7060cbf7ceb276e8dadb58f47721a2a5ab8e620  2026-12-27T21:16:14 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0002.sqlite
+  e05f06fb9b240ec4b8df463f0164b95438863ce0ea281d71426d077755469f02  2026-12-27T21:48:30 27566080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+20:      Queue summary: 3 lookup (avg 482.6/sec)
+25:      Queue summary: 3 lookup (avg 552.9/sec)
+32:      Queue summary: 348 lookup (avg 11.27/sec)
+=== extract_GkSource_data: 2026-12-28 10:32:07 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkSource_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/L-a/extract_GkSource_data/
+exit 0; wall 19 s; files written 176
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  ccd1634f62a7c21c9ed09d3390bbfbb3d053d43e314a3208098c0477a5ecf093  2026-12-27T21:16:14 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite
+  3c3b1097d61aebedbf787b138f7792f72b0cc980a9498e2a3e52bd7c16d4fd6a  2026-12-27T21:48:30 28311552 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0000.sqlite
+  94707c87323567a8e07ac110dc54b3c48ee5c66125888b11cb36188257119f9c  2026-12-27T21:48:30 28528640 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0001.sqlite
+  fa1b1ddb8e1de159b12dcb26d7060cbf7ceb276e8dadb58f47721a2a5ab8e620  2026-12-27T21:16:14 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0002.sqlite
+  e05f06fb9b240ec4b8df463f0164b95438863ce0ea281d71426d077755469f02  2026-12-27T21:48:30 27566080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+8:** reading run "default", the only run in this datastore (no --run-label given)
+19:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+24:      Queue summary: 3 lookup (avg 586.5/sec)
+29:      Queue summary: 3 lookup (avg 836.2/sec)
+34:      Queue summary: 10 lookup (avg 105.3/min)
+=== extract_TkWKB_data: 2026-12-28 10:32:27 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_TkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/L-a/extract_TkWKB_data/
+exit 0; wall 15 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  ccd1634f62a7c21c9ed09d3390bbfbb3d053d43e314a3208098c0477a5ecf093  2026-12-27T21:16:14 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite
+  3c3b1097d61aebedbf787b138f7792f72b0cc980a9498e2a3e52bd7c16d4fd6a  2026-12-27T21:48:30 28311552 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0000.sqlite
+  94707c87323567a8e07ac110dc54b3c48ee5c66125888b11cb36188257119f9c  2026-12-27T21:48:30 28528640 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0001.sqlite
+  fa1b1ddb8e1de159b12dcb26d7060cbf7ceb276e8dadb58f47721a2a5ab8e620  2026-12-27T21:16:14 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0002.sqlite
+  e05f06fb9b240ec4b8df463f0164b95438863ce0ea281d71426d077755469f02  2026-12-27T21:48:30 27566080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+22:      Queue summary: 3 lookup (avg 645.3/sec)
+27:      Queue summary: 3 lookup (avg 77/min)
+=== extract_tensor_source_data: 2026-12-28 10:32:43 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_tensor_source_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/L-a/extract_tensor_source_data/
+exit 0; wall 13 s; files written 27
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  ccd1634f62a7c21c9ed09d3390bbfbb3d053d43e314a3208098c0477a5ecf093  2026-12-27T21:16:14 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite
+  3c3b1097d61aebedbf787b138f7792f72b0cc980a9498e2a3e52bd7c16d4fd6a  2026-12-27T21:48:30 28311552 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0000.sqlite
+  94707c87323567a8e07ac110dc54b3c48ee5c66125888b11cb36188257119f9c  2026-12-27T21:48:30 28528640 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0001.sqlite
+  fa1b1ddb8e1de159b12dcb26d7060cbf7ceb276e8dadb58f47721a2a5ab8e620  2026-12-27T21:16:14 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0002.sqlite
+  e05f06fb9b240ec4b8df463f0164b95438863ce0ea281d71426d077755469f02  2026-12-27T21:48:30 27566080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+20:      Queue summary: 3 lookup (avg 1017/sec)
+27:      Queue summary: 6 lookup (avg 159.8/min)
+=== extract_QuadSourceIntegral_data: 2026-12-28 10:32:57 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ss02-after) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_QuadSourceIntegral_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite --ray-address local --models LambdaCDM --output /Users/ds283/Documents/Code/SecondaryGWKit/var/perturbation-sound-speed-02/readers/L-a/extract_QuadSourceIntegral_data/
+exit 0; wall 15 s; files written 77
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  ccd1634f62a7c21c9ed09d3390bbfbb3d053d43e314a3208098c0477a5ecf093  2026-12-27T21:16:14 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after.sqlite
+  3c3b1097d61aebedbf787b138f7792f72b0cc980a9498e2a3e52bd7c16d4fd6a  2026-12-27T21:48:30 28311552 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0000.sqlite
+  94707c87323567a8e07ac110dc54b3c48ee5c66125888b11cb36188257119f9c  2026-12-27T21:48:30 28528640 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0001.sqlite
+  fa1b1ddb8e1de159b12dcb26d7060cbf7ceb276e8dadb58f47721a2a5ab8e620  2026-12-27T21:16:14 1138688 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0002.sqlite
+  e05f06fb9b240ec4b8df463f0164b95438863ce0ea281d71426d077755469f02  2026-12-27T21:48:30 27566080 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-after-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL LambdaCDM
+20:      Queue summary: 3 lookup (avg 601.2/sec)
+25:      Queue summary: 3 lookup (avg 713.2/sec)
+32:      Queue summary: 24 lookup (avg 360.2/min)

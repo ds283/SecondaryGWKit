@@ -1,0 +1,4 @@
+# QCD pair: unpaired value rows, from out/qcd.json
+TkWKBValue only_in_a: k=2.449e+07; row {"z_serial": {"class": "redshift", "z": 487917700287.53156}, "identity": "{\"named\":[[\"z_serial\",\"91843000ef8130bde9f0c3362d56ef27e463fdc8890162dabf4287a5141abcab\"]],\"parent\":\"0ee7e56f2a95a6c0; parent z_init 
+QuadSourceValue only_in_b: q=2e+06 r=2.449e+07; row {"z_serial": {"class": "redshift", "z": 455349915662.98126}, "identity": "{\"named\":[[\"z_serial\",\"f90889cb2ce9279940f83ba44509caba8b3edab0bd7a275168458611130d2c3c\"]],\"parent\":\"a3afe95b8f8f764a; parent z_init 
+QuadSourceValue only_in_b: q=2.449e+07 r=2.449e+07; row {"z_serial": {"class": "redshift", "z": 455349915662.98126}, "identity": "{\"named\":[[\"z_serial\",\"f90889cb2ce9279940f83ba44509caba8b3edab0bd7a275168458611130d2c3c\"]],\"parent\":\"064fbbd1218583e7; parent z_init 

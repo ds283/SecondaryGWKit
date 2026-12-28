@@ -1,0 +1,4 @@
+launched: 2026-12-27 21:48:47 +0000
+cwd: /Users/ds283/Documents/Code/SecondaryGWKit-ss02-before  (HEAD b0baf4f24740fdef351401b1b1919cb10073c0af)
+command: PYTHONPATH=. nohup ./venv/bin/python RunDrivers/scoped_pipeline_run.py --k-min 2e6 --k-max 3e8 --k-count 3 --cpus 6 --models QCD_Cosmology --register Q-b --purpose perturbation-sound-speed\ prompt\ 02\,\ Q-b\ on\ the\ Mac\ Studio:\ QCD_Cosmology\ rehearsal\ build\ at\ b0baf4f24\,\ before\ the\ sound-speed\ switch --campaign perturbation-sound-speed --prompt 02 -- --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-before.sqlite --job-name sound-speed-02-Q-b --shards 4 --zend 250 --source-samples-log10z 100
+pid: 20272

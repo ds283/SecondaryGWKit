@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-26 · **161 open** across twenty-two campaigns.
+**Last updated:** 2026-12-28 · **162 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -844,15 +844,16 @@ to DatastoreKit, where it stays open (`docs/OPEN_ISSUES.md` §1.2 there); its ro
 ### 1.16 The perturbation sound-speed campaign
 
 [`prompts/perturbation-sound-speed/`](../prompts/perturbation-sound-speed/README.md) was seeded on 2026-09-29 with an audit and
-planned on 2026-12-24: two prompts. The first landed on 2026-12-26 and the second is written. It switches the $c_s^2$ that the transfer function reads from $p/\rho$ to
-$dp/d\rho$, and nothing else. **It comes before `handover` 29a, 30a and 30b** (`handover` README §3). The second row below is a separate
-error that the switch does not cure, and is settled after the campaign and before 29a.
+planned on 2026-12-24: two prompts, landed on 2026-12-26 and 2026-12-28. It switched the $c_s^2$ that the transfer function reads from $p/\rho$ to
+$dp/d\rho$, and nothing else, and certified it with rehearsal pairs. **It comes before `handover` 29a, 30a and 30b** (`handover` README §3). The first row below is a separate
+error that the switch does not cure, and is settled before 29a.
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[00-perturbation-sound-speed-is-p-over-rho-not-dp-drho]` | perturbation-sound-speed | **Narrowed 2026-12-26** by prompt 01: `wPerturbations` now returns $dp/d\rho = 1/(3 + d\ln g_s/d\ln T)$, not $p/\rho$. Existing QCD stores hold the old $T$, wrong by 2 % to 8 % at 0.02 GeV. Closes with prompt 02's rehearsal pairs. |
 | `[00-the-g-rho-and-g-s-fits-disagree]` | perturbation-sound-speed | The $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together: the $w$ implied by the code's own $H$ is off `wBackground` by up to 0.032 at 0.144 GeV. Leaves up to 0.9 % in $T$ after the switch. Needs the user's decision before `handover` 29a, since a repair changes $H$ and every QCD value. |
 | `[00-the-matter-weighting-of-cs2-is-p-over-rho]` | perturbation-sound-speed | `wPerturbations` weights the plasma by $\rho_r/(\rho_r+\rho_m)$ on every model, which is $p/\rho$ and not $dp/d\rho$. Left alone by the user's decision; effect on the source integral not measured. |
+| `[02-gkwkb-metadata-reused-is-not-declared-volatile]` | perturbation-sound-speed | `GkWKBIntegration.metadata.reused` depends on scheduling but is not declared volatile, so `store_value_diff` exits 1 on two builds that agree in every value. No value is wrong. |
+| `[02-qcd-levin-integrals-take-longer-per-evaluation]` | perturbation-sound-speed | After the switch the QCD source integrals' Levin part took 23 % longer for 3 % more evaluations. Cost only; cause not shown. |
 
 ### 1.17 The A3 v2 readiness campaign
 

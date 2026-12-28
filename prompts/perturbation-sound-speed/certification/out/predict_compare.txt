@@ -1,0 +1,62 @@
+
+## LambdaCDM: grid 1159 nodes, identical (179b9b4f)
+0 of 43 arrays differ []
+
+k = 1e+05/Mpc: exit times identical
+  hand-over z 1.7248e+09 -> 1.7248e+09 (3.291 -> 3.291 e-folds inside)
+  numerical rows 493 -> 493, z the same: True; WKB rows 684 -> 684; pieces 1 -> 1
+
+k = 3.162e+05/Mpc: exit times identical
+  hand-over z 5.4543e+09 -> 5.4543e+09 (3.291 -> 3.291 e-folds inside)
+  numerical rows 493 -> 493, z the same: True; WKB rows 734 -> 734; pieces 1 -> 1
+
+k = 1e+06/Mpc: exit times identical
+  hand-over z 1.7248e+10 -> 1.7248e+10 (3.291 -> 3.291 e-folds inside)
+  numerical rows 492 -> 492, z the same: True; WKB rows 791 -> 791; pieces 1 -> 1
+
+QuadSource rows, (q, r) by index: before {(0, 0): 478, (0, 1): 428, (0, 2): 371, (1, 1): 428, (1, 2): 371, (2, 2): 371}
+                               after  {(0, 0): 478, (0, 1): 428, (0, 2): 371, (1, 1): 428, (1, 2): 371, (2, 2): 371}; totals 2447 -> 2447
+
+## QCD: grid 1468 nodes, identical (512f1dd1)
+
+k = 2e+06/Mpc: exit times identical
+  hand-over z 3.76345e+10 -> 3.74964e+10 (3.295 -> 3.299 e-folds inside)
+  numerical rows 527 -> 527, z the same: True; WKB rows 845 -> 845; pieces 3 -> 3
+  numerical T: largest |change| 1.77e-02 at z = 4.06e+11
+  T [GeV]    z         amplitude after/before - 1   phase after - before [rad]
+  6.23e-03   3.70e+10   +3.215e-02   +0.056773
+  6.23e-03   3.70e+10   +3.215e-02   +0.056773
+  1.99e-03   1.18e+10   +3.396e-02   +0.092693
+  1.00e-04   4.55e+08   +2.368e-01   +85.028
+  9.98e-06   4.25e+07   +2.208e-01   +143.33
+  5.90e-11   2.50e+02   +2.249e-01   +1.5136e+05
+  amplitude ratio against e^F / sqrt(c_s): largest relative difference 1.8e-03
+
+k = 2.449e+07/Mpc: exit times identical
+  hand-over z 4.88265e+11 -> 4.78306e+11 (3.291 -> 3.311 e-folds inside)
+  numerical rows 522 -> 522, z the same: True; WKB rows 961 -> 960; pieces 3 -> 3
+  numerical T: largest |change| 9.63e-03 at z = 2.13e+12
+  T [GeV]    z         amplitude after/before - 1   phase after - before [rad]
+  7.08e-02   4.77e+11   +1.703e-02   +0.30659
+  1.99e-02   1.20e+11   +3.053e-02   +0.63139
+  1.99e-03   1.18e+10   +3.079e-02   +1.4179
+  1.00e-04   4.55e+08   +2.330e-01   +1041.7
+  9.98e-06   4.25e+07   +2.198e-01   +1755.8
+  5.90e-11   2.50e+02   +2.239e-01   +1.8537e+06
+  amplitude ratio against e^F / sqrt(c_s): largest relative difference 4.8e-04
+
+k = 3e+08/Mpc: exit times identical
+  hand-over z 7.58119e+12 -> 7.5923e+12 (3.289 -> 3.288 e-folds inside)
+  numerical rows 516 -> 516, z the same: True; WKB rows 1097 -> 1097; pieces 4 -> 4
+  numerical T: largest |change| 3.25e-03 at z = 9.52e+14
+  T [GeV]    z         amplitude after/before - 1   phase after - before [rad]
+  7.00e-01   7.56e+12   -3.987e-03   -0.020846
+  1.99e-02   1.20e+11   +3.514e-02   +14.012
+  1.99e-03   1.18e+10   +3.541e-02   +17.362
+  1.00e-04   4.55e+08   +2.386e-01   +12758
+  9.98e-06   4.25e+07   +2.228e-01   +21504
+  5.90e-11   2.50e+02   +2.270e-01   +2.2703e+07
+  amplitude ratio against e^F / sqrt(c_s): largest relative difference 3.2e-03
+
+QuadSource rows, (q, r) by index: before {(0, 0): 626, (0, 1): 510, (0, 2): 374, (1, 1): 510, (1, 2): 374, (2, 2): 374}
+                               after  {(0, 0): 626, (0, 1): 511, (0, 2): 374, (1, 1): 511, (1, 2): 374, (2, 2): 374}; totals 2768 -> 2770

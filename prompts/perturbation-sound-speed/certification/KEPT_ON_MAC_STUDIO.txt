@@ -1,0 +1,30 @@
+# perturbation-sound-speed prompt 02: kept on the Mac Studio (mps026298), listed 2026-12-28
+# root /Users/ds283/Documents/Code/SecondaryGWKit
+# sha256  bytes  path
+# readers/ (410 MB of reader output, no file over 2 MB) is also left, and is not part of the record
+3c3b1097d61aebedbf787b138f7792f72b0cc980a9498e2a3e52bd7c16d4fd6a  28311552  var/datastores/sound-speed-02-lcdm-after-shard0000.sqlite
+94707c87323567a8e07ac110dc54b3c48ee5c66125888b11cb36188257119f9c  28528640  var/datastores/sound-speed-02-lcdm-after-shard0001.sqlite
+fa1b1ddb8e1de159b12dcb26d7060cbf7ceb276e8dadb58f47721a2a5ab8e620  1138688  var/datastores/sound-speed-02-lcdm-after-shard0002.sqlite
+e05f06fb9b240ec4b8df463f0164b95438863ce0ea281d71426d077755469f02  27566080  var/datastores/sound-speed-02-lcdm-after-shard0003.sqlite
+ccd1634f62a7c21c9ed09d3390bbfbb3d053d43e314a3208098c0477a5ecf093  36864  var/datastores/sound-speed-02-lcdm-after.sqlite
+2ab9b4e912647ac6ba8304a3551653fd98fdd489db07811c4a865b2daa7d5bc8  28188672  var/datastores/sound-speed-02-lcdm-before-shard0000.sqlite
+e55727b39c818324bb2a19ef68611b1e19a06f4a598f4b203ea4f1a1858808d8  28565504  var/datastores/sound-speed-02-lcdm-before-shard0001.sqlite
+18d74d7e1ee677aa769ebbd0512d490899eb4745070498c3ece000fc0de4f5bd  1138688  var/datastores/sound-speed-02-lcdm-before-shard0002.sqlite
+4bee3ce62a7b21ed51611e1abebe1a739f9f37d364c3b5281d350de53397d02c  27660288  var/datastores/sound-speed-02-lcdm-before-shard0003.sqlite
+46867a4fda9ca420409fa3f29a8172d87ee0f82a56f5f52a45a5b1f9405e74a6  36864  var/datastores/sound-speed-02-lcdm-before.sqlite
+d66e471ebe53f303cc142cb6cc8aad9f13aeb6ae5df8d013c0cbc951b9e4cff6  47046656  var/datastores/sound-speed-02-qcd-after-shard0000.sqlite
+8af6c2f4d55c3dfd264ef29ce70d357ba6495b10bddc4b0959ab3f42728ca957  47439872  var/datastores/sound-speed-02-qcd-after-shard0001.sqlite
+f497aee981d86962527673832744150a3af5f67886d51bd3dc7c59615a1d2035  1220608  var/datastores/sound-speed-02-qcd-after-shard0002.sqlite
+750a656a7b47a120f9d32f67e04f84144e39cb118c54314a0dc8e6212656c256  45989888  var/datastores/sound-speed-02-qcd-after-shard0003.sqlite
+48de8157f6471a902085c9d4b59000f524e7111d39ff6d66349073471f750adb  36864  var/datastores/sound-speed-02-qcd-after.sqlite
+cf97ef4fe05c93ea7d8e72d88b389fcfe8015824e79f7c27eb3a7b8b15977989  46899200  var/datastores/sound-speed-02-qcd-before-shard0000.sqlite
+f2e75dcea1f3bfaf66c8269299b48bd2e2855af075a697d66137ec79135cb77e  47632384  var/datastores/sound-speed-02-qcd-before-shard0001.sqlite
+eeedbd1816e83a94744bd907e5102b2075f919afb92b2b487dff0da024d32fb4  1220608  var/datastores/sound-speed-02-qcd-before-shard0002.sqlite
+d7ae8b742833e2424db06f7d6693de71b0c77e3b858f5a47b2f48124f15a440e  45895680  var/datastores/sound-speed-02-qcd-before-shard0003.sqlite
+ca1f74bfc68a89e5ccffb77287ef8b8ec7944e0fd6c736da4163dce7211e8c72  36864  var/datastores/sound-speed-02-qcd-before.sqlite
+2ff82f8b7e5edf5b1b412523dbdb5330ccc29984649fafd047a07ffe5b0a22ef  65080299  var/perturbation-sound-speed-02/readings/L-a.jsonl.gz
+760b37f936bc54cb8aba1d08d25a55c43e06e26c2047be946f96ae4883f774b3  65081624  var/perturbation-sound-speed-02/readings/L-b.jsonl.gz
+32af37b74f62b138dc8d7dcd54561d5c07e5f0d4ba7e27edf37a86e38764d137  111856358  var/perturbation-sound-speed-02/readings/Q-a.jsonl.gz
+2a45401f23e6684d5af2212e57f7ac0511c7bc8218fecd8ef4748af4935528f4  111809338  var/perturbation-sound-speed-02/readings/Q-b.jsonl.gz
+c1f2941e998de499e050d2a726d94a64c4d618f7d2f33d51629ca6a63fe711f9  462222  var/perturbation-sound-speed-02/dumps/after.npz
+ec168ed4f688865aafd5f14246a5758b695b8a0a9a90ee5bde121fb8dbc153d8  462294  var/perturbation-sound-speed-02/dumps/before.npz

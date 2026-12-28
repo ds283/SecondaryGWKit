@@ -1,0 +1,32 @@
+# Q3 step 1, store L-b against its own tree's dump
+# store /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-lcdm-before.sqlite
+# reading readings/L-b.jsonl.gz sha256 760b37f936bc54cb8aba1d08d25a55c43e06e26c2047be946f96ae4883f774b3
+# dump dumps/before.npz
+k in the store: ['1e+05', '1e+06', '3.162e+05']
+
+k = 1e+05/Mpc
+  z_init   store 1724800979.6868515  dump 1724800979.6868515  difference +0.000e+00  relative 0.00e+00
+  numeric T       rows store 493, dump 493, matched 493; largest |difference| 8.688e-14 at z = 1.87e+08; largest relative 2.093e-06; bit-equal 78
+  M               rows store 684, dump 684, matched 684; largest |difference| 4.510e-17 at z = 1.71e+09; largest relative 3.827e-15; bit-equal 0
+  theta_residual  rows store 684, dump 684, matched 684; largest |difference| 1.332e-15 at z = 1.27e+09; largest relative 7.798e-16; bit-equal 0
+  T_WKB           rows store 684, dump 684, matched 684; largest |difference| 4.510e-17 at z = 1.67e+09; largest relative 2.221e-10; bit-equal 1
+
+k = 1e+06/Mpc
+  z_init   store 17248025285.92749  dump 17248025285.92749  difference +0.000e+00  relative 0.00e+00
+  numeric T       rows store 492, dump 492, matched 492; largest |difference| 3.720e-13 at z = 4.11e+09; largest relative 6.456e-08; bit-equal 93
+  M               rows store 791, dump 791, matched 791; largest |difference| 1.388e-17 at z = 1.68e+10; largest relative 1.273e-15; bit-equal 0
+  theta_residual  rows store 791, dump 791, matched 791; largest |difference| 3.109e-15 at z = 3.5e+09; largest relative 1.775e-15; bit-equal 0
+  T_WKB           rows store 791, dump 791, matched 791; largest |difference| 3.534e-17 at z = 1.56e+10; largest relative 2.858e-12; bit-equal 10
+
+k = 3.162e+05/Mpc
+  z_init   store 5454303327.635345  dump 5454303327.635345  difference +0.000e+00  relative 0.00e+00
+  numeric T       rows store 493, dump 493, matched 493; largest |difference| 2.220e-15 at z = 1.22e+13; largest relative 5.588e-11; bit-equal 30
+  M               rows store 734, dump 734, matched 734; largest |difference| 4.337e-17 at z = 5.42e+09; largest relative 3.775e-15; bit-equal 0
+  theta_residual  rows store 734, dump 734, matched 734; largest |difference| 8.882e-16 at z = 250; largest relative 5.224e-16; bit-equal 0
+  T_WKB           rows store 734, dump 734, matched 734; largest |difference| 4.510e-17 at z = 5.42e+09; largest relative 1.397e-12; bit-equal 4
+
+over all k: (largest |difference|, largest relative, rows in one only)
+  numeric T       3.720e-13  2.093e-06  0
+  M               4.510e-17  3.827e-15  0
+  theta_residual  3.109e-15  1.775e-15  0
+  T_WKB           4.510e-17  2.221e-10  0

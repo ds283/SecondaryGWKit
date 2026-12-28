@@ -1,0 +1,11 @@
+# Q5, sums over the QuadSourceIntegral rows, pair qcd
+# before readings/Q-b.jsonl.gz sha256 2a45401f23e6684d5af2212e57f7ac0511c7bc8218fecd8ef4748af4935528f4
+# after readings/Q-a.jsonl.gz sha256 32af37b74f62b138dc8d7dcd54561d5c07e5f0d4ba7e27edf37a86e38764d137
+rows before 1161, after 1161
+column | sum before | sum after | after/before
+compute_time | 119454 | 146234 | 1.2242
+analytic_compute_time | 3311.31 | 3323.29 | 1.0036
+WKB_Levin_elapsed | 115764 | 142458 | 1.2306
+numeric_quad_compute_time | 0.458342 | 0.489076 | 1.0671
+WKB_Levin_evaluations | 1.63137e+06 | 1.68724e+06 | 1.0343
+WKB_Levin_num_regions | 210966 | 218307 | 1.0348

@@ -1,0 +1,85 @@
+# Q3 step 3, largest change per column, pair qcd
+# before: store /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-before.sqlite
+#   reading readings/Q-b.jsonl.gz sha256 2a45401f23e6684d5af2212e57f7ac0511c7bc8218fecd8ef4748af4935528f4
+# after: store /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+#   reading readings/Q-a.jsonl.gz sha256 32af37b74f62b138dc8d7dcd54561d5c07e5f0d4ba7e27edf37a86e38764d137
+
+## BackgroundModelValue: rows before 1468, after 1468, paired 1468, only before 0, only after 0
+  Hubble_GeV             differ 0 of 1468  [P1: must not move]
+  wBackground            differ 0 of 1468  [P1: must not move]
+  wPerturbations         differ 1468 of 1468; max |d| 0.06349 at z=6.43e+08; max |d|/|a| 0.1903 at z=6.43e+08
+  rho_GeV                differ 0 of 1468  [P1: must not move]
+  tau_Mpc                differ 0 of 1468  [P1: must not move]
+  tau_lo_Mpc             differ 0 of 1468  [P1: must not move]
+  cs_tau_Mpc             differ 1468 of 1468; max |d| 0.07568 at z=250; max |d|/|a| 0.07054 at z=3.874e+08
+  cs_tau_lo_Mpc          differ 1467 of 1468; max |d| 2.551e-14 at z=293.7; max |d|/|a| 719.7 at z=3.7e+07
+  friction_F             differ 1467 of 1468; max |d| 0.2094 at z=250; max |d|/|a| 0.005479 at z=2.281e+08
+  T_photon_GeV           differ 0 of 1468  [P1: must not move]
+  T_photon_Kelvin        differ 0 of 1468  [P1: must not move]
+  d_lnH_dz               differ 0 of 1468  [P1: must not move]
+  d2_lnH_dz2             differ 0 of 1468  [P1: must not move]
+  d3_lnH_dz3             differ 0 of 1468  [P1: must not move]
+  d_wPerturbations_dz    differ 1468 of 1468; max |d| 6.097e-08 at z=250; max |d|/|a| 5.836e+04 at z=2.081e+09
+  d2_wPerturbations_dz2  differ 1468 of 1468; max |d| 3.333e-11 at z=250; max |d|/|a| 6.628e+04 at z=2.939e+09
+
+## TkNumericValue: rows before 1565, after 1565, paired 1565, only before 0, only after 0
+  T                      differ 1562 of 1565; max |d| 0.01766 at k=2e+06 z=4.058e+11; max |d|/|a| 50.5 at k=2.449e+07 z=7.053e+11
+  Tprime                 differ 1562 of 1565; max |d| 8.356e-12 at k=2e+06 z=2.681e+09; max |d|/|a| 533.2 at k=2.449e+07 z=2.62e+11
+  analytic_T_rad         differ 0 of 1565  [P1: must not move]
+  analytic_Tprime_rad    differ 0 of 1565  [P1: must not move]
+  analytic_T_w           differ 1565 of 1565; max |d| 0.03937 at k=2.449e+07 z=1.043e+12; max |d|/|a| 644.5 at k=3e+08 z=7.217e+11
+  analytic_Tprime_w      differ 1565 of 1565; max |d| 9.933e-12 at k=2e+06 z=3.298e+09; max |d|/|a| 455.8 at k=2.449e+07 z=1.692e+11
+  omega_WKB_sq           differ 1565 of 1565; max |d| 4.679e-16 at k=2e+06 z=2.502e+09; max |d|/|a| 1.507 at k=3e+08 z=8.679e+13
+  WKB_criterion          differ 1565 of 1565; max |d| 1.047e+04 at k=3e+08 z=8.679e+13; max |d|/|a| 2.352 at k=3e+08 z=1.226e+14
+
+## TkWKBValue: rows before 2903, after 2902, paired 2902, only before 1, only after 0
+  H_ratio                differ 2902 of 2902; max |d| 4.699e+17 at k=3e+08 z=250; max |d|/|a| 0.03962 at k=2.449e+07 z=1.616e+11
+  theta_mod_2pi          differ 2902 of 2902; max |d| 6.172 at k=2.449e+07 z=688.6; max |d|/|a| 3262 at k=2e+06 z=3.616e+08
+  theta_div_2pi          differ 2402 of 2902; max |d| 3.61e+06 at k=3e+08 z=250; max |d|/|a| 1 at k=2.449e+07 z=1.18e+10
+  theta_residual         differ 2902 of 2902; max |d| 6.284 at k=3e+08 z=7.053e+11; max |d|/|a| 1.393 at k=3e+08 z=1.194e+10
+  friction               differ 2902 of 2902; max |d| 0.2243 at k=2.449e+07 z=250; max |d|/|a| 0.8681 at k=2.449e+07 z=4.768e+11
+  omega_WKB_sq           differ 2902 of 2902; max |d| 5.496e+12 at k=3e+08 z=250; max |d|/|a| 0.1903 at k=2e+06 z=6.43e+08
+  WKB_criterion          differ 2902 of 2902; max |d| 0.006192 at k=3e+08 z=8.879e+11; max |d|/|a| 0.3016 at k=3e+08 z=8.695e+11
+  T_WKB                  differ 2902 of 2902; max |d| 0.002393 at k=2.449e+07 z=4.349e+11; max |d|/|a| 3980 at k=2.449e+07 z=6.891e+09
+  analytic_T_rad         differ 0 of 2902  [P1: must not move]
+  analytic_Tprime_rad    differ 0 of 2902  [P1: must not move]
+  analytic_T_w           differ 2902 of 2902; max |d| 0.001533 at k=3e+08 z=2.94e+12; max |d|/|a| 834.7 at k=3e+08 z=3.532e+04
+  analytic_Tprime_w      differ 2902 of 2902; max |d| 1.106e-11 at k=2e+06 z=5.599e+06; max |d|/|a| 455.8 at k=2.449e+07 z=1.692e+11
+  M                      differ 2902 of 2902; max |d| 0.0003701 at k=2e+06 z=3.701e+10; max |d|/|a| 0.2431 at k=3e+08 z=3.786e+08
+  dlnM_dz                differ 2902 of 2902; max |d| 9.818e-08 at k=2e+06 z=250; max |d|/|a| 0.2454 at k=3e+08 z=8.777e+11
+  omega                  differ 2902 of 2902; max |d| 3.141e+04 at k=3e+08 z=250; max |d|/|a| 0.1002 at k=2e+06 z=6.43e+08
+  piece_index            differ 0 of 2902
+
+## TkWKBPiece: rows before 10, after 10, paired 10, only before 0, only after 0
+  t_top                  differ 3 of 10; max |d| 0.02061 at k=2.449e+07 piece=0; max |d|/|a| 0.0007657 at k=2.449e+07 piece=0
+  z_top                  differ 3 of 10; max |d| 1.111e+10 at k=3e+08 piece=0; max |d|/|a| 0.0204 at k=2.449e+07 piece=0
+  t_bottom               differ 0 of 10
+  z_bottom               differ 0 of 10
+  t_anchor               differ 3 of 10; max |d| 0.02061 at k=2.449e+07 piece=0; max |d|/|a| 0.0007657 at k=2.449e+07 piece=0
+  z_anchor               differ 3 of 10; max |d| 1.111e+10 at k=3e+08 piece=0; max |d|/|a| 0.0204 at k=2.449e+07 piece=0
+  B                      differ 10 of 10; max |d| 6.796e-09 at k=2e+06 piece=0; max |d|/|a| 0.2226 at k=3e+08 piece=3
+  delta                  differ 10 of 10; max |d| 2.896 at k=3e+08 piece=1; max |d|/|a| 85.01 at k=3e+08 piece=1
+  c                      differ 7 of 10; max |d| 3.388 at k=3e+08 piece=1; max |d|/|a| 1.019 at k=2.449e+07 piece=1
+  R_anchor               differ 10 of 10; max |d| 0.001655 at k=2.449e+07 piece=0; max |d|/|a| 0.02443 at k=2.449e+07 piece=0
+  H_anchor               differ 3 of 10; max |d| 2.438e+17 at k=3e+08 piece=0; max |d|/|a| 0.03962 at k=2.449e+07 piece=0
+  top_end_t              differ 0 of 10
+  top_end_M              differ 7 of 10; max |d| 4.014e-05 at k=2e+06 piece=1; max |d|/|a| 0.2228 at k=3e+08 piece=3
+  top_end_dlnM_dz        differ 7 of 10; max |d| 8.445e-12 at k=3e+08 piece=3; max |d|/|a| 0.004193 at k=3e+08 piece=1
+  top_end_phi            differ 7 of 10; max |d| 6.284 at k=3e+08 piece=1; max |d|/|a| 1.391 at k=3e+08 piece=1
+  top_end_omega          differ 7 of 10; max |d| 1.594e-05 at k=3e+08 piece=3; max |d|/|a| 0.02978 at k=3e+08 piece=1
+  bottom_end_t           differ 0 of 10
+  bottom_end_M           differ 7 of 10; max |d| 4.014e-05 at k=2e+06 piece=0; max |d|/|a| 0.2248 at k=3e+08 piece=2
+  bottom_end_dlnM_dz     differ 7 of 10; max |d| 8.445e-12 at k=3e+08 piece=2; max |d|/|a| 0.004193 at k=3e+08 piece=0
+  bottom_end_phi         differ 7 of 10; max |d| 6.284 at k=3e+08 piece=1; max |d|/|a| 1.393 at k=3e+08 piece=1
+  bottom_end_omega       differ 7 of 10; max |d| 1.591e-05 at k=3e+08 piece=2; max |d|/|a| 0.02978 at k=3e+08 piece=0
+
+## QuadSourceValue: rows before 2768, after 2770, paired 2768, only before 0, only after 2
+  source                 differ 2314 of 2768; max |d| 0.05008 at q=2e+06 r=2e+06 z=6.432e+11; max |d|/|a| 35.14 at q=2e+06 r=2.449e+07 z=2.776e+12
+  undiff                 differ 2314 of 2768; max |d| 0.0432 at q=2e+06 r=2e+06 z=4.553e+11; max |d|/|a| 2450 at q=2.449e+07 r=2.449e+07 z=7.053e+11
+  diff                   differ 2314 of 2768; max |d| 0.03801 at q=2e+06 r=2e+06 z=9.297e+11; max |d|/|a| 452.4 at q=2.449e+07 r=3e+08 z=1.692e+15
+  analytic_source_rad    differ 0 of 2768  [P1: must not move]
+  analytic_undiff_rad    differ 0 of 2768  [P1: must not move]
+  analytic_diff_rad      differ 0 of 2768  [P1: must not move]
+  analytic_source_w      differ 2320 of 2768; max |d| 0.1432 at q=2e+06 r=2.449e+07 z=1.17e+12; max |d|/|a| 60.53 at q=2e+06 r=2.449e+07 z=1.226e+12
+  analytic_undiff_w      differ 2320 of 2768; max |d| 0.05832 at q=2e+06 r=2.449e+07 z=1.043e+12; max |d|/|a| 1391 at q=2.449e+07 r=2.449e+07 z=1.019e+12
+  analytic_diff_w        differ 2320 of 2768; max |d| 0.1296 at q=2e+06 r=2.449e+07 z=1.254e+12; max |d|/|a| 51.64 at q=2.449e+07 r=2.449e+07 z=1.344e+12
