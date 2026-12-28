@@ -1,7 +1,7 @@
 # Prompt 02 — the third cosmology
 
 **Campaign:** [`README.md`](README.md) · **Board item:** **E3** · **Board:** [`IMPLEMENTATION_STATE.md`](IMPLEMENTATION_STATE.md)
-**Written:** 2026-12-28, at `7c5bc232b`. **To confirm before dispatch:** README §6 **D8** and **D9**. This prompt is written to the recommended answers, and §1.1 and §1.2 change if either is answered otherwise.
+**Written:** 2026-12-28, at `7c5bc232b`. **Decided:** README §6 **D8** (degree 8) and **D9** (a junction 6 e-folds inside, on this cosmology only), by the user on 2026-12-28. Nothing is left to confirm before dispatch.
 **Where it runs:** the laptop, in a worktree of its own (symlink the venv). No Ray, no production store, no lock.
 **Changes production:** yes. A third cosmology exists and `main.py` builds it by default (D4). No value of `LambdaCDM` or `QCD_Cosmology` may move. **Commits:** one.
 **Closes:** `[02-the-exact-phase-refuses-construction-1]`.
@@ -137,7 +137,6 @@ The log opens with these answers, each a number. Q3 to Q6 are measured **on both
 
 ## 4. Stop and ask if
 
-- D8 or D9 has not been answered;
 - Q1 finds any difference, or Q2 any refusal;
 - an old golden file would have to change;
 - anything needs a change in `datastorekit`, `raypoolkit`, `Collocation` or `QCD_EOS`, or a looser tolerance anywhere;

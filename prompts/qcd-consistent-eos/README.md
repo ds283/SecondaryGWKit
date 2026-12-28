@@ -31,7 +31,7 @@ that the other two cosmologies have not moved.
 | # | Prompt | Where | What it delivers | Written? |
 |---|---|---|---|---|
 | 01 | [The consistent equation of state](01-the-consistent-equation-of-state.md) | laptop, worktree, Ray-free | the build tool, the coefficients, the class and its tests. Nothing is registered, so no store can change | ✍️ yes |
-| 02 | [The third cosmology](02-the-third-cosmology.md) | laptop, worktree, Ray-free | construction 2 of the fit and a junction of its own (D8, D9), the wrapper, its factory and table, and its registration everywhere a cosmology is named | ✍️ yes; D8 and D9 to confirm |
+| 02 | [The third cosmology](02-the-third-cosmology.md) | laptop, worktree, Ray-free | construction 2 of the fit and a junction of its own (D8, D9), the wrapper, its factory and table, and its registration everywhere a cosmology is named | ✍️ yes |
 | 03 | What each difference does | laptop, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | after 02 |
 | 04 | Certify, and compare the source integral | Mac Studio, under the lock, about 15 h | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | after 03 |
 
@@ -85,8 +85,8 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 | D5 | Which QCD cosmology `handover` 29a and later measure on | **Decided 2026-12-28:** `QCD_Consistent` for every depth and tolerance that is chosen, with `QCD_Cosmology` checked at the choice. `handover` 29a is written to that. |
 | D6 | A published paper's own $c_s^2$ | **Deferred** until there is a particular paper to compare with. 03 measures how much it matters. |
 | D7 | How far the trace anomaly is trusted over $g_\rho$ and $g_s$ | **Recommended, and followed unless the user objects:** $\mu = 0.03$ (AUDIT §4). It decides only 5 to 300 GeV, where it moves $g_\rho$ by at most a third of its quoted uncertainty and brings $w$ to within 0.0017 of the table. Below 10 MeV the $w$ implied by energy conservation is trusted in the same way, to $10^{-4}$ (AUDIT §7). |
-| D8 | The degree of the fit | **Recommended, to be confirmed before 02 is dispatched:** 8, as construction 2. At degree 6 the exact phase refuses the cosmology almost everywhere, because $c_s^2$ is too rough at the knots. Degree 8 moves $w$ by at most 6.7e-5. Degree 7 is also accepted, with less in hand ([02](02-the-third-cosmology.md) §0). |
-| D9 | Where the exact phase's junction sits on it | **Recommended, to be confirmed before 02 is dispatched:** 6 e-folds inside, declared by the cosmology, with 5 kept for the other two. `handover` D8 fixed 5 because of `QCD_Cosmology`'s break points, and the new one has none. The alternative is 6 for all three: one number in place of a declaration, but it moves the stored phases of the other two, so 04 could not show them bit-identical. |
+| D8 | The degree of the fit | **Decided 2026-12-28:** 8, as construction 2. At degree 6 the exact phase refuses the cosmology almost everywhere, because $c_s^2$ is too rough at the knots. Degree 8 moves $w$ by at most 6.7e-5. Degree 7 is also accepted, with less in hand ([02](02-the-third-cosmology.md) §0). |
+| D9 | Where the exact phase's junction sits on it | **Decided 2026-12-28:** 6 e-folds inside, declared by the cosmology, with 5 kept for the other two. `handover` D8 fixed 5 because of `QCD_Cosmology`'s break points, and the new one has none. The alternative was 6 for all three: one number in place of a declaration, but it moves the stored phases of the other two, so 04 could not show them bit-identical. |
 
 ## 7. After this campaign
 
