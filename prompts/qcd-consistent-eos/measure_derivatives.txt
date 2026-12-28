@@ -1,0 +1,116 @@
+## Q2. Each derivative, times (1 + z) to its order: largest difference from five-point differences in ln(1 + z) of the function below it, at steps 1e-2, 3e-3 and 1e-3, and its largest value
+  z < 1e4       ln H   derivative 1: 5.2e-09, 4.2e-11, 2.3e-12 of 1.9e+00; derivative 2: 3.1e-08, 2.5e-10, 3.3e-12 of 1.8e+00; derivative 3: 2.2e-07, 1.8e-09, 2.4e-11 of 3.4e+00
+  z < 1e4       c_s^2  derivative 1: 2.8e-11, 2.5e-13, 1.4e-13 of 8.3e-02; derivative 2: 1.0e-10, 8.3e-13, 1.0e-13 of 9.9e-02
+  1e4 to 1e8    ln H   derivative 1: 2.0e-11, 1.2e-12, 6.2e-12 of 2.0e+00; derivative 2: 7.0e-10, 5.6e-12, 4.2e-12 of 2.0e+00; derivative 3: 2.2e-08, 1.8e-10, 9.3e-12 of 4.0e+00
+  1e4 to 1e8    c_s^2  derivative 1: 2.6e-10, 2.1e-12, 2.9e-13 of 6.3e-02; derivative 2: 1.5e-08, 4.2e-10, 1.1e-11 of 9.4e-02
+  1e8 to 1e11   ln H   derivative 1: 8.3e-10, 3.7e-11, 3.6e-11 of 2.0e+00; derivative 2: 6.2e-09, 5.1e-11, 4.5e-12 of 2.0e+00; derivative 3: 7.1e-08, 5.8e-10, 1.1e-11 of 4.2e+00
+  1e8 to 1e11   c_s^2  derivative 1: 8.6e-09, 7.1e-11, 1.6e-12 of 4.9e-02; derivative 2: 2.3e-07, 3.8e-09, 9.8e-11 of 1.2e-01
+  1e11 to 1e14  ln H   derivative 1: 3.7e-08, 1.7e-08, 1.8e-08 of 2.0e+00; derivative 2: 7.0e-07, 6.0e-09, 9.4e-10 of 2.1e+00; derivative 3: 1.9e-05, 1.6e-07, 4.6e-09 of 4.8e+00
+  1e11 to 1e14  c_s^2  derivative 1: 3.3e-06, 2.8e-08, 1.4e-09 of 2.3e-01; derivative 2: 9.1e-05, 7.7e-07, 1.5e-08 of 1.6e+00
+  1e14 to 1e19  ln H   derivative 1: 2.4e-09, 3.2e-10, 3.3e-10 of 2.0e+00; derivative 2: 3.1e-08, 2.5e-10, 1.1e-11 of 2.0e+00; derivative 3: 4.7e-07, 3.8e-09, 6.7e-11 of 4.0e+00
+  1e14 to 1e19  c_s^2  derivative 1: 8.4e-08, 7.0e-10, 1.1e-11 of 2.2e-02; derivative 2: 1.0e-06, 8.3e-09, 1.1e-10 of 1.0e-01
+
+## Q6. The consumer's cubic splines half-way between nodes, against the exact value there. Phases in rad: largest and where; median
+phase of T
+  k =     1e+05 new grid                       1828 nodes: 5.5e-10 at z = 1.82e+09 (0.00032 GeV); 4.4e-16
+  k =     1e+05 2011-node grid                 2011 nodes: 5.5e-10 at z = 1.82e+09 (0.00032 GeV); 4.4e-16
+  k =     1e+05 2011-node grid, construction 2 2011 nodes: 5.5e-10 at z = 1.82e+09 (0.00032 GeV); 4.4e-16
+  k =     1e+06 new grid                       1828 nodes: 1.9e-10 at z = 1.82e+10 (0.0031 GeV); 4.4e-16
+  k =     1e+06 2011-node grid                 2011 nodes: 7.5e-11 at z = 1.05e+10 (0.0018 GeV); 4.4e-16
+  k =     1e+06 2011-node grid, construction 2 2011 nodes: 2.1e-10 at z = 2.82e+09 (0.00049 GeV); 4.4e-16
+  k =     2e+06 new grid                       1828 nodes: 5.7e-11 at z = 2.09e+10 (0.0035 GeV); 4.4e-16
+  k =     2e+06 2011-node grid                 2011 nodes: 4.0e-11 at z = 1.05e+10 (0.0018 GeV); 4.4e-16
+  k =     2e+06 2011-node grid, construction 2 2011 nodes: 3.8e-11 at z = 1.05e+10 (0.0018 GeV); 4.4e-16
+  k = 2.449e+07 new grid                       1828 nodes: 7.4e-09 at z = 4.7e+11 (0.07 GeV); 4.4e-16
+  k = 2.449e+07 2011-node grid                 2011 nodes: 1.1e-09 at z = 4.59e+11 (0.068 GeV); 4.4e-16
+  k = 2.449e+07 2011-node grid, construction 2 2011 nodes: 1.1e-09 at z = 4.59e+11 (0.068 GeV); 4.4e-16
+  k =     3e+08 new grid                       1828 nodes: 1.5e-07 at z = 3.03e+12 (0.3 GeV); 4.4e-16
+  k =     3e+08 2011-node grid                 2011 nodes: 1.5e-07 at z = 3.03e+12 (0.3 GeV); 4.4e-16
+  k =     3e+08 2011-node grid, construction 2 2011 nodes: 1.6e-07 at z = 2.7e+12 (0.28 GeV); 4.4e-16
+ln amplitude of T
+  k =     1e+05 new grid                       1828 nodes: 2.4e-09 at z = 1.82e+09 (0.00032 GeV); 4.9e-12
+  k =     1e+05 2011-node grid                 2011 nodes: 2.4e-09 at z = 1.82e+09 (0.00032 GeV); 4.9e-12
+  k =     1e+05 2011-node grid, construction 2 2011 nodes: 2.4e-09 at z = 1.82e+09 (0.00032 GeV); 4.9e-12
+  k =     1e+06 new grid                       1828 nodes: 1.6e-09 at z = 2.51e+08 (5.9e-05 GeV); 6.9e-12
+  k =     1e+06 2011-node grid                 2011 nodes: 1.6e-09 at z = 2.51e+08 (5.9e-05 GeV); 5.5e-12
+  k =     1e+06 2011-node grid, construction 2 2011 nodes: 1.6e-09 at z = 2.51e+08 (5.9e-05 GeV); 5.5e-12
+  k =     2e+06 new grid                       1828 nodes: 1.6e-09 at z = 2.51e+08 (5.9e-05 GeV); 6.7e-12
+  k =     2e+06 2011-node grid                 2011 nodes: 1.6e-09 at z = 2.51e+08 (5.9e-05 GeV); 5.3e-12
+  k =     2e+06 2011-node grid, construction 2 2011 nodes: 1.6e-09 at z = 2.51e+08 (5.9e-05 GeV); 5.1e-12
+  k = 2.449e+07 new grid                       1828 nodes: 1.5e-08 at z = 4.7e+11 (0.07 GeV); 8.7e-12
+  k = 2.449e+07 2011-node grid                 2011 nodes: 2.0e-09 at z = 4.59e+11 (0.068 GeV); 6.4e-12
+  k = 2.449e+07 2011-node grid, construction 2 2011 nodes: 2.0e-09 at z = 4.59e+11 (0.068 GeV); 6.6e-12
+  k =     3e+08 new grid                       1828 nodes: 3.9e-07 at z = 1.75e+12 (0.19 GeV); 1.3e-11
+  k =     3e+08 2011-node grid                 2011 nodes: 3.4e-07 at z = 3.11e+12 (0.31 GeV); 9.8e-12
+  k =     3e+08 2011-node grid, construction 2 2011 nodes: 3.3e-07 at z = 3.11e+12 (0.31 GeV); 9.8e-12
+T above its hand-over
+  k =     1e+05 new grid                       1828 nodes: 5.1e-07 at z = 1.91e+09 (0.00034 GeV); 1.3e-10
+  k =     1e+05 2011-node grid                 2011 nodes: 5.1e-07 at z = 1.91e+09 (0.00034 GeV); 5.4e-11
+  k =     1e+05 2011-node grid, construction 2 2011 nodes: 5.1e-07 at z = 1.91e+09 (0.00034 GeV); 5.3e-11
+  k =     1e+06 new grid                       1828 nodes: 4.2e-07 at z = 1.87e+10 (0.0031 GeV); 2.7e-10
+  k =     1e+06 2011-node grid                 2011 nodes: 2.0e-07 at z = 2.89e+10 (0.0049 GeV); 8.5e-11
+  k =     1e+06 2011-node grid, construction 2 2011 nodes: 2.0e-07 at z = 2.89e+10 (0.0049 GeV); 8.5e-11
+  k =     2e+06 new grid                       1828 nodes: 4.5e-07 at z = 4.69e+10 (0.0079 GeV); 1.5e-10
+  k =     2e+06 2011-node grid                 2011 nodes: 4.5e-07 at z = 4.69e+10 (0.0079 GeV); 6.5e-11
+  k =     2e+06 2011-node grid, construction 2 2011 nodes: 4.5e-07 at z = 4.69e+10 (0.0079 GeV); 6.5e-11
+  k = 2.449e+07 new grid                       1828 nodes: 4.0e-07 at z = 4.92e+11 (0.073 GeV); 1.4e-10
+  k = 2.449e+07 2011-node grid                 2011 nodes: 4.6e-07 at z = 4.92e+11 (0.073 GeV); 4.2e-11
+  k = 2.449e+07 2011-node grid, construction 2 2011 nodes: 4.6e-07 at z = 4.92e+11 (0.073 GeV); 4.2e-11
+  k =     3e+08 new grid                       1828 nodes: 4.8e-07 at z = 7.8e+12 (0.72 GeV); 1.3e-10
+  k =     3e+08 2011-node grid                 2011 nodes: 3.1e-07 at z = 8.17e+12 (0.75 GeV); 5.4e-11
+  k =     3e+08 2011-node grid, construction 2 2011 nodes: 3.1e-07 at z = 8.17e+12 (0.75 GeV); 5.4e-11
+phase of G, source inside z_e3
+  k =     1e+05 new grid                       1828 nodes: 1.3e-12 at z = 4.79e+08 (0.0001 GeV); 1.7e-19
+  k =     1e+05 2011-node grid                 2011 nodes: 1.3e-12 at z = 4.79e+08 (0.0001 GeV); 1.7e-19
+  k =     1e+05 2011-node grid, construction 2 2011 nodes: 2.9e-11 at z = 3.89e+08 (8.8e-05 GeV); 2.3e-19
+  k =     1e+06 new grid                       1828 nodes: 2.2e-13 at z = 1.35e+10 (0.0023 GeV); 1.7e-20
+  k =     1e+06 2011-node grid                 2011 nodes: 2.0e-13 at z = 1.23e+09 (0.00023 GeV); 1.7e-20
+  k =     1e+06 2011-node grid, construction 2 2011 nodes: 5.7e-11 at z = 4.27e+09 (0.00073 GeV); 3.2e-20
+  k =     2e+06 new grid                       1828 nodes: 2.1e-12 at z = 4.91e+10 (0.0083 GeV); 9.0e-21
+  k =     2e+06 2011-node grid                 2011 nodes: 2.1e-12 at z = 4.91e+10 (0.0083 GeV); 1.0e-20
+  k =     2e+06 2011-node grid, construction 2 2011 nodes: 3.8e-11 at z = 8.53e+09 (0.0014 GeV); 1.9e-20
+  k = 2.449e+07 new grid                       1828 nodes: 1.2e-11 at z = 5.27e+11 (0.078 GeV); 1.4e-21
+  k = 2.449e+07 2011-node grid                 2011 nodes: 1.5e-11 at z = 4.92e+11 (0.073 GeV); 1.8e-21
+  k = 2.449e+07 2011-node grid, construction 2 2011 nodes: 3.5e-11 at z = 1.26e+11 (0.021 GeV); 2.7e-21
+  k =     3e+08 new grid                       1828 nodes: 3.6e-11 at z = 1.75e+12 (0.19 GeV); 2.2e-22
+  k =     3e+08 2011-node grid                 2011 nodes: 4.0e-11 at z = 1.87e+12 (0.2 GeV); 3.0e-22
+  k =     3e+08 2011-node grid, construction 2 2011 nodes: 7.0e-10 at z = 1.96e+12 (0.21 GeV); 1.7e-21
+phase of G, source above z_e3
+  k =     1e+05 new grid                       1828 nodes: 1.9e-11 at z = 1.63e+12 (0.18 GeV); 2.4e-13
+  k =     1e+05 2011-node grid                 2011 nodes: 1.7e-11 at z = 8.35e+11 (0.12 GeV); 1.2e-13
+  k =     1e+05 2011-node grid, construction 2 2011 nodes: 1.7e-11 at z = 8.35e+11 (0.12 GeV); 1.3e-13
+  k =     1e+06 new grid                       1828 nodes: 1.9e-10 at z = 1.63e+12 (0.18 GeV); 1.2e-12
+  k =     1e+06 2011-node grid                 2011 nodes: 1.4e-10 at z = 1.87e+12 (0.2 GeV); 5.3e-13
+  k =     1e+06 2011-node grid, construction 2 2011 nodes: 1.4e-10 at z = 1.87e+12 (0.2 GeV); 5.4e-13
+  k =     2e+06 new grid                       1828 nodes: 3.4e-10 at z = 1.63e+12 (0.18 GeV); 2.0e-12
+  k =     2e+06 2011-node grid                 2011 nodes: 2.7e-10 at z = 1.87e+12 (0.2 GeV); 6.7e-13
+  k =     2e+06 2011-node grid, construction 2 2011 nodes: 2.6e-10 at z = 1.87e+12 (0.2 GeV); 6.8e-13
+  k = 2.449e+07 new grid                       1828 nodes: 6.7e-10 at z = 1.91e+12 (0.21 GeV); 1.1e-12
+  k = 2.449e+07 2011-node grid                 2011 nodes: 5.6e-10 at z = 2.52e+12 (0.26 GeV); 4.5e-13
+  k = 2.449e+07 2011-node grid, construction 2 2011 nodes: 5.7e-10 at z = 1.87e+12 (0.2 GeV); 4.5e-13
+  k =     3e+08 new grid                       1828 nodes: 8.0e-12 at z = 4.1e+14 (34 GeV); 1.5e-12
+  k =     3e+08 2011-node grid                 2011 nodes: 1.0e-11 at z = 5.17e+14 (43 GeV); 3.9e-13
+  k =     3e+08 2011-node grid, construction 2 2011 nodes: 1.0e-11 at z = 5.17e+14 (43 GeV); 4.0e-13
+ln amplitude of G
+  k =     1e+05 new grid                       1828 nodes: 9.6e-09 at z = 1.75e+12 (0.19 GeV); 1.3e-11
+  k =     1e+05 2011-node grid                 2011 nodes: 8.3e-09 at z = 1.87e+12 (0.2 GeV); 9.7e-12
+  k =     1e+05 2011-node grid, construction 2 2011 nodes: 8.5e-09 at z = 1.87e+12 (0.2 GeV); 9.9e-12
+  k =     1e+06 new grid                       1828 nodes: 9.6e-09 at z = 1.75e+12 (0.19 GeV); 1.3e-11
+  k =     1e+06 2011-node grid                 2011 nodes: 8.3e-09 at z = 1.87e+12 (0.2 GeV); 9.7e-12
+  k =     1e+06 2011-node grid, construction 2 2011 nodes: 8.5e-09 at z = 1.87e+12 (0.2 GeV); 1.0e-11
+  k =     2e+06 new grid                       1828 nodes: 9.5e-09 at z = 1.75e+12 (0.19 GeV); 1.4e-11
+  k =     2e+06 2011-node grid                 2011 nodes: 8.2e-09 at z = 1.87e+12 (0.2 GeV); 9.8e-12
+  k =     2e+06 2011-node grid, construction 2 2011 nodes: 8.4e-09 at z = 1.87e+12 (0.2 GeV); 9.9e-12
+  k = 2.449e+07 new grid                       1828 nodes: 8.6e-09 at z = 1.75e+12 (0.19 GeV); 1.3e-11
+  k = 2.449e+07 2011-node grid                 2011 nodes: 7.9e-09 at z = 1.87e+12 (0.2 GeV); 9.8e-12
+  k = 2.449e+07 2011-node grid, construction 2 2011 nodes: 8.1e-09 at z = 1.87e+12 (0.2 GeV); 9.8e-12
+  k =     3e+08 new grid                       1828 nodes: 9.0e-09 at z = 1.75e+12 (0.19 GeV); 1.3e-11
+  k =     3e+08 2011-node grid                 2011 nodes: 8.4e-09 at z = 1.87e+12 (0.2 GeV); 9.8e-12
+  k =     3e+08 2011-node grid, construction 2 2011 nodes: 8.5e-09 at z = 1.87e+12 (0.2 GeV); 9.9e-12
+
+## Q8. How far T and G moved from construction 2, on its 2011-node grid, to z = 0.1, in units of the envelope
+k =     1e+05: T 5.6e-09, of which 2.4e-10 with construction 2's hand-over; G 1.6e-10; T's stop moves by 6.0e-12 in z
+k =     1e+06: T 3.7e-08, of which 6.8e-11 with construction 2's hand-over; G 5.3e-11; T's stop moves by 2.6e-12 in z
+k =     2e+06: T 3.1e-08, of which 9.3e-11 with construction 2's hand-over; G 9.8e-11; T's stop moves by 2.0e-11 in z
+k = 2.449e+07: T 3.4e-09, of which 3.3e-10 with construction 2's hand-over; G 6.7e-11; T's stop moves by 1.0e-10 in z
+k =     3e+08: T 6.5e-08, of which 6.8e-08 with construction 2's hand-over; G 1.0e-09; T's stop moves by 7.5e-12 in z

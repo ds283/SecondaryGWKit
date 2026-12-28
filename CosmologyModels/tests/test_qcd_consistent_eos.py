@@ -1,6 +1,6 @@
 """
 Tests for ``QCD_Consistent_EOS`` and ``tools/build_qcd_consistent_eos.py``
-(``prompts/qcd-consistent-eos`` prompt 01).
+(``prompts/qcd-consistent-eos`` prompt 01), and for the exact derivatives (prompt 02a).
 
 The equation of state is one fitted pressure function, so what is pinned here is what that is meant
 to buy: ``d rho = T ds`` above 10 MeV, conservation of energy and entropy everywhere, no join, and a
@@ -13,7 +13,7 @@ No Ray and no datastore is needed, and nor is the published table.
 import json
 import tempfile
 import unittest
-from math import exp, log
+from math import exp, expm1, log
 from pathlib import Path
 from unittest import mock
 
@@ -23,6 +23,7 @@ from CosmologyModels.GenericEOS.GenericEOS import (
     BREAK_POINT_KINDS,
     GenericEOSBase,
 )
+from CosmologyModels.GenericEOS.LambdaCDM_GenericEOS import LambdaCDM_GenericEOS
 from CosmologyModels.GenericEOS.QCD_Consistent_Cosmology import (
     QCD_Consistent_Cosmology,
 )
@@ -32,6 +33,7 @@ from CosmologyModels.GenericEOS.QCD_Consistent_EOS import (
     QCD_Consistent_EOS,
     load_table,
 )
+from CosmologyModels.GenericEOS.QCD_Cosmology import QCD_Cosmology
 from CosmologyModels.LambdaCDM import Planck2018
 from CosmologyModels.model_ids import (
     LAMBDACDM_IDENTIFIER,
@@ -57,6 +59,27 @@ CS2_EXCESS = 5.0e-5
 
 # wBackground against five-point differences of ln H, step 2e-3 in ln(1+z): measured 1.2e-8
 W_HUBBLE_ATOL = 1.0e-6
+
+# The slopes of c_s^2 and of d ln g_s/d ln T against five-point differences, at STEP
+SLOPES_ATOL = 1.0e-7
+
+# The five derivatives in z, times (1+z) to their order, against five-point differences of the function
+# below each at step 1e-3 in ln(1+z). Rows: from z, to z, the largest difference allowed, and beside it
+# the largest measured. Between 1e11 and 1e14 that is the slope of T(z)'s spline inside Hubble.
+DERIVATIVES = (
+    "d_lnH_dz",
+    "d2_lnH_dz2",
+    "d3_lnH_dz3",
+    "d_wPerturbations_dz",
+    "d2_wPerturbations_dz2",
+)
+DERIVATIVE_BANDS = (
+    (1.0e-1, 1.0e4, 1.5e-10),  # 2.4e-11
+    (1.0e4, 1.0e8, 6.0e-11),  # 1.1e-11
+    (1.0e8, 1.0e11, 5.0e-10),  # 9.8e-11
+    (1.0e11, 1.0e14, 1.0e-7),  # 1.8e-8
+    (1.0e14, 1.0e19, 2.0e-9),  # 3.3e-10
+)
 
 # How well the standard knots follow the synthetic g_rho and g_s: measured 3.3e-4. Without h the
 # errors are 0.09 and 0.14.
@@ -135,6 +158,36 @@ class TestQCDConsistentEOS(unittest.TestCase):
             i = int(np.argmax(error))
             with self.subTest(name=name):
                 self.assertLess(error[i], DIFFERENCE_ATOL, f"at T = {T[i]:.6g} GeV")
+
+    def test_slopes_of_the_sound_speed(self):
+        """Its two slopes, and the second slope of g_s, against differences, from below T_cold up."""
+        x = np.linspace(log(0.5 * self.T_cold), log(T_HOT), 6001)
+        GeV = self.units.GeV
+        stated = np.array([self.eos.cs2_slopes(T * GeV) for T in np.exp(x)]).T
+        by_name = lambda name: lambda v: self._at(name, np.exp(v))
+        for name, value, implied in (
+            ("first", stated[0], _five_point(by_name("cs2"), x, STEP)[0]),
+            (
+                "second",
+                stated[1],
+                _five_point(
+                    lambda v: np.array(
+                        [self.eos.cs2_slopes(T * GeV)[0] for T in np.exp(v)]
+                    ),
+                    x,
+                    STEP,
+                )[0],
+            ),
+            (
+                "g_s, second",
+                self._at("d2lnGs_dlnT2", np.exp(x)),
+                _five_point(by_name("dlnGs_dlnT"), x, STEP)[0],
+            ),
+        ):
+            error = np.abs(value - implied)
+            i = int(np.argmax(error))
+            with self.subTest(name=name):
+                self.assertLess(error[i], SLOPES_ATOL, f"at T = {exp(x[i]):.6g} GeV")
 
     def test_base_class_formulas_fail_below_10_MeV(self):
         """Why w and cs2 are overridden: one temperature for everything is wrong here."""
@@ -243,6 +296,38 @@ class TestInsideTheCosmology(unittest.TestCase):
         error = np.abs(stated - implied)
         i = int(np.argmax(error))
         self.assertLess(error[i], W_HUBBLE_ATOL, f"at z = {exp(u[i]):.4g}")
+
+    def test_exact_derivatives(self):
+        """Each of the five against differences of the function below it, from today to z = 1e19."""
+        c = self.cosmology
+        chains = (
+            (lambda z: log(c.Hubble(z)), *(getattr(c, n) for n in DERIVATIVES[:3])),
+            (c.wPerturbations, *(getattr(c, n) for n in DERIVATIVES[3:])),
+        )
+        names = iter(DERIVATIVES)
+        for functions in chains:
+            for order in range(1, len(functions)):
+                name = next(names)
+                below, stated = functions[order - 1], functions[order]
+                for lower, upper, limit in DERIVATIVE_BANDS:
+                    u = np.linspace(np.log1p(lower), np.log1p(upper), 501)
+                    f = lambda v: np.array([below(expm1(a)) for a in v])
+                    implied = np.exp((order - 1) * u) * _five_point(f, u, 1.0e-3)[0]
+                    value = np.exp(order * u) * np.array([stated(expm1(a)) for a in u])
+                    error = np.abs(value - implied)
+                    i = int(np.argmax(error))
+                    with self.subTest(name=name, band=(lower, upper)):
+                        self.assertLess(error[i], limit, f"at z = {expm1(u[i]):.4g}")
+
+    def test_only_this_cosmology_has_exact_derivatives(self):
+        """
+        They assume an equation of state that conserves energy. QCD_Cosmology's does not, and with them
+        its stored values would move.
+        """
+        for cls in (LambdaCDM_GenericEOS, QCD_Cosmology):
+            for name in DERIVATIVES:
+                with self.subTest(cls=cls.__name__, name=name):
+                    self.assertFalse(hasattr(cls, name))
 
 
 def _smooth_step(u):

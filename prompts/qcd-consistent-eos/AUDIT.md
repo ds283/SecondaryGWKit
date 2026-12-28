@@ -166,3 +166,22 @@ Added 2026-12-28, by prompt 02 ([`measure_eos_construction_2.txt`](measure_eos_c
 
 **$c_s^2$'s slope is harder to interpolate than `QCD_Cosmology`'s.** `BackgroundModel` stores $dc_s^2/dz$ at the grid's nodes and splines between them. At the crossover that is off by 9.2e-6 in $(1+z)\,dc_s^2/dz$, against 6.4e-8 on `QCD_Cosmology`, and it is the
 whole of the 7.0e-8 by which $T$ misses its own equation at $k = 3\times10^8$/Mpc (`[02-the-sound-speeds-slope-is-splined-too-coarsely-at-the-crossover]`).
+
+## 10. Construction 3: exact derivatives
+
+Added 2026-12-28, by prompt 02a ([`measure_cosmology_02a.txt`](measure_cosmology_02a.txt), [`measure_derivatives.txt`](measure_derivatives.txt)). The coefficients are construction 2's, so §9's figures for the equation of state still hold. Its last paragraph describes construction 2.
+
+**$H$'s first three derivatives and $c_s^2$'s first two follow exactly** from $w$, $c_s^2$ and two slopes of each spline's logarithm more, because this cosmology's $H$ and $w$ are consistent. They agree with five-point differences to rounding, except where
+the differences meet the spline of $T(z)$ inside `Hubble`: 1.8e-8 in $d\ln H/d\ln(1+z)$ between $z = 10^{11}$ and $10^{14}$.
+
+| | Construction 2 | Construction 3 |
+|---|---|---|
+| $T$ against its equation, worst of five $k$ | 7.0e-8 | 3.0e-10 |
+| the same at $3\times10^8$/Mpc | 7.0e-8 | 2.5e-10 |
+| Source grid | 2011 nodes | 1828 nodes |
+| Consumer's phase of $T$ half-way between nodes, worst of five $k$ | 1.6e-7 rad | 1.5e-7 rad |
+| Consumer's phase of $G$ there, by source, worst of five $k$ | 7.0e-10 rad | 6.7e-10 rad |
+
+**The smaller grid is fine enough.** It is designed for 1e-6 rad. With construction 3 on both grids, the phase it makes worse by the largest factor is $T$'s at $k = 2.449\times10^7$/Mpc, near 0.07 GeV: 7.4e-9 rad, against 1.1e-9 on 2011 nodes. At $3\times10^8$/Mpc both give 1.5e-7.
+
+**From construction 2 to 3,** on one grid, $T$ moves by up to 6.8e-8 of its envelope and $G$ by up to 1.0e-9, both at $3\times10^8$/Mpc.

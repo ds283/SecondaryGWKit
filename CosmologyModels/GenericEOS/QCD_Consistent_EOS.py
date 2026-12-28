@@ -28,13 +28,16 @@ from Units.base import UnitsLike
 DATA_FILE = Path(__file__).with_name("qcd_consistent_eos.json")
 
 # The construction this class evaluates. It changes whenever the coefficients or the formulas below
-# do, so that a datastore key holding it never serves rows computed with other ones.
+# do, or the derivatives QCD_Consistent_Cosmology forms from them, so that a datastore key holding it
+# never serves rows computed with other ones.
 #
 #   version | what
 #   --------+-------------------------------------------------------------------------------------
 #      1    | the fit at degree 6. No datastore ever held it: the exact phase refuses it
 #      2    | the fit at degree 8 (prompts/qcd-consistent-eos/README.md section 6 D8)
-CONSTRUCTION_VERSION = 2
+#      3    | the coefficients of 2, and exact derivatives of H and c_s^2 in place of splines of
+#           | them (section 6 D10). The source grid moves with them, and so does every T and G
+CONSTRUCTION_VERSION = 3
 
 
 class ConsistentEOSTable(NamedTuple):
@@ -160,6 +163,26 @@ def _value_and_two_slopes(c: Sequence[float], d: float) -> Tuple[float, float, f
         v1 = v1 * d + v
         v = v * d + a
     return v, v1, 2.0 * v2
+
+
+def _four_log_slopes(c: Sequence[float], d: float) -> Tuple[float, float, float, float]:
+    """The first four derivatives of ln f, for the polynomial f with Taylor coefficients c."""
+    v = v1 = v2 = v3 = v4 = 0.0
+    for a in reversed(c):
+        v4 = v4 * d + v3
+        v3 = v3 * d + v2
+        v2 = v2 * d + v1
+        v1 = v1 * d + v
+        v = v * d + a
+    # f^(n)/f
+    f1, f2, f3, f4 = v1 / v, 2.0 * v2 / v, 6.0 * v3 / v, 24.0 * v4 / v
+    f1_2 = f1 * f1
+    return (
+        f1,
+        f2 - f1_2,
+        f3 - 3.0 * f1 * f2 + 2.0 * f1 * f1_2,
+        f4 - 4.0 * f1 * f3 - 3.0 * f2 * f2 + 12.0 * f1_2 * f2 - 6.0 * f1_2 * f1_2,
+    )
 
 
 class QCD_Consistent_EOS(GenericEOSBase):
@@ -313,3 +336,54 @@ class QCD_Consistent_EOS(GenericEOSBase):
             s_slope * s_slope
         )
         return w + w_slope / rho_slope
+
+    def d2lnGs_dlnT2(self, T: float) -> float:
+        """
+        Compute d^2 ln g_S / d(ln T)^2, the analytic derivative of dlnGs_dlnT(T).
+        :param T: dimensionful temperature T
+        :return: dimensionless second slope
+        """
+        i, d = self._locate(T)
+        if i < 0:
+            return 0.0
+        Gs, Gs1, Gs2 = _value_and_two_slopes(self._Gs[i], d)
+        q = Gs1 / Gs
+        return Gs2 / Gs - q * q
+
+    def cs2_slopes(self, T: float) -> Tuple[float, float]:
+        """
+        The first two derivatives of c_s^2 in ln T.
+
+        With r and q the slopes of ln g_rho and ln g_s, A = 4 + r, B = 3 + q and ' = d/d ln T, the
+        slope of ln(1 + w) is L = r'/A - q'/B, and
+
+            1 + w = A/B,    c_s^2 = w + L/B,
+
+        differentiated twice. The second holds the fourth derivative of g_rho, which the degree-8 fit
+        leaves continuous at every knot.
+        :param T: dimensionful temperature T
+        :return: d c_s^2/d ln T and d^2 c_s^2/d(ln T)^2
+        """
+        i, d = self._locate(T)
+        if i < 0:
+            return 0.0, 0.0
+        r, r1, r2, r3 = _four_log_slopes(self._G[i], d)
+        q, q1, q2, q3 = _four_log_slopes(self._Gs[i], d)
+
+        A = 4.0 + r
+        B = 3.0 + q
+        one_plus_w = A / B
+
+        # a = A'/A and b = B'/B, with two derivatives of each
+        a, b = r1 / A, q1 / B
+        a1, b1 = r2 / A - a * a, q2 / B - b * b
+        a2 = r3 / A - 3.0 * a * r2 / A + 2.0 * a * a * a
+        b2 = q3 / B - 3.0 * b * q2 / B + 2.0 * b * b * b
+        L, L1, L2 = a - b, a1 - b1, a2 - b2
+
+        first = one_plus_w * L + (L1 - L * b) / B
+        second = (
+            one_plus_w * (L * L + L1)
+            + (L2 - 2.0 * L1 * b - L * q2 / B + 2.0 * L * b * b) / B
+        )
+        return first, second

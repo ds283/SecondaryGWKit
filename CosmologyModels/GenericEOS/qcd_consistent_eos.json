@@ -1,5 +1,5 @@
 {
- "construction": 2,
+ "construction": 3,
  "written_by": "tools/build_qcd_consistent_eos.py",
  "source": {
   "url": "https://arxiv.org/src/1803.01038v2/anc/standardmodel2018.dat",
