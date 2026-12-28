@@ -1,0 +1,27 @@
+pieces vs B-splines:  [np.float64(6.661338147750939e-16), np.float64(6.661338147750939e-16), np.float64(1.7763568394002505e-15), np.float64(1.7763568394002505e-15)]
+@@ Parametrized equation-of-state LambdaCDM-like model "proto | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "proto", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.138e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3404
+|  matter-Lambda equality at z = 0.3034
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+break points []
+T(z) spline error max -9.2e-10 at T=0.301 GeV
+|w_H-wBackground| max 2.9e-07 at T 0.3
+z_eq new/QCD-1: -9.12e-04
+G new 1.00 us; G QCD 3.78 us; Gs new 1.00 us; Gs QCD 5.62 us; w new 2.13 us; w QCD 8.05 us; cs2 new 2.15 us; cs2 QCD 12.96 us; 
+QCD T(z) error max 5.6e-10 at T=0.121; rms 9.7e-12; new rms 3.2e-11
+samples, order 3000 5
+1000 new T(z) error max 2.0e-07 rms 1.0e-08
+2000 new T(z) error max 5.8e-09 rms 2.4e-10
+4000 new T(z) error max 2.1e-10 rms 7.3e-12

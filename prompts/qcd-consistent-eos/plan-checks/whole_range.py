@@ -137,7 +137,20 @@ for hq, he in ((0.05, 0.1), (0.1, 0.2), (0.15, 0.3), (0.2, 0.3), (0.35, 0.6)):
             (np.diff(np.sign(np.diff(c2[j]))) != 0).sum(),
         )
     )
-ev, _, _ = model(0.25)
+# from here on: prompt 01's prototype, which below 10 MeV also fits the w that energy conservation implies
+import prototype_eos
+
+_P, _H, _ = prototype_eos.fit()
+
+
+def ev(x):
+    Gx, Sx, wx, c2x = [np.asarray(v, dtype=float) for v in prototype_eos.ev(_P, _H, x)]
+    c = x < log(prototype_eos.TC)
+    Gx[c], Sx[c], wx[c], c2x[c] = g[0], s[0], 1 / 3, 1 / 3
+    d = _P.derivative()(x) + _P.derivative(2)(x) / 4 + np.nan_to_num(_H.derivative()(x))
+    return Gx, Sx, wx, c2x, 1 / (3 + np.where(c, 0, d) / Sx), 4 * Sx / 3 / Gx - 1
+
+
 LM = np.genfromtxt(
     "/Users/ds283/Documents/Code/ChamPBH/.documents/peakewsurf-kicking-function/data/laine_meyer_eos15_standardmodel.dat"
 )

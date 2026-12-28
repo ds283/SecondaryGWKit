@@ -433,6 +433,8 @@ and a higher grid top adds $G$ rows. B4's conditional prompt, 31 until now, beco
 2. **The sound-speed campaign** (`docs/OPEN_ISSUES.md` §1.16; [`AUDIT.md`](../perturbation-sound-speed/AUDIT.md)), a short one of its own.
    **Planned 2026-12-24** ([`README.md`](../perturbation-sound-speed/README.md)): two prompts, for the sound speed alone. Its planning found a second error, that the $g_\rho$ and $g_s$
    fits disagree (`[00-the-g-rho-and-g-s-fits-disagree]`). **The user settles that before 29a:** a repair changes $H$, and so every QCD value, $G$'s included.
+   **Settled 2026-12-28 by the user:** `QCD_Cosmology` stays as it is, and [`qcd-consistent-eos`](../qcd-consistent-eos/README.md) adds a consistent cosmology before 29a. 29a and later choose
+   every depth and tolerance on the new one, and check it on `QCD_Cosmology`.
 3. **29a**, then **30a**, then **30b**, then **31**.
 4. **31b**, once the late-time evaluation redshift is settled on paper.
 5. **34**, then **32** and **33**. **31a** probably falls away.

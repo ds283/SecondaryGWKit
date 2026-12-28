@@ -1,6 +1,6 @@
 # Status board: a consistent QCD equation of state
 
-**Last updated:** 2026-12-28 · **0 / 4 landed.** Planned; no prompt is written. **Waiting for the user's D1 and D2** ([`README.md`](README.md) §6). It comes before `handover` 29a.
+**Last updated:** 2026-12-28 · **0 / 4 landed.** Prompt 01 is written and ready to dispatch. The user decided D1, D2 and D5 on 2026-12-28 ([`README.md`](README.md) §6). It comes before `handover` 29a.
 
 **Campaign:** [`README.md`](README.md) · **Measurements:** [`AUDIT.md`](AUDIT.md)
 
@@ -8,7 +8,7 @@
 
 | # | Prompt | Covers | Written? | Landed? | Commit | Log |
 |---|---|---|---|---|---|---|
-| 01 | The equation of state | **E1**, **E2** | after D1–D3 | — | — | — |
+| 01 | [The consistent equation of state](01-the-consistent-equation-of-state.md) | **E1**, **E2** | ✍️ 2026-12-28 | — | — | — |
 | 02 | The third cosmology | **E3** | after 01 | — | — | — |
 | 03 | What each difference does | **E4** | after 02 | — | — | — |
 | 04 | Certify, and compare the source integral | **E5**, **E6** | after 03 | — | — | — |

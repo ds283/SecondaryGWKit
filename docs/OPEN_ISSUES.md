@@ -1062,7 +1062,7 @@ them. **Each stays on that board**, which is the record.
 
 ### 1.27 The consistent QCD equation of state campaign
 
-[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28: four prompts, none written yet. `QCD_Cosmology` stays as it is, for comparison with
+[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28: four prompts, the first written. `QCD_Cosmology` stays as it is, for comparison with
 published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c_s^2$ come from one pressure function. **It comes before `handover` 29a.**
 
 | Issue | Board | Hook |

@@ -30,20 +30,15 @@ that the other two cosmologies have not moved.
 
 | # | Prompt | Where | What it delivers | Written? |
 |---|---|---|---|---|
-| 01 | The equation of state | laptop, worktree, Ray-free | the build tool, the coefficients, the class and its tests. Nothing is registered, so no store can change | after D1–D3 |
+| 01 | [The consistent equation of state](01-the-consistent-equation-of-state.md) | laptop, worktree, Ray-free | the build tool, the coefficients, the class and its tests. Nothing is registered, so no store can change | ✍️ yes |
 | 02 | The third cosmology | laptop, worktree, Ray-free | the wrapper, its factory and table, and its registration everywhere a cosmology is named | after 01 |
 | 03 | What each difference does | laptop, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | after 02 |
 | 04 | Certify, and compare the source integral | Mac Studio, under the lock, about 15 h | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | after 03 |
 
-**01, in brief.**
-- `tools/build_qcd_consistent_eos.py` takes the path of the downloaded table, **refuses it unless its SHA-256 is AUDIT's**, and writes the spline coefficients as a data file.
-- `QCD_Consistent_EOS(GenericEOSBase)` reads the coefficients and overrides `G`, `Gs`, `dlnGs_dlnT`, `w` and `cs2`. It declares no break point. The base class's `w` and `cs2` are not used: both
-  are false below 10 MeV.
-- $g_\rho$ and $g_s$ must be **exactly** constant below a stated temperature, so that $w = c_s^2 = 1/3$ there. The prototype only comes within 5e-6.
-- **The weights** are D7's. **The knots are chosen by a rule, not by eye:** the widest spacing at which halving it moves $w$ and $c_s^2$ by less than a stated amount away from the table's three steps,
-  with $g_\rho$ and $g_s$ within half the table's quoted uncertainty above 10 MeV and within 3e-4 of it below. The prompt fixes the amount before the fit is run. The range to
-  cover is today to $z = 10^{20}$, about $8\times10^6$ GeV.
-- Tests: $d\rho = T\,ds$ above 10 MeV; `w` and `cs2` against differences of the class's own $\rho$ and $s$ over the whole range; no steps; the values today; Laine and Meyer's $w$ at a few pinned temperatures.
+**01, in brief.** Written 2026-12-28.
+- `tools/build_qcd_consistent_eos.py` takes the downloaded table, **refuses it unless its SHA-256 is AUDIT's**, and writes the spline coefficients as a data file.
+- `QCD_Consistent_EOS` reads them and overrides `w` and `cs2` as well as `G`, `Gs` and `dlnGs_dlnT`: the base class's two formulas are false below 10 MeV. It declares no break point.
+- The fit's settings are fixed in the prompt. One of them, the knot spacing, is chosen by a rule stated there.
 
 **02, in brief.**
 - A type number, 2, in `CosmologyModels/model_ids.py`, and a class and table `QCD_Consistent_Cosmology`, apart from `QCD_Cosmology`'s.
@@ -81,13 +76,13 @@ registered. It also measures both forms of $c_s^2$ below 10 MeV (D2), a neighbou
 
 | # | Question | State |
 |---|---|---|
-| D1 | The source of the new equation of state | **Open; needed before 01.** Recommended: the paper's table. It is the authors' own calculation, and was made to be used. The alternative, the two fits made consistent (AUDIT §4), stays within 0.84 % of `QCD_Cosmology`'s $g_\rho$ and $g_s$, but inherits the fits' errors, up to 4.4 % against the table. 03 uses it as a variant either way. |
-| D2 | $c_s^2$ below 10 MeV | **Open; needed before 01.** Recommended: $dp/d\rho$ of all the radiation, the only form consistent with the one-fluid equation the code solves. `QCD_Cosmology` uses $1/(3 + d\ln g_s/d\ln T)$, the plasma's own, by the user's decision of 2026-12-26. Neither is exact once neutrinos stream freely. At $k = 10^6$/Mpc they differ by 0.02 rad at $z = 10^{10}$ and 31 rad at $10^8$. |
+| D1 | The source of the new equation of state | **Decided 2026-12-28:** the paper's table. It is the authors' own calculation, and was made to be used. The alternative, the two fits made consistent (AUDIT §4), stays within 0.84 % of `QCD_Cosmology`'s $g_\rho$ and $g_s$, but inherits the fits' errors, up to 4.4 % against the table. 03 uses it as a variant either way. |
+| D2 | $c_s^2$ below 10 MeV | **Decided 2026-12-28:** $dp/d\rho$ of all the radiation, the only form consistent with the one-fluid equation the code solves. `QCD_Cosmology` uses $1/(3 + d\ln g_s/d\ln T)$, the plasma's own, by the user's decision of 2026-12-26. Neither is exact once neutrinos stream freely. At $k = 10^6$/Mpc the sound phase differs by 0.01 rad at $z = 10^{10}$ and 31 rad at $10^8$. |
 | D3 | The table and this public repository | **Recommended, and followed unless the user objects:** arXiv holds the paper under its non-exclusive licence, which gives us no right to redistribute the file. Commit our fitted coefficients, the address and the SHA-256, not the table. |
 | D4 | Whether `main.py` builds all three by default | **Recommended:** yes. `config/model_list.py` names all three, and a scoped run chooses with `--models`. A full production build then costs one more QCD build. |
-| D5 | Which QCD cosmology `handover` 29a and later measure on | **Open; needed before 29a, not before 01.** Recommended: `QCD_Consistent` for every depth and tolerance that is chosen, with `QCD_Cosmology` checked at the choice. |
+| D5 | Which QCD cosmology `handover` 29a and later measure on | **Decided 2026-12-28:** `QCD_Consistent` for every depth and tolerance that is chosen, with `QCD_Cosmology` checked at the choice. `handover` 29a is written to that. |
 | D6 | A published paper's own $c_s^2$ | **Deferred** until there is a particular paper to compare with. 03 measures how much it matters. |
-| D7 | How far the trace anomaly is trusted over $g_\rho$ and $g_s$ | **Recommended, and followed unless the user objects:** $\mu = 0.03$ (AUDIT §4). It decides only 5 to 300 GeV, where it moves $g_\rho$ by at most a third of its quoted uncertainty and brings $w$ to within 0.0017 of the table. |
+| D7 | How far the trace anomaly is trusted over $g_\rho$ and $g_s$ | **Recommended, and followed unless the user objects:** $\mu = 0.03$ (AUDIT §4). It decides only 5 to 300 GeV, where it moves $g_\rho$ by at most a third of its quoted uncertainty and brings $w$ to within 0.0017 of the table. Below 10 MeV the $w$ implied by energy conservation is trusted in the same way, to $10^{-4}$ (AUDIT §7). |
 
 ## 7. After this campaign
 

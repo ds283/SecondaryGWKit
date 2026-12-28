@@ -85,7 +85,8 @@ $$w = \frac{4 + g_\rho'/g_\rho}{3 + g_s'/g_s} - 1, \qquad c_s^2 = \frac{dp}{d\rh
 
 Above 10 MeV these equal $p/\rho$ and $1/(3 + d\ln g_s/d\ln T)$ to 4e-16. The paper's own table changes treatment at 10 MeV. The prototype:
 
-- matches the table to 1.8e-4 in $g_\rho$ and 2.2e-4 in $g_s$ below 10 MeV, and Laine and Meyer's $w$ to 2.2e-4 at the temperatures tabulated;
+- matches the table to 7.7e-4 in $g_\rho$ and 4.3e-4 in $g_s$ below 10 MeV, within the quoted errors, and the $w$ the table implies to 5.0e-5 (§7);
+- matches Laine and Meyer's $w$ to 2.0e-4 at the temperatures tabulated there;
 - has **no join**, so no step, no kink and no break point anywhere; `QCD_EOS` declares four;
 - has its implied and stated $w$ equal to 1.4e-7 (that figure is the check's own differencing), against 0.034.
 
@@ -94,8 +95,8 @@ the radiation as one fluid, which is what the code's equation describes. **Neith
 
 | Sound phase at $k = 10^6$/Mpc [rad] | $z = 10^{10}$ | $10^9$ | $10^8$ | $10^7$ |
 |---|---|---|---|---|
-| new, $dp/d\rho$ | 29.291 | 281.92 | 2666.96 | 12561.0 |
-| new, $1/(3 + d\ln g_s/d\ln T)$ | 29.275 | 276.60 | 2636.15 | 12530.2 |
+| new, $dp/d\rho$ | 29.284 | 281.91 | 2666.97 | 12561.0 |
+| new, $1/(3 + d\ln g_s/d\ln T)$ | 29.274 | 276.60 | 2636.14 | 12530.2 |
 | `QCD_Cosmology` | 29.234 | 276.18 | 2632.17 | 12523.6 |
 
 These are estimates: radiation and matter only, not the pipeline's background.
@@ -106,9 +107,29 @@ $\ln\rho_r$ at a fixed $z$, less `QCD_Cosmology`'s; $H$ moves by half as much. T
 
 | Variant | 0.1 MeV | 10 MeV | 0.144 GeV | 0.18 GeV | 1 GeV | 50 GeV | 1 TeV |
 |---|---|---|---|---|---|---|---|
-| the table, its own value today | −0.0031 | −0.0028 | +0.0064 | +0.0101 | −0.0020 | −0.0022 | −0.0034 |
-| the table, `QCD`'s value today | −0.0000 | +0.0002 | +0.0093 | +0.0130 | +0.0010 | +0.0008 | −0.0003 |
+| the table, its own value today | −0.0030 | −0.0028 | +0.0064 | +0.0101 | −0.0020 | −0.0022 | −0.0034 |
+| the table, `QCD`'s value today | −0.0000 | +0.0003 | +0.0093 | +0.0130 | +0.0010 | +0.0008 | −0.0003 |
 | the fits made consistent | +0.0002 | +0.0004 | +0.0112 | +0.0166 | +0.0024 | +0.0045 | −0.0002 |
 
 **So `QCD_Cosmology` against `QCD_Consistent` changes four things at once:** the fits' disagreement, the table for the fits, the value of $g_s$ today, and the treatment below 10 MeV. The third
 reaches every redshift, so a cut in response redshift cannot separate them. Prompt 03 does, with Ray-free variants.
+
+## 7. The prototype in the real class
+
+Added 2026-12-28, while writing prompt 01. Scripts: `prototype_eos.py`, `prototype_knots.py` and `prototype_cosmology.py` in [`plan-checks/`](plan-checks/). §5 and §6 quote this prototype.
+
+**Below 10 MeV the implied $w$ has to be fitted too.** The table steps by 1.7e-4 in $g_\rho$ at 10 MeV. Fitted to $g_\rho$ and $g_s$ alone, the spline turns that into a wiggle in $w$ between 1 and 10 MeV, and takes $c_s^2$ above 1/3. The table's
+own implied $w$ is smooth there, to 1e-5, so it is the better known. $\nu$ is the tolerance it is given:
+
+| $\nu$ | Largest $w - w_{\rm table}$ | Largest $c_s^2$ | $g_\rho$ off by |
+|---|---|---|---|
+| none | 3.8e-4 | 0.33383 | 1.3e-4 |
+| 1e-3 | 2.2e-4 | 0.33346 | 1.6e-4 |
+| **1e-4** | 5.0e-5 | 0.33333 | 7.7e-4 |
+| 1e-5 | 8.1e-6 | 0.33333 | 1.4e-3 |
+
+The table's quoted error there is 1e-3 in both.
+
+**How firm the construction is.** Other degrees (5 and 7), knots shifted by half a spacing, and knot spacings of 0.05 to 0.14 at the QCD crossover move $w$ by at most 6.4e-4 and $c_s^2$ by at most 5.1e-3, away from the table's steps.
+
+**In `LambdaCDM_GenericEOS`, unchanged:** no break points; `wBackground` equal to the $w$ from its own $H$ to 2.9e-7; $T(z)$ splined to 9.2e-10 at worst (`QCD_Cosmology`: 5.6e-10); matter-radiation equality moved by −9.1e-4 in $z$; `G` 1.0 µs a call against 3.8, and `cs2` 2.1 against 13.
