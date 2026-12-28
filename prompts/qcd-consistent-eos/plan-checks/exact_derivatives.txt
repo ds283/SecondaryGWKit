@@ -1,0 +1,92 @@
+### formulas
+each derivative in ln(1 + z): largest difference from five-point differences at steps 1e-2, 3e-3 and 1e-3, and its largest value
+  z < 1e4       ln H   derivative 1: 5.2e-09, 4.2e-11, 2.3e-12 of 1.9e+00; derivative 2: 3.0e-08, 2.5e-10, 3.2e-12 of 1.1e+00; derivative 3: 1.5e-07, 1.2e-09, 1.5e-11 of 1.3e+00
+  z < 1e4       c_s^2  derivative 1: 2.8e-11, 2.5e-13, 1.4e-13 of 8.3e-02; derivative 2: 4.5e-11, 3.8e-13, 5.9e-14 of 3.2e-02
+  1e4 to 1e8    ln H   derivative 1: 2.0e-11, 1.2e-12, 6.2e-12 of 2.0e+00; derivative 2: 3.7e-11, 4.3e-13, 6.0e-13 of 9.5e-02; derivative 3: 1.5e-09, 1.2e-11, 4.4e-12 of 4.8e-02
+  1e4 to 1e8    c_s^2  derivative 1: 2.6e-10, 2.1e-12, 2.9e-13 of 6.3e-02; derivative 2: 1.6e-08, 4.3e-10, 1.1e-11 of 3.2e-02
+  1e8 to 1e11   ln H   derivative 1: 8.3e-10, 3.7e-11, 3.6e-11 of 2.0e+00; derivative 2: 4.3e-09, 3.5e-11, 1.3e-12 of 6.0e-02; derivative 3: 4.6e-08, 3.7e-10, 7.2e-12 of 1.1e-01
+  1e8 to 1e11   c_s^2  derivative 1: 8.6e-09, 7.1e-11, 1.6e-12 of 4.9e-02; derivative 2: 2.5e-07, 3.9e-09, 9.7e-11 of 1.0e-01
+  1e11 to 1e14  ln H   derivative 1: 3.7e-08, 1.7e-08, 1.8e-08 of 2.0e+00; derivative 2: 7.0e-07, 6.0e-09, 9.4e-10 of 2.0e-01; derivative 3: 1.9e-05, 1.6e-07, 5.6e-09 of 1.1e+00
+  1e11 to 1e14  c_s^2  derivative 1: 3.3e-06, 2.8e-08, 1.4e-09 of 2.3e-01; derivative 2: 9.3e-05, 8.0e-07, 1.6e-08 of 1.5e+00
+  1e14 to 1e19  ln H   derivative 1: 2.4e-09, 3.2e-10, 3.3e-10 of 2.0e+00; derivative 2: 3.0e-08, 2.4e-10, 3.6e-12 of 2.2e-02; derivative 3: 5.0e-07, 4.2e-09, 6.3e-11 of 6.8e-02
+  1e14 to 1e19  c_s^2  derivative 1: 8.4e-08, 7.0e-10, 1.1e-11 of 2.2e-02; derivative 2: 1.3e-06, 1.1e-08, 1.3e-10 of 1.1e-01
+epsilon = 3 (1 + wBackground)/2 to 8.9e-16
+largest step at a knot in c_s^2 and its two slopes: 5.9e-10 5.7e-09 1.1e-07 ; at T_c: 5.6e-17 2.6e-38 1.0e-28
+  Hubble                 3.41 microseconds a call
+  d_lnH_dz               10.70 microseconds a call
+  d2_lnH_dz2             10.77 microseconds a call
+  d3_lnH_dz3             10.90 microseconds a call
+  d_wPerturbations_dz    10.73 microseconds a call
+  d2_wPerturbations_dz2  10.80 microseconds a call
+
+### grid
+the source grid, by main.py's difference step
+  QCD_Consistent  differenced  SOURCE_GRID_CURVATURE_FD_STEP_U = 3e-05: 2577 nodes, d0ed925a
+  QCD_Consistent  differenced  SOURCE_GRID_CURVATURE_FD_STEP_U = 1e-04: 2011 nodes, 96ec9d62
+  QCD_Consistent  differenced  SOURCE_GRID_CURVATURE_FD_STEP_U = 1e-03: 1835 nodes, cd8b7971
+  QCD_Consistent  differenced  SOURCE_GRID_CURVATURE_FD_STEP_U = 1e-02: 1828 nodes, 5d7caae3
+  QCD_Consistent  exact        SOURCE_GRID_CURVATURE_STEP_U = 5e-04: 1828 nodes, 5d7caae3
+  QCD_Consistent  exact        SOURCE_GRID_CURVATURE_STEP_U = 1e-03: 1828 nodes, 5d7caae3
+  QCD_Consistent  exact        SOURCE_GRID_CURVATURE_STEP_U = 2e-03: 1825 nodes, 8ee8e905
+  QCD_Cosmology   differenced  SOURCE_GRID_CURVATURE_FD_STEP_U = 3e-05: 2603 nodes, ef0cb765
+  QCD_Cosmology   differenced  SOURCE_GRID_CURVATURE_FD_STEP_U = 1e-04: 2034 nodes, 21ffc126
+  QCD_Cosmology   differenced  SOURCE_GRID_CURVATURE_FD_STEP_U = 1e-03: 1843 nodes, acbe3a7b
+  QCD_Cosmology   differenced  SOURCE_GRID_CURVATURE_FD_STEP_U = 1e-02: 1862 nodes, 110d98bf
+T with exact derivatives and the junction at 5: refused at 6 of 50 k: ['6.03e+05', '8.37e+05', '1.84e+08', '2.16e+08', '2.55e+08', '3e+08']
+
+### measure ("splined" means the exact derivatives)
+## Q2. The exact phase at the 50 production k and the 49 between: refused (why); deepest bisection (limit 6); largest condition number (limit 1e4)
+QCD_Cosmology   Tk junction [5]: 0 of 99 ; 1; 9.0e+01
+QCD_Cosmology   Gk junction [5]: 0 of 99 ; 1; 3.2e+01
+QCD_Consistent  Tk junction [6]: 0 of 99 ; 4; 1.2e+02
+QCD_Consistent  Gk junction [6]: 0 of 99 ; 2; 2.1e+00
+
+## Q3. T on the exact phase against its own equation, integrated separately
+QCD_Cosmology   k =     1e+05: T hands over at z = 1.843e+09, 3.29 e-folds inside; T 1042 rows in 2 pieces, G 1055 in 2; T against its equation, 121 nodes: 1.0e-09 of the envelope; 2.2 s
+QCD_Cosmology   k =     1e+06: T hands over at z = 1.88e+10, 3.30 e-folds inside; T 1195 rows in 3 pieces, G 1224 in 3; T against its equation, 172 nodes: 6.0e-10 of the envelope; 2.6 s
+QCD_Cosmology   k =     2e+06: T hands over at z = 3.75e+10, 3.30 e-folds inside; T 1256 rows in 3 pieces, G 1279 in 3; T against its equation, 202 nodes: 5.3e-10 of the envelope; 2.6 s
+QCD_Cosmology   k = 2.449e+07: T hands over at z = 4.782e+11, 3.31 e-folds inside; T 1431 rows in 3 pieces, G 1445 in 3; T against its equation, 191 nodes: 6.2e-10 of the envelope; 3.4 s
+QCD_Cosmology   k =     3e+08: T hands over at z = 7.592e+12, 3.29 e-folds inside; T 1602 rows in 4 pieces, G 1617 in 4; T against its equation, 181 nodes: 2.1e-09 of the envelope; 16.4 s
+QCD_Consistent  k =     1e+05: T hands over at z = 1.861e+09, 3.29 e-folds inside; T 1027 rows in 1 pieces, G 1040 in 1; T against its equation, 121 nodes: 2.7e-10 of the envelope; 2.5 s
+QCD_Consistent  k =     1e+06: T hands over at z = 1.883e+10, 3.30 e-folds inside; T 1135 rows in 1 pieces, G 1156 in 1; T against its equation, 127 nodes: 2.8e-10 of the envelope; 2.7 s
+QCD_Consistent  k =     2e+06: T hands over at z = 3.755e+10, 3.30 e-folds inside; T 1183 rows in 1 pieces, G 1203 in 1; T against its equation, 143 nodes: 2.7e-10 of the envelope; 2.8 s
+QCD_Consistent  k = 2.449e+07: T hands over at z = 4.765e+11, 3.32 e-folds inside; T 1312 rows in 1 pieces, G 1326 in 1; T against its equation, 143 nodes: 3.0e-10 of the envelope; 4.1 s
+QCD_Consistent  k =     3e+08: T hands over at z = 7.605e+12, 3.29 e-folds inside; T 1461 rows in 1 pieces, G 1474 in 1; T against its equation, 157 nodes: 2.5e-10 of the envelope; 5.3 s
+
+## Q3. Where the difference comes from
+k = 3e+08/Mpc, T from 0.697 to 0.0607 GeV, fractions of the envelope
+  the check's own integration: phase against equation 2.5e-10 at rtol 1e-11, 3.4e-11 at 1e-13; largest at 0.101 GeV
+  both with exact derivatives, the same hand-over: 6.4e-11
+  the phase alone, splined against exact, to z = 0.1: T 6.4e-11 (epsilon's splines alone 5.0e-13, c_s^2's alone 6.4e-11); G 3.0e-12
+k = 2.449e+07/Mpc, T from 0.0705 to 0.00521 GeV, fractions of the envelope
+  the check's own integration: phase against equation 3.0e-10 at rtol 1e-11, 1.7e-12 at 1e-13; largest at 0.00521 GeV
+  both with exact derivatives, the same hand-over: 2.5e-12
+  the phase alone, splined against exact, to z = 0.1: T 1.0e-12 (epsilon's splines alone 2.9e-13, c_s^2's alone 1.2e-12); G 5.8e-13
+QCD_Cosmology   node spacing 0.0230: (1+z) epsilon' 1.7e-08 at the nodes, 9.6e-07 anywhere, of 0.43; (1+z) (c_s^2)' 6.0e-10 at the nodes, 6.4e-08 anywhere, of 0.29
+QCD_Consistent  node spacing 0.0230: (1+z) epsilon' 4.0e-06 at the nodes, 6.0e-06 anywhere, of 0.20; (1+z) (c_s^2)' 5.6e-09 at the nodes, 5.6e-09 anywhere, of 0.23
+
+## Q4 and Q5. The source grid and the background tables
+QCD_Cosmology
+  T today 2.725500 K; equality at z = 3406.6690
+  anchor z_e5(3e8/Mpc) = 3.3003344446051424e+16; break points [3, 2]; source grid 2034 nodes, digest 21ffc126, response grid 170, descending True, least separation 2.7e-04; guarded nodes 52
+  tau: from the top 4.4e-16 relative, per interval 7.9e-15, accumulated above z = 1e7 2.1e-09 rad at k = 3e8/Mpc
+  cs_tau: from the top 2.2e-16 relative, per interval 6.1e-15, accumulated above z = 1e7 1.4e-09 rad at k = 3e8/Mpc
+  friction_F: from the top 2.2e-16 relative, per interval 4.1e-12, accumulated above z = 1e7 9.8e-15
+  stored epsilon against 3(1 + wBackground)/2: 2.5e-02 at T = 0.000159 GeV, median 1.8e-04
+QCD_Consistent
+  T today 2.725500 K; equality at z = 3403.5630
+  anchor z_e5(3e8/Mpc) = 3.3059557206914824e+16; break points [0, 0]; source grid 1828 nodes, digest 5d7caae3, response grid 153, descending True, least separation 7.6e-03; guarded nodes 0
+  tau: from the top 2.9e-15 relative, per interval 6.1e-13, accumulated above z = 1e7 2.1e-09 rad at k = 3e8/Mpc
+  cs_tau: from the top 1.1e-14 relative, per interval 8.0e-13, accumulated above z = 1e7 1.1e-09 rad at k = 3e8/Mpc
+  friction_F: from the top 1.1e-15 relative, per interval 2.7e-12, accumulated above z = 1e7 2.7e-14
+  stored epsilon against 3(1 + wBackground)/2: 4.4e-16 at T = 286 GeV, median 1.1e-16
+
+## Q6. T at horizon crossing from 5 and 8 e-folds outside, against 11: median / largest over 50 k
+QCD_Cosmology   5, w = wBackground   5.5e-06 / 1.2e-05
+QCD_Cosmology   5, w from H          2.8e-04 / 1.7e-03
+QCD_Cosmology   8, w = wBackground   1.2e-08 / 4.8e-06
+QCD_Cosmology   8, w from H          5.8e-05 / 1.8e-03
+QCD_Consistent  5, w = wBackground   2.5e-06 / 2.5e-06
+QCD_Consistent  5, w from H          2.5e-06 / 2.5e-06
+QCD_Consistent  8, w = wBackground   6.2e-09 / 7.0e-09
+QCD_Consistent  8, w from H          6.2e-09 / 7.0e-09

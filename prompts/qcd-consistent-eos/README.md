@@ -32,7 +32,8 @@ that the other two cosmologies have not moved.
 |---|---|---|---|---|
 | 01 | [The consistent equation of state](01-the-consistent-equation-of-state.md) | laptop, worktree, Ray-free | the build tool, the coefficients, the class and its tests. Nothing is registered, so no store can change | ✍️ yes |
 | 02 | [The third cosmology](02-the-third-cosmology.md) | laptop, worktree, Ray-free | construction 2 of the fit and a junction of its own (D8, D9), the wrapper, its factory and table, and its registration everywhere a cosmology is named | ✅ landed 2026-12-28 ([log](logs/02-the-third-cosmology.md)) |
-| 03 | What each difference does | laptop, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | after 02 |
+| 02a | [Exact derivatives](02a-exact-derivatives.md) | laptop, worktree, Ray-free | `QCD_Consistent` gives its own derivatives of $H$ and $c_s^2$ in place of splines of them (D10) | ✍️ yes |
+| 03 | What each difference does | laptop, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | after 02a |
 | 04 | Certify, and compare the source integral | Mac Studio, under the lock, about 15 h | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | after 03 |
 
 **01, in brief.** Written 2026-12-28.
@@ -47,6 +48,11 @@ that the other two cosmologies have not moved.
 - It is named in `ObjectFactories/cosmology_types.py`, `config/datastore.py`, `config/sharding.py`, `config/model_list.py`, `config/fingerprint.py` (format 9, with a new golden file),
   `tools/inventory_report.py` and `StoreFixtures/`. 22 test modules name the QCD cosmology or its equation of state; the prompt lists which must learn of the new one.
 - `BackgroundModel`'s tables, the source grid and $T$'s start are checked on it, Ray-free, as they were on `QCD_Cosmology`.
+
+**02a, in brief.** Written 2026-12-28, after 02 found that a spline puts $T$ off by 7.0e-8 of its envelope at $k = 3\times10^8$/Mpc.
+- The five derivatives that `BackgroundModel` splines follow exactly from this equation of state, and `BackgroundModel` and `main.py` already use a cosmology's own. The change is on `QCD_Consistent` alone, so 04's bit-identity stands.
+- **Writing it found that the source grid follows differencing noise:** with exact derivatives it has 1828 nodes in place of 2011. `QCD_Cosmology`'s has the same noise and is left (`[02a-the-qcd-source-grid-follows-differencing-noise]`).
+- It comes before 03, whose chain ends on this cosmology.
 
 **03, in brief.** It answers the user's question, what the inconsistency does. The chain changes one thing at a time:
 `QCD_Cosmology` → the value of $g_s$ today → the fits made consistent → the table for the fits → the treatment below 10 MeV. The middle variants live in the measurement script and are never
@@ -87,6 +93,7 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 | D7 | How far the trace anomaly is trusted over $g_\rho$ and $g_s$ | **Recommended, and followed unless the user objects:** $\mu = 0.03$ (AUDIT §4). It decides only 5 to 300 GeV, where it moves $g_\rho$ by at most a third of its quoted uncertainty and brings $w$ to within 0.0017 of the table. Below 10 MeV the $w$ implied by energy conservation is trusted in the same way, to $10^{-4}$ (AUDIT §7). |
 | D8 | The degree of the fit | **Decided 2026-12-28:** 8, as construction 2. At degree 6 the exact phase refuses the cosmology almost everywhere, because $c_s^2$ is too rough at the knots. Degree 8 moves $w$ by at most 6.7e-5. Degree 7 is also accepted, with less in hand ([02](02-the-third-cosmology.md) §0). |
 | D9 | Where the exact phase's junction sits on it | **Decided 2026-12-28:** 6 e-folds inside, declared by the cosmology, with 5 kept for the other two. `handover` D8 fixed 5 because of `QCD_Cosmology`'s break points, and the new one has none. The alternative was 6 for all three: one number in place of a declaration, but it moves the stored phases of the other two, so 04 could not show them bit-identical. |
+| D10 | Whether `QCD_Consistent`'s derivatives are splined or exact | **Decided 2026-12-28:** exact, for $c_s^2$ and for $H$, in a prompt of its own before 03. They are on this cosmology alone. A finer grid or a better spline for every cosmology would have moved `QCD_Cosmology`. |
 
 ## 7. After this campaign
 
