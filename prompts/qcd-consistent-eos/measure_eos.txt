@@ -1,0 +1,98 @@
+Q1  QCD_EOS against the parent commit, 2,000 temperatures
+  2000 temperatures x 5 functions ('G', 'Gs', 'w', 'cs2', 'dlnGs_dlnT')
+  values that differ: 0
+Q2  consistency
+  w - (4 gs/3 g - 1), above 10 MeV                 6.66e-16 at 0.01283 GeV
+  cs2 - 1/(3 + dln gs/dln T), above 10 MeV         3.89e-16 at 0.1993 GeV
+  against five-point differences of ln G and ln Gs, step 0.001:
+    dlnGs_dlnT                                     1.16e-09 at 0.1637 GeV
+    w                                              1.56e-11 at 0.1759 GeV
+    cs2                                            4.91e-10 at 6.436e+04 GeV
+  against five-point differences of ln G and ln Gs, step 0.003:
+    dlnGs_dlnT                                     9.33e-08 at 0.1637 GeV
+    w                                              1.25e-09 at 0.1751 GeV
+    cs2                                            1.96e-09 at 0.1675 GeV
+  against five-point differences of ln G and ln Gs, step 0.01:
+    dlnGs_dlnT                                     1.08e-05 at 0.1652 GeV
+    w                                              1.54e-07 at 0.1751 GeV
+    cs2                                            2.41e-07 at 0.1682 GeV
+  wBackground - w of its own H, QCD_Consistent_EOS 2.35e-07 at 0.3024 GeV
+  wBackground - w of its own H, QCD_Cosmology      0.0336 at 0.0001592 GeV
+  break points declared: []
+  T(z) spline, largest relative error, QCD_Consistent_EOS: 9.2e-10
+  T(z) spline, largest relative error, QCD_Cosmology: 5.6e-10
+Q3  against the table, its rows from T_c up
+  above 10 MeV:
+    g_rho, relative                                0.0185 at 25.17 GeV
+    g_s, relative                                  0.0184 at 24.91 GeV
+    g_rho, relative, away from the steps           0.0185 at 25.17 GeV
+    g_rho, in quoted errors                        0.319 at 26.11 GeV
+    g_s, in quoted errors                          0.32 at 0.01001 GeV
+    w, away from the steps                         0.00138 at 111.1 GeV
+    w, anywhere                                    0.0025 at 0.1198 GeV
+  below 10 MeV:
+    g_rho, relative                                0.000769 at 0.003745 GeV
+    g_s, relative                                  0.000431 at 0.003726 GeV
+    g_rho, relative, away from the steps           0.000769 at 0.003745 GeV
+    g_rho, in quoted errors                        0.769 at 0.003745 GeV
+    g_s, in quoted errors                          0.431 at 0.003726 GeV
+    w, away from the steps                         5e-05 at 0.009851 GeV
+    w, anywhere                                    5e-05 at 0.009851 GeV
+Q4  against Laine and Meyer, at the temperatures they tabulate
+  1e-05 to 0.002 GeV (47 rows):
+    w                                              0.000214 at 0.00013 GeV
+    cs2                                            0.0282 at 0.00014 GeV
+    1/(3 + dln gs/dln T) - their cs2               0.000373 at 0.00011 GeV
+  0.002 to 0.01 GeV (4 rows):
+    w                                              8.49e-05 at 0.004056 GeV
+    cs2                                            0.0005 at 0.002 GeV
+    1/(3 + dln gs/dln T) - their cs2               0.000129 at 0.002 GeV
+  0.01 to 0.1 GeV (44 rows):
+    w                                              0.00142 at 0.09656 GeV
+    cs2                                            0.00228 at 0.08833 GeV
+    1/(3 + dln gs/dln T) - their cs2               0.00228 at 0.08833 GeV
+  0.1 to 1 GeV (183 rows):
+    w                                              0.0271 at 0.2 GeV
+    cs2                                            0.0644 at 0.19 GeV
+    1/(3 + dln gs/dln T) - their cs2               0.0644 at 0.19 GeV
+  1 to 20 GeV (72 rows):
+    w                                              0.00351 at 1.025 GeV
+    cs2                                            0.00396 at 1.746 GeV
+    1/(3 + dln gs/dln T) - their cs2               0.00396 at 1.746 GeV
+  20 to 300 GeV (477 rows):
+    w                                              0.00288 at 125.3 GeV
+    cs2                                            0.00863 at 157.3 GeV
+    1/(3 + dln gs/dln T) - their cs2               0.00863 at 157.3 GeV
+  300 to 9.64456e+16 GeV (859 rows):
+    w                                              0.000907 at 300 GeV
+    cs2                                            0.000613 at 300 GeV
+    1/(3 + dln gs/dln T) - their cs2               0.000613 at 300 GeV
+     T [GeV]    w       L&M       cs2     L&M
+     0.0001 0.31083 0.31064  0.30151 0.27780
+    0.00016 0.29999 0.29980  0.30013 0.27276
+      0.002 0.33239 0.33236  0.33284 0.33234
+       0.15 0.24922 0.25894  0.22035 0.22456
+        0.2 0.23630 0.20918  0.25869 0.23324
+      50.42 0.31979 0.32103  0.31889 0.32042
+Q5  the ladder, then the move of w and cs2 when one choice changes
+  delta 0.05  halving it moves w by 5.58e-04 at 0.1792 GeV
+  delta 0.1   halving it moves w by 6.16e-04 at 0.1524 GeV
+  delta 0.2   halving it moves w by 1.52e-03 at 0.1564 GeV
+  delta 0.4   halving it moves w by 6.25e-03 at 0.1742 GeV
+  degree 5                                    w 3.6e-04 at 0.101;  cs2 2.1e-03 at 0.204;  largest cs2 - 1/3 2.2e-06
+  degree 7                                    w 2.7e-04 at 0.193;  cs2 1.8e-03 at 0.205;  largest cs2 - 1/3 1.7e-06
+  knots shifted half a spacing, above 20 MeV  w 2.9e-04 at 0.174;  cs2 2.0e-03 at 0.205;  largest cs2 - 1/3 1.1e-06
+  the same, all of them                       w 2.9e-04 at 0.193;  cs2 2.0e-03 at 0.205;  largest cs2 - 1/3 2.8e-06
+  delta 0.05                                  w 6.2e-04 at 0.152;  cs2 5.1e-03 at 0.256;  largest cs2 - 1/3 1.1e-06
+  delta 0.14                                  w 3.1e-04 at 0.195;  cs2 1.9e-03 at 0.208;  largest cs2 - 1/3 1.1e-06
+  delta 0.2                                   w 1.5e-03 at 0.156;  cs2 4.9e-03 at 0.172;  largest cs2 - 1/3 1.1e-06
+  mu 0.01                                     w 7.3e-04 at 54.2;  cs2 8.5e-04 at 43.2;  largest cs2 - 1/3 1.1e-06
+  mu 0.1                                      w 1.8e-03 at 50;  cs2 2.4e-03 at 42.3;  largest cs2 - 1/3 1.0e-04
+  nu 3e-5                                     w 1.1e-04 at 0.029;  cs2 2.6e-04 at 0.0914;  largest cs2 - 1/3 9.0e-07
+  nu 3e-4                                     w 7.1e-05 at 0.00612;  cs2 1.1e-04 at 0.00474;  largest cs2 - 1/3 7.9e-07
+Q6  microseconds per call, the best of 7 passes over 4,000 temperatures
+  G           0.46 against 2.92
+  Gs          0.46 against 4.43
+  w           0.86 against 6.42
+  cs2         1.13 against 10.57
+  dlnGs_dlnT  0.56 against 10.50
