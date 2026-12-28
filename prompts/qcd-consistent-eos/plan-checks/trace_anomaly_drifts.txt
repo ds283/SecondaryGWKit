@@ -1,0 +1,49 @@
+local residual  d(4gs-3g)/dlnT - 12(g-gs), integrated over bands, as a fraction of g:
+     0.005-0.0099   +5.17e-04   max |res| 1.52e-02 at 0.005019
+    0.0099-0.0102   +8.68e-06   max |res| 1.30e-02 at 0.009954
+    0.0102-0.1      +1.07e-03   max |res| 2.09e-02 at 0.09825
+       0.1-0.125    +5.01e-04   max |res| 4.58e-01 at 0.1198
+     0.125-0.3      +1.60e-03   max |res| 1.81e-01 at 0.1657
+       0.3-5        +1.93e-04   max |res| 2.27e-02 at 1.054
+         5-20       -1.49e-02   max |res| 2.27e+00 at 10.08
+        20-30       +1.18e-03   max |res| 1.90e+00 at 29.91
+        30-35       +4.85e-03   max |res| 3.61e+00 at 34.99
+        35-40       +6.21e-03   max |res| 5.07e+00 at 39.87
+        40-45       +7.29e-03   max |res| 6.30e+00 at 44.97
+        45-50       +7.23e-03   max |res| 7.15e+00 at 49.66
+        50-60       +2.18e-03   max |res| 1.90e+00 at 50.18
+        60-80       +4.21e-03   max |res| 1.78e+00 at 79.5
+        80-100      +4.21e-03   max |res| 2.16e+00 at 97.98
+       100-130      +1.16e-03   max |res| 1.21e+00 at 100.1
+       130-140      -3.31e-05   max |res| 4.16e-01 at 134.8
+       140-150      -3.03e-05   max |res| 3.42e-01 at 145
+       150-200      -8.20e-05   max |res| 9.68e-02 at 167
+       200-1e+04    -7.06e-05   max |res| 7.32e-02 at 206.9
+     1e+04-1e+16    -3.92e-05   max |res| 7.38e-02 at 9.126e+14
+   T 0.1192 D 7.529  gp 17.160  D' 18.10
+   T 0.1198 D 7.603  gp 17.200  D' 109.14
+   T 0.1205 D 8.670  gp 17.244  D' 116.20
+   T 0.1737 D 32.605  gp 24.176  D' 88.42
+   T 0.1755 D 33.423  gp 24.523  D' 47.67
+   T 0.1802 D 34.185  gp 25.409  D' 47.12
+   T 0.1849 D 35.755  gp 26.326  D' 34.61
+   T 0.1859 D 35.796  gp 26.513  D' 4.81
+   T 0.2000 D 35.839  gp 29.149  D' -17.56
+   T 0.2584 D 32.907  gp 37.860  D' 25.07
+
+single-function prototypes (LSQ spline of D; knot spacing in ln T: QCD, EW)
+table, (0.05, 0.1)         vs table g 2.61e-02@135 gs 2.60e-02@135, 95.85 of quoted err | vs fits g 0.040@0.181 gs 0.024@592 | min w 0.2292@0.1792 min cs2 0.2126@0.1666 | cs2 turning pts 36
+table, (0.1, 0.2)          vs table g 2.70e-02@135 gs 2.66e-02@135, 95.85 of quoted err | vs fits g 0.040@0.182 gs 0.024@567 | min w 0.2293@0.1802 min cs2 0.2135@0.164 | cs2 turning pts 16
+table, (0.15, 0.25)        vs table g 2.70e-02@135 gs 2.67e-02@135, 95.85 of quoted err | vs fits g 0.036@0.184 gs 0.025@595 | min w 0.2300@0.1802 min cs2 0.2143@0.1581 | cs2 turning pts 15
+table, (0.2, 0.3)          vs table g 2.71e-02@135 gs 2.67e-02@135, 95.85 of quoted err | vs fits g 0.036@0.179 gs 0.025@595 | min w 0.2301@0.1783 min cs2 0.2133@0.1564 | cs2 turning pts 14
+table, (0.3, 0.4)          vs table g 2.73e-02@135 gs 2.69e-02@135, 95.86 of quoted err | vs fits g 0.027@0.138 gs 0.025@598 | min w 0.2329@0.1821 min cs2 0.2210@0.1548 | cs2 turning pts 14
+fits' trace anomaly        vs table g 1.74e-01@9.95e+15 gs 1.73e-01@9.95e+15, 680.77 of quoted err | vs fits g 0.112@115 gs 0.112@113 | min w 0.2425@0.1928 min cs2 0.2324@0.1648 | cs2 turning pts 8
+
+anchor today: ours G 3.3800 Gs 3.9400; table 3.3831 3.9309 -> at fixed z, rho_r shifts by -3.07e-03 (T by -7.67e-04) from Gs0 alone; rho_r today +9.12e-04
+  T 0.009013 g 10.73722 gs 10.73642 naive w 0.33323 w_H 0.33319
+  T 0.009698 g 10.74146 gs 10.73993 naive w 0.33314 w_H 0.33310
+  T 0.009902 g 10.74315 gs 10.74132 naive w 0.33311 w_H 0.33307
+  T 0.01001 g 10.74544 gs 10.74313 naive w 0.33305 w_H 0.33293
+  T 0.01011 g 10.74638 gs 10.74390 naive w 0.33303 w_H 0.33308
+  T 0.01049 g 10.75049 gs 10.74730 naive w 0.33294 w_H 0.33290
+  T 0.01202 g 10.77801 gs 10.77010 naive w 0.33236 w_H 0.33233

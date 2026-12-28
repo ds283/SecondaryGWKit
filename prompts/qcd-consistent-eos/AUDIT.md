@@ -1,0 +1,114 @@
+# What the sources say, and what was measured
+
+**Measured:** 2026-12-28, at `3045f526c`, laptop, Ray-free. Scripts and outputs: [`plan-checks/`](plan-checks/). ChamPBH was read, not changed.
+
+**The published table.** `standardmodel2018.dat`, the ancillary file of arXiv:1803.01038v2 (Saikawa and Shirai):
+`https://arxiv.org/src/1803.01038v2/anc/standardmodel2018.dat`, 545,033 bytes, SHA-256
+`a4bf5f18dacb084a00e7202a29c689b4ae385950cfeb00be69c98aeb30e8014b`, downloaded 2026-12-28 with the user's agreement. 10,000 rows, evenly spaced in
+$\ln T$ (0.00523), from 2 keV to $10^{17}$ GeV. Columns: $T$ [GeV], $g_\rho$, its error, $g_s$, its error. **It is not in this repository** (README §6 D3).
+
+## 1. ChamPBH does not cure the mismatch
+
+- Its 2026-11 update changed only its table of $w(T)$, above about 22 GeV. Its $g_\rho$ and $g_s$ are still the Saikawa and Shirai fits, so it has our mismatch,
+  and an open issue of its own about it (`[05-kicking-table-and-saikawa-shirai-gs-disagree-through-qcd-and-ew]`).
+- Building $\rho$ and $s$ from its $w$ alone, from 5 MeV up, moves them by up to 5.7 % and 5.5 % from the fits. How the table was made is not recorded there.
+- **It is used here as a check only,** with Laine and Meyer's table (arXiv:1503.04935), which ChamPBH also keeps.
+
+## 2. What is wrong with `QCD_Cosmology`
+
+$w_H$ is the $w$ that the code's own $H(z)$ implies, $(4 + d\ln g_\rho/d\ln T)/(3 + d\ln g_s/d\ln T) - 1$.
+
+| Where | `wBackground` $- w_H$ | Cause |
+|---|---|---|
+| 0.145 GeV | +0.032 | the two fits disagree |
+| 0.16 MeV | +0.034 | our clamp of $w$ below 2 MeV (`EOS_T_LO`, commits `947a2d3e7` and `1cd3ed301`, 2025-05-15) removes the $e^\pm$ dip |
+
+- **The clamp is ours, not Saikawa and Shirai's,** and nothing jumps at 2 MeV: $w$ has a kink there. It exists because $4g_s/3g_\rho - 1$ fails once the neutrinos decouple.
+- Below 2 MeV $w_H$ agrees with ChamPBH and with Laine and Meyer to 4e-4. So $H$ is right there, and only `wBackground` is wrong.
+- The values today are 3.38 and 3.94, against the table's 3.3831 and 3.9309. $T(z)$ is anchored on the second, so $\rho_r$ at a fixed $z$ is 0.31 % too high **at every early time**.
+- Published work may use another $c_s^2$. Abe, Tada and Ueda (arXiv:2010.06193) take $dp/d\rho$ with $p = Ts - \rho$, from both fits. Its minimum is 0.243,
+  against 0.217 for `QCD_Cosmology`; the largest difference is 0.031, at 0.145 GeV.
+
+## 3. The table obeys $d\rho = T\,ds$, but not exactly, and it is not smooth
+
+- Rebuilding $\rho$ from the table's $g_s$, from 5 MeV: within 2.3e-4 up to 30 GeV, **4.3e-3 at 50 GeV**, 1.6e-3 at 100 GeV, 3e-6 at 300 GeV. The misfit is a sawtooth
+  with corners at 10, 30, 35, 40, 45, 50, 80 and 100 GeV, which looks like coarse interpolation cells.
+- Steps at 0.120 GeV (1.5 % in $g_\rho$), 135 GeV and 145 GeV (0.2 to 0.3 %), and kinks near 0.176, 0.185 and 0.258 GeV. The paper warns of discontinuous points.
+- **The table and the fits are not the same function.** They differ by up to 4.4 % in $g_\rho$ and 2.6 % in $g_s$, at 0.185 GeV, and by 1.2 % at 135 GeV. The table's quoted
+  uncertainty near 0.15 GeV is 13 %, so both are within it.
+
+## 4. The construction: one smooth pressure
+
+Write $p = \tfrac{\pi^2}{90} g_p T^4$. While everything has one temperature, $s = dp/dT$ and $\rho = Ts - p$ give, with $' = d/d\ln T$,
+
+$$g_s = g_p + \tfrac14 g_p', \qquad g_\rho = g_p + \tfrac13 g_p'.$$
+
+So any smooth $g_p$ satisfies $d\rho = T\,ds$ exactly. A spline for $g_p$ is fitted by linear least squares to the table's $g_\rho$ and $g_s$, and to $D = 12(g_\rho - g_s)$, which must equal
+$g_p'$. $D$ is the trace anomaly $(\rho - 3p)/T^4$ up to a constant. The paper computes that first and derives the rest from it.
+
+**The weights matter, because the table disagrees with itself near 50 GeV** (§3). There $D$ gives $w = 0.3212$, and the slopes of $g_\rho$ and $g_s$ give about 0.316. Laine and Meyer's
+independent table, which obeys $d\rho = T\,ds$ to 1.5e-3, has 0.3211. So $D$ is the better known of the two, and the fit must be allowed to move $g_\rho$ and $g_s$ within their uncertainty.
+$g_\rho$ and $g_s$ are weighted by the table's quoted errors, and $D/g_\rho$ by $\mu$; an error of $\mu$ in it is one of $\mu/9$ in $w$ ([`weighting.txt`](plan-checks/weighting.txt)).
+
+| Weights | $w$ at 50 GeV | $c_s^2$ at 50 GeV | Largest $w - w_{\rm table}$, 5 GeV to 1 TeV | Largest move of $g_\rho$ | in quoted errors | Turning points in $c_s^2$ |
+|---|---|---|---|---|---|---|
+| Laine and Meyer | 0.3211 | 0.3204 | | | | |
+| $g_\rho$, $g_s$ alone, equal | 0.3163 | 0.3157 | 0.0048 | 0.9 % | 0.07 | 14 |
+| $\mu = 0.1$ | 0.3180 | 0.3171 | 0.0032 | 0.9 % | 0.11 | 11 |
+| **$\mu = 0.03$** | 0.3198 | 0.3189 | 0.0017 | 1.9 % | 0.32 | 9 |
+| $\mu = 0.01$ | 0.3205 | 0.3197 | 0.0013 | 2.6 % | 0.44 | 8 |
+| $\mu = 0.003$ | 0.3207 | 0.3199 | 0.0011 | 2.4 % | 0.41 | 10 |
+
+**$\mu = 0.03$ is recommended:** past it $w$ gains little. Its largest move, 1.9 %, is at 25 GeV, where the quoted uncertainty is about 6 %. At the QCD crossover every choice gives the same $w$ to 1e-4.
+
+| Knot spacing in $\ln T$ at QCD, at the electroweak crossover (degree 6, $\mu = 0.03$) | min $w$ | min $c_s^2$ | Largest $w - w_{\rm table}$ | Turning points in $c_s^2$ |
+|---|---|---|---|---|
+| 0.05, 0.1 | 0.2291 | 0.2130 | 0.0021 | 31 |
+| **0.1, 0.2** | 0.2293 | 0.2138 | 0.0025 | 9 |
+| 0.2, 0.3 | 0.2305 | 0.2145 | 0.0028 | 9 |
+| 0.35, 0.6 | 0.2363 | 0.2270 | 0.0078 | 12 |
+
+The first three depart most from the table's $w$ at its own step at 0.12 GeV, which a smooth function cannot follow.
+
+**Two constructions were rejected.** Integrating $D$ alone lets the misfit of §3 accumulate, to 2.7 % by 135 GeV. Building $\rho$ from $g_s$ alone, the candidate of
+`[00-the-g-rho-and-g-s-fits-disagree]`, rests on the slope of one column: near 60 GeV it puts $w$ off by 0.006.
+
+**The fits can be made consistent in the same way.** With equal weights on both and none on $D$, it moves the two fits by at most 0.74 % and 0.84 %. That variant repairs the
+inconsistency and almost nothing else, so it separates "the fits disagree" from "the table is not the fits".
+
+## 5. Below 10 MeV
+
+The neutrinos decouple, and total $\rho$ and total $s$ no longer obey $d\rho = T\,ds$ at the photon temperature. **Imposing it there would be wrong.** What still holds is
+conservation of energy and of total entropy. So $g_s$ gets an extra smooth term, built from splines that vanish above 10 MeV, and on the whole range
+
+$$w = \frac{4 + g_\rho'/g_\rho}{3 + g_s'/g_s} - 1, \qquad c_s^2 = \frac{dp}{d\rho} = w + \frac{w'}{4 + g_\rho'/g_\rho}.$$
+
+Above 10 MeV these equal $p/\rho$ and $1/(3 + d\ln g_s/d\ln T)$ to 4e-16. The paper's own table changes treatment at 10 MeV. The prototype:
+
+- matches the table to 1.8e-4 in $g_\rho$ and 2.2e-4 in $g_s$ below 10 MeV, and Laine and Meyer's $w$ to 2.2e-4 at the temperatures tabulated;
+- has **no join**, so no step, no kink and no break point anywhere; `QCD_EOS` declares four;
+- has its implied and stated $w$ equal to 1.4e-7 (that figure is the check's own differencing), against 0.034.
+
+**The two forms of $c_s^2$ differ here,** by about 0.027 near 0.16 MeV. $1/(3 + d\ln g_s/d\ln T)$ is the photon and electron plasma's own sound speed. $dp/d\rho$ is that of all
+the radiation as one fluid, which is what the code's equation describes. **Neither is exact:** free neutrinos do not oscillate with the plasma (README §6 D2).
+
+| Sound phase at $k = 10^6$/Mpc [rad] | $z = 10^{10}$ | $10^9$ | $10^8$ | $10^7$ |
+|---|---|---|---|---|
+| new, $dp/d\rho$ | 29.291 | 281.92 | 2666.96 | 12561.0 |
+| new, $1/(3 + d\ln g_s/d\ln T)$ | 29.275 | 276.60 | 2636.15 | 12530.2 |
+| `QCD_Cosmology` | 29.234 | 276.18 | 2632.17 | 12523.6 |
+
+These are estimates: radiation and matter only, not the pipeline's background.
+
+## 6. How far $H$ moves
+
+$\ln\rho_r$ at a fixed $z$, less `QCD_Cosmology`'s; $H$ moves by half as much. The columns give the temperature there. The table's rows use $\mu = 0.03$.
+
+| Variant | 0.1 MeV | 10 MeV | 0.144 GeV | 0.18 GeV | 1 GeV | 50 GeV | 1 TeV |
+|---|---|---|---|---|---|---|---|
+| the table, its own value today | −0.0031 | −0.0028 | +0.0064 | +0.0101 | −0.0020 | −0.0022 | −0.0034 |
+| the table, `QCD`'s value today | −0.0000 | +0.0002 | +0.0093 | +0.0130 | +0.0010 | +0.0008 | −0.0003 |
+| the fits made consistent | +0.0002 | +0.0004 | +0.0112 | +0.0166 | +0.0024 | +0.0045 | −0.0002 |
+
+**So `QCD_Cosmology` against `QCD_Consistent` changes four things at once:** the fits' disagreement, the table for the fits, the value of $g_s$ today, and the treatment below 10 MeV. The third
+reaches every redshift, so a cut in response redshift cannot separate them. Prompt 03 does, with Ray-free variants.

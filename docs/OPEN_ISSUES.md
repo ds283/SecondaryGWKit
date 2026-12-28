@@ -845,12 +845,11 @@ to DatastoreKit, where it stays open (`docs/OPEN_ISSUES.md` §1.2 there); its ro
 
 [`prompts/perturbation-sound-speed/`](../prompts/perturbation-sound-speed/README.md) was seeded on 2026-09-29 with an audit and
 planned on 2026-12-24: two prompts, landed on 2026-12-26 and 2026-12-28. It switched the $c_s^2$ that the transfer function reads from $p/\rho$ to
-$dp/d\rho$, and nothing else, and certified it with rehearsal pairs. **It comes before `handover` 29a, 30a and 30b** (`handover` README §3). The first row below is a separate
-error that the switch does not cure, and is settled before 29a.
+$dp/d\rho$, and nothing else, and certified it with rehearsal pairs. **It comes before `handover` 29a, 30a and 30b** (`handover` README §3). Its planning found a separate
+error that the switch does not cure, now assigned to §1.27.
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[00-the-g-rho-and-g-s-fits-disagree]` | perturbation-sound-speed | The $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together: the $w$ implied by the code's own $H$ is off `wBackground` by up to 0.032 at 0.144 GeV. Leaves up to 0.9 % in $T$ after the switch. Needs the user's decision before `handover` 29a, since a repair changes $H$ and every QCD value. |
 | `[00-the-matter-weighting-of-cs2-is-p-over-rho]` | perturbation-sound-speed | `wPerturbations` weights the plasma by $\rho_r/(\rho_r+\rho_m)$ on every model, which is $p/\rho$ and not $dp/d\rho$. Left alone by the user's decision; effect on the source integral not measured. |
 | `[02-gkwkb-metadata-reused-is-not-declared-volatile]` | perturbation-sound-speed | `GkWKBIntegration.metadata.reused` depends on scheduling but is not declared volatile, so `store_value_diff` exits 1 on two builds that agree in every value. No value is wrong. |
 | `[02-qcd-levin-integrals-take-longer-per-evaluation]` | perturbation-sound-speed | After the switch the QCD source integrals' Levin part took 23 % longer for 3 % more evaluations. Cost only; cause not shown. |
@@ -1060,6 +1059,15 @@ them. **Each stays on that board**, which is the record.
 | `[07d-route-a-qawo-cost-scales-with-k-and-span]` | levin-phase-floor | Route A's QAWO needs $10^5$–$8\times10^9$ panels at $|K| \sim 10^7$–$3\times10^8$, so 43 of 46 (Ra)/(Rt) readings rest on FCC alone. For `tools/filon_reference.py` |
 | `[07d-knot-readers-miss-the-three-bessel-sine-component]` | levin-phase-floor | `production_edges` and Part A's analytic reader walk `f[0]`'s closure, which the three-Bessel Y calls lack (their amplitudes are on `f[1]`, the $\cos\theta$ component; "sine" is a misnomer). **Narrowed 2026-12-08** by 08: `QuadSourceIntegral` and Part A″'s reader read `f[1]`; the `tools/` readers still do not. For `tools/filon_reference.py` |
 | `[08-blind-spot-unmeasured-where-leaf-references-reach-their-noise]` | levin-phase-floor | Seven strata of 08's leaf sample end below 40 scored (two exhausted with none), where the leaf references' stated errors exceed $e'$ by 10–$10^{13}$: the blind spot is unmeasured for analytic and 0–4-knot group leaves at $V/\pi$ 60–$10^3$ |
+
+### 1.27 The consistent QCD equation of state campaign
+
+[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28: four prompts, none written yet. `QCD_Cosmology` stays as it is, for comparison with
+published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c_s^2$ come from one pressure function. **It comes before `handover` 29a.**
+
+| Issue | Board | Hook |
+|---|---|---|
+| `[00-the-g-rho-and-g-s-fits-disagree]` | perturbation-sound-speed | The $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together: the $w$ implied by the code's own $H$ is off `wBackground` by up to 0.032 at 0.145 GeV. Assigned 2026-12-28. |
 
 ---
 

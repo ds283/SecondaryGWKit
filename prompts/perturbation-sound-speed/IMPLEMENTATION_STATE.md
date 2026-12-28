@@ -39,6 +39,10 @@ comes before `handover` 29a: `[00-the-g-rho-and-g-s-fits-disagree]` and `[00-the
   most 1.7 %, at 0.165 GeV. It changes $H$, and so every QCD value, $G$ included. To settle first: the $g_s$ fit or the paper's own table; the step in $g_s$ at
   0.12 GeV; and what holds below 2 MeV. **Next step:** the user's decision, after 02 and **before `handover` 29a**; `handover` 31's QCD half needs it.
 
+  **Assigned (2026-12-28):** to [`qcd-consistent-eos`](../qcd-consistent-eos/README.md), planned on the user's decision to keep `QCD_Cosmology` as it is and to add a consistent
+  cosmology beside it. The candidate repair above is not used: that campaign fits one pressure function to the paper's own table (its AUDIT.md §4).
+  Its AUDIT.md §2 also finds that below 2 MeV the code's $H$ is right and `wBackground` is off by up to 0.034, because of this repository's own clamp.
+
 - **[00-the-matter-weighting-of-cs2-is-p-over-rho]** *(opened 2026-12-24 while planning)* — `wPerturbations` weights the plasma's value by $\rho_r/(\rho_r+\rho_m)$ on
   every model. That is $p/\rho$ of radiation and matter together; $dp/d\rho$ for the two moving together is $\tfrac13/(1 + 3\rho_m/4\rho_r)$. **Impact:** on LambdaCDM
   at $k = 10^6$/Mpc the sound phase would change by 0.0057 rad at $z = 10^8$ and 0.57 at $10^7$, in proportion to $k$ (AUDIT.md §9.5). **Neither form is exact** deep inside
