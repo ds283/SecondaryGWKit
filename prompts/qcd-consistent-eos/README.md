@@ -31,7 +31,7 @@ that the other two cosmologies have not moved.
 | # | Prompt | Where | What it delivers | Written? |
 |---|---|---|---|---|
 | 01 | [The consistent equation of state](01-the-consistent-equation-of-state.md) | laptop, worktree, Ray-free | the build tool, the coefficients, the class and its tests. Nothing is registered, so no store can change | ✍️ yes |
-| 02 | [The third cosmology](02-the-third-cosmology.md) | laptop, worktree, Ray-free | construction 2 of the fit and a junction of its own (D8, D9), the wrapper, its factory and table, and its registration everywhere a cosmology is named | ✍️ yes |
+| 02 | [The third cosmology](02-the-third-cosmology.md) | laptop, worktree, Ray-free | construction 2 of the fit and a junction of its own (D8, D9), the wrapper, its factory and table, and its registration everywhere a cosmology is named | ✅ landed 2026-12-28 ([log](logs/02-the-third-cosmology.md)) |
 | 03 | What each difference does | laptop, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | after 02 |
 | 04 | Certify, and compare the source integral | Mac Studio, under the lock, about 15 h | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | after 03 |
 

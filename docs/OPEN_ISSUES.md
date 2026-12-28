@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-28 · **163 open** across twenty-two campaigns.
+**Last updated:** 2026-12-28 · **164 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -1062,12 +1062,13 @@ them. **Each stays on that board**, which is the record.
 
 ### 1.27 The consistent QCD equation of state campaign
 
-[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28: four prompts, the first landed that day. `QCD_Cosmology` stays as it is, for comparison with
+[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28: four prompts, the first two landed that day. `QCD_Cosmology` stays as it is, for comparison with
 published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c_s^2$ come from one pressure function. **It comes before `handover` 29a.**
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[02-the-exact-phase-refuses-construction-1]` | qcd-consistent-eos | The exact phase refuses the new equation of state as 01 built it at 48 of 50 $k$ for $T$; degree 8 and a junction 6 e-folds inside cure it. For its prompt 02 |
+| `[02-the-sound-speeds-slope-is-splined-too-coarsely-at-the-crossover]` | qcd-consistent-eos | On `QCD_Consistent`, `BackgroundModel`'s spline of $dc_s^2/dz$ is off by up to 9.2e-6 between nodes at the QCD crossover, which puts $T$ off by 7.0e-8 of its envelope at $k = 3\times10^8$/Mpc. Nothing needs it better today |
+| `[02-two-levin-test-modules-import-each-other]` | qcd-consistent-eos | `test_levin_chase_stop` and `test_levin_cc_estimate` import each other, so the first cannot be run alone; the root's own command passes |
 | `[00-the-g-rho-and-g-s-fits-disagree]` | perturbation-sound-speed | The $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together: the $w$ implied by the code's own $H$ is off `wBackground` by up to 0.032 at 0.145 GeV. Assigned 2026-12-28. |
 
 ---

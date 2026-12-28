@@ -412,6 +412,7 @@ def file_state(directory: Path) -> Tuple[List[str], Dict[str, Tuple[str, int, in
 # column of one row, so that tests can build two stores that differ in exactly one respect.
 
 _QCD_TYPE = 1
+_QCD_CONSISTENT_TYPE = 2
 
 FULL_REPLICATED_ROWS: RowSet = with_rows(
     REPLICATED_ROWS,
@@ -453,6 +454,23 @@ FULL_REPLICATED_ROWS: RowSet = with_rows(
                 "Neff": 3.046,
                 "log10_max_z": 10.0,
                 "T_z_representation": 3,
+            }
+        ],
+        # serial 1, like the QCD_Cosmology above: each cosmology table starts there, so only the
+        # type of a reference says which table its serial is in
+        "QCD_Consistent_Cosmology": [
+            {
+                "serial": 1,
+                "name": "fixture-QCD-consistent",
+                "omega_m": 0.31,
+                "omega_cc": 0.69,
+                "h": 0.67,
+                "f_baryon": 0.16,
+                "T_CMB_Kelvin": 2.7255,
+                "Neff": 3.046,
+                "log10_max_z": 10.0,
+                "T_z_representation": 3,
+                "eos_construction": 2,
             }
         ],
         "IntegrationSolver": [{"serial": 2, "stepping": 1, "label": "other-solver"}],
@@ -518,6 +536,17 @@ FULL_REPLICATED_ROWS: RowSet = with_rows(
                 "atol_serial": 1,
                 "rtol_serial": 2,
                 "z_exit": 3.1e4,
+            },
+            {
+                "serial": 5,
+                "version": 1,
+                "stepping": 0,
+                "wavenumber_serial": 1,
+                "cosmology_type": _QCD_CONSISTENT_TYPE,
+                "cosmology_serial": 1,
+                "atol_serial": 1,
+                "rtol_serial": 2,
+                "z_exit": 3.2e4,
             },
         ],
         "BackgroundModel": [
@@ -1292,7 +1321,11 @@ _UNDECLARED_REFERENCES = {
     },
     "QuadSource": {"Tr_serial": "TkNumericIntegration"},
 }
-_COSMOLOGY_TABLES = {_LAMBDACDM_TYPE: "LambdaCDM", _QCD_TYPE: "QCD_Cosmology"}
+_COSMOLOGY_TABLES = {
+    _LAMBDACDM_TYPE: "LambdaCDM",
+    _QCD_TYPE: "QCD_Cosmology",
+    _QCD_CONSISTENT_TYPE: "QCD_Consistent_Cosmology",
+}
 
 
 def references() -> Dict[str, Dict[str, str]]:

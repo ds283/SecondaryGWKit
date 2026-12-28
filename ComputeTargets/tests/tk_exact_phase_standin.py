@@ -65,13 +65,15 @@ UNITS = _Units()
 
 
 class Exit(es.StandinExit):
-    """``StandinExit`` with the units, store id and exit redshift production's objects read."""
+    """``StandinExit`` with the units, store id, cosmology and exit redshift production's read."""
 
     def __init__(self, model, k=None, store_id=1):
         super().__init__(model, k=k)
         self.k.units = UNITS
         self.k.store_id = store_id
         self.store_id = store_id
+        # a WKB lookup asks it for the exact phase's junction depth
+        self.cosmology = getattr(model, "cosmology", None)
         s = (self.k.k / model.H0) ** (1.0 / model.m)
         self.z_exit = s - 1.0
 

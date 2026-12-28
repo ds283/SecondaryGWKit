@@ -9,6 +9,7 @@ replicated_tables = [
     "tolerance",
     "LambdaCDM",
     "QCD_Cosmology",
+    "QCD_Consistent_Cosmology",
     "IntegrationSolver",
     "BackgroundModel",
     "BackgroundModelValue",

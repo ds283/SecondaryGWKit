@@ -39,7 +39,12 @@ from CosmologyModels.GenericEOS.QCD_Consistent_EOS import (
 TABLE_URL = "https://arxiv.org/src/1803.01038v2/anc/standardmodel2018.dat"
 TABLE_SHA256 = "a4bf5f18dacb084a00e7202a29c689b4ae385950cfeb00be69c98aeb30e8014b"
 
-DEGREE = 6
+# 8, and not 6, for the exact phase. c_s^2 holds the third derivative of g_p, and the equation K_c
+# solves holds dc_s^2/dz, which a degree-6 spline leaves only once differentiable at each knot. K_c then
+# refuses 48 of production's 50 k for T at a junction of 5 e-folds, and 35 at 6. At degree 8 and 6
+# e-folds it refuses none, and w moves by at most 6.7e-5
+# ([02-the-exact-phase-refuses-construction-1]; prompts/qcd-consistent-eos/README.md section 6 D8).
+DEGREE = 8
 
 # Tolerance of g_p' = 12 (g_rho - g_s), relative to g_rho. An error of MU in it is one of MU/9 in w.
 # Past 0.03 w gains little (AUDIT.md section 4; README.md section 6 D7).

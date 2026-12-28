@@ -215,8 +215,10 @@ def ladder_knots(delta):
 
 
 for label, args, kwargs in (
-    ("degree 5", (kp, kh), {"degree": 5}),
-    ("degree 7", (kp, kh), {"degree": 7}),
+    *(
+        (f"degree {d}", (kp, kh), {"degree": d})
+        for d in (tool.DEGREE - 1, tool.DEGREE + 1)
+    ),
     ("knots shifted half a spacing, above 20 MeV", (shifted(kp, 0.02), kh), {}),
     ("the same, all of them", (shifted(kp, T_c), shifted(kh, T_c)), {}),
     ("delta 0.05", ladder_knots(0.05), {}),

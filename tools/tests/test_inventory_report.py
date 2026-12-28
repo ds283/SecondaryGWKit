@@ -55,6 +55,7 @@ INVENTORY_CLASSES = (
     "tolerance",
     "LambdaCDM",
     "QCD_Cosmology",
+    "QCD_Consistent_Cosmology",
     "IntegrationSolver",
     "GkSourcePolicy",
     "QuadSourcePolicy",
@@ -422,14 +423,18 @@ class TestTheReportRendersBothCosmologyTypes(unittest.TestCase):
     ``compare_ported_tests.py`` declares ``NOT_PORTED`` (its decision U16).
     """
 
-    def test_the_report_renders_both_cosmology_types(self):
+    def test_the_report_renders_every_cosmology_type(self):
         """The report resolves a polymorphic parent through ``ClassInventory.parent_class``, as
         ``resolve()`` does: every cosmology field of the full store's report is the key of the class
-        its ``cosmology_type`` names. A ``QCD_Cosmology``'s key carries ``T_z_representation``, a
-        ``LambdaCDM``'s does not. Added at the review of prompt 08, whose breakage (iv) the report
+        its ``cosmology_type`` names. The two QCD cosmologies' keys carry ``T_z_representation``, only
+        ``QCD_Consistent_Cosmology``'s carries ``eos_construction``, and ``LambdaCDM``'s has neither. Added at the review of prompt 08, whose breakage (iv) the report
         tests did not catch.
         """
-        from CosmologyModels.model_ids import LAMBDACDM_IDENTIFIER, QCD_EOS_IDENTIFIER
+        from CosmologyModels.model_ids import (
+            LAMBDACDM_IDENTIFIER,
+            QCD_CONSISTENT_EOS_IDENTIFIER,
+            QCD_EOS_IDENTIFIER,
+        )
 
         with tempfile.TemporaryDirectory() as tmp:
             inventory = read_inventory(build_full_store(Path(tmp)).primary, _factories)
@@ -441,13 +446,21 @@ class TestTheReportRendersBothCosmologyTypes(unittest.TestCase):
         )
         self.assertEqual(
             {int(kind) for kind, _ in rendered},
-            {LAMBDACDM_IDENTIFIER, QCD_EOS_IDENTIFIER},
+            {
+                LAMBDACDM_IDENTIFIER,
+                QCD_EOS_IDENTIFIER,
+                QCD_CONSISTENT_EOS_IDENTIFIER,
+            },
         )
         for kind, key in rendered:
             with self.subTest(cosmology_type=kind, key=key):
                 self.assertIn("omega_m=", key)
                 self.assertEqual(
-                    "T_z_representation=" in key, int(kind) == QCD_EOS_IDENTIFIER
+                    "T_z_representation=" in key, int(kind) != LAMBDACDM_IDENTIFIER
+                )
+                self.assertEqual(
+                    "eos_construction=" in key,
+                    int(kind) == QCD_CONSISTENT_EOS_IDENTIFIER,
                 )
 
 

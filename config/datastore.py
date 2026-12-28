@@ -56,6 +56,9 @@ from ObjectFactories.OneLoopIntegral import (
     sqla_OneLoopIntegral_factory,
     sqla_OneLoopIntegralTagAssociation_factory,
 )
+from ObjectFactories.QCD_Consistent_Cosmology import (
+    sqla_QCDConsistentCosmology_factory,
+)
 from ObjectFactories.QCD_Cosmology import sqla_QCDCosmology_factory
 from ObjectFactories.QuadSource import (
     sqla_QuadSource_factory,
@@ -99,6 +102,7 @@ factories = {
     "tolerance": sqla_tolerance_factory,
     "LambdaCDM": sqla_LambdaCDM_factory,
     "QCD_Cosmology": sqla_QCDCosmology_factory,
+    "QCD_Consistent_Cosmology": sqla_QCDConsistentCosmology_factory,
     "IntegrationSolver": sqla_IntegrationSolver_factory,
     "BackgroundModel": sqla_BackgroundModelFactory,
     "BackgroundModel_tags": sqla_BackgroundModelTagAssociation_factory,
@@ -163,6 +167,7 @@ serial_batch_sizes = {
     "tolerance": 5,
     "LambdaCDM": 5,
     "QCD_Cosmology": 5,
+    "QCD_Consistent_Cosmology": 5,
     "IntegrationSolver": 6,
     "BackgroundModel": 5,
     "BackgroundModelValue": 100,

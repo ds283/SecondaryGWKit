@@ -378,7 +378,7 @@ class sqla_TkWKBIntegration_factory(SQLAFactoryBase):
                 table.c.model_serial == model_proxy.store_id,
                 # the accuracy half of the key: the exact phase's settings, read from
                 # exact_phase_settings() at call time, never inlined as literals
-                exact_phase_key_filter(table),
+                exact_phase_key_filter(table, k_exit.cosmology),
             )
         )
 
@@ -1489,7 +1489,7 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
                 wkb_table.c.validated == True,
             )
 
-            wkb_query = wkb_query.filter(exact_phase_key_filter(wkb_table))
+            wkb_query = wkb_query.filter(exact_phase_key_filter(wkb_table, k.cosmology))
 
             # the numeric parent is in the parent's key when it is given (prompt 07, in place of
             # 05c's z_init). With none, the read spans every parent, and a second one is refused
@@ -1610,7 +1610,7 @@ class sqla_TkWKBValue_factory(SQLAFactoryBase):
             wkb_table.c.validated == True,
         )
 
-        wkb_query = wkb_query.filter(exact_phase_key_filter(wkb_table))
+        wkb_query = wkb_query.filter(exact_phase_key_filter(wkb_table, k.cosmology))
 
         # the numeric parent is in the parent's key when it is given (prompt 07, in place of 05c's
         # z_init). With none, the read spans every parent, and a second one is refused below

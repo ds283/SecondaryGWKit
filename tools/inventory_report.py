@@ -90,7 +90,15 @@ from datastorekit.store_inventory import (
 # reported under "Other classes", so that nothing the inventory holds can go unprinted
 INVENTORY_CATEGORIES: List[Tuple[str, List[str]]] = [
     ("Datastore metadata", ["version", "store_tag"]),
-    ("Cosmology models", ["LambdaCDM", "QCD_Cosmology", "BackgroundModel"]),
+    (
+        "Cosmology models",
+        [
+            "LambdaCDM",
+            "QCD_Cosmology",
+            "QCD_Consistent_Cosmology",
+            "BackgroundModel",
+        ],
+    ),
     (
         "Grid definitions (wavenumbers, redshifts, tolerances)",
         ["wavenumber", "redshift", "wavenumber_exit_time", "tolerance"],

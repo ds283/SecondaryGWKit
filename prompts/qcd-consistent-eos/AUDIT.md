@@ -145,3 +145,24 @@ from degree 7 up, with the junction 6 e-folds inside the horizon in place of 5, 
 2.2e-4 rad on QCD, where a break point changes side (`[19-the-phase-differs-across-junction-depths-where-a-break-point-changes-side]`).
 
 **The order-4 background tables,** accumulated above $z = 10^7$ at $k = 3\times10^8$/Mpc: `cs_tau` is off by 1.3e-6 rad on the degree-6 fit, 1.1e-9 on degree 8 and 1.4e-9 on `QCD_Cosmology`.
+
+## 9. Construction 2, and the registered cosmology
+
+Added 2026-12-28, by prompt 02 ([`measure_eos_construction_2.txt`](measure_eos_construction_2.txt), [`measure_cosmology.txt`](measure_cosmology.txt)). Construction 2 is the fit of §7 at degree 8 in place of 6. §4 to §8 stay as measured, on degree 6.
+
+**Against construction 1** it moves $w$ by at most 6.7e-5, at 0.163 GeV, and $c_s^2$ by 3.8e-4, at 0.190 GeV, to $10^7$ GeV and away from the table's steps.
+
+| | Construction 1 | Construction 2 |
+|---|---|---|
+| Halving $\delta = 0.1$ moves $w$ by | 6.2e-4 | 6.7e-4 |
+| Degree and knots move $w$, $c_s^2$ by up to | 6.2e-4, 5.1e-3 | 6.7e-4, 5.0e-3 |
+| Largest departure from the table's $g_\rho$, in quoted errors: above 10 MeV, below | 0.32, 0.77 | 0.35, **1.32** at 2.8 MeV |
+| Largest departure from the implied $w$ below 10 MeV | 5.0e-5 | 7.1e-5 |
+| Largest $c_s^2 - 1/3$ | 1.1e-6 | 3.1e-6 |
+| `wBackground` against its own $H$ | 2.4e-7 | 1.2e-8 |
+| $T(z)$ splined to | 9.2e-10 | 3.6e-11 |
+
+**With its junction 6 e-folds inside, the exact phase accepts it everywhere** that was tried: 198 cases, deepest bisection 4 of the 6 allowed.
+
+**$c_s^2$'s slope is harder to interpolate than `QCD_Cosmology`'s.** `BackgroundModel` stores $dc_s^2/dz$ at the grid's nodes and splines between them. At the crossover that is off by 9.2e-6 in $(1+z)\,dc_s^2/dz$, against 6.4e-8 on `QCD_Cosmology`, and it is the
+whole of the 7.0e-8 by which $T$ misses its own equation at $k = 3\times10^8$/Mpc (`[02-the-sound-speeds-slope-is-splined-too-coarsely-at-the-crossover]`).

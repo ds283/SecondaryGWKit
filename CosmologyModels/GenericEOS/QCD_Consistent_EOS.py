@@ -29,7 +29,12 @@ DATA_FILE = Path(__file__).with_name("qcd_consistent_eos.json")
 
 # The construction this class evaluates. It changes whenever the coefficients or the formulas below
 # do, so that a datastore key holding it never serves rows computed with other ones.
-CONSTRUCTION_VERSION = 1
+#
+#   version | what
+#   --------+-------------------------------------------------------------------------------------
+#      1    | the fit at degree 6. No datastore ever held it: the exact phase refuses it
+#      2    | the fit at degree 8 (prompts/qcd-consistent-eos/README.md section 6 D8)
+CONSTRUCTION_VERSION = 2
 
 
 class ConsistentEOSTable(NamedTuple):

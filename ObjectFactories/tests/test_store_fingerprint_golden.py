@@ -13,7 +13,9 @@ names.
 - `TestConfigFingerprint`: `config/fingerprint.py` and the config's naming of it.
 
 The golden files are under `data/`, one per format change, or per change of the fixture store's
-content, and never overwritten. `GOLDEN` is the current one, handover prompt 27's, at format 8: the
+content, and never overwritten. `GOLDEN` is the current one, `qcd-consistent-eos` prompt 02's, at
+format 9: the registry holds a third cosmology, and the fixture one row of it and one exit time on
+it. `GOLDEN_27` is handover prompt 27's, at format 8: the
 fixture's first `GkSourcePolicy` and `QuadSourcePolicy` rows hold `"maximize-WKB"` in place of
 the value prompt 27 removed from both classes' vocabulary. `GOLDEN_08`, format 8,
 is handover prompt 23's: `GkWKBIntegration`'s key holds the exact phase's settings in place of the
@@ -49,7 +51,8 @@ from StoreFixtures.real_store_fixtures import build_full_store
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data"
-GOLDEN = DATA / "full_store_fingerprint_handover-27.json"
+GOLDEN = DATA / "full_store_fingerprint_qcd-consistent-eos-02.json"
+GOLDEN_27 = DATA / "full_store_fingerprint_handover-27.json"
 GOLDEN_08 = DATA / "full_store_fingerprint_handover-23.json"
 GOLDEN_07 = DATA / "full_store_fingerprint_handover-22.json"
 GOLDEN_06 = DATA / "full_store_fingerprint_runregistry-extraction-06.json"
@@ -156,7 +159,7 @@ class TestConfigFingerprint(_FullStores):
         self.assertIs(loaded, config.fingerprint.fingerprinter)
         self.assertIsInstance(loaded, DatastoreKitFingerprinter)
         self.assertEqual(loaded.fingerprint_format, FINGERPRINT_FORMAT)
-        self.assertEqual(FINGERPRINT_FORMAT, 8)
+        self.assertEqual(FINGERPRINT_FORMAT, 9)
         self.assertIs(loaded.factories, config.datastore.factories)
 
     def test_the_fingerprinter_takes_the_golden_fingerprint(self):
@@ -225,7 +228,7 @@ class TestConfigFingerprint(_FullStores):
         GkSourcePolicy, and a QuadSourceIntegral's names its GkSourcePolicyData and its
         QuadSourcePolicy, so those two move with them. Nothing else, and no count.
         """
-        golden = json.loads(GOLDEN.read_text())
+        golden = json.loads(GOLDEN_27.read_text())
         old = json.loads(GOLDEN_08.read_text())
         self.assertEqual(
             (golden["fingerprint_format"], old["fingerprint_format"]), (8, 8)
@@ -244,6 +247,30 @@ class TestConfigFingerprint(_FullStores):
             self.assertEqual(
                 golden["classes"][name]["count"], old["classes"][name]["count"]
             )
+
+    def test_format_9_moved_only_the_new_cosmology_and_its_exit_time(self):
+        """qcd-consistent-eos prompt 02 registered a third cosmology. The fixture gained one row of
+        it and one wavenumber_exit_time on it. No row that was there before moved.
+        """
+        golden = json.loads(GOLDEN.read_text())
+        old = json.loads(GOLDEN_27.read_text())
+        self.assertEqual(
+            (golden["fingerprint_format"], old["fingerprint_format"]), (9, 8)
+        )
+        new, exit_time = "QCD_Consistent_Cosmology", "wavenumber_exit_time"
+        self.assertEqual(set(golden["classes"]) - set(old["classes"]), {new})
+        self.assertEqual(set(old["classes"]) - set(golden["classes"]), set())
+        moved = {
+            name
+            for name in golden["classes"]
+            if golden["classes"][name] != old["classes"].get(name)
+        }
+        self.assertEqual(moved, {new, exit_time})
+        self.assertEqual(golden["classes"][new]["count"], 1)
+        self.assertEqual(
+            golden["classes"][exit_time]["count"],
+            old["classes"][exit_time]["count"] + 1,
+        )
 
 
 if __name__ == "__main__":

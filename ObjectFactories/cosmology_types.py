@@ -11,10 +11,15 @@ knowing it.
 
 from typing import Dict
 
-from CosmologyModels.model_ids import LAMBDACDM_IDENTIFIER, QCD_EOS_IDENTIFIER
+from CosmologyModels.model_ids import (
+    LAMBDACDM_IDENTIFIER,
+    QCD_CONSISTENT_EOS_IDENTIFIER,
+    QCD_EOS_IDENTIFIER,
+)
 
 # cosmology_type -> the class whose table holds that cosmology
 COSMOLOGY_TYPES: Dict[int, str] = {
     LAMBDACDM_IDENTIFIER: "LambdaCDM",
     QCD_EOS_IDENTIFIER: "QCD_Cosmology",
+    QCD_CONSISTENT_EOS_IDENTIFIER: "QCD_Consistent_Cosmology",
 }

@@ -1,0 +1,136 @@
+## Q1. Did either old cosmology move? Values that differ in any bit, against an export of 2fb9931ac
+Q1: 0 of 676784 values differ
+parts in only one of the two: none
+LambdaCDM/G at k = 1e+05                       19749 values, 0 differ
+LambdaCDM/G at k = 1e+06                       21953 values, 0 differ
+LambdaCDM/G at k = 2.449e+07                   25145 values, 0 differ
+LambdaCDM/G at k = 2e+06                       22827 values, 0 differ
+LambdaCDM/G at k = 3e+08                       27216 values, 0 differ
+LambdaCDM/T at k = 1e+05                       21556 values, 0 differ
+LambdaCDM/T at k = 1e+06                       23824 values, 0 differ
+LambdaCDM/T at k = 2.449e+07                   27541 values, 0 differ
+LambdaCDM/T at k = 2e+06                       24832 values, 0 differ
+LambdaCDM/T at k = 3e+08                       29830 values, 0 differ
+LambdaCDM/background function Hubble            2000 values, 0 differ
+LambdaCDM/background function T_photon          2000 values, 0 differ
+LambdaCDM/background function cs_tau            2000 values, 0 differ
+LambdaCDM/background function d2_epsilon_dz2    2000 values, 0 differ
+LambdaCDM/background function d2_lnH_dz2        2000 values, 0 differ
+LambdaCDM/background function d2_wPerturbations_dz2    2000 values, 0 differ
+LambdaCDM/background function d3_lnH_dz3        2000 values, 0 differ
+LambdaCDM/background function d_epsilon_dz      2000 values, 0 differ
+LambdaCDM/background function d_lnH_dz          2000 values, 0 differ
+LambdaCDM/background function d_wPerturbations_dz    2000 values, 0 differ
+LambdaCDM/background function epsilon           2000 values, 0 differ
+LambdaCDM/background function friction_F        2000 values, 0 differ
+LambdaCDM/background function tau               2000 values, 0 differ
+LambdaCDM/background function wBackground       2000 values, 0 differ
+LambdaCDM/background function wPerturbations    2000 values, 0 differ
+LambdaCDM/background values                    30226 values, 0 differ
+LambdaCDM/function Hubble                       2000 values, 0 differ
+LambdaCDM/function T_photon                     2000 values, 0 differ
+LambdaCDM/function d2_lnH_dz2                   2000 values, 0 differ
+LambdaCDM/function d2_wPerturbations_dz2        2000 values, 0 differ
+LambdaCDM/function d3_lnH_dz3                   2000 values, 0 differ
+LambdaCDM/function d_lnH_dz                     2000 values, 0 differ
+LambdaCDM/function d_wPerturbations_dz          2000 values, 0 differ
+LambdaCDM/function rho                          2000 values, 0 differ
+LambdaCDM/function wBackground                  2000 values, 0 differ
+LambdaCDM/function wPerturbations               2000 values, 0 differ
+LambdaCDM/numbers                                  7 values, 0 differ
+LambdaCDM/source grid                           1778 values, 0 differ
+QCD/G at k = 1e+05                             20104 values, 0 differ
+QCD/G at k = 1e+06                             23328 values, 0 differ
+QCD/G at k = 2.449e+07                         27527 values, 0 differ
+QCD/G at k = 2e+06                             24373 values, 0 differ
+QCD/G at k = 3e+08                             30808 values, 0 differ
+QCD/T at k = 1e+05                             21957 values, 0 differ
+QCD/T at k = 1e+06                             25193 values, 0 differ
+QCD/T at k = 2.449e+07                         30149 values, 0 differ
+QCD/T at k = 2e+06                             26474 values, 0 differ
+QCD/T at k = 3e+08                             33763 values, 0 differ
+QCD/background function Hubble                  2000 values, 0 differ
+QCD/background function T_photon                2000 values, 0 differ
+QCD/background function cs_tau                  2000 values, 0 differ
+QCD/background function d2_epsilon_dz2          2000 values, 0 differ
+QCD/background function d2_lnH_dz2              2000 values, 0 differ
+QCD/background function d2_wPerturbations_dz2    2000 values, 0 differ
+QCD/background function d3_lnH_dz3              2000 values, 0 differ
+QCD/background function d_epsilon_dz            2000 values, 0 differ
+QCD/background function d_lnH_dz                2000 values, 0 differ
+QCD/background function d_wPerturbations_dz     2000 values, 0 differ
+QCD/background function epsilon                 2000 values, 0 differ
+QCD/background function friction_F              2000 values, 0 differ
+QCD/background function tau                     2000 values, 0 differ
+QCD/background function wBackground             2000 values, 0 differ
+QCD/background function wPerturbations          2000 values, 0 differ
+QCD/background values                          34578 values, 0 differ
+QCD/break points                                   5 values, 0 differ
+QCD/equation of state G                         2000 values, 0 differ
+QCD/equation of state Gs                        2000 values, 0 differ
+QCD/equation of state cs2                       2000 values, 0 differ
+QCD/equation of state dlnGs_dlnT                2000 values, 0 differ
+QCD/equation of state w                         2000 values, 0 differ
+QCD/function Hubble                             2000 values, 0 differ
+QCD/function T_photon                           2000 values, 0 differ
+QCD/function rho                                2000 values, 0 differ
+QCD/function wBackground                        2000 values, 0 differ
+QCD/function wPerturbations                     2000 values, 0 differ
+QCD/numbers                                        7 values, 0 differ
+QCD/source grid                                 2034 values, 0 differ
+
+## Q2. The exact phase at the 50 production k and the 49 between: refused (why); deepest bisection (limit 6); largest condition number (limit 1e4)
+QCD_Cosmology   Tk junction [5]: 0 of 99 ; 1; 9.0e+01
+QCD_Cosmology   Gk junction [5]: 0 of 99 ; 1; 3.2e+01
+QCD_Consistent  Tk junction [6]: 0 of 99 ; 4; 1.2e+02
+QCD_Consistent  Gk junction [6]: 0 of 99 ; 2; 2.1e+00
+
+## Q3. T on the exact phase against its own equation, integrated separately
+QCD_Cosmology   k =     1e+05: T hands over at z = 1.843e+09, 3.29 e-folds inside; T 1042 rows in 2 pieces, G 1055 in 2; T against its equation, 121 nodes: 1.0e-09 of the envelope; 1.9 s
+QCD_Cosmology   k =     1e+06: T hands over at z = 1.88e+10, 3.30 e-folds inside; T 1195 rows in 3 pieces, G 1224 in 3; T against its equation, 172 nodes: 6.0e-10 of the envelope; 2.0 s
+QCD_Cosmology   k =     2e+06: T hands over at z = 3.75e+10, 3.30 e-folds inside; T 1256 rows in 3 pieces, G 1279 in 3; T against its equation, 202 nodes: 5.3e-10 of the envelope; 2.1 s
+QCD_Cosmology   k = 2.449e+07: T hands over at z = 4.782e+11, 3.31 e-folds inside; T 1431 rows in 3 pieces, G 1445 in 3; T against its equation, 191 nodes: 6.2e-10 of the envelope; 2.8 s
+QCD_Cosmology   k =     3e+08: T hands over at z = 7.592e+12, 3.29 e-folds inside; T 1602 rows in 4 pieces, G 1617 in 4; T against its equation, 181 nodes: 2.1e-09 of the envelope; 14.3 s
+QCD_Consistent  k =     1e+05: T hands over at z = 1.861e+09, 3.29 e-folds inside; T 1027 rows in 1 pieces, G 1040 in 1; T against its equation, 121 nodes: 1.0e-09 of the envelope; 1.3 s
+QCD_Consistent  k =     1e+06: T hands over at z = 1.883e+10, 3.30 e-folds inside; T 1171 rows in 1 pieces, G 1200 in 1; T against its equation, 163 nodes: 7.6e-10 of the envelope; 1.4 s
+QCD_Consistent  k =     2e+06: T hands over at z = 3.755e+10, 3.30 e-folds inside; T 1233 rows in 1 pieces, G 1253 in 1; T against its equation, 193 nodes: 5.9e-10 of the envelope; 1.4 s
+QCD_Consistent  k = 2.449e+07: T hands over at z = 4.765e+11, 3.32 e-folds inside; T 1408 rows in 1 pieces, G 1425 in 1; T against its equation, 190 nodes: 7.2e-10 of the envelope; 2.0 s
+QCD_Consistent  k =     3e+08: T hands over at z = 7.605e+12, 3.29 e-folds inside; T 1565 rows in 1 pieces, G 1580 in 1; T against its equation, 168 nodes: 7.0e-08 of the envelope; 2.6 s
+
+## Q3. Where the difference comes from
+k = 3e+08/Mpc, T from 0.697 to 0.0607 GeV, fractions of the envelope
+  the check's own integration: phase against equation 7.0e-08 at rtol 1e-11, 7.0e-08 at 1e-13; largest at 0.112 GeV
+  both with exact derivatives, the same hand-over: 6.4e-11
+  the phase alone, splined against exact, to z = 0.1: T 6.8e-08 (epsilon's splines alone 1.5e-09, c_s^2's alone 6.7e-08); G 1.0e-09
+k = 2.449e+07/Mpc, T from 0.0705 to 0.00521 GeV, fractions of the envelope
+  the check's own integration: phase against equation 7.2e-10 at rtol 1e-11, 6.7e-10 at 1e-13; largest at 0.00539 GeV
+  both with exact derivatives, the same hand-over: 3.5e-12
+  the phase alone, splined against exact, to z = 0.1: T 3.3e-10 (epsilon's splines alone 1.1e-10, c_s^2's alone 3.5e-10); G 6.6e-11
+QCD_Cosmology   node spacing 0.0230: (1+z) epsilon' 1.7e-08 at the nodes, 9.6e-07 anywhere, of 0.43; (1+z) (c_s^2)' 6.0e-10 at the nodes, 6.4e-08 anywhere, of 0.29
+QCD_Consistent  node spacing 0.0230: (1+z) epsilon' 2.4e-06 at the nodes, 7.5e-06 anywhere, of 0.20; (1+z) (c_s^2)' 6.5e-09 at the nodes, 9.2e-06 anywhere, of 0.23
+
+## Q4 and Q5. The source grid and the background tables
+QCD_Cosmology
+  T today 2.725500 K; equality at z = 3406.6690
+  anchor z_e5(3e8/Mpc) = 3.3003344446051424e+16; break points [3, 2]; source grid 2034 nodes, digest 21ffc126, response grid 170, descending True, least separation 2.7e-04; guarded nodes 52
+  tau: from the top 4.4e-16 relative, per interval 7.9e-15, accumulated above z = 1e7 2.1e-09 rad at k = 3e8/Mpc
+  cs_tau: from the top 2.2e-16 relative, per interval 6.1e-15, accumulated above z = 1e7 1.4e-09 rad at k = 3e8/Mpc
+  friction_F: from the top 2.2e-16 relative, per interval 4.1e-12, accumulated above z = 1e7 9.8e-15
+  stored epsilon against 3(1 + wBackground)/2: 2.5e-02 at T = 0.000159 GeV, median 1.8e-04
+QCD_Consistent
+  T today 2.725500 K; equality at z = 3403.5630
+  anchor z_e5(3e8/Mpc) = 3.3059557206914824e+16; break points [0, 0]; source grid 2011 nodes, digest 96ec9d62, response grid 168, descending True, least separation 7.6e-03; guarded nodes 0
+  tau: from the top 4.9e-15 relative, per interval 6.1e-13, accumulated above z = 1e7 2.1e-09 rad at k = 3e8/Mpc
+  cs_tau: from the top 7.5e-15 relative, per interval 6.9e-13, accumulated above z = 1e7 1.1e-09 rad at k = 3e8/Mpc
+  friction_F: from the top 4.4e-16 relative, per interval 3.0e-12, accumulated above z = 1e7 1.2e-14
+  stored epsilon against 3(1 + wBackground)/2: 4.7e-09 at T = 0.191 GeV, median 2.8e-13
+
+## Q6. T at horizon crossing from 5 and 8 e-folds outside, against 11: median / largest over 50 k
+QCD_Cosmology   5, w = wBackground   5.5e-06 / 1.2e-05
+QCD_Cosmology   5, w from H          2.8e-04 / 1.7e-03
+QCD_Cosmology   8, w = wBackground   1.2e-08 / 4.8e-06
+QCD_Cosmology   8, w from H          5.8e-05 / 1.8e-03
+QCD_Consistent  5, w = wBackground   2.5e-06 / 2.5e-06
+QCD_Consistent  5, w from H          2.5e-06 / 2.5e-06
+QCD_Consistent  8, w = wBackground   6.2e-09 / 7.0e-09
+QCD_Consistent  8, w from H          6.2e-09 / 7.0e-09

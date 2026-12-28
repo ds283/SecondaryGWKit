@@ -132,6 +132,12 @@ class _Cosmology:
     store_id = 7
 
 
+class _ExitTime(_Serial):
+    """an exit time: a WKB lookup also asks its cosmology for the exact phase's junction depth"""
+
+    cosmology = _Cosmology()
+
+
 class _ZSample:
     """a redshift grid the factory reads only a digest and a minimum from"""
 
@@ -247,7 +253,7 @@ TARGETS = {
         "GkWKB_tags",
         {
             "solver_labels": {},
-            "k": _Serial(13),
+            "k": _ExitTime(13),
             "model": _Serial(14),
             "z_sample": None,
             "z_source": None,
@@ -263,7 +269,7 @@ TARGETS = {
         "TkWKB_tags",
         {
             "solver_labels": {},
-            "k": _Serial(13),
+            "k": _ExitTime(13),
             "model": _Serial(14),
             "z_sample": None,
             # as above

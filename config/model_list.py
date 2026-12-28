@@ -16,6 +16,12 @@ def build_model_list(pool: ShardedPool, units: UnitsLike):
         pool.object_get("QCD_Cosmology", params=params, units=units, max_z=1e20)
     )
 
+    QCD_Consistent_Planck2018 = ray.get(
+        pool.object_get(
+            "QCD_Consistent_Cosmology", params=params, units=units, max_z=1e20
+        )
+    )
+
     return [
         {
             "label": "LambdaCDM",
@@ -24,5 +30,9 @@ def build_model_list(pool: ShardedPool, units: UnitsLike):
         {
             "label": "QCD_Cosmology",
             "cosmology": QCD_EOS_Planck2018,
+        },
+        {
+            "label": "QCD_Consistent",
+            "cosmology": QCD_Consistent_Planck2018,
         },
     ]

@@ -129,6 +129,8 @@ def _base_store() -> Store:
 
 MODEL = _ModelProxy(store_id=1)
 K_EXIT = _Ref(store_id=11)
+# as every real exit time has: the WKB lookups ask it for the exact phase's junction depth
+K_EXIT.cosmology = _Ref(store_id=1)
 TAG = _Ref(store_id=1)
 
 

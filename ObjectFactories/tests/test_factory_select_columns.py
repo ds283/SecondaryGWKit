@@ -945,6 +945,12 @@ KNOWN_UNCHECKED_INSERTS: Dict[InsertSite, str] = {
         "inserter",
     ): 'insert_data = {"name": ..., ...}, then insert_data["serial"] = ... if present; declared, not resolved',
     (
+        "QCD_Consistent_Cosmology.py",
+        "sqla_QCDConsistentCosmology_factory",
+        "build",
+        "inserter",
+    ): 'insert_data = {"name": ..., ...}, then insert_data["serial"] = ... if present; declared, not resolved',
+    (
         "QCD_Cosmology.py",
         "sqla_QCDCosmology_factory",
         "build",

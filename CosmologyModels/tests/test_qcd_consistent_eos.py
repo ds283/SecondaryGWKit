@@ -23,7 +23,9 @@ from CosmologyModels.GenericEOS.GenericEOS import (
     BREAK_POINT_KINDS,
     GenericEOSBase,
 )
-from CosmologyModels.GenericEOS.LambdaCDM_GenericEOS import LambdaCDM_GenericEOS
+from CosmologyModels.GenericEOS.QCD_Consistent_Cosmology import (
+    QCD_Consistent_Cosmology,
+)
 from CosmologyModels.GenericEOS.QCD_Consistent_EOS import (
     CONSTRUCTION_VERSION,
     DATA_FILE,
@@ -43,21 +45,21 @@ from tools import build_qcd_consistent_eos as tool
 T_HOT = 1.0e7
 
 # Step in ln T of the five-point differences, and the largest disagreement allowed. Measured at this
-# step over 6,001 temperatures: 1.2e-9 in the slope of g_s, 1.6e-11 in w and 4.9e-10 in c_s^2.
+# step over 6,001 temperatures: 7.7e-10 in the slope of g_s, 1.4e-11 in w and 6.0e-10 in c_s^2.
 STEP = 1.0e-3
 DIFFERENCE_ATOL = 5.0e-9
 
 # Rounding of w and c_s^2 against their equilibrium forms above 10 MeV: measured 7e-16
 ROUNDING = 1.0e-13
 
-# Largest c_s^2 - 1/3 allowed. Measured 1.1e-6; without the row that fits the implied w it is 5e-4.
+# Largest c_s^2 - 1/3 allowed. Measured 3.1e-6; without the row that fits the implied w it is 5e-4.
 CS2_EXCESS = 5.0e-5
 
-# wBackground against five-point differences of ln H, step 2e-3 in ln(1+z): measured 2.4e-7
+# wBackground against five-point differences of ln H, step 2e-3 in ln(1+z): measured 1.2e-8
 W_HUBBLE_ATOL = 1.0e-6
 
-# How well the standard knots follow the synthetic g_rho and g_s: measured 3.7e-4. Without h the
-# errors are 0.06 and 0.14.
+# How well the standard knots follow the synthetic g_rho and g_s: measured 3.3e-4. Without h the
+# errors are 0.09 and 0.14.
 RECOVERY_RTOL = 1.0e-3
 
 # (T in GeV, w) from Laine & Meyer's table, and how close the fit must come
@@ -214,19 +216,10 @@ class TestQCDConsistentEOS(unittest.TestCase):
         self.assertIs(load_table(DATA_FILE), load_table(DATA_FILE))
 
 
-class _QCDConsistentCosmology(LambdaCDM_GenericEOS):
-    """Stands in for the wrapper that prompt 02 of the campaign writes."""
-
-    def __init__(self, store_id, units, params, max_z):
-        LambdaCDM_GenericEOS.__init__(
-            self, store_id, QCD_Consistent_EOS(units), units, params, max_z=max_z
-        )
-
-
 class TestInsideTheCosmology(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.cosmology = _QCDConsistentCosmology(
+        cls.cosmology = QCD_Consistent_Cosmology(
             store_id=0, units=Mpc_units(), params=Planck2018(), max_z=1.0e20
         )
 
@@ -262,27 +255,33 @@ class TestBuildTool(unittest.TestCase):
     """The tool, on a file that is not the table and on a table made from known functions."""
 
     G_COLD, H_COLD = 3.4, 0.55
-    T_COLD = 2.0e-5
+    # GeV; it puts the electrons' e^{-m/T} where the real table has it
+    M_ELECTRON = 3.9e-4
 
     @classmethod
     def _truth(cls, x):
         """
-        g_rho and g_s from a g_p that climbs in three smooth steps and an h that is gone by 10 MeV
+        g_rho and g_s from a g_p that climbs with the electrons' e^{-m/T} and then in two smooth steps,
+        and an h that grows with the electrons and is gone by 10 MeV. A curve that leaves its cold
+        limit faster than e^{-m/T} is not a fair test: the knots are placed for the real table's.
         """
         steps = (
-            (cls.T_COLD, 1.0e-2, 7.0),
             (2.0e-2, 20.0, 60.0),
             (1.0, 1.0e4, 30.0),
         )
 
+        def electrons(y):
+            return np.exp(-cls.M_ELECTRON * np.exp(-y))
+
         def g_p(y):
-            total = np.full_like(y, cls.G_COLD)
+            total = cls.G_COLD + 7.0 * electrons(y)
             for lower, upper, height in steps:
                 total += height * _smooth_step((y - log(lower)) / log(upper / lower))
             return total
 
-        lower, upper = log(cls.T_COLD), log(tool.T_DECOUPLED_GEV)
-        h = cls.H_COLD * (1.0 - _smooth_step((x - lower) / (upper - lower)))
+        lower, upper = log(1.0e-4), log(tool.T_DECOUPLED_GEV)
+        h = cls.H_COLD * (1.0 - electrons(x))
+        h = h * (1.0 - _smooth_step((x - lower) / (upper - lower)))
         slope = _five_point(g_p, x, 1.0e-3)[0]
         return g_p(x) + slope / 3.0, g_p(x) + slope / 4.0 + h
 

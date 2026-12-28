@@ -73,8 +73,9 @@ KC_DEGREE = 24
 KC_TOL = 1.0e-11
 K_TOL = 1.0e-11
 
-#: The nominal junction is z_e5, n = 5 e-folds inside the horizon (design §2, P4). Fixing n is
-#: what makes the representation unique (see the junction-depth comment in ``_junction``).
+#: The nominal junction is z_e5, n = 5 e-folds inside the horizon (design §2, P4), on a cosmology
+#: that declares no depth of its own (``_junction_efolds``). Fixing n is what makes the
+#: representation unique (see the junction-depth comment in ``_junction``).
 JUNCTION_EFOLDS = 5
 
 #: Lambda_j, rad: the junction moves below the first declared point beneath z_e5 when that point
@@ -114,20 +115,35 @@ _LEADING = {"Tk": Tk_omegaEff_sq_leading, "Gk": Gk_omegaEff_sq_leading}
 _CORRECTION = {"Tk": Tk_omegaEff_sq_correction, "Gk": Gk_omegaEff_sq_correction}
 
 
-def exact_phase_settings() -> Dict[str, object]:
-    """The settings, read now, for the WKB objects' lookup key (prompts 22 and 23)."""
+def _junction_efolds(cosmology) -> int:
+    """
+    The junction depth ``cosmology`` declares as ``exact_phase_junction_efolds``, or
+    ``JUNCTION_EFOLDS`` where it declares none, or where there is no cosmology. The depth belongs to
+    the cosmology because what fixes it does: declared break points, and how smooth c_s^2 is
+    (``prompts/qcd-consistent-eos/README.md`` §6 D9).
+    """
+    declared = getattr(cosmology, "exact_phase_junction_efolds", None)
+    return int(JUNCTION_EFOLDS if declared is None else declared)
+
+
+def exact_phase_settings(cosmology=None) -> Dict[str, object]:
+    """
+    The settings a solve on ``cosmology`` uses, read now, for the WKB objects' lookup key (prompts 22
+    and 23). A caller that needs only the settings' names or types may leave the cosmology out; one
+    that needs their values must give it, because the junction depth is the cosmology's.
+    """
     return {
         "kc_degree": int(KC_DEGREE),
         "kc_tol": float(KC_TOL),
         "k_tol": float(K_TOL),
-        "junction_efolds": int(JUNCTION_EFOLDS),
+        "junction_efolds": _junction_efolds(cosmology),
         "junction_span": float(JUNCTION_SPAN),
         "top_efolds": int(TOP_EFOLDS),
     }
 
 
-def _settings_key() -> tuple:
-    s = exact_phase_settings()
+def _settings_key(cosmology) -> tuple:
+    s = exact_phase_settings(cosmology)
     return tuple(s[name] for name in sorted(s))
 
 
@@ -297,8 +313,9 @@ def _junction(problem: SectorProblem, points, t_bot, t_en, standoff) -> Junction
     #   differs between the depths on QCD by up to 2.16e-4 rad for T and 6.89e-5 for G
     #   (HYBRID-BREAKPOINTS.md §7.2): above the point K's rippled alpha is used at one and K_c's
     #   at the other. n is fixed at
-    #   JUNCTION_EFOLDS = 5, so the representation is unique. For T the stop's matched delta
-    #   absorbs the difference (to 4.8e-8 rad); for G it does not (1.03e-4), which is unexplained.
+    #   JUNCTION_EFOLDS = 5, or at the depth the cosmology declares, so the representation is
+    #   unique. For T the stop's matched delta absorbs the difference (to 4.8e-8 rad); for G it
+    #   does not (1.03e-4), which is unexplained.
     below = [u for u in points if u < t_en and u > t_bot]
     u_b = max(below) if below else None
     x_en = problem.x(t_en)
@@ -550,7 +567,8 @@ def build_exact_phase(
         the model, k and the sector
     """
     _check_sector(sector)
-    settings = exact_phase_settings()
+    cosmology = getattr(model, "cosmology", None)
+    settings = exact_phase_settings(cosmology)
     k = float(k_exit.k.k)
     k_inv_Mpc = getattr(k_exit.k, "k_inv_Mpc", None)
     label = _model_label(model, store_id)
@@ -568,7 +586,6 @@ def build_exact_phase(
             f"z_e{settings['junction_efolds']} = {expm1(t_en)!r}, "
             f"z_e{settings['top_efolds']} = {expm1(t_top)!r}, z_hi = {z_hi!r}"
         )
-    cosmology = getattr(model, "cosmology", None)
     points = tuple(
         float(u)
         for u in _cosmology_break_points(cosmology, z_lo, z_hi, kind=BREAK_POINT_ALL)
@@ -838,9 +855,11 @@ def exact_phase_cache_key(
     ("store", store_id, signature, k, sector, settings), or ("obj", id(model), k, sector,
     settings) when the model has no store id: a None id is not a key, since two stand-ins would
     then share a solve. ``signature`` (``_model_signature``) keeps two models that share a store
-    id, from two stores, apart. ``settings`` is read now, so a change of setting misses.
+    id, from two stores, apart. ``settings`` is read now, for the model's cosmology, so a change of
+    setting or of the cosmology's junction misses.
     """
     _check_sector(sector)
+    settings = _settings_key(getattr(model, "cosmology", None))
     if store_id is not None:
         return (
             "store",
@@ -848,9 +867,9 @@ def exact_phase_cache_key(
             _model_signature(model),
             float(k),
             sector,
-            _settings_key(),
+            settings,
         )
-    return ("obj", id(model), float(k), sector, _settings_key())
+    return ("obj", id(model), float(k), sector, settings)
 
 
 def cached_exact_phase(
