@@ -1,6 +1,6 @@
 # Status board: a consistent QCD equation of state
 
-**Last updated:** 2026-12-29 · **4 / 5 landed.** The third cosmology exists, `main.py` builds it by default, it gives its own exact derivatives, and the exact phase accepts it at every $k$ tried. No store holds it yet. 03 measured what each difference does to $H$, $T$ and $G$, and opened one issue, on the knot spacing, since narrowed: the spacing stays at 0.1 (D11). 04 comes next, and is not written. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 and D11 on 2026-12-29 ([`README.md`](README.md) §6). It comes before `handover` 29a.
+**Last updated:** 2026-12-29 · **4 / 5 landed.** The third cosmology exists, `main.py` builds it by default, it gives its own exact derivatives, and the exact phase accepts it at every $k$ tried. No store holds it yet. 03 measured what each difference does to $H$, $T$ and $G$, and opened one issue, on the knot spacing, since narrowed: the spacing stays at 0.1 (D11). 04 comes next: it is written, and its plan check predicts the first `QCD_Consistent` store's source integrals. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 and D11 on 2026-12-29 ([`README.md`](README.md) §6). It comes before `handover` 29a.
 
 **Campaign:** [`README.md`](README.md) · **Measurements:** [`AUDIT.md`](AUDIT.md)
 
@@ -12,7 +12,7 @@
 | 02 | [The third cosmology](02-the-third-cosmology.md) | **E3** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Add the consistent QCD cosmology"* | [log](logs/02-the-third-cosmology.md) |
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | **E3a** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Give the consistent cosmology exact derivatives"* | [log](logs/02a-exact-derivatives.md) |
 | 03 | [What each difference does](03-what-each-difference-does.md) | **E4** | ✍️ 2026-12-28 | ✅ 2026-12-29 | *"Measure what each difference between the QCD cosmologies does"* | [log](logs/03-what-each-difference-does.md) |
-| 04 | Certify, and compare the source integral | **E5**, **E6** | after 03 | — | — | — |
+| 04 | [Certify, and compare the source integral](04-certify-and-compare-the-source-integral.md) | **E5**, **E6** | ✍️ 2026-12-29 | — | — | — |
 
 ## 2. Items
 

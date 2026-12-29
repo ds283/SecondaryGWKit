@@ -34,7 +34,7 @@ that the other two cosmologies have not moved.
 | 02 | [The third cosmology](02-the-third-cosmology.md) | laptop, worktree, Ray-free | construction 2 of the fit and a junction of its own (D8, D9), the wrapper, its factory and table, and its registration everywhere a cosmology is named | ✅ landed 2026-12-28 ([log](logs/02-the-third-cosmology.md)) |
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | laptop, worktree, Ray-free | `QCD_Consistent` gives its own derivatives of $H$ and $c_s^2$ in place of splines of them (D10) | ✅ landed 2026-12-28 ([log](logs/02a-exact-derivatives.md)) |
 | 03 | [What each difference does](03-what-each-difference-does.md) | laptop, worktree, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | ✅ landed 2026-12-29 ([log](logs/03-what-each-difference-does.md)) |
-| 04 | Certify, and compare the source integral | Mac Studio, under the lock, about 15 h | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | after 03 |
+| 04 | [Certify, and compare the source integral](04-certify-and-compare-the-source-integral.md) | Part A on the Mac Studio, under the lock, about 15 h; Part B on the laptop, Ray-free | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | ✍️ yes |
 
 **01, in brief.** Written 2026-12-28.
 - `tools/build_qcd_consistent_eos.py` takes the downloaded table, **refuses it unless its SHA-256 is AUDIT's**, and writes the spline coefficients as a data file.
@@ -62,11 +62,13 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 - **The largest change to $T$ is D2's.** With $dp/d\rho$ below 10 MeV its amplitude ends 7.5 % lower, which is $\sqrt{g_\rho/g_s}$ today. D2 was decided on the phase alone.
 - **How much belongs to "the fits made consistent" and how much to "the table" is partly a choice;** only their sum is fixed. 03 measures it both ways.
 
-**04, in brief.**
+**04, in brief.** Written 2026-12-29.
 - The *before* side already exists: `sound-speed-02-lcdm-after` and `sound-speed-02-qcd-after`, on the Mac Studio. 04 first checks their recorded SHA-256, and that nothing but this campaign changed
   the code between. So it needs three builds, not five: LambdaCDM (33 min), `QCD_Cosmology` (6 h 54 min) and `QCD_Consistent` (about as long).
 - **Prediction, fixed now:** LambdaCDM and `QCD_Cosmology` are bit-identical in every value. The new cosmology's row, and the scheduling key `reused` in `GkWKBIntegration`, are the only exceptions.
-- The comparison across cosmologies needs a small reader: `tools/store_value_diff.py` pairs rows of one cosmology. The source grids may differ, so it compares only at redshifts both stores hold.
+- The comparison across cosmologies needs a reader of its own: `tools/store_value_diff.py` pairs rows of one cosmology.
+- **Writing it found that the two QCD stores share one response redshift, $z = 250$,** so they cannot be compared row by row. Late in time the source integral is a free wave, with one amplitude and one phase for each $(k, q, r)$, and those are compared.
+- **It also found that the source integral can be solved directly, without Ray,** in agreement with the kept `QCD_Cosmology` store. That predicts the new store before it is built: the amplitude differs from `QCD_Cosmology`'s by between −3.2 % and +2.0 % over the nine modes.
 
 ## 4. Rules
 
