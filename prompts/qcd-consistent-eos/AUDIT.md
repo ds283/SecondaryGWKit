@@ -211,3 +211,18 @@ $w$ and $c_s^2$ are the largest change at any time after 1 TeV. Step 1b acts onl
 | less the expected | −5.9e-4 | +1.4e-3 | −7.8e-4 | −2.9e-5 | +1.6e-8 | at most 3.9e-7 |
 
 **The knot spacing is not converged for $T$'s amplitude above $k\approx1.7\times10^7$/Mpc.** Spacings of 0.05 and 0.2 in $\ln T$ in place of 0.1 move it by up to 3.9e-2 and 2.5e-2. §4 chose the spacing from $w$ and $c_s^2$, where the same changes are at most 1.5e-3 and 1.0e-2.
+
+### 11.1 The knot spacing stays at 0.1
+
+Added 2026-12-29, after the user's questions ([`measure_spacing.txt`](measure_spacing.txt), [log 03](logs/03-what-each-difference-does.md), addendum). $\ln\lvert T\rvert$ at $z = 10^8$, over the 21 production $k$ above $10^7$/Mpc.
+
+| Spacings compared | largest | rms | Turning points of $c_s^2$, 60 to 600 MeV |
+|---|---|---|---|
+| 0.2 and 0.14 | 2.3e-2 | 9.7e-3 | 2 and 4 |
+| **0.14 and 0.1** | **5.8e-3** | **2.0e-3** | 4 and 2 |
+| 0.1 and 0.07 | 2.6e-2 | 9.9e-3 | 2 and 12 |
+| 0.07 and 0.05 | 3.9e-2 | 1.4e-2 | 12 and 18 |
+| 0.05 and 0.035 | 3.7e-2 | 1.4e-2 | 18 and 34 |
+
+**Finer knots follow the table's corners, which are not physical.** They lie at round temperatures: 120, 130, 140, 165, 175, 185, 195, 260, 320 and 380 MeV, to about 1 MeV. Following them moves $g_\rho$ and $g_s$ by at most 0.04 of the quoted error. $c_s^2$ alone carries the effect to $T$, and $G$ does not hold it.
+The $z$ grid is not the cause: twice its nodes move $T$ by 2.7e-5.

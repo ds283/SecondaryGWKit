@@ -97,6 +97,7 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 | D8 | The degree of the fit | **Decided 2026-12-28:** 8, as construction 2. At degree 6 the exact phase refuses the cosmology almost everywhere, because $c_s^2$ is too rough at the knots. Degree 8 moves $w$ by at most 6.7e-5. Degree 7 is also accepted, with less in hand ([02](02-the-third-cosmology.md) §0). |
 | D9 | Where the exact phase's junction sits on it | **Decided 2026-12-28:** 6 e-folds inside, declared by the cosmology, with 5 kept for the other two. `handover` D8 fixed 5 because of `QCD_Cosmology`'s break points, and the new one has none. The alternative was 6 for all three: one number in place of a declaration, but it moves the stored phases of the other two, so 04 could not show them bit-identical. |
 | D10 | Whether `QCD_Consistent`'s derivatives are splined or exact | **Decided 2026-12-28:** exact, for $c_s^2$ and for $H$, in a prompt of its own before 03. They are on this cosmology alone. A finer grid or a better spline for every cosmology would have moved `QCD_Cosmology`. |
+| D11 | The knot spacing of the fit at QCD | **Decided 2026-12-29:** 0.1 stays. Finer knots follow corners of the table that lie at round temperatures and are far inside its quoted errors. 0.14 gives the same $T$ to 0.6 % and 0.2 is too coarse (AUDIT §11.1). |
 
 ## 7. After this campaign
 

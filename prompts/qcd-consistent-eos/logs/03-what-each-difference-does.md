@@ -5,7 +5,7 @@
 **Model:** Claude Opus 5.6
 **Date:** 2026-12-29 (begun 2026-12-28)
 **Result:** complete. The chain's first end is `QCD_Cosmology` bit for bit, no variant is refused, and D2's effect is as predicted to 4e-7. **One finding is new: above $k\approx1.7\times10^7$/Mpc the knot spacing of the fit moves $T$'s amplitude by up to 3.9 %,
-as much as steps 2 and 3 do.** Q1 failed as written over 50 $k$, so the work stopped there; the user accepted the answer below on 2026-12-29 and it went on.
+as much as steps 2 and 3 do.** Q1 failed as written over 50 $k$, so the work stopped there; the user accepted the answer below on 2026-12-29 and it went on. **The addendum at the end, of the same day, explains the 3.9 % and replaces it by 0.6 %:** the spacing stays at 0.1 (D11).
 
 ## Answers
 
@@ -120,3 +120,25 @@ The solves themselves are good to 4.5e-6 or better.
   them: 4 is in the weights and 5 in $T$.
 - **The floor:** about 1e-4 in $\ln\lvert T\rvert$, from where $T$ starts. Two stores have different grids, so 04 meets it too. For $k > 1.7\times10^7$ a difference of up to 4e-2 in $\ln\lvert T\rvert$ is not firm either (Q10).
 - **Whole phases cannot be compared between the two cosmologies after 10 keV.** 1b moves them by $10^5$ rad and more by $z = 0.1$, at $k = 10^6$.
+
+## Addendum, 2026-12-29: the knot spacing
+
+**Commit:** *"Keep the knot spacing at 0.1, and record why"*. The user asked what the knots are, why only $T$ moves, and whether the wiggles in $c_s^2$ are physical; then decided **D11**, that the spacing stays at 0.1, and asked for this second commit. From [`measure_spacing.py`](../measure_spacing.py),
+output [`measure_spacing.txt`](../measure_spacing.txt), over the 21 production $k$ above $10^7$/Mpc. What is written above stands as measured. This replaces what it concludes about the knots: "firm", "not settled" and the last floor handed to 04.
+
+| Question | Answer |
+|---|---|
+| Is it the $z$ grid? | **No.** The knots are in $\ln$(temperature), in the fit of the pressure. Twice the source grid's nodes, 4021 for 2011, move $\ln\lvert T\rvert$ by at most **2.7e-5**, which is below the effect of $T$'s first node (8e-5) |
+| Why $T$ and not $G$? | **It is $c_s^2$.** The 0.05 fit's $c_s^2$ with the 0.1 fit's $H$ and $w$ moves $T$ by **4.0e-2** and $G$ by 1.2e-9. Its $H$ and $w$ with the 0.1 fit's $c_s^2$: 4.5e-4 and 3.7e-5. $H$ holds one derivative of $g_p$, and $c_s^2$ two |
+| Does it settle? | **Between 0.1 and 0.14 it does: 5.8e-3** at most, 2.0e-3 rms. 0.2 is too coarse (2.3e-2 from 0.14), and from 0.07 down each step moves $T$ by 2.6e-2 to 3.9e-2 |
+| Are the finer wiggles physical? | **Almost certainly not.** The table's corners between 60 and 600 MeV lie within about 1 MeV of 120, 130, 140, 165, 175, 185, 195, 260, 320 and 380 MeV, as the points of an interpolation would. Following them moves $g_\rho$ and $g_s$ by at most 0.5 %, or **0.04 of the quoted error**. Turning points of $c_s^2$: 2 at 0.1, then 12, 18 and 34 at 0.07, 0.05 and 0.035 |
+| How much is the step at 0.12 GeV? | Part. With the step smoothed over, 0.05 less 0.1 falls from 3.9e-2 to 2.1e-2. At 0.1, smoothing it moves $T$ by **4.9e-3** |
+
+- **So 0.1 represents this table to about 0.6 % in $T$'s amplitude above $10^7$/Mpc:** 5.8e-3 from the spacing and 4.9e-3 from the step. The 3.9 % holds only if the table's corners are taken as physical.
+- **It is not the uncertainty of the physics.** The depth and shape of the real dip in $c_s^2$ are less well known: the table in place of the fits, once these agree (2e), moves $T$ by up to 3.5e-2.
+- *Inferred:* the step at 0.12 GeV is where the paper's fits change formula, and probably where the table changes treatment. The paper was not checked. A mode is driven by a wiggle whose period matches that of twice its phase. That is 0.15 in $\ln T$ at $5\times10^7$/Mpc and 0.09 at $8\times10^7$,
+  which would explain why finer spacings act at higher $k$. A spline also rings at a step: 0.035 less 0.1 goes +0.014, −0.017 and +0.009 in $c_s^2$ at 115, 120 and 126 MeV.
+
+**For 04,** in place of the last floor above: state 0.6 % for the construction on $\ln\lvert T\rvert$ at $k > 10^7$/Mpc, and keep it apart from the uncertainty of the physics.
+
+**Deviation:** IMPLEMENTATION CHOICE, at the user's word: a second commit for prompt 03, where the rule is one. **Not acted on:** a comment in `tools/build_qcd_consistent_eos.py`, above `DEGREE`, says that $c_s^2$ holds the third derivative of $g_p$. It holds the second; $dc_s^2/dz$ holds the third. No value depends on it.

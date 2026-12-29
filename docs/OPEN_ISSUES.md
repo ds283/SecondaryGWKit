@@ -1067,7 +1067,7 @@ published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[03-the-knot-spacing-moves-ts-amplitude-above-1e7]` | qcd-consistent-eos | Knots at half or twice the spacing of `QCD_Consistent`'s fit move $T$'s amplitude by up to 3.9e-2 for $k > 1.7\times10^7$/Mpc, as much as the physics being compared; not converged. $H$, $G$ and lower $k$ are firm |
+| `[03-the-knot-spacing-moves-ts-amplitude-above-1e7]` | qcd-consistent-eos | **Narrowed 2026-12-29:** the fit's spacing stays at 0.1 (D11), since finer knots only follow corners of the table. Left: 04 states 0.6 % on $T$'s amplitude for $k > 10^7$/Mpc from the construction |
 | `[02a-the-qcd-source-grid-follows-differencing-noise]` | qcd-consistent-eos | `main.py` differences $H$ and $c_s^2$ to set the grid's density, and about 190 of `QCD_Cosmology`'s 2034 nodes come from the noise. Denser than needed, not less accurate; for after 04, when that cosmology may move |
 | `[03-the-recorded-steps-in-h-leave-out-the-step-in-t]` | qcd-consistent-eos | `QCD_EOS`'s docstrings say $H$ steps by 4.4e-4 at 10 keV and 1.0e-4 at 120 MeV; it steps by 2.0e-3 and 1.4e-4, because $T(z)$ steps too. Text only: both points are declared, so no value is wrong |
 | `[02-two-levin-test-modules-import-each-other]` | qcd-consistent-eos | `test_levin_chase_stop` and `test_levin_cc_estimate` import each other, so the first cannot be run alone; the root's own command passes |

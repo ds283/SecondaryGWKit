@@ -1,6 +1,6 @@
 # Status board: a consistent QCD equation of state
 
-**Last updated:** 2026-12-29 · **4 / 5 landed.** The third cosmology exists, `main.py` builds it by default, it gives its own exact derivatives, and the exact phase accepts it at every $k$ tried. No store holds it yet. 03 measured what each difference does to $H$, $T$ and $G$, and opened one issue, on the knot spacing. 04 comes next, and is not written. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 ([`README.md`](README.md) §6). It comes before `handover` 29a.
+**Last updated:** 2026-12-29 · **4 / 5 landed.** The third cosmology exists, `main.py` builds it by default, it gives its own exact derivatives, and the exact phase accepts it at every $k$ tried. No store holds it yet. 03 measured what each difference does to $H$, $T$ and $G$, and opened one issue, on the knot spacing, since narrowed: the spacing stays at 0.1 (D11). 04 comes next, and is not written. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 and D11 on 2026-12-29 ([`README.md`](README.md) §6). It comes before `handover` 29a.
 
 **Campaign:** [`README.md`](README.md) · **Measurements:** [`AUDIT.md`](AUDIT.md)
 
@@ -33,6 +33,8 @@
   The solves are not at fault: each meets its own equation to 4.5e-6 or better. $H$ moves by at most 2.0e-4, $G$ by 1.7e-4 and $T$'s phase by 0.04 rad.
   **Impact:** at those $k$ $T$'s amplitude on `QCD_Consistent` is uncertain by a few per cent through the construction alone, and its square by twice that. The size in the source integral is not measured. **Next step:** the user's decision, whether the spacing stays; and 04 should not read a difference
   below that size at those $k$ as physical. What in $c_s^2$ drives it was not tested. Records: [`measure_chain.txt`](measure_chain.txt), "By k, at z = 1e8" and "Where the construction moves ln|T|".
+  **Narrowed 2026-12-29,** with the user's decision D11: the spacing stays at 0.1. Finer knots follow corners that the table has at round temperatures, which move $g_\rho$ and $g_s$ by at most 0.04 of their quoted errors and reach $T$ through $c_s^2$ alone. They are not physical, so the 3.9e-2 is not an uncertainty of
+  the cosmology. 0.1 and 0.14 agree to 5.8e-3 in $T$, and smoothing over the table's step at 0.12 GeV moves it by 4.9e-3. The $z$ grid plays no part. **What is left:** 04 states 0.6 % for the construction at $k > 10^7$/Mpc, apart from the uncertainty of the physics, and closes this. Records: [`measure_spacing.txt`](measure_spacing.txt).
 
 - **[02-two-levin-test-modules-import-each-other]** *(opened 2026-12-28, by prompt 02's test run)* — `AdaptiveLevin/tests/test_levin_chase_stop.py` imports `cc_rule_07c` from `test_levin_cc_estimate.py`, which imports `noise` from it.
   `python -m unittest AdaptiveLevin.tests.test_levin_chase_stop` therefore fails with `ImportError`, on `2fb9931ac` too. **Impact:** none on the root's own command, whose 171 tests pass. A run split by module loses these 12 tests, and says so only as one error.
