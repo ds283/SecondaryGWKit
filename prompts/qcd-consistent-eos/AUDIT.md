@@ -185,3 +185,29 @@ the differences meet the spline of $T(z)$ inside `Hubble`: 1.8e-8 in $d\ln H/d\l
 **The smaller grid is fine enough.** It is designed for 1e-6 rad. With construction 3 on both grids, the phase it makes worse by the largest factor is $T$'s at $k = 2.449\times10^7$/Mpc, near 0.07 GeV: 7.4e-9 rad, against 1.1e-9 on 2011 nodes. At $3\times10^8$/Mpc both give 1.5e-7.
 
 **From construction 2 to 3,** on one grid, $T$ moves by up to 6.8e-8 of its envelope and $G$ by up to 1.0e-9, both at $3\times10^8$/Mpc.
+
+## 11. What each difference does
+
+Added 2026-12-29, by prompt 03 ([`measure_chain.txt`](measure_chain.txt), [log](logs/03-what-each-difference-does.md)). Changes are at fixed redshift, later variant less earlier. $T$ and $G$ are over the 50 production $k$, at $z = 10^8$: median, and largest with its $k$ in 1/Mpc.
+$w$ and $c_s^2$ are the largest change at any time after 1 TeV. Step 1b acts only after 10 keV, so its $T$ and $G$ are at $z = 0.1$.
+
+| Step | $\ln H$, largest | $w$ | $c_s^2$ | $\ln\lvert T\rvert$ | $\ln\lvert G\rvert$ |
+|---|---|---|---|---|---|
+| 1a $g_s$ today | −1.5e-3, all before 10 keV | 7.0e-5 | 2.7e-4 | −3.1e-3; −3.6e-3 at 1.1e7 | −1.5e-3; −1.5e-3 at 1.9e6 |
+| 1b $g_\rho$ today | +4.6e-4, all after 10 keV | 7.6e-5 | 7.6e-5 | −5.3e-4; −6.8e-4 at 3.7e5 | +2.5e-4; +4.6e-4 at 1.4e6 |
+| 2 the fits agree | +1.2e-2 at 0.18 GeV | −9.8e-3 | +2.0e-2 | +1.2e-3; +5.6e-2 at 1.3e7 | +1.7e-4; +1.2e-2 at 5.9e7 |
+| 3 the table | −8.3e-3 at 0.22 GeV | −1.3e-2 | −1.7e-2 | −3.3e-4; −5.0e-2 at 1.3e7 | −2.0e-5; −8.2e-3 at 6.9e7 |
+| 4 $w$ below 10 MeV | 0 | −3.3e-2 at 0.16 MeV | 0 | 0 | 0 |
+| 5 $c_s^2$ below 10 MeV | 0 | 0 | +2.8e-2 at 0.14 MeV | −7.5e-2; −7.6e-2 at 2.3e5 | 0 |
+| 2 and 3 together | +7.9e-3 at 0.16 GeV | −2.3e-2 | −1.2e-2 | +1.0e-3; +3.4e-2 at 2.2e7 | +1.6e-4; +7.7e-3 at 5.0e7 |
+| 2e, equal weights, for 2 | +8.9e-3 at 0.17 GeV | −2.0e-2 | +3.2e-3 | +6.6e-4; +1.3e-2 at 1.1e7 | +1.8e-4; +8.6e-3 at 5.0e7 |
+
+**Step 5 lowers $T$ by $\sqrt{g_\rho/g_s}$ today,** as derived: the friction term integrates to $\sqrt{\rho+p}$ with $dp/d\rho$ and to $\sqrt{sT}$ with the plasma's own $c_s^2$. The expected change is −0.075045.
+
+| $k$ [1/Mpc] | $10^5$ | $1.4\times10^5$ | $2.3\times10^5$ | $5.1\times10^5$ | $10^6$ | above $10^7$ |
+|---|---|---|---|---|---|---|
+| e-folds inside at 2 MeV | 1.45 | 1.78 | 2.27 | 3.09 | 3.76 | over 6 |
+| $\Delta\ln\lvert T\rvert$ at $z = 0.1$ | −0.07564 | −0.07364 | −0.07583 | −0.07507 | −0.07505 | −0.07505 |
+| less the expected | −5.9e-4 | +1.4e-3 | −7.8e-4 | −2.9e-5 | +1.6e-8 | at most 3.9e-7 |
+
+**The knot spacing is not converged for $T$'s amplitude above $k\approx1.7\times10^7$/Mpc.** Spacings of 0.05 and 0.2 in $\ln T$ in place of 0.1 move it by up to 3.9e-2 and 2.5e-2. §4 chose the spacing from $w$ and $c_s^2$, where the same changes are at most 1.5e-3 and 1.0e-2.

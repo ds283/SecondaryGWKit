@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-28 · **165 open** across twenty-two campaigns.
+**Last updated:** 2026-12-29 · **166 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -1062,11 +1062,12 @@ them. **Each stays on that board**, which is the record.
 
 ### 1.27 The consistent QCD equation of state campaign
 
-[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28, and has five prompts, the first three landed that day. `QCD_Cosmology` stays as it is, for comparison with
+[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28, and has five prompts, four of them landed. `QCD_Cosmology` stays as it is, for comparison with
 published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c_s^2$ come from one pressure function. **It comes before `handover` 29a.**
 
 | Issue | Board | Hook |
 |---|---|---|
+| `[03-the-knot-spacing-moves-ts-amplitude-above-1e7]` | qcd-consistent-eos | Knots at half or twice the spacing of `QCD_Consistent`'s fit move $T$'s amplitude by up to 3.9e-2 for $k > 1.7\times10^7$/Mpc, as much as the physics being compared; not converged. $H$, $G$ and lower $k$ are firm |
 | `[02a-the-qcd-source-grid-follows-differencing-noise]` | qcd-consistent-eos | `main.py` differences $H$ and $c_s^2$ to set the grid's density, and about 190 of `QCD_Cosmology`'s 2034 nodes come from the noise. Denser than needed, not less accurate; for after 04, when that cosmology may move |
 | `[03-the-recorded-steps-in-h-leave-out-the-step-in-t]` | qcd-consistent-eos | `QCD_EOS`'s docstrings say $H$ steps by 4.4e-4 at 10 keV and 1.0e-4 at 120 MeV; it steps by 2.0e-3 and 1.4e-4, because $T(z)$ steps too. Text only: both points are declared, so no value is wrong |
 | `[02-two-levin-test-modules-import-each-other]` | qcd-consistent-eos | `test_levin_chase_stop` and `test_levin_cc_estimate` import each other, so the first cannot be run alone; the root's own command passes |

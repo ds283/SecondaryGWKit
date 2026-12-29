@@ -1,6 +1,6 @@
 # Status board: a consistent QCD equation of state
 
-**Last updated:** 2026-12-28 · **3 / 5 landed,** all on 2026-12-28. The third cosmology exists, `main.py` builds it by default, it gives its own exact derivatives, and the exact phase accepts it at every $k$ tried. No store holds it yet. 03 comes next: it is written, and its plan check found no variant refused. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 ([`README.md`](README.md) §6). It comes before `handover` 29a.
+**Last updated:** 2026-12-29 · **4 / 5 landed.** The third cosmology exists, `main.py` builds it by default, it gives its own exact derivatives, and the exact phase accepts it at every $k$ tried. No store holds it yet. 03 measured what each difference does to $H$, $T$ and $G$, and opened one issue, on the knot spacing. 04 comes next, and is not written. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 ([`README.md`](README.md) §6). It comes before `handover` 29a.
 
 **Campaign:** [`README.md`](README.md) · **Measurements:** [`AUDIT.md`](AUDIT.md)
 
@@ -11,7 +11,7 @@
 | 01 | [The consistent equation of state](01-the-consistent-equation-of-state.md) | **E1**, **E2** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Add a consistent QCD equation of state"* | [log](logs/01-the-consistent-equation-of-state.md) |
 | 02 | [The third cosmology](02-the-third-cosmology.md) | **E3** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Add the consistent QCD cosmology"* | [log](logs/02-the-third-cosmology.md) |
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | **E3a** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Give the consistent cosmology exact derivatives"* | [log](logs/02a-exact-derivatives.md) |
-| 03 | [What each difference does](03-what-each-difference-does.md) | **E4** | ✍️ 2026-12-28 | — | — | — |
+| 03 | [What each difference does](03-what-each-difference-does.md) | **E4** | ✍️ 2026-12-28 | ✅ 2026-12-29 | *"Measure what each difference between the QCD cosmologies does"* | [log](logs/03-what-each-difference-does.md) |
 | 04 | Certify, and compare the source integral | **E5**, **E6** | after 03 | — | — | — |
 
 ## 2. Items
@@ -22,11 +22,17 @@
 | E2 | **BUILD** | `QCD_Consistent_EOS`: $g_\rho$, $g_s$, $w$ and $c_s^2$ from that function | 01 | ✅ |
 | E3 | **BUILD** | `QCD_Consistent_Cosmology`, its factory and its registration | 02 | ✅ |
 | E3a | **BUILD** | Exact derivatives of $H$ and $c_s^2$ on `QCD_Consistent` | 02a | ✅ |
-| E4 | **MEASUREMENT** | What each of the four differences does to $H$, $T$ and $G$ | 03 | ⬜ |
+| E4 | **MEASUREMENT** | What each of the four differences does to $H$, $T$ and $G$ | 03 | ✅ |
 | E5 | **CERTIFICATE** | Rule 7: `LambdaCDM` and `QCD_Cosmology` bit-identical | 04 | ⬜ |
 | E6 | **MEASUREMENT** | The source integral on the two QCD cosmologies | 04 | ⬜ |
 
 ## 3. Active and unresolved issues
+
+- **[03-the-knot-spacing-moves-ts-amplitude-above-1e7]** *(opened 2026-12-29, by prompt 03's Q10)* — On `QCD_Consistent`, a fit with knots 0.05 or 0.2 apart in $\ln T$ at QCD, in place of 0.1, moves $T$'s amplitude by up to **3.9e-2** and **2.5e-2** for $k > 1.7\times10^7$/Mpc.
+  That is as large as what the fits' disagreement and the table do together, 3.4e-2. Halving the spacing moves it no less than doubling it (1.6e-2 and 1.0e-2 rms above $10^7$), so it has not converged. At $5\times10^7$ and $8\times10^7$ all of it is there by 0.08 GeV. Below $10^7$ it is at most 1.0e-3.
+  The solves are not at fault: each meets its own equation to 4.5e-6 or better. $H$ moves by at most 2.0e-4, $G$ by 1.7e-4 and $T$'s phase by 0.04 rad.
+  **Impact:** at those $k$ $T$'s amplitude on `QCD_Consistent` is uncertain by a few per cent through the construction alone, and its square by twice that. The size in the source integral is not measured. **Next step:** the user's decision, whether the spacing stays; and 04 should not read a difference
+  below that size at those $k$ as physical. What in $c_s^2$ drives it was not tested. Records: [`measure_chain.txt`](measure_chain.txt), "By k, at z = 1e8" and "Where the construction moves ln|T|".
 
 - **[02-two-levin-test-modules-import-each-other]** *(opened 2026-12-28, by prompt 02's test run)* — `AdaptiveLevin/tests/test_levin_chase_stop.py` imports `cc_rule_07c` from `test_levin_cc_estimate.py`, which imports `noise` from it.
   `python -m unittest AdaptiveLevin.tests.test_levin_chase_stop` therefore fails with `ImportError`, on `2fb9931ac` too. **Impact:** none on the root's own command, whose 171 tests pass. A run split by module loses these 12 tests, and says so only as one error.
