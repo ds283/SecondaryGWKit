@@ -1,0 +1,5 @@
+var/datastores/consistent-eos-04-consistent-shard0000.sqlite
+var/datastores/consistent-eos-04-consistent-shard0001.sqlite
+var/datastores/consistent-eos-04-consistent-shard0002.sqlite
+var/datastores/consistent-eos-04-consistent-shard0003.sqlite
+var/datastores/consistent-eos-04-consistent.sqlite

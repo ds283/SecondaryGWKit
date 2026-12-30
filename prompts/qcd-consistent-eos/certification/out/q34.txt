@@ -1,0 +1,49 @@
+# Q4 from the stores, 240.0 <= z_response < 5000; resolution = largest of the four numbers before it
+# QCD_Cosmology: reading sha256 5552ec395ba740f7f4c3bca625b5d1bbfca99b6c7a8b7ae316d38913ca34f3df
+# QCD_Consistent: reading sha256 02423d16633e1e89c0d0a72394ccaf38fdc21fcd7d2b19dbcacb53ff889d8187
+k, q, r [1/Mpc]                 A Q [Mpc^2]   A C [Mpc^2]   rows Q/C | ln C/Q      dphi [rad] | resid Q resid C abserr/A Q abserr/A C | resolution | ln   dphi
+    2e+06     2e+06     2e+06  1.045172e-24  1.044850e-24   12/11  | -3.0854e-04 +1.3672e-03 | 5.6e-08 3.9e-08 1.4e-07    1.3e-07    | 1.4e-07    | yes  yes
+    2e+06 2.449e+07 2.449e+07  1.882043e-26  1.861612e-26   12/11  | -1.0915e-02 -6.0374e-03 | 3.6e-08 8.1e-08 3.2e-07    1.8e-07    | 3.2e-07    | yes  yes
+    2e+06     3e+08     3e+08  2.568058e-28  2.572360e-28   12/11  | +1.6740e-03 +3.2030e-03 | 8.9e-08 1.1e-07 1.6e-05    1.3e-05    | 1.6e-05    | yes  yes
+2.449e+07     2e+06 2.449e+07  2.354847e-28  2.402464e-28   12/11  | +2.0019e-02 +1.2789e-02 | 1.1e-06 1.0e-06 1.8e-05    1.7e-05    | 1.8e-05    | yes  yes
+2.449e+07 2.449e+07 2.449e+07  5.617068e-28  5.682691e-28   12/11  | +1.1615e-02 -3.5894e-02 | 8.7e-07 5.8e-07 7.9e-06    5.5e-06    | 7.9e-06    | yes  yes
+2.449e+07     3e+08     3e+08  9.664265e-30  9.676882e-30   12/11  | +1.3048e-03 -3.5144e-03 | 6.9e-07 1.1e-06 1.3e-04    2.1e-05    | 1.3e-04    | yes  yes
+    3e+08     2e+06     3e+08  1.175496e-31  1.177151e-31   12/11  | +1.4076e-03 +1.0632e-02 | 6.7e-06 7.8e-06 1.2e-02    5.0e-03    | 1.2e-02    | NO  NO
+    3e+08 2.449e+07     3e+08  1.190900e-31  1.189172e-31   12/11  | -1.4521e-03 -1.3966e-02 | 5.0e-06 7.6e-06 6.8e-03    2.7e-03    | 6.8e-03    | NO  yes
+    3e+08     3e+08     3e+08  2.481135e-31  2.402681e-31   12/11  | -3.2131e-02 -1.4736e-02 | 7.5e-06 6.6e-06 2.0e-03    5.1e-05    | 2.0e-03    | yes  yes
+
+# P4: store less prediction, against its stated 1e-3 (k <= 2.449e7) and 5e-3 (k = 3e8).
+# The prediction's C side is the direct solution (lowest decade), its Q side the kept store Q-a.
+k, q, r [1/Mpc]                 ln A C/predicted  ln ratio: store - P4  dphi: store - P4 | allowed | holds
+    2e+06     2e+06     2e+06  +4.31e-04         +3.91e-04            +4.67e-04       | 1e-03   | yes
+    2e+06 2.449e+07 2.449e+07  +6.33e-06         -1.54e-05            -3.74e-05       | 1e-03   | yes
+    2e+06     3e+08     3e+08  -1.54e-05         -2.60e-05            +3.02e-06       | 1e-03   | yes
+2.449e+07     2e+06 2.449e+07  +2.66e-05         +1.89e-05            +1.19e-03       | 1e-03   | NO
+2.449e+07 2.449e+07 2.449e+07  +3.37e-05         +1.51e-05            +1.21e-03       | 1e-03   | NO
+2.449e+07     3e+08     3e+08  -1.82e-06         +4.77e-06            -1.44e-05       | 1e-03   | yes
+    3e+08     2e+06     3e+08  +4.37e-05         +1.08e-04            +5.32e-04       | 5e-03   | yes
+    3e+08 2.449e+07     3e+08  +6.05e-05         +4.79e-05            +7.34e-04       | 5e-03   | yes
+    3e+08     3e+08     3e+08  -8.00e-06         -3.10e-05            +6.64e-04       | 5e-03   | yes
+
+# The direct solution's lowest decade against each store's last window: ln (A store / A direct), phi store - phi direct
+k, q, r [1/Mpc]                 QCD_Cosmology           QCD_Consistent
+    2e+06     2e+06     2e+06  +2.88e-04 +1.32e-03      +4.28e-04 +5.12e-04
+    2e+06 2.449e+07 2.449e+07  +8.73e-07 +9.64e-06      -3.67e-07 +3.02e-06
+    2e+06     3e+08     3e+08  -5.09e-04 -7.46e-04      -2.15e-06 -1.41e-06
+2.449e+07     2e+06 2.449e+07  +3.23e-03 +3.28e-03      +2.58e-05 +1.15e-03
+2.449e+07 2.449e+07 2.449e+07  -5.53e-05 +1.14e-03      +3.67e-05 +1.22e-03
+2.449e+07     3e+08     3e+08  +6.09e-05 -1.25e-04      -1.06e-06 +2.42e-06
+    3e+08     2e+06     3e+08  -2.63e-03 -4.37e-03      +7.15e-05 +5.59e-04
+    3e+08 2.449e+07     3e+08  +2.34e-03 +9.35e-04      +2.66e-05 +7.20e-04
+    3e+08     3e+08     3e+08  -3.81e-04 +4.35e-04      -1.25e-05 +7.12e-04
+
+# Q3: the largest difference of total from the direct solution, by k (1 + z) / H (from stores.txt)
+store          | modes           |  < 0.1   0.1 to 1  1 to 10  10 to 100  100 to 1e5  > 1e5
+QCD_Cosmology  | k <= 2.449e7 (6) | 2.2e-05  1.1e-05  9.4e-05  6.2e-04  1.8e-04  5.1e-03
+QCD_Cosmology  | k = 3e8      (3) | 2.3e-06  2.4e-06  5.6e-06  3.5e-04  4.9e-03  4.4e-03
+QCD_Consistent | k <= 2.449e7 (6) | 9.4e-06  5.0e-06  8.5e-06  2.6e-04  4.9e-05  1.8e-03
+QCD_Consistent | k = 3e8      (3) | 1.6e-06  2.9e-06  2.0e-06  2.4e-04  7.0e-05  6.4e-03
+
+# QuadSourceIntegral rows by flag
+QCD_Cosmology  rows 1161: not total_converged 127, not total_within_request 56, total_phase_limited 700
+QCD_Consistent rows 1062: not total_converged 0, not total_within_request 31, total_phase_limited 615

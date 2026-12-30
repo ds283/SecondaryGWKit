@@ -1,0 +1,167 @@
+store_value_diff: A = /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/sound-speed-02-qcd-after.sqlite
+                  B = /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-04-qcd.sqlite
+22 classes compared by identity: 20 value-identical, 2 not
+
+version (replicated): value-identical
+  rows: 1 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+store_tag (replicated): value-identical
+  rows: 10 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+redshift (replicated): value-identical
+  rows: 1468 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+wavenumber (replicated): value-identical
+  rows: 3 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+tolerance (replicated): value-identical
+  rows: 7 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+LambdaCDM (replicated): value-identical
+  rows: 1 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+QCD_Cosmology (replicated): value-identical
+  rows: 1 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+IntegrationSolver (replicated): value-identical
+  rows: 7 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+GkSourcePolicy (replicated): value-identical
+  rows: 2 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+QuadSourcePolicy (replicated): value-identical
+  rows: 2 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+wavenumber_exit_time (replicated): value-identical
+  rows: 3 identical (3 of them differing in volatile columns only), 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+    volatile column compute_time: 3 differ (not a computed value; does not make the row differ)
+
+BackgroundModel (replicated): value-identical
+  rows: 1 identical (1 of them differing in volatile columns only), 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+    volatile column compute_time: 1 differ (not a computed value; does not make the row differ)
+    volatile column max_RHS_time: 1 differ (not a computed value; does not make the row differ)
+    volatile column mean_RHS_time: 1 differ (not a computed value; does not make the row differ)
+  value table BackgroundModelValue: 1468 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+TkNumericIntegration: value-identical
+  rows: 3 identical (3 of them differing in volatile columns only), 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+    volatile column compute_time: 3 differ (not a computed value; does not make the row differ)
+    volatile column label: 3 differ (not a computed value; does not make the row differ)
+    volatile column max_RHS_time: 3 differ (not a computed value; does not make the row differ)
+    volatile column mean_RHS_time: 3 differ (not a computed value; does not make the row differ)
+    volatile column min_RHS_time: 3 differ (not a computed value; does not make the row differ)
+  value table TkNumericValue: 1565 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+TkWKBIntegration: value-identical
+  rows: 3 identical (3 of them differing in volatile columns only), 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+    volatile column label: 3 differ (not a computed value; does not make the row differ)
+    volatile column stage_1_compute_time: 3 differ (not a computed value; does not make the row differ)
+    volatile column stage_2_compute_time: 3 differ (not a computed value; does not make the row differ)
+  value table TkWKBPiece: 10 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+  value table TkWKBValue: 2902 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+GkNumericIntegration: value-identical
+  rows: 1601 identical (1601 of them differing in volatile columns only), 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+    volatile column compute_time: 1601 differ (not a computed value; does not make the row differ)
+    volatile column label: 1601 differ (not a computed value; does not make the row differ)
+    volatile column max_RHS_time: 1601 differ (not a computed value; does not make the row differ)
+    volatile column mean_RHS_time: 1601 differ (not a computed value; does not make the row differ)
+    volatile column min_RHS_time: 1498 differ (not a computed value; does not make the row differ)
+  value table GkNumericValue: 54198 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+GkWKBIntegration: NOT value-identical
+  rows: 4370 identical (4370 of them differing in volatile columns only), 34 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+    column metadata: 34 differ; JSON keys that differ: reused (34)
+    volatile column label: 4404 differ (not a computed value; does not make the row differ)
+    volatile column stage_1_compute_time: 4404 differ (not a computed value; does not make the row differ)
+    volatile column stage_2_compute_time: 4404 differ (not a computed value; does not make the row differ)
+    differs: identity 1b836a981507a1ad (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=1.9433359570095524e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 8978a2183efb2f2d (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=1.5436310650163532e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 2df15e8e7ee5eff9 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.9414113496256784e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity f1ba2a9c1bd4ccc3 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=1.6540354866181992e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 0498c840fd409525 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.809020370047338e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 9a8f359af1b433f3 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=3.0099286545794044e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 6189a109abe2e853 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=1.5084922120548744e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity fa1273ddcdf2c92d (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=3.0800420032414652e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 1837428e2b50dc45 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.5618466991802976e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 934ec562d503720f (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.8744537564182456e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity d868c53d710bbc4f (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=1.8136211570264036e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity cee6ed13c48c69df (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.6825882209045784e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity d3c0ec6cf64ec392 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.2832367699242564e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity f1473e8f6d2ebcd0 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.5035294260231964e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 614f6b17385edebd (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=1.8558676907872684e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity a8b7f21ba509c529 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.390847222238087e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity aa107eb09db8ac97 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.6215224162658504e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 0b100fa1269742bd (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=1.5795884432427164e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 88ccab4b6dbc0b0e (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=1.11824607654159e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    differs: identity 60d2e910e21779b6 (ep_kc_degree=24, ep_kc_tol=1e-11, ep_k_tol=1e-11, ep_junction_efolds=5, ep_junction_span=150.0, ep_top_efolds=2, model=BackgroundModel(cosmology_type=1, tau_gauss_order=4, cs_tau_gauss_order=4, friction_F_gauss_order=4, source_grid_construction=2, source_grid_digest=e16bf93e, cosmology=QCD_Cosmology(...), z_init=redshift(...), tags=[LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]), k=wavenumber_exit_time(cosmology_type=1, stepping=0, k=wavenumber(...), cosmology=QCD_Cosmology(...), atol=tolerance(...), rtol=tolerance(...)), z_source=redshift(z=2.0823282895520504e+16), numeric=GkNumericIntegration(break_point_kind=discontinuity, model=BackgroundModel(...), k=wavenumber_exit_time(...), atol=tolerance(...), rtol=tolerance(...), z_source=redshift(...), tags=[GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]))
+      metadata (JSON): keys reused
+    ... and 14 more differing rows (--json has them all)
+  value table GkWKBPiece: 9728 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+  value table GkWKBValue: 254056 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+GkSource: value-identical
+  rows: 390 identical (390 of them differing in volatile columns only), 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+    volatile column label: 390 differ (not a computed value; does not make the row differ)
+    volatile column parents_digest: 390 differ (not a computed value; does not make the row differ)
+  value table GkSourceValue: 288210 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+GkSourcePolicyData: value-identical
+  rows: 390 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+QuadSource: value-identical
+  rows: 6 identical (6 of them differing in volatile columns only), 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+    volatile column compute_time: 6 differ (not a computed value; does not make the row differ)
+    volatile column label: 6 differ (not a computed value; does not make the row differ)
+  value table QuadSourceValue: 2770 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+QuadSourceIntegral: value-identical
+  rows: 1161 identical (1161 of them differing in volatile columns only), 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+    volatile column WKB_Levin_elapsed: 826 differ (not a computed value; does not make the row differ)
+    volatile column analytic_compute_time: 1161 differ (not a computed value; does not make the row differ)
+    volatile column compute_time: 1161 differ (not a computed value; does not make the row differ)
+    volatile column label: 1161 differ (not a computed value; does not make the row differ)
+    volatile column metadata: 1161 differ; JSON keys WKB_Levin.subintervals[0].groups[0].elapsed, WKB_Levin.subintervals[0].groups[1].elapsed, WKB_Levin.subintervals[1].groups[0].elapsed, WKB_Levin.subintervals[1].groups[1].elapsed, WKB_Levin.subintervals[1].groups[2].elapsed, WKB_Levin.subintervals[1].groups[3].elapsed, WKB_Levin.subintervals[2].groups[0].elapsed, WKB_Levin.subintervals[2].groups[1].elapsed, WKB_Levin.subintervals[2].groups[2].elapsed, WKB_Levin.subintervals[2].groups[3].elapsed, WKB_Levin.subintervals[3].groups[0].elapsed, WKB_Levin.subintervals[3].groups[1].elapsed, WKB_Levin.subintervals[3].groups[2].elapsed, WKB_Levin.subintervals[3].groups[3].elapsed, WKB_Levin.subintervals[4].groups[0].elapsed, WKB_Levin.subintervals[4].groups[1].elapsed, WKB_Levin.subintervals[4].groups[2].elapsed, WKB_Levin.subintervals[4].groups[3].elapsed, WKB_Levin.subintervals[5].groups[0].elapsed, WKB_Levin.subintervals[5].groups[1].elapsed, WKB_Levin.subintervals[5].groups[2].elapsed, WKB_Levin.subintervals[5].groups[3].elapsed, analytic.0pt5.Levin.J1_data.elapsed, analytic.0pt5.Levin.J2_data.elapsed, analytic.0pt5.Levin.J3_data.elapsed, analytic.0pt5.Levin.J4_data.elapsed, analytic.0pt5.Levin.Y1_data.elapsed, analytic.0pt5.Levin.Y2_data.elapsed, analytic.0pt5.Levin.Y3_data.elapsed, analytic.0pt5.Levin.Y4_data.elapsed, analytic.0pt5.compute_time, analytic.2pt5.Levin.J1_data.elapsed, analytic.2pt5.Levin.J2_data.elapsed, analytic.2pt5.Levin.J3_data.elapsed, analytic.2pt5.Levin.J4_data.elapsed, analytic.2pt5.Levin.Y1_data.elapsed, analytic.2pt5.Levin.Y2_data.elapsed, analytic.2pt5.Levin.Y3_data.elapsed, analytic.2pt5.Levin.Y4_data.elapsed, analytic.2pt5.compute_time (not a computed value; does not make the row differ)
+    volatile column numeric_quad_compute_time: 492 differ (not a computed value; does not make the row differ)
+    volatile column numeric_quad_max_RHS_time: 491 differ (not a computed value; does not make the row differ)
+    volatile column numeric_quad_mean_RHS_time: 491 differ (not a computed value; does not make the row differ)
+    volatile column numeric_quad_min_RHS_time: 469 differ (not a computed value; does not make the row differ)
+
+OneLoopIntegral: value-identical
+  rows: 0 identical, 0 differ, 0 only in A, 0 only in B, 0 cannot be matched by identity
+
+QCD_Consistent_Cosmology (replicated): NOT value-identical
+  class present in reading B only: every row is in one reading only
+  rows: 0 identical, 0 differ, 0 only in A, 1 only in B, 0 cannot be matched by identity
+    column Neff: present in B only, not compared (the other store's files do not hold it)
+    column T_CMB_Kelvin: present in B only, not compared (the other store's files do not hold it)
+    column T_z_representation: present in B only, not compared (the other store's files do not hold it)
+    column eos_construction: present in B only, not compared (the other store's files do not hold it)
+    column f_baryon: present in B only, not compared (the other store's files do not hold it)
+    column h: present in B only, not compared (the other store's files do not hold it)
+    column log10_max_z: present in B only, not compared (the other store's files do not hold it)
+    column name: present in B only, not compared (the other store's files do not hold it)
+    column omega_cc: present in B only, not compared (the other store's files do not hold it)
+    column omega_m: present in B only, not compared (the other store's files do not hold it)
+    only in B: identity 8302ded34b662322 (omega_m=0.31110000000000004, omega_cc=0.6889, h=0.6766, f_baryon=0.15817, T_CMB_Kelvin=2.7255, Neff=3.046, log10_max_z=20.0, T_z_representation=7, eos_construction=3)
+
+RESULT: the stores are NOT value-identical

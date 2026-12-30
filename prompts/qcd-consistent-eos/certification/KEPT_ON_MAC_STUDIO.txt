@@ -1,0 +1,23 @@
+# qcd-consistent-eos prompt 04: kept on the Mac Studio (mps026298), listed 2026-12-30
+# root /Users/ds283/Documents/Code/SecondaryGWKit
+# sha256  bytes  path
+# var/qcd-consistent-eos-04/readers/ (7432 files, 441 MB, 0 over 2 MB) is also left, and is not part of the record
+# the two earlier stores (sound-speed-02-lcdm-after, -qcd-after) are kept too: see perturbation-sound-speed's list
+ccf897f1cc8aa7cf40d6ef82e0ce2a3b6e0a0cac465923da0b13152463d6e2ad  40333312  var/datastores/consistent-eos-04-consistent-shard0000.sqlite
+9bf1a6d9f5eba358686b94dc9b34ab3b47998cedcc348e9cd1ab8720eb108c7b  41402368  var/datastores/consistent-eos-04-consistent-shard0001.sqlite
+85faf4768b724ab0226e4cbe1d8448c9d06597fa1e95f95ea0fcac096b94dfbe  1220608  var/datastores/consistent-eos-04-consistent-shard0002.sqlite
+51b9b13d6ce3d033ff3b74ce5c56b5f08cf93f8a42b6878c9898b0c353cd78bd  39809024  var/datastores/consistent-eos-04-consistent-shard0003.sqlite
+9a56850d2ad7f9f54339d0ae49088e619561bb3f797c8c96b060504c0d048e5b  36864  var/datastores/consistent-eos-04-consistent.sqlite
+a9af0004c23777ee0fcbb4c388626b5167502cf33717966013c6f2793231d70b  28291072  var/datastores/consistent-eos-04-lcdm-shard0000.sqlite
+aca37cb19d1eda7c81b1ca0f44195e25d62bc0745022309aece7eb3739dad84f  28532736  var/datastores/consistent-eos-04-lcdm-shard0001.sqlite
+efedf079c9f42c686f097f38b5b7ab1de66e70178f56325225e16e26758a457e  1150976  var/datastores/consistent-eos-04-lcdm-shard0002.sqlite
+c2e41883b98fed7de1fbb9bdbe0a83b9910360fadf8e9cdbbd45f042d51f8f30  27643904  var/datastores/consistent-eos-04-lcdm-shard0003.sqlite
+ea38c2b41c533fb9e4734a5472ba63053153503ae29c7016b5c08d4c25cff36f  36864  var/datastores/consistent-eos-04-lcdm.sqlite
+5819f5cd41953371418fa35227f71c74add83718482113444bfffb72584321b5  46731264  var/datastores/consistent-eos-04-qcd-shard0000.sqlite
+768af6386445f46ed798e98e51bd6158e9815495fca15a1a889048923cee64d4  47620096  var/datastores/consistent-eos-04-qcd-shard0001.sqlite
+9e0184deb968307f894b4a3f354125c1f2ddcf4e9127e86fa0197d99c4823d16  1232896  var/datastores/consistent-eos-04-qcd-shard0002.sqlite
+da0343c80e78b877b4238d10ab638432edba11db11bbe60595f863418a4e0c39  45953024  var/datastores/consistent-eos-04-qcd-shard0003.sqlite
+daa4cf2928a00f4cc7b198298bb5cc2756d0569e66a496bca6270fde42ab8513  36864  var/datastores/consistent-eos-04-qcd.sqlite
+02423d16633e1e89c0d0a72394ccaf38fdc21fcd7d2b19dbcacb53ff889d8187  97675439  var/qcd-consistent-eos-04/readings/C.jsonl.gz
+0c001ca9f86e9b650bb9f606d6f2e0c0e003f56d6139cc249ae6eb20c1cdcb54  65080687  var/qcd-consistent-eos-04/readings/L.jsonl.gz
+5552ec395ba740f7f4c3bca625b5d1bbfca99b6c7a8b7ae316d38913ca34f3df  111853645  var/qcd-consistent-eos-04/readings/Q.jsonl.gz

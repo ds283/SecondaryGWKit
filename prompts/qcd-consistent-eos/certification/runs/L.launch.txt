@@ -1,0 +1,4 @@
+launched: 2026-12-29 21:23:37 +0000
+cwd: /Users/ds283/Documents/Code/SecondaryGWKit-ce04  (HEAD 6fec29e7331f195332d87fa68aad34b22e2fb345)
+command: PYTHONPATH=. nohup ./venv/bin/python RunDrivers/scoped_pipeline_run.py --k-min 1e5 --k-max 1e6 --k-count 3 --cpus 6 --models LambdaCDM --register L --purpose qcd-consistent-eos\ prompt\ 04\,\ L\ on\ the\ Mac\ Studio:\ LambdaCDM\ rehearsal\ build\ at\ 6fec29e73\,\ to\ be\ bit-identical\ to\ sound-speed-02-lcdm-after\ \(cf34a7deb\) --campaign qcd-consistent-eos --prompt 04 -- --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-04-lcdm.sqlite --job-name consistent-eos-04-L --shards 4 --zend 250 --source-samples-log10z 100
+pid: 55699

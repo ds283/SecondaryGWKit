@@ -1,0 +1,12 @@
+# L: rows by class, and value rows by table
+  {'version': 1, 'store_tag': 10, 'redshift': 1159, 'wavenumber': 3, 'tolerance': 7, 'LambdaCDM': 1, 'QCD_Cosmology': 1, 'QCD_Consistent_Cosmology': 1, 'IntegrationSolver': 7, 'GkSourcePolicy': 2, 'QuadSourcePolicy': 2, 'wavenumber_exit_time': 3, 'BackgroundModel': 1, 'TkNumericIntegration': 3, 'TkWKBIntegration': 3, 'GkNumericIntegration': 1368, 'GkWKBIntegration': 3477, 'GkSource': 291, 'GkSourcePolicyData': 291, 'QuadSource': 6, 'QuadSourceIntegral': 864}
+  {'BackgroundModelValue': 1159, 'TkNumericValue': 1478, 'TkWKBValue': 2209, 'TkWKBPiece': 3, 'GkNumericValue': 35874, 'GkWKBValue': 147642, 'GkWKBPiece': 3477, 'GkSourceValue': 169653, 'QuadSourceValue': 2447}
+  distinct z_response by class: {'QuadSourceIntegral': 96, 'GkSource': 97}
+# Q: rows by class, and value rows by table
+  {'version': 1, 'store_tag': 10, 'redshift': 1468, 'wavenumber': 3, 'tolerance': 7, 'LambdaCDM': 1, 'QCD_Cosmology': 1, 'QCD_Consistent_Cosmology': 1, 'IntegrationSolver': 7, 'GkSourcePolicy': 2, 'QuadSourcePolicy': 2, 'wavenumber_exit_time': 3, 'BackgroundModel': 1, 'TkNumericIntegration': 3, 'TkWKBIntegration': 3, 'GkNumericIntegration': 1601, 'GkWKBIntegration': 4404, 'GkSource': 390, 'GkSourcePolicyData': 390, 'QuadSource': 6, 'QuadSourceIntegral': 1161}
+  {'BackgroundModelValue': 1468, 'TkNumericValue': 1565, 'TkWKBValue': 2902, 'TkWKBPiece': 10, 'GkNumericValue': 54198, 'GkWKBValue': 254056, 'GkWKBPiece': 9728, 'GkSourceValue': 288210, 'QuadSourceValue': 2770}
+  distinct z_response by class: {'GkSource': 130, 'QuadSourceIntegral': 129}
+# C: rows by class, and value rows by table
+  {'version': 1, 'store_tag': 10, 'redshift': 1417, 'wavenumber': 3, 'tolerance': 7, 'LambdaCDM': 1, 'QCD_Cosmology': 1, 'QCD_Consistent_Cosmology': 1, 'IntegrationSolver': 7, 'GkSourcePolicy': 2, 'QuadSourcePolicy': 2, 'wavenumber_exit_time': 3, 'BackgroundModel': 1, 'TkNumericIntegration': 3, 'TkWKBIntegration': 3, 'GkNumericIntegration': 1546, 'GkWKBIntegration': 4251, 'GkSource': 357, 'GkSourcePolicyData': 357, 'QuadSource': 6, 'QuadSourceIntegral': 1062}
+  {'BackgroundModelValue': 1417, 'TkNumericValue': 1491, 'TkWKBValue': 2799, 'TkWKBPiece': 3, 'GkNumericValue': 45970, 'GkWKBValue': 223573, 'GkWKBPiece': 4251, 'GkSourceValue': 253113, 'QuadSourceValue': 2687}
+  distinct z_response by class: {'GkSource': 119, 'QuadSourceIntegral': 118}

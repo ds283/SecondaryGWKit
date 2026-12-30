@@ -34,7 +34,7 @@ that the other two cosmologies have not moved.
 | 02 | [The third cosmology](02-the-third-cosmology.md) | laptop, worktree, Ray-free | construction 2 of the fit and a junction of its own (D8, D9), the wrapper, its factory and table, and its registration everywhere a cosmology is named | ✅ landed 2026-12-28 ([log](logs/02-the-third-cosmology.md)) |
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | laptop, worktree, Ray-free | `QCD_Consistent` gives its own derivatives of $H$ and $c_s^2$ in place of splines of them (D10) | ✅ landed 2026-12-28 ([log](logs/02a-exact-derivatives.md)) |
 | 03 | [What each difference does](03-what-each-difference-does.md) | laptop, worktree, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | ✅ landed 2026-12-29 ([log](logs/03-what-each-difference-does.md)) |
-| 04 | [Certify, and compare the source integral](04-certify-and-compare-the-source-integral.md) | Part A on the Mac Studio, under the lock, about 15 h; Part B on the laptop, Ray-free | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | ✍️ yes |
+| 04 | [Certify, and compare the source integral](04-certify-and-compare-the-source-integral.md) | Part A on the Mac Studio, under the lock, about 15 h; Part B on the laptop, Ray-free | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | ✅ landed 2026-12-30 ([log](logs/04-certify-and-compare-the-source-integral.md), [certificate](CERTIFICATION.md)) |
 
 **01, in brief.** Written 2026-12-28.
 - `tools/build_qcd_consistent_eos.py` takes the downloaded table, **refuses it unless its SHA-256 is AUDIT's**, and writes the spline coefficients as a data file.
@@ -69,6 +69,7 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 - The comparison across cosmologies needs a reader of its own: `tools/store_value_diff.py` pairs rows of one cosmology.
 - **Writing it found that the two QCD stores share one response redshift, $z = 250$,** so they cannot be compared row by row. Late in time the source integral is a free wave, with one amplitude and one phase for each $(k, q, r)$, and those are compared.
 - **It also found that the source integral can be solved directly, without Ray,** in agreement with the kept `QCD_Cosmology` store. That predicts the new store before it is built: the amplitude differs from `QCD_Cosmology`'s by between −3.2 % and +2.0 % over the nine modes.
+- **Landed 2026-12-30.** The two old cosmologies are bit-identical, and the store has those nine differences. For $k < 4\times10^5$/Mpc, where there is no store, the direct solution gives up to 13 %, from D2.
 
 ## 4. Rules
 
@@ -103,4 +104,6 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 
 ## 7. After this campaign
 
-`handover` 29a (D5). `[00-the-g-rho-and-g-s-fits-disagree]` closes when 04 lands: `QCD_Cosmology` keeps the mismatch by decision, and the science runs on a cosmology without it.
+`handover` 29a (D5), whose cosmology is now certified. `[00-the-g-rho-and-g-s-fits-disagree]` closed when 04 landed, on 2026-12-30: `QCD_Cosmology` keeps the mismatch by decision, and the science runs on a cosmology without it.
+
+**Still to do, at the user's word of 2026-12-29:** a pair of QCD builds at low $k$, below 1e5/Mpc (`[04-the-low-k-difference-has-no-store-behind-it]`). **Later:** the range and density of the production $k$ (`[04-the-production-k-grid-was-chosen-for-a-pbh-spike]`).

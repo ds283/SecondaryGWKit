@@ -1,0 +1,12 @@
+var/datastores/sound-speed-02-lcdm-after-shard0000.sqlite: OK
+var/datastores/sound-speed-02-lcdm-after-shard0001.sqlite: OK
+var/datastores/sound-speed-02-lcdm-after-shard0002.sqlite: OK
+var/datastores/sound-speed-02-lcdm-after-shard0003.sqlite: OK
+var/datastores/sound-speed-02-lcdm-after.sqlite: OK
+var/datastores/sound-speed-02-qcd-after-shard0000.sqlite: OK
+var/datastores/sound-speed-02-qcd-after-shard0001.sqlite: OK
+var/datastores/sound-speed-02-qcd-after-shard0002.sqlite: OK
+var/datastores/sound-speed-02-qcd-after-shard0003.sqlite: OK
+var/datastores/sound-speed-02-qcd-after.sqlite: OK
+var/perturbation-sound-speed-02/readings/L-a.jsonl.gz: OK
+var/perturbation-sound-speed-02/readings/Q-a.jsonl.gz: OK

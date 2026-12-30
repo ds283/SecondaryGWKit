@@ -1,0 +1,51 @@
+# tree HEAD 6fec29e7331f195332d87fa68aad34b22e2fb345; store consistent-eos-04-qcd; 2026-12-30 07:10:58 +0000
+store:    /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-04-qcd.sqlite
+digest:   a86a03cff91586fef4d4c796d7250fc5154d5bad924d8566941ec99295c46126
+format:   9
+classes:  (count, digest; then each tag set)
+  version                         1  482c17e47721
+                                  1  482c17e47721  []
+  store_tag                      10  c737e7c6317d
+                                 10  c737e7c6317d  []
+  redshift                     1468  8d26c2fcaa02
+                               1468  8d26c2fcaa02  []
+  wavenumber                      3  8fa7e72a9e42
+                                  3  8fa7e72a9e42  []
+  tolerance                       7  f8f28bf518af
+                                  7  f8f28bf518af  []
+  LambdaCDM                       1  dcbaa9d413d4
+                                  1  dcbaa9d413d4  []
+  QCD_Cosmology                   1  49dd8e36c1fb
+                                  1  49dd8e36c1fb  []
+  QCD_Consistent_Cosmology        1  0ba4db391785
+                                  1  0ba4db391785  []
+  IntegrationSolver               7  9004e8e8cf2a
+                                  7  9004e8e8cf2a  []
+  GkSourcePolicy                  2  064c7949b330
+                                  2  064c7949b330  []
+  QuadSourcePolicy                2  064c7949b330
+                                  2  064c7949b330  []
+  wavenumber_exit_time            3  c6923a45ba2c
+                                  3  c6923a45ba2c  []
+  BackgroundModel                 1  17240211d3ec
+                                  1  17240211d3ec  [LargestSourceRedshift_3.3003e+16, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2]
+  TkNumericIntegration            3  b14dcf4e57f0
+                                  3  b14dcf4e57f0  [LargestSourceRedshift_3.3003e+16, OutsideHorizonEfolds_e3, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e, TkOneLoopDensity]
+  TkWKBIntegration                3  8ce9fd2dd5ef
+                                  3  8ce9fd2dd5ef  [LargestSourceRedshift_3.3003e+16, OutsideHorizonEfolds_e3, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e, TkOneLoopDensity]
+  GkNumericIntegration         1601  c360295fb05f
+                               1601  c360295fb05f  [GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]
+  GkWKBIntegration             4404  c580a8b93093
+                               4404  c580a8b93093  [GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]
+  GkSource                      390  8d7fbc29a35d
+                                390  8d7fbc29a35d  [GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e]
+  GkSourcePolicyData            390  57ab6f579a27
+                                390  57ab6f579a27  []
+  QuadSource                      6  311915085f9b
+                                  6  311915085f9b  [LargestSourceRedshift_3.3003e+16, OutsideHorizonEfolds_e3, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e, TkOneLoopDensity]
+  QuadSourceIntegral           1161  629791182861
+                               1161  629791182861  [GkOneLoopDensity, LargestSourceRedshift_3.3003e+16, ResponseRedshiftGrid_130_8f2a21b2, ResponseSparsenessZ_12, Run_default, SmallestSourceRedshift_250, SourceGridConstruction_2, SourceRedshiftGrid_1468_e16bf93e, TkOneLoopDensity]
+  OneLoopIntegral                 0  e3b0c44298fc
+problems: none
+recorded: none recorded (the sidecar is absent)
+# exit 0

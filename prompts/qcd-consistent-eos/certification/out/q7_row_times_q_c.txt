@@ -1,0 +1,11 @@
+# Q5, sums over the QuadSourceIntegral rows, pair Q (before) against C (after): two cosmologies, not a pair
+# before var/qcd-consistent-eos-04/readings/Q.jsonl.gz sha256 5552ec395ba740f7f4c3bca625b5d1bbfca99b6c7a8b7ae316d38913ca34f3df
+# after var/qcd-consistent-eos-04/readings/C.jsonl.gz sha256 02423d16633e1e89c0d0a72394ccaf38fdc21fcd7d2b19dbcacb53ff889d8187
+rows before 1161, after 1062
+column | sum before | sum after | after/before
+compute_time | 145639 | 46534.2 | 0.3195
+analytic_compute_time | 3302.96 | 3001.36 | 0.9087
+WKB_Levin_elapsed | 141890 | 43386.3 | 0.3058
+numeric_quad_compute_time | 0.472201 | 0.349655 | 0.7405
+WKB_Levin_evaluations | 1.68724e+06 | 685628 | 0.4064
+WKB_Levin_num_regions | 218307 | 86256 | 0.3951

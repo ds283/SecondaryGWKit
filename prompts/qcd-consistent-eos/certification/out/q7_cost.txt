@@ -1,0 +1,23 @@
+# Q7: wall times and stage times
+
+run | run directory | tree | created (UTC) | last heartbeat (UTC) | wall (created to last heartbeat) | wall s | state | exit
+L-a | var/runs/perturbation-sound-speed-02-L-a-20261227T211603 | cf34a7deb | 2026-12-27 21:16:03 | 2026-12-27 21:48:33 | 0h 32m 30s | 1950 | done | 0
+L | var/runs/qcd-consistent-eos-04-L-20261229T212338 | 6fec29e73 | 2026-12-29 21:23:38 | 2026-12-29 21:56:13 | 0h 32m 35s | 1955 | done | 0
+Q-a | var/runs/perturbation-sound-speed-02-Q-a-20261228T033032 | cf34a7deb | 2026-12-28 03:30:32 | 2026-12-28 10:25:01 | 6h 54m 29s | 24869 | done | 0
+Q | var/runs/qcd-consistent-eos-04-Q-20261229T215749 | 6fec29e73 | 2026-12-29 21:57:49 | 2026-12-30 04:51:58 | 6h 54m 9s | 24849 | done | 0
+C | var/runs/qcd-consistent-eos-04-C-20261230T045352 | 6fec29e73 | 2026-12-30 04:53:52 | 2026-12-30 07:07:52 | 2h 14m 0s | 8040 | done | 0
+
+wall ratios: L/L-a 1.0026, Q/Q-a 0.9992, C/Q 0.3236
+
+stage times (seconds), in the order main.py runs them (stages with no work-item summary omitted):
+stage | L-a | L | Q-a | Q | C
+CALCULATE HORIZON EXIT TIMES FOR LambdaCDM SOURCE K-SAMPLE | 0.44 | 0.462 | - | - | -
+CALCULATE HORIZON EXIT TIMES FOR LambdaCDM RESPONSE K-SAMPLE | 0.0122 | 0.0139 | - | - | -
+CALCULATE NUMERICAL PART OF MATTER TRANSFER FUNCTIONS | 0.989 | 0.986 | 1.65 | 1.58 | 1.37
+CALCULATE WKB PART OF MATTER TRANSFER FUNCTIONS | 0.329 | 0.329 | 10.1 | 9.9 | 2.52
+CALCULATE QUADRATIC SOURCE TERMS | 0.99 | 0.971 | 1.13 | 1.08 | 1
+CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS | 21.2 | 21.4 | 61.02 | 55.9 | 54.1
+CALCULATE WKB PART OF TENSOR GREEN FUNCTIONS | 59.9 | 61.04 | 149.2 | 143.4 | 103.7
+CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT | 23.3 | 23.1 | 43.1 | 41.7 | 36
+APPLY GKSOURCE POLICIES | 8.73 | 8.81 | 16.6 | 15.3 | 13.4
+CALCULATE QUADRATIC SOURCE INTEGRALS | 1821 | 1826 | 2.457e+04 | 2.456e+04 | 7813

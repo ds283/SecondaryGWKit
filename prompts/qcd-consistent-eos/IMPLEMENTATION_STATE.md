@@ -1,6 +1,6 @@
 # Status board: a consistent QCD equation of state
 
-**Last updated:** 2026-12-29 · **4 / 5 landed.** The third cosmology exists, `main.py` builds it by default, it gives its own exact derivatives, and the exact phase accepts it at every $k$ tried. No store holds it yet. 03 measured what each difference does to $H$, $T$ and $G$, and opened one issue, on the knot spacing, since narrowed: the spacing stays at 0.1 (D11). 04 comes next: it is written, and its plan check predicts the first `QCD_Consistent` store's source integrals. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 and D11 on 2026-12-29 ([`README.md`](README.md) §6). It comes before `handover` 29a.
+**Last updated:** 2026-12-30 · **5 / 5 landed.** The third cosmology exists, `main.py` builds it by default, and a store holds it. 04 certified on 2026-12-30 that `LambdaCDM` and `QCD_Cosmology` did not move, and that the first `QCD_Consistent` store agrees with a direct solution ([`CERTIFICATION.md`](CERTIFICATION.md)). The source integral differs between the two QCD cosmologies by at most 3.3 % in amplitude for $k \ge 2\times10^6$/Mpc. For $k < 4\times10^5$ the direct solution alone gives up to 13 %. A pair of low-$k$ QCD builds to test that is to be planned, at the user's word. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 and D11 on 2026-12-29 ([`README.md`](README.md) §6). It comes before `handover` 29a.
 
 **Campaign:** [`README.md`](README.md) · **Measurements:** [`AUDIT.md`](AUDIT.md)
 
@@ -12,7 +12,7 @@
 | 02 | [The third cosmology](02-the-third-cosmology.md) | **E3** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Add the consistent QCD cosmology"* | [log](logs/02-the-third-cosmology.md) |
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | **E3a** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Give the consistent cosmology exact derivatives"* | [log](logs/02a-exact-derivatives.md) |
 | 03 | [What each difference does](03-what-each-difference-does.md) | **E4** | ✍️ 2026-12-28 | ✅ 2026-12-29 | *"Measure what each difference between the QCD cosmologies does"* | [log](logs/03-what-each-difference-does.md) |
-| 04 | [Certify, and compare the source integral](04-certify-and-compare-the-source-integral.md) | **E5**, **E6** | ✍️ 2026-12-29 | — | — | — |
+| 04 | [Certify, and compare the source integral](04-certify-and-compare-the-source-integral.md) | **E5**, **E6** | ✍️ 2026-12-29 | ✅ 2026-12-30 | *"Certify the consistent cosmology and compare the source integral"* | [log](logs/04-certify-and-compare-the-source-integral.md) |
 
 ## 2. Items
 
@@ -23,18 +23,10 @@
 | E3 | **BUILD** | `QCD_Consistent_Cosmology`, its factory and its registration | 02 | ✅ |
 | E3a | **BUILD** | Exact derivatives of $H$ and $c_s^2$ on `QCD_Consistent` | 02a | ✅ |
 | E4 | **MEASUREMENT** | What each of the four differences does to $H$, $T$ and $G$ | 03 | ✅ |
-| E5 | **CERTIFICATE** | Rule 7: `LambdaCDM` and `QCD_Cosmology` bit-identical | 04 | ⬜ |
-| E6 | **MEASUREMENT** | The source integral on the two QCD cosmologies | 04 | ⬜ |
+| E5 | **CERTIFICATE** | Rule 7: `LambdaCDM` and `QCD_Cosmology` bit-identical | 04 | ✅ |
+| E6 | **MEASUREMENT** | The source integral on the two QCD cosmologies | 04 | ✅ |
 
 ## 3. Active and unresolved issues
-
-- **[03-the-knot-spacing-moves-ts-amplitude-above-1e7]** *(opened 2026-12-29, by prompt 03's Q10)* — On `QCD_Consistent`, a fit with knots 0.05 or 0.2 apart in $\ln T$ at QCD, in place of 0.1, moves $T$'s amplitude by up to **3.9e-2** and **2.5e-2** for $k > 1.7\times10^7$/Mpc.
-  That is as large as what the fits' disagreement and the table do together, 3.4e-2. Halving the spacing moves it no less than doubling it (1.6e-2 and 1.0e-2 rms above $10^7$), so it has not converged. At $5\times10^7$ and $8\times10^7$ all of it is there by 0.08 GeV. Below $10^7$ it is at most 1.0e-3.
-  The solves are not at fault: each meets its own equation to 4.5e-6 or better. $H$ moves by at most 2.0e-4, $G$ by 1.7e-4 and $T$'s phase by 0.04 rad.
-  **Impact:** at those $k$ $T$'s amplitude on `QCD_Consistent` is uncertain by a few per cent through the construction alone, and its square by twice that. The size in the source integral is not measured. **Next step:** the user's decision, whether the spacing stays; and 04 should not read a difference
-  below that size at those $k$ as physical. What in $c_s^2$ drives it was not tested. Records: [`measure_chain.txt`](measure_chain.txt), "By k, at z = 1e8" and "Where the construction moves ln|T|".
-  **Narrowed 2026-12-29,** with the user's decision D11: the spacing stays at 0.1. Finer knots follow corners that the table has at round temperatures, which move $g_\rho$ and $g_s$ by at most 0.04 of their quoted errors and reach $T$ through $c_s^2$ alone. They are not physical, so the 3.9e-2 is not an uncertainty of
-  the cosmology. 0.1 and 0.14 agree to 5.8e-3 in $T$, and smoothing over the table's step at 0.12 GeV moves it by 4.9e-3. The $z$ grid plays no part. **What is left:** 04 states 0.6 % for the construction at $k > 10^7$/Mpc, apart from the uncertainty of the physics, and closes this. Records: [`measure_spacing.txt`](measure_spacing.txt).
 
 - **[02-two-levin-test-modules-import-each-other]** *(opened 2026-12-28, by prompt 02's test run)* — `AdaptiveLevin/tests/test_levin_chase_stop.py` imports `cc_rule_07c` from `test_levin_cc_estimate.py`, which imports `noise` from it.
   `python -m unittest AdaptiveLevin.tests.test_levin_chase_stop` therefore fails with `ImportError`, on `2fb9931ac` too. **Impact:** none on the root's own command, whose 171 tests pass. A run split by module loses these 12 tests, and says so only as one error.
@@ -51,10 +43,31 @@
   **Impact:** on the text only. Both points are declared as discontinuities, so every solver already splits there, and no value is wrong. A tolerance argued from the 10 keV figure would be 4.5 times too small. **Next step:** correct the two docstrings, and add a subsection to that
   document, in the next commit that touches `QCD_EOS.py`. Records: [`plan-checks/chain.txt`](plan-checks/chain.txt), "Across 10 keV"; the 120 MeV figure is the same difference of $\ln T$ and $\ln H$, over 2e-7 in $\ln(1+z)$.
 
-**Assigned here:** `[00-the-g-rho-and-g-s-fits-disagree]`, which stays on
-[`perturbation-sound-speed`](../perturbation-sound-speed/IMPLEMENTATION_STATE.md)'s board.
+- **[04-the-low-k-difference-has-no-store-behind-it]** *(opened 2026-12-30, by prompt 04's Q6)* — For $q=r=k$ below 4e5/Mpc the source integral's late amplitude differs between the two QCD cosmologies by 3.0 % in the median and by up to **13 %**, at $k = 10^5$. Nearly all of it is step 5, the choice of $c_s^2$ below 10 MeV (D2), and it arises around
+  electron–positron annihilation, at $z$ from 2.5e9 to 4e8. Every number is from the direct solution. No QCD store holds a $k$ below 2e6/Mpc, on either cosmology; there the direct solution and the stores agree.
+  **Impact:** it is the largest difference between the two cosmologies in this campaign, and the only sizeable one that D2 makes. The lowest production $k$ are in it, and it may be larger below 1e5, where a mode enters during annihilation ($k$ from 1.0e3 to 5.8e3). **Next step:** a pair of low-$k$ QCD builds, which the user asked
+  for on 2026-12-29, with $k$ below 1e5 chosen from the direct solution first. Records: [`measure_source.txt`](measure_source.txt), "The same with every step" and "When the differences arise".
+
+- **[04-the-production-k-grid-was-chosen-for-a-pbh-spike]** *(opened 2026-12-29, by the user, on prompt 04's Q6)* — `main.py` samples source and response at the same 50 $k$, log-spaced from 1e5 to 3e8/Mpc. The comment beside them, and commits `5bc6569d0` and `50a7a97ad` (2024), say why:
+  a spike of power at $k = 10^6$/Mpc, to make a solar-mass black hole. The range was not chosen for the QCD transition. The user suspects that it was meant for the lognormal bump of Domènech's review; the history does not name that model.
+  **What the range covers,** on `QCD_Consistent`: $k = aH$ at 0.15 GeV is 2.1e6/Mpc (3.2 nHz), and $c_s^2$ is least for 2.3e6. So the crossover's entry is inside, 20 times above the lower end and 140 times below the upper. $k = 10^5$ enters at 8.5 MeV. Electron–positron annihilation, 0.1 to 0.5 MeV, is $k$ from 1.0e3 to 5.8e3, outside it.
+  **What is not known:** (a) whether the source range is wide enough for the response at each end, since both use the same $k$, so that the response at 1e5 has no source mode below 1e5; (b) whether 14 $k$ a decade is dense enough. For $q = r = k$ the difference between the two QCD cosmologies changes sign between
+  neighbouring $k$, below 3e5 and from 2e7 to 5e7, so the samples do not follow it there. What the integral over $q$ and $r$ leaves of that is not measured.
+  **Impact:** on what a production store can be used for, not on any stored value. **Next step:** the user's, "at some point (not necessarily now)": choose the range and density from the spectrum that is wanted, before the next production store. The low-$k$ QCD builds that the user asked for come first. Records: [`measure_source.txt`](measure_source.txt).
+
+`[00-the-g-rho-and-g-s-fits-disagree]`, assigned here and held on [`perturbation-sound-speed`](../perturbation-sound-speed/IMPLEMENTATION_STATE.md)'s board, was closed on 2026-12-30 by prompt 04.
 
 ## 4. Resolved issues
+
+- **[03-the-knot-spacing-moves-ts-amplitude-above-1e7]** *(opened 2026-12-29, by prompt 03's Q10; **closed 2026-12-30 by prompt 04**)* — On `QCD_Consistent`, a fit with knots 0.05 or 0.2 apart in $\ln T$ at QCD, in place of 0.1, moves $T$'s amplitude by up to **3.9e-2** and **2.5e-2** for $k > 1.7\times10^7$/Mpc.
+  That is as large as what the fits' disagreement and the table do together, 3.4e-2. Halving the spacing moves it no less than doubling it (1.6e-2 and 1.0e-2 rms above $10^7$), so it has not converged. At $5\times10^7$ and $8\times10^7$ all of it is there by 0.08 GeV. Below $10^7$ it is at most 1.0e-3.
+  The solves are not at fault: each meets its own equation to 4.5e-6 or better. $H$ moves by at most 2.0e-4, $G$ by 1.7e-4 and $T$'s phase by 0.04 rad.
+  **Impact:** at those $k$ $T$'s amplitude on `QCD_Consistent` is uncertain by a few per cent through the construction alone, and its square by twice that. The size in the source integral is not measured. **Next step:** the user's decision, whether the spacing stays; and 04 should not read a difference
+  below that size at those $k$ as physical. What in $c_s^2$ drives it was not tested. Records: [`measure_chain.txt`](measure_chain.txt), "By k, at z = 1e8" and "Where the construction moves ln|T|".
+  **Narrowed 2026-12-29,** with the user's decision D11: the spacing stays at 0.1. Finer knots follow corners that the table has at round temperatures, which move $g_\rho$ and $g_s$ by at most 0.04 of their quoted errors and reach $T$ through $c_s^2$ alone. They are not physical, so the 3.9e-2 is not an uncertainty of
+  the cosmology. 0.1 and 0.14 agree to 5.8e-3 in $T$, and smoothing over the table's step at 0.12 GeV moves it by 4.9e-3. The $z$ grid plays no part. **What is left:** 04 states 0.6 % for the construction at $k > 10^7$/Mpc, apart from the uncertainty of the physics, and closes this. Records: [`measure_spacing.txt`](measure_spacing.txt).
+  **Resolution:** in the source integral the construction is worth at most **4.1e-3** of $A$ from the spacing (0.14 for 0.1) and 1.7e-3 from the step at 0.12 GeV, over the nine modes of the stores, and at most 3.4e-3 over the 50 production $k$ with $q=r=k$. 04 states it apart from what the data is worth, up to 0.25, and names the two modes in which
+  it exceeds the difference between the cosmologies. Records: [`measure_source.txt`](measure_source.txt), [`CERTIFICATION.md`](CERTIFICATION.md) Q5.
 
 - **[02-the-sound-speeds-slope-is-splined-too-coarsely-at-the-crossover]** *(opened 2026-12-28, by prompt 02's Q3; **closed 2026-12-28 by prompt 02a**)* — On `QCD_Consistent`, `BackgroundModel`'s $(1+z)\,dc_s^2/dz$ is right to 6.5e-9 at the grid's nodes and wrong by
   up to 9.2e-6 between them, for $T$ from 0.05 to 1 GeV. A cubic spline through nodes 0.023 apart in $\ln(1+z)$ does not follow it. On `QCD_Cosmology` the same spline is good to 6.4e-8. **Impact:** $T$ on the exact phase is

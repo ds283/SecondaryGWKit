@@ -1,0 +1,191 @@
+2026-12-30 04:53:58,436	INFO worker.py:2033 -- Started a local Ray instance.
+[36m(compute_QuadSource_integral pid=91815)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce04/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+[36m(compute_QuadSource_integral pid=91815)[0m   If increasing the limit yields no improvement it is advised to analyze 
+[36m(compute_QuadSource_integral pid=91815)[0m   the integrand in order to determine the difficulties.  If the position of a 
+[36m(compute_QuadSource_integral pid=91815)[0m   local difficulty can be determined (singularity, discontinuity) one will 
+[36m(compute_QuadSource_integral pid=91815)[0m   probably gain from splitting up the interval and calling the integrator 
+[36m(compute_QuadSource_integral pid=91815)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.
+[36m(compute_QuadSource_integral pid=91815)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=91801)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce04/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+[36m(compute_QuadSource_integral pid=91801)[0m   If increasing the limit yields no improvement it is advised to analyze 
+[36m(compute_QuadSource_integral pid=91801)[0m   the integrand in order to determine the difficulties.  If the position of a 
+[36m(compute_QuadSource_integral pid=91801)[0m   local difficulty can be determined (singularity, discontinuity) one will 
+[36m(compute_QuadSource_integral pid=91801)[0m   probably gain from splitting up the interval and calling the integrator 
+[36m(compute_QuadSource_integral pid=91801)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.
+[36m(compute_QuadSource_integral pid=91801)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=91803)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce04/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+[36m(compute_QuadSource_integral pid=91803)[0m   If increasing the limit yields no improvement it is advised to analyze 
+[36m(compute_QuadSource_integral pid=91803)[0m   the integrand in order to determine the difficulties.  If the position of a 
+[36m(compute_QuadSource_integral pid=91803)[0m   local difficulty can be determined (singularity, discontinuity) one will 
+[36m(compute_QuadSource_integral pid=91803)[0m   probably gain from splitting up the interval and calling the integrator 
+[36m(compute_QuadSource_integral pid=91803)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.
+[36m(compute_QuadSource_integral pid=91803)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=91786)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce04/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+[36m(compute_QuadSource_integral pid=91786)[0m   If increasing the limit yields no improvement it is advised to analyze 
+[36m(compute_QuadSource_integral pid=91786)[0m   the integrand in order to determine the difficulties.  If the position of a 
+[36m(compute_QuadSource_integral pid=91786)[0m   local difficulty can be determined (singularity, discontinuity) one will 
+[36m(compute_QuadSource_integral pid=91786)[0m   probably gain from splitting up the interval and calling the integrator 
+[36m(compute_QuadSource_integral pid=91786)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.
+[36m(compute_QuadSource_integral pid=91786)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=91804)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce04/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+[36m(compute_QuadSource_integral pid=91804)[0m   If increasing the limit yields no improvement it is advised to analyze 
+[36m(compute_QuadSource_integral pid=91804)[0m   the integrand in order to determine the difficulties.  If the position of a 
+[36m(compute_QuadSource_integral pid=91804)[0m   local difficulty can be determined (singularity, discontinuity) one will 
+[36m(compute_QuadSource_integral pid=91804)[0m   probably gain from splitting up the interval and calling the integrator 
+[36m(compute_QuadSource_integral pid=91804)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.
+[36m(compute_QuadSource_integral pid=91804)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=91802)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce04/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+[36m(compute_QuadSource_integral pid=91802)[0m   If increasing the limit yields no improvement it is advised to analyze 
+[36m(compute_QuadSource_integral pid=91802)[0m   the integrand in order to determine the difficulties.  If the position of a 
+[36m(compute_QuadSource_integral pid=91802)[0m   local difficulty can be determined (singularity, discontinuity) one will 
+[36m(compute_QuadSource_integral pid=91802)[0m   probably gain from splitting up the interval and calling the integrator 
+[36m(compute_QuadSource_integral pid=91802)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.
+[36m(compute_QuadSource_integral pid=91802)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+** scoped wavenumber sample (3 modes, 1/Mpc):
+     2e+06
+     2.44949e+07
+     3e+08
+** scoped_pipeline_run: registered as qcd-consistent-eos-04-C-20261230T045352
+**   manifest /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/qcd-consistent-eos-04-C-20261230T045352/manifest.json
+**   list it with: ./venv/bin/python -m runregistrykit list
+** scoped_pipeline_run: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_SOURCE_K_VALUES)' in main.py with SCOPED_K_SAMPLE
+** scoped_pipeline_run: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_RESPONSE_K_VALUES)' in main.py with SCOPED_K_SAMPLE
+** scoped_pipeline_run: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-04-consistent.sqlite', '--job-name', 'consistent-eos-04-C', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+** scoped_pipeline_run: bootstrapping a local Ray instance (num_cpus=6, include_dashboard=False)
+>> Created sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-04-consistent.sqlite" with 4 shards
+
+** BUILD ARRAY OF WAVENUMBERS TO SAMPLE
+[36m(Datastore pid=91781)[0m @@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=91781)[0m |  Omega_m = 0.3111
+[36m(Datastore pid=91781)[0m |  Omega_cc = 0.6889
+[36m(Datastore pid=91781)[0m |  Omega_r = 9.139e-05
+[36m(Datastore pid=91781)[0m |  present-day energy density = 8.6e-24 g/m^3
+[36m(Datastore pid=91781)[0m |  matter-radiation equality at z = 3403
+[36m(Datastore pid=91781)[0m |  matter-Lambda equality at z = 0.3034
+[36m(Datastore pid=91781)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=91781)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+[36m(Datastore pid=91784)[0m @@ Parametrized equation-of-state LambdaCDM-like model "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=91784)[0m |  equation of state = "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038)", max_z = 1e+20
+** scoped_pipeline_run: running models ['QCD_Consistent']
+
+>> RUNNING PIPELINE FOR MODEL QCD_Consistent
+
+** CALCULATE HORIZON EXIT TIMES FOR QCD_Consistent SOURCE K-SAMPLE
+   -- ALL WORK ITEMS COMPLETE in time 1.48s
+      Queue summary: 3 lookup (avg 121.5/min), 3 compute (avg 121.5/min), 3 store (avg 121.5/min)
+
+** CALCULATE HORIZON EXIT TIMES FOR QCD_Consistent RESPONSE K-SAMPLE
+   -- ALL WORK ITEMS COMPLETE in time 0.011s
+      Queue summary: 3 lookup (avg 273.3/sec), 0 compute (avg 0/day), 0 store (avg 0/day)
+      (no compute items were evaluated - all assets read from datastore)
+
+** BUILDING ARRAY OF Z-VALUES AT WHICH TO SAMPLE
+   @@ earliest horizon exit/re-entry time is 3e+08/Mpc with z_exit=2.1396e+14
+   @@ the curvature criterion took 0.24s over 3 wavenumbers in 2 sectors; the source grid carries 1417 samples against the 1413 a uniform 100 per decade of z would have given
+   @@ this run is named "default" (--run-label); its source grid was built by construction version 2 and tagged SourceRedshiftGrid_1417_53ccbaf9
+
+** CALCULATING BACKGROUND QCD_Consistent MODEL
+   @@ computed and stored new background solution in time 0.689s
+
+** BUILDING BESSEL FUNCTION SPLINES FOR QCD_Consistent
+   @@ largest source k = 3e+08/Mpc, latest tau = 766.86 (for z=250), largest x=2.3006e+11, largest x +7.5% clearance=2.4731e+11
+   @@ constructed splines in time 0.00636s
+
+** CALCULATE NUMERICAL PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 1.37s
+      Queue summary: 3 lookup (avg 131/min), 3 compute (avg 131/min), 3 store (avg 131/min), 3 validation (avg 131/min)
+-- UNRESOLVED-OSCILLATION SUMMARY | matter transfer functions, numerical part
+|  no object reported unresolved oscillations (3 objects over 3 wavenumbers)
+
+** CALCULATE WKB PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 2.52s
+      Queue summary: 3 lookup (avg 71.33/min), 3 compute (avg 71.33/min), 3 store (avg 71.33/min), 3 validation (avg 71.33/min)
+
+** CALCULATE QUADRATIC SOURCE TERMS
+   -- ALL WORK ITEMS COMPLETE in time 1s
+      Queue summary: 6 lookup (avg 358.7/min), 6 compute (avg 358.7/min), 6 store (avg 358.7/min), 6 validation (avg 358.7/min)
+
+** CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 54.1s
+      Queue summary: 1546 lookup (avg 28.55/sec), 1546 compute (avg 28.55/sec), 1546 store (avg 28.55/sec), 1546 validation (avg 28.55/sec)
+-- UNRESOLVED-OSCILLATION SUMMARY | tensor Green's functions, numerical part
+|  k = 2e+06/Mpc: 629 of 629 objects flagged | e-folds inside horizon at first unresolved sample: 3.34 to 4.16
+|  k = 2.4495e+07/Mpc: 520 of 520 objects flagged | e-folds inside horizon at first unresolved sample: 3.4 to 4.2
+|  k = 3e+08/Mpc: 397 of 397 objects flagged | e-folds inside horizon at first unresolved sample: 3.47 to 3.99
+|  TOTAL: 1546 of 1546 objects flagged, over 3 of 3 wavenumbers
+
+** CALCULATE WKB PART OF TENSOR GREEN FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 1m 43.7s
+      Queue summary: 4251 lookup (avg 41.01/sec), 4251 compute (avg 41.01/sec), 4251 store (avg 41.01/sec), 4251 validation (avg 41.01/sec)
+
+** CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT
+   -- ALL WORK ITEMS COMPLETE in time 36s
+      Queue summary: 357 lookup (avg 594.2/min), 357 compute (avg 594.2/min), 357 store (avg 594.2/min), 357 validation (avg 594.2/min)
+
+** APPLY GKSOURCE POLICIES
+   -- ALL WORK ITEMS COMPLETE in time 13.4s
+      Queue summary: 357 lookup (avg 26.59/sec), 357 compute (avg 26.59/sec), 357 store (avg 26.59/sec)
+
+** GkSourcePolicyData SUMMARY STATISTICS
+
+     * Policy: policy="maximize-WKB"-Levin-threshold="1.5"
+        Total instances: 357
+
+        >> numeric: 122 instances = 34.17%
+           complete: 122 instances = 100.00% of this type, 34.17% of total
+
+        >> fail: 3 instances = 0.84%
+           incomplete: 3 instances = 100.00% of this type, 0.84% of total
+
+        >> mixed: 28 instances = 7.84%
+           complete: 27 instances = 96.43% of this type, 7.56% of total
+           minimal: 1 instances = 3.57% of this type, 0.28% of total
+
+        >> WKB: 204 instances = 57.14%
+           complete: 204 instances = 100.00% of this type, 57.14% of total
+   @@ QuadSourceIntegral triangle filter: kept 1062 of 2124 (k,q,r) triples (50.00%)
+
+** CALCULATE QUADRATIC SOURCE INTEGRALS
+   -- 2026-12-30 05:07:50 (10m 13.7s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 863 compute, 60 store | completed: 1062 lookup (avg 103.8/min), 199 compute (avg 19.46/min), 139 store (avg 13.59/min)
+   -- 2026-12-30 05:15:59 (18m 22.9s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 823 compute, 40 store | completed: 1062 lookup (0/day, avg 57.77/min), 239 compute (294.3/hr, avg 13/min), 199 store (441.5/hr, avg 10.83/min)
+   -- 2026-12-30 05:21:06 (23m 30s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 763 compute, 60 store | completed: 1062 lookup (0/day, avg 45.19/min), 299 compute (11.72/min, avg 12.72/min), 239 store (468.9/hr, avg 10.17/min)
+   -- 2026-12-30 05:28:35 (30m 59s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 723 compute, 40 store | completed: 1062 lookup (0/day, avg 34.28/min), 339 compute (320.8/hr, avg 10.94/min), 299 store (481.1/hr, avg 579/hr)
+   -- 2026-12-30 05:40:21 (42m 44.6s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 623 compute, 40 store | completed: 1062 lookup (0/day, avg 24.85/min), 439 compute (510.2/hr, avg 10.27/min), 399 store (510.2/hr, avg 560.1/hr)
+   -- 2026-12-30 05:47:31 (49m 55.4s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 563 compute, 60 store | completed: 1062 lookup (0/day, avg 21.27/min), 499 compute (501.4/hr, avg 599.7/hr), 439 store (334.3/hr, avg 527.6/hr)
+   -- 2026-12-30 05:55:29 (57m 52.7s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 523 compute, 40 store | completed: 1062 lookup (0/day, avg 18.35/min), 539 compute (301.7/hr, avg 558.8/hr), 499 store (452.5/hr, avg 517.3/hr)
+   -- 2026-12-30 06:04:39 (1h 7m 3.29s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 463 compute, 60 store | completed: 1062 lookup (0/day, avg 15.84/min), 599 compute (392.3/hr, avg 536/hr), 539 store (261.5/hr, avg 482.3/hr)
+   -- 2026-12-30 06:12:45 (1h 15m 9.06s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 423 compute, 40 store | completed: 1062 lookup (0/day, avg 14.13/min), 639 compute (296.4/hr, avg 510.2/hr), 599 store (444.7/hr, avg 478.2/hr)
+   -- 2026-12-30 06:18:26 (1h 20m 49.7s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 363 compute, 60 store | completed: 1062 lookup (0/day, avg 13.14/min), 699 compute (10.57/min, avg 518.9/hr), 639 store (422.7/hr, avg 474.3/hr)
+   -- 2026-12-30 06:29:33 (1h 31m 57.5s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 263 compute, 60 store | completed: 1062 lookup (0/day, avg 11.55/min), 799 compute (539.1/hr, avg 521.3/hr), 739 store (539.1/hr, avg 482.2/hr)
+   -- 2026-12-30 06:44:06 (1h 46m 29.8s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 163 compute, 60 store | completed: 1062 lookup (0/day, avg 598.3/hr), 899 compute (412.7/hr, avg 506.5/hr), 839 store (412.7/hr, avg 472.7/hr)
+   -- 2026-12-30 06:50:56 (1h 53m 19.7s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 123 compute, 40 store | completed: 1062 lookup (0/day, avg 562.3/hr), 939 compute (351.4/hr, avg 497.1/hr), 899 store (527/hr, avg 476/hr)
+   -- 2026-12-30 06:57:38 (2h 1.83s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 63 compute, 60 store | completed: 1062 lookup (0/day, avg 530.9/hr), 999 compute (537.1/hr, avg 499.4/hr), 939 store (358.1/hr, avg 469.4/hr)
+   -- 2026-12-30 07:03:27 (2h 5m 51.5s running): 0/2 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 23 compute, 40 store | completed: 1062 lookup (0/day, avg 506.3/hr), 1039 compute (411.8/hr, avg 495.3/hr), 999 store (10.3/min, avg 476.2/hr)
+   -- ALL WORK ITEMS COMPLETE in time 2h 10m 12.7s
+      Queue summary: 1062 lookup (avg 489.4/hr), 1062 compute (avg 489.4/hr), 1062 store (avg 489.4/hr)
+[36m(Datastore pid=91785)[0m @@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(Datastore pid=91785)[0m |  Omega_m = 0.3111[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=91785)[0m |  Omega_cc = 0.6889[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=91785)[0m |  Omega_r = 9.138e-05[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=91785)[0m |  present-day energy density = 8.6e-24 g/m^3[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=91785)[0m |  matter-radiation equality at z = 3404[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=91785)[0m |  matter-Lambda equality at z = 0.3034[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=91785)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=91785)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=91785)[0m @@ Parametrized equation-of-state LambdaCDM-like model "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=91785)[0m |  equation of state = "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038)", max_z = 1e+20[32m [repeated 3x across cluster][0m

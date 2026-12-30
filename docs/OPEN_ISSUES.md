@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-29 · **166 open** across twenty-two campaigns.
+**Last updated:** 2026-12-30 · **166 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -846,13 +846,13 @@ to DatastoreKit, where it stays open (`docs/OPEN_ISSUES.md` §1.2 there); its ro
 [`prompts/perturbation-sound-speed/`](../prompts/perturbation-sound-speed/README.md) was seeded on 2026-09-29 with an audit and
 planned on 2026-12-24: two prompts, landed on 2026-12-26 and 2026-12-28. It switched the $c_s^2$ that the transfer function reads from $p/\rho$ to
 $dp/d\rho$, and nothing else, and certified it with rehearsal pairs. **It comes before `handover` 29a, 30a and 30b** (`handover` README §3). Its planning found a separate
-error that the switch does not cure, now assigned to §1.27.
+error that the switch does not cure, closed on 2026-12-30 by §1.27's campaign.
 
 | Issue | Board | Hook |
 |---|---|---|
 | `[00-the-matter-weighting-of-cs2-is-p-over-rho]` | perturbation-sound-speed | `wPerturbations` weights the plasma by $\rho_r/(\rho_r+\rho_m)$ on every model, which is $p/\rho$ and not $dp/d\rho$. Left alone by the user's decision; effect on the source integral not measured. |
 | `[02-gkwkb-metadata-reused-is-not-declared-volatile]` | perturbation-sound-speed | `GkWKBIntegration.metadata.reused` depends on scheduling but is not declared volatile, so `store_value_diff` exits 1 on two builds that agree in every value. No value is wrong. |
-| `[02-qcd-levin-integrals-take-longer-per-evaluation]` | perturbation-sound-speed | After the switch the QCD source integrals' Levin part took 23 % longer for 3 % more evaluations. Cost only; cause not shown. |
+| `[02-qcd-levin-integrals-take-longer-per-evaluation]` | perturbation-sound-speed | After the switch the QCD source integrals' Levin part took 23 % longer for 3 % more evaluations. Cost only; cause not shown. **Narrowed 2026-12-30:** the after side repeats to 0.4 %, so it is not scatter. |
 
 ### 1.17 The A3 v2 readiness campaign
 
@@ -1062,16 +1062,16 @@ them. **Each stays on that board**, which is the record.
 
 ### 1.27 The consistent QCD equation of state campaign
 
-[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28, and has five prompts, four of them landed. `QCD_Cosmology` stays as it is, for comparison with
+[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28, and has five prompts, all landed by 2026-12-30. `QCD_Cosmology` stays as it is, for comparison with
 published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c_s^2$ come from one pressure function. **It comes before `handover` 29a.**
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[03-the-knot-spacing-moves-ts-amplitude-above-1e7]` | qcd-consistent-eos | **Narrowed 2026-12-29:** the fit's spacing stays at 0.1 (D11), since finer knots only follow corners of the table. Left: 04 states 0.6 % on $T$'s amplitude for $k > 10^7$/Mpc from the construction |
+| `[04-the-low-k-difference-has-no-store-behind-it]` | qcd-consistent-eos | Below 4e5/Mpc the source integral's amplitude differs between the two QCD cosmologies by up to 13 %, from the choice of $c_s^2$ around $e^\pm$ annihilation. From the direct solution only: no QCD store reaches below 2e6/Mpc. Low-$k$ builds are to be planned, at the user's word |
+| `[04-the-production-k-grid-was-chosen-for-a-pbh-spike]` | qcd-consistent-eos | The 50 production $k$, 1e5–3e8/Mpc, were set in 2024 for a solar-mass black-hole spike, not for the QCD transition. The crossover ($k\approx2\times10^6$) is inside; whether the ends and the density suffice is not measured. The user wants the range and density revisited, not necessarily now |
 | `[02a-the-qcd-source-grid-follows-differencing-noise]` | qcd-consistent-eos | `main.py` differences $H$ and $c_s^2$ to set the grid's density, and about 190 of `QCD_Cosmology`'s 2034 nodes come from the noise. Denser than needed, not less accurate; for after 04, when that cosmology may move |
 | `[03-the-recorded-steps-in-h-leave-out-the-step-in-t]` | qcd-consistent-eos | `QCD_EOS`'s docstrings say $H$ steps by 4.4e-4 at 10 keV and 1.0e-4 at 120 MeV; it steps by 2.0e-3 and 1.4e-4, because $T(z)$ steps too. Text only: both points are declared, so no value is wrong |
 | `[02-two-levin-test-modules-import-each-other]` | qcd-consistent-eos | `test_levin_chase_stop` and `test_levin_cc_estimate` import each other, so the first cannot be run alone; the root's own command passes |
-| `[00-the-g-rho-and-g-s-fits-disagree]` | perturbation-sound-speed | The $g_\rho$ and $g_s$ fits do not satisfy $d\rho = T\,ds$ together: the $w$ implied by the code's own $H$ is off `wBackground` by up to 0.032 at 0.145 GeV. Assigned 2026-12-28. |
 
 ---
 

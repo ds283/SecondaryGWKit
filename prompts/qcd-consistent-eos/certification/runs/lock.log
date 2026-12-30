@@ -1,0 +1,14 @@
+2026-12-29 21:23:34 +0000 acquire
+acquired the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock) for SecondaryGWKit: qcd-consistent-eos prompt 04 Part A: three rehearsal builds L Q C, about 15 h
+2026-12-29 21:23:39 +0000 set-pid 55699 (L)
+recorded pid 55699 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+2026-12-29 21:57:51 +0000 set-pid 59139 (Q)
+recorded pid 59139 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+2026-12-30 04:53:54 +0000 set-pid 91739 (C)
+recorded pid 91739 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+2026-12-30 07:16:34 +0000 ray-processes
+2026-12-30 07:16:40 +0000 release
+released the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock)
+2026-12-30 07:16:44 +0000 status
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes: no temp dir given

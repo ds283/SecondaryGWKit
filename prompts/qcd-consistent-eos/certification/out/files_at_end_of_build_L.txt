@@ -1,0 +1,5 @@
+var/datastores/consistent-eos-04-lcdm-shard0000.sqlite
+var/datastores/consistent-eos-04-lcdm-shard0001.sqlite
+var/datastores/consistent-eos-04-lcdm-shard0002.sqlite
+var/datastores/consistent-eos-04-lcdm-shard0003.sqlite
+var/datastores/consistent-eos-04-lcdm.sqlite

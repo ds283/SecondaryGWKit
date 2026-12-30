@@ -1,0 +1,27 @@
+# L: /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-04/readings/L.jsonl.gz
+#   sha256 0c001ca9f86e9b650bb9f606d6f2e0c0e003f56d6139cc249ae6eb20c1cdcb54
+redshift rows 1159
+BackgroundModelValue rows (source redshifts) 1159
+distinct response redshifts in QuadSourceIntegral 96
+QuadSourceIntegral rows 864
+TkWKBIntegration: 3 rows, ep_junction_efolds {5: 3}, pieces 3
+GkWKBIntegration: 3477 rows, ep_junction_efolds {5: 3477}, pieces 3477
+# Q: /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-04/readings/Q.jsonl.gz
+#   sha256 5552ec395ba740f7f4c3bca625b5d1bbfca99b6c7a8b7ae316d38913ca34f3df
+redshift rows 1468
+BackgroundModelValue rows (source redshifts) 1468
+distinct response redshifts in QuadSourceIntegral 129
+QuadSourceIntegral rows 1161
+TkWKBIntegration: 3 rows, ep_junction_efolds {5: 3}, pieces 10
+GkWKBIntegration: 4404 rows, ep_junction_efolds {5: 4404}, pieces 9728
+# C: /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-04/readings/C.jsonl.gz
+#   sha256 02423d16633e1e89c0d0a72394ccaf38fdc21fcd7d2b19dbcacb53ff889d8187
+redshift rows 1417
+BackgroundModelValue rows (source redshifts) 1417
+distinct response redshifts in QuadSourceIntegral 118
+QuadSourceIntegral rows 1062
+TkWKBIntegration: 3 rows, ep_junction_efolds {6: 3}, pieces 3
+GkWKBIntegration: 4251 rows, ep_junction_efolds {6: 4251}, pieces 4251
+# declared break points between z = 250 and 1e19, kind='all'
+QCD_Cosmology: 3
+QCD_Consistent_Cosmology: 0

@@ -1,0 +1,11 @@
+# Q5, sums over the QuadSourceIntegral rows, pair qcd
+# before var/perturbation-sound-speed-02/readings/Q-a.jsonl.gz sha256 32af37b74f62b138dc8d7dcd54561d5c07e5f0d4ba7e27edf37a86e38764d137
+# after var/qcd-consistent-eos-04/readings/Q.jsonl.gz sha256 5552ec395ba740f7f4c3bca625b5d1bbfca99b6c7a8b7ae316d38913ca34f3df
+rows before 1161, after 1161
+column | sum before | sum after | after/before
+compute_time | 146234 | 145639 | 0.9959
+analytic_compute_time | 3323.29 | 3302.96 | 0.9939
+WKB_Levin_elapsed | 142458 | 141890 | 0.9960
+numeric_quad_compute_time | 0.489076 | 0.472201 | 0.9655
+WKB_Levin_evaluations | 1.68724e+06 | 1.68724e+06 | 1.0000
+WKB_Levin_num_regions | 218307 | 218307 | 1.0000

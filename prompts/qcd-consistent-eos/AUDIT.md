@@ -226,3 +226,39 @@ Added 2026-12-29, after the user's questions ([`measure_spacing.txt`](measure_sp
 
 **Finer knots follow the table's corners, which are not physical.** They lie at round temperatures: 120, 130, 140, 165, 175, 185, 195, 260, 320 and 380 MeV, to about 1 MeV. Following them moves $g_\rho$ and $g_s$ by at most 0.04 of the quoted error. $c_s^2$ alone carries the effect to $T$, and $G$ does not hold it.
 The $z$ grid is not the cause: twice its nodes move $T$ by 2.7e-5.
+
+## 12. The source integral on the two QCD cosmologies
+
+Added 2026-12-30, by prompt 04 ([`CERTIFICATION.md`](CERTIFICATION.md), [`measure_source.txt`](measure_source.txt), [log](logs/04-certify-and-compare-the-source-integral.md)). Late in time `total`$/(1+z)$ is a free wave, $A\sin(k\tau+\varphi)$. All changes are `QCD_Consistent` less `QCD_Cosmology`.
+
+**The nine modes in the stores,** at $240 \le z < 5000$. The parts are from the direct solution above 10 keV, in units of $10^{-3}$ of $\ln A$; "construction" is the larger effect of a knot spacing of 0.14 and of smoothing the table's step at 0.12 GeV.
+
+| $k$, $q$, $r$ [1/Mpc] | $\ln A$ | $\varphi$ [rad] | 1a | 2 | 3 | 4 and 5 | construction |
+|---|---|---|---|---|---|---|---|
+| 2e6, 2e6, 2e6 | −0.0003 | +0.0014 | −1.37 | +0.70 | −0.08 | −0.23 | 0.06 |
+| 2e6, 2.449e7, 2.449e7 | **−0.0109** | −0.0060 | −1.57 | +6.57 | −16.0 | 0.00 | 0.42 |
+| 2e6, 3e8, 3e8 | +0.0017 | +0.0032 | −1.53 | +2.18 | +0.52 | 0.00 | 0.05 |
+| 2.449e7, 2e6, 2.449e7 | **+0.0200** | +0.0128 | −2.29 | +26.9 | −2.16 | −0.20 | 1.73 |
+| 2.449e7, 2.449e7, 2.449e7 | **+0.0116** | −0.0359 | −1.31 | +32.6 | −21.0 | −0.01 | 0.76 |
+| 2.449e7, 3e8, 3e8 | +0.0013 | −0.0035 | −1.53 | +7.62 | −4.73 | 0.00 | 0.09 |
+| 3e8, 2e6, 3e8 | not resolved | not resolved | −1.83 | +1.41 | −0.97 | −0.07 | **4.12** |
+| 3e8, 2.449e7, 3e8 | not resolved | −0.0140 | −1.60 | +0.27 | +2.17 | +0.03 | **2.13** |
+| 3e8, 3e8, 3e8 | **−0.0321** | −0.0147 | −1.03 | +221 | −252 | 0.00 | 0.86 |
+
+- **The construction of the fit is worth at most 0.41 %.** Where it exceeds the difference, in the two modes marked, there is no result about the physics.
+- **The data is another matter:** the published fits made consistent, in place of the table, move $A$ by up to 25 %, at $(3\times10^8)^3$.
+- **§11's step 5 does not reach these modes.** It lowers $T^2$ by 14 %, but after their source has died away.
+
+**Over the 50 production $k$, for $q=r=k$,** from the direct solution alone:
+
+| $k$ [1/Mpc] | median $\lvert\Delta\ln A\rvert$ | largest | mostly from |
+|---|---|---|---|
+| below 4e5 | **3.0e-2** | **+0.13** at 1e5 | step 5 |
+| 4e5 to 5e6 | 8.2e-4 | 2.7e-3 at 4.3e6 | several |
+| 5e6 to 2e7 | 6.3e-3 | 1.2e-2 at 7.0e6 | 2 and 3 |
+| above 2e7 | 7.0e-3 | −3.2e-2 at 3.0e8 | 2 and 3, up to 0.26 each |
+
+**Two regions, and two epochs.**
+- **High $k$: the QCD crossover.** At $k = 3\times10^8$ the change is not there at $z = 5\times10^{12}$ and is complete by $5\times10^{11}$. That spans the time when $c_s^2$ is below 1/4 ($z$ from 0.9 to 1.86e12, 0.124 to 0.208 GeV). There a triangle with $q=r=k$ passes through resonance, $(q+r)c_s = k$. That the resonance is what makes it so sensitive is plausible and was not tested.
+- **Low $k$: electron–positron annihilation.** At $k = 10^5$ the change arises at $z$ from 2.5e9 to 4e8. It is D2's: $dp/d\rho$ of all the radiation against the plasma's own $c_s^2$. The least $c_s^2$ there is 0.298 and 0.270.
+  **No store reaches below $2\times10^6$/Mpc on either cosmology,** so the 13 % is not yet confirmed by production.
