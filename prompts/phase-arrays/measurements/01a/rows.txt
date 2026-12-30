@@ -1,0 +1,36 @@
+== the code of 01a; the laptop, three rows at a time, all three passes interleaved
+2e6 2e6 2e6 9.09e6: computed in 11.4 s (stored: 90.8 s); same as stored: True, 0 differences; total -3.486525079980e-18 stored -3.486525079980e-18 abserr 2.8e-25
+3e8 3e8 3e8 1.44e8: computed in 13.0 s (stored: 97.5 s); same as stored: True, 0 differences; total 2.334134907212e-23 stored 2.334134907212e-23 abserr 1.6e-27
+2e6 2.449e7 2.449e7 9.2e6: computed in 9.8 s (stored: 88.3 s); same as stored: True, 0 differences; total 3.277048897464e-20 stored 3.277048897464e-20 abserr 4.2e-27
+2.449e7 2e6 2.449e7 1.2e7: computed in 8.2 s (stored: 55.7 s); same as stored: True, 0 differences; total 4.920188450179e-22 stored 4.920188450179e-22 abserr 1.8e-26
+3e8 2.449e7 3e8 1.44e8: computed in 7.0 s (stored: 54.1 s); same as stored: True, 0 differences; total 4.625902115700e-24 stored 4.625902115700e-24 abserr 3.2e-26
+2e6 3e8 3e8 1e7: computed in 8.8 s (stored: 78.2 s); same as stored: True, 0 differences; total 1.241950675541e-21 stored 1.241950675541e-21 abserr 2.3e-26
+2.449e7 3e8 3e8 1e9: computed in 8.1 s (stored: 77.1 s); same as stored: True, 0 differences; total 1.839751700191e-21 stored 1.839751700191e-21 abserr 2.2e-25
+3e8 2e6 3e8 1e9: computed in 5.3 s (stored: 31.1 s); same as stored: True, 0 differences; total -3.938674299174e-23 stored -3.938674299174e-23 abserr 1.3e-25
+2e6 2e6 2e6 1e10: computed in 4.2 s (stored: 18.5 s); same as stored: True, 0 differences; total 7.834324902304e-15 stored 7.834324902304e-15 abserr 8.3e-22
+2.449e7 2.449e7 2.449e7 1e11: computed in 4.3 s (stored: 19.4 s); same as stored: True, 0 differences; total 5.335254071361e-17 stored 5.335254071361e-17 abserr 5.4e-22
+sum 80.1 s
+== the same once more; the laptop, three rows at a time, all three passes interleaved
+2e6 2e6 2e6 9.09e6: computed in 11.3 s (stored: 90.8 s); same as stored: True, 0 differences; total -3.486525079980e-18 stored -3.486525079980e-18 abserr 2.8e-25
+3e8 3e8 3e8 1.44e8: computed in 13.0 s (stored: 97.5 s); same as stored: True, 0 differences; total 2.334134907212e-23 stored 2.334134907212e-23 abserr 1.6e-27
+2e6 2.449e7 2.449e7 9.2e6: computed in 9.8 s (stored: 88.3 s); same as stored: True, 0 differences; total 3.277048897464e-20 stored 3.277048897464e-20 abserr 4.2e-27
+2.449e7 2e6 2.449e7 1.2e7: computed in 8.2 s (stored: 55.7 s); same as stored: True, 0 differences; total 4.920188450179e-22 stored 4.920188450179e-22 abserr 1.8e-26
+3e8 2.449e7 3e8 1.44e8: computed in 6.9 s (stored: 54.1 s); same as stored: True, 0 differences; total 4.625902115700e-24 stored 4.625902115700e-24 abserr 3.2e-26
+2e6 3e8 3e8 1e7: computed in 9.1 s (stored: 78.2 s); same as stored: True, 0 differences; total 1.241950675541e-21 stored 1.241950675541e-21 abserr 2.3e-26
+2.449e7 3e8 3e8 1e9: computed in 7.9 s (stored: 77.1 s); same as stored: True, 0 differences; total 1.839751700191e-21 stored 1.839751700191e-21 abserr 2.2e-25
+3e8 2e6 3e8 1e9: computed in 5.3 s (stored: 31.1 s); same as stored: True, 0 differences; total -3.938674299174e-23 stored -3.938674299174e-23 abserr 1.3e-25
+2e6 2e6 2e6 1e10: computed in 4.2 s (stored: 18.5 s); same as stored: True, 0 differences; total 7.834324902304e-15 stored 7.834324902304e-15 abserr 8.3e-22
+2.449e7 2.449e7 2.449e7 1e11: computed in 4.1 s (stored: 19.4 s); same as stored: True, 0 differences; total 5.335254071361e-17 stored 5.335254071361e-17 abserr 5.4e-22
+sum 79.8 s
+== the code of 01, at 2fe75e536; the laptop, three rows at a time, all three passes interleaved
+2e6 2e6 2e6 9.09e6: computed in 21.9 s (stored: 90.8 s); same as stored: True, 0 differences; total -3.486525079980e-18 stored -3.486525079980e-18 abserr 2.8e-25
+3e8 3e8 3e8 1.44e8: computed in 23.7 s (stored: 97.5 s); same as stored: True, 0 differences; total 2.334134907212e-23 stored 2.334134907212e-23 abserr 1.6e-27
+2e6 2.449e7 2.449e7 9.2e6: computed in 19.8 s (stored: 88.3 s); same as stored: True, 0 differences; total 3.277048897464e-20 stored 3.277048897464e-20 abserr 4.2e-27
+2.449e7 2e6 2.449e7 1.2e7: computed in 14.4 s (stored: 55.7 s); same as stored: True, 0 differences; total 4.920188450179e-22 stored 4.920188450179e-22 abserr 1.8e-26
+3e8 2.449e7 3e8 1.44e8: computed in 13.4 s (stored: 54.1 s); same as stored: True, 0 differences; total 4.625902115700e-24 stored 4.625902115700e-24 abserr 3.2e-26
+2e6 3e8 3e8 1e7: computed in 18.8 s (stored: 78.2 s); same as stored: True, 0 differences; total 1.241950675541e-21 stored 1.241950675541e-21 abserr 2.3e-26
+2.449e7 3e8 3e8 1e9: computed in 16.8 s (stored: 77.1 s); same as stored: True, 0 differences; total 1.839751700191e-21 stored 1.839751700191e-21 abserr 2.2e-25
+3e8 2e6 3e8 1e9: computed in 8.3 s (stored: 31.1 s); same as stored: True, 0 differences; total -3.938674299174e-23 stored -3.938674299174e-23 abserr 1.3e-25
+2e6 2e6 2e6 1e10: computed in 5.4 s (stored: 18.5 s); same as stored: True, 0 differences; total 7.834324902304e-15 stored 7.834324902304e-15 abserr 8.3e-22
+2.449e7 2.449e7 2.449e7 1e11: computed in 5.2 s (stored: 19.4 s); same as stored: True, 0 differences; total 5.335254071361e-17 stored 5.335254071361e-17 abserr 5.4e-22
+sum 147.7 s

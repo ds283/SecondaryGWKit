@@ -82,7 +82,7 @@ Each is a script and its output in [`plan-checks/`](plan-checks/). All but the f
 
 ## 6. After this campaign
 
-*Rewritten 2026-12-30 with measurements on 01's code, on the user's question: is this the best the solver can do without splines, and can values be reused?* **No, it is not the best, and yes, they can.** Item 1 is prompt 01a; the rest is not planned.
+*Rewritten 2026-12-30 with measurements on 01's code, on the user's question: is this the best the solver can do without splines, and can values be reused?* **No, it is not the best, and yes, they can.** Item 1 is prompt 01a, landed the same day: the ten rows of §1 take 80.1 s, not 147.7. The rest is not planned.
 
 | What | Gain | Values |
 |---|---|---|

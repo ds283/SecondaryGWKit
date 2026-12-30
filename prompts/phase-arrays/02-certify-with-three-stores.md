@@ -1,7 +1,7 @@
 # Prompt 02 — certify with three stores
 
 **Campaign:** [`README.md`](README.md) · **Board item:** **A4** · **Board:** [`IMPLEMENTATION_STATE.md`](IMPLEMENTATION_STATE.md)
-**Written:** 2026-12-30, at `a03a4b189`, before 01. **Amended the same day:** it runs after 01a and certifies both. **Read §1 and P3 again once 01a has landed.**
+**Written:** 2026-12-30, at `a03a4b189`, before 01. **Amended the same day:** it runs after 01a and certifies both. P3 and C's wall time were restated when 01a landed, from [its ten rows](measurements/01a/rows.txt).
 **Where it runs:** the Mac Studio, under the rehearsal lock: three builds, up to about 10 hours, and probably much less (§2). The record is committed on the laptop.
 **Changes production:** no. **Commits:** one, of records. **Closes:** nothing. **Recommended model:** Sonnet for the builds, Opus for the record.
 
@@ -22,7 +22,7 @@
 
 | Slug | `--models` | $k$ [1/Mpc] | Old wall time | New |
 |---|---|---|---|---|
-| C | `QCD_Consistent` | 2e6 to 3e8 | 2 h 14 min | about 40 min with 01 alone, from README §1's ratio; 01a restates it |
+| C | `QCD_Consistent` | 2e6 to 3e8 | 2 h 14 min | about 25 min: the integrals 17 min on six workers, from 01a's ten rows, and the 5 min or so that the old build spent on the rest |
 | L | `LambdaCDM` | 1e5 to 1e6 | 33 min | not predicted |
 | Q | `QCD_Cosmology` | 2e6 to 3e8 | 6 h 54 min | not predicted: $H$ gains only 2 times there |
 
@@ -42,7 +42,7 @@ The record opens with these, answered with numbers.
 **Predictions, fixed now:**
 - **P1.** `--compare`, with no `--pair`, finds no difference in any computed value of any class, in all three pairs. The one exception is the key `reused` in `GkWKBIntegration`'s metadata, which depends on scheduling (24 rows on LambdaCDM and 34 on `QCD_Cosmology` last time). So exit 1 is expected, and exit 2 is a stop. Unlike last time, no class is on one side only.
 - **P2.** `WKB_Levin_evaluations` and `WKB_Levin_num_regions` have the same sums on both sides: 685,628 and 86,256 on `QCD_Consistent`. The solver visits the same regions.
-- **P3.** On `QCD_Consistent` the summed `compute_time` falls from 46,534 s by a factor between 3 and 5. *This is for 01 alone; 01a restates it from its ten rows.*
+- **P3.** On `QCD_Consistent` the summed `compute_time` falls from 46,534 s by a factor between 6 and 9. *01a's ten rows took 7.6 times less than stored, between 4.4 and 9.5 times row by row. A straight line through them, applied to the 1,062 stored times, gives 6,150 s, a factor of 7.6. For 01 alone the prediction was 3 to 5.*
 
 ## 4. Acceptance
 

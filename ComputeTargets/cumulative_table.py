@@ -157,6 +157,8 @@ class CumulativeTable:
         self._breaks_list = self._breaks.tolist()
 
         self._f = f
+        # the last array end_partial() was given, as bytes, and its answer
+        self._last_grid = (None, None)
         self._evaluations = 0
         self._build_evaluations = 0
 
@@ -373,10 +375,21 @@ class CumulativeTable:
         integrand call, on a node). So ``T(z) = T(z_j) - p`` and
         ``delta(z_a, z_b) = node_term(j_a, j_b) + (p_b - p_a)``.
 
-        ``z`` may be a one-dimensional array; ``j`` and ``p`` are then arrays.
+        ``z`` may be a one-dimensional array; ``j`` and ``p`` are then arrays, and cannot be written
+        to. The answer for the last array is kept, because two transfer functions that share a sound
+        horizon ask for the same grid one after the other. One grid and no more: a table outlives the
+        integrals that read it.
         """
         if isinstance(z, np.ndarray):
-            return self._end_partial_on_array(z)
+            z = np.asarray(z, dtype=float)
+            grid = z.tobytes()
+            last, answer = self._last_grid
+            if grid != last:
+                answer = self._end_partial_on_array(z)
+                for array in answer:
+                    array.flags.writeable = False
+                self._last_grid = (grid, answer)
+            return answer
 
         z = float(z)
         j, on_grid = self._locate(z)

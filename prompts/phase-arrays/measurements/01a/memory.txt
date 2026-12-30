@@ -1,0 +1,53 @@
+== each row in a process of its own; the last is the store's busiest
+2e+06 2e+06 2e+06 9.09e+06: 11.5 s, 1659 solver evaluations, 0 differences from the store; resident before 286 MB, highest +42, after +37
+3e+08 3e+08 3e+08 1.44e+08: 13.4 s, 1303 solver evaluations, 0 differences from the store; resident before 287 MB, highest +45, after +40
+2e+06 2.449e+07 2.449e+07 9.2e+06: 10.3 s, 1627 solver evaluations, 0 differences from the store; resident before 289 MB, highest +53, after +27
+2.449e+07 2e+06 2.449e+07 1.2e+07: 8.6 s, 937 solver evaluations, 0 differences from the store; resident before 292 MB, highest +28, after +9
+3e+08 2.449e+07 3e+08 1.44e+08: 7.1 s, 513 solver evaluations, 0 differences from the store; resident before 294 MB, highest +19, after +19
+2e+06 3e+08 3e+08 1e+07: 8.8 s, 915 solver evaluations, 0 differences from the store; resident before 288 MB, highest +47, after +44
+3e+08 2e+06 3e+08 1e+09: 5.5 s, 529 solver evaluations, 0 differences from the store; resident before 294 MB, highest +17, after +12
+2.449e+07 3e+08 3e+08 1e+09: 7.9 s, 787 solver evaluations, 0 differences from the store; resident before 288 MB, highest +38, after +35
+2e+06 2e+06 2e+06 1e+10: 4.3 s, 107 solver evaluations, 0 differences from the store; resident before 290 MB, highest +14, after +10
+2.449e+07 2.449e+07 2.449e+07 1e+11: 4.4 s, 83 solver evaluations, 0 differences from the store; resident before 289 MB, highest +14, after +10
+2e+06 2.449e+07 2.449e+07 189765: 12.7 s, 2387 solver evaluations, 0 differences from the store; resident before 293 MB, highest +60, after +56
+== the ten rows in turn, in one process
+2e+06 2e+06 2e+06 9.09e+06: 11.7 s, 1659 solver evaluations, 0 differences from the store; resident before 286 MB, highest +42, after +37
+3e+08 3e+08 3e+08 1.44e+08: 13.8 s, 1303 solver evaluations, 0 differences from the store; resident before 324 MB, highest +10, after -11
+2e+06 2.449e+07 2.449e+07 9.2e+06: 10.3 s, 1627 solver evaluations, 0 differences from the store; resident before 313 MB, highest +5, after +5
+2.449e+07 2e+06 2.449e+07 1.2e+07: 8.3 s, 937 solver evaluations, 0 differences from the store; resident before 319 MB, highest +4, after +4
+3e+08 2.449e+07 3e+08 1.44e+08: 7.0 s, 513 solver evaluations, 0 differences from the store; resident before 323 MB, highest +6, after +6
+2e+06 3e+08 3e+08 1e+07: 9.0 s, 915 solver evaluations, 0 differences from the store; resident before 330 MB, highest +4, after +3
+2.449e+07 3e+08 3e+08 1e+09: 8.0 s, 787 solver evaluations, 0 differences from the store; resident before 332 MB, highest +0, after -1
+3e+08 2e+06 3e+08 1e+09: 5.3 s, 529 solver evaluations, 0 differences from the store; resident before 332 MB, highest +2, after +2
+2e+06 2e+06 2e+06 1e+10: 4.2 s, 107 solver evaluations, 0 differences from the store; resident before 334 MB, highest +4, after +4
+2.449e+07 2.449e+07 2.449e+07 1e+11: 4.2 s, 83 solver evaluations, 0 differences from the store; resident before 337 MB, highest +0, after +0
+== the ten rows in turn, in one process, with the code of 01 (2fe75e536)
+2e+06 2e+06 2e+06 9.09e+06: 23.6 s, 1659 solver evaluations, 0 differences from the store; resident before 290 MB, highest +10, after +0
+3e+08 3e+08 3e+08 1.44e+08: 27.8 s, 1303 solver evaluations, 0 differences from the store; resident before 292 MB, highest +7, after -11
+2e+06 2.449e+07 2.449e+07 9.2e+06: 20.1 s, 1627 solver evaluations, 0 differences from the store; resident before 282 MB, highest +3, after +2
+2.449e+07 2e+06 2.449e+07 1.2e+07: 14.9 s, 937 solver evaluations, 0 differences from the store; resident before 286 MB, highest +6, after +4
+3e+08 2.449e+07 3e+08 1.44e+08: 13.9 s, 513 solver evaluations, 0 differences from the store; resident before 291 MB, highest +7, after +6
+2e+06 3e+08 3e+08 1e+07: 19.0 s, 915 solver evaluations, 0 differences from the store; resident before 297 MB, highest +4, after +3
+2.449e+07 3e+08 3e+08 1e+09: 17.6 s, 787 solver evaluations, 0 differences from the store; resident before 301 MB, highest +0, after -3
+3e+08 2e+06 3e+08 1e+09: 8.4 s, 529 solver evaluations, 0 differences from the store; resident before 299 MB, highest +2, after +0
+2e+06 2e+06 2e+06 1e+10: 5.4 s, 107 solver evaluations, 0 differences from the store; resident before 299 MB, highest +4, after +4
+2.449e+07 2.449e+07 2.449e+07 1e+11: 5.4 s, 83 solver evaluations, 0 differences from the store; resident before 303 MB, highest +0, after +0
+== the busiest row six times, in one process
+2e+06 2.449e+07 2.449e+07 189765: 13.9 s, 2387 solver evaluations, 0 differences from the store; resident before 286 MB, highest +54, after +51
+2e+06 2.449e+07 2.449e+07 189765: 15.1 s, 2387 solver evaluations, 0 differences from the store; resident before 336 MB, highest +7, after -5
+2e+06 2.449e+07 2.449e+07 189765: 15.3 s, 2387 solver evaluations, 0 differences from the store; resident before 332 MB, highest +1, after -4
+2e+06 2.449e+07 2.449e+07 189765: 13.0 s, 2387 solver evaluations, 0 differences from the store; resident before 329 MB, highest +1, after +1
+2e+06 2.449e+07 2.449e+07 189765: 13.1 s, 2387 solver evaluations, 0 differences from the store; resident before 330 MB, highest +0, after +0
+2e+06 2.449e+07 2.449e+07 189765: 13.0 s, 2387 solver evaluations, 0 differences from the store; resident before 331 MB, highest +0, after +0
+== what the memories held (mode kept)
+2e+06 2e+06 2e+06 9.09e+06: 11.5 s, 1659 solver evaluations, 0 differences from the store; most kept of one quantity: 6544 grids, 3.9 a solver evaluation, and 1137 single points; dropped: 0; answers kept in all: 38184
+3e+08 3e+08 3e+08 1.44e+08: 13.5 s, 1303 solver evaluations, 0 differences from the store; most kept of one quantity: 6498 grids, 5.0 a solver evaluation, and 1310 single points; dropped: 0; answers kept in all: 37547
+2e+06 2.449e+07 2.449e+07 9.2e+06: 10.1 s, 1627 solver evaluations, 0 differences from the store; most kept of one quantity: 7000 grids, 4.3 a solver evaluation, and 1275 single points; dropped: 0; answers kept in all: 40876
+2.449e+07 2e+06 2.449e+07 1.2e+07: 8.0 s, 937 solver evaluations, 0 differences from the store; most kept of one quantity: 4207 grids, 4.5 a solver evaluation, and 974 single points; dropped: 0; answers kept in all: 30438
+3e+08 2.449e+07 3e+08 1.44e+08: 6.6 s, 513 solver evaluations, 0 differences from the store; most kept of one quantity: 2872 grids, 5.6 a solver evaluation, and 833 single points; dropped: 0; answers kept in all: 22476
+2e+06 3e+08 3e+08 1e+07: 8.6 s, 915 solver evaluations, 0 differences from the store; most kept of one quantity: 6137 grids, 6.7 a solver evaluation, and 1406 single points; dropped: 0; answers kept in all: 35482
+2.449e+07 3e+08 3e+08 1e+09: 7.8 s, 787 solver evaluations, 0 differences from the store; most kept of one quantity: 5136 grids, 6.5 a solver evaluation, and 1008 single points; dropped: 0; answers kept in all: 29478
+3e+08 2e+06 3e+08 1e+09: 5.1 s, 529 solver evaluations, 0 differences from the store; most kept of one quantity: 3657 grids, 6.9 a solver evaluation, and 981 single points; dropped: 0; answers kept in all: 17914
+2e+06 2e+06 2e+06 1e+10: 4.1 s, 107 solver evaluations, 0 differences from the store; most kept of one quantity: 741 grids, 6.9 a solver evaluation, and 137 single points; dropped: 0; answers kept in all: 4793
+2.449e+07 2.449e+07 2.449e+07 1e+11: 4.2 s, 83 solver evaluations, 0 differences from the store; most kept of one quantity: 811 grids, 9.8 a solver evaluation, and 145 single points; dropped: 0; answers kept in all: 4865
+2e+06 2.449e+07 2.449e+07 189765: 12.0 s, 2387 solver evaluations, 0 differences from the store; most kept of one quantity: 8350 grids, 3.5 a solver evaluation, and 1800 single points; dropped: 0; answers kept in all: 48917

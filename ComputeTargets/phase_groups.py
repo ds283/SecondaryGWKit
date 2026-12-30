@@ -167,15 +167,19 @@ import numpy as np
 Regime = Tuple[bool, bool, bool]
 Signs = Tuple[int, int, int]
 
-# number of distinct log(1+z') abscissae for which the shared ingredient evaluation is memoised.
-# The Levin driver samples f_sin, f_cos (and every group) on the same Chebyshev nodes of each
-# subregion, so without this every node would cost 2 x (number of groups) evaluations of the
-# amplitude ingredients instead of one.
+# The groups of one build_phase_groups() call are integrated one after another, and the Levin driver
+# samples them mostly on the same nodes of the same subregions. So each phase, frequency and amplitude
+# is remembered (_remembered) and all the groups read one memory. These are the most answers kept for
+# one quantity: single abscissae here, whole grids below.
 INGREDIENT_CACHE_SIZE = 16384
 
-# the same, for abscissae that arrive as arrays: the number of distinct grids. One grid holds 12 to 176
-# abscissae, so this is about as many abscissae as the other.
-GRID_CACHE_SIZE = 1024
+# This must exceed what a row asks for: a group comes back to a grid only after the rest of the group
+# before it, so a memory that is too small has dropped the grid by then and saves nothing (1,024 was,
+# prompts/phase-arrays prompt 01a). Of one quantity a long row keeps 3.5 to 5 grids for each of its solver
+# evaluations: 8,350 for the 2,387 of the longest stored row of QCD_Consistent, for 60 MB in all. The
+# longest of QCD_Cosmology has 10,670, so up to about 53,000. A row that passes the limit is slower, never
+# wrong.
+GRID_CACHE_SIZE = 65536
 
 _FACTOR_NAMES = ("G", "q", "r")
 
@@ -358,7 +362,53 @@ def _check_regime(regime) -> Regime:
 
 
 # ------------------------------------------------------------------------------------------
+# the memory the groups share
+
+
+def _read_only(answer):
+    """`answer`, with every array in it (it may be a tuple of tuples) marked as not to be written to."""
+    if isinstance(answer, np.ndarray):
+        answer.flags.writeable = False
+    elif isinstance(answer, tuple):
+        for item in answer:
+            _read_only(item)
+    return answer
+
+
+def _remembered(f):
+    """
+    f(log_z), computed once for each grid, known by its bytes, and once for each single abscissa.
+
+    Whole grids, not the abscissae in them: that is faster and needs a fifth of the memory
+    (prompts/phase-arrays prompt 01a section 0). The caller is handed the remembered arrays themselves,
+    so they cannot be written to. An exception is not remembered.
+
+    The memory lives as long as the function returned. `f` must not refer to the object that holds that
+    function: in such a cycle the memory would outlast its row, until the garbage collector ran.
+    """
+    # typed: a float and an equal np.float64 are kept apart, since sum() rounds the two differently
+    at_point = lru_cache(maxsize=INGREDIENT_CACHE_SIZE, typed=True)(f)
+
+    @lru_cache(maxsize=GRID_CACHE_SIZE)
+    def at_grid(raw: bytes):
+        return _read_only(f(np.frombuffer(raw)))
+
+    def remembered(log_z):
+        if isinstance(log_z, np.ndarray):
+            # an array cannot be a key; its bytes can
+            return at_grid(np.asarray(log_z, dtype=float).tobytes())
+        return at_point(log_z)
+
+    # as lru_cache would have it
+    remembered.__wrapped__ = f
+    return remembered
+
+
+# ------------------------------------------------------------------------------------------
 # factor adapters
+#
+# An oscillatory factor remembers its phase, its phase mod 2pi and its frequency, for the composed phases
+# of every group. `phase` stays the plain phase: it outlives the row, so nothing is remembered on it.
 
 
 class _SmoothT:
@@ -388,7 +438,13 @@ class _OscillatoryT:
                     f"(a TkSourceFunctions), got {type(functions).__name__}"
                 )
         self._f = functions
-        self.phase = functions.phase
+        self.phase = phase = functions.phase
+        self.raw_theta = _remembered(lambda x: phase.raw_theta(x, x_is_log=True))
+        self.theta_mod_2pi = _remembered(
+            lambda x: phase.theta_mod_2pi(x, x_is_log=True)
+        )
+        # omega and not theta_deriv, because the amplitudes use it too
+        self.omega = _remembered(lambda x: functions.omega(x, z_is_log=True))
 
     def values(self, log_z: float, one_plus_z: float):
         """(M, a, b) with a = (1+z) M d ln M/dz, b = (1+z) M omega."""
@@ -396,13 +452,13 @@ class _OscillatoryT:
         return (
             M,
             one_plus_z * M * self._f.dlnM_dz(log_z, z_is_log=True),
-            one_plus_z * M * self._f.omega(log_z, z_is_log=True),
+            one_plus_z * M * self.omega(log_z),
         )
 
     def theta_deriv(self, log_z: float) -> float:
         """d theta / d log(1+z) = omega (1+z), closed form."""
         one_plus_z = np.exp(log_z) if isinstance(log_z, np.ndarray) else exp(log_z)
-        return self._f.omega(log_z, z_is_log=True) * one_plus_z
+        return self.omega(log_z) * one_plus_z
 
 
 class _SmoothG:
@@ -435,14 +491,19 @@ class _OscillatoryG:
                 "(sin_amplitude or phase is None)"
             )
         self._Gk = Gk
-        self.phase = Gk.phase
+        self.phase = phase = Gk.phase
+        self.raw_theta = _remembered(lambda x: phase.raw_theta(x, x_is_log=True))
+        self.theta_mod_2pi = _remembered(
+            lambda x: phase.theta_mod_2pi(x, x_is_log=True)
+        )
+        # d theta / d log(1+z)
+        self.theta_deriv = _remembered(
+            lambda x: phase.theta_deriv(x, x_is_log=True, log_derivative=True)
+        )
 
     def value(self, log_z: float) -> float:
         """A_G, the sine amplitude."""
         return self._Gk.sin_amplitude(log_z, z_is_log=True)
-
-    def theta_deriv(self, log_z: float) -> float:
-        return self.phase.theta_deriv(log_z, x_is_log=True, log_derivative=True)
 
 
 # ------------------------------------------------------------------------------------------
@@ -482,8 +543,8 @@ def build_phase_groups(
     def evaluate(log_z):
         """
         The (signs, f_sin, f_cos) list at one abscissa, or at every abscissa of an array, with
-        1/H^2 applied. terms_at() caches it, because the Levin driver asks every group's f_sin and
-        f_cos at the same nodes.
+        1/H^2 applied. terms_at() remembers it, because the Levin driver asks every group's f_sin
+        and f_cos at the same nodes.
         """
         one_plus_z = np.exp(log_z) if isinstance(log_z, np.ndarray) else exp(log_z)
         z = one_plus_z - 1.0
@@ -502,26 +563,8 @@ def build_phase_groups(
             )
         )
 
-    at_point = lru_cache(maxsize=INGREDIENT_CACHE_SIZE)(evaluate)
-
-    @lru_cache(maxsize=GRID_CACHE_SIZE)
-    def at_grid(raw: bytes):
-        terms = evaluate(np.frombuffer(raw))
-        # the caller is handed these arrays themselves, so none may be written to
-        for _, *amplitudes in terms:
-            for amplitude in amplitudes:
-                if isinstance(amplitude, np.ndarray):
-                    amplitude.flags.writeable = False
-        return terms
-
-    def terms_at(log_z):
-        if isinstance(log_z, np.ndarray):
-            # an array cannot be a key; its bytes can
-            return at_grid(np.asarray(log_z, dtype=float).tobytes())
-        return at_point(log_z)
-
-    # as lru_cache would have it: tools/filon_reference.py reads the factors from evaluate's closure
-    terms_at.__wrapped__ = evaluate
+    # tools/filon_reference.py reads the factors from the closure of its __wrapped__, evaluate
+    terms_at = _remembered(evaluate)
 
     # the oscillatory constituents, in (G, q, r) order, for phase composition
     constituents = (
@@ -585,9 +628,7 @@ def _signed_sum(terms):
 
 def _composed_raw_theta(active: Sequence):
     def theta(log_z: float) -> float:
-        return _signed_sum(
-            s * factor.phase.raw_theta(log_z, x_is_log=True) for s, factor in active
-        )
+        return _signed_sum(s * factor.raw_theta(log_z) for s, factor in active)
 
     return theta
 
@@ -596,9 +637,7 @@ def _composed_theta_mod_2pi(active: Sequence):
     def theta_mod_2pi(log_z: float) -> float:
         # the signed sum of remainders lies in (-6 pi, 6 pi); sin/cos are periodic, so it is
         # not re-reduced (see the module docstring)
-        return _signed_sum(
-            s * factor.phase.theta_mod_2pi(log_z, x_is_log=True) for s, factor in active
-        )
+        return _signed_sum(s * factor.theta_mod_2pi(log_z) for s, factor in active)
 
     return theta_mod_2pi
 
