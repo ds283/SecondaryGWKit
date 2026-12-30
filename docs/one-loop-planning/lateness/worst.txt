@@ -1,0 +1,43 @@
+## Largest |P_h(x) / final - 1| over every k and every placement of the bump
+model           sigma  rows |   2e+02   4e+02   1e+03   2e+03   4e+03   1e+04   4e+04   1e+05   1e+06
+LambdaCDM         inf     6 |  0.0269  0.0138  0.0056  0.0022  0.0015  0.0005  0.0002  0.0002  0.0001
+LambdaCDM           1    24 |  0.0336  0.0171  0.0069  0.0029  0.0019  0.0007  0.0002  0.0003  0.0001
+LambdaCDM         0.5    24 |  0.0366  0.0186  0.0074  0.0032  0.0023  0.0007  0.0002  0.0003  0.0001
+LambdaCDM         0.1    24 |  0.0443  0.0212  0.0084  0.0043  0.0021  0.0012  0.0006  0.0003  0.0002
+LambdaCDM        0.01     6 |  0.2066  0.0785  0.0290  0.0147  0.0081  0.0044  0.0024  0.0013  0.0003
+LambdaCDM       0.001     6 |  0.6234  0.4754  0.2545  0.1049  0.0340  0.0122  0.0036  0.0020  0.0012
+LambdaCDM      0.0001     6 |  0.7997  0.7200  0.5933  0.4794  0.3516  0.1735  0.0183  0.0068  0.0014
+QCD_Consistent    inf     6 |  0.0282  0.0140  0.0055  0.0024  0.0016  0.0006  0.0001  0.0002  0.0001
+QCD_Consistent      1    24 |  0.0356  0.0178  0.0069  0.0031  0.0020  0.0008  0.0002  0.0002  0.0001
+QCD_Consistent    0.5    24 |  0.0398  0.0202  0.0074  0.0034  0.0023  0.0009  0.0002  0.0002  0.0001
+QCD_Consistent    0.1    24 |  0.0784  0.0366  0.0134  0.0054  0.0023  0.0031  0.0006  0.0003  0.0002
+QCD_Consistent   0.01    30 |  0.6836  0.4748  0.1459  0.0613  0.0498  0.0153  0.0081  0.0068  0.0016
+QCD_Consistent  0.001    30 |  0.8604  0.9747  0.5678  0.1886  0.1131  0.0334  0.0158  0.0112  0.0023
+QCD_Consistent 0.0001     6 |  0.8093  0.9847  0.6759  0.7122  0.7269  0.1075  0.1102  0.1069  0.0101
+
+## A two-time check: P_h changes by less than 0.5 % from one column to the next, yet is off by more than 1 %
+  QCD_Consistent, k = 1e+04, lognormal 0.1 k = 1.6 k_*: from x = 4e+02 to 1e+03 at 1.0101
+  QCD_Consistent, k = 2e+06, lognormal 0.1 k = k_*: from x = 2e+02 to 4e+02 at 0.9898
+  QCD_Consistent, k = 2e+06, lognormal 0.001 k = 2 k_*/sqrt 3: from x = 1e+03 to 2e+03 at 0.9491
+  QCD_Consistent, k = 2e+06, lognormal 0.001 k = 2 k_*/sqrt 3: from x = 2e+03 to 4e+03 at 0.9472
+  QCD_Consistent, k = 2e+06, lognormal 0.0001 k = 2 k_*/sqrt 3: from x = 1e+03 to 2e+03 at 1.1110
+  QCD_Consistent, k = 3e+07, lognormal 0.001 k = 2 k_*/sqrt 3: from x = 1e+04 to 4e+04 at 0.9882
+  QCD_Consistent, k = 3e+07, lognormal 0.001 k = 2 k_*/sqrt 3: from x = 4e+04 to 1e+05 at 0.9888
+  QCD_Consistent, k = 3e+07, lognormal 0.0001 k = 2 k_*/sqrt 3: from x = 1e+04 to 4e+04 at 0.8898
+  QCD_Consistent, k = 3e+07, lognormal 0.0001 k = 2 k_*/sqrt 3: from x = 4e+04 to 1e+05 at 0.8931
+  QCD_Consistent, k = 3e+08, lognormal 0.01 k = 2 k_*/sqrt 3: from x = 2e+02 to 4e+02 at 0.9637
+  QCD_Consistent, k = 3e+08, lognormal 0.01 k = 2 k_*/sqrt 3: from x = 4e+02 to 1e+03 at 0.9637
+  QCD_Consistent, k = 3e+08, lognormal 0.01 k = 2 k_*/sqrt 3: from x = 1e+03 to 2e+03 at 0.9663
+  QCD_Consistent, k = 3e+08, lognormal 0.0001 k = 2 k_*/sqrt 3: from x = 4e+04 to 1e+05 at 0.9883
+  QCD_Consistent, k = 3e+08, lognormal 0.0001 k = 2 k_*/sqrt 3: from x = 1e+05 to 1e+06 at 0.9899
+  QCD_Consistent, k = 1e+05, 1e-03 1.74: from x = 1e+03 to 2e+03 at 1.0350
+  QCD_Consistent, k = 2e+06, 1e-02 1.72: from x = 1e+03 to 2e+03 at 1.0265
+  QCD_Consistent, k = 2e+06, 1e-02 1.72: from x = 2e+03 to 4e+03 at 1.0264
+  QCD_Consistent, k = 3e+07, 1e-02 1.80: from x = 1e+03 to 2e+03 at 0.9889
+  QCD_Consistent, k = 3e+07, 1e-02 1.80: from x = 2e+03 to 4e+03 at 0.9886
+  QCD_Consistent, k = 3e+07, 1e-03 1.74: from x = 1e+04 to 4e+04 at 1.0103
+  QCD_Consistent, k = 3e+07, 1e-03 1.76: from x = 1e+04 to 4e+04 at 1.0158
+  QCD_Consistent, k = 3e+07, 1e-03 1.80: from x = 4e+03 to 1e+04 at 0.9895
+  QCD_Consistent, k = 3e+07, 1e-03 2.00: from x = 2e+02 to 4e+02 at 1.0150
+  QCD_Consistent, k = 3e+08, 1e-02 1.74: from x = 4e+02 to 1e+03 at 0.9571
+  of 1270 pairs of columns that pass the check
