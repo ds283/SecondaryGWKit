@@ -1,0 +1,10 @@
+exp    0 of 200000 differ; lengths 1 to 60 all the same: True
+log    0 of 200000 differ; lengths 1 to 60 all the same: True
+log1p  0 of 200000 differ; lengths 1 to 60 all the same: True
+expm1  0 of 200000 differ; lengths 1 to 60 all the same: True
+sqrt   0 of 200000 differ; lengths 1 to 60 all the same: True
+sin    0 of 200000 differ; lengths 1 to 60 all the same: True
+cos    0 of 200000 differ; lengths 1 to 60 all the same: True
+fmod   0 of 200000 differ
+x**2   281 of 200000 differ; x*x: 0
+sum() of three terms: 43813 of 200000 differ; added one by one: 0

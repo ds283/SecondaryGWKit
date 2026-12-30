@@ -1,0 +1,12 @@
+== k = q = r = 2e6, z_response = 9.09e6
+G+q+r: 8664 points; tables 0.09 s, solver 0.47 s, relative change +1.6e-12
+G+q-r: 8664 points; tables 0.09 s, solver 0.79 s, relative change -1.5e-11
+G-q+r: 8664 points; tables 0.10 s, solver 0.81 s, relative change -1.5e-11
+G-q-r: 8664 points; tables 0.09 s, solver 0.43 s, relative change -6.3e-12
+all four: tables 0.38 s, solver 2.5 s
+== k = q = r = 3e8, z_response = 1.44e8
+G+q+r: 11424 points; tables 0.12 s, solver 0.41 s, relative change +4.3e-13
+G+q-r: 11424 points; tables 0.12 s, solver 0.70 s, relative change +4.9e-13
+G-q+r: 11424 points; tables 0.12 s, solver 0.68 s, relative change +4.9e-13
+G-q-r: 11424 points; tables 0.12 s, solver 0.57 s, relative change +2.8e-12
+all four: tables 0.49 s, solver 2.4 s

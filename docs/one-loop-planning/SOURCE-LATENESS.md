@@ -203,5 +203,5 @@ The one-loop integral wants tens of thousands of $(q,r)$ for each $k$, far more 
 1. **Taken 2026-12-30:** $10^{-4}$ in $P_h$ is the working target. It is not a ruling: if better is within reach we want to know, and falling short is a measurement.
 2. **Taken 2026-12-30:** leave `QCD_Cosmology`'s ripple as it is.
 3. **Taken 2026-12-30:** a stage between $T$, $G$ and `OneLoopIntegral` computes and stores the kernel on panels, as §5a proposes.
-4. How to give the Levin solver its phases and amplitudes as arrays: vectorise production's own callables, or tabulate them ([`LEVIN-PROFILE.md`](levin-profile/LEVIN-PROFILE.md)).
+4. How to give the Levin solver its phases and amplitudes as arrays: vectorise production's own callables, or tabulate them ([`LEVIN-PROFILE.md`](levin-profile/LEVIN-PROFILE.md)). **Decided 2026-12-30:** production's callables first, planned in [`prompts/phase-arrays/`](../../prompts/phase-arrays/README.md). Tables can follow, built from them.
 5. The narrowest bump that the reference should cover.

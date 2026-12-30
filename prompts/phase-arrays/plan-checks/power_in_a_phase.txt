@@ -1,0 +1,6 @@
+(x - 0.5) ** 2         arrays                      value same True, abserr same False
+(x - 0.5) ** 2         arrays, other memory order  value same True, abserr same False
+(x - 0.5) ** 2         loop                        value same True, abserr same True
+(x - 0.5) * (x - 0.5)  arrays                      value same True, abserr same True
+(x - 0.5) * (x - 0.5)  arrays, other memory order  value same True, abserr same True
+(x - 0.5) * (x - 0.5)  loop                        value same True, abserr same True
