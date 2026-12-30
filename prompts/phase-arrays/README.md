@@ -38,7 +38,10 @@ The stored times are the Mac Studio's, with six workers; the others are the lapt
 **Out of scope**
 - **Interpolation tables.** They change values, by about 1e-11 here, and must declare that to the solver (§6).
 - **`QCD_EOS`,** the fits behind `QCD_Cosmology`. They stay point by point. They use `pow`, which does not give the same bits on arrays (§3), and that cosmology is kept only for comparison.
-- The analytic check (3 to 4 s a row), the root finding for stationary points, and evaluating the four phase groups together (§6).
+- The analytic check (3 to 4 s a row), and the root finding for stationary points.
+- Sharing work between the rows of one $(k, q, r)$ (§6).
+
+**Added 2026-12-30:** the four phase groups share the values they compute (prompt 01a). This was out of scope until it was measured.
 
 ## 3. What the planning checks showed
 
@@ -60,9 +63,10 @@ Each is a script and its output in [`plan-checks/`](plan-checks/). All but the f
 | # | Prompt | Where | What it does | Written? |
 |---|---|---|---|---|
 | 01 | [Functions that take arrays](01-functions-that-take-arrays.md) | laptop, worktree, no Ray | the change, its tests, and the ten rows of §1 again | ✍️ yes |
+| 01a | [Share values between the groups](01a-share-values-between-the-groups.md) | laptop, worktree, no Ray | the four Levin integrals of a row stop computing the same values again | ✍️ yes |
 | 02 | [Certify with three stores](02-certify-with-three-stores.md) | Mac Studio, under the lock | rule 7: three whole stores, every value the same; the time saved on each cosmology | ✍️ yes |
 
-02 is written now because its prediction does not depend on how 01 is done: **every value is bit-identical.** Its *before* stores exist, and production code has not changed since they were built, at `6fec29e73`.
+**Order: 01, 01a, 02.** 02's prediction does not depend on how the other two are done: **every value is bit-identical.** Its *before* stores exist, and production code has not changed since they were built, at `6fec29e73`.
 
 ## 5. Rules and acceptance
 
@@ -74,15 +78,15 @@ Each is a script and its output in [`plan-checks/`](plan-checks/). All but the f
 
 **Log format:** front matter (Prompt, Commit, Model, Date, Result), then `## Answers`, `## What shipped`, `## Deviations from the prompt`, `## Verification performed`, `## Observations not acted on`, `## State handed to the next prompt`.
 
-**The campaign is complete when** 01's ten rows and 02's three stores are bit-identical to what is stored, all eight test roots pass, and the time saved on each cosmology is recorded, whatever it is.
+**The campaign is complete when** 01's and 01a's ten rows and 02's three stores are bit-identical to what is stored, all eight test roots pass, and the time saved on each cosmology is recorded, whatever it is.
 
 ## 6. After this campaign
 
-*Rewritten 2026-12-30 with measurements on 01's code, on the user's question: is this the best the solver can do without splines, and can values be reused?* **No, it is not the best, and yes, they can.** None of this is planned yet.
+*Rewritten 2026-12-30 with measurements on 01's code, on the user's question: is this the best the solver can do without splines, and can values be reused?* **No, it is not the best, and yes, they can.** Item 1 is prompt 01a; the rest is not planned.
 
 | What | Gain | Values |
 |---|---|---|
-| **1. Share values between the four groups** of a row | the groups take 7.9 s, not 17.0; 7.9, not 17.9; 5.0, not 10.9: **2.2 times less** ([`reuse.txt`](measurements/reuse.txt)) | **bit-identical**, errors too |
+| **1. Share values between the four groups** of a row | the groups take 7.9 s, not 17.0; 7.9, not 17.9; 5.0, not 10.9: **2.2 times less** ([`reuse.txt`](measurements/reuse.txt)). The design in prompt 01a does better, 2.4 to 2.6 times ([`designs.txt`](measurements/designs.txt)) | **bit-identical**, errors too |
 | **2. Share the integral between the rows** of one $(k, q, r)$ | **up to about 50 times, less in practice**: a build has 118 rows for each triple, and the longest of each add up to 1/53 of the time ([`rows_per_triple.txt`](measurements/rows_per_triple.txt)) | the same integral, not the same bits |
 | **3. Longer arrays:** evaluate many regions in one call | a point costs 12 µs in an array of 44, 2.7 in one of 1,000 (the amplitude; the phases gain 2.6 to 4.6 times) ([`array_size.txt`](measurements/array_size.txt)) | bit-identical, but the solver must work through its regions in another order |
 | **4. Tables built from the arrays** | the solver needs 2.5 s a row, after 0.4 to 0.5 s to build them ([`tables.txt`](plan-checks/tables.txt)) | move by up to 1.5e-11: a new error, to be declared to the solver |
@@ -104,3 +108,4 @@ Each is a script and its output in [`plan-checks/`](plan-checks/). All but the f
 | D1 | Arrays or tables first | **Decided 2026-12-30:** arrays, on the user's word. They change no value, and tables are built from them. |
 | D2 | `QCD_EOS` point by point | **Yes** (§2). Built so in 01. |
 | D3 | 02 before or after `qcd-consistent-eos` 05's low-$k$ builds | **Settled by events, 2026-12-30: after.** 05's builds were already running on the Mac Studio, on the code before 01. |
+| D4 | Share values between the groups before or after 02 | **Before,** on the user's word, 2026-12-30: one set of stores then certifies both. |

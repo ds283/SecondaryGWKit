@@ -1,0 +1,36 @@
+== k = q = r = 2e6, z_response = 9.09e6
+today        17.4 s (3.3, 5.6, 5.7, 2.7); memory grew    7 MB; same values and errors: True
+grids-1024   16.1 s (3.1, 5.2, 5.4, 2.5); memory grew   13 MB; same values and errors: True
+            computed / asked for: G theta 3335/3734 grids, G theta_mod_2pi 7576/7579 grids, G theta_deriv 8775/8792 grids, q theta 3335/3734 grids, q theta_mod_2pi 7576/7579 grids, q omega 13840/17573 grids, r theta 3335/3734 grids, r theta_mod_2pi 7576/7579 grids, r omega 13840/17573 grids, amplitudes 8781/17568 grids
+grids         8.9 s (3.1, 4.3, 0.8, 0.7); memory grew   49 MB; same values and errors: True
+            computed / asked for: G theta 1601/3734 grids, G theta_mod_2pi 3708/7579 grids, G theta_deriv 4074/8792 grids, q theta 1601/3734 grids, q theta_mod_2pi 3708/7579 grids, q omega 6544/13092 grids, r theta 1601/3734 grids, r theta_mod_2pi 3708/7579 grids, r omega 6544/13092 grids, amplitudes 4300/17568 grids
+grids-ends    8.2 s (3.0, 4.1, 0.5, 0.6); memory grew   50 MB; same values and errors: True
+            computed / asked for: G theta 1601/3734 grids, G theta_mod_2pi 3708/7579 grids, G theta_deriv 4074/8792 grids, q theta 1601/3734 grids, q theta_mod_2pi 3708/7579 grids, q omega 6544/13092 grids, r theta 1601/3734 grids, r theta_mod_2pi 3708/7579 grids, r omega 6544/13092 grids, amplitudes 4300/17568 grids
+grids-table   6.8 s (2.5, 3.4, 0.5, 0.5); memory grew   50 MB; same values and errors: True
+            computed / asked for: G theta 1601/3734 grids, G theta_mod_2pi 3708/7579 grids, G theta_deriv 4074/8792 grids, q theta 1601/3734 grids, q theta_mod_2pi 3708/7579 grids, q omega 6544/13092 grids, r theta 1601/3734 grids, r theta_mod_2pi 3708/7579 grids, r omega 6544/13092 grids, amplitudes 4300/17568 grids
+points        9.8 s (3.3, 4.5, 1.2, 0.9); memory grew  259 MB; same values and errors: True
+            computed / asked for: G theta 1134/7468, G theta_mod_2pi 226695/467133, G theta_deriv 125054/280149, q theta 1134/7468, q theta_mod_2pi 226695/467133, q omega 238674/515085, r theta 1134/7468, r theta_mod_2pi 226695/467133, r omega 238674/515085, amplitudes 234936/992106
+== k = q = r = 3e8, z_response = 1.44e8
+today        18.1 s (3.0, 5.2, 5.2, 4.7); memory grew   10 MB; same values and errors: True
+grids-1024   16.8 s (2.8, 4.6, 4.9, 4.5); memory grew   23 MB; same values and errors: True
+            computed / asked for: G theta 4153/4539 grids, G theta_mod_2pi 7003/7093 grids, G theta_deriv 9265/9271 grids, q theta 4153/4539 grids, q theta_mod_2pi 7003/7093 grids, q omega 13993/18528 grids, r theta 4153/4539 grids, r theta_mod_2pi 7003/7093 grids, r omega 13993/18528 grids, amplitudes 9257/18526 grids
+grids         9.4 s (2.8, 3.6, 0.8, 2.2); memory grew   56 MB; same values and errors: True
+            computed / asked for: G theta 1724/4539 grids, G theta_mod_2pi 3582/7093 grids, G theta_deriv 4112/9271 grids, q theta 1724/4539 grids, q theta_mod_2pi 3582/7093 grids, q omega 6498/13637 grids, r theta 1724/4539 grids, r theta_mod_2pi 3582/7093 grids, r omega 6498/13637 grids, amplitudes 4366/18526 grids
+grids-ends    8.3 s (2.7, 3.3, 0.4, 1.9); memory grew   53 MB; same values and errors: True
+            computed / asked for: G theta 1724/4539 grids, G theta_mod_2pi 3582/7093 grids, G theta_deriv 4112/9271 grids, q theta 1724/4539 grids, q theta_mod_2pi 3582/7093 grids, q omega 6498/13637 grids, r theta 1724/4539 grids, r theta_mod_2pi 3582/7093 grids, r omega 6498/13637 grids, amplitudes 4366/18526 grids
+grids-table   6.9 s (2.2, 2.7, 0.4, 1.6); memory grew   54 MB; same values and errors: True
+            computed / asked for: G theta 1724/4539 grids, G theta_mod_2pi 3582/7093 grids, G theta_deriv 4112/9271 grids, q theta 1724/4539 grids, q theta_mod_2pi 3582/7093 grids, q omega 6498/13637 grids, r theta 1724/4539 grids, r theta_mod_2pi 3582/7093 grids, r omega 6498/13637 grids, amplitudes 4366/18526 grids
+points       10.0 s (2.9, 3.7, 1.1, 2.3); memory grew  257 MB; same values and errors: True
+            computed / asked for: G theta 5359/13305, G theta_mod_2pi 219007/437163, G theta_deriv 125124/288243, q theta 5359/13305, q theta_mod_2pi 219007/437163, q omega 234880/519276, r theta 5359/13305, r theta_mod_2pi 219007/437163, r omega 234880/519276, amplitudes 231033/978486
+== k = r = 2.449e7, q = 2e6, z_response = 1.2e7
+today        10.4 s (3.1, 2.9, 2.2, 2.1); memory grew    9 MB; same values and errors: True
+grids-1024    8.0 s (2.9, 2.0, 1.6, 1.5); memory grew   13 MB; same values and errors: True
+            computed / asked for: G theta 1315/3388 grids, G theta_mod_2pi 2779/3595 grids, G theta_deriv 4981/5790 grids, q theta 1315/3388 grids, q theta_mod_2pi 2779/3595 grids, q omega 7400/10784 grids, r theta 1315/3388 grids, r theta_mod_2pi 2779/3595 grids, r omega 7400/10784 grids, amplitudes 4994/11564 grids
+grids         5.9 s (2.8, 1.4, 0.4, 1.3); memory grew   28 MB; same values and errors: True
+            computed / asked for: G theta 1288/3388 grids, G theta_mod_2pi 2191/3595 grids, G theta_deriv 2749/5790 grids, q theta 1288/3388 grids, q theta_mod_2pi 2191/3595 grids, q omega 4207/8696 grids, r theta 1288/3388 grids, r theta_mod_2pi 2191/3595 grids, r omega 4207/8696 grids, amplitudes 2906/11564 grids
+grids-ends    5.2 s (2.7, 1.2, 0.3, 1.1); memory grew   30 MB; same values and errors: True
+            computed / asked for: G theta 1288/3388 grids, G theta_mod_2pi 2191/3595 grids, G theta_deriv 2749/5790 grids, q theta 1288/3388 grids, q theta_mod_2pi 2191/3595 grids, q omega 4207/8696 grids, r theta 1288/3388 grids, r theta_mod_2pi 2191/3595 grids, r omega 4207/8696 grids, amplitudes 2906/11564 grids
+grids-table   4.3 s (2.2, 0.9, 0.3, 0.9); memory grew   30 MB; same values and errors: True
+            computed / asked for: G theta 1288/3388 grids, G theta_mod_2pi 2191/3595 grids, G theta_deriv 2749/5790 grids, q theta 1288/3388 grids, q theta_mod_2pi 2191/3595 grids, q omega 4207/8696 grids, r theta 1288/3388 grids, r theta_mod_2pi 2191/3595 grids, r omega 4207/8696 grids, amplitudes 2906/11564 grids
+points        6.3 s (3.0, 1.5, 0.6, 1.3); memory grew  162 MB; same values and errors: True
+            computed / asked for: G theta 970/6776, G theta_mod_2pi 133731/221453, G theta_deriv 83213/180213, q theta 970/6776, q theta_mod_2pi 133731/221453, q omega 150281/326699, r theta 970/6776, r theta_mod_2pi 133731/221453, r omega 150281/326699, amplitudes 146486/547882
