@@ -1,0 +1,18 @@
+== k = q = r = 2e6, z_response = 9.09e6
+as it is      17.0 s (3.3, 5.5, 5.5, 2.7); same values and errors: True
+one group     13.9 s (2.8, 4.6, 4.4, 2.1); same values and errors: True
+             computed / asked for: q omega 506752/772579, r omega 506752/772579, G theta_deriv 274452/281533, G raw_theta 2892/7476, G table 464536/470316, q raw_theta 2892/7476, q, r table 464536/940632, r raw_theta 2892/7476, G theta_mod_2pi 464532/474601, q theta_mod_2pi 464532/474601, r theta_mod_2pi 464532/474601, amplitudes 491042/496069
+four groups    7.9 s (2.8, 3.6, 0.9, 0.6); same values and errors: True
+             computed / asked for: q omega 238674/516470, r omega 238674/516470, G theta_deriv 125054/281533, G raw_theta 1134/7476, G table 226885/229152, q raw_theta 1134/7476, q, r table 226885/458304, r raw_theta 1134/7476, G theta_mod_2pi 226884/474601, q theta_mod_2pi 226884/474601, r theta_mod_2pi 226884/474601, amplitudes 234936/495884
+== k = q = r = 3e8, z_response = 1.44e8
+as it is      17.9 s (3.0, 5.1, 5.2, 4.7); same values and errors: True
+one group     14.3 s (2.5, 4.2, 4.0, 3.6); same values and errors: True
+             computed / asked for: q omega 499623/774044, r omega 499623/774044, G theta_deriv 282227/290342, G raw_theta 8113/13417, G table 440121/447960, q raw_theta 8113/13417, q, r table 440121/895920, r raw_theta 8113/13417, G theta_mod_2pi 435958/446237, q theta_mod_2pi 435958/446237, r theta_mod_2pi 435958/446237, amplitudes 483698/489259
+four groups    7.9 s (2.5, 2.9, 0.7, 1.7); same values and errors: True
+             computed / asked for: q omega 234915/521376, r omega 234915/521376, G theta_deriv 125159/290342, G raw_theta 5423/13417, G table 223307/226017, q raw_theta 5423/13417, q, r table 223307/452034, r raw_theta 5423/13417, G theta_mod_2pi 219395/446237, q theta_mod_2pi 219395/446237, r theta_mod_2pi 219395/446237, amplitudes 231033/488889
+== k = r = 2.449e7, q = 2e6, z_response = 1.2e7
+as it is      10.9 s (3.1, 2.9, 2.3, 2.6); same values and errors: True
+one group      8.4 s (2.5, 2.1, 1.8, 2.0); same values and errors: True
+             computed / asked for: q omega 285954/451551, r omega 285954/451551, G theta_deriv 175830/181573, G raw_theta 2970/6784, G table 221864/227800, q raw_theta 2970/6784, q, r table 221868/455600, r raw_theta 2970/6784, G theta_mod_2pi 221860/228229, q theta_mod_2pi 221860/228229, r theta_mod_2pi 221860/228229, amplitudes 269974/273957
+four groups    5.0 s (2.5, 1.1, 0.4, 1.0); same values and errors: True
+             computed / asked for: q omega 150281/328060, r omega 150281/328060, G theta_deriv 83213/181573, G raw_theta 970/6784, G table 134189/136128, q raw_theta 970/6784, q, r table 134190/272256, r raw_theta 970/6784, G theta_mod_2pi 134188/228229, q theta_mod_2pi 134188/228229, r theta_mod_2pi 134188/228229, amplitudes 146486/238999

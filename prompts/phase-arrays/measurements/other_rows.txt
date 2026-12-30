@@ -1,0 +1,6 @@
+== k = q = r = 2e6, z_response = 9.09e6 and 1.579e7
+log(1+z') from 16.575 to 24.335; the two rows' spans (16.02225814982786, 24.33538909464033), (16.574931635830232, 24.33538909464033)
+A_G ratio 1, spread 1.1e-12 of it
+theta_G: difference of the rows constant to 1.1e-13 rad, while theta_G runs through 5.88e+04 rad
+theta_q: difference of the rows constant to 0.0e+00 rad, while theta_q runs through 3.39e+04 rad
+theta_r: difference of the rows constant to 0.0e+00 rad, while theta_r runs through 3.39e+04 rad

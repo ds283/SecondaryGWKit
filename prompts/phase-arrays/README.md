@@ -78,13 +78,24 @@ Each is a script and its output in [`plan-checks/`](plan-checks/). All but the f
 
 ## 6. After this campaign
 
-In order of what they would gain. None is planned here.
+*Rewritten 2026-12-30 with measurements on 01's code, on the user's question: is this the best the solver can do without splines, and can values be reused?* **No, it is not the best, and yes, they can.** None of this is planned yet.
 
-1. **Tables built from the arrays.** Building them is now cheap: 0.4 to 0.5 s for a row's four large groups, after which the solver needs 2.5 s, against 17 s with arrays alone ([`tables.txt`](plan-checks/tables.txt)). Values move by up to 1.5e-11. A production version must declare the tables' error to the solver, and needs a certificate that measures differences in place of one that finds none. The natural place is the kernel stage of `OneLoopIntegral`, where a kernel is new and has no stored value to match.
-2. **Evaluating the four groups together.** They ask for the same $G$, $q$ and $r$ phases at mostly different points. When $q = r$, two of the four are the same integral, computed twice.
-3. **The analytic check,** 3 to 4 s a row. It is now about a fifth of the cost of a row.
+| What | Gain | Values |
+|---|---|---|
+| **1. Share values between the four groups** of a row | the groups take 7.9 s, not 17.0; 7.9, not 17.9; 5.0, not 10.9: **2.2 times less** ([`reuse.txt`](measurements/reuse.txt)) | **bit-identical**, errors too |
+| **2. Share the integral between the rows** of one $(k, q, r)$ | **up to about 50 times, less in practice**: a build has 118 rows for each triple, and the longest of each add up to 1/53 of the time ([`rows_per_triple.txt`](measurements/rows_per_triple.txt)) | the same integral, not the same bits |
+| **3. Longer arrays:** evaluate many regions in one call | a point costs 12 µs in an array of 44, 2.7 in one of 1,000 (the amplitude; the phases gain 2.6 to 4.6 times) ([`array_size.txt`](measurements/array_size.txt)) | bit-identical, but the solver must work through its regions in another order |
+| **4. Tables built from the arrays** | the solver needs 2.5 s a row, after 0.4 to 0.5 s to build them ([`tables.txt`](plan-checks/tables.txt)) | move by up to 1.5e-11: a new error, to be declared to the solver |
 
-**The estimate for the kernel stage changes.** `LEVIN-PROFILE.md` assumed about 3 s a kernel, which needs item 1. With arrays alone it is about 17 s.
+1. **Between the groups.** The four groups ask for the same phases, frequencies and amplitudes of $G$, $q$ and $r$. With a memory shared by all four, 227,000 evaluations of each phase serve 475,000 requests. When $q = r$, two of the groups are the same integral, and the second costs almost nothing. **Within one group there is little to gain:** the solver already keeps its own values, and only 1 to 3 % of the points of a phase or an amplitude are repeats. The saving of a fifth there comes from the sound-horizon table, which $q$ and $r$ share, and from $\omega$, which the amplitude and $\theta'$ both use.
+2. **Between the rows.** Two rows of $k = q = r = 2\times10^6$, at $z = 9.09\times10^6$ and $1.579\times10^7$, were compared at the same source redshifts. The Green's function's amplitudes agree to 1.1e-12, and its phases differ by a constant to 1.1e-13 rad while they run through 5.9e4 rad ([`other_rows.txt`](measurements/other_rows.txt)). So each row integrates the same two functions, $\sin$ and $\cos$ of one phase, over a longer or shorter range. Two running integrals, read at each response redshift, would give every row.
+   - *Not measured:* the loss of figures when a row is a small difference of two large running integrals; the part where $G$ is numerical; the real cost. Two integrals in place of one, and an error estimate at every response redshift, take back part of the factor of 53.
+   - This is the change of kernel that `OneLoopIntegral`'s kernel stage proposes ([`docs/one-loop-planning/`](../../docs/one-loop-planning/)), so it belongs there rather than in `QuadSourceIntegral`.
+3. **The analytic check,** 3 to 4 s a row, was about 4 % of the first two rows as stored. It is about a sixth of them now, and would be nearly a third after item 1.
+
+**Tables are not the only source of interpolation error, nor the first.** $\phi$, $\ln M$ and $T(z)$ are splines already, in the phases as they stand. A table would add one more, of a size that can be chosen.
+
+**The estimate for the kernel stage changes.** `LEVIN-PROFILE.md` assumed about 3 s a kernel. With arrays alone it is about 17 s, with item 1 about 8 s, and with item 4 about 3 s.
 
 ## 7. Decisions
 

@@ -1,0 +1,1 @@
+9 triples, 1062 rows, 12.9 h of work; the longest row of each triple adds up to 0.24 h, 1/53 of it

@@ -1,0 +1,6 @@
+arrays of     1: f 431.2, theta 461.0, theta_mod_2pi 386.7, theta_deriv 292.7 us a point
+arrays of    12: f 38.3, theta 42.9, theta_mod_2pi 36.1, theta_deriv 25.6 us a point
+arrays of    44: f 12.0, theta 14.9, theta_mod_2pi 13.4, theta_deriv 7.9 us a point
+arrays of   176: f 4.7, theta 7.1, theta_mod_2pi 6.9, theta_deriv 3.1 us a point
+arrays of  1000: f 2.7, theta 5.1, theta_mod_2pi 5.2, theta_deriv 1.7 us a point
+arrays of 10000: f 2.4, theta 4.9, theta_mod_2pi 5.0, theta_deriv 1.5 us a point
