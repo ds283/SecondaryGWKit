@@ -177,8 +177,9 @@ The one-loop integral wants tens of thousands of $(q,r)$ for each $k$, far more 
 - **So structure in $\mathcal P_\zeta$ needs no new kernels.** The kernel is a polynomial on each panel, and $\mathcal P_\zeta$ is known exactly. A narrow bump needs more points in the
   quadrature, at which the kernel is read from the polynomial. Only the kernel's own structure needs new source integrals.
 - **Production's Levin integral is too slow for this as it stands.** On `QCD_Consistent` at $x > 10^3$ one takes 65 to 75 s in the median ([`levin_times.txt`](lateness/levin_times.txt), Mac Studio, six
-  processes), and a kernel needs two. That is about 350 core-hours for the first case above, and 2,900 for the second with 28 nodes in $\Delta$, for one $k$. It spends about 63 ms on each
-  subregion solve; why was not looked into. This scan's Liouville–Green form takes 0.02 to 0.05 s a kernel.
+  processes), and a kernel needs two. That is about 350 core-hours for the first case above, and 2,900 for the second with 28 nodes in $\Delta$, for one $k$. The solver itself is not
+  the reason: [`LEVIN-PROFILE.md`](levin-profile/LEVIN-PROFILE.md) finds that some 3 s of 85 are its own, and that the rest is the phases and amplitudes evaluated point by point. This scan's
+  Liouville–Green form takes 0.02 to 0.05 s a kernel, but it is less accurate and has no error estimate.
 - **Proposal.** Keep the pipeline's shape: compute first, store, then integrate. A stage between $T$, $G$ and `OneLoopIntegral` computes the kernel panel by panel for each $k$, with $T$ interpolated, at one late redshift.
   It stores a panel as one object holding its node values. `OneLoopIntegral` reads the panels, multiplies by $\mathcal P_\zeta$ and sums. The kernels do not depend on $\mathcal P_\zeta$, so one set serves every spectrum
   whose lateness it meets.
@@ -201,6 +202,6 @@ The one-loop integral wants tens of thousands of $(q,r)$ for each $k$, far more 
 
 1. **Taken 2026-12-30:** $10^{-4}$ in $P_h$ is the working target. It is not a ruling: if better is within reach we want to know, and falling short is a measurement.
 2. **Taken 2026-12-30:** leave `QCD_Cosmology`'s ripple as it is.
-3. Whether to compute and store the kernel on panels for each $k$, with $T$ interpolated, as §5a proposes.
-4. How to make one kernel fast enough: speed up the Levin integral, or use a Liouville–Green form at late times.
+3. **Taken 2026-12-30:** a stage between $T$, $G$ and `OneLoopIntegral` computes and stores the kernel on panels, as §5a proposes.
+4. How to give the Levin solver its phases and amplitudes as arrays: vectorise production's own callables, or tabulate them ([`LEVIN-PROFILE.md`](levin-profile/LEVIN-PROFILE.md)).
 5. The narrowest bump that the reference should cover.

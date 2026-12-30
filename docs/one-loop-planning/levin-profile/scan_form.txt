@@ -1,0 +1,12 @@
+rate > 100: u from 16.022 to 23.041, slowest group G+q+r; Levin +4.449642698e-26, declared error 2e-08 of it
+   scan less Levin, over Levin's total: slowest group DU 3e-04: -2.0e-07, DU 1e-04: -1.3e-08, DU 3e-05: -1.2e-09; three others -3.4e-03
+rate > 300: u from 16.022 to 21.936, slowest group G+q+r; Levin +2.972067729e-27, declared error 2e-07 of it
+   scan less Levin, over Levin's total: slowest group DU 3e-04: -1.1e-06, DU 1e-04: +6.8e-09, DU 3e-05: +1.2e-09; three others -3.7e-03
+rate > 1000: u from 16.022 to 20.693, slowest group G+q+r; Levin +6.931117701e-27, declared error 1e-08 of it
+   scan less Levin, over Levin's total: slowest group DU 3e-04: -9.0e-07, DU 1e-04: -4.4e-08, DU 3e-05: -3.7e-09; three others +1.5e-04
+rate > 100: u from 18.786 to 28.226, slowest group G+q+r; Levin +1.389837746e-32, declared error 6e-05 of it
+   scan less Levin, over Levin's total: slowest group DU 3e-04: +6.2e-06, DU 1e-04: -4.7e-07, DU 3e-05: +2.1e-08; three others -2.3e-03
+rate > 300: u from 18.786 to 27.011, slowest group G+q+r; Levin -2.381716361e-33, declared error 8e-08 of it
+   scan less Levin, over Levin's total: slowest group DU 3e-04: -2.5e-05, DU 1e-04: +3.1e-06, DU 3e-05: +3.6e-09; three others -9.9e-04
+rate > 1000: u from 18.786 to 25.759, slowest group G+q+r; Levin -1.104698147e-33, declared error 5e-09 of it
+   scan less Levin, over Levin's total: slowest group DU 3e-04: -5.4e-05, DU 1e-04: +8.9e-06, DU 3e-05: -7.6e-09; three others -1.9e-04

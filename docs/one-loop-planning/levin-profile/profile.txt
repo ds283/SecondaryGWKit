@@ -1,0 +1,107 @@
+computed in 200.9 s (stored: 90.8 s); same as stored: True, 0 differences; total -3.486525079980e-18 stored -3.486525079980e-18 abserr 2.8e-25
+group | span in ln(1+z) | radians | value | abserr | regions | solves | knots | s | ms a solve
+         G   24.335   37.807  2.77e+01 -4.173165e-25 2.9e-32    10    79  1177    1.88    23.7
+     G+q+r   16.022   24.335  1.56e+04 +2.905606e-26 4.5e-34    21   167   721   36.98   221.4
+     G+q-r   16.022   24.335  1.02e+05 +5.590941e-27 6.8e-34    81   647   721   62.89    97.2
+     G-q+r   16.022   24.335  1.02e+05 +5.590941e-27 6.8e-34    81   647   721   61.12    94.5
+     G-q-r   16.022   24.335  2.20e+05 -6.641519e-27 9.0e-35    15   119   721   28.62   240.5
+         517653609 function calls (517653567 primitive calls) in 200.853 seconds
+   Ordered by: internal time
+   List reduced from 949 to 32 due to restriction <32>
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+ 20565286   28.543    0.000   70.120    0.000 _bsplines.py:473(__call__)
+ 20565286   19.892    0.000   19.892    0.000 {built-in method scipy.interpolate._dierckx.evaluate_spline}
+ 14740601   14.300    0.000   69.553    0.000 LambdaCDM_GenericEOS.py:324(__call__)
+ 14740601    9.701    0.000   98.315    0.000 LambdaCDM_GenericEOS.py:978(_rho_fluid)
+ 41496625    8.687    0.000    8.687    0.000 {method 'reshape' of 'numpy.ndarray' objects}
+ 20719961    7.951    0.000   12.117    0.000 QCD_Consistent_EOS.py:233(_locate)
+ 14740601    5.764    0.000   19.060    0.000 QCD_Consistent_EOS.py:256(G)
+ 10630128    5.404    0.000    5.404    0.000 QCD_Consistent_EOS.py:159(_value_and_two_slopes)
+ 14307536    4.521    0.000    4.521    0.000 QCD_Consistent_EOS.py:144(_value)
+ 21545470    4.166    0.000    4.166    0.000 {built-in method numpy.asarray}
+  5473598    3.926    0.000   12.385    0.000 QCD_Consistent_EOS.py:312(cs2)
+ 20565286    3.725    0.000    3.725    0.000 _bsplines.py:541(_ensure_c_contiguous)
+  8255479    3.535    0.000   62.459    0.000 LambdaCDM_GenericEOS.py:1165(Hubble)
+  5473598    3.468    0.000   52.293    0.000 LambdaCDM_GenericEOS.py:1187(wPerturbations)
+  8761241    3.196    0.000   61.701    0.000 LambdaCDM_GenericEOS.py:1156(rho)
+ 35734965    3.088    0.000    3.088    0.000 {built-in method math.log}
+ 20565322    3.069    0.000    3.069    0.000 {method 'ravel' of 'numpy.ndarray' objects}
+  3299735    2.671    0.000    2.671    0.000 primitive_phase.py:345(_clamped_u)
+  1438534    2.416    0.000  108.438    0.000 primitive_phase.py:403(theta_mod_2pi)
+ 20119660    2.410    0.000    2.410    0.000 {built-in method _bisect.bisect_right}
+  7397060    2.318    0.000   91.093    0.000 cumulative_table.py:263(<genexpr>)
+ 20565338    2.304    0.000    2.304    0.000 {built-in method numpy.ascontiguousarray}
+ 22457140    2.293    0.000    2.293    0.000 {built-in method math.exp}
+  3921408    2.200    0.000   70.722    0.000 BackgroundModel.py:337(f)
+  1545646    1.807    0.000   38.956    0.000 TkSourceFunctions.py:989(omega)
+  5917648    1.612    0.000   88.228    0.000 cumulative_table.py:253(_g)
+    88662    1.482    0.000    1.568    0.000 chebyshev.py:1089(chebval)
+   505762    1.446    0.000   55.525    0.000 phase_groups.py:475(terms_at)
+  1545646    1.365    0.000   27.981    0.000 WKB_Tk.py:35(Tk_omegaEff_sq_leading)
+  1479412    1.320    0.000    3.613    0.000 cumulative_table.py:323(_nearest_node)
+ 13866133    1.312    0.000    1.312    0.000 {built-in method math.sqrt}
+  1545646    1.309    0.000    7.916    0.000 primitive_phase.py:468(phi_deriv)
+         517653609 function calls (517653567 primitive calls) in 200.853 seconds
+   Ordered by: cumulative time
+   List reduced from 949 to 60 due to restriction <60>
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000  200.855  200.855 QuadSourceIntegral.py:2394(compute)
+        1    0.001    0.001  200.852  200.852 harness26:67(remote)
+        1    0.000    0.000  200.835  200.835 QuadSourceIntegral.py:1070(compute_QuadSource_integral)
+        1    0.006    0.006  200.832  200.832 QuadSourceIntegral.py:787(evaluate_QuadSource_integral)
+       21    0.000    0.000  200.438    9.545 profile_levin.py:63(seen)
+       21    0.001    0.000  200.434    9.544 levin_quadrature.py:6617(adaptive_levin_sincos)
+       21    0.010    0.000  200.433    9.544 levin_quadrature.py:4420(_adaptive_levin)
+     4581    0.016    0.000  198.976    0.043 levin_quadrature.py:2909(_adaptive_levin_subregion)
+     4581    0.111    0.000  198.956    0.043 levin_quadrature.py:2981(_adaptive_levin_subregion_impl)
+      553    0.013    0.000  197.518    0.357 levin_quadrature.py:5290(_check_leaf)
+        2    0.000    0.000  191.500   95.750 QuadSourceIntegral.py:1115(phase_group_Levin_integral)
+     2786    0.366    0.000  183.133    0.066 levin_quadrature.py:3532(_adaptive_levin_subregion_cc)
+   803041    0.567    0.000  131.378    0.000 {built-in method builtins.sum}
+   515410    0.930    0.000  111.946    0.000 levin_quadrature.py:2830(eval_basis_and_arguments)
+   489358    0.229    0.000  109.607    0.000 phase_groups.py:544(theta_mod_2pi)
+  1927886    0.583    0.000  109.021    0.000 phase_groups.py:547(<genexpr>)
+  1438534    2.416    0.000  108.438    0.000 primitive_phase.py:403(theta_mod_2pi)
+ 14740601    9.701    0.000   98.315    0.000 LambdaCDM_GenericEOS.py:978(_rho_fluid)
+  1438537    0.427    0.000   97.661    0.000 BackgroundModel.py:672(end_partial)
+  1438537    0.756    0.000   97.234    0.000 cumulative_table.py:369(end_partial)
+  1479412    0.421    0.000   94.556    0.000 cumulative_table.py:307(_integral)
+  1479412    0.959    0.000   94.135    0.000 cumulative_table.py:267(_increment)
+     2421    0.005    0.000   92.965    0.038 levin_quadrature.py:4899(_solve)
+  1479412    0.638    0.000   92.897    0.000 cumulative_table.py:258(_panel)
+  1483038    1.166    0.000   92.259    0.000 {built-in method math.fsum}
+  7397060    2.318    0.000   91.093    0.000 cumulative_table.py:263(<genexpr>)
+  5917648    1.612    0.000   88.228    0.000 cumulative_table.py:253(_g)
+    35063    0.361    0.000   83.255    0.002 levin_quadrature.py:2512(_sample_vectorized)
+  3921408    2.200    0.000   70.722    0.000 BackgroundModel.py:337(f)
+ 20565286   28.543    0.000   70.120    0.000 _bsplines.py:473(__call__)
+ 14740601   14.300    0.000   69.553    0.000 LambdaCDM_GenericEOS.py:324(__call__)
+  8255479    3.535    0.000   62.459    0.000 LambdaCDM_GenericEOS.py:1165(Hubble)
+  8761241    3.196    0.000   61.701    0.000 LambdaCDM_GenericEOS.py:1156(rho)
+     8358    0.024    0.000   57.181    0.007 levin_quadrature.py:3617(_sample_f)
+  1021350    0.746    0.000   56.271    0.000 phase_groups.py:528(component)
+   505762    1.446    0.000   55.525    0.000 phase_groups.py:475(terms_at)
+  5473598    3.468    0.000   52.293    0.000 LambdaCDM_GenericEOS.py:1187(wPerturbations)
+  3927952    1.297    0.000   38.959    0.000 BackgroundModel.py:310(_sound_speed_sq)
+  1545646    1.807    0.000   38.956    0.000 TkSourceFunctions.py:989(omega)
+   982606    0.696    0.000   35.817    0.000 phase_groups.py:387(values)
+  1545646    1.365    0.000   27.981    0.000 WKB_Tk.py:35(Tk_omegaEff_sq_leading)
+ 20565286   19.892    0.000   19.892    0.000 {built-in method scipy.interpolate._dierckx.evaluate_spline}
+ 14740601    5.764    0.000   19.060    0.000 QCD_Consistent_EOS.py:256(G)
+   292975    0.111    0.000   18.739    0.000 phase_groups.py:555(theta_deriv)
+  1148974    0.289    0.000   18.439    0.000 phase_groups.py:556(<genexpr>)
+  1989696    0.553    0.000   15.826    0.000 BackgroundModel.py:958(inverse_Hubble)
+   563034    0.215    0.000   14.297    0.000 phase_groups.py:396(theta_deriv)
+  5473598    3.926    0.000   12.385    0.000 QCD_Consistent_EOS.py:312(cs2)
+ 20719961    7.951    0.000   12.117    0.000 QCD_Consistent_EOS.py:233(_locate)
+     5572    0.018    0.000   11.736    0.002 levin_quadrature.py:2854(theta_prime_on_fine_grid)
+     4581    0.050    0.000   11.121    0.002 levin_quadrature.py:2654(build_Levin_data)
+        1    0.000    0.000    8.948    8.948 QuadSourceIntegral.py:1680(analytic_integral)
+        2    0.000    0.000    8.948    4.474 QuadSourceIntegral.py:1224(_three_bessel_integrals)
+        2    0.000    0.000    8.945    4.473 QuadSourceIntegral.py:1355(_three_bessel_Levin)
+ 41496625    8.687    0.000    8.687    0.000 {method 'reshape' of 'numpy.ndarray' objects}
+   505762    0.458    0.000    8.412    0.000 LambdaCDM_GenericEOS.py:1175(wBackground)
+  1545646    1.309    0.000    7.916    0.000 primitive_phase.py:468(phi_deriv)
+   274542    0.142    0.000    7.208    0.000 bessel_phase.py:416(_dispatch)
+ 10630128    5.404    0.000    5.404    0.000 QCD_Consistent_EOS.py:159(_value_and_two_slopes)
+   982612    0.757    0.000    5.153    0.000 TkSourceFunctions.py:972(M)
