@@ -35,6 +35,7 @@ that the other two cosmologies have not moved.
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | laptop, worktree, Ray-free | `QCD_Consistent` gives its own derivatives of $H$ and $c_s^2$ in place of splines of them (D10) | ✅ landed 2026-12-28 ([log](logs/02a-exact-derivatives.md)) |
 | 03 | [What each difference does](03-what-each-difference-does.md) | laptop, worktree, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | ✅ landed 2026-12-29 ([log](logs/03-what-each-difference-does.md)) |
 | 04 | [Certify, and compare the source integral](04-certify-and-compare-the-source-integral.md) | Part A on the Mac Studio, under the lock, about 15 h; Part B on the laptop, Ray-free | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | ✅ landed 2026-12-30 ([log](logs/04-certify-and-compare-the-source-integral.md), [certificate](CERTIFICATION.md)) |
+| 05 | [The two QCD cosmologies at low $k$](05-low-k-builds.md) | two builds on the Mac Studio, under the lock; the rest on the laptop | whether production gives the large differences that the direct solution finds for $k$ from 1e3 to 1e5/Mpc | ✍️ yes; waits for the user's word |
 
 **01, in brief.** Written 2026-12-28.
 - `tools/build_qcd_consistent_eos.py` takes the downloaded table, **refuses it unless its SHA-256 is AUDIT's**, and writes the spline coefficients as a data file.
@@ -71,6 +72,11 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 - **It also found that the source integral can be solved directly, without Ray,** in agreement with the kept `QCD_Cosmology` store. That predicts the new store before it is built: the amplitude differs from `QCD_Cosmology`'s by between −3.2 % and +2.0 % over the nine modes.
 - **Landed 2026-12-30.** The two old cosmologies are bit-identical, and the store has those nine differences. For $k < 4\times10^5$/Mpc, where there is no store, the direct solution gives up to 13 %, from D2.
 
+**05, in brief.** Written 2026-12-30.
+- 04's largest difference, 13 %, is at the lowest production $k$ and has no store behind it. **Writing 05 found that it grows below that,** to 36 % at $4\times10^4$/Mpc for $q=r=k$, from $c_s^2$ below 10 MeV (D2).
+- **It also found that `QCD_Cosmology`'s $T$ grows by 5 % outside the horizon through annihilation,** where it should not change. `QCD_Consistent`'s does not.
+- Five $k$ from 1e3 to 1e5/Mpc, on both QCD cosmologies, 25 triangles each, with every difference predicted.
+
 ## 4. Rules
 
 [`CLAUDE.md`](../../CLAUDE.md)'s campaign conventions apply unchanged. Also:
@@ -91,7 +97,7 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 | # | Question | State |
 |---|---|---|
 | D1 | The source of the new equation of state | **Decided 2026-12-28:** the paper's table. It is the authors' own calculation, and was made to be used. The alternative, the two fits made consistent (AUDIT §4), stays within 0.84 % of `QCD_Cosmology`'s $g_\rho$ and $g_s$, but inherits the fits' errors, up to 4.4 % against the table. 03 uses it as a variant either way. |
-| D2 | $c_s^2$ below 10 MeV | **Decided 2026-12-28:** $dp/d\rho$ of all the radiation, the only form consistent with the one-fluid equation the code solves. `QCD_Cosmology` uses $1/(3 + d\ln g_s/d\ln T)$, the plasma's own, by the user's decision of 2026-12-26. Neither is exact once neutrinos stream freely. At $k = 10^6$/Mpc the sound phase differs by 0.01 rad at $z = 10^{10}$ and 31 rad at $10^8$. |
+| D2 | $c_s^2$ below 10 MeV | **Decided 2026-12-28:** $dp/d\rho$ of all the radiation, the only form consistent with the one-fluid equation the code solves. `QCD_Cosmology` uses $1/(3 + d\ln g_s/d\ln T)$, the plasma's own, by the user's decision of 2026-12-26. Neither is exact once neutrinos stream freely. **2026-12-30:** outside the horizon only $dp/d\rho$ keeps $T$ constant through annihilation (05 §0 item 2). At $k = 10^6$/Mpc the sound phase differs by 0.01 rad at $z = 10^{10}$ and 31 rad at $10^8$. |
 | D3 | The table and this public repository | **Recommended, and followed unless the user objects:** arXiv holds the paper under its non-exclusive licence, which gives us no right to redistribute the file. Commit our fitted coefficients, the address and the SHA-256, not the table. |
 | D4 | Whether `main.py` builds all three by default | **Recommended:** yes. `config/model_list.py` names all three, and a scoped run chooses with `--models`. A full production build then costs one more QCD build. |
 | D5 | Which QCD cosmology `handover` 29a and later measure on | **Decided 2026-12-28:** `QCD_Consistent` for every depth and tolerance that is chosen, with `QCD_Cosmology` checked at the choice. `handover` 29a is written to that. |
@@ -106,4 +112,4 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 
 `handover` 29a (D5), whose cosmology is now certified. `[00-the-g-rho-and-g-s-fits-disagree]` closed when 04 landed, on 2026-12-30: `QCD_Cosmology` keeps the mismatch by decision, and the science runs on a cosmology without it.
 
-**Still to do, at the user's word of 2026-12-29:** a pair of QCD builds at low $k$, below 1e5/Mpc (`[04-the-low-k-difference-has-no-store-behind-it]`). **Later:** the range and density of the production $k$ (`[04-the-production-k-grid-was-chosen-for-a-pbh-spike]`).
+**Still to do, at the user's word of 2026-12-29:** a pair of QCD builds at low $k$, from 1e3 to 1e5/Mpc, which is [prompt 05](05-low-k-builds.md) (`[04-the-low-k-difference-has-no-store-behind-it]`). `handover` 29a does not need it. **Later:** the range and density of the production $k$ (`[04-the-production-k-grid-was-chosen-for-a-pbh-spike]`).

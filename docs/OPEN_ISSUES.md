@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-30 · **166 open** across twenty-two campaigns.
+**Last updated:** 2026-12-30 · **167 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -1062,12 +1062,13 @@ them. **Each stays on that board**, which is the record.
 
 ### 1.27 The consistent QCD equation of state campaign
 
-[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28, and has five prompts, all landed by 2026-12-30. `QCD_Cosmology` stays as it is, for comparison with
+[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28, and has six prompts, five of them landed; 05 waits for the user's word. `QCD_Cosmology` stays as it is, for comparison with
 published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c_s^2$ come from one pressure function. **It comes before `handover` 29a.**
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[04-the-low-k-difference-has-no-store-behind-it]` | qcd-consistent-eos | Below 4e5/Mpc the source integral's amplitude differs between the two QCD cosmologies by up to 13 %, from the choice of $c_s^2$ around $e^\pm$ annihilation. From the direct solution only: no QCD store reaches below 2e6/Mpc. Low-$k$ builds are to be planned, at the user's word |
+| `[04-the-low-k-difference-has-no-store-behind-it]` | qcd-consistent-eos | Below 4e5/Mpc the source integral's amplitude differs between the two QCD cosmologies by 13 % at 1e5 and up to 36 % at 4e4, from the choice of $c_s^2$ below 10 MeV. From the direct solution only: no QCD store reaches below 2e6. Assigned 2026-12-30 to prompt 05 |
+| `[05-t-grows-outside-the-horizon-on-qcd-cosmology]` | qcd-consistent-eos | On `QCD_Cosmology` $T$ grows by 5 % outside the horizon through $e^\pm$ annihilation, where it should return to its early value; `QCD_Consistent` is right. For $k$ below about 1e3/Mpc, outside the production range |
 | `[04-the-production-k-grid-was-chosen-for-a-pbh-spike]` | qcd-consistent-eos | The 50 production $k$, 1e5–3e8/Mpc, were set in 2024 for a solar-mass black-hole spike, not for the QCD transition. The crossover ($k\approx2\times10^6$) is inside; whether the ends and the density suffice is not measured. The user wants the range and density revisited, not necessarily now |
 | `[02a-the-qcd-source-grid-follows-differencing-noise]` | qcd-consistent-eos | `main.py` differences $H$ and $c_s^2$ to set the grid's density, and about 190 of `QCD_Cosmology`'s 2034 nodes come from the noise. Denser than needed, not less accurate; for after 04, when that cosmology may move |
 | `[03-the-recorded-steps-in-h-leave-out-the-step-in-t]` | qcd-consistent-eos | `QCD_EOS`'s docstrings say $H$ steps by 4.4e-4 at 10 keV and 1.0e-4 at 120 MeV; it steps by 2.0e-3 and 1.4e-4, because $T(z)$ steps too. Text only: both points are declared, so no value is wrong |
