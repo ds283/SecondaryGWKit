@@ -317,6 +317,12 @@ def _sound_speed_sq(cosmology, z: float) -> float:
     ``dp/drho`` (``GenericEOSBase.cs2``).
     """
     cs_sq = cosmology.wPerturbations(z)
+    if isinstance(z, np.ndarray):
+        negative = np.flatnonzero(cs_sq < 0.0)
+        if negative.size > 0:
+            _sound_speed_sq(cosmology, float(z[negative[0]]))  # raises
+        return cs_sq
+
     if cs_sq < 0.0:
         raise ValueError(
             f"sound horizon: wPerturbations(z) = {cs_sq:.8g} is negative at z = {z:.8g} for "
@@ -335,7 +341,9 @@ def _cs_over_Hubble(cosmology):
     """
 
     def f(z: float) -> float:
-        return sqrt(_sound_speed_sq(cosmology, z)) / cosmology.Hubble(z)
+        cs_sq = _sound_speed_sq(cosmology, z)
+        cs = np.sqrt(cs_sq) if isinstance(z, np.ndarray) else sqrt(cs_sq)
+        return cs / cosmology.Hubble(z)
 
     return f
 
@@ -664,13 +672,15 @@ class TablePrimitive:
         return self._table.value(float(z))
 
     def delta(self, z_a: float, z_b: float) -> float:
-        return self._table.delta(float(z_a), float(z_b))
+        # z_a may be an array (CumulativeTable.delta)
+        z_a = z_a if isinstance(z_a, np.ndarray) else float(z_a)
+        return self._table.delta(z_a, float(z_b))
 
     # the node accessors, passed through (prompts/levin-phase-floor prompt 05 §1): delta's own
     # pieces, for a caller that keeps the node term exact (PrimitivePhase's exact_remainder)
 
     def end_partial(self, z: float) -> tuple[int, float]:
-        return self._table.end_partial(float(z))
+        return self._table.end_partial(z if isinstance(z, np.ndarray) else float(z))
 
     def delta_parts(self, z_a: float, z_b: float) -> tuple[int, int, float, float]:
         return self._table.delta_parts(float(z_a), float(z_b))

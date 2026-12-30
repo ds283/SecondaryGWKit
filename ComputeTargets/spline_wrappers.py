@@ -61,7 +61,31 @@ class ZSplineWrapper:
         self._uses_log_z = log_z
         self._is_deriv = deriv
 
+    def _on_array(self, z: np.ndarray, z_is_log: bool) -> np.ndarray:
+        """__call__() for a one-dimensional array: each entry has the bits of its own scalar call."""
+        if z_is_log:
+            log_z = z
+            raw_z = np.exp(z) - 1.0
+        else:
+            log_z = np.log(1.0 + z)
+            raw_z = z
+
+        rejected = np.flatnonzero(
+            (log_z > self._reject_above_log_z) | (log_z < self._reject_below_log_z)
+        )
+        if rejected.size > 0:
+            self(float(z[rejected[0]]), z_is_log=z_is_log)  # raises
+
+        if not self._uses_log_z:
+            return self._spline(raw_z)
+
+        value = self._spline(np.clip(log_z, self._min_log_z, self._max_log_z))
+        return value / (1.0 + raw_z) if self._is_deriv else value
+
     def __call__(self, z: float, z_is_log: bool = False) -> float:
+        if isinstance(z, np.ndarray):
+            return self._on_array(z, z_is_log)
+
         if z_is_log:
             log_z = z
             raw_z = exp(z) - 1.0

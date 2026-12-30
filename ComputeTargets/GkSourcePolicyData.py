@@ -2,6 +2,7 @@ from collections import namedtuple
 from math import exp, log, fabs, floor, sqrt
 from typing import Optional, Union, List
 
+import numpy as np
 import ray
 from scipy.interpolate import make_interp_spline
 
@@ -52,7 +53,8 @@ class _ExpSplineWrapper:
         self._spline = log_spline
 
     def __call__(self, z: float, z_is_log: bool = False) -> float:
-        return exp(self._log(z, z_is_log=z_is_log))
+        value = self._log(z, z_is_log=z_is_log)
+        return np.exp(value) if isinstance(z, np.ndarray) else exp(value)
 
 
 @ray.remote

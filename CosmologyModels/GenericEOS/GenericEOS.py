@@ -53,6 +53,12 @@ BREAK_POINT_KINDS = (BREAK_POINT_ALL, BREAK_POINT_DISCONTINUITY)
 
 class GenericEOSBase(ABC):
 
+    # Do G, w and cs2 accept a one-dimensional array of temperatures, and return for each the bits
+    # they return for that temperature alone? LambdaCDM_GenericEOS calls an equation of state that
+    # says no point by point. Saying yes needs more than code that runs on an array: pow() and **
+    # do not give an array the bits they give a number (prompts/phase-arrays/README.md section 3).
+    accepts_arrays = False
+
     def __init__(self, units: UnitsLike):
         self._units = units
 

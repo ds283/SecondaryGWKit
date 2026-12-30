@@ -1,0 +1,9 @@
+LambdaCDM                 Hubble          0 of 20000 differ; 0.26 us a point, 0.03 in arrays of 176
+LambdaCDM                 wBackground     0 of 20000 differ; 0.18 us a point, 0.03 in arrays of 176
+LambdaCDM                 wPerturbations  0 of 20000 differ; 0.13 us a point, 0.02 in arrays of 176
+QCD_Cosmology             Hubble          0 of 20009 differ; 4.80 us a point, 2.33 in arrays of 176
+QCD_Cosmology             wBackground     0 of 20009 differ; 14.16 us a point, 9.76 in arrays of 176
+QCD_Cosmology             wPerturbations  0 of 20009 differ; 11.07 us a point, 8.55 in arrays of 176
+QCD_Consistent_Cosmology  Hubble          0 of 20000 differ; 3.53 us a point, 0.29 in arrays of 176
+QCD_Consistent_Cosmology  wBackground     0 of 20000 differ; 7.46 us a point, 0.86 in arrays of 176
+QCD_Consistent_Cosmology  wPerturbations  0 of 20000 differ; 4.36 us a point, 0.67 in arrays of 176

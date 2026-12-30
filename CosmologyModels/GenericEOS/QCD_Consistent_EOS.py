@@ -203,6 +203,8 @@ class QCD_Consistent_EOS(GenericEOSBase):
     so the two declarations inherited from the base class are left empty.
     """
 
+    accepts_arrays = True
+
     def __init__(self, units: UnitsLike, data_file: Path = DATA_FILE):
         """
         :param units: units of the temperatures passed to the methods below
@@ -221,6 +223,11 @@ class QCD_Consistent_EOS(GenericEOSBase):
         self._T_max_GeV = table.T_max_GeV
         self._ln_T_cold = table.knots[0]
         self._last = len(table.G) - 1
+        # the same numbers for an array of temperatures: coefficient first, then interval, so that
+        # the Horner helpers above take a column of coefficients where they take a number
+        self._knots_array = np.array(table.knots)
+        self._G_array = np.array(table.G).T.copy()
+        self._Gs_array = np.array(table.Gs).T.copy()
 
     @property
     def name(self):
@@ -253,6 +260,22 @@ class QCD_Consistent_EOS(GenericEOSBase):
             i = self._last
         return i, x - self._knots[i]
 
+    def _locate_array(self, T: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """
+        _locate() for an array. The cold temperatures come back as a mask, and are given interval 0
+        so that the index is valid; the caller replaces what it computes there.
+        """
+        T_in_GeV = T / self._GeV
+        above = np.flatnonzero(T_in_GeV > self._T_max_GeV)
+        if above.size > 0:
+            self._locate(float(T[above[0]]))  # raises
+
+        x = np.log(T_in_GeV)
+        cold = x <= self._ln_T_cold
+        i = np.searchsorted(self._knots_array, x, side="right") - 1
+        i = np.where(cold, 0, np.minimum(i, self._last))
+        return cold, i, x - self._knots_array[i]
+
     def G(self, T: float) -> float:
         """
         Compute effective number of bosonic degrees of freedom g(T) for the energy, at temperature T.
@@ -260,6 +283,9 @@ class QCD_Consistent_EOS(GenericEOSBase):
         :param T: dimensionful temperature T
         :return: dimensionless number representing g(T)
         """
+        if isinstance(T, np.ndarray):
+            cold, i, d = self._locate_array(T)
+            return np.where(cold, self._G_cold, _value(self._G_array[:, i], d))
         i, d = self._locate(T)
         if i < 0:
             return self._G_cold
@@ -302,6 +328,11 @@ class QCD_Consistent_EOS(GenericEOSBase):
         :param T: dimensionful temperature T
         :return: dimensionless w
         """
+        if isinstance(T, np.ndarray):
+            cold, i, d = self._locate_array(T)
+            G, G1 = _value_and_slope(self._G_array[:, i], d)
+            Gs, Gs1 = _value_and_slope(self._Gs_array[:, i], d)
+            return np.where(cold, 1.0 / 3.0, (4.0 + G1 / G) / (3.0 + Gs1 / Gs) - 1.0)
         i, d = self._locate(T)
         if i < 0:
             return 1.0 / 3.0
@@ -321,11 +352,21 @@ class QCD_Consistent_EOS(GenericEOSBase):
         :param T: dimensionful temperature T
         :return: dimensionless c_s^2
         """
+        if isinstance(T, np.ndarray):
+            cold, i, d = self._locate_array(T)
+            return np.where(
+                cold, 1.0 / 3.0, self._cs2(self._G_array[:, i], self._Gs_array[:, i], d)
+            )
         i, d = self._locate(T)
         if i < 0:
             return 1.0 / 3.0
-        G, G1, G2 = _value_and_two_slopes(self._G[i], d)
-        Gs, Gs1, Gs2 = _value_and_two_slopes(self._Gs[i], d)
+        return self._cs2(self._G[i], self._Gs[i], d)
+
+    @staticmethod
+    def _cs2(cG, cGs, d):
+        """cs2() from the Taylor coefficients of g_rho and g_s: one interval's, or a column for each point."""
+        G, G1, G2 = _value_and_two_slopes(cG, d)
+        Gs, Gs1, Gs2 = _value_and_two_slopes(cGs, d)
 
         r = G1 / G
         q = Gs1 / Gs

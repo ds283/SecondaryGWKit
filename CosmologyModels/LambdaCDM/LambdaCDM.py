@@ -1,3 +1,4 @@
+import numpy as np
 from collections import namedtuple
 from math import sqrt, pow
 
@@ -151,7 +152,7 @@ class LambdaCDM(BaseCosmology):
         """
         rho_total = self.rho(z)
         Hsq = rho_total / (3.0 * self.Mpsq)
-        return sqrt(Hsq)
+        return np.sqrt(Hsq) if isinstance(z, np.ndarray) else sqrt(Hsq)
 
     def T_photon(self, z: float) -> float:
         """

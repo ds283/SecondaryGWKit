@@ -199,6 +199,7 @@ docs/lg-phase-and-handover-followup-2026-09.md section 1.4 check).
 from math import cos, exp, expm1, fabs, inf, log, log1p, sin, sqrt
 from typing import List, Tuple
 
+import numpy as np
 from scipy.interpolate import make_interp_spline
 
 from ComputeTargets.BackgroundModel import BackgroundModel
@@ -242,12 +243,19 @@ FRICTION_CROSS_CHECK_RTOL = 1.0e-12
 
 def _one_plus_z(z: float, z_is_log: bool) -> Tuple[float, float]:
     """
-    Return (z, log(1+z)) from either representation.
+    Return (z, log(1+z)) from either representation, for a number or an array.
     """
+    if isinstance(z, np.ndarray):
+        return (np.exp(z) - 1.0, z) if z_is_log else (z, np.log(1.0 + z))
     if z_is_log:
         return exp(z) - 1.0, z
 
     return z, log(1.0 + z)
+
+
+def _sqrt(x):
+    """The square root of a number or an array. numpy's is slower than math's on one number."""
+    return np.sqrt(x) if isinstance(x, np.ndarray) else sqrt(x)
 
 
 def _log_amplitude(M, z: float, piece_index: int, k_float: float) -> float:
@@ -267,6 +275,8 @@ def _log_amplitude(M, z: float, piece_index: int, k_float: float) -> float:
 
 def _segment_M(seg: dict, log_z: float) -> float:
     """``M`` on a segment: the exponential of its ``ln M`` spline."""
+    if isinstance(log_z, np.ndarray):
+        return np.exp(seg["lnM"](log_z))
     return exp(float(seg["lnM"](log_z)))
 
 
@@ -275,6 +285,10 @@ def _segment_dlnM_dz(seg: dict, raw_z: float, log_z: float, z_is_log: bool) -> f
     d ln M/dz from a segment's spline of (1+z) d ln M/dz (see `_build_WKB`): divided by 1+z
     formed from z when z is in hand, or as exp(log(1+z)) when only log(1+z) is.
     """
+    if isinstance(log_z, np.ndarray):
+        return seg["dlnM_dz_scaled"](log_z) / (
+            np.exp(log_z) if z_is_log else 1.0 + raw_z
+        )
     one_plus_z = exp(log_z) if z_is_log else 1.0 + raw_z
     return float(seg["dlnM_dz_scaled"](log_z)) / one_plus_z
 
@@ -301,6 +315,12 @@ def _sound_horizon_rate(functions):
 
     def rate(z: float) -> float:
         cs_sq = functions.wPerturbations(z)
+        if isinstance(z, np.ndarray):
+            refused = np.flatnonzero(cs_sq <= 0.0)
+            if refused.size > 0:
+                rate(float(z[refused[0]]))  # raises
+            return np.sqrt(cs_sq) / functions.Hubble(z)
+
         if cs_sq <= 0.0:
             raise RuntimeError(
                 f"TkSourceFunctions: the sound speed squared c_s^2 = wPerturbations(z) must be "
@@ -871,6 +891,11 @@ class TkSourceFunctions:
             )
 
     def _check_WKB(self, z: float, label: str) -> None:
+        if isinstance(z, np.ndarray):
+            self._check_WKB(float(z.max()), label)
+            self._check_WKB(float(z.min()), label)
+            return
+
         if (1.0 + z) > (1.0 + self._WKB_max_z) * (1.0 + DEFAULT_FLOAT_PRECISION):
             raise RuntimeError(
                 f"TkSourceFunctions: {label} evaluated above the top of the WKB region "
@@ -891,6 +916,8 @@ class TkSourceFunctions:
         T_k in the numeric region. Above the numeric region T = 1 exactly (spec 01 section 2.8).
         """
         raw_z, log_z = _one_plus_z(z, z_is_log)
+        if isinstance(z, np.ndarray):
+            return self._numeric_on_array(self._T_spline, 1.0, raw_z, log_z)
 
         if (1.0 + raw_z) > (1.0 + self._numeric_max_z) * (
             1.0 + DEFAULT_FLOAT_PRECISION
@@ -900,12 +927,25 @@ class TkSourceFunctions:
         self._check_numeric(raw_z)
         return self._T_spline(log_z, z_is_log=True)
 
+    def _numeric_on_array(self, spline, above_value: float, raw_z, log_z) -> np.ndarray:
+        """T() or dT_dz() for an array: `spline` in the numeric region, `above_value` above it."""
+        inside = (1.0 + raw_z) <= (1.0 + self._numeric_max_z) * (
+            1.0 + DEFAULT_FLOAT_PRECISION
+        )
+        values = np.full(raw_z.shape, above_value)
+        if inside.any():
+            self._check_numeric(float(raw_z[inside].min()))
+            values[inside] = spline(log_z[inside], z_is_log=True)
+        return values
+
     def dT_dz(self, z: float, z_is_log: bool = False) -> float:
         """
         dT_k/dz in the numeric region, splined from the stored `Tprime` samples. Above the
         numeric region dT/dz = 0 exactly.
         """
         raw_z, log_z = _one_plus_z(z, z_is_log)
+        if isinstance(z, np.ndarray):
+            return self._numeric_on_array(self._dT_dz_spline, 0.0, raw_z, log_z)
 
         if (1.0 + raw_z) > (1.0 + self._numeric_max_z) * (
             1.0 + DEFAULT_FLOAT_PRECISION
@@ -996,7 +1036,7 @@ class TkSourceFunctions:
         raw_z, log_z = _one_plus_z(z, z_is_log)
         self._check_WKB(raw_z, "the T_k frequency")
         phase = self._segment(log_z, side)["phase"]
-        return sqrt(
+        return _sqrt(
             Tk_omegaEff_sq_leading(self._model, self._k_float, raw_z)
         ) + phase.phi_deriv(log_z, x_is_log=True) / (1.0 + raw_z)
 
@@ -1058,7 +1098,7 @@ class TkSourceSegment:
     def omega(self, z: float, z_is_log: bool = False) -> float:
         raw_z, log_z = self._read(z, z_is_log, "the T_k frequency")
         p = self._parent
-        return sqrt(
+        return _sqrt(
             Tk_omegaEff_sq_leading(p._model, p._k_float, raw_z)
         ) + self.phase.phi_deriv(log_z, x_is_log=True) / (1.0 + raw_z)
 

@@ -91,5 +91,5 @@ In order of what they would gain. None is planned here.
 | # | Question | State |
 |---|---|---|
 | D1 | Arrays or tables first | **Decided 2026-12-30:** arrays, on the user's word. They change no value, and tables are built from them. |
-| D2 | `QCD_EOS` point by point | **Proposed:** yes (§2). |
-| D3 | 02 before or after `qcd-consistent-eos` 05's low-$k$ builds | **Open; the user's.** 01 would make those builds shorter. But 02's stores and 05's need the same machine, and 05 must then run on code that 02 has certified. |
+| D2 | `QCD_EOS` point by point | **Yes** (§2). Built so in 01. |
+| D3 | 02 before or after `qcd-consistent-eos` 05's low-$k$ builds | **Settled by events, 2026-12-30: after.** 05's builds were already running on the Mac Studio, on the code before 01. |

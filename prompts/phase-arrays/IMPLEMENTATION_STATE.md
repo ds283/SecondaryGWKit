@@ -1,23 +1,23 @@
 # Status board: arrays for the Levin solver's phases and amplitudes
 
-**Last updated:** 2026-12-30 · **0 / 2 landed.** Planned. No production code has changed. A prototype recomputes ten stored source integrals bit for bit in about a quarter of the time ([`README.md`](README.md) §1).
+**Last updated:** 2026-12-30 · **1 / 2 landed.** The functions accept arrays. Ten stored source integrals are recomputed bit for bit in 146.5 s, against 610.7 s stored ([log 01](logs/01-functions-that-take-arrays.md)). Prompt 02 waits for the Mac Studio.
 
-**Campaign:** [`README.md`](README.md) · **Measurements:** [`plan-checks/`](plan-checks/)
+**Campaign:** [`README.md`](README.md) · **Measurements:** [`plan-checks/`](plan-checks/), taken on the prototype; [`measurements/`](measurements/), on the finished code
 
 ## 1. Prompts
 
 | # | Prompt | Covers | Written? | Landed? | Commit | Log |
 |---|---|---|---|---|---|---|
-| 01 | [Functions that take arrays](01-functions-that-take-arrays.md) | **A1**, **A2**, **A3** | ✍️ 2026-12-30 | — | — | — |
+| 01 | [Functions that take arrays](01-functions-that-take-arrays.md) | **A1**, **A2**, **A3** | ✍️ 2026-12-30 | ✅ 2026-12-30 | *"Let the phases and amplitudes accept arrays"* | [log](logs/01-functions-that-take-arrays.md) |
 | 02 | [Certify with three stores](02-certify-with-three-stores.md) | **A4** | ✍️ 2026-12-30 | — | — | — |
 
 ## 2. Items
 
 | Item | Kind | Description | Prompt | Status |
 |---|---|---|---|---|
-| A1 | **BUILD** | $H$, $w$, $c_s^2$, the cumulative tables, the splines, the phases and the phase groups accept arrays | 01 | ⬜ |
-| A2 | **BUILD** | The Clenshaw–Curtis branch asks for the basis on its whole grid | 01 | ⬜ |
-| A3 | **TEST** | Tests that arrays give the same bits, and that they are used | 01 | ⬜ |
+| A1 | **BUILD** | $H$, $w$, $c_s^2$, the cumulative tables, the splines, the phases and the phase groups accept arrays | 01 | ✅ |
+| A2 | **BUILD** | The Clenshaw–Curtis branch asks for the basis on its whole grid | 01 | ✅ |
+| A3 | **TEST** | Tests that arrays give the same bits, and that they are used | 01 | ✅ 18 tests, T1–T7 |
 | A4 | **CERTIFICATE** | Rule 7: three stores bit-identical, and the time saved | 02 | ⬜ |
 
 ## 3. Active and unresolved issues
@@ -30,5 +30,5 @@ None.
 
 ## 5. Standing notes
 
-- 01 narrows `levin-phase-floor`'s `[06h-builtin-sum-is-compensated-on-scalars]`, which stays on that board.
+- 01 narrowed `levin-phase-floor`'s `[06h-builtin-sum-is-compensated-on-scalars]`, which stays on that board.
 - The prototype in `plan-checks/prototype.patch` is a record and a starting point. It is not production code and nothing imports it.

@@ -174,6 +174,12 @@ def _remainder_against_two_pi(theta: Fraction) -> float:
 SPLINE_ORDERS = (1, 2, 3, 5)
 
 
+def _negative_remainder(theta: np.ndarray) -> np.ndarray:
+    """The remainder of ``WKB_mod_2pi``, for an array."""
+    r = np.fmod(theta, TWO_PI)
+    return np.where(r > 0.0, r - TWO_PI, r)
+
+
 class PrimitivePhase:
     """
     ``theta(x) = sign * k * leading.delta(x, x_anchor) + phi(x)``, evaluated from a per-model
@@ -376,9 +382,22 @@ class PrimitivePhase:
 
         return log_x
 
+    def _clamped_array(self, raw_x: np.ndarray, log_x: np.ndarray) -> np.ndarray:
+        """``_clamped_u`` for an array; one that holds a number too far out raises that number's error."""
+        cushion = np.sign(log_x) * SPLINE_TOP_BOTTOM_CUSHION
+        refused = np.flatnonzero(
+            (log_x < self.min_log_x * (1.0 - cushion))
+            | (log_x > self.max_log_x * (1.0 + cushion))
+        )
+        if refused.size > 0:
+            self._clamped_u(float(raw_x[refused[0]]), float(log_x[refused[0]]))
+        return np.clip(log_x, self.min_log_x, self.max_log_x)
+
     @staticmethod
     def _get_x(x: float, x_is_log: bool):
         """``(z, log(1+z))`` from the supplied abscissa."""
+        if isinstance(x, np.ndarray):
+            return (np.expm1(x), x) if x_is_log else (x, np.log1p(x))
         if x_is_log:
             log_x = float(x)
             # the recovered z is a quadrature endpoint only -- it is handed to the interval
@@ -396,6 +415,11 @@ class PrimitivePhase:
         directly if you want the oscillation, or call ``theta_mod_2pi`` for the
         (cycle, remainder) reduction (README Sec 2 (e))."""
         raw_x, log_x = self._get_x(x, x_is_log)
+        if isinstance(x, np.ndarray):
+            u = self._clamped_array(raw_x, log_x)
+            leading = self._leading.delta(raw_x, self._z_anchor)
+            return self._sign * self._k * leading + self._spline(u)
+
         u = self._clamped_u(raw_x, log_x)
         leading = self._leading.delta(raw_x, self._z_anchor)
         return self._sign * self._k * leading + float(self._spline(u))
@@ -409,6 +433,9 @@ class PrimitivePhase:
         ``c_{n_z} + rem(v(z))``, wrapped once into ``[-TWO_PI, 0]``, with no double of size
         ``k tau_R`` formed on the way. The module docstring, "Anchoring", has both.
         """
+        if isinstance(x, np.ndarray):
+            return self._theta_mod_2pi_on_array(x, x_is_log)
+
         if not self._exact_remainder:
             return WKB_mod_2pi(self.raw_theta(x, x_is_log=x_is_log))[1]
 
@@ -429,6 +456,18 @@ class PrimitivePhase:
         if r <= -TWO_PI:
             r += TWO_PI
         return r
+
+    def _theta_mod_2pi_on_array(self, x: np.ndarray, x_is_log: bool) -> np.ndarray:
+        """``theta_mod_2pi`` for an array, step for step as it forms a single number."""
+        if not self._exact_remainder:
+            return _negative_remainder(self.raw_theta(x, x_is_log=x_is_log))
+
+        raw_x, log_x = self._get_x(x, x_is_log)
+        phi = self._spline(self._clamped_array(raw_x, log_x))
+        j, p_z = self._leading.end_partial(raw_x)
+        c = np.array([self._node_constant(node) for node in j.tolist()])
+        r = c + _negative_remainder(-self._sign * self._k * p_z + phi)
+        return np.where(r <= -TWO_PI, r + TWO_PI, r)
 
     def _node_constant(self, j: int) -> float:
         """
@@ -454,9 +493,10 @@ class PrimitivePhase:
         its own derivative is already the logarithmic one.
         """
         raw_x, log_x = self._get_x(x, x_is_log)
-        u = self._clamped_u(raw_x, log_x)
-
-        dphi_du = float(self._spline_deriv(u))
+        if isinstance(x, np.ndarray):
+            dphi_du = self._spline_deriv(self._clamped_array(raw_x, log_x))
+        else:
+            dphi_du = float(self._spline_deriv(self._clamped_u(raw_x, log_x)))
         # d/dz leading.delta(z, z_anchor) = -d(leading)/dz = +f(z) = rate(z) (= 1/H(z) for tau)
         dtheta_dz_leading = self._sign * self._k * self._rate(raw_x)
 
@@ -468,6 +508,8 @@ class PrimitivePhase:
     def phi_deriv(self, x: float, x_is_log: bool = False) -> float:
         """``d phi / d log(1+z)``, the derivative of the ``phi`` spline in its own variable."""
         raw_x, log_x = self._get_x(x, x_is_log)
+        if isinstance(x, np.ndarray):
+            return self._spline_deriv(self._clamped_array(raw_x, log_x))
         return float(self._spline_deriv(self._clamped_u(raw_x, log_x)))
 
     @property

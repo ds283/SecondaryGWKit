@@ -400,7 +400,7 @@ class TestArgument(unittest.TestCase):
         """
         f = [lambda x: np.exp(-x), lambda x: np.cos(x)]
         theta = {
-            "theta": lambda x: 1.0e3 * (x - 0.5) ** 2,
+            "theta": lambda x: 1.0e3 * ((x - 0.5) * (x - 0.5)),
             "theta_deriv": lambda x: 2.0e3 * (x - 0.5),
         }
         kwargs = dict(atol=1e-16, rtol=1e-8, depth_max=12)

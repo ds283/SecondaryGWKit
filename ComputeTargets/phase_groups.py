@@ -162,6 +162,8 @@ from functools import lru_cache
 from math import exp, sin, cos, sqrt
 from typing import Callable, Tuple, List, Sequence, Any
 
+import numpy as np
+
 Regime = Tuple[bool, bool, bool]
 Signs = Tuple[int, int, int]
 
@@ -170,6 +172,10 @@ Signs = Tuple[int, int, int]
 # subregion, so without this every node would cost 2 x (number of groups) evaluations of the
 # amplitude ingredients instead of one.
 INGREDIENT_CACHE_SIZE = 16384
+
+# the same, for abscissae that arrive as arrays: the number of distinct grids. One grid holds 12 to 176
+# abscissae, so this is about as many abscissae as the other.
+GRID_CACHE_SIZE = 1024
 
 _FACTOR_NAMES = ("G", "q", "r")
 
@@ -395,7 +401,8 @@ class _OscillatoryT:
 
     def theta_deriv(self, log_z: float) -> float:
         """d theta / d log(1+z) = omega (1+z), closed form."""
-        return self._f.omega(log_z, z_is_log=True) * exp(log_z)
+        one_plus_z = np.exp(log_z) if isinstance(log_z, np.ndarray) else exp(log_z)
+        return self._f.omega(log_z, z_is_log=True) * one_plus_z
 
 
 class _SmoothG:
@@ -472,13 +479,13 @@ def build_phase_groups(
 
     Hubble = model_functions.Hubble
 
-    @lru_cache(maxsize=INGREDIENT_CACHE_SIZE)
-    def terms_at(log_z: float):
+    def evaluate(log_z):
         """
-        The (signs, f_sin, f_cos) list at one abscissa, with 1/H^2 applied. Cached because the
-        Levin driver asks every group's f_sin and f_cos at the same nodes.
+        The (signs, f_sin, f_cos) list at one abscissa, or at every abscissa of an array, with
+        1/H^2 applied. terms_at() caches it, because the Levin driver asks every group's f_sin and
+        f_cos at the same nodes.
         """
-        one_plus_z = exp(log_z)
+        one_plus_z = np.exp(log_z) if isinstance(log_z, np.ndarray) else exp(log_z)
         z = one_plus_z - 1.0
         H = Hubble(z)
         inv_H_sq = 1.0 / (H * H)
@@ -494,6 +501,27 @@ def build_phase_groups(
                 regime, alpha, beta, G, Tq_values, Tr_values
             )
         )
+
+    at_point = lru_cache(maxsize=INGREDIENT_CACHE_SIZE)(evaluate)
+
+    @lru_cache(maxsize=GRID_CACHE_SIZE)
+    def at_grid(raw: bytes):
+        terms = evaluate(np.frombuffer(raw))
+        # the caller is handed these arrays themselves, so none may be written to
+        for _, *amplitudes in terms:
+            for amplitude in amplitudes:
+                if isinstance(amplitude, np.ndarray):
+                    amplitude.flags.writeable = False
+        return terms
+
+    def terms_at(log_z):
+        if isinstance(log_z, np.ndarray):
+            # an array cannot be a key; its bytes can
+            return at_grid(np.asarray(log_z, dtype=float).tobytes())
+        return at_point(log_z)
+
+    # as lru_cache would have it: tools/filon_reference.py reads the factors from evaluate's closure
+    terms_at.__wrapped__ = evaluate
 
     # the oscillatory constituents, in (G, q, r) order, for phase composition
     constituents = (
@@ -531,9 +559,33 @@ def _component(terms_at, index: int, slot: int):
     return component
 
 
+def _signed_sum(terms):
+    """
+    The built-in sum(), with the same bits when the terms are arrays.
+
+    Since Python 3.12 sum() compensates for rounding when its items are floats (Neumaier's sum), and
+    adds plainly when they are arrays. The two differ in the last bit in about a fifth of three-term
+    sums, so that sum is written out here for arrays. A plain sum for both would be simpler, but it
+    would change every stored source integral in its last digits.
+    """
+    terms = list(terms)
+    if not isinstance(terms[0], np.ndarray):
+        return sum(terms)
+
+    total = 0.0 + terms[0]
+    compensation = np.zeros_like(total)
+    for x in terms[1:]:
+        t = total + x
+        compensation = compensation + np.where(
+            np.abs(total) >= np.abs(x), (total - t) + x, (x - t) + total
+        )
+        total = t
+    return total + compensation
+
+
 def _composed_raw_theta(active: Sequence):
     def theta(log_z: float) -> float:
-        return sum(
+        return _signed_sum(
             s * factor.phase.raw_theta(log_z, x_is_log=True) for s, factor in active
         )
 
@@ -544,7 +596,7 @@ def _composed_theta_mod_2pi(active: Sequence):
     def theta_mod_2pi(log_z: float) -> float:
         # the signed sum of remainders lies in (-6 pi, 6 pi); sin/cos are periodic, so it is
         # not re-reduced (see the module docstring)
-        return sum(
+        return _signed_sum(
             s * factor.phase.theta_mod_2pi(log_z, x_is_log=True) for s, factor in active
         )
 
@@ -553,7 +605,7 @@ def _composed_theta_mod_2pi(active: Sequence):
 
 def _composed_theta_deriv(active: Sequence):
     def theta_deriv(log_z: float) -> float:
-        return sum(s * factor.theta_deriv(log_z) for s, factor in active)
+        return _signed_sum(s * factor.theta_deriv(log_z) for s, factor in active)
 
     return theta_deriv
 

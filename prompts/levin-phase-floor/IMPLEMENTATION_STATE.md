@@ -1046,6 +1046,13 @@ build (two of them since 2026-11-08) and five as inert. The section stays as the
     use `sum()`; on 2,000 points of each of the ten cells their results did not differ.
     `_coefficient_sum`'s docstring reasons as if the per-point sums were plain.
   - **Not measured:** other phase callables in the repository that sum with `sum()`.
+  - **2026-12-30, `phase-arrays` prompt 01:** the source integral's phase groups
+    (`ComputeTargets/phase_groups.py`) also summed with `sum()`, in `theta`, `theta_mod_2pi` and
+    `theta_deriv`. They took no arrays until then, so nothing was wrong. Made to take them with
+    `sum()` left in, they moved the last bits of two stored rows, in 9 and 8 columns. The compensated
+    sum is now written out for arrays (`_signed_sum`), and a test compares the bits.
+    `_sample_vectorized`'s docstring states the rule. What remains here is `BesselPhaseGroup.residual`
+    and `theta_deriv`.
 
   **Impact:** at most a last-bit difference between the array and scalar samplings of $\theta'$ in
   a call the probe passed; not observed.

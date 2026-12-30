@@ -372,12 +372,71 @@ class CumulativeTable:
         from ``z`` to it, exactly as ``delta`` forms each of its two end partials (``0.0``, with no
         integrand call, on a node). So ``T(z) = T(z_j) - p`` and
         ``delta(z_a, z_b) = node_term(j_a, j_b) + (p_b - p_a)``.
+
+        ``z`` may be a one-dimensional array; ``j`` and ``p`` are then arrays.
         """
+        if isinstance(z, np.ndarray):
+            return self._end_partial_on_array(z)
+
         z = float(z)
         j, on_grid = self._locate(z)
         if on_grid:
             return j, 0.0
         return j, self._integral(z, self._z_list[j])
+
+    def _end_partial_on_array(self, z: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """
+        ``end_partial`` for a one-dimensional array: ``(j, p)`` as two arrays, each entry with the
+        bits of its own scalar call. The integrand is called once, on every Gauss abscissa of every
+        point, which is where the time goes; it must accept an array.
+        """
+        j = np.array([self._index.get(v, -1) for v in z.tolist()], dtype=int)
+        p = np.zeros(z.size)
+        off = np.flatnonzero(j < 0)
+        if off.size == 0:
+            return j, p
+
+        # the nearest node, as _nearest_node chooses it. A point beyond an end goes to the end node
+        # here, and a point too far beyond, or a table with no integrand, to the scalar path to raise
+        z_off = z[off]
+        u = np.log1p(z_off)
+        asc = self._u_asc
+        n = self._n
+        refused = np.flatnonzero(
+            (u < asc[0] - (asc[1] - asc[0])) | (u > asc[-1] + (asc[-1] - asc[-2]))
+        )
+        if refused.size > 0 or self._f is None:
+            self.end_partial(float(z_off[refused[0] if refused.size > 0 else 0]))
+        i = np.clip(np.searchsorted(asc, u), 1, n - 1)
+        k = np.where((asc[i] - u) < (u - asc[i - 1]), i, i - 1)
+        j_off = n - 1 - k
+
+        # _panel over each [z_lo, z_hi], with the signs of _integral
+        z_node = self._z[j_off]
+        z_lo = np.minimum(z_off, z_node)
+        z_hi = np.maximum(z_off, z_node)
+        opz = 1.0 + z_lo
+        half = 0.5 * np.log1p((z_hi - z_lo) / opz)
+        x = np.array([x for x, _ in self._gauss])
+        w = np.array([w for _, w in self._gauss])
+        at = z_lo[:, None] + opz[:, None] * np.expm1(half[:, None] * (1.0 + x))
+        flat = at.ravel()
+        self._evaluations += flat.size
+        terms = w * (self._f(flat) * (1.0 + flat)).reshape(at.shape)
+        # fsum() row by row, not np.sum(): _panel's sum is correctly rounded
+        total = half * np.array([fsum(row) for row in terms.tolist()])
+        p_off = np.where(z_off < z_node, total, -total)
+
+        # a panel with a declared break point strictly inside is split there, by the scalar path
+        if len(self._breaks_list) > 0:
+            first = np.searchsorted(self._breaks, np.log1p(z_lo), side="right")
+            last = np.searchsorted(self._breaks, np.log1p(z_hi), side="left")
+            for m in np.flatnonzero(last > first):
+                p_off[m] = self._integral(float(z_off[m]), float(z_node[m]))
+
+        j[off] = j_off
+        p[off] = p_off
+        return j, p
 
     def delta_parts(self, z_a: float, z_b: float) -> Tuple[int, int, float, float]:
         """
@@ -456,7 +515,15 @@ class CumulativeTable:
         The pieces are ``delta_parts`` and ``node_term``, which a caller can read separately
         (prompts/levin-phase-floor prompt 05 §1); the result is the same, bit for bit, as when
         this method formed them inline.
+
+        ``z_a`` may be a one-dimensional array, and the result is then an array.
         """
+        if isinstance(z_a, np.ndarray):
+            j_a, p_a = self.end_partial(z_a)
+            j_b, p_b = self.end_partial(z_b)
+            table = (self._hi[j_b] - self._hi[j_a]) + (self._lo[j_b] - self._lo[j_a])
+            return table + (p_b - p_a)
+
         j_a, j_b, p_a, p_b = self.delta_parts(z_a, z_b)
         table = self.node_term(j_a, j_b)
         ends = p_b - p_a

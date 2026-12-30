@@ -192,8 +192,9 @@ _adaptive_levin() is written for a basis of any number of components. It calls, 
 object: build_Levin_data() (theta' on a region's nodes, the super-operator, the basis at the two
 endpoints and the phase's variation V across the region, computed from the raw phase as above),
 theta_abserr_at(), and supports_complexified_solve if present; and,
-on a region the nested Clenshaw-Curtis rule takes, eval_basis_and_arguments(),
-theta_prime_on_fine_grid() and basis_derivative(). Since prompts/levin-phase-floor/
+on a region the nested Clenshaw-Curtis rule takes, basis_on_grid() if present and
+eval_basis_and_arguments() at each point if not, theta_prime_on_fine_grid() and
+basis_derivative(). Since prompts/levin-phase-floor/
 07-stationary-point-guard.md, two optional methods supply what the stationary-point guard needs:
 independent_phases(), one callable per independent phase of the basis, and
 independent_phase_rates(), their closed-form rates d theta_i / dx in the same order, or None when
@@ -2517,11 +2518,15 @@ def _sample_vectorized(func, grid: np.ndarray, cache: dict, key) -> np.ndarray:
     Audit sec 4.1/4.3: this loop -- for the amplitude f and, separately, for the phase
     derivative theta' -- is 20-37% of a subregion evaluation at the default order, more than the
     linear solve, and drops from 11.7 us to 2.5 us at N=12 (18x at N=64) when the callable
-    accepts an array. Whether it helps in production depends entirely on whether the real
-    callables vectorize -- see prompt 08's log (prompts/levin-refactor/logs/08-order-and-
-    sampling.md) for the measurement on the actual three_bessel_integrals.py /
-    QuadSourceIntegral.py callables (they do not, as of this commit: their phase and modulus
-    splines branch on a scalar argument).
+    accepts an array. For a costly callable it is most of the run: QuadSourceIntegral's phases
+    and amplitudes accept arrays since prompts/phase-arrays prompt 01, and its integrals take about
+    a quarter of the time. A callable that does not accept arrays is sampled point by point, with
+    no message.
+
+    A callable that accepts arrays should give each point the bits it gives that point alone.
+    Two ordinary constructs do not, and the two-point check finds neither reliably. The built-in
+    sum() compensates for rounding on floats and not on arrays, and `x**2` is pow() on a float and
+    a product on an array. Write the sum out (math.fsum() takes no arrays), and write x*x.
 
     Detection is by one-time probing (_detect_vectorized()), chosen over an opt-in flag (prior
     review Sec 7.6) so that a caller whose callables happen to vectorize gets the speedup for
@@ -2567,6 +2572,22 @@ def _node_partition_variation(theta_nodes: np.ndarray) -> float:
     07a-window-stop-and-phase-variation.md section 1.1 item 3).
     """
     return float(math.fsum(np.fabs(np.diff(np.asarray(theta_nodes, dtype=float)))))
+
+
+def _sample_basis(BasisData, grid: np.ndarray, vectorize_cache: dict):
+    """
+    The basis at every point of `grid`: (values, arguments), each of shape (components, points),
+    as eval_basis_and_arguments() gives them at one point. A basis that has basis_on_grid() is asked
+    once for the whole grid, and any other is asked point by point.
+    """
+    on_grid = getattr(BasisData, "basis_on_grid", None)
+    if on_grid is not None:
+        return on_grid(grid, vectorize_cache)
+    samples = [BasisData.eval_basis_and_arguments(x) for x in grid]
+    return (
+        np.array([values for values, _ in samples]).T,
+        np.array([arguments for _, arguments in samples], dtype=float).T,
+    )
 
 
 class _Basis_SinCos:
@@ -2840,6 +2861,28 @@ class _Basis_SinCos:
         else:
             argument = self._theta(x)
         return [np.sin(argument), np.cos(argument)], [argument, argument]
+
+    def basis_on_grid(self, grid: np.ndarray, vectorize_cache: dict):
+        """
+        eval_basis_and_arguments() at every point of `grid`: (values, arguments), each of shape
+        (2, points). The phase is sampled by _sample_vectorized(), so with one array call if it
+        accepts one.
+        """
+        if hasattr(self, "_theta_mod_2pi"):
+            argument = _sample_vectorized(
+                self._theta_mod_2pi,
+                grid,
+                vectorize_cache,
+                ("theta_mod_2pi", id(self)),
+            )
+        else:
+            argument = _sample_vectorized(
+                self._theta, grid, vectorize_cache, ("theta", id(self))
+            )
+        return (
+            np.array([np.sin(argument), np.cos(argument)]),
+            np.array([argument, argument]),
+        )
 
     @staticmethod
     def basis_derivative(basis_values: np.ndarray) -> np.ndarray:
@@ -3654,11 +3697,7 @@ def _adaptive_levin_subregion_cc(
     fine_grid, D_fine = chebyshev_matrices(x_span, fine_order)
     f_fine = _sample_f(fine_grid)
     _check_f(f_fine)
-    basis_and_arguments = [BasisData.eval_basis_and_arguments(x) for x in fine_grid]
-    basis_fine = np.array([values for values, _ in basis_and_arguments]).T
-    arguments_fine = np.array(
-        [arguments for _, arguments in basis_and_arguments], dtype=float
-    ).T
+    basis_fine, arguments_fine = _sample_basis(BasisData, fine_grid, vectorize_cache)
     theta_prime_fine, _ = BasisData.theta_prime_on_fine_grid(
         fine_grid, D_fine, theta_prime_Cheb, arguments_fine, vectorize_cache
     )
@@ -3670,26 +3709,20 @@ def _adaptive_levin_subregion_cc(
     if np.array_equal(grid[::2], fine_grid):
         odd = grid[1::2]
         f_odd = _sample_f(odd)
-        basis_and_arguments_odd = [BasisData.eval_basis_and_arguments(x) for x in odd]
+        basis_o, arguments_o = _sample_basis(BasisData, odd, vectorize_cache)
         f_samples = np.empty((f_fine.shape[0], grid.shape[0]))
         f_samples[:, ::2] = f_fine
         f_samples[:, 1::2] = f_odd
         basis = np.empty((basis_fine.shape[0], grid.shape[0]))
         basis[:, ::2] = basis_fine
-        basis[:, 1::2] = np.array([values for values, _ in basis_and_arguments_odd]).T
+        basis[:, 1::2] = basis_o
         arguments = np.empty((arguments_fine.shape[0], grid.shape[0]))
         arguments[:, ::2] = arguments_fine
-        arguments[:, 1::2] = np.array(
-            [args for _, args in basis_and_arguments_odd], dtype=float
-        ).T
+        arguments[:, 1::2] = arguments_o
     else:
         num_resampled += 1
         f_samples = _sample_f(grid)
-        basis_and_arguments_all = [BasisData.eval_basis_and_arguments(x) for x in grid]
-        basis = np.array([values for values, _ in basis_and_arguments_all]).T
-        arguments = np.array(
-            [args for _, args in basis_and_arguments_all], dtype=float
-        ).T
+        basis, arguments = _sample_basis(BasisData, grid, vectorize_cache)
     _check_f(f_samples)
 
     integrand = np.sum(f_samples * basis, axis=0)
@@ -3776,7 +3809,7 @@ def _adaptive_levin_subregion_cc(
         odd = estimate_grid[1::2]
         f_odd = _sample_f(odd)
         _check_f(f_odd)
-        basis_odd = np.array([BasisData.eval_basis_and_arguments(x)[0] for x in odd]).T
+        basis_odd, _ = _sample_basis(BasisData, odd, vectorize_cache)
         integrand_estimate = np.empty(estimate_grid.shape[0])
         integrand_estimate[::2] = integrand
         integrand_estimate[1::2] = np.sum(f_odd * basis_odd, axis=0)
@@ -3784,9 +3817,7 @@ def _adaptive_levin_subregion_cc(
         num_resampled += 1
         f_all = _sample_f(estimate_grid)
         _check_f(f_all)
-        basis_all = np.array(
-            [BasisData.eval_basis_and_arguments(x)[0] for x in estimate_grid]
-        ).T
+        basis_all, _ = _sample_basis(BasisData, estimate_grid, vectorize_cache)
         integrand_estimate = np.sum(f_all * basis_all, axis=0)
     estimate = float(
         np.fabs(

@@ -321,7 +321,41 @@ class TemperatureRepresentation:
         """
         return tuple(self._edges)
 
+    def _on_array(self, z: np.ndarray, z_is_log: bool) -> np.ndarray:
+        """__call__() for a one-dimensional array: each entry has the bits of its own scalar call."""
+        if z_is_log:
+            log_z = z
+            raw_z = np.exp(z) - 1.0
+        else:
+            log_z = np.log(1.0 + z)
+            raw_z = z
+
+        rejected = np.flatnonzero(
+            (log_z > self._reject_above_log_z) | (log_z < self._reject_below_log_z)
+        )
+        if rejected.size > 0:
+            self(float(z[rejected[0]]), z_is_log=z_is_log)  # raises
+
+        # the ramp is clamped with the interpolant, as in __call__
+        raw_z = np.where(log_z > self._max_log_z, self._max_z, raw_z)
+        raw_z = np.where(log_z < self._min_log_z, self._min_z, raw_z)
+        log_z = np.clip(log_z, self._min_log_z, self._max_log_z)
+
+        if self._edges:
+            # side="right" is __call__'s bisect_right: an edge belongs to the segment above it
+            segment = np.searchsorted(self._edges, log_z, side="right")
+            F = np.empty_like(log_z)
+            for n in np.unique(segment):
+                here = segment == n
+                F[here] = self._splines[n](log_z[here])
+        else:
+            F = self._spline(log_z)
+
+        return self._T_CMB * (1.0 + raw_z) * np.exp(F)
+
     def __call__(self, z: float, z_is_log: bool = False) -> float:
+        if isinstance(z, np.ndarray):
+            return self._on_array(z, z_is_log)
         if z_is_log:
             log_z = z
             raw_z = exp(z) - 1.0
@@ -975,6 +1009,15 @@ class LambdaCDM_GenericEOS(BaseCosmology):
             return np.empty(0, dtype=float)
         return np.unique(np.asarray(points, dtype=float))
 
+    def _eos_at(self, f, T):
+        """
+        A function of the equation of state at temperature T, which may be an array whether or not
+        the equation of state accepts one (``GenericEOSBase.accepts_arrays``).
+        """
+        if isinstance(T, np.ndarray) and not self._eos.accepts_arrays:
+            return np.array([f(t) for t in T])
+        return f(T)
+
     def _rho_fluid(self, z: float) -> Mapping[str, float]:
         """
         Determine the densities of the matter, radiation (etc.) fluids at redshift z
@@ -994,7 +1037,7 @@ class LambdaCDM_GenericEOS(BaseCosmology):
 
         # reheating of the thermal bath due to annihilations, and splitting of the photon and
         # neutrino temperatures at low redshift, should be included already in the EOS object
-        rho_r = RadiationConstant * self._eos.G(T) * T_4
+        rho_r = RadiationConstant * self._eos_at(self._eos.G, T) * T_4
 
         return {
             "T": T,
@@ -1170,7 +1213,7 @@ class LambdaCDM_GenericEOS(BaseCosmology):
         """
         rho_total = self.rho(z)
         H0sq = rho_total / (3.0 * self.Mpsq)
-        return sqrt(H0sq)
+        return np.sqrt(H0sq) if isinstance(z, np.ndarray) else sqrt(H0sq)
 
     def wBackground(self, z: float) -> float:
         rho = self._rho_fluid(z)
@@ -1179,7 +1222,9 @@ class LambdaCDM_GenericEOS(BaseCosmology):
 
         # background w(z) includes contributions from radiation, cosmological constant, and matter
         # (but matter has w=0 and drops out)
-        numerator = self._eos.w(T) * rho["radiation"] + (-1.0) * rho["lambda"]
+        numerator = (
+            self._eos_at(self._eos.w, T) * rho["radiation"] + (-1.0) * rho["lambda"]
+        )
         denominator = self.rho(z)
 
         return numerator / denominator
@@ -1205,7 +1250,7 @@ class LambdaCDM_GenericEOS(BaseCosmology):
         # which we take not to have perturbations. (Possibly we shouldn't do that, but instead allow the cosmological
         # constant to cluster with c_s=1?)
         # Matter has no pressure and drops out of the numerator.
-        numerator = self._eos.cs2(T) * rho["radiation"]
+        numerator = self._eos_at(self._eos.cs2, T) * rho["radiation"]
         denominator = rho["matter"] + rho["radiation"]
 
         return numerator / denominator
