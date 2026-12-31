@@ -1,0 +1,21 @@
+k=2e+06 x=1e+05 tol 1e-03: 840 kernels made, 9 panels kept = 630 kernels, left over 0 panels, 9s
+  narrowest panel 1.5e-01; panels by Sigma: {'1-1.6': 4, '1.6-1.72': 1, '1.72-1.74': 0, '1.74-1.9': 0, '1.9-2.2': 1, '2.2-3.2': 3}
+  anywhere 1.05-3          interpolated/direct-1: mean +5.1e-06, median 9.0e-05, 95% 2.0e-03, max 9.0e-03  (300 points)
+  near resonance 1.7-1.8   interpolated/direct-1: mean +2.5e-06, median 2.0e-05, 95% 1.0e-04, max 1.4e-04  (300 points)
+  bump 0.01 at sqrt3       interpolated/direct-1: mean +1.7e-05, median 1.6e-05, 95% 1.8e-05, max 2.0e-05  (300 points)
+  bump 0.001 at sqrt3      interpolated/direct-1: mean +1.6e-05, median 1.6e-05, 95% 1.7e-05, max 1.7e-05  (300 points)
+  12s
+k=3e+07 x=1e+06 tol 1e-03: 1260 kernels made, 12 panels kept = 840 kernels, left over 0 panels, 11s
+  narrowest panel 3.7e-02; panels by Sigma: {'1-1.6': 2, '1.6-1.72': 4, '1.72-1.74': 0, '1.74-1.9': 3, '1.9-2.2': 1, '2.2-3.2': 2}
+  anywhere 1.05-3          interpolated/direct-1: mean -4.5e-05, median 2.6e-04, 95% 5.3e-03, max 3.1e-02  (300 points)
+  near resonance 1.7-1.8   interpolated/direct-1: mean +5.8e-05, median 9.3e-04, 95% 5.7e-03, max 1.5e-02  (300 points)
+  bump 0.01 at sqrt3       interpolated/direct-1: mean -2.1e-03, median 2.3e-03, 95% 5.3e-03, max 6.0e-03  (300 points)
+  bump 0.001 at sqrt3      interpolated/direct-1: mean -2.6e-03, median 2.6e-03, 95% 3.3e-03, max 4.1e-03  (300 points)
+  15s
+k=3e+08 x=1e+06 tol 1e-03: 3780 kernels made, 30 panels kept = 2100 kernels, left over 0 panels, 18s
+  narrowest panel 9.4e-03; panels by Sigma: {'1-1.6': 3, '1.6-1.72': 2, '1.72-1.74': 0, '1.74-1.9': 9, '1.9-2.2': 8, '2.2-3.2': 8}
+  anywhere 1.05-3          interpolated/direct-1: mean +2.8e-05, median 8.8e-05, 95% 1.4e-03, max 1.4e-01  (300 points)
+  near resonance 1.7-1.8   interpolated/direct-1: mean +1.2e-05, median 3.4e-05, 95% 2.4e-04, max 3.7e-04  (300 points)
+  bump 0.01 at sqrt3       interpolated/direct-1: mean -1.0e-05, median 1.5e-05, 95% 6.2e-05, max 1.5e-04  (300 points)
+  bump 0.001 at sqrt3      interpolated/direct-1: mean -1.5e-05, median 1.5e-05, 95% 2.3e-05, max 2.4e-05  (300 points)
+  22s

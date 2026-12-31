@@ -1,0 +1,39 @@
+## Where p^2 D = 1 on QCD_Consistent
+  p = 1e+03/Mpc: z = 3.93e+05, T = 9.23e-05 MeV, p/(aH) = 1.17e+03; p^2 D at z = 1e4: 6.07e+04
+  p = 1e+04/Mpc: z = 1.83e+06, T = 0.00043 MeV, p/(aH) = 2.53e+03; p^2 D at z = 1e4: 6.07e+06
+  p = 1e+05/Mpc: z = 1.76e+09, T = 0.313 MeV, p/(aH) = 28.2; p^2 D at z = 1e4: 6.07e+08
+  p = 3e+05/Mpc: z = 1.15e+10, T = 1.94 MeV, p/(aH) = 13.2; p^2 D at z = 1e4: 5.46e+09
+  p = 2e+06/Mpc: z = 2.33e+10, T = 3.92 MeV, p/(aH) = 43.6; p^2 D at z = 1e4: 2.43e+11
+  p = 3e+07/Mpc: z = 6.36e+10, T = 10.7 MeV, p/(aH) = 240; p^2 D at z = 1e4: 5.46e+13
+  p = 3e+08/Mpc: z = 1.54e+11, T = 25.1 MeV, p/(aH) = 1e+03; p^2 D at z = 1e4: 5.46e+15
+  p = 1e+10/Mpc: z = 6.35e+11, T = 91.9 MeV, p/(aH) = 8.54e+03; p^2 D at z = 1e4: 6.07e+18
+
+## With the damping off, this script against source_lateness.py: largest relative difference of |w|
+  0.0e+00
+
+## The transfer function alone: its envelope with the damping over that without, against exp(-p^2 [D - D_start])
+  p = 1.5e+05, p/(aH) =    30: 1.65686e-01 against 1.05400e-01
+  p = 1.5e+05, p/(aH) =   100: 1.65301e-01 against 1.05399e-01
+  p = 1.5e+05, p/(aH) =   300: 1.65109e-01 against 1.05388e-01
+  p = 3.0e+05, p/(aH) =    30: 4.07156e-02 against 1.30173e-04
+  p = 3.0e+05, p/(aH) =   100: 3.59859e-02 against 1.23410e-04
+  p = 3.0e+05, p/(aH) =   300: 3.51633e-02 against 1.23403e-04
+  p = 1.0e+06, p/(aH) =    30: 2.99562e-01 against 2.45577e-01
+  p = 1.0e+06, p/(aH) =   100: 0.00000e+00 against 6.72977e-44
+  p = 1.0e+06, p/(aH) =   300: 0.00000e+00 against 3.72005e-44
+
+## The late form against the direct solve, damping on: |w| at x, late over direct, less one
+  k = 3e+05, Sigma = 2.0, Delta = 0.0, damping off: -1.1e-16 -2.5e-05 -3.7e-05 +3.9e-05
+  k = 3e+05, Sigma = 2.0, Delta = 0.0, damping on : -1.1e-16 -2.8e-07 -2.1e-07 -1.9e-08
+  k = 3e+05, Sigma = 1.75, Delta = 0.3, damping off: +2.2e-16 -7.8e-06 -1.4e-05 -2.6e-05
+  k = 3e+05, Sigma = 1.75, Delta = 0.3, damping on : +2.2e-16 +4.1e-07 +1.6e-06 +1.3e-06
+  k = 2e+06, Sigma = 2.0, Delta = 0.0, damping off: -2.2e-16 -3.7e-05 -5.4e-05 -6.5e-06
+  k = 2e+06, Sigma = 2.0, Delta = 0.0, damping on : -2.2e-16 -1.9e-08 +1.3e-08 +1.7e-07
+  k = 2e+06, Sigma = 1.75, Delta = 0.0, damping off: +0.0e+00 +6.6e-05 +4.1e-05 +5.3e-05
+  k = 2e+06, Sigma = 1.75, Delta = 0.0, damping on : -2.2e-16 +5.6e-08 +1.1e-07 +2.5e-07
+  k = 2e+06, Sigma = 1.2, Delta = 0.5, damping off: -1.1e-16 +2.2e-16 -6.3e-05 +2.3e-04
+  k = 2e+06, Sigma = 1.2, Delta = 0.5, damping on : +0.0e+00 -1.1e-16 +6.2e-08 +2.0e-07
+  k = 3e+07, Sigma = 1.75, Delta = 0.0, damping off: +2.2e-16 +1.3e-04 +4.0e-05 +8.8e-05
+  k = 3e+07, Sigma = 1.75, Delta = 0.0, damping on : +0.0e+00 +1.5e-05 +1.5e-05 +1.5e-05
+  k = 1e+04, Sigma = 1.8, Delta = 0.0, damping off: +0.0e+00 -1.1e-05 -6.3e-06 -2.3e-05
+  k = 1e+04, Sigma = 1.8, Delta = 0.0, damping on : +0.0e+00 -1.1e-05 -5.3e-06 +3.3e-07
