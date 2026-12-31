@@ -1,0 +1,8 @@
+QCD_Consistent, q = r, |w|^2 at the stop: rms about a cubic in Sigma, and how often it crosses the cubic
+  k = 2e+06, Sigma 1.74 to 1.8: undamped rms 0.2662, crossings   8, mean 1.736e-22 | damped rms 0.0000, crossings   4, mean 7.520e-23
+  k = 3e+07, Sigma 1.74 to 1.8: undamped rms 0.2533, crossings  81, mean 3.413e-26 | damped rms 0.0509, crossings   5, mean 2.194e-26
+  k = 3e+07, Sigma 1.75 to 1.752: undamped rms 0.0425, crossings  19, mean 6.336e-26 | damped rms 0.0000, crossings   9, mean 3.324e-26
+  k = 3e+08, Sigma 1.74 to 1.8: undamped rms 0.1703, crossings  17, mean 1.737e-27 | damped rms 0.0689, crossings   4, mean 1.711e-27
+  k = 3e+08, Sigma 1.75 to 1.7506: undamped rms 0.0438, crossings   8, mean 1.278e-27 | damped rms 0.0000, crossings   5, mean 1.409e-27
+  k = 3e+08, Sigma 1.9 to 2.1: undamped rms 0.8113, crossings   4, mean 4.196e-28 | damped rms 0.8113, crossings   4, mean 4.196e-28
+  k = 2e+06, Sigma 1.9 to 2.1: undamped rms 0.0025, crossings   4, mean 1.926e-23 | damped rms 0.0059, crossings   4, mean 2.143e-23

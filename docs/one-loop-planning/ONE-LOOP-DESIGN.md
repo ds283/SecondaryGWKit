@@ -242,6 +242,7 @@ the knot spacing chosen in `QCD_Consistent` alone moves some amplitudes by 0.4 %
 | Document | What it is for |
 |---|---|
 | [`SOURCE-LATENESS.md`](SOURCE-LATENESS.md) | the measurements behind §§3–6: lateness, convergence, the interpolation of $T$, the panels |
+| [`DESIGN-REVIEW-AND-DAMPING.md`](DESIGN-REVIEW-AND-DAMPING.md) | a review of this design (2026-12-31), and a test of what damping of the scalar modes does to the ripple, the lateness and the cost. Nothing in it is decided |
 | [`levin-profile/LEVIN-PROFILE.md`](levin-profile/LEVIN-PROFILE.md) | where a source integral spends its time; Levin against the scan's late-time form |
 | [`QCD-CROSSOVER-KERNELS-REVIEW.md`](QCD-CROSSOVER-KERNELS-REVIEW.md) | the derivation of the average (§3), and a review of arXiv:2609.29078 |
 | [`ACCURACY-COMPARISON.md`](ACCURACY-COMPARISON.md) | the accuracy of our source integral and of that paper's |
