@@ -8,7 +8,7 @@ change its status when the board closes it. The open-issue column is a snapshot 
 [`docs/OPEN_ISSUES.md`](../docs/OPEN_ISSUES.md) on the date in the header; the section pointer
 is the durable part.
 
-**Last updated:** 2026-12-30 · 33 campaigns: 5 live, 28 closed or complete.
+**Last updated:** 2026-12-31 · 33 campaigns: 5 live, 28 closed or complete.
 Open-issue counts were last taken on 2026-09-29, except `a3-v2-readiness`'s and
 `datastore-integrity`'s, taken on 2026-10-02, `datastore-generic`'s, taken on 2026-10-06, and
 `datastore-generic-followup`'s, taken on 2026-10-07, `dk-and-rpk-migration`'s, taken on
@@ -54,4 +54,4 @@ Open-issue counts were last taken on 2026-09-29, except `a3-v2-readiness`'s and
 
 Planning and fact-finding material that belongs to no campaign yet lives under
 [`docs/one-loop-planning/`](../docs/one-loop-planning/), for the `OneLoopIntegral` campaign to
-come.
+come. Its design is [`ONE-LOOP-DESIGN.md`](../docs/one-loop-planning/ONE-LOOP-DESIGN.md): start there.

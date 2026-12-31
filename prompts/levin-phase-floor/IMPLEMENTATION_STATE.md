@@ -1257,7 +1257,8 @@ build (two of them since 2026-11-08) and five as inert. The section stays as the
     each is smooth and integrated honestly by both R27 and R28.
   - The one-loop planning document
     ([`docs/one-loop-planning/resonance-scaffolding-v2/sigw-resonance-scaffolding.md`](../../docs/one-loop-planning/resonance-scaffolding-v2/sigw-resonance-scaffolding.md))
-    treats the band $k = c_s(q + r)$; a search finds no treatment of this diagonal feature.
+    treats the band $k = c_s(q + r)$; a search finds no treatment of this diagonal feature. The current design,
+    [`ONE-LOOP-DESIGN.md`](../../docs/one-loop-planning/ONE-LOOP-DESIGN.md) §5, lists it as open (2026-12-31).
 
   **Impact:** none on the per-point integrals, which converge honestly. For the one-loop integral
   over $(q, r)$: a ridge along $q = r$, while $G$ is smooth, that the outer sampling has to resolve.
@@ -1765,6 +1766,13 @@ build (two of them since 2026-11-08) and five as inert. The section stays as the
 
   **Next step:** a separate physics prompt, after 07 (the user, 2026-10-27). Its scope is set
   when it is written: which integrals, in which model, and how late is late enough.
+
+  **Narrowed 2026-12-31:** the impact and "how late" are measured
+  ([`SOURCE-LATENESS.md`](../../docs/one-loop-planning/SOURCE-LATENESS.md)). The need depends on the narrowest
+  feature in the primordial spectrum: $k/(aH) \approx 10^3$ gives 1 % in $P_h$ for a smooth one, and a bump of
+  width 0.01 or less needs one to three decades more. A rule is proposed in
+  [`ONE-LOOP-DESIGN.md`](../../docs/one-loop-planning/ONE-LOOP-DESIGN.md) §3. **Still open:** the user's word on the
+  rule, and building it, in the one-loop campaign.
 
   **Assigned (2026-12-12), at the campaign's close** (Decisions, **Campaign close**; [`orchestrator/closing-triage.md`](orchestrator/closing-triage.md)): to the one-loop build (index §1.25), which is not yet a campaign: which configurations need the QCD crossover and $e^+e^-$ annihilation in range is the one-loop sampling's scope. The user: *"Yes, I accept the table and all four decisions"*
 

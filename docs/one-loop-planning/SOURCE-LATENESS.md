@@ -5,6 +5,8 @@
 file changed. It bears on `[06-time-integrals-must-reach-late-resonances]` and on the late redshift that
 `handover` 31b waits for ([`OPEN_ISSUES.md`](../OPEN_ISSUES.md) §1.25).
 
+**The design that these measurements led to is [`ONE-LOOP-DESIGN.md`](ONE-LOOP-DESIGN.md)** (2026-12-31). Read that first.
+
 "Late" is measured by $x = k/(aH)$ at the redshift $z_r$ where the source integral stops. In the radiation era
 $z_r \approx 4.6\times10^5\,(k\,\mathrm{Mpc})/x$, to about 10 % on QCD. $\Sigma = (q+r)/k$. A bump is
 $\mathcal P_\zeta \propto \exp[-\ln^2(p/k_*)/2\sigma^2]$.
@@ -148,7 +150,7 @@ lateness of the smallest $\sigma$. Then $\sigma$ enters only through the weights
 
 **`handover` 31b.** Its ripples come from two steps in $H$, at $z = 4.25\times10^7$ and $8.64\times10^{11}$. Only `QCD_Cosmology` has them:
 `QCD_Consistent` declares no discontinuity. The rule above takes the integral below the lower step at every $k$, so on `QCD_Cosmology` the ripple is always met.
-**The user's view, 2026-12-30: leave it.** `QCD_Consistent` is the target, and `QCD_Cosmology` is kept for comparison. No board has been changed yet.
+**The user's view, 2026-12-30: leave it.** `QCD_Consistent` is the target, and `QCD_Cosmology` is kept for comparison. Recorded on `handover`'s board on 2026-12-31: 31b is not to be written.
 
 ## 5a. How to get enough nodes: interpolate $T$, $G$ or the source integral?
 
@@ -203,5 +205,5 @@ The one-loop integral wants tens of thousands of $(q,r)$ for each $k$, far more 
 1. **Taken 2026-12-30:** $10^{-4}$ in $P_h$ is the working target. It is not a ruling: if better is within reach we want to know, and falling short is a measurement.
 2. **Taken 2026-12-30:** leave `QCD_Cosmology`'s ripple as it is.
 3. **Taken 2026-12-30:** a stage between $T$, $G$ and `OneLoopIntegral` computes and stores the kernel on panels, as §5a proposes.
-4. How to give the Levin solver its phases and amplitudes as arrays: vectorise production's own callables, or tabulate them ([`LEVIN-PROFILE.md`](levin-profile/LEVIN-PROFILE.md)). **Decided 2026-12-30:** production's callables first, planned in [`prompts/phase-arrays/`](../../prompts/phase-arrays/README.md). Tables can follow, built from them.
+4. How to give the Levin solver its phases and amplitudes as arrays: vectorise production's own callables, or tabulate them ([`LEVIN-PROFILE.md`](levin-profile/LEVIN-PROFILE.md)). **Decided 2026-12-30:** production's callables first, planned in [`prompts/phase-arrays/`](../../prompts/phase-arrays/README.md). Tables can follow, built from them. **Built 2026-12-30** (`phase-arrays` 01 and 01a): a late integral takes 7 to 13 s, not 75.
 5. The narrowest bump that the reference should cover.

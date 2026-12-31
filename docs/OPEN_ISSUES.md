@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-30 · **167 open** across twenty-two campaigns.
+**Last updated:** 2026-12-31 · **167 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -143,11 +143,10 @@ opened three `[27-…]` rows from its reading.
 | `[28a-t-and-g-share-one-top-efolds]` | handover — prompt 30a (assigned 2026-12-24) | `TOP_EFOLDS` is one constant for both sectors, with no recorded reason; raising it for $T$, as $N = 1.5$ needs, recomputes every $G$ WKB row too. Top 0 asks for an attribute that is not stored. **Narrowed 2026-12-24** by 29: $G$ solves at tops 1, 0 and −1; the tops must now differ ($T$ 1.5, $G$ 0). |
 | `[28a-the-consumers-omega-is-worst-at-its-first-node]` | handover — prompt 30a (assigned 2026-12-24) | The consumer's $\omega$, from its $\phi$ spline's derivative, is worst at the spline's end, and limits how shallow the hand-over can go in $dT/dz$. **Narrowed 2026-12-24:** splining the stored exact rate instead gains about 100 times on LambdaCDM and 10 on QCD at $N = 1.5$. |
 | `[28a-tphase-passes-prompt-25s-level-on-q-smooth-at-shallow-depth]` | handover | On `q-smooth`, `Tphase` passes prompt 25's level at depths up to $N = 1.25$, by up to 22.8×, and sets the largest $\lvert D\rvert$ there; no reference covers that shape. |
-| `[28a-the-numerical-side-has-a-floor-at-qcds-discontinuity]` | handover — prompt 31b (assigned 2026-12-24) | On QCD the numerical side's $dT/dz$ and $f$ splines are worst beside $z = 8.64\times10^{11}$; neither the hand-over's depth nor the grid near it moves that. |
+| `[28a-the-numerical-side-has-a-floor-at-qcds-discontinuity]` | handover — prompt 29a (re-assigned 2026-12-31) | On QCD the numerical side's $dT/dz$ and $f$ splines are worst beside $z = 8.64\times10^{11}$; neither the hand-over's depth nor the grid near it moves that. |
 | `[28a-compute-refuses-a-hand-over-above-the-turning-point]` | handover | `TkWKBIntegration.compute()` refuses where the Liouville–Green $\omega_{\rm eff}^2 < 0$, though the exact phase solves there. No effect at $N = 1.5$. |
 | `[28a-g-seed-comment-no-longer-describes-the-fixture]` | handover — prompt 30b (assigned 2026-12-24) | `G_SEED_EFOLDS_SUBH`'s comment says both factors hand over at one depth; in 28 and 28a $T$ moves and $G$ does not. **Narrowed 2026-12-24:** $G$'s depth is settled at $N = 0$; 30 corrects the comment. |
 | `[29-a-source-node-at-the-hand-over-depth-is-decided-by-rounding]` | handover — prompt 30b (assigned 2026-12-24) | The cut is strict and the switch and sample limit inclusive, so a node exactly on the hand-over depth gives one bad row a $k$. None on the grids that ship. |
-| `[29-the-ripple-of-qcds-lower-step-is-aliased-by-gs-splines]` | handover — prompt 31b (assigned 2026-12-24) | On QCD, rows below $z = 4.253\times10^7$ carry a ripple in $G$ that the splines miss: 2.0e-3 to 2.8e-3 of the envelope at all 50 $k$, 14–20 times D8's figure. No depth moves it; its effect on the source integral is not measured. |
 | `[29-the-test-oracles-exact-bessel-phase-miscounts-turns-at-small-x]` | handover | A test helper's whole-turn count is wrong at small $x$ for $\nu \ne 1/2$, partly in silence. No committed figure found affected. Not assigned. |
 | `[29-shallower-hand-overs-bring-more-stationary-points-into-the-phase-region]` | handover — prompt 29a (assigned 2026-12-24) | At the new places more of the Kohri–Terada resonance falls to the Levin integrator. How many production triples, and whether their declared errors hold, is not measured. |
 | `[31-qcds-t-depends-on-where-it-starts]` | handover — prompt 31 (assigned 2026-12-24) | On QCD, $T$ moves by $1.9\times10^{-3}$ (median) to $5.8\times10^{-3}$ between a start 5 and 11 e-folds outside the horizon: $w$ varies there, and $c_s^2 = p/\rho$ does not conserve the curvature perturbation. Needs §1.16's first two rows settled: the sound speed alone leaves up to $1.7\times10^{-3}$. |
@@ -1010,20 +1009,20 @@ closed on `handover`'s board at the same time, and `[04-roundoff-floor-can-be-in
 ### 1.25 The one-loop build
 
 **Order, 2026-12-24, with the user:** the averaged signal from two integrals at one late redshift first, then the resonance map, then
-the momentum integral; the late redshift is to be settled on paper earlier, before `handover` 31b (`handover` README §3).
+the momentum integral. The late redshift was measured on 2026-12-30, and `handover` 31b, which waited for it, is not to be written.
 
-The one-loop integrator over $(q, r)$ is not yet a campaign; its planning is in
-[`docs/one-loop-planning/`](one-loop-planning/), the design proposal in
-[`resonance-scaffolding-v2/sigw-resonance-scaffolding.md`](one-loop-planning/resonance-scaffolding-v2/sigw-resonance-scaffolding.md).
+The one-loop integrator over $(q, r)$ is not yet a campaign. **Its design is
+[`ONE-LOOP-DESIGN.md`](one-loop-planning/ONE-LOOP-DESIGN.md)** (2026-12-31), which says what is decided, proposed and open, and
+links the measurements behind it in [`docs/one-loop-planning/`](one-loop-planning/).
 The rows below were opened on the `levin-phase-floor` board by the orchestrator, from 07's Part B
 stop 1, and assigned here on the user's word on 2026-11-08. **Each stays on that board**, which is
 the record.
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[07-equal-momenta-difference-group-beats-at-zero-frequency]` | levin-phase-floor | Where $G$ is smooth, the `q-r` group on $q = r$ has phase identically zero, the source's zero-frequency beat against $G$ (a case of the Kohri–Terada resonance): a ridge along $q = r$ for the outer integral, which the planning document does not treat |
+| `[07-equal-momenta-difference-group-beats-at-zero-frequency]` | levin-phase-floor | Where $G$ is smooth, the `q-r` group on $q = r$ has phase identically zero, the source's zero-frequency beat against $G$ (a case of the Kohri–Terada resonance): a ridge along $q = r$ for the outer integral, which `ONE-LOOP-DESIGN.md` §5 lists as open |
 | `[07-located-resonance-crossings-are-counted-not-stored]` | levin-phase-floor | 07 locates each crossing of $k = c_s(z)(q+r)$ per call (R28's agree with the model's `wPerturbations` to $3\times10^{-8}$) but `QuadSourceIntegral` stores only the count; a check on the planning document's §5.1 resonance map |
-| `[06-time-integrals-must-reach-late-resonances]` | levin-phase-floor | The time integrals must run late enough to include the QCD crossover and $e^+e^-$ annihilation for configurations that resonate then. Physics, out of 07 by the user's decision; a separate prompt after 07 |
+| `[06-time-integrals-must-reach-late-resonances]` | levin-phase-floor | The time integrals must run late enough to include the QCD crossover and $e^+e^-$ annihilation for configurations that resonate then. Physics, out of 07 by the user's decision. **Narrowed 2026-12-31:** how late is measured, for flat spectra and bumps; the rule is proposed and nothing is built |
 
 `[06-time-integrals-must-reach-late-resonances]` was assigned here on 2026-12-12, at `levin-phase-floor`'s
 close, on the user's word.
@@ -1110,7 +1109,8 @@ No action defined. These are floors on what a test may *assert*, not on what the
 | `[06-metadata-column-headroom]` | GkTk-remedial | The WKB integrations' `metadata` column is `String(256)`. **Narrowed by prompt 14:** with its `rho_reused` key the longest payload is 227 characters, so 29 remain; a test now asserts the length rather than letting it overflow. SQLite does not enforce it, PostgreSQL would. Count before adding a key. |
 | `[06-docs-scripts-reference-removed-ode]` | GkTk-remedial | Nine `docs/` reproduction scripts import symbols the campaign removed: seven the phase ODE (`integrate_phase_function`, `stage_*_evolution`, `DEFAULT_OMEGA_WKB_SQ_MAX`, prompt 06), and `TK_04_WKB_reconstruction.py` and `baseline_k1e5.py` the friction ODE `friction_RHS` (prompt 07, relocated into prompt 04's test). They documented the tree they ran on and were not edited. |
 | `[14-rhs-evaluations-depend-on-build-order]` | GkTk-remedial | The WKB integrations' `RHS_evaluations` now counts only what a call spent, so the first object of a $(model, k, sector)$ in a worker stores ~7,000 and every later one a few hundred; which is first depends on the scheduler. Payload data, part of no lookup key. |
-| `[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]` | handover — prompt 31b (assigned 2026-12-24) | Option (d) with R1 carries a $2\theta$ ripple above QCD's $8.64\times10^{11}$; the consumers' cubic splines at 0.2–1.4 rad per interval hand on up to $2.4\times10^{-4}$ of the envelope ($dT/dz$), against $1.5\times10^{-8}$ for the representation read directly. **Accepted 2026-12-15 by the user** (D8); moves to §3 Inert once the repair's code comment records it. **Inert 2026-12-15:** both comments in (prompts 21, 22). **2026-12-16**, prompt 23: $G$'s consumer hands on $1.423\times10^{-4}$ at QCD $k = 3\times10^8$. |
+| `[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]` | handover | Option (d) with R1 carries a $2\theta$ ripple above QCD's $8.64\times10^{11}$; the consumers' cubic splines at 0.2–1.4 rad per interval hand on up to $2.4\times10^{-4}$ of the envelope ($dT/dz$), against $1.5\times10^{-8}$ for the representation read directly. **Accepted 2026-12-15 by the user** (D8); moves to §3 Inert once the repair's code comment records it. **Inert 2026-12-15:** both comments in (prompts 21, 22). **2026-12-16**, prompt 23: $G$'s consumer hands on $1.423\times10^{-4}$ at QCD $k = 3\times10^8$. |
+| `[29-the-ripple-of-qcds-lower-step-is-aliased-by-gs-splines]` | handover | On QCD, rows below $z = 4.253\times10^7$ carry a ripple in $G$ that the splines miss: 2.0e-3 to 2.8e-3 of the envelope at all 50 $k$, 14–20 times D8's figure. No depth moves it; its effect on the source integral is not measured. **Accepted 2026-12-30 by the user:** left as it is, on `QCD_Cosmology` only; `QCD_Consistent` has no such step. |
 | `[23-q4s-rule-chose-unsplit-where-side-samples-are-up-to-541-times-better-near-a-point]` | handover | Q4's rule took $G$'s consumer unsplit on model-wide worsts, set by the ripple; per cell, near a point, side samples are better in 18 of 21 cells, up to 541× ($1.23\times10^{-6}$ against $2.28\times10^{-9}$). The user's. **Inert 2026-12-16** (the user): unsplit kept, reasoning in a code comment at `GkSourcePolicyData`; revisit if the ripple's floor falls. |
 | `[20-a-null-point-shifts-ks-states-above-it-by-the-standoff]` | handover | `Collocation`'s $K$, like prompts 18–19's, carries $\alpha$ unchanged across $2\sigma$ at a point, so its states above a null point move by $2\sigma m$ ($\approx 2\times10^{-12}$ at $\sigma = 10^{-12}$), below tolerance. The user's only if a bar reaches $10^{-12}$; prompt 21's do not (all $10^{-9}$). |
 | `[22-the-scaled-dlnm-dz-spline-is-worse-in-the-top-end-interval]` | handover | Option (b)'s $(1+z)\,d\ln M/dz$ spline is far better inside, but in the top end interval reads $1.95\times10^{-9}$ against $2.0\times10^{-10}$ per $\omega$ (QCD $k$ index 23). Below every tight-reference figure. |

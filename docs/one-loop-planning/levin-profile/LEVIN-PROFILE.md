@@ -47,7 +47,7 @@ interval the phase is kept as its remainder and a whole number of cycles, so tha
 | $3\times10^8$ | 82 s | 3.1 s | 17.1 s | $\le 2.8\times10^{-12}$ | $2\times10^{-9}$ rad, $9\times10^{-14}$ |
 
 **What this does not show.** Two rows, both with $q=r=k$, at $x = k/(aH) \approx 10^5$ and $10^6$. The phase error grows with the phase, so later times and the history of the phase floor (`levin-phase-floor`) need their own test. A production
-version has to declare the tables' error to the solver (`theta_abserr`), which this experiment did not. The alternative, making production's own callables accept arrays, adds no interpolation error; it was not tried.
+version has to declare the tables' error to the solver (`theta_abserr`), which this experiment did not. The alternative, making production's own callables accept arrays, adds no interpolation error; it was not tried here. **Since done**, in [`prompts/phase-arrays/`](../../../prompts/phase-arrays/README.md): values bit-identical, and a late integral takes 7 to 13 s.
 
 ## 3. The scan's late-time form
 

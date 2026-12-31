@@ -1,6 +1,16 @@
 # Adaptive scaffolding of the SIGW one-loop integral for a general time-dependent equation of state
 
-**Status:** design proposal, not yet implemented.
+**Status:** the original design proposal, not implemented. **Since 2026-12-31 the current design is
+[`ONE-LOOP-DESIGN.md`](../ONE-LOOP-DESIGN.md): start there.** What has changed:
+
+- **§5.2–5.4 and §5.7 are replaced** by kernels stored on panels in `(Σ, Δ)`, refined in rounds.
+- **§5.5, §9's first item and the last paragraph of §10 are done:** the Levin integrator finds stationary points and
+  treats them separately (`prompts/levin-phase-floor/`).
+- **§4 is measured:** 100 samples a decade in `p` suffice on `QCD_Consistent` ([`SOURCE-LATENESS.md`](../SOURCE-LATENESS.md) §5a).
+- **Not covered here:** the ripples in the kernel where two crossings interfere, how late the integral must run, and the
+  ridge along `q = r`.
+- **§2, §5.1, §5.6 and §7.2 still stand.**
+
 **Purpose:** hand this to a coding session together with a target codebase, to work out how (and whether) it fits.
 
 ---
