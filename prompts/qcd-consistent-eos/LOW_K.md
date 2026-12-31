@@ -66,6 +66,33 @@ Largest difference of `total` over the local envelope, by $k(1+z)/H$ ([`measure_
 
 **The 1411 rows not converged are another matter.** Outside the three triangles they agree with the direct solution to 2.5e-4 up to $k(1+z)/H = 10^5$. Why the integrator gives up on them was not looked for.
 
+### The ripple is in the split, not in $G$
+
+*(Added 2026-12-31, after this record was committed, on the user's question why a Liouville–Green phase does not follow the ripple. [`smooth_pair.py`](certification-05/laptop_recheck/smooth_pair.py), [`smooth_pair.txt`](certification-05/laptop_recheck/smooth_pair.txt).)*
+
+**$G$ as a function of the source has no ripple. Its amplitude and phase have one, because they are the wrong pair for that side of the step. With the right pair, production's spline through production's nodes is right.**
+
+- **Why there is a choice.** $G = A\sin\theta$ does not fix $A$ and $\theta$. They also need a second solution, the partner $A\cos\theta$. One choice of partner makes both smooth, and any other makes them ripple at $2\theta$.
+- **Why the step matters.** The smooth pair is a different one on each side of a jump in $H$. Production's is smooth on the response's side. For a response below the step and a source above it, it ripples by 9.84e-4 in $\ln A$, half the step in $\ln H$.
+- **The test.** In each stored row above the step the partner $C$ was replaced by $pC + qG$, with two constants for each response. $G$ at the nodes is unchanged to 2e-16. $\ln A$ then follows the row just above the step to 3e-15, and the largest error of the splined $G$ falls from 2.1e-3 to **5.7e-8** in the first case:
+
+  | $q$, response $z$ | exact $G$ | splined, production's pair | splined, smooth pair |
+  |---|---|---|---|
+  | 1e3, 4.229e7 | +8.38170e-14 | +8.76712e-14 | **+8.38170e-14** |
+  | 1e3, 2.491e6 | −5.55432e-15 | −5.15708e-15 | **−5.55431e-15** |
+  | 3.162e3, 4.229e7 | +1.21404e-13 | +1.22087e-13 | **+1.21404e-13** |
+
+**Production's phase is monotonic, and right at every node.** Its rate is that of the smooth pair to within ±0.197 % everywhere, and it never turns back in 1063 rad. The ripple adds no growth. It is a wiggle of 9.84e-4 rad about the smooth phase, which averages to nothing every half turn.
+What is fast is the wiggle's own rate, twice the phase's: about 2000 rad per e-fold next to the step at $k = 10^5$, with 11 rad of it between neighbouring nodes. The splines hold only what is left of the phase after $k\tau$ is taken out, so they see the wiggle at isolated points, and between them are wrong by up to 2.3e-3 rad.
+
+**For any other model with a sharp feature.** The same happens at a jump in $H$ (for $G$ and $T$) or in $c_s^2$ (for $T$), and at any feature that is sharp compared with one oscillation. Such a model needs one of two things:
+1. **A source grid that resolves the ripple,** with neighbouring nodes well under $\pi$ apart in $2\theta$. The nodes needed grow in proportion to $k$: next to this step $\theta$ runs at about 1e3 rad per e-fold at $k = 10^5$, and so at about 3e6 at $3\times10^8$.
+2. **The pair that is smooth on the source's side,** as above. It needs no more nodes.
+
+Broad features do not do this. $c_s^2$ dips at the crossover and at $e^\pm$ annihilation on `QCD_Consistent` too, and its store has no such error. The advice is also at the place where a model declares its jumps, `discontinuity_temperatures_GeV` in [`GenericEOS.py`](../../CosmologyModels/GenericEOS/GenericEOS.py).
+
+**What was not done.** The constants were found by comparing with a stored row just above the step. Finding them by matching at the step was not tried. Nor was $T$, nor the upper step, at $z = 8.64\times10^{11}$, where $\ln H$ jumps by 1.4e-4 and $c_s^2$ by 0.5 %. Nothing in production uses this.
+
 ### Q2 — the two cosmologies, from the stores
 
 $A$ and $\varphi$ of `total`$/(1+z) = A\sin(k\tau+\varphi)$, fitted at $240 \le z < 5000$, 12 rows on QL and 11 on CL. *Can resolve* is the larger of the fits' residuals and the stores' `total_abserr`, over $A$. It does not hold the ripple's error, which is given for the three triangles that have it.

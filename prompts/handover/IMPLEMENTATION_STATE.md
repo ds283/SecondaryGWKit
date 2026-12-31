@@ -649,6 +649,9 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   says at most 5.5e-7. Elsewhere in that store, up to $k(1+z)/H = 10^5$, it is at most 2.5e-4; in the triangle $(10^5)^3$, the only one of the production range, 1.6e-4. The splined $G$ alone reproduces the store's wrong values, so this is the cause. It takes a source still large at the step. **The user, the same day:** nothing to do but
   record it. Records: [`LOW_K.md`](../qcd-consistent-eos/LOW_K.md).
 
+  **The ripple is in the split, not in $G$ (2026-12-31, the same prompt).** With another partner solution for each response, two constants, $G$ at the nodes is unchanged and the splines' error falls from 2.1e-3 to 5.7e-8 on stored rows. So "a smooth phase chosen on each side of the step" works for $G$ with no more nodes and no collocation solve.
+  Not tried in production, on $T$ or on the upper step. Still Inert. The advice for a new model with a sharp feature is in the docstring of `GenericEOSBase.discontinuity_temperatures_GeV`.
+
 - **[29-the-test-oracles-exact-bessel-phase-miscounts-turns-at-small-x]** *(opened 2026-12-24 by prompt 29, its
   `issues.md` I3)* — `bessel_modulus_phase` in `ComputeTargets/tests/test_phase_groups.py` counts whole turns from a large-$x$
   formula. For $\nu \ne 1/2$ the count is wrong at small $x$: it raises over part of the range and is silently wrong over the

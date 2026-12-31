@@ -271,3 +271,4 @@ Two stores of five $k$ from 1e3 to 1e5/Mpc, 25 triangles each. [`LOW_K.md`](LOW_
 - **The `QCD_Consistent` store agrees with the direct solution** to 5.0e-6 up to $k(1+z)/H = 10$ and 7.2e-4 to $10^5$.
 - **The `QCD_Cosmology` store does not, below $z = 4.253\times10^7$ in three triangles** with $k=r=10^5$: 4.2 %, 0.4 % and 0.2 % for $q$ = 1e3, 3.162e3 and 1e4. Its step in $H$ at 10 keV puts a ripple into $G$ that production's spline misses by 2.1e-3, and that spline alone reproduces the wrong values.
   It needs a source still large at the step, so a $q$ or $r$ well below 1e5. `QCD_Consistent` has no step.
+- **More exactly, the ripple is in the split of $G$ into an amplitude and a phase, not in $G$** (added the same day). With the pair of solutions that is smooth on the source's side, the same spline through the same nodes is right to 5.7e-8 ([`LOW_K.md`](LOW_K.md), "The ripple is in the split, not in $G$").

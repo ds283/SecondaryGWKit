@@ -149,6 +149,22 @@ class GenericEOSBase(ABC):
         written without any knowledge of this distinction declares nothing, and every consumer
         then treats it as smooth and behaves exactly as it did before this method existed.
 
+        **Declaring a jump does not make it harmless to the Liouville-Green splines.** Before adding
+        a model with a jump, or with any feature of H(z) (for G and T) or c_s^2(z) (for T) that is
+        sharp compared with one oscillation, know that the amplitude and phase that are smooth on
+        one side of it are not smooth on the other. There they ripple at twice the phase, by half
+        the jump in ln H for G, and a spline through the source grid misses that unless
+        neighbouring nodes are well under pi apart in twice the phase. The stored errors do not
+        show it. QCD_Cosmology's jump of 2.0e-3 in H at 10 keV makes some source integrals wrong by
+        up to 4 %. There are two cures:
+          - a source grid that resolves the ripple. The nodes needed grow in proportion to k;
+          - for each response, the pair of independent solutions that is smooth on the source's
+            side of the jump. It leaves G unchanged and needs no more nodes. Tried on stored rows
+            of G only, and not in production.
+        Broad features, such as the dips of c_s^2 at the QCD crossover and at e+e- annihilation, do
+        not do this. See prompts/qcd-consistent-eos/LOW_K.md, "The ripple is in the split, not in
+        G" [29-the-ripple-of-qcds-lower-step-is-aliased-by-gs-splines].
+
         Must be a subset of break_temperatures_GeV; integration_break_points() checks.
         """
         return ()

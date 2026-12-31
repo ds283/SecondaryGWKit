@@ -1,0 +1,76 @@
+## production's pair
+q=1e3, response below the step store's value +8.78052e-14
+  stored G at nodes / exact G: scatter 4.3e-08 about a power 1.0000, nodes 725
+  splined G against exact, largest over envelope 2.1e-03
+  exact G: +8.38170e-14   G splined through the store's nodes: +8.76712e-14
+  where the difference builds, from below: z<6.0e+07 -0.45 z<1.0e+08 +1.09 z<2.0e+08 +1.04 z<4.0e+08 +1.03 z<8.0e+08 +1.00 z<1.2e+09 +1.00 z<1.8e+09 +1.00
+
+## the pair that is smooth above the step: p = 1 +1.924e-03, q = -4.232e-04, from 1083 nodes
+  ln A less that of the row just above the step, largest: production's pair 1.01e-03, this one 3.0e-15
+  G at the nodes moves by 1.7e-16 of its largest
+  stored G at nodes / exact G: scatter 4.3e-08 about a power 1.0000, nodes 725
+  splined G against exact, largest over envelope 5.7e-08
+  exact G: +8.38170e-14   G splined through the store's nodes: +8.38170e-14
+  where the difference builds, from below: z<6.0e+07 -0.02 z<1.0e+08 -0.32 z<2.0e+08 -0.69 z<4.0e+08 +0.85 z<8.0e+08 -1.82 z<1.2e+09 +1.65 z<1.8e+09 +1.02
+
+## production's phase between the nodes, from the smooth pair
+  at the nodes the rebuilt phase is production's to 2.7e-12 rad
+  z            rate of the phase [rad per e-fold]                rad between     its wiggle     production's spline
+               smooth pair   production's, least and greatest    nodes, median   [rad]          is wrong by [rad]
+  4.25e+07 to 5.00e+07    1003.1   0.99803 to 1.00197 of that               5.68         9.84e-04           2.25e-03
+  5.00e+07 to 1.00e+08     667.7   0.99803 to 1.00197 of that               3.47         9.84e-04           2.10e-03
+  1.00e+08 to 2.00e+08     333.9   0.99803 to 1.00197 of that               1.79         9.84e-04           2.17e-03
+  2.00e+08 to 4.00e+08     167.2   0.99803 to 1.00197 of that               0.93         9.84e-04           1.12e-03
+  4.00e+08 to 1.83e+09      61.3   0.99803 to 1.00197 of that               0.25         9.84e-04           1.31e-04
+  it never turns back: True; total growth 1063 rad
+
+## production's pair
+q=1e3, response well below store's value -5.15421e-15
+  stored G at nodes / exact G: scatter 1.1e-06 about a power 1.0000, nodes 725
+  splined G against exact, largest over envelope 2.0e-03
+  exact G: -5.55432e-15   G splined through the store's nodes: -5.15708e-15
+  where the difference builds, from below: z<6.0e+07 +0.18 z<1.0e+08 +0.99 z<2.0e+08 +0.99 z<4.0e+08 +1.01 z<8.0e+08 +1.00 z<1.2e+09 +1.00 z<1.8e+09 +1.00
+
+## the pair that is smooth above the step: p = 1 -8.914e-04, q = +1.754e-03, from 1083 nodes
+  ln A less that of the row just above the step, largest: production's pair 1.01e-03, this one 3.0e-15
+  G at the nodes moves by 1.7e-16 of its largest
+  stored G at nodes / exact G: scatter 1.1e-06 about a power 1.0000, nodes 725
+  splined G against exact, largest over envelope 8.7e-07
+  exact G: -5.55432e-15   G splined through the store's nodes: -5.55431e-15
+  where the difference builds, from below: z<6.0e+07 +1.57 z<1.0e+08 +0.09 z<2.0e+08 +0.90 z<4.0e+08 +1.43 z<8.0e+08 -0.46 z<1.2e+09 +1.57 z<1.8e+09 +1.01
+
+## production's phase between the nodes, from the smooth pair
+  at the nodes the rebuilt phase is production's to 2.7e-12 rad
+  z            rate of the phase [rad per e-fold]                rad between     its wiggle     production's spline
+               smooth pair   production's, least and greatest    nodes, median   [rad]          is wrong by [rad]
+  4.25e+07 to 5.00e+07    1003.1   0.99803 to 1.00197 of that               5.68         9.84e-04           2.25e-03
+  5.00e+07 to 1.00e+08     667.7   0.99803 to 1.00197 of that               3.47         9.84e-04           2.10e-03
+  1.00e+08 to 2.00e+08     333.9   0.99803 to 1.00197 of that               1.79         9.84e-04           2.17e-03
+  2.00e+08 to 4.00e+08     167.2   0.99803 to 1.00197 of that               0.93         9.84e-04           1.12e-03
+  4.00e+08 to 1.83e+09      61.3   0.99803 to 1.00197 of that               0.25         9.84e-04           1.31e-04
+  it never turns back: True; total growth 1063 rad
+
+## production's pair
+q=3162, to 5.378e7 store's value +1.22090e-13
+  stored G at nodes / exact G: scatter 4.4e-08 about a power 1.0000, nodes 678
+  splined G against exact, largest over envelope 2.0e-03
+  exact G: +1.21404e-13   G splined through the store's nodes: +1.22087e-13
+  where the difference builds, from below: z<6.0e+07 +0.62 z<1.0e+08 +0.78 z<2.0e+08 +1.03 z<4.0e+08 +1.09 z<8.0e+08 +1.00 z<1.2e+09 +1.00 z<1.8e+09 +1.00
+
+## the pair that is smooth above the step: p = 1 +1.924e-03, q = -4.232e-04, from 1083 nodes
+  ln A less that of the row just above the step, largest: production's pair 1.01e-03, this one 3.0e-15
+  G at the nodes moves by 1.7e-16 of its largest
+  stored G at nodes / exact G: scatter 4.4e-08 about a power 1.0000, nodes 678
+  splined G against exact, largest over envelope 5.7e-08
+  exact G: +1.21404e-13   G splined through the store's nodes: +1.21404e-13
+  where the difference builds, from below: z<6.0e+07 +0.01 z<1.0e+08 +0.33 z<2.0e+08 +1.12 z<4.0e+08 +0.10 z<8.0e+08 -1.46 z<1.2e+09 +1.53 z<1.8e+09 +1.02
+
+## production's phase between the nodes, from the smooth pair
+  at the nodes the rebuilt phase is production's to 9.1e-13 rad
+  z            rate of the phase [rad per e-fold]                rad between     its wiggle     production's spline
+               smooth pair   production's, least and greatest    nodes, median   [rad]          is wrong by [rad]
+  5.00e+07 to 1.00e+08     639.6   0.99803 to 1.00197 of that               3.02         9.84e-04           2.36e-03
+  1.00e+08 to 2.00e+08     333.9   0.99803 to 1.00197 of that               1.79         9.84e-04           2.17e-03
+  2.00e+08 to 4.00e+08     167.2   0.99803 to 1.00197 of that               0.93         9.84e-04           1.12e-03
+  4.00e+08 to 1.83e+09      61.3   0.99803 to 1.00197 of that               0.25         9.84e-04           1.31e-04
+  it never turns back: True; total growth 834 rad

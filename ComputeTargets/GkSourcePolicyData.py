@@ -785,6 +785,9 @@ class GkSourcePolicyData(DatastoreObject):
                 # unsplit against 1.54e-5 with side samples. The band's worst is set by the
                 # ripple above the discontinuity at k = 3e8/Mpc, which no split removes
                 # [19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines].
+                # The ripple is in the split of G into A and phase, not in G: another partner
+                # solution for the same G removes it (GenericEOS.discontinuity_temperatures_GeV;
+                # prompts/qcd-consistent-eos/LOW_K.md, "The ripple is in the split, not in G").
                 # What this choice gives away, deliberately: A and phi_G have a kink in z_source
                 # at a declared point (sources above it are re-matched there, sources below are
                 # not), and one spline smooths it over a few intervals. Cell by cell, in the

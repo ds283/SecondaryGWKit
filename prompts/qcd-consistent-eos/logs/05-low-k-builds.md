@@ -62,3 +62,11 @@ The lock was acquired at 09:32 on the 30th, given each driver's pid and the read
 - **This campaign has no prompt left.** `handover` 29a follows, on `QCD_Consistent` (D5).
 - **The two stores and their readings are kept on the Mac Studio:** [`KEPT_ON_MAC_STUDIO.txt`](../certification-05/KEPT_ON_MAC_STUDIO.txt).
 - **The production range and density of $k$ is still open** (`[04-the-production-k-grid-was-chosen-for-a-pbh-spike]`).
+
+## Added after the commit, 2026-12-31
+
+In a second commit, *"Show that the ripple in G is a choice of pair"*, on the user's word: *"Yes, add the result and test script to the record. We should also document somewhere that for a model where `c_s^2(z)` has features in the way that `QCD_Cosmology` has, one either needs a fine enough source grid to resolve it, or your approach based on finding the right pair of independent solutions."*
+
+- **[`smooth_pair.py`](../certification-05/laptop_recheck/smooth_pair.py)** and its output, and LOW_K.md's "The ripple is in the split, not in $G$". It runs `splined_g.py`'s test unchanged on the stored rows with another partner solution.
+- **The advice for other models** is in that section and in the docstring of `GenericEOSBase.discontinuity_temperatures_GeV`, with a pointer beside $G$'s splines in `GkSourcePolicyData.py`. **IMPLEMENTATION CHOICE:** these are the only changes outside `prompts/` and `docs/`, a docstring and a comment. No code changes: each file parses to the same syntax tree without its docstrings.
+- **The feature that makes the error in $G$ is the jump in $H$,** not one in $c_s^2$, which is not in $G$'s equation. The advice covers both, since $c_s^2$ is in $T$'s.
