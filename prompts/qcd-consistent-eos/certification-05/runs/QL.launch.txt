@@ -1,0 +1,4 @@
+launched: 2026-12-30 14:19:50 +0000
+cwd: /Users/ds283/Documents/Code/SecondaryGWKit-ce05  (HEAD 5bc255c841e1cffa8a5e38306d674134b623b62f)
+command: PYTHONPATH=. nohup ./venv/bin/python RunDrivers/scoped_pipeline_run.py --k-min 1e3 --k-max 1e5 --k-count 5 --cpus 6 --models QCD_Cosmology --register QL --purpose qcd-consistent-eos\ prompt\ 05\ QL:\ QCD_Cosmology\,\ 5\ k\ over\ 1e3-1e5/Mpc\,\ zend\ 250\,\ 6\ cpus\,\ tree\ 5bc255c84 --campaign qcd-consistent-eos --prompt 05 -- --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite --job-name consistent-eos-05-QL --shards 4 --zend 250 --source-samples-log10z 100
+pid: 44500

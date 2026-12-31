@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-31 · **167 open** across twenty-two campaigns.
+**Last updated:** 2026-12-31 · **166 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -1061,12 +1061,11 @@ them. **Each stays on that board**, which is the record.
 
 ### 1.27 The consistent QCD equation of state campaign
 
-[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28, and has six prompts, five of them landed; 05 waits for the user's word. `QCD_Cosmology` stays as it is, for comparison with
+[`prompts/qcd-consistent-eos/`](../prompts/qcd-consistent-eos/README.md) was planned on 2026-12-28, and has six prompts, all landed by 2026-12-31. `QCD_Cosmology` stays as it is, for comparison with
 published work, and a third cosmology is added whose $g_\rho$, $g_s$, $w$ and $c_s^2$ come from one pressure function. **It comes before `handover` 29a.**
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[04-the-low-k-difference-has-no-store-behind-it]` | qcd-consistent-eos | Below 4e5/Mpc the source integral's amplitude differs between the two QCD cosmologies by 13 % at 1e5 and up to 36 % at 4e4, from the choice of $c_s^2$ below 10 MeV. From the direct solution only: no QCD store reaches below 2e6. Assigned 2026-12-30 to prompt 05 |
 | `[05-t-grows-outside-the-horizon-on-qcd-cosmology]` | qcd-consistent-eos | On `QCD_Cosmology` $T$ grows by 5 % outside the horizon through $e^\pm$ annihilation, where it should return to its early value; `QCD_Consistent` is right. For $k$ below about 1e3/Mpc, outside the production range |
 | `[04-the-production-k-grid-was-chosen-for-a-pbh-spike]` | qcd-consistent-eos | The 50 production $k$, 1e5–3e8/Mpc, were set in 2024 for a solar-mass black-hole spike, not for the QCD transition. The crossover ($k\approx2\times10^6$) is inside; whether the ends and the density suffice is not measured. The user wants the range and density revisited, not necessarily now |
 | `[02a-the-qcd-source-grid-follows-differencing-noise]` | qcd-consistent-eos | `main.py` differences $H$ and $c_s^2$ to set the grid's density, and about 190 of `QCD_Cosmology`'s 2034 nodes come from the noise. Denser than needed, not less accurate; for after 04, when that cosmology may move |
@@ -1110,7 +1109,7 @@ No action defined. These are floors on what a test may *assert*, not on what the
 | `[06-docs-scripts-reference-removed-ode]` | GkTk-remedial | Nine `docs/` reproduction scripts import symbols the campaign removed: seven the phase ODE (`integrate_phase_function`, `stage_*_evolution`, `DEFAULT_OMEGA_WKB_SQ_MAX`, prompt 06), and `TK_04_WKB_reconstruction.py` and `baseline_k1e5.py` the friction ODE `friction_RHS` (prompt 07, relocated into prompt 04's test). They documented the tree they ran on and were not edited. |
 | `[14-rhs-evaluations-depend-on-build-order]` | GkTk-remedial | The WKB integrations' `RHS_evaluations` now counts only what a call spent, so the first object of a $(model, k, sector)$ in a worker stores ~7,000 and every later one a few hundred; which is first depends on the scheduler. Payload data, part of no lookup key. |
 | `[19-the-ripple-above-qcds-discontinuity-is-aliased-by-the-consumers-splines]` | handover | Option (d) with R1 carries a $2\theta$ ripple above QCD's $8.64\times10^{11}$; the consumers' cubic splines at 0.2–1.4 rad per interval hand on up to $2.4\times10^{-4}$ of the envelope ($dT/dz$), against $1.5\times10^{-8}$ for the representation read directly. **Accepted 2026-12-15 by the user** (D8); moves to §3 Inert once the repair's code comment records it. **Inert 2026-12-15:** both comments in (prompts 21, 22). **2026-12-16**, prompt 23: $G$'s consumer hands on $1.423\times10^{-4}$ at QCD $k = 3\times10^8$. |
-| `[29-the-ripple-of-qcds-lower-step-is-aliased-by-gs-splines]` | handover | On QCD, rows below $z = 4.253\times10^7$ carry a ripple in $G$ that the splines miss: 2.0e-3 to 2.8e-3 of the envelope at all 50 $k$, 14–20 times D8's figure. No depth moves it; its effect on the source integral is not measured. **Accepted 2026-12-30 by the user:** left as it is, on `QCD_Cosmology` only; `QCD_Consistent` has no such step. |
+| `[29-the-ripple-of-qcds-lower-step-is-aliased-by-gs-splines]` | handover | On QCD, rows below $z = 4.253\times10^7$ carry a ripple in $G$ that the splines miss: 2.0e-3 to 2.8e-3 of the envelope at all 50 $k$, 14–20 times D8's figure. No depth moves it. **Accepted 2026-12-30 by the user:** left as it is, on `QCD_Cosmology` only; `QCD_Consistent` has no such step. **Measured 2026-12-31** in the source integral by `qcd-consistent-eos` 05: up to 4.2 % where $q$ is far below 1e5/Mpc, unseen by the stored error; accepted again. |
 | `[23-q4s-rule-chose-unsplit-where-side-samples-are-up-to-541-times-better-near-a-point]` | handover | Q4's rule took $G$'s consumer unsplit on model-wide worsts, set by the ripple; per cell, near a point, side samples are better in 18 of 21 cells, up to 541× ($1.23\times10^{-6}$ against $2.28\times10^{-9}$). The user's. **Inert 2026-12-16** (the user): unsplit kept, reasoning in a code comment at `GkSourcePolicyData`; revisit if the ripple's floor falls. |
 | `[20-a-null-point-shifts-ks-states-above-it-by-the-standoff]` | handover | `Collocation`'s $K$, like prompts 18–19's, carries $\alpha$ unchanged across $2\sigma$ at a point, so its states above a null point move by $2\sigma m$ ($\approx 2\times10^{-12}$ at $\sigma = 10^{-12}$), below tolerance. The user's only if a bar reaches $10^{-12}$; prompt 21's do not (all $10^{-9}$). |
 | `[22-the-scaled-dlnm-dz-spline-is-worse-in-the-top-end-interval]` | handover | Option (b)'s $(1+z)\,d\ln M/dz$ spline is far better inside, but in the top end interval reads $1.95\times10^{-9}$ against $2.0\times10^{-10}$ per $\omega$ (QCD $k$ index 23). Below every tight-reference figure. |

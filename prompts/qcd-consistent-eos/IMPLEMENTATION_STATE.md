@@ -1,6 +1,7 @@
 # Status board: a consistent QCD equation of state
 
-**Last updated:** 2026-12-30 · **5 / 6 landed.** The third cosmology exists, `main.py` builds it by default, and a store holds it. 04 certified on 2026-12-30 that `LambdaCDM` and `QCD_Cosmology` did not move, and that the first `QCD_Consistent` store agrees with a direct solution ([`CERTIFICATION.md`](CERTIFICATION.md)). The source integral differs between the two QCD cosmologies by at most 3.3 % in amplitude for $k \ge 2\times10^6$/Mpc. For lower $k$ the direct solution alone gives more: 13 % at the lowest production $k$ and 36 % at $4\times10^4$/Mpc. 05, written on 2026-12-30, builds two stores to test that, and waits for the user's word to launch. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 and D11 on 2026-12-29 ([`README.md`](README.md) §6). It comes before `handover` 29a.
+**Last updated:** 2026-12-31 · **6 / 6 landed. No prompt is left.** The third cosmology exists, `main.py` builds it by default, and stores hold it at high and low $k$. 04 certified that `LambdaCDM` and `QCD_Cosmology` did not move ([`CERTIFICATION.md`](CERTIFICATION.md)). The source integral differs between the two QCD cosmologies by at most 3.3 % in amplitude for
+$k \ge 2\times10^6$/Mpc, and by up to 33 % between 1e3 and 1e5/Mpc, which 05's stores confirm ([`LOW_K.md`](LOW_K.md)). The `QCD_Consistent` stores agree with a direct solution. The low-$k$ `QCD_Cosmology` store is wrong by up to 4.2 % in one triangle, through a ripple that the user has accepted on that cosmology. The user decided D1, D2, D5, D8, D9 and D10 on 2026-12-28 and D11 on 2026-12-29 ([`README.md`](README.md) §6). `handover` 29a comes next.
 
 **Campaign:** [`README.md`](README.md) · **Measurements:** [`AUDIT.md`](AUDIT.md)
 
@@ -13,7 +14,7 @@
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | **E3a** | ✍️ 2026-12-28 | ✅ 2026-12-28 | *"Give the consistent cosmology exact derivatives"* | [log](logs/02a-exact-derivatives.md) |
 | 03 | [What each difference does](03-what-each-difference-does.md) | **E4** | ✍️ 2026-12-28 | ✅ 2026-12-29 | *"Measure what each difference between the QCD cosmologies does"* | [log](logs/03-what-each-difference-does.md) |
 | 04 | [Certify, and compare the source integral](04-certify-and-compare-the-source-integral.md) | **E5**, **E6** | ✍️ 2026-12-29 | ✅ 2026-12-30 | *"Certify the consistent cosmology and compare the source integral"* | [log](logs/04-certify-and-compare-the-source-integral.md) |
-| 05 | [The two QCD cosmologies at low $k$](05-low-k-builds.md) | **E7** | ✍️ 2026-12-30 | — | — | — |
+| 05 | [The two QCD cosmologies at low $k$](05-low-k-builds.md) | **E7** | ✍️ 2026-12-30 | ✅ 2026-12-31 | *"Build the two QCD cosmologies at low k"* | [log](logs/05-low-k-builds.md) |
 
 ## 2. Items
 
@@ -26,7 +27,7 @@
 | E4 | **MEASUREMENT** | What each of the four differences does to $H$, $T$ and $G$ | 03 | ✅ |
 | E5 | **CERTIFICATE** | Rule 7: `LambdaCDM` and `QCD_Cosmology` bit-identical | 04 | ✅ |
 | E6 | **MEASUREMENT** | The source integral on the two QCD cosmologies | 04 | ✅ |
-| E7 | **MEASUREMENT** | The same for $k$ from 1e3 to 1e5/Mpc, from stores | 05 | ⬜ |
+| E7 | **MEASUREMENT** | The same for $k$ from 1e3 to 1e5/Mpc, from stores | 05 | ✅ |
 
 ## 3. Active and unresolved issues
 
@@ -45,13 +46,6 @@
   **Impact:** on the text only. Both points are declared as discontinuities, so every solver already splits there, and no value is wrong. A tolerance argued from the 10 keV figure would be 4.5 times too small. **Next step:** correct the two docstrings, and add a subsection to that
   document, in the next commit that touches `QCD_EOS.py`. Records: [`plan-checks/chain.txt`](plan-checks/chain.txt), "Across 10 keV"; the 120 MeV figure is the same difference of $\ln T$ and $\ln H$, over 2e-7 in $\ln(1+z)$.
 
-- **[04-the-low-k-difference-has-no-store-behind-it]** *(opened 2026-12-30, by prompt 04's Q6)* — For $q=r=k$ below 4e5/Mpc the source integral's late amplitude differs between the two QCD cosmologies by 3.0 % in the median and by up to **13 %**, at $k = 10^5$. Nearly all of it is step 5, the choice of $c_s^2$ below 10 MeV (D2), and it arises around
-  electron–positron annihilation, at $z$ from 2.5e9 to 4e8. Every number is from the direct solution. No QCD store holds a $k$ below 2e6/Mpc, on either cosmology; there the direct solution and the stores agree.
-  **Impact:** it is the largest difference between the two cosmologies in this campaign, and the only sizeable one that D2 makes. The lowest production $k$ are in it, and it may be larger below 1e5, where a mode enters during annihilation ($k$ from 1.0e3 to 5.8e3). **Next step:** a pair of low-$k$ QCD builds, which the user asked
-  for on 2026-12-29, with $k$ below 1e5 chosen from the direct solution first. Records: [`measure_source.txt`](measure_source.txt), "The same with every step" and "When the differences arise".
-  **Assigned (2026-12-30):** to this campaign's prompt 05, whose plan check goes lower. For $q=r=k$ the difference reaches **−0.36** at $4\times10^4$/Mpc, −0.24 at $3.9\times10^3$ and +0.25 at $8.5\times10^4$, nearly all of it step 5. Among 25 triangles from 1e3 to 1e5, the five with $q=r=k$ differ by 0.13 to 0.33, and of the
-  other 20 all but two by at most 0.030. Records: [`plan-checks/low_k.txt`](plan-checks/low_k.txt).
-
 - **[05-t-grows-outside-the-horizon-on-qcd-cosmology]** *(opened 2026-12-30, by writing prompt 05)* — For a mode far outside the horizon, $T$ must return to 1.0013 of its early value after electron–positron annihilation: an adiabatic $T$ follows $(1+w)/(5+3w)$. On `QCD_Consistent` it ends at 1.0014. On `QCD_Cosmology` it ends at **1.054**, because
   `wPerturbations` is the plasma's own $c_s^2$ below 10 MeV while $H$ holds the neutrinos too. **Impact:** on `QCD_Cosmology` $T$ is about 5 % too large, and the source 11 %, for modes that enter after annihilation, $k$ below about 1e3/Mpc. Modes that enter during it have part of that. The production $k$, from 1e5, are inside before it, and are not
   affected by this; what they see is the choice of $c_s^2$ inside the horizon, where neither form is exact (D2). `QCD_Cosmology` is kept as it is for comparison. **Next step:** the user's: do not use `QCD_Cosmology` below about 1e4/Mpc, or change its $c_s^2$ there. Records: [`plan-checks/low_k.txt`](plan-checks/low_k.txt), "T far outside the horizon".
@@ -66,6 +60,15 @@
 `[00-the-g-rho-and-g-s-fits-disagree]`, assigned here and held on [`perturbation-sound-speed`](../perturbation-sound-speed/IMPLEMENTATION_STATE.md)'s board, was closed on 2026-12-30 by prompt 04.
 
 ## 4. Resolved issues
+
+- **[04-the-low-k-difference-has-no-store-behind-it]** *(opened 2026-12-30, by prompt 04's Q6; **closed 2026-12-31 by prompt 05**)* — For $q=r=k$ below 4e5/Mpc the source integral's late amplitude differs between the two QCD cosmologies by 3.0 % in the median and by up to **13 %**, at $k = 10^5$. Nearly all of it is step 5, the choice of $c_s^2$ below 10 MeV (D2), and it arises around
+  electron–positron annihilation, at $z$ from 2.5e9 to 4e8. Every number is from the direct solution. No QCD store holds a $k$ below 2e6/Mpc, on either cosmology; there the direct solution and the stores agree.
+  **Impact:** it is the largest difference between the two cosmologies in this campaign, and the only sizeable one that D2 makes. The lowest production $k$ are in it, and it may be larger below 1e5, where a mode enters during annihilation ($k$ from 1.0e3 to 5.8e3). **Next step:** a pair of low-$k$ QCD builds, which the user asked
+  for on 2026-12-29, with $k$ below 1e5 chosen from the direct solution first. Records: [`measure_source.txt`](measure_source.txt), "The same with every step" and "When the differences arise".
+  **Assigned (2026-12-30):** to this campaign's prompt 05, whose plan check goes lower. For $q=r=k$ the difference reaches **−0.36** at $4\times10^4$/Mpc, −0.24 at $3.9\times10^3$ and +0.25 at $8.5\times10^4$, nearly all of it step 5. Among 25 triangles from 1e3 to 1e5, the five with $q=r=k$ differ by 0.13 to 0.33, and of the
+  other 20 all but two by at most 0.030. Records: [`plan-checks/low_k.txt`](plan-checks/low_k.txt).
+  **Resolution:** two stores, `QCD_Consistent` and `QCD_Cosmology` at five $k$ from 1e3 to 1e5/Mpc, give the same differences as the direct solution: for $q=r=k$, −0.138, −0.235, −0.183, −0.326 and +0.131 in $\ln A$. The difference is real, and is D2's. In three triangles with $k=r=10^5$ the `QCD_Cosmology` store is itself wrong, by up to 4.2 %,
+  through `handover`'s `[29-the-ripple-of-qcds-lower-step-is-aliased-by-gs-splines]`, where it is recorded. Records: [`LOW_K.md`](LOW_K.md).
 
 - **[03-the-knot-spacing-moves-ts-amplitude-above-1e7]** *(opened 2026-12-29, by prompt 03's Q10; **closed 2026-12-30 by prompt 04**)* — On `QCD_Consistent`, a fit with knots 0.05 or 0.2 apart in $\ln T$ at QCD, in place of 0.1, moves $T$'s amplitude by up to **3.9e-2** and **2.5e-2** for $k > 1.7\times10^7$/Mpc.
   That is as large as what the fits' disagreement and the table do together, 3.4e-2. Halving the spacing moves it no less than doubling it (1.6e-2 and 1.0e-2 rms above $10^7$), so it has not converged. At $5\times10^7$ and $8\times10^7$ all of it is there by 0.08 GeV. Below $10^7$ it is at most 1.0e-3.

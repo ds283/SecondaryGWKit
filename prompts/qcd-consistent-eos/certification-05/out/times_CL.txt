@@ -1,0 +1,17 @@
+# Q5: wall times and stage times
+
+run | run directory | tree | created (UTC) | last heartbeat (UTC) | wall | wall s | source integrals | wall s per source integral | state | exit
+CL | var/runs/qcd-consistent-eos-05-CL-20261230T093212 | 5bc255c84 | 2026-12-30 09:32:12 | 2026-12-30 14:17:59 | 4h 45m 47s | 17147 | 3100 | 5.531 | done | 0
+
+stage times (seconds), in the order main.py runs them (stages with no work-item summary omitted):
+stage | CL
+CALCULATE HORIZON EXIT TIMES FOR QCD_Consistent SOURCE K-SAMPLE | 0.942
+CALCULATE HORIZON EXIT TIMES FOR QCD_Consistent RESPONSE K-SAMPLE | 0.0229
+CALCULATE NUMERICAL PART OF MATTER TRANSFER FUNCTIONS | 2.05
+CALCULATE WKB PART OF MATTER TRANSFER FUNCTIONS | 1.65
+CALCULATE QUADRATIC SOURCE TERMS | 0.923
+CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS | 127.2
+CALCULATE WKB PART OF TENSOR GREEN FUNCTIONS | 190.9
+CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT | 73.6
+APPLY GKSOURCE POLICIES | 27.4
+CALCULATE QUADRATIC SOURCE INTEGRALS | 1.671e+04

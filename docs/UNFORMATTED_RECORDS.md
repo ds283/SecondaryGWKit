@@ -1,6 +1,6 @@
 # Records left unformatted by `black`
 
-**Last updated:** 2026-12-30 (`qcd-consistent-eos` 04's scripts added). Moved here
+**Last updated:** 2026-12-31 (`qcd-consistent-eos` 05's scripts added). Moved here
 from `CLAUDE.md` on 2026-12-17, on the user's word, so that the list is not read into every session.
 
 `CLAUDE.md` says that formatting is `black`, with no configuration. The paths below are the
@@ -12,7 +12,8 @@ add its directory here in the same commit.
 The tree outside `prompts/` is clean under `black --check` (49 orchestrator measure
 scripts under `prompts/datastore-generic/`, and `perturbation-sound-speed` 02's under
 `prompts/perturbation-sound-speed/certification/scripts/`, and `qcd-consistent-eos` 04's under
-`prompts/qcd-consistent-eos/certification/scripts/`, are records, left as written). The scripts a
+`prompts/qcd-consistent-eos/certification/scripts/` and 05's under
+`prompts/qcd-consistent-eos/certification-05/scripts/`, are records, left as written). The scripts a
 Mac Studio prompt copies back as records are also left unformatted:
 `docs/handover/a3-v2/seam/scripts/`, `docs/levin-phase-floor/01/scripts/`,
 `docs/levin-phase-floor/03/scripts/`, `docs/levin-phase-floor/04/scripts/`,

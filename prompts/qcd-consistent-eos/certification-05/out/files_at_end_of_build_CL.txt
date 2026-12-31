@@ -1,0 +1,5 @@
+var/datastores/consistent-eos-05-consistent-lowk-shard0000.sqlite
+var/datastores/consistent-eos-05-consistent-lowk-shard0001.sqlite
+var/datastores/consistent-eos-05-consistent-lowk-shard0002.sqlite
+var/datastores/consistent-eos-05-consistent-lowk-shard0003.sqlite
+var/datastores/consistent-eos-05-consistent-lowk.sqlite

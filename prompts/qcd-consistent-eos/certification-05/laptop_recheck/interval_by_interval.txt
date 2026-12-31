@@ -1,0 +1,110 @@
+
+QCD_Cosmology      3162      1000      3162 z=4.228578e+07 total -4.83658e-10
+   5.3780e+07 to 4.3908e+07 regime nnW store +3.57490e-09 direct +3.57490e-09 diff/total +6.2e-06 conv True
+   4.3908e+07 to 4.2534e+07 regime WnW store -4.11780e-10 direct -4.11777e-10 diff/total +6.9e-06 conv True
+   4.2534e+07 to 4.2286e+07 regime WnW store -2.54723e-11 direct -2.54696e-11 diff/total +5.5e-06 conv True
+   direct, sum of Levin intervals +3.13766e-09
+
+QCD_Cosmology 3.162e+04      1000 3.162e+04 z=4.228578e+07 total +6.01438e-12
+   2.2734e+12 to 8.6448e+11 regime Wnn store -5.79888e-16 direct -5.79888e-16 diff/total +2.2e-12 conv True
+   8.6448e+11 to 1.1872e+10 regime Wnn store -3.18655e-12 direct -3.18655e-12 diff/total +7.8e-09 conv True
+   1.1872e+10 to 5.3641e+08 regime Wnn store +3.14979e-12 direct +3.14972e-12 diff/total +1.0e-05 conv True
+   5.3641e+08 to 4.2534e+07 regime WnW store +6.12592e-12 direct +6.12683e-12 diff/total -1.5e-04 conv True
+   4.2534e+07 to 4.2286e+07 regime WnW store -7.40753e-14 direct -7.39129e-14 diff/total -2.7e-05 conv True
+   direct, sum of Levin intervals +6.01551e-12
+
+QCD_Cosmology     1e+05      1000     1e+05 z=2.491428e+06 total -8.72555e-15
+   8.0753e+12 to 8.6448e+11 regime Wnn store +1.27239e-17 direct +1.27229e-17 diff/total -1.1e-07 conv True
+   8.6448e+11 to 1.1872e+10 regime Wnn store -6.74788e-15 direct -6.74738e-15 diff/total +5.7e-05 conv True
+   1.1872e+10 to 1.8364e+09 regime Wnn store +1.10671e-15 direct +1.10660e-15 diff/total -1.3e-05 conv True
+   1.8364e+09 to 4.2534e+07 regime WnW store -5.15421e-15 direct -5.55432e-15 diff/total -4.6e-02 conv True
+   4.2534e+07 to 1.7200e+07 regime WnW store +2.25155e-15 direct +2.25136e-15 diff/total -2.2e-05 conv False
+   1.7200e+07 to 2.4914e+06 regime WWW store -1.94446e-16 direct -1.94431e-16 diff/total +1.7e-06 conv True
+   direct, sum of Levin intervals -9.12546e-15
+
+QCD_Cosmology     1e+05      1000     1e+05 z=1.915250e+07 total -4.03656e-14
+   8.0753e+12 to 8.6448e+11 regime Wnn store +1.04678e-16 direct +1.04670e-16 diff/total -2.0e-07 conv True
+   8.6448e+11 to 1.1872e+10 regime Wnn store -6.93164e-14 direct -6.93112e-14 diff/total +1.3e-04 conv True
+   1.1872e+10 to 1.8364e+09 regime Wnn store +2.86795e-14 direct +2.86770e-14 diff/total -6.1e-05 conv True
+   1.8364e+09 to 4.2534e+07 regime WnW store -4.61642e-14 direct -4.91632e-14 diff/total -7.4e-02 conv True
+   4.2534e+07 to 1.9152e+07 regime WnW store +4.63310e-14 direct +4.63272e-14 diff/total -9.4e-05 conv False
+   direct, sum of Levin intervals -4.33655e-14
+
+QCD_Cosmology     1e+05      1000     1e+05 z=3.882947e+07 total -1.58980e-14
+   8.0753e+12 to 8.6448e+11 regime Wnn store +9.33800e-17 direct +9.33729e-17 diff/total -4.5e-07 conv True
+   8.6448e+11 to 1.1872e+10 regime Wnn store -3.02449e-13 direct -3.02426e-13 diff/total +1.4e-03 conv True
+   1.1872e+10 to 1.8364e+09 regime Wnn store +3.66818e-13 direct +3.66791e-13 diff/total -1.7e-03 conv True
+   1.8364e+09 to 4.2534e+07 regime WnW store -1.06752e-13 direct -1.04325e-13 diff/total +1.5e-01 conv True
+   4.2534e+07 to 3.8829e+07 regime WnW store +2.63913e-14 direct +2.63870e-14 diff/total -2.7e-04 conv False
+   direct, sum of Levin intervals -1.34789e-14
+
+QCD_Cosmology     1e+05      1000     1e+05 z=4.228578e+07 total +6.36768e-14
+   8.0753e+12 to 8.6448e+11 regime Wnn store -4.51640e-17 direct -4.51606e-17 diff/total -5.4e-08 conv True
+   8.6448e+11 to 1.1872e+10 regime Wnn store +2.79026e-13 direct +2.79005e-13 diff/total +3.3e-04 conv True
+   1.1872e+10 to 1.8364e+09 regime Wnn store -3.65670e-13 direct -3.65643e-13 diff/total -4.1e-04 conv True
+   1.8364e+09 to 4.2534e+07 regime WnW store +8.78052e-14 direct +8.38170e-14 diff/total +6.3e-02 conv True
+   4.2534e+07 to 4.2286e+07 regime WnW store +6.25604e-14 direct +6.25586e-14 diff/total +2.9e-05 conv True
+   direct, sum of Levin intervals +5.96916e-14
+
+QCD_Cosmology     1e+05      3162     1e+05 z=2.491428e+06 total -8.90796e-15
+   8.0753e+12 to 8.6448e+11 regime Wnn store +1.27239e-17 direct +1.27229e-17 diff/total -1.1e-07 conv True
+   8.6448e+11 to 1.1872e+10 regime Wnn store -6.79133e-15 direct -6.79083e-15 diff/total +5.6e-05 conv True
+   1.1872e+10 to 1.8364e+09 regime Wnn store +8.75386e-16 direct +8.75292e-16 diff/total -1.0e-05 conv True
+   1.8364e+09 to 5.3780e+07 regime WnW store -2.87748e-15 direct -2.87533e-15 diff/total +2.4e-04 conv True
+   5.3780e+07 to 4.2534e+07 regime WWW store -2.20816e-15 direct -2.22880e-15 diff/total -2.3e-03 conv True
+   4.2534e+07 to 2.4914e+06 regime WWW store +2.08091e-15 direct +2.08079e-15 diff/total -1.4e-05 conv False
+   direct, sum of Levin intervals -8.92617e-15
+
+QCD_Cosmology     1e+05      3162     1e+05 z=4.228578e+07 total +5.75190e-14
+   8.0753e+12 to 8.6448e+11 regime Wnn store -4.51640e-17 direct -4.51606e-17 diff/total -6.0e-08 conv True
+   8.6448e+11 to 1.1872e+10 regime Wnn store +2.80826e-13 direct +2.80805e-13 diff/total +3.7e-04 conv True
+   1.1872e+10 to 1.8364e+09 regime Wnn store -3.60519e-13 direct -3.60494e-13 diff/total -4.5e-04 conv True
+   1.8364e+09 to 5.3780e+07 regime WnW store +1.22090e-13 direct +1.21402e-13 diff/total +1.2e-02 conv True
+   5.3780e+07 to 4.2534e+07 regime WWW store -3.95409e-14 direct -3.95270e-14 diff/total -2.4e-04 conv True
+   4.2534e+07 to 4.2286e+07 regime WWW store +5.47088e-14 direct +5.47071e-14 diff/total +2.8e-05 conv True
+   direct, sum of Levin intervals +5.68480e-14
+
+QCD_Cosmology     1e+05     1e+04     1e+05 z=4.228578e+07 total +4.06057e-14
+   8.0753e+12 to 8.6448e+11 regime Wnn store -4.51640e-17 direct -4.51606e-17 diff/total -8.4e-08 conv True
+   8.6448e+11 to 1.1872e+10 regime Wnn store +2.81295e-13 direct +2.81274e-13 diff/total +5.3e-04 conv True
+   1.1872e+10 to 1.8364e+09 regime Wnn store -2.93800e-13 direct -2.93778e-13 diff/total -5.3e-04 conv True
+   1.8364e+09 to 1.6713e+08 regime WnW store +4.67953e-14 direct +4.67521e-14 diff/total +1.1e-03 conv True
+   1.6713e+08 to 4.2534e+07 regime WWW store +9.19643e-15 direct +9.52582e-15 diff/total -8.1e-03 conv True
+   4.2534e+07 to 4.2286e+07 regime WWW store -2.83667e-15 direct -2.83678e-15 diff/total +2.5e-06 conv True
+   direct, sum of Levin intervals +4.08918e-14
+
+QCD_Consistent      3162      1000      3162 z=4.444174e+07 total +8.38999e-09
+   5.4059e+07 to 4.4442e+07 regime nnW store +1.84349e-09 direct +1.84351e-09 diff/total -2.6e-06 conv True
+   direct, sum of Levin intervals +1.84351e-09
+
+QCD_Consistent 3.162e+04      1000 3.162e+04 z=4.444174e+07 total -6.82776e-12
+   2.2758e+12 to 5.5438e+08 regime Wnn store -1.11332e-12 direct -1.11326e-12 diff/total +9.9e-06 conv True
+   5.5438e+08 to 4.4442e+07 regime WnW store -5.71458e-12 direct -5.71458e-12 diff/total +5.1e-08 conv True
+   direct, sum of Levin intervals -6.82783e-12
+
+QCD_Consistent     1e+05      1000     1e+05 z=1.938466e+07 total +6.91597e-14
+   8.0845e+12 to 1.8377e+09 regime Wnn store +6.66071e-14 direct +6.66082e-14 diff/total -1.6e-05 conv True
+   1.8377e+09 to 1.9385e+07 regime WnW store +2.55267e-15 direct +2.55261e-15 diff/total +8.7e-07 conv True
+   direct, sum of Levin intervals +6.91608e-14
+
+QCD_Consistent     1e+05      1000     1e+05 z=3.870219e+07 total +1.08472e-13
+   8.0845e+12 to 1.8377e+09 regime Wnn store +1.34045e-13 direct +1.34048e-13 diff/total -2.5e-05 conv True
+   1.8377e+09 to 3.8702e+07 regime WnW store -2.55724e-14 direct -2.55724e-14 diff/total +1.5e-08 conv True
+   direct, sum of Levin intervals +1.08475e-13
+
+QCD_Consistent     1e+05      1000     1e+05 z=4.444174e+07 total -1.60569e-13
+   8.0845e+12 to 1.8377e+09 regime Wnn store -1.31622e-13 direct -1.31623e-13 diff/total -1.1e-05 conv True
+   1.8377e+09 to 4.4442e+07 regime WnW store -2.89478e-14 direct -2.89478e-14 diff/total -7.3e-08 conv True
+   direct, sum of Levin intervals -1.60571e-13
+
+QCD_Consistent     1e+05      3162     1e+05 z=4.444174e+07 total -1.62774e-13
+   8.0845e+12 to 1.8377e+09 regime Wnn store -1.36013e-13 direct -1.36015e-13 diff/total -1.0e-05 conv True
+   1.8377e+09 to 5.4059e+07 regime WnW store -3.89948e-14 direct -3.89949e-14 diff/total -4.2e-07 conv True
+   5.4059e+07 to 4.4442e+07 regime WWW store +1.22338e-14 direct +1.22338e-14 diff/total -6.1e-10 conv True
+   direct, sum of Levin intervals -1.62776e-13
+
+QCD_Consistent     1e+05     1e+04     1e+05 z=4.444174e+07 total -1.81958e-13
+   8.0845e+12 to 1.8377e+09 regime Wnn store -1.64151e-13 direct -1.64153e-13 diff/total -6.3e-06 conv True
+   1.8377e+09 to 1.6917e+08 regime WnW store -5.25045e-15 direct -5.25048e-15 diff/total -1.8e-07 conv True
+   1.6917e+08 to 4.4442e+07 regime WWW store -1.25560e-14 direct -1.25560e-14 diff/total +2.7e-10 conv True
+   direct, sum of Levin intervals -1.81959e-13

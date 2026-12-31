@@ -1,0 +1,330 @@
+{
+  "exit_code": 0,
+  "fingerprint": {
+    "classes": {
+      "BackgroundModel": {
+        "count": 1,
+        "digest": "e3c4da778d3fa2ee004600c9c37a6dfe78794ee0581faef1b48eb0735f96ef6f",
+        "tag_sets": [
+          {
+            "count": 1,
+            "digest": "e3c4da778d3fa2ee004600c9c37a6dfe78794ee0581faef1b48eb0735f96ef6f",
+            "tags": [
+              "LargestSourceRedshift_1.018e+13",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2"
+            ]
+          }
+        ]
+      },
+      "GkNumericIntegration": {
+        "count": 4116,
+        "digest": "934d60ec4c458fb60c2de9020b17efe13010fd06f6fd628f9dcab585ca7f05dc",
+        "tag_sets": [
+          {
+            "count": 4116,
+            "digest": "934d60ec4c458fb60c2de9020b17efe13010fd06f6fd628f9dcab585ca7f05dc",
+            "tags": [
+              "GkOneLoopDensity",
+              "LargestSourceRedshift_1.018e+13",
+              "ResponseRedshiftGrid_125_0d1be642",
+              "ResponseSparsenessZ_12",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1493_6f78fa73"
+            ]
+          }
+        ]
+      },
+      "GkSource": {
+        "count": 625,
+        "digest": "48dbb95a354cdbb119003ebd87f4cef4eafe620d4e4f0657ab4b6ced12e2641a",
+        "tag_sets": [
+          {
+            "count": 625,
+            "digest": "48dbb95a354cdbb119003ebd87f4cef4eafe620d4e4f0657ab4b6ced12e2641a",
+            "tags": [
+              "GkOneLoopDensity",
+              "LargestSourceRedshift_1.018e+13",
+              "ResponseRedshiftGrid_125_0d1be642",
+              "ResponseSparsenessZ_12",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1493_6f78fa73"
+            ]
+          }
+        ]
+      },
+      "GkSourcePolicy": {
+        "count": 2,
+        "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+        "tag_sets": [
+          {
+            "count": 2,
+            "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+            "tags": []
+          }
+        ]
+      },
+      "GkSourcePolicyData": {
+        "count": 625,
+        "digest": "ad5427ea7e31cac9abed1147ccd1a10fcdee24d8440caf123f7d0aaad8647ad5",
+        "tag_sets": [
+          {
+            "count": 625,
+            "digest": "ad5427ea7e31cac9abed1147ccd1a10fcdee24d8440caf123f7d0aaad8647ad5",
+            "tags": []
+          }
+        ]
+      },
+      "GkWKBIntegration": {
+        "count": 7465,
+        "digest": "6508d7ae59f58f25db05931aa31f352be25e2d17d0878930dfc09d0a1f330ca4",
+        "tag_sets": [
+          {
+            "count": 7465,
+            "digest": "6508d7ae59f58f25db05931aa31f352be25e2d17d0878930dfc09d0a1f330ca4",
+            "tags": [
+              "GkOneLoopDensity",
+              "LargestSourceRedshift_1.018e+13",
+              "ResponseRedshiftGrid_125_0d1be642",
+              "ResponseSparsenessZ_12",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1493_6f78fa73"
+            ]
+          }
+        ]
+      },
+      "IntegrationSolver": {
+        "count": 7,
+        "digest": "9004e8e8cf2a37b4cfc7bcc40a75f8d26c655836f451037d883bcead0057ec99",
+        "tag_sets": [
+          {
+            "count": 7,
+            "digest": "9004e8e8cf2a37b4cfc7bcc40a75f8d26c655836f451037d883bcead0057ec99",
+            "tags": []
+          }
+        ]
+      },
+      "LambdaCDM": {
+        "count": 1,
+        "digest": "dcbaa9d413d45bf56b63a2a6ac1da865159e363f8b5ea2a479265113b82091b2",
+        "tag_sets": [
+          {
+            "count": 1,
+            "digest": "dcbaa9d413d45bf56b63a2a6ac1da865159e363f8b5ea2a479265113b82091b2",
+            "tags": []
+          }
+        ]
+      },
+      "OneLoopIntegral": {
+        "count": 0,
+        "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tag_sets": []
+      },
+      "QCD_Consistent_Cosmology": {
+        "count": 1,
+        "digest": "0ba4db3917851febef5679b20a81c7155ed2813fcec82e50ff7d115f007e0f14",
+        "tag_sets": [
+          {
+            "count": 1,
+            "digest": "0ba4db3917851febef5679b20a81c7155ed2813fcec82e50ff7d115f007e0f14",
+            "tags": []
+          }
+        ]
+      },
+      "QCD_Cosmology": {
+        "count": 1,
+        "digest": "49dd8e36c1fbed32ac33dc080fcf506181492e7a8fed66cc204dee3000eb8faf",
+        "tag_sets": [
+          {
+            "count": 1,
+            "digest": "49dd8e36c1fbed32ac33dc080fcf506181492e7a8fed66cc204dee3000eb8faf",
+            "tags": []
+          }
+        ]
+      },
+      "QuadSource": {
+        "count": 15,
+        "digest": "89a67fa1f4fdeed828faa3a60504ccb97a54b82072ff6b2f66490d08f45f8c40",
+        "tag_sets": [
+          {
+            "count": 15,
+            "digest": "89a67fa1f4fdeed828faa3a60504ccb97a54b82072ff6b2f66490d08f45f8c40",
+            "tags": [
+              "LargestSourceRedshift_1.018e+13",
+              "OutsideHorizonEfolds_e3",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1493_6f78fa73",
+              "TkOneLoopDensity"
+            ]
+          }
+        ]
+      },
+      "QuadSourceIntegral": {
+        "count": 3100,
+        "digest": "c17b5762f2486287ba4027657eb46ac0a8163ddec6a45bb0160c2e04d60b9fd2",
+        "tag_sets": [
+          {
+            "count": 3100,
+            "digest": "c17b5762f2486287ba4027657eb46ac0a8163ddec6a45bb0160c2e04d60b9fd2",
+            "tags": [
+              "GkOneLoopDensity",
+              "LargestSourceRedshift_1.018e+13",
+              "ResponseRedshiftGrid_125_0d1be642",
+              "ResponseSparsenessZ_12",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1493_6f78fa73",
+              "TkOneLoopDensity"
+            ]
+          }
+        ]
+      },
+      "QuadSourcePolicy": {
+        "count": 2,
+        "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+        "tag_sets": [
+          {
+            "count": 2,
+            "digest": "064c7949b3309290eda4bd27713f1b608e066bc0a73fcc815fb3c91720626ec7",
+            "tags": []
+          }
+        ]
+      },
+      "TkNumericIntegration": {
+        "count": 5,
+        "digest": "abe5f6979d2e695d52562c7d27d261a4936853d6e1a3cee8213e0e52a5c992c5",
+        "tag_sets": [
+          {
+            "count": 5,
+            "digest": "abe5f6979d2e695d52562c7d27d261a4936853d6e1a3cee8213e0e52a5c992c5",
+            "tags": [
+              "LargestSourceRedshift_1.018e+13",
+              "OutsideHorizonEfolds_e3",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1493_6f78fa73",
+              "TkOneLoopDensity"
+            ]
+          }
+        ]
+      },
+      "TkWKBIntegration": {
+        "count": 5,
+        "digest": "c6591a4e0e27f7253b1043f15eb7c50b457444c4a8594d48a7f12a1851d87052",
+        "tag_sets": [
+          {
+            "count": 5,
+            "digest": "c6591a4e0e27f7253b1043f15eb7c50b457444c4a8594d48a7f12a1851d87052",
+            "tags": [
+              "LargestSourceRedshift_1.018e+13",
+              "OutsideHorizonEfolds_e3",
+              "Run_default",
+              "SmallestSourceRedshift_250",
+              "SourceGridConstruction_2",
+              "SourceRedshiftGrid_1493_6f78fa73",
+              "TkOneLoopDensity"
+            ]
+          }
+        ]
+      },
+      "redshift": {
+        "count": 1493,
+        "digest": "fbd9d86d063f6309a321a8f5937b84584ca02956004256dcfe52e7101acb4da1",
+        "tag_sets": [
+          {
+            "count": 1493,
+            "digest": "fbd9d86d063f6309a321a8f5937b84584ca02956004256dcfe52e7101acb4da1",
+            "tags": []
+          }
+        ]
+      },
+      "store_tag": {
+        "count": 10,
+        "digest": "ce22421b80c20c6409e2061a8a60b5835be99f38f2a8f9b8e05e183132e47332",
+        "tag_sets": [
+          {
+            "count": 10,
+            "digest": "ce22421b80c20c6409e2061a8a60b5835be99f38f2a8f9b8e05e183132e47332",
+            "tags": []
+          }
+        ]
+      },
+      "tolerance": {
+        "count": 7,
+        "digest": "f8f28bf518afcf15e4c5b6010586a521bb2def0290d86db11f2bbb29ca8c6255",
+        "tag_sets": [
+          {
+            "count": 7,
+            "digest": "f8f28bf518afcf15e4c5b6010586a521bb2def0290d86db11f2bbb29ca8c6255",
+            "tags": []
+          }
+        ]
+      },
+      "version": {
+        "count": 1,
+        "digest": "482c17e477216a7821fbd15f13e17852f1f9c0a8993a00e12b092fca8d7f2d9a",
+        "tag_sets": [
+          {
+            "count": 1,
+            "digest": "482c17e477216a7821fbd15f13e17852f1f9c0a8993a00e12b092fca8d7f2d9a",
+            "tags": []
+          }
+        ]
+      },
+      "wavenumber": {
+        "count": 5,
+        "digest": "5c52ed27ba3b9139dd5661018c801d744d30483f8adb3daaf31a739b7f8689db",
+        "tag_sets": [
+          {
+            "count": 5,
+            "digest": "5c52ed27ba3b9139dd5661018c801d744d30483f8adb3daaf31a739b7f8689db",
+            "tags": []
+          }
+        ]
+      },
+      "wavenumber_exit_time": {
+        "count": 5,
+        "digest": "06ae6d1e62cb18b7ec45e30349f4f6ac7ba21a5dc45b94a5ddc886fe6f368de4",
+        "tag_sets": [
+          {
+            "count": 5,
+            "digest": "06ae6d1e62cb18b7ec45e30349f4f6ac7ba21a5dc45b94a5ddc886fe6f368de4",
+            "tags": []
+          }
+        ]
+      }
+    },
+    "digest": "9ccfa37438bd26dea0e51c1aa028b754b6b9ad47ad610bbe4936d01609afea02",
+    "encoding_format": 1,
+    "fingerprint_format": 9,
+    "problems": {},
+    "taken": {
+      "git_dirty": false,
+      "git_head": "5bc255c841e1cffa8a5e38306d674134b623b62f",
+      "run_id": "qcd-consistent-eos-05-CL-20261230T093212",
+      "when": "2026-12-30T14:17:54+00:00"
+    }
+  },
+  "fingerprint_sidecar": "not written: /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-consistent-lowk.manifest.json is not a problem-free registry sidecar (there is none)",
+  "heartbeat": "2026-12-30T14:17:59+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 20909,
+  "stage": "CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete",
+  "state": "done",
+  "units_done": 0,
+  "units_total": null
+}

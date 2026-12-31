@@ -1,0 +1,9 @@
+# QL: /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-05/readings/QL.jsonl.gz
+#   sha256 77ae7a1b3920a6d26aa164f1716a59a840017390151fed63ed41a0a7521814bd
+redshift rows 2900
+BackgroundModelValue rows (source redshifts) 2900
+distinct response redshifts in GkSource 248; GkSource rows 1240
+distinct response redshifts in QuadSourceIntegral 247; QuadSourceIntegral rows 6175
+TkWKBIntegration: 5 rows, ep_junction_efolds {5: 5}, pieces 9
+GkWKBIntegration: 14500 rows, ep_junction_efolds {5: 14500}, pieces 22890
+QuadSourceIntegral rows 6175: not total_converged 1411, not total_within_request 1475, total_phase_limited 1979

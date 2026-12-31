@@ -1,0 +1,3 @@
+readers CL exit 0
+readers QL exit 0
+all readers done 2026-12-31T16:11:17Z

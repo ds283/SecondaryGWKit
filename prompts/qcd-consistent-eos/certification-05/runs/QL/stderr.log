@@ -1,0 +1,29 @@
+2026-12-30 14:19:56,265	INFO worker.py:2033 -- Started a local Ray instance.
+[36m(raylet)[0m Spilled 2162 MiB, 4571 objects, write throughput 1103 MiB/s. Set RAY_verbose_spill_logs=0 to disable this message.
+[36m(compute_QuadSource_integral pid=44566)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=44566)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=44566)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=44566)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=44548)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=44548)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=44548)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=44548)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=44567)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=44567)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=44567)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=44567)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(raylet)[0m Spilled 4860 MiB, 10027 objects, write throughput 1238 MiB/s.
+[36m(compute_QuadSource_integral pid=44563)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=44563)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=44563)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=44563)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=44564)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=44564)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=44564)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=44564)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(raylet)[0m Spilled 8199 MiB, 16416 objects, write throughput 1239 MiB/s.
+[36m(compute_QuadSource_integral pid=44565)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=44565)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=44565)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=44565)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(raylet)[0m Spilled 16387 MiB, 32272 objects, write throughput 774 MiB/s.

@@ -1,0 +1,25 @@
+QCD_Cosmology (4, 0, 4) 4.3e+07-2.0e+08 store A 4.40855e-21 phi +0.25080 res 1e+00  direct A 4.40821e-21 phi +0.25079 res 1e+00
+QCD_Cosmology (4, 0, 4) 1.0e+06-4.2e+07 store A 3.95279e-21 phi +0.01068 res 7e-01  direct A 4.06133e-21 phi -0.01968 res 7e-01
+QCD_Cosmology (4, 0, 4) 2.1e+04-1.0e+06 store A 4.33853e-21 phi +0.00942 res 1e-02  direct A 4.44702e-21 phi -0.01829 res 9e-03
+QCD_Cosmology (4, 0, 4) 2.4e+02-5.0e+03 store A 4.34132e-21 phi +0.00463 res 5e-05 
+QCD_Cosmology (4, 1, 4) 4.3e+07-2.0e+08 store A 4.97602e-21 phi -0.10208 res 1e+00  direct A 4.97564e-21 phi -0.10208 res 1e+00
+QCD_Cosmology (4, 1, 4) 1.0e+06-4.2e+07 store A 4.52764e-21 phi -0.00944 res 2e-01  direct A 4.52476e-21 phi -0.01289 res 2e-01
+QCD_Cosmology (4, 1, 4) 2.1e+04-1.0e+06 store A 4.48892e-21 phi -0.01910 res 5e-03  direct A 4.48619e-21 phi -0.02260 res 5e-03
+QCD_Cosmology (4, 1, 4) 2.4e+02-5.0e+03 store A 4.48885e-21 phi -0.01956 res 7e-06 
+QCD_Consistent (4, 0, 4) 4.3e+07-2.0e+08 store A 4.49082e-21 phi -0.25419 res 9e-01  direct A 4.49084e-21 phi -0.25421 res 9e-01
+QCD_Consistent (4, 0, 4) 1.0e+06-4.2e+07 store A 4.92626e-21 phi -0.03523 res 5e-01  direct A 4.92626e-21 phi -0.03524 res 5e-01
+QCD_Consistent (4, 0, 4) 2.1e+04-1.0e+06 store A 4.45637e-21 phi -0.02002 res 5e-03  direct A 4.45637e-21 phi -0.02006 res 6e-03
+QCD_Consistent (4, 0, 4) 2.4e+02-5.0e+03 store A 4.45516e-21 phi -0.02288 res 3e-05 
+QCD_Consistent (4, 1, 4) 4.3e+07-2.0e+08 store A 4.51149e-21 phi +0.01838 res 9e-01  direct A 4.51149e-21 phi +0.01836 res 9e-01
+QCD_Consistent (4, 1, 4) 1.0e+06-4.2e+07 store A 4.45007e-21 phi -0.02759 res 3e-02  direct A 4.45008e-21 phi -0.02760 res 3e-02
+QCD_Consistent (4, 1, 4) 2.1e+04-1.0e+06 store A 4.49093e-21 phi -0.02244 res 3e-03  direct A 4.49093e-21 phi -0.02248 res 3e-03
+QCD_Consistent (4, 1, 4) 2.4e+02-5.0e+03 store A 4.49047e-21 phi -0.02301 res 5e-06 
+segments (z): [(864478111114.1, 10168304070358.5), (11872142813.5, 864478111114.1), (42533685.4, 11872142813.5), (899.0, 42533685.4)]
+step segment [2]
+ln H step 1.968021e-03, e 1.99995 -> 1.99995, cs2,alpha,beta [0.33330673 1.49992019 0.49992019] [0.33330663 1.49992023 0.49992023]
+z, store, direct, direct at 4x its steps, DOP853, direct with the delta function in e   [Mpc^2/(1+z)]
+4.2286e+07 +1.50587e-21 +1.41162e-21 +1.41162e-21 +1.41162e-21 +1.41791e-21
+3.8829e+07 -4.09432e-22 -3.47130e-22 -3.47130e-22 -3.47130e-22 -3.48232e-22
+3.3685e+07 +3.59397e-22 +3.96836e-22 +3.96836e-22 +3.96837e-22 +3.91589e-22
+2.8667e+07 -1.56330e-21 -1.71177e-21 -1.71177e-21 -1.71177e-21 -1.71406e-21
+2.2505e+07 +1.67892e-21 +1.83445e-21 +1.83445e-21 +1.83445e-21 +1.83768e-21

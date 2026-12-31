@@ -1,0 +1,7 @@
+acquired the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock) for SecondaryGWKit: qcd-consistent-eos prompt 05 Part A: low-k builds CL and QL, then the readers
+recorded pid 20909 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+recorded pid 44500 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+recorded pid 69288 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+released the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock)
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes: no temp dir given

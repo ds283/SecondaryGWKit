@@ -35,7 +35,7 @@ that the other two cosmologies have not moved.
 | 02a | [Exact derivatives](02a-exact-derivatives.md) | laptop, worktree, Ray-free | `QCD_Consistent` gives its own derivatives of $H$ and $c_s^2$ in place of splines of them (D10) | ✅ landed 2026-12-28 ([log](logs/02a-exact-derivatives.md)) |
 | 03 | [What each difference does](03-what-each-difference-does.md) | laptop, worktree, Ray-free | $H$, exit times, $T$ and $G$ for a chain of variants from `QCD_Cosmology` to `QCD_Consistent` | ✅ landed 2026-12-29 ([log](logs/03-what-each-difference-does.md)) |
 | 04 | [Certify, and compare the source integral](04-certify-and-compare-the-source-integral.md) | Part A on the Mac Studio, under the lock, about 15 h; Part B on the laptop, Ray-free | rule 7 for the two old cosmologies; the first `QCD_Consistent` store; the source integral against `QCD_Cosmology` | ✅ landed 2026-12-30 ([log](logs/04-certify-and-compare-the-source-integral.md), [certificate](CERTIFICATION.md)) |
-| 05 | [The two QCD cosmologies at low $k$](05-low-k-builds.md) | two builds on the Mac Studio, under the lock; the rest on the laptop | whether production gives the large differences that the direct solution finds for $k$ from 1e3 to 1e5/Mpc | ✍️ yes; waits for the user's word |
+| 05 | [The two QCD cosmologies at low $k$](05-low-k-builds.md) | two builds on the Mac Studio, under the lock; the rest on the laptop | whether production gives the large differences that the direct solution finds for $k$ from 1e3 to 1e5/Mpc | ✅ landed 2026-12-31 |
 
 **01, in brief.** Written 2026-12-28.
 - `tools/build_qcd_consistent_eos.py` takes the downloaded table, **refuses it unless its SHA-256 is AUDIT's**, and writes the spline coefficients as a data file.
@@ -76,6 +76,7 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 - 04's largest difference, 13 %, is at the lowest production $k$ and has no store behind it. **Writing 05 found that it grows below that,** to 36 % at $4\times10^4$/Mpc for $q=r=k$, from $c_s^2$ below 10 MeV (D2).
 - **It also found that `QCD_Cosmology`'s $T$ grows by 5 % outside the horizon through annihilation,** where it should not change. `QCD_Consistent`'s does not.
 - Five $k$ from 1e3 to 1e5/Mpc, on both QCD cosmologies, 25 triangles each, with every difference predicted.
+- **Landed 2026-12-31.** The stores confirm the differences, up to 33 %, and the `QCD_Consistent` store is right. The `QCD_Cosmology` store is wrong by up to 4.2 % in three triangles below its step at 10 keV, through a ripple in $G$ already accepted on that cosmology. The user: record it, and leave it ([`LOW_K.md`](LOW_K.md)).
 
 ## 4. Rules
 
@@ -112,4 +113,4 @@ A middle variant may be refused by the exact phase, as construction 1 was: 03 ch
 
 `handover` 29a (D5), whose cosmology is now certified. `[00-the-g-rho-and-g-s-fits-disagree]` closed when 04 landed, on 2026-12-30: `QCD_Cosmology` keeps the mismatch by decision, and the science runs on a cosmology without it.
 
-**Still to do, at the user's word of 2026-12-29:** a pair of QCD builds at low $k$, from 1e3 to 1e5/Mpc, which is [prompt 05](05-low-k-builds.md) (`[04-the-low-k-difference-has-no-store-behind-it]`). `handover` 29a does not need it. **Later:** the range and density of the production $k$ (`[04-the-production-k-grid-was-chosen-for-a-pbh-spike]`).
+**Done, at the user's word of 2026-12-29:** a pair of QCD builds at low $k$, from 1e3 to 1e5/Mpc ([prompt 05](05-low-k-builds.md), 2026-12-31). No prompt is left here. **Later:** the range and density of the production $k$ (`[04-the-production-k-grid-was-chosen-for-a-pbh-spike]`).

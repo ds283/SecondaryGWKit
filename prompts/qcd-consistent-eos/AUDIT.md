@@ -262,3 +262,12 @@ Added 2026-12-30, by prompt 04 ([`CERTIFICATION.md`](CERTIFICATION.md), [`measur
 - **High $k$: the QCD crossover.** At $k = 3\times10^8$ the change is not there at $z = 5\times10^{12}$ and is complete by $5\times10^{11}$. That spans the time when $c_s^2$ is below 1/4 ($z$ from 0.9 to 1.86e12, 0.124 to 0.208 GeV). There a triangle with $q=r=k$ passes through resonance, $(q+r)c_s = k$. That the resonance is what makes it so sensitive is plausible and was not tested.
 - **Low $k$: electron–positron annihilation.** At $k = 10^5$ the change arises at $z$ from 2.5e9 to 4e8. It is D2's: $dp/d\rho$ of all the radiation against the plasma's own $c_s^2$. The least $c_s^2$ there is 0.298 and 0.270.
   **No store reaches below $2\times10^6$/Mpc on either cosmology,** so the 13 % is not yet confirmed by production.
+
+## 13. The same at low $k$, from stores (added 2026-12-31, by prompt 05)
+
+Two stores of five $k$ from 1e3 to 1e5/Mpc, 25 triangles each. [`LOW_K.md`](LOW_K.md) has the tables.
+
+- **§12's low-$k$ difference is confirmed by production.** For $q=r=k$, $\ln$ of the ratio of $A$ is −0.138, −0.235, −0.183, −0.326 and +0.131 at 1e3, 3.162e3, 1e4, 3.162e4 and 1e5. The other triangles differ by at most 0.030, but for two (−0.132 and −0.059).
+- **The `QCD_Consistent` store agrees with the direct solution** to 5.0e-6 up to $k(1+z)/H = 10$ and 7.2e-4 to $10^5$.
+- **The `QCD_Cosmology` store does not, below $z = 4.253\times10^7$ in three triangles** with $k=r=10^5$: 4.2 %, 0.4 % and 0.2 % for $q$ = 1e3, 3.162e3 and 1e4. Its step in $H$ at 10 keV puts a ripple into $G$ that production's spline misses by 2.1e-3, and that spline alone reproduces the wrong values.
+  It needs a source still large at the step, so a $q$ or $r$ well below 1e5. `QCD_Consistent` has no step.

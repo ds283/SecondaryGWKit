@@ -1,0 +1,276 @@
+** scoped_pipeline_run: registered as qcd-consistent-eos-05-QL-20261230T141950
+**   manifest /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/qcd-consistent-eos-05-QL-20261230T141950/manifest.json
+**   list it with: ./venv/bin/python -m runregistrykit list
+** scoped_pipeline_run: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_SOURCE_K_VALUES)' in main.py with SCOPED_K_SAMPLE
+** scoped_pipeline_run: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_RESPONSE_K_VALUES)' in main.py with SCOPED_K_SAMPLE
+** scoped_pipeline_run: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite', '--job-name', 'consistent-eos-05-QL', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+** scoped_pipeline_run: bootstrapping a local Ray instance (num_cpus=6, include_dashboard=False)
+>> Created sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite" with 4 shards
+
+** BUILD ARRAY OF WAVENUMBERS TO SAMPLE
+[36m(Datastore pid=44547)[0m @@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=44547)[0m |  Omega_m = 0.3111
+[36m(Datastore pid=44547)[0m |  Omega_cc = 0.6889
+[36m(Datastore pid=44547)[0m |  Omega_r = 9.139e-05
+[36m(Datastore pid=44547)[0m |  present-day energy density = 8.6e-24 g/m^3
+[36m(Datastore pid=44547)[0m |  matter-radiation equality at z = 3403
+[36m(Datastore pid=44547)[0m |  matter-Lambda equality at z = 0.3034
+[36m(Datastore pid=44545)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=44545)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+** scoped_pipeline_run: running models ['QCD_Cosmology']
+
+>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+
+** CALCULATE HORIZON EXIT TIMES FOR QCD_Cosmology SOURCE K-SAMPLE
+[36m(Datastore pid=44544)[0m @@ Parametrized equation-of-state LambdaCDM-like model "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=44544)[0m |  equation of state = "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038)", max_z = 1e+20
+   -- ALL WORK ITEMS COMPLETE in time 0.907s
+      Queue summary: 5 lookup (avg 330.8/min), 5 compute (avg 330.8/min), 5 store (avg 330.8/min)
+
+** CALCULATE HORIZON EXIT TIMES FOR QCD_Cosmology RESPONSE K-SAMPLE
+   -- ALL WORK ITEMS COMPLETE in time 0.0202s
+      Queue summary: 5 lookup (avg 248/sec), 0 compute (avg 0/day), 0 store (avg 0/day)
+      (no compute items were evaluated - all assets read from datastore)
+
+** BUILDING ARRAY OF Z-VALUES AT WHICH TO SAMPLE
+   @@ earliest horizon exit/re-entry time is 1e+05/Mpc with z_exit=5.0763e+10
+   @@ the curvature criterion took 0.342s over 5 wavenumbers in 2 sectors; the source grid carries 2900 samples against the 1061 a uniform 100 per decade of z would have given
+   @@ cosmology declares 3 break point(s) and 1 feature redshift(s) in range; the source grid carries 2900 samples, 7 of them protected from the response winnow
+   @@ this run is named "default" (--run-label); its source grid was built by construction version 2 and tagged SourceRedshiftGrid_2900_fe92d490
+
+** CALCULATING BACKGROUND QCD_Cosmology MODEL
+   @@ computed and stored new background solution in time 1.81s
+
+** BUILDING BESSEL FUNCTION SPLINES FOR QCD_Cosmology
+   @@ largest source k = 1e+05/Mpc, latest tau = 766.95 (for z=250), largest x=7.6695e+07, largest x +7.5% clearance=8.2447e+07
+   @@ constructed splines in time 0.016s
+
+** CALCULATE NUMERICAL PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 4.09s
+      Queue summary: 5 lookup (avg 73.42/min), 5 compute (avg 73.42/min), 5 store (avg 73.42/min), 5 validation (avg 73.42/min)
+-- UNRESOLVED-OSCILLATION SUMMARY | matter transfer functions, numerical part
+|  no object reported unresolved oscillations (5 objects over 5 wavenumbers)
+
+** CALCULATE WKB PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 6.83s
+      Queue summary: 5 lookup (avg 43.95/min), 5 compute (avg 43.95/min), 5 store (avg 43.95/min), 5 validation (avg 43.95/min)
+
+** CALCULATE QUADRATIC SOURCE TERMS
+   -- ALL WORK ITEMS COMPLETE in time 2.58s
+      Queue summary: 15 lookup (avg 349.2/min), 15 compute (avg 349.2/min), 15 store (avg 349.2/min), 15 validation (avg 349.2/min)
+
+** CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS
+   -- 2026-12-30 14:25:17 (5m 0.47s running): 34/58 work items remaining = 41.38% complete
+      inflight: 180 lookup, 119 compute, 182 store, 9 validation | completed: 5820 lookup (avg 19.37/sec), 5701 compute (avg 18.97/sec), 5519 store (avg 18.37/sec), 5510 validation (avg 18.34/sec)
+   -- ALL WORK ITEMS COMPLETE in time 7m 45.5s
+      Queue summary: 9763 lookup (avg 20.97/sec), 9763 compute (avg 20.97/sec), 9763 store (avg 20.97/sec), 9763 validation (avg 20.97/sec)
+-- UNRESOLVED-OSCILLATION SUMMARY | tensor Green's functions, numerical part
+|  k = 1000/Mpc: 2326 of 2326 objects flagged | e-folds inside horizon at first unresolved sample: 4.09 to 4.09
+|  k = 3162.3/Mpc: 2176 of 2176 objects flagged | e-folds inside horizon at first unresolved sample: 4.34 to 4.34
+|  k = 10000/Mpc: 1969 of 1969 objects flagged | e-folds inside horizon at first unresolved sample: 4.58 to 4.58
+|  k = 31623/Mpc: 1761 of 1761 objects flagged | e-folds inside horizon at first unresolved sample: 4.52 to 4.52
+|  k = 1e+05/Mpc: 1531 of 1531 objects flagged | e-folds inside horizon at first unresolved sample: 4.33 to 4.33
+|  TOTAL: 9763 of 9763 objects flagged, over 5 of 5 wavenumbers
+
+** CALCULATE WKB PART OF TENSOR GREEN FUNCTIONS
+   -- 2026-12-30 14:33:03 (5m 0.633s running): 38/58 work items remaining = 34.48% complete
+      inflight: 430 lookup, 25 compute, 99 store, 7 validation | completed: 4570 lookup (avg 15.2/sec), 4545 compute (avg 15.12/sec), 4446 store (avg 14.79/sec), 4439 validation (avg 14.77/sec)
+   -- 2026-12-30 14:38:03 (10m 0.727s running): 20/58 work items remaining = 65.52% complete
+      inflight: 311 lookup, 15 compute, 149 store, 13 validation | completed: 9189 lookup (15.39/sec, avg 15.3/sec), 9174 compute (15.43/sec, avg 15.27/sec), 9025 store (15.26/sec, avg 15.02/sec), 9012 validation (15.24/sec, avg 15/sec)
+   -- 2026-12-30 14:43:03 (15m 0.83s running): 0/58 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 372 lookup, 11 compute, 158 store, 13 validation | completed: 14128 lookup (16.46/sec, avg 15.68/sec), 14117 compute (16.47/sec, avg 15.67/sec), 13959 store (16.44/sec, avg 15.5/sec), 13946 validation (16.44/sec, avg 15.48/sec)
+   -- ALL WORK ITEMS COMPLETE in time 15m 21s
+      Queue summary: 14500 lookup (avg 15.74/sec), 14500 compute (avg 15.74/sec), 14500 store (avg 15.74/sec), 14500 validation (avg 15.74/sec)
+
+** CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT
+   -- 2026-12-30 14:48:30 (5m 7.26s running): 0/13 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 43 lookup, 41 compute, 28 store, 9 validation | completed: 1197 lookup (avg 233.7/min), 1156 compute (avg 225.7/min), 1128 store (avg 220.3/min), 1119 validation (avg 218.5/min)
+   -- ALL WORK ITEMS COMPLETE in time 5m 22.9s
+      Queue summary: 1240 lookup (avg 230.4/min), 1240 compute (avg 230.4/min), 1240 store (avg 230.4/min), 1240 validation (avg 230.4/min)
+
+** APPLY GKSOURCE POLICIES
+   -- ALL WORK ITEMS COMPLETE in time 2m 6.43s
+      Queue summary: 1240 lookup (avg 588.5/min), 1240 compute (avg 588.5/min), 1240 store (avg 588.5/min)
+
+** GkSourcePolicyData SUMMARY STATISTICS
+
+     * Policy: policy="maximize-WKB"-Levin-threshold="1.5"
+        Total instances: 1240
+
+        >> numeric: 793 instances = 63.95%
+           complete: 793 instances = 100.00% of this type, 63.95% of total
+
+        >> mixed: 167 instances = 13.47%
+           complete: 155 instances = 92.81% of this type, 12.50% of total
+           minimal: 12 instances = 7.19% of this type, 0.97% of total
+
+        >> WKB: 280 instances = 22.58%
+           complete: 280 instances = 100.00% of this type, 22.58% of total
+   @@ QuadSourceIntegral triangle filter: kept 6175 of 18525 (k,q,r) triples (33.33%)
+
+** CALCULATE QUADRATIC SOURCE INTEGRALS
+   -- 2026-12-30 14:56:01 (5m 8.05s running): 5/9 work items remaining = 44.44% complete
+      inflight: 829 lookup, 490 compute, 333 store | completed: 2171 lookup (avg 422.8/min), 1681 compute (avg 327.4/min), 1348 store (avg 262.6/min)
+   -- 2026-12-30 15:01:23 (10m 30.1s running): 4/9 work items remaining = 55.56% complete
+      inflight: 380 lookup, 610 compute, 190 store | completed: 3370 lookup (223.4/min, avg 320.9/min), 2760 compute (201.1/min, avg 262.8/min), 2570 store (227.7/min, avg 244.7/min)
+   -- 2026-12-30 15:07:39 (16m 46.4s running): 4/9 work items remaining = 55.56% complete
+      inflight: 257 lookup, 639 compute, 201 store | completed: 3493 lookup (19.61/min, avg 208.3/min), 2854 compute (14.99/min, avg 170.2/min), 2653 store (13.23/min, avg 158.2/min)
+   -- 2026-12-30 15:13:13 (22m 20.4s running): 3/9 work items remaining = 66.67% complete
+      inflight: 870 lookup, 622 compute, 246 store | completed: 3630 lookup (24.61/min, avg 162.5/min), 3008 compute (27.66/min, avg 134.6/min), 2762 store (19.58/min, avg 123.6/min)
+   -- 2026-12-30 15:18:41 (27m 48s running): 3/9 work items remaining = 66.67% complete
+      inflight: 703 lookup, 631 compute, 329 store | completed: 3797 lookup (30.59/min, avg 136.6/min), 3166 compute (28.94/min, avg 113.9/min), 2837 store (13.74/min, avg 102.1/min)
+   -- 2026-12-30 15:25:58 (35m 5.82s running): 3/9 work items remaining = 66.67% complete
+      inflight: 520 lookup, 646 compute, 348 store | completed: 3980 lookup (25.08/min, avg 113.4/min), 3334 compute (23.02/min, avg 94.99/min), 2986 store (20.42/min, avg 85.08/min)
+   -- 2026-12-30 15:32:03 (41m 10.8s running): 3/9 work items remaining = 66.67% complete
+      inflight: 353 lookup, 635 compute, 371 store | completed: 4147 lookup (27.45/min, avg 100.7/min), 3512 compute (29.26/min, avg 85.28/min), 3141 store (25.48/min, avg 76.27/min)
+   -- 2026-12-30 15:38:17 (47m 24.5s running): 3/9 work items remaining = 66.67% complete
+      inflight: 276 lookup, 613 compute, 346 store | completed: 4224 lookup (12.36/min, avg 89.1/min), 3611 compute (15.9/min, avg 76.17/min), 3265 store (19.91/min, avg 68.87/min)
+   -- 2026-12-30 15:45:24 (54m 31.1s running): 3/9 work items remaining = 66.67% complete
+      inflight: 222 lookup, 637 compute, 260 store | completed: 4278 lookup (455.7/hr, avg 78.47/min), 3641 compute (253.2/hr, avg 66.78/min), 3381 store (16.31/min, avg 62.02/min)
+   -- 2026-12-30 15:51:58 (1h 1m 4.95s running): 3/9 work items remaining = 66.67% complete
+      inflight: 183 lookup, 652 compute, 247 store | completed: 4317 lookup (356.5/hr, avg 70.67/min), 3665 compute (219.4/hr, avg 60/min), 3418 store (338.2/hr, avg 55.96/min)
+   -- 2026-12-30 16:01:50 (1h 10m 57.3s running): 3/9 work items remaining = 66.67% complete
+      inflight: 134 lookup, 652 compute, 194 store | completed: 4366 lookup (297.8/hr, avg 61.53/min), 3714 compute (297.8/hr, avg 52.34/min), 3520 store (10.33/min, avg 49.61/min)
+   -- 2026-12-30 16:16:15 (1h 25m 22.3s running): 2/9 work items remaining = 77.78% complete
+      inflight: 831 lookup, 682 compute, 193 store | completed: 4419 lookup (220.6/hr, avg 51.76/min), 3737 compute (95.72/hr, avg 43.77/min), 3544 store (99.89/hr, avg 41.51/min)
+   -- 2026-12-30 16:23:39 (1h 32m 46.9s running): 2/9 work items remaining = 77.78% complete
+      inflight: 784 lookup, 683 compute, 232 store | completed: 4466 lookup (380.6/hr, avg 48.13/min), 3783 compute (372.5/hr, avg 40.77/min), 3551 store (56.69/hr, avg 38.27/min)
+   -- 2026-12-30 16:36:16 (1h 45m 23.6s running): 2/9 work items remaining = 77.78% complete
+      inflight: 715 lookup, 736 compute, 233 store | completed: 4535 lookup (328.3/hr, avg 43.03/min), 3799 compute (76.12/hr, avg 36.05/min), 3566 store (71.36/hr, avg 33.84/min)
+   -- 2026-12-30 16:45:44 (1h 54m 50.9s running): 2/9 work items remaining = 77.78% complete
+      inflight: 662 lookup, 760 compute, 244 store | completed: 4588 lookup (336.3/hr, avg 39.95/min), 3828 compute (184/hr, avg 33.33/min), 3584 store (114.2/hr, avg 31.21/min)
+   -- 2026-12-30 16:52:40 (2h 1m 47.7s running): 2/9 work items remaining = 77.78% complete
+      inflight: 602 lookup, 792 compute, 260 store | completed: 4648 lookup (518.2/hr, avg 38.16/min), 3856 compute (241.8/hr, avg 31.66/min), 3596 store (103.6/hr, avg 29.53/min)
+   -- 2026-12-30 17:02:04 (2h 11m 11.3s running): 2/9 work items remaining = 77.78% complete
+      inflight: 546 lookup, 821 compute, 270 store | completed: 4704 lookup (357.7/hr, avg 35.86/min), 3883 compute (172.5/hr, avg 29.6/min), 3613 store (108.6/hr, avg 27.54/min)
+   -- 2026-12-30 17:11:42 (2h 20m 49.8s running): 2/9 work items remaining = 77.78% complete
+      inflight: 508 lookup, 821 compute, 284 store | completed: 4742 lookup (236.5/hr, avg 33.67/min), 3921 compute (236.5/hr, avg 27.84/min), 3637 store (149.3/hr, avg 25.83/min)
+   -- 2026-12-30 17:19:20 (2h 28m 27.8s running): 2/9 work items remaining = 77.78% complete
+      inflight: 477 lookup, 816 compute, 287 store | completed: 4773 lookup (243.7/hr, avg 32.15/min), 3957 compute (283/hr, avg 26.65/min), 3670 store (259.4/hr, avg 24.72/min)
+   -- 2026-12-30 17:35:21 (2h 44m 28.5s running): 2/9 work items remaining = 77.78% complete
+      inflight: 431 lookup, 834 compute, 289 store | completed: 4819 lookup (172.4/hr, avg 29.3/min), 3985 compute (104.9/hr, avg 24.23/min), 3696 store (97.43/hr, avg 22.47/min)
+   -- 2026-12-30 17:47:22 (2h 56m 29.4s running): 2/9 work items remaining = 77.78% complete
+      inflight: 399 lookup, 831 compute, 291 store | completed: 4851 lookup (159.8/hr, avg 27.49/min), 4020 compute (174.8/hr, avg 22.78/min), 3729 store (164.8/hr, avg 21.13/min)
+   -- 2026-12-30 17:55:26 (3h 4m 33.9s running): 2/9 work items remaining = 77.78% complete
+      inflight: 370 lookup, 812 compute, 316 store | completed: 4880 lookup (215.5/hr, avg 26.44/min), 4068 compute (356.7/hr, avg 22.04/min), 3752 store (170.9/hr, avg 20.33/min)
+   -- 2026-12-30 18:07:06 (3h 16m 13.4s running): 2/9 work items remaining = 77.78% complete
+      inflight: 330 lookup, 812 compute, 336 store | completed: 4920 lookup (205.9/hr, avg 25.07/min), 4108 compute (205.9/hr, avg 20.94/min), 3772 store (102.9/hr, avg 19.22/min)
+   -- 2026-12-30 18:14:00 (3h 23m 7.14s running): 2/9 work items remaining = 77.78% complete
+      inflight: 296 lookup, 801 compute, 360 store | completed: 4954 lookup (295.8/hr, avg 24.39/min), 4153 compute (391.5/hr, avg 20.45/min), 3793 store (182.7/hr, avg 18.67/min)
+   -- 2026-12-30 18:24:25 (3h 33m 32.9s running): 2/9 work items remaining = 77.78% complete
+      inflight: 221 lookup, 821 compute, 345 store | completed: 5029 lookup (431.5/hr, avg 23.55/min), 4208 compute (316.4/hr, avg 19.71/min), 3863 store (402.7/hr, avg 18.09/min)
+   -- 2026-12-30 18:31:37 (3h 40m 44.8s running): 2/9 work items remaining = 77.78% complete
+      inflight: 183 lookup, 834 compute, 333 store | completed: 5067 lookup (316.7/hr, avg 22.95/min), 4233 compute (208.4/hr, avg 19.18/min), 3900 store (308.4/hr, avg 17.67/min)
+   -- 2026-12-30 18:38:20 (3h 47m 27.2s running): 2/9 work items remaining = 77.78% complete
+      inflight: 125 lookup, 842 compute, 291 store | completed: 5125 lookup (518.9/hr, avg 22.53/min), 4283 compute (447.3/hr, avg 18.83/min), 3992 store (13.72/min, avg 17.55/min)
+   -- 2026-12-30 18:45:30 (3h 54m 37.5s running): 2/9 work items remaining = 77.78% complete
+      inflight: 85 lookup, 862 compute, 171 store | completed: 5165 lookup (334.6/hr, avg 22.01/min), 4303 compute (167.3/hr, avg 18.34/min), 4132 store (19.52/min, avg 17.61/min)
+   -- 2026-12-30 18:51:44 (4h 51.5s running): 2/9 work items remaining = 77.78% complete
+      inflight: 50 lookup, 882 compute, 136 store | completed: 5200 lookup (336.9/hr, avg 21.59/min), 4318 compute (144.4/hr, avg 17.93/min), 4182 store (481.3/hr, avg 17.36/min)
+   -- 2026-12-30 19:02:39 (4h 11m 46.3s running): 2/9 work items remaining = 77.78% complete
+      inflight: 19 lookup, 871 compute, 51 store | completed: 5231 lookup (170.4/hr, avg 20.78/min), 4360 compute (230.9/hr, avg 17.32/min), 4309 store (11.64/min, avg 17.11/min)
+   -- 2026-12-30 19:16:37 (4h 25m 44.5s running): 1/9 work items remaining = 88.89% complete
+      inflight: 708 lookup, 893 compute, 90 store | completed: 5292 lookup (262/hr, avg 19.91/min), 4399 compute (167.5/hr, avg 16.55/min), 4309 store (0/day, avg 16.21/min)
+   -- 2026-12-30 19:29:08 (4h 38m 15.7s running): 1/9 work items remaining = 88.89% complete
+      inflight: 630 lookup, 954 compute, 102 store | completed: 5370 lookup (373.8/hr, avg 19.3/min), 4416 compute (81.47/hr, avg 15.87/min), 4314 store (23.96/hr, avg 15.5/min)
+   -- 2026-12-30 19:40:36 (4h 49m 43s running): 1/9 work items remaining = 88.89% complete
+      inflight: 567 lookup, 988 compute, 123 store | completed: 5433 lookup (330/hr, avg 18.75/min), 4445 compute (151.9/hr, avg 15.34/min), 4322 store (41.91/hr, avg 14.92/min)
+   -- 2026-12-30 19:53:04 (5h 2m 11.6s running): 1/9 work items remaining = 88.89% complete
+      inflight: 506 lookup, 1037 compute, 108 store | completed: 5494 lookup (293.3/hr, avg 18.18/min), 4457 compute (57.71/hr, avg 14.75/min), 4349 store (129.8/hr, avg 14.39/min)
+   -- 2026-12-30 20:07:54 (5h 17m 1.55s running): 1/9 work items remaining = 88.89% complete
+      inflight: 430 lookup, 1101 compute, 108 store | completed: 5570 lookup (307.4/hr, avg 17.57/min), 4469 compute (48.54/hr, avg 14.1/min), 4361 store (48.54/hr, avg 13.76/min)
+   -- 2026-12-30 20:17:20 (5h 26m 27.8s running): 1/9 work items remaining = 88.89% complete
+      inflight: 371 lookup, 1133 compute, 121 store | completed: 5629 lookup (375.1/hr, avg 17.24/min), 4496 compute (171.7/hr, avg 13.77/min), 4375 store (89.01/hr, avg 13.4/min)
+   -- 2026-12-30 20:30:24 (5h 39m 31.4s running): 1/9 work items remaining = 88.89% complete
+      inflight: 306 lookup, 1183 compute, 116 store | completed: 5694 lookup (298.6/hr, avg 16.77/min), 4511 compute (68.91/hr, avg 13.29/min), 4395 store (91.88/hr, avg 12.94/min)
+   -- 2026-12-30 20:39:55 (5h 49m 1.93s running): 1/9 work items remaining = 88.89% complete
+      inflight: 253 lookup, 1222 compute, 97 store | completed: 5747 lookup (334.4/hr, avg 16.47/min), 4525 compute (88.33/hr, avg 12.96/min), 4428 store (208.2/hr, avg 12.69/min)
+   -- 2026-12-30 20:46:46 (5h 55m 53.6s running): 1/9 work items remaining = 88.89% complete
+      inflight: 190 lookup, 1280 compute, 70 store | completed: 5810 lookup (550.9/hr, avg 16.33/min), 4530 compute (43.72/hr, avg 12.73/min), 4460 store (279.8/hr, avg 12.53/min)
+   -- 2026-12-30 20:57:13 (6h 6m 20.3s running): 1/9 work items remaining = 88.89% complete
+      inflight: 124 lookup, 1332 compute, 64 store | completed: 5876 lookup (379.1/hr, avg 16.04/min), 4544 compute (80.42/hr, avg 12.4/min), 4480 store (114.9/hr, avg 12.23/min)
+   -- 2026-12-30 21:06:35 (6h 15m 42.8s running): 1/9 work items remaining = 88.89% complete
+      inflight: 70 lookup, 1364 compute, 62 store | completed: 5930 lookup (345.6/hr, avg 15.78/min), 4566 compute (140.8/hr, avg 12.15/min), 4504 store (153.6/hr, avg 11.99/min)
+   -- 2026-12-30 21:13:46 (6h 22m 53.6s running): 1/9 work items remaining = 88.89% complete
+      inflight: 18 lookup, 1405 compute, 36 store | completed: 5982 lookup (434.5/hr, avg 15.62/min), 4577 compute (91.92/hr, avg 11.95/min), 4541 store (309.2/hr, avg 11.86/min)
+   -- 2026-12-30 21:43:32 (6h 52m 39.8s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 1377 compute, 46 store | completed: 6000 lookup (36.28/hr, avg 14.54/min), 4623 compute (92.71/hr, avg 11.2/min), 4577 store (72.55/hr, avg 11.09/min)
+   -- 2026-12-30 22:21:15 (7h 30m 22.6s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 1323 compute, 54 store | completed: 6000 lookup (0/day, avg 13.32/min), 4677 compute (85.91/hr, avg 10.38/min), 4623 store (73.19/hr, avg 10.26/min)
+   -- 2026-12-30 22:54:48 (8h 3m 55.2s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 1277 compute, 46 store | completed: 6000 lookup (0/day, avg 12.4/min), 4723 compute (82.28/hr, avg 585.6/hr), 4677 store (96.59/hr, avg 579.9/hr)
+   -- 2026-12-30 23:30:57 (8h 40m 4.56s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 1223 compute, 54 store | completed: 6000 lookup (0/day, avg 11.54/min), 4777 compute (89.61/hr, avg 551.1/hr), 4723 store (76.34/hr, avg 544.9/hr)
+   -- 2026-12-30 23:49:48 (8h 58m 55.7s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 1177 compute, 46 store | completed: 6000 lookup (0/day, avg 11.13/min), 4823 compute (146.4/hr, avg 537/hr), 4777 store (171.9/hr, avg 531.8/hr)
+   -- 2026-12-31 00:24:49 (9h 33m 56.3s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 1123 compute, 54 store | completed: 6000 lookup (0/day, avg 10.45/min), 4877 compute (92.54/hr, avg 509.8/hr), 4823 store (78.83/hr, avg 504.2/hr)
+   -- 2026-12-31 00:59:24 (10h 8m 31.4s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 1077 compute, 46 store | completed: 6000 lookup (0/day, avg 591.6/hr), 4923 compute (79.8/hr, avg 485.4/hr), 4877 store (93.68/hr, avg 480.9/hr)
+   -- 2026-12-31 01:27:57 (10h 37m 4.62s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 1023 compute, 54 store | completed: 6000 lookup (0/day, avg 565.1/hr), 4977 compute (113.5/hr, avg 468.7/hr), 4923 store (96.66/hr, avg 463.6/hr)
+   -- 2026-12-31 02:07:12 (11h 16m 19.6s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 977 compute, 46 store | completed: 6000 lookup (0/day, avg 532.3/hr), 5023 compute (70.32/hr, avg 445.6/hr), 4977 store (82.55/hr, avg 441.5/hr)
+   -- 2026-12-31 02:36:12 (11h 45m 19.6s running): 1/9 work items remaining = 88.89% complete
+      inflight: 0 lookup, 923 compute, 54 store | completed: 6000 lookup (0/day, avg 510.4/hr), 5077 compute (111.7/hr, avg 431.9/hr), 5023 store (95.17/hr, avg 427.3/hr)
+   -- 2026-12-31 02:43:09 (11h 52m 16.4s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 132 lookup, 963 compute, 3 store | completed: 6043 lookup (371.4/hr, avg 509/hr), 5080 compute (25.91/hr, avg 427.9/hr), 5077 store (466.4/hr, avg 427.7/hr)
+   -- 2026-12-31 02:50:42 (11h 59m 48.9s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 43 lookup, 1043 compute, 10 store | completed: 6132 lookup (11.8/min, avg 511.1/hr), 5089 compute (71.6/hr, avg 424.2/hr), 5079 store (15.91/hr, avg 423.4/hr)
+   -- 2026-12-31 03:20:55 (12h 30m 2.04s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 1039 compute, 47 store | completed: 6175 lookup (85.38/hr, avg 494/hr), 5136 compute (93.32/hr, avg 410.9/hr), 5089 store (19.86/hr, avg 407.1/hr)
+   -- 2026-12-31 03:43:10 (12h 52m 17.9s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 986 compute, 53 store | completed: 6175 lookup (0/day, avg 479.7/hr), 5189 compute (142.8/hr, avg 403.1/hr), 5136 store (126.7/hr, avg 399/hr)
+   -- 2026-12-31 04:17:50 (13h 26m 57.5s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 939 compute, 47 store | completed: 6175 lookup (0/day, avg 459.1/hr), 5236 compute (81.36/hr, avg 389.3/hr), 5189 store (91.75/hr, avg 385.8/hr)
+   -- 2026-12-31 04:53:06 (14h 2m 13.2s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 886 compute, 53 store | completed: 6175 lookup (0/day, avg 439.9/hr), 5289 compute (90.18/hr, avg 376.8/hr), 5236 store (79.97/hr, avg 373/hr)
+   -- 2026-12-31 05:17:26 (14h 26m 33.7s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 839 compute, 47 store | completed: 6175 lookup (0/day, avg 427.6/hr), 5336 compute (115.9/hr, avg 369.5/hr), 5289 store (130.6/hr, avg 366.2/hr)
+   -- 2026-12-31 06:08:15 (15h 17m 22.6s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 786 compute, 53 store | completed: 6175 lookup (0/day, avg 403.9/hr), 5389 compute (62.58/hr, avg 352.5/hr), 5336 store (55.5/hr, avg 349/hr)
+   -- 2026-12-31 07:04:59 (16h 14m 6.55s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 739 compute, 47 store | completed: 6175 lookup (0/day, avg 380.3/hr), 5436 compute (49.71/hr, avg 334.8/hr), 5389 store (56.05/hr, avg 331.9/hr)
+   -- 2026-12-31 07:34:13 (16h 43m 20.2s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 686 compute, 53 store | completed: 6175 lookup (0/day, avg 369.3/hr), 5489 compute (108.8/hr, avg 328.2/hr), 5436 store (96.48/hr, avg 325.1/hr)
+   -- 2026-12-31 08:00:59 (17h 10m 6.21s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 639 compute, 47 store | completed: 6175 lookup (0/day, avg 359.7/hr), 5536 compute (105.4/hr, avg 322.5/hr), 5489 store (118.8/hr, avg 319.7/hr)
+   -- 2026-12-31 08:43:30 (17h 52m 37.8s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 586 compute, 53 store | completed: 6175 lookup (0/day, avg 345.4/hr), 5589 compute (74.78/hr, avg 312.6/hr), 5536 store (66.31/hr, avg 309.7/hr)
+   -- 2026-12-31 09:14:38 (18h 23m 45.5s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 539 compute, 47 store | completed: 6175 lookup (0/day, avg 335.7/hr), 5636 compute (90.59/hr, avg 306.4/hr), 5589 store (102.2/hr, avg 303.8/hr)
+   -- 2026-12-31 09:51:11 (19h 18.4s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 486 compute, 53 store | completed: 6175 lookup (0/day, avg 324.9/hr), 5689 compute (87.01/hr, avg 299.3/hr), 5636 store (77.16/hr, avg 296.6/hr)
+   -- 2026-12-31 10:25:44 (19h 34m 51.5s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 439 compute, 47 store | completed: 6175 lookup (0/day, avg 315.4/hr), 5736 compute (81.62/hr, avg 292.9/hr), 5689 store (92.04/hr, avg 290.5/hr)
+   -- 2026-12-31 11:01:06 (20h 10m 13.7s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 386 compute, 53 store | completed: 6175 lookup (0/day, avg 306.1/hr), 5789 compute (89.91/hr, avg 287/hr), 5736 store (79.73/hr, avg 284.4/hr)
+   -- 2026-12-31 11:36:31 (20h 45m 38.4s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 339 compute, 47 store | completed: 6175 lookup (0/day, avg 297.4/hr), 5836 compute (79.63/hr, avg 281.1/hr), 5789 store (89.8/hr, avg 278.8/hr)
+   -- 2026-12-31 12:21:06 (21h 30m 13.9s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 286 compute, 53 store | completed: 6175 lookup (0/day, avg 287.2/hr), 5889 compute (71.32/hr, avg 273.9/hr), 5836 store (63.24/hr, avg 271.4/hr)
+   -- 2026-12-31 12:54:55 (22h 4m 2.33s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 239 compute, 47 store | completed: 6175 lookup (0/day, avg 279.8/hr), 5936 compute (83.41/hr, avg 269/hr), 5889 store (94.06/hr, avg 266.9/hr)
+   -- 2026-12-31 13:39:03 (22h 48m 10.9s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 186 compute, 53 store | completed: 6175 lookup (0/day, avg 270.8/hr), 5989 compute (72.04/hr, avg 262.6/hr), 5936 store (63.88/hr, avg 260.3/hr)
+   -- 2026-12-31 14:03:03 (23h 12m 10.7s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 139 compute, 47 store | completed: 6175 lookup (0/day, avg 266.1/hr), 6036 compute (117.5/hr, avg 260.1/hr), 5989 store (132.5/hr, avg 258.1/hr)
+   -- 2026-12-31 14:31:51 (23h 40m 58.3s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 86 compute, 53 store | completed: 6175 lookup (0/day, avg 260.7/hr), 6089 compute (110.4/hr, avg 257.1/hr), 6036 store (97.94/hr, avg 254.9/hr)
+   -- 2026-12-31 15:20:52 (1d 29m 59.1s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 39 compute, 47 store | completed: 6175 lookup (0/day, avg 252/hr), 6136 compute (57.54/hr, avg 250.5/hr), 6089 store (64.88/hr, avg 248.5/hr)
+   -- 2026-12-31 15:56:23 (1d 1h 5m 30s running): 0/9 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 0 compute, 39 store | completed: 6175 lookup (0/day, avg 246.1/hr), 6175 compute (65.89/hr, avg 246.1/hr), 6136 store (79.4/hr, avg 244.5/hr)
+   -- ALL WORK ITEMS COMPLETE in time 1d 1h 5m 30.1s
+      Queue summary: 6175 lookup (avg 246.1/hr), 6175 compute (avg 246.1/hr), 6175 store (avg 246.1/hr)
+[36m(Datastore pid=44546)[0m @@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(Datastore pid=44547)[0m |  Omega_m = 0.3111[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=44547)[0m |  Omega_cc = 0.6889[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=44547)[0m |  Omega_r = 9.138e-05[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=44547)[0m |  present-day energy density = 8.6e-24 g/m^3[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=44547)[0m |  matter-radiation equality at z = 3404[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=44547)[0m |  matter-Lambda equality at z = 0.3034[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=44547)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=44547)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=44547)[0m @@ Parametrized equation-of-state LambdaCDM-like model "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=44547)[0m |  equation of state = "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038)", max_z = 1e+20[32m [repeated 3x across cluster][0m

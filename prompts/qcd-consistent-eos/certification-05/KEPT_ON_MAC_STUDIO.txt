@@ -1,0 +1,17 @@
+# qcd-consistent-eos prompt 05: kept on the Mac Studio (mps026298), listed 2026-12-31
+# root /Users/ds283/Documents/Code/SecondaryGWKit
+# sha256  bytes  path
+# var/qcd-consistent-eos-05/readers/ (22702 files, 1626 MB, 0 over 2 MB) is also left, and is not part of the record
+# the five stores of prompt 04 are kept too: see prompts/qcd-consistent-eos/certification/
+c331adc6402b58e031890297574633508796ec46654899495e05cbed108527d8  45596672  var/datastores/consistent-eos-05-consistent-lowk-shard0000.sqlite
+7c0e14640d11a2fa76ba8089214df7a6bd497488011406102d8c5b4f8582ddee  47276032  var/datastores/consistent-eos-05-consistent-lowk-shard0001.sqlite
+e593388e81815623829d3540db26e7a1ab4aa0869a46af4889adde4522acbbe4  47783936  var/datastores/consistent-eos-05-consistent-lowk-shard0002.sqlite
+1f5b15a3b7098c3fa5eedd191815bfd23e87caf496e0baa63e168eec2628df9e  90030080  var/datastores/consistent-eos-05-consistent-lowk-shard0003.sqlite
+a56e184acfd6438deb019af1f795ae3d3d342ac4e52ad8a6d4038365063f10f7  36864  var/datastores/consistent-eos-05-consistent-lowk.sqlite
+44b4ae6f9c6fda93e549379d00d594ea08766e74ba9a74b840a33c106de0627c  154832896  var/datastores/consistent-eos-05-qcd-lowk-shard0000.sqlite
+e412dce55cc2440e63a91d433f324bd4db9f18b3afd99698f19ba0fbbf953e7f  160051200  var/datastores/consistent-eos-05-qcd-lowk-shard0001.sqlite
+9269380b285d6c5da9b0d91015802f80293ef56171b4e5d766523cab8f715042  163155968  var/datastores/consistent-eos-05-qcd-lowk-shard0002.sqlite
+4e41fdf36a85540b28c38e537ba6f635ad44ecffa9b586eae97826c5490d1eaf  310743040  var/datastores/consistent-eos-05-qcd-lowk-shard0003.sqlite
+0f69567c264ea7c6ea3a5d2f1af2f1a0178c87c51b770a5c9c456d3f7c8ca220  36864  var/datastores/consistent-eos-05-qcd-lowk.sqlite
+0fb84e5bf897850f88d40e7c10c06da05138f61a0308c3e6499e293eb4676f23  184884404  var/qcd-consistent-eos-05/readings/CL.jsonl.gz
+77ae7a1b3920a6d26aa164f1716a59a840017390151fed63ed41a0a7521814bd  685785741  var/qcd-consistent-eos-05/readings/QL.jsonl.gz

@@ -1,0 +1,202 @@
+2026-12-30 09:32:18,827	INFO worker.py:2033 -- Started a local Ray instance.
+[36m(raylet)[0m Spilled 2683 MiB, 7526 objects, write throughput 1086 MiB/s. Set RAY_verbose_spill_logs=0 to disable this message.
+[36m(compute_QuadSource_integral pid=20999)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=20999)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=20999)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=20999)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=20969)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=20969)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=20969)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=20969)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(raylet)[0m Spilled 4432 MiB, 12159 objects, write throughput 1083 MiB/s.
+** scoped wavenumber sample (5 modes, 1/Mpc):
+     1000
+     3162.28
+     10000
+     31622.8
+     100000
+** scoped_pipeline_run: registered as qcd-consistent-eos-05-CL-20261230T093212
+**   manifest /Users/ds283/Documents/Code/SecondaryGWKit/var/runs/qcd-consistent-eos-05-CL-20261230T093212/manifest.json
+**   list it with: ./venv/bin/python -m runregistrykit list
+** scoped_pipeline_run: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_SOURCE_K_VALUES)' in main.py with SCOPED_K_SAMPLE
+** scoped_pipeline_run: replaced 1 occurrence of 'np.logspace(np.log10(1e5), np.log10(3e8), NUMBER_RESPONSE_K_VALUES)' in main.py with SCOPED_K_SAMPLE
+** scoped_pipeline_run: main.py argv = ['--database', '/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-consistent-lowk.sqlite', '--job-name', 'consistent-eos-05-CL', '--shards', '4', '--zend', '250', '--source-samples-log10z', '100']
+** scoped_pipeline_run: bootstrapping a local Ray instance (num_cpus=6, include_dashboard=False)
+>> Created sharded datastore "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-consistent-lowk.sqlite" with 4 shards
+
+** BUILD ARRAY OF WAVENUMBERS TO SAMPLE
+[36m(Datastore pid=20970)[0m @@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=20970)[0m |  Omega_m = 0.3111
+[36m(Datastore pid=20970)[0m |  Omega_cc = 0.6889
+[36m(Datastore pid=20970)[0m |  Omega_r = 9.139e-05
+[36m(Datastore pid=20970)[0m |  present-day energy density = 8.6e-24 g/m^3
+[36m(Datastore pid=20970)[0m |  matter-radiation equality at z = 3403
+[36m(Datastore pid=20970)[0m |  matter-Lambda equality at z = 0.3034
+[36m(Datastore pid=20970)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=20970)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+** scoped_pipeline_run: running models ['QCD_Consistent']
+
+>> RUNNING PIPELINE FOR MODEL QCD_Consistent
+
+** CALCULATE HORIZON EXIT TIMES FOR QCD_Consistent SOURCE K-SAMPLE
+[36m(Datastore pid=20970)[0m @@ Parametrized equation-of-state LambdaCDM-like model "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+[36m(Datastore pid=20970)[0m |  equation of state = "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038)", max_z = 1e+20
+   -- ALL WORK ITEMS COMPLETE in time 0.942s
+      Queue summary: 5 lookup (avg 318.4/min), 5 compute (avg 318.4/min), 5 store (avg 318.4/min)
+
+** CALCULATE HORIZON EXIT TIMES FOR QCD_Consistent RESPONSE K-SAMPLE
+   -- ALL WORK ITEMS COMPLETE in time 0.0229s
+      Queue summary: 5 lookup (avg 218.4/sec), 0 compute (avg 0/day), 0 store (avg 0/day)
+      (no compute items were evaluated - all assets read from datastore)
+
+** BUILDING ARRAY OF Z-VALUES AT WHICH TO SAMPLE
+   @@ earliest horizon exit/re-entry time is 1e+05/Mpc with z_exit=5.0832e+10
+   @@ the curvature criterion took 0.177s over 5 wavenumbers in 2 sectors; the source grid carries 1493 samples against the 1061 a uniform 100 per decade of z would have given
+   @@ this run is named "default" (--run-label); its source grid was built by construction version 2 and tagged SourceRedshiftGrid_1493_6f78fa73
+
+** CALCULATING BACKGROUND QCD_Consistent MODEL
+   @@ computed and stored new background solution in time 0.725s
+
+** BUILDING BESSEL FUNCTION SPLINES FOR QCD_Consistent
+   @@ largest source k = 1e+05/Mpc, latest tau = 766.86 (for z=250), largest x=7.6686e+07, largest x +7.5% clearance=8.2437e+07
+   @@ constructed splines in time 0.00883s
+
+** CALCULATE NUMERICAL PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 2.05s
+      Queue summary: 5 lookup (avg 146.6/min), 5 compute (avg 146.6/min), 5 store (avg 146.6/min), 5 validation (avg 146.6/min)
+-- UNRESOLVED-OSCILLATION SUMMARY | matter transfer functions, numerical part
+|  no object reported unresolved oscillations (5 objects over 5 wavenumbers)
+
+** CALCULATE WKB PART OF MATTER TRANSFER FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 1.65s
+      Queue summary: 5 lookup (avg 182.1/min), 5 compute (avg 182.1/min), 5 store (avg 182.1/min), 5 validation (avg 182.1/min)
+
+** CALCULATE QUADRATIC SOURCE TERMS
+   -- ALL WORK ITEMS COMPLETE in time 0.923s
+      Queue summary: 15 lookup (avg 16.25/sec), 15 compute (avg 16.25/sec), 15 store (avg 16.25/sec), 15 validation (avg 16.25/sec)
+
+** CALCULATE NUMERICAL PART OF TENSOR GREEN FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 2m 7.22s
+      Queue summary: 4116 lookup (avg 32.35/sec), 4116 compute (avg 32.35/sec), 4116 store (avg 32.35/sec), 4116 validation (avg 32.35/sec)
+-- UNRESOLVED-OSCILLATION SUMMARY | tensor Green's functions, numerical part
+|  k = 1000/Mpc: 1040 of 1040 objects flagged | e-folds inside horizon at first unresolved sample: 3.73 to 4.2
+|  k = 3162.3/Mpc: 948 of 948 objects flagged | e-folds inside horizon at first unresolved sample: 3.91 to 4.05
+|  k = 10000/Mpc: 841 of 841 objects flagged | e-folds inside horizon at first unresolved sample: 4.12 to 4.12
+|  k = 31623/Mpc: 699 of 699 objects flagged | e-folds inside horizon at first unresolved sample: 4.01 to 4.01
+|  k = 1e+05/Mpc: 588 of 588 objects flagged | e-folds inside horizon at first unresolved sample: 3.92 to 4.05
+|  TOTAL: 4116 of 4116 objects flagged, over 5 of 5 wavenumbers
+
+** CALCULATE WKB PART OF TENSOR GREEN FUNCTIONS
+   -- ALL WORK ITEMS COMPLETE in time 3m 10.9s
+      Queue summary: 7465 lookup (avg 39.11/sec), 7465 compute (avg 39.11/sec), 7465 store (avg 39.11/sec), 7465 validation (avg 39.11/sec)
+
+** CALCULATE GREENS FUNCTIONS FOR SOURCE REDSHIFT
+   -- ALL WORK ITEMS COMPLETE in time 1m 13.6s
+      Queue summary: 625 lookup (avg 509.4/min), 625 compute (avg 509.4/min), 625 store (avg 509.4/min), 625 validation (avg 509.4/min)
+
+** APPLY GKSOURCE POLICIES
+   -- ALL WORK ITEMS COMPLETE in time 27.4s
+      Queue summary: 625 lookup (avg 22.82/sec), 625 compute (avg 22.82/sec), 625 store (avg 22.82/sec)
+
+** GkSourcePolicyData SUMMARY STATISTICS
+
+     * Policy: policy="maximize-WKB"-Levin-threshold="1.5"
+        Total instances: 625
+
+        >> numeric: 322 instances = 51.52%
+           complete: 322 instances = 100.00% of this type, 51.52% of total
+
+        >> mixed: 91 instances = 14.56%
+           complete: 85 instances = 93.41% of this type, 13.60% of total
+           minimal: 6 instances = 6.59% of this type, 0.96% of total
+
+        >> WKB: 212 instances = 33.92%
+           complete: 212 instances = 100.00% of this type, 33.92% of total
+   @@ QuadSourceIntegral triangle filter: kept 3100 of 9300 (k,q,r) triples (33.33%)
+
+** CALCULATE QUADRATIC SOURCE INTEGRALS
+   -- 2026-12-30 09:44:41 (5m 13.5s running): 2/5 work items remaining = 60.00% complete
+      inflight: 629 lookup, 827 compute, 209 store | completed: 1621 lookup (avg 310.2/min), 794 compute (avg 152/min), 585 store (avg 112/min)
+   -- 2026-12-30 09:52:10 (12m 42.8s running): 1/5 work items remaining = 80.00% complete
+      inflight: 632 lookup, 935 compute, 134 store | completed: 2368 lookup (99.75/min, avg 186.3/min), 1433 compute (85.33/min, avg 112.7/min), 1299 store (95.34/min, avg 102.2/min)
+   -- 2026-12-30 09:59:15 (19m 47.8s running): 1/5 work items remaining = 80.00% complete
+      inflight: 573 lookup, 966 compute, 149 store | completed: 2427 lookup (499.9/hr, avg 122.6/min), 1461 compute (237.2/hr, avg 73.8/min), 1312 store (110.1/hr, avg 66.28/min)
+   -- 2026-12-30 10:09:35 (30m 8s running): 1/5 work items remaining = 80.00% complete
+      inflight: 508 lookup, 952 compute, 172 store | completed: 2492 lookup (377.3/hr, avg 82.7/min), 1540 compute (458.5/hr, avg 51.11/min), 1368 store (325/hr, avg 45.4/min)
+   -- 2026-12-30 10:15:32 (36m 4.6s running): 1/5 work items remaining = 80.00% complete
+      inflight: 429 lookup, 933 compute, 247 store | completed: 2571 lookup (13.29/min, avg 71.27/min), 1638 compute (16.49/min, avg 45.4/min), 1391 store (232.2/hr, avg 38.56/min)[36m(compute_QuadSource_integral pid=20996)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=20996)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=20996)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=20996)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=20998)[0m /Users/ds283/Documents/Code/SecondaryGWKit-ce05/Quadrature/simple_quadrature.py:117: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+[36m(compute_QuadSource_integral pid=20998)[0m   the requested tolerance from being achieved.  The error may be 
+[36m(compute_QuadSource_integral pid=20998)[0m   underestimated.
+[36m(compute_QuadSource_integral pid=20998)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+
+   -- 2026-12-30 10:24:14 (44m 46.4s running): 1/5 work items remaining = 80.00% complete
+      inflight: 360 lookup, 935 compute, 250 store | completed: 2640 lookup (476.1/hr, avg 58.96/min), 1705 compute (462.3/hr, avg 38.08/min), 1455 store (441.6/hr, avg 32.5/min)
+   -- 2026-12-30 10:32:43 (53m 16s running): 1/5 work items remaining = 80.00% complete
+      inflight: 280 lookup, 957 compute, 246 store | completed: 2720 lookup (565.1/hr, avg 51.06/min), 1763 compute (409.7/hr, avg 33.1/min), 1517 store (437.9/hr, avg 28.48/min)
+   -- 2026-12-30 10:38:30 (59m 2.18s running): 1/5 work items remaining = 80.00% complete
+      inflight: 183 lookup, 985 compute, 181 store | completed: 2817 lookup (16.81/min, avg 47.72/min), 1832 compute (11.96/min, avg 31.03/min), 1651 store (23.23/min, avg 27.97/min)
+   -- 2026-12-30 10:44:09 (1h 4m 41.4s running): 1/5 work items remaining = 80.00% complete
+      inflight: 61 lookup, 1054 compute, 109 store | completed: 2939 lookup (21.58/min, avg 45.43/min), 1885 compute (562.5/hr, avg 29.14/min), 1776 store (22.11/min, avg 27.45/min)
+   -- 2026-12-30 10:52:05 (1h 12m 37.2s running): 1/5 work items remaining = 80.00% complete
+      inflight: 3 lookup, 1059 compute, 73 store | completed: 2997 lookup (438.8/hr, avg 41.27/min), 1938 compute (401/hr, avg 26.69/min), 1865 store (11.22/min, avg 25.68/min)
+   -- 2026-12-30 10:59:57 (1h 20m 29.2s running): 1/5 work items remaining = 80.00% complete
+      inflight: 0 lookup, 925 compute, 50 store | completed: 3000 lookup (22.88/hr, avg 37.27/min), 2075 compute (17.42/min, avg 25.78/min), 2025 store (20.34/min, avg 25.16/min)
+   -- 2026-12-30 11:06:25 (1h 26m 57.8s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 976 compute, 48 store | completed: 3100 lookup (15.44/min, avg 35.65/min), 2124 compute (453.9/hr, avg 24.42/min), 2076 store (472.5/hr, avg 23.87/min)
+   -- 2026-12-30 11:12:58 (1h 33m 30.1s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 924 compute, 52 store | completed: 3100 lookup (0/day, avg 33.15/min), 2176 compute (477.1/hr, avg 23.27/min), 2124 store (440.4/hr, avg 22.72/min)
+   -- 2026-12-30 11:23:36 (1h 44m 8.8s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 876 compute, 48 store | completed: 3100 lookup (0/day, avg 29.77/min), 2224 compute (270.6/hr, avg 21.35/min), 2176 store (293.1/hr, avg 20.89/min)
+   -- 2026-12-30 11:34:04 (1h 54m 37s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 824 compute, 52 store | completed: 3100 lookup (0/day, avg 27.05/min), 2276 compute (298/hr, avg 19.86/min), 2224 store (275.1/hr, avg 19.4/min)
+   -- 2026-12-30 11:44:00 (2h 4m 32.6s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 776 compute, 48 store | completed: 3100 lookup (0/day, avg 24.89/min), 2324 compute (290.1/hr, avg 18.66/min), 2276 store (314.3/hr, avg 18.27/min)
+   -- 2026-12-30 11:54:59 (2h 15m 32s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 724 compute, 52 store | completed: 3100 lookup (0/day, avg 22.87/min), 2376 compute (283.9/hr, avg 17.53/min), 2324 store (262/hr, avg 17.15/min)
+   -- 2026-12-30 12:05:33 (2h 26m 5.52s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 676 compute, 48 store | completed: 3100 lookup (0/day, avg 21.22/min), 2424 compute (272.8/hr, avg 16.59/min), 2376 store (295.5/hr, avg 16.26/min)
+   -- 2026-12-30 12:15:58 (2h 36m 31s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 624 compute, 52 store | completed: 3100 lookup (0/day, avg 19.81/min), 2476 compute (299.3/hr, avg 15.82/min), 2424 store (276.2/hr, avg 15.49/min)
+   -- 2026-12-30 12:26:30 (2h 47m 2.28s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 576 compute, 48 store | completed: 3100 lookup (0/day, avg 18.56/min), 2524 compute (273.8/hr, avg 15.11/min), 2476 store (296.6/hr, avg 14.82/min)
+   -- 2026-12-30 12:36:37 (2h 57m 9.37s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 524 compute, 52 store | completed: 3100 lookup (0/day, avg 17.5/min), 2576 compute (308.4/hr, avg 14.54/min), 2524 store (284.6/hr, avg 14.25/min)
+   -- 2026-12-30 12:43:47 (3h 4m 19.5s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 476 compute, 48 store | completed: 3100 lookup (0/day, avg 16.82/min), 2624 compute (401.7/hr, avg 14.24/min), 2576 store (435.2/hr, avg 13.98/min)
+   -- 2026-12-30 12:54:14 (3h 14m 46.2s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 424 compute, 52 store | completed: 3100 lookup (0/day, avg 15.92/min), 2676 compute (298.7/hr, avg 13.74/min), 2624 store (275.7/hr, avg 13.47/min)
+   -- 2026-12-30 13:02:41 (3h 23m 13.1s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 376 compute, 48 store | completed: 3100 lookup (0/day, avg 15.25/min), 2724 compute (340.9/hr, avg 13.4/min), 2676 store (369.3/hr, avg 13.17/min)
+   -- 2026-12-30 13:10:58 (3h 31m 30.2s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 324 compute, 52 store | completed: 3100 lookup (0/day, avg 14.66/min), 2776 compute (376.6/hr, avg 13.13/min), 2724 store (347.6/hr, avg 12.88/min)
+   -- 2026-12-30 13:18:26 (3h 38m 58.8s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 276 compute, 48 store | completed: 3100 lookup (0/day, avg 14.16/min), 2824 compute (385.2/hr, avg 12.9/min), 2776 store (417.3/hr, avg 12.68/min)
+   -- 2026-12-30 13:29:15 (3h 49m 47.2s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 224 compute, 52 store | completed: 3100 lookup (0/day, avg 13.49/min), 2876 compute (288.7/hr, avg 12.52/min), 2824 store (266.5/hr, avg 12.29/min)
+   -- 2026-12-30 13:38:36 (3h 59m 8.5s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 176 compute, 48 store | completed: 3100 lookup (0/day, avg 12.96/min), 2924 compute (307.9/hr, avg 12.23/min), 2876 store (333.5/hr, avg 12.03/min)
+   -- 2026-12-30 13:49:25 (4h 9m 57.2s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 124 compute, 52 store | completed: 3100 lookup (0/day, avg 12.4/min), 2976 compute (288.6/hr, avg 11.91/min), 2924 store (266.4/hr, avg 11.7/min)
+   -- 2026-12-30 13:59:56 (4h 20m 28.6s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 76 compute, 48 store | completed: 3100 lookup (0/day, avg 11.9/min), 3024 compute (273.7/hr, avg 11.61/min), 2976 store (296.5/hr, avg 11.43/min)
+   -- 2026-12-30 14:11:27 (4h 31m 59.5s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 24 compute, 52 store | completed: 3100 lookup (0/day, avg 11.4/min), 3076 compute (270.9/hr, avg 11.31/min), 3024 store (250.1/hr, avg 11.12/min)
+   -- 2026-12-30 14:17:53 (4h 38m 25.4s running): 0/5 work items remaining = 100.00% complete (may be waiting for compute/store/validate tasks to finish)
+      inflight: 0 lookup, 0 compute, 24 store | completed: 3100 lookup (0/day, avg 11.13/min), 3100 compute (223.9/hr, avg 11.13/min), 3076 store (485.2/hr, avg 11.05/min)
+   -- ALL WORK ITEMS COMPLETE in time 4h 38m 25.4s
+      Queue summary: 3100 lookup (avg 11.13/min), 3100 compute (avg 11.13/min), 3100 store (avg 11.13/min)
+[36m(Datastore pid=20968)[0m @@ LambdaCDM model "Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(Datastore pid=20968)[0m |  Omega_m = 0.3111[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=20968)[0m |  Omega_cc = 0.6889[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=20968)[0m |  Omega_r = 9.138e-05[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=20968)[0m |  present-day energy density = 8.6e-24 g/m^3[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=20968)[0m |  matter-radiation equality at z = 3404[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=20968)[0m |  matter-Lambda equality at z = 0.3034[32m [repeated 11x across cluster][0m
+[36m(Datastore pid=20968)[0m @@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=20968)[0m |  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=20968)[0m @@ Parametrized equation-of-state LambdaCDM-like model "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"[32m [repeated 3x across cluster][0m
+[36m(Datastore pid=20968)[0m |  equation of state = "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038)", max_z = 1e+20[32m [repeated 3x across cluster][0m

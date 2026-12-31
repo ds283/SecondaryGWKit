@@ -1,0 +1,20 @@
+q=1e3, response below the step store's value +8.78052e-14
+  stored G at nodes / exact G: scatter 4.3e-08 about a power 1.0000, nodes 725
+  splined G against exact, largest over envelope 2.1e-03
+  exact G: +8.38170e-14   G splined through the store's nodes: +8.76712e-14
+  where the difference builds, from below: z<6.0e+07 -0.45 z<1.0e+08 +1.09 z<2.0e+08 +1.04 z<4.0e+08 +1.03 z<8.0e+08 +1.00 z<1.2e+09 +1.00 z<1.8e+09 +1.00
+q=1e3, response well below store's value -5.15421e-15
+  stored G at nodes / exact G: scatter 1.1e-06 about a power 1.0000, nodes 725
+  splined G against exact, largest over envelope 2.0e-03
+  exact G: -5.55432e-15   G splined through the store's nodes: -5.15708e-15
+  where the difference builds, from below: z<6.0e+07 +0.18 z<1.0e+08 +0.99 z<2.0e+08 +0.99 z<4.0e+08 +1.01 z<8.0e+08 +1.00 z<1.2e+09 +1.00 z<1.8e+09 +1.00
+q=3162, to 5.378e7 store's value +1.22090e-13
+  stored G at nodes / exact G: scatter 4.4e-08 about a power 1.0000, nodes 678
+  splined G against exact, largest over envelope 2.0e-03
+  exact G: +1.21404e-13   G splined through the store's nodes: +1.22087e-13
+  where the difference builds, from below: z<6.0e+07 +0.62 z<1.0e+08 +0.78 z<2.0e+08 +1.03 z<4.0e+08 +1.09 z<8.0e+08 +1.00 z<1.2e+09 +1.00 z<1.8e+09 +1.00
+q=1e3, response above the step store's value +1.60830e-13
+  stored G at nodes / exact G: scatter 4.6e-08 about a power 1.0000, nodes 723
+  splined G against exact, largest over envelope 5.8e-08
+  exact G: +1.60818e-13   G splined through the store's nodes: +1.60818e-13
+  where the difference builds, from below: z<6.0e+07 -0.15 z<1.0e+08 -0.24 z<2.0e+08 -0.62 z<4.0e+08 +0.86 z<8.0e+08 -1.71 z<1.2e+09 +1.72 z<1.8e+09 +1.02

@@ -1,0 +1,3 @@
+tree HEAD 5bc255c841e1cffa8a5e38306d674134b623b62f; store consistent-eos-05-qcd-lowk; reading QL.jsonl.gz; 2026-12-31 15:57:11 +0000
+store_value_diff: wrote the reading of /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite to /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-05/readings/QL.jsonl.gz: 22 class, 1240 mem, 1 reading, 35886 rec, 35886 row, 4038610 val
+exit 0 2026-12-31 15:59:32 +0000

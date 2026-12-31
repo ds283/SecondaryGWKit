@@ -1,0 +1,88 @@
+=== extract_Gk_data: 2026-12-31 16:04:55 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ce05) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_Gk_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-05/readers/QL/extract_Gk_data/
+exit 0; wall 72 s; files written 3852
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  0f69567c264ea7c6ea3a5d2f1af2f1a0178c87c51b770a5c9c456d3f7c8ca220  2026-12-30T14:20:03 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite
+  44b4ae6f9c6fda93e549379d00d594ea08766e74ba9a74b840a33c106de0627c  2026-12-31T15:56:23 154832896 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0000.sqlite
+  e412dce55cc2440e63a91d433f324bd4db9f18b3afd99698f19ba0fbbf953e7f  2026-12-31T15:56:23 160051200 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0001.sqlite
+  9269380b285d6c5da9b0d91015802f80293ef56171b4e5d766523cab8f715042  2026-12-31T15:56:23 163155968 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0002.sqlite
+  4e41fdf36a85540b28c38e537ba6f635ad44ecffa9b586eae97826c5490d1eaf  2026-12-31T15:56:23 310743040 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+24:      Queue summary: 5 lookup (avg 754/sec)
+29:      Queue summary: 5 lookup (avg 1113/sec)
+34:      Queue summary: 580 lookup (avg 11.99/sec)
+=== extract_GkWKB_data: 2026-12-31 16:06:13 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ce05) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-05/readers/QL/extract_GkWKB_data/
+exit 0; wall 152 s; files written 10150
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  0f69567c264ea7c6ea3a5d2f1af2f1a0178c87c51b770a5c9c456d3f7c8ca220  2026-12-30T14:20:03 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite
+  44b4ae6f9c6fda93e549379d00d594ea08766e74ba9a74b840a33c106de0627c  2026-12-31T15:56:23 154832896 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0000.sqlite
+  e412dce55cc2440e63a91d433f324bd4db9f18b3afd99698f19ba0fbbf953e7f  2026-12-31T15:56:23 160051200 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0001.sqlite
+  9269380b285d6c5da9b0d91015802f80293ef56171b4e5d766523cab8f715042  2026-12-31T15:56:23 163155968 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0002.sqlite
+  4e41fdf36a85540b28c38e537ba6f635ad44ecffa9b586eae97826c5490d1eaf  2026-12-31T15:56:23 310743040 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+17:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+24:      Queue summary: 5 lookup (avg 843.5/sec)
+29:      Queue summary: 5 lookup (avg 1512/sec)
+38:      Queue summary: 1450 lookup (avg 11.29/sec)
+=== extract_GkSource_data: 2026-12-31 16:08:50 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ce05) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_GkSource_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-05/readers/QL/extract_GkSource_data/
+exit 0; wall 42 s; files written 718
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  0f69567c264ea7c6ea3a5d2f1af2f1a0178c87c51b770a5c9c456d3f7c8ca220  2026-12-30T14:20:03 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite
+  44b4ae6f9c6fda93e549379d00d594ea08766e74ba9a74b840a33c106de0627c  2026-12-31T15:56:23 154832896 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0000.sqlite
+  e412dce55cc2440e63a91d433f324bd4db9f18b3afd99698f19ba0fbbf953e7f  2026-12-31T15:56:23 160051200 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0001.sqlite
+  9269380b285d6c5da9b0d91015802f80293ef56171b4e5d766523cab8f715042  2026-12-31T15:56:23 163155968 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0002.sqlite
+  4e41fdf36a85540b28c38e537ba6f635ad44ecffa9b586eae97826c5490d1eaf  2026-12-31T15:56:23 310743040 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+12:** reading run "default", the only run in this datastore (no --run-label given)
+23:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+28:      Queue summary: 5 lookup (avg 934.2/sec)
+35:      Queue summary: 5 lookup (avg 973.4/sec)
+40:      Queue summary: 50 lookup (avg 174/min)
+=== extract_TkWKB_data: 2026-12-31 16:09:38 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ce05) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_TkWKB_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-05/readers/QL/extract_TkWKB_data/
+exit 0; wall 27 s; files written 45
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  0f69567c264ea7c6ea3a5d2f1af2f1a0178c87c51b770a5c9c456d3f7c8ca220  2026-12-30T14:20:03 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite
+  44b4ae6f9c6fda93e549379d00d594ea08766e74ba9a74b840a33c106de0627c  2026-12-31T15:56:23 154832896 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0000.sqlite
+  e412dce55cc2440e63a91d433f324bd4db9f18b3afd99698f19ba0fbbf953e7f  2026-12-31T15:56:23 160051200 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0001.sqlite
+  9269380b285d6c5da9b0d91015802f80293ef56171b4e5d766523cab8f715042  2026-12-31T15:56:23 163155968 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0002.sqlite
+  4e41fdf36a85540b28c38e537ba6f635ad44ecffa9b586eae97826c5490d1eaf  2026-12-31T15:56:23 310743040 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+24:      Queue summary: 5 lookup (avg 884.1/sec)
+29:      Queue summary: 5 lookup (avg 117.5/min)
+=== extract_tensor_source_data: 2026-12-31 16:10:10 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ce05) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_tensor_source_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-05/readers/QL/extract_tensor_source_data/
+exit 0; wall 29 s; files written 70
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  0f69567c264ea7c6ea3a5d2f1af2f1a0178c87c51b770a5c9c456d3f7c8ca220  2026-12-30T14:20:03 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite
+  44b4ae6f9c6fda93e549379d00d594ea08766e74ba9a74b840a33c106de0627c  2026-12-31T15:56:23 154832896 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0000.sqlite
+  e412dce55cc2440e63a91d433f324bd4db9f18b3afd99698f19ba0fbbf953e7f  2026-12-31T15:56:23 160051200 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0001.sqlite
+  9269380b285d6c5da9b0d91015802f80293ef56171b4e5d766523cab8f715042  2026-12-31T15:56:23 163155968 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0002.sqlite
+  4e41fdf36a85540b28c38e537ba6f635ad44ecffa9b586eae97826c5490d1eaf  2026-12-31T15:56:23 310743040 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+15:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+30:      Queue summary: 5 lookup (avg 727.5/sec)
+35:      Queue summary: 15 lookup (avg 207.5/min)
+=== extract_QuadSourceIntegral_data: 2026-12-31 16:10:44 +0000: (cwd /Users/ds283/Documents/Code/SecondaryGWKit-ce05) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python extract_QuadSourceIntegral_data.py --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite --ray-address local --models QCD_Cosmology --output /Users/ds283/Documents/Code/SecondaryGWKit/var/qcd-consistent-eos-05/readers/QL/extract_QuadSourceIntegral_data/
+exit 0; wall 30 s; files written 139
+store files: identical before and after (SHA-256, mtime, size); no journal
+after:
+  0f69567c264ea7c6ea3a5d2f1af2f1a0178c87c51b770a5c9c456d3f7c8ca220  2026-12-30T14:20:03 36864 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk.sqlite
+  44b4ae6f9c6fda93e549379d00d594ea08766e74ba9a74b840a33c106de0627c  2026-12-31T15:56:23 154832896 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0000.sqlite
+  e412dce55cc2440e63a91d433f324bd4db9f18b3afd99698f19ba0fbbf953e7f  2026-12-31T15:56:23 160051200 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0001.sqlite
+  9269380b285d6c5da9b0d91015802f80293ef56171b4e5d766523cab8f715042  2026-12-31T15:56:23 163155968 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0002.sqlite
+  4e41fdf36a85540b28c38e537ba6f635ad44ecffa9b586eae97826c5490d1eaf  2026-12-31T15:56:23 310743040 /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-qcd-lowk-shard0003.sqlite
+Ray processes from this checkout's venv after: 0
+6:** reading run "default", the only run in this datastore (no --run-label given)
+17:>> RUNNING PIPELINE FOR MODEL QCD_Cosmology
+22:      Queue summary: 5 lookup (avg 793.5/sec)
+27:      Queue summary: 5 lookup (avg 1366/sec)
+34:      Queue summary: 48 lookup (avg 487.1/min)

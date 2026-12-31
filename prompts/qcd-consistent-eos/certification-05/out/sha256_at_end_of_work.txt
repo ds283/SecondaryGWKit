@@ -1,0 +1,22 @@
+# 2026-12-31 16:11:29 +0000: both stores against their hashes at the end of their builds
+var/datastores/consistent-eos-05-consistent-lowk.sqlite: OK
+var/datastores/consistent-eos-05-consistent-lowk-shard0000.sqlite: OK
+var/datastores/consistent-eos-05-consistent-lowk-shard0001.sqlite: OK
+var/datastores/consistent-eos-05-consistent-lowk-shard0002.sqlite: OK
+var/datastores/consistent-eos-05-consistent-lowk-shard0003.sqlite: OK
+var/datastores/consistent-eos-05-qcd-lowk.sqlite: OK
+var/datastores/consistent-eos-05-qcd-lowk-shard0000.sqlite: OK
+var/datastores/consistent-eos-05-qcd-lowk-shard0001.sqlite: OK
+var/datastores/consistent-eos-05-qcd-lowk-shard0002.sqlite: OK
+var/datastores/consistent-eos-05-qcd-lowk-shard0003.sqlite: OK
+# exit 0
+var/datastores/consistent-eos-05-consistent-lowk-shard0000.sqlite
+var/datastores/consistent-eos-05-consistent-lowk-shard0001.sqlite
+var/datastores/consistent-eos-05-consistent-lowk-shard0002.sqlite
+var/datastores/consistent-eos-05-consistent-lowk-shard0003.sqlite
+var/datastores/consistent-eos-05-consistent-lowk.sqlite
+var/datastores/consistent-eos-05-qcd-lowk-shard0000.sqlite
+var/datastores/consistent-eos-05-qcd-lowk-shard0001.sqlite
+var/datastores/consistent-eos-05-qcd-lowk-shard0002.sqlite
+var/datastores/consistent-eos-05-qcd-lowk-shard0003.sqlite
+var/datastores/consistent-eos-05-qcd-lowk.sqlite

@@ -1,0 +1,11 @@
+# Q5, sums over the QuadSourceIntegral rows, pair lowk_CL_against_QL
+# before var/qcd-consistent-eos-05/readings/CL.jsonl.gz sha256 0fb84e5bf897850f88d40e7c10c06da05138f61a0308c3e6499e293eb4676f23
+# after var/qcd-consistent-eos-05/readings/QL.jsonl.gz sha256 77ae7a1b3920a6d26aa164f1716a59a840017390151fed63ed41a0a7521814bd
+rows before 3100, after 6175
+column | sum before | sum after | after/before
+compute_time | 95136.2 | 508931 | 5.3495
+analytic_compute_time | 5773.05 | 8783.25 | 1.5214
+WKB_Levin_elapsed | 89035.1 | 497108 | 5.5833
+numeric_quad_compute_time | 4.79442 | 16.3257 | 3.4052
+WKB_Levin_evaluations | 1.15404e+06 | 6.54e+06 | 5.6670
+WKB_Levin_num_regions | 145858 | 934587 | 6.4075

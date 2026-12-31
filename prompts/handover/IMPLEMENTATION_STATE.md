@@ -645,6 +645,10 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   as it is on `QCD_Cosmology`. The late integrals of the one-loop design always run below the step, so they meet it there. Its effect on the source
   integral stays unmeasured. 31b is not to be written. The index row moves to its Inert section.
 
+  **Measured 2026-12-31** by `qcd-consistent-eos` 05, on a store of $k$ from 1e3 to 1e5/Mpc. For $k=r=10^5$ and a response below the step, the source integral is wrong by **4.2 %** at $q = 10^3$, 0.4 % at 3.162e3 and 0.2 % at 1e4, and the stored error
+  says at most 5.5e-7. Elsewhere in that store, up to $k(1+z)/H = 10^5$, it is at most 2.5e-4; in the triangle $(10^5)^3$, the only one of the production range, 1.6e-4. The splined $G$ alone reproduces the store's wrong values, so this is the cause. It takes a source still large at the step. **The user, the same day:** nothing to do but
+  record it. Records: [`LOW_K.md`](../qcd-consistent-eos/LOW_K.md).
+
 - **[29-the-test-oracles-exact-bessel-phase-miscounts-turns-at-small-x]** *(opened 2026-12-24 by prompt 29, its
   `issues.md` I3)* — `bessel_modulus_phase` in `ComputeTargets/tests/test_phase_groups.py` counts whole turns from a large-$x$
   formula. For $\nu \ne 1/2$ the count is wrong at small $x$: it raises over part of the range and is silently wrong over the

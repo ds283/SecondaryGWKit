@@ -1,0 +1,110 @@
+{
+  "argv": [
+    "RunDrivers/scoped_pipeline_run.py",
+    "--k-min",
+    "1e3",
+    "--k-max",
+    "1e5",
+    "--k-count",
+    "5",
+    "--cpus",
+    "6",
+    "--models",
+    "QCD_Consistent",
+    "--register",
+    "CL",
+    "--purpose",
+    "qcd-consistent-eos prompt 05 CL: QCD_Consistent, 5 k over 1e3-1e5/Mpc, zend 250, 6 cpus, tree 5bc255c84",
+    "--campaign",
+    "qcd-consistent-eos",
+    "--prompt",
+    "05",
+    "--",
+    "--database",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-consistent-lowk.sqlite",
+    "--job-name",
+    "consistent-eos-05-CL",
+    "--shards",
+    "4",
+    "--zend",
+    "250",
+    "--source-samples-log10z",
+    "100"
+  ],
+  "campaign": "qcd-consistent-eos",
+  "checkpoint": null,
+  "created": "2026-12-30T09:32:12+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit-ce05",
+  "expected_units": null,
+  "git_dirty": false,
+  "git_head": "5bc255c841e1cffa8a5e38306d674134b623b62f",
+  "heartbeat_means": "Refreshed when the pipeline writes a line to stdout, at most once per 30 s, with that line as the `stage` in status.json; and by a timer in the driver every 300 s in which no line has beaten, with the same stage and ', no output for <duration>' after it. So a fresh heartbeat means only that the driver is alive. Whether work is completing is read from the stage: RayWorkPool prints only after ray.wait has returned completed work, so a long 'no output for' means no work item has completed in that time, and a driver blocked for ever inside ray.get stays fresh with a growing 'no output for'. It does NOT mean any Ray actor is progressing. A stale heartbeat means the driver itself has stopped or is wedged: go and look.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "05",
+  "purpose": "qcd-consistent-eos prompt 05 CL: QCD_Consistent, 5 k over 1e3-1e5/Mpc, zend 250, 6 cpus, tree 5bc255c84",
+  "results": "var/datastores/consistent-eos-05-consistent-lowk.sqlite",
+  "results_store_id": null,
+  "run_id": "qcd-consistent-eos-05-CL-20261230T093212",
+  "scope": "5 log-spaced k over 1000-100000 /Mpc, QCD_Consistent, 6 cpus; main.py args: --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-05-consistent-lowk.sqlite --job-name consistent-eos-05-CL --shards 4 --zend 250 --source-samples-log10z 100",
+  "script": "/Users/ds283/Documents/Code/SecondaryGWKit-ce05/RunDrivers/scoped_pipeline_run.py",
+  "script_sha256": "ad3573a64a7c1f9f0c6b8eb59c4789ca5a8fc732c01cf09448f3fc6d8eb509bf",
+  "unit": null
+}
