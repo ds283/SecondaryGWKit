@@ -1,6 +1,6 @@
 # Status board: the constant-$w$ source integral as an object of its own
 
-**Last updated:** 2027-01-01 · **2 / 3 landed.** 01 made the object, and 02 took the old column out of `QuadSourceIntegral`. 03 is next.
+**Last updated:** 2027-01-01 · **2 / 3 landed.** 01 made the object, and 02 took the old column out of `QuadSourceIntegral`. 03 is next, once `handover` 29a has finished on the Mac Studio.
 
 **Campaign:** [`README.md`](README.md) · **Planning check:** [`plan-checks/`](plan-checks/)
 
@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|
 | 01 | [The new object](01-the-new-object.md) | **C1**, **C2** | ✍️ 2027-01-01 | ✅ 2027-01-01 | *"Make the constant-w source integral an object"* | [log](logs/01-the-new-object.md) |
 | 02 | [Remove the old column](02-remove-the-old-column.md) | **C3**, **C4** | ✍️ 2027-01-01, rewritten after 01 | ✅ 2027-01-01 | *"Take the constant-w integral out of QuadSourceIntegral"* | [log](logs/02-remove-the-old-column.md) |
-| 03 | [Certify with four stores](03-certify-with-four-stores.md) | **C5** | ✍️ 2027-01-01 | ⬜ | — | — |
+| 03 | [Certify with four stores](03-certify-with-four-stores.md) | **C5** | ✍️ 2027-01-01, updated after 02 | ⬜ | — | — |
 
 ## 2. Items
 
