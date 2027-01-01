@@ -125,7 +125,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
         "numeric_quad_min_RHS_time",
         "WKB_Levin_elapsed",
         "compute_time",
-        "analytic_compute_time",
     )
     #: keys of a JSON column (metadata) whose values are volatile in the same sense
     VOLATILE_JSON_KEYS = ("compute_time", "elapsed")
@@ -260,10 +259,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                     index=True,
                     nullable=False,
                 ),
-                # b fixes c_s^2 = (1-b)/(3(1+b)), the Bessel orders 1/2 + b and 5/2 + b, and the
-                # eta' weight of analytic_rad, so a row is not interpretable without it (audit
-                # B7/QI-10). Non-null: every row written since it existed has one.
-                sqla.Column("b", sqla.Float(64), nullable=False),
                 sqla.Column("total", sqla.Float(64), nullable=False),
                 # bound on the error of "total": the linear sum of the per-sub-interval absolute
                 # error estimates (audit B8/QI-11), and the Levin driver's flags aggregated over
@@ -281,7 +276,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                 sqla.Column("total_phase_limited", sqla.Boolean, nullable=True),
                 sqla.Column("numeric_quad", sqla.Float(64), nullable=False),
                 sqla.Column("WKB_Levin", sqla.Float(64), nullable=False),
-                sqla.Column("analytic_rad", sqla.Float(64), nullable=True),
                 sqla.Column("eta_source_max", sqla.Float(64), nullable=True),
                 sqla.Column("eta_response", sqla.Float(64), nullable=True),
                 sqla.Column("numeric_quad_compute_time", sqla.Float(64), nullable=True),
@@ -306,7 +300,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                 sqla.Column("WKB_Levin_elapsed", sqla.Float(64), nullable=True),
                 sqla.Column("WKB_phase_spline_chunks", sqla.Integer, nullable=True),
                 sqla.Column("compute_time", sqla.Float(64), nullable=True),
-                sqla.Column("analytic_compute_time", sqla.Float(64), nullable=True),
                 sqla.Column(
                     "metadata", sqla.String(DEFAULT_STRING_LENGTH), nullable=True
                 ),
@@ -342,11 +335,9 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
         query = sqla.select(
             table.c.serial,
             table.c.compute_time,
-            table.c.analytic_compute_time,
             table.c.label,
             table.c.metadata,
             table.c.source_serial,
-            table.c.b,
             table.c.total,
             table.c.total_abserr,
             table.c.total_converged,
@@ -355,7 +346,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
             table.c.total_phase_limited,
             table.c.numeric_quad,
             table.c.WKB_Levin,
-            table.c.analytic_rad,
             table.c.eta_source_max,
             table.c.eta_response,
             table.c.data_serial,
@@ -438,7 +428,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
         obj = QuadSourceIntegral(
             payload={
                 "store_id": row_data.serial,
-                "b": row_data.b,
                 "total": row_data.total,
                 "total_abserr": row_data.total_abserr,
                 "total_converged": row_data.total_converged,
@@ -447,7 +436,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                 "total_phase_limited": row_data.total_phase_limited,
                 "numeric_quad": row_data.numeric_quad,
                 "WKB_Levin": row_data.WKB_Levin,
-                "analytic_rad": row_data.analytic_rad,
                 "eta_source_max": row_data.eta_source_max,
                 "eta_response": row_data.eta_response,
                 "numeric_quad_data": IntegrationData(
@@ -470,7 +458,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                 ),
                 "WKB_phase_spline_chunks": row_data.WKB_phase_spline_chunks,
                 "compute_time": row_data.compute_time,
-                "analytic_compute_time": row_data.analytic_compute_time,
                 "data_serial": row_data.data_serial,
                 "source_serial": row_data.source_serial,
                 # the filter matched them exactly, so the row records these
@@ -543,8 +530,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                     "Tr_numeric_serial": obj._Tr_numeric_serial,
                     "Tr_WKB_serial": obj._Tr_WKB_serial,
                     "compute_time": obj.compute_time,
-                    "analytic_compute_time": obj.analytic_compute_time,
-                    "b": obj._b,
                     "total": obj._total,
                     "total_abserr": obj._total_abserr,
                     "total_converged": obj._total_converged,
@@ -553,7 +538,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                     "total_phase_limited": obj._total_phase_limited,
                     "numeric_quad": obj._numeric_quad,
                     "WKB_Levin": obj._WKB_Levin,
-                    "analytic_rad": obj._analytic_rad,
                     "eta_source_max": obj._eta_source_max,
                     "eta_response": obj._eta_response,
                     "numeric_quad_compute_time": (
@@ -684,7 +668,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
             sqla.select(
                 table.c.serial,
                 table.c.compute_time,
-                table.c.analytic_compute_time,
                 table.c.label,
                 table.c.metadata,
                 table.c.source_serial,
@@ -694,7 +677,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                 table.c.Tq_WKB_serial,
                 table.c.Tr_numeric_serial,
                 table.c.Tr_WKB_serial,
-                table.c.b,
                 table.c.total,
                 table.c.total_abserr,
                 table.c.total_converged,
@@ -703,7 +685,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                 table.c.total_phase_limited,
                 table.c.numeric_quad,
                 table.c.WKB_Levin,
-                table.c.analytic_rad,
                 table.c.eta_source_max,
                 table.c.eta_response,
                 table.c.numeric_quad_compute_time,
@@ -924,7 +905,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
             obj = QuadSourceIntegral(
                 payload={
                     "store_id": row.serial,
-                    "b": row.b,
                     "total": row.total,
                     "total_abserr": row.total_abserr,
                     "total_converged": row.total_converged,
@@ -933,7 +913,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                     "total_phase_limited": row.total_phase_limited,
                     "numeric_quad": row.numeric_quad,
                     "WKB_Levin": row.WKB_Levin,
-                    "analytic_rad": row.analytic_rad,
                     "eta_source_max": row.eta_source_max,
                     "eta_response": row.eta_response,
                     "numeric_quad_data": IntegrationData(
@@ -956,7 +935,6 @@ class sqla_QuadSourceIntegral_factory(SQLAFactoryBase):
                     ),
                     "WKB_phase_spline_chunks": row.WKB_phase_spline_chunks,
                     "compute_time": row.compute_time,
-                    "analytic_compute_time": row.analytic_compute_time,
                     "source_serial": row.source_serial,
                     "data_serial": row.data_serial,
                     "Tq_numeric_serial": row.Tq_numeric_serial,

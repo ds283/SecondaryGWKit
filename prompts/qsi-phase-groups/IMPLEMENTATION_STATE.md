@@ -3,7 +3,8 @@
 **Campaign:** [`README.md`](README.md)
 **Baseline commit:** `0020b2f` (`claude/workstream-a-orchestrator-4982a3`, clean) — the close of
 `prompts/transfer-remedial`, which is what makes `theta_abserr` available to declare.
-**Last updated:** 2026-09-11 — prompt 01 landed; campaign complete at 1 / 1.
+**Last updated:** 2027-01-01 (§3's `[06-analytic-rad-…]` narrowed by `constant-w-integral` prompt 02) ·
+Previously 2026-09-11 — prompt 01 landed; campaign complete at 1 / 1.
 
 > **Maintenance rule.** The prompt updates this file *in its own commit*: its row, the item table,
 > and §3/§4. **Any change to §3 or §4 must also update
@@ -96,6 +97,14 @@ with a direct `phase_data["nu"]` comparison, which is a behaviour change.
   row's — it is an oracle, not a payload, and its whole value is in being the same number for every
   row — or whether the dependence should simply be documented at `QuadSourceIntegral.py:1547-1552`
   and in the schema. Either is a change to a file `prompts/tolerance-convergence` may not touch.
+
+  **Narrowed 2027-01-01 by `constant-w-integral` prompt 02.** The quantity is no longer a column of
+  `QuadSourceIntegral`. It is `ConstantWSourceIntegral.value`, and the two tolerances it was computed
+  at are in its own key, so rows at different tolerances are no longer mistaken for one another:
+  impact (ii) is gone. **What is left:** `main.py` still asks for it at the source integrals' pair, so
+  it still moves with that pair, and impact (i) stands for a store built at one pair. **Next step:**
+  choose a fixed pair of its own, by measurement. It is then a change of two arguments in `main.py`
+  and in `extract_QuadSourceIntegral_data.py` (`constant-w-integral` README §6).
 
 > Add an entry here whenever the prompt finishes with something unresolved. Format:
 >

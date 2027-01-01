@@ -145,7 +145,6 @@ class _Case(unittest.TestCase):
         obj = QuadSourceIntegral(
             {
                 "store_id": None,
-                "b": 0.0,
                 "total": total,
                 "total_abserr": None,
                 "total_converged": None,
@@ -154,14 +153,12 @@ class _Case(unittest.TestCase):
                 "total_phase_limited": None,
                 "numeric_quad": 0.25,
                 "WKB_Levin": 0.75,
-                "analytic_rad": None,
                 "eta_source_max": None,
                 "eta_response": None,
                 "numeric_quad_data": None,
                 "WKB_Levin_data": None,
                 "WKB_phase_spline_chunks": None,
                 "compute_time": None,
-                "analytic_compute_time": None,
                 "source_serial": 101,
                 "data_serial": 201,
                 "Tq_numeric_serial": 31,

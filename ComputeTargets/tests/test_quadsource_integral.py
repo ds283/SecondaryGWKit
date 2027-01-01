@@ -36,12 +36,14 @@ ComputeTargets/tests/test_tk_source_functions.py, in two flavours:
     This carries the representation floors logs 05, 06 and 07 measured, and is the accuracy
     production can expect up to those differences.
 
-The code's own oracle is analytic_integral (spec 04 R14, audit QI-1); a second, independent
-oracle is scipy.quad of the exact integrand on a short range.
+The code's own oracle is the constant-w source integral (spec 04 R14, audit QI-1), which
+`Case.constant_w` computes as a ConstantWSourceIntegral's task does; a second, independent oracle is
+scipy.quad of the exact integrand on a short range.
 """
 
 import importlib
 import importlib.util
+import inspect
 import subprocess
 import tempfile
 import unittest
@@ -58,6 +60,7 @@ from ComputeTargets.BackgroundModel import TablePrimitive
 from ComputeTargets.ConstantWSourceIntegral import (
     BESSEL_ORDER_CHECK_TOL,
     analytic_integral,
+    evaluate_constant_w_source_integral,
 )
 from ComputeTargets.GkSourcePolicyData import GK_PHASE_SIGN, GkSourceFunctions
 from ComputeTargets.QuadSource import QuadSourceFunctions, source_function
@@ -548,7 +551,6 @@ class Case:
         )
 
     def run(self, atol=1e-25, rtol=1e-8):
-        B05, B25 = self.bessel_phase_data()
         return evaluate_QuadSource_integral(
             self.model,
             self.k,
@@ -558,9 +560,6 @@ class Case:
             self.GkPolicy,
             FakeZ(self.z_resp),
             FakeZ(self.z_source_max),
-            self.b,
-            B05,
-            B25,
             self.Tq_inputs[0],
             self.Tq_inputs[1],
             self.Tr_inputs[0],
@@ -568,6 +567,26 @@ class Case:
             atol=atol,
             rtol=rtol,
             Tk_functions_builder=self.Tk_builder,
+        )
+
+    def constant_w(self, atol=1e-25, rtol=1e-8):
+        """
+        The constant-w source integral of this case, which `total` is compared with: what a
+        ConstantWSourceIntegral's task returns, the check on the Bessel order included.
+        """
+        B05, B25 = self.bessel_phase_data()
+        return evaluate_constant_w_source_integral(
+            self.model,
+            self.k.k,
+            self.q.k,
+            self.r.k,
+            FakeZ(self.z_resp),
+            FakeZ(self.z_source_max),
+            self.b,
+            B05,
+            B25,
+            atol=atol,
+            rtol=rtol,
         )
 
     def label(self):
@@ -631,17 +650,17 @@ ALL_ROWS = {"G only", "one T only", "G and one T", "Tq and Tr, G smooth", "all t
 
 
 # =============================================================================================
-# acceptance oracle 1: total vs analytic_rad (spec 04 R14 through the code's own oracle)
+# acceptance oracle 1: total vs the constant-w value (spec 04 R14, the code's own oracle)
 # =============================================================================================
 
 
 class TestAnalyticOracle(unittest.TestCase):
     """
-    total vs analytic_rad for b in {0, 0.2}, the three (k, q, r) shapes and three response
+    total vs the constant-w value for b in {0, 0.2}, the three (k, q, r) shapes and three response
     redshifts per shape.
 
     Exact flavour: every ingredient is exact to rounding, so the residual is the integrator's
-    plus analytic_rad's own (audit QI-1: 1e-8 to 1e-6). Threshold 1e-5 as the prompt asks.
+    plus the constant-w value's own (audit QI-1: 1e-8 to 1e-6). Threshold 1e-5 as the prompt asks.
 
     Realistic flavour: the residual is the representation floors recorded on the board --
     4.5e-4 of the local envelope for the QuadSource spline of f at the hand-over
@@ -650,9 +669,9 @@ class TestAnalyticOracle(unittest.TestCase):
     phase -- and, because numeric_quad and WKB_Levin cancel (by up to 5x in these cases), the
     error of `total` is that floor times |numeric_quad / total|. So the realistic assertions
     are on the two parts separately, each against the exact-ingredient run of the same case and
-    normalised by scale = max(|numeric_quad|, |WKB_Levin|, |analytic_rad|): the smooth part to
+    normalised by scale = max(|numeric_quad|, |WKB_Levin|, |constant-w|): the smooth part to
     1e-3 (prompt 06's 4.5e-4 with 2x headroom), the Levin part to 5e-4 (log 07's number), and
-    total - analytic_rad to 1.5e-3 of the same scale. This is NOT the prompt's 1e-5; see
+    total - constant-w to 1.5e-3 of the same scale. This is NOT the prompt's 1e-5; see
     logs/08-qsi-phase-group-integration.md deviation 1 for the arithmetic.
 
     The two parts are compared like for like only if both runs share one partition. Since
@@ -679,14 +698,13 @@ class TestAnalyticOracle(unittest.TestCase):
                 for x_resp in X_RESP_VALUES:
                     case = Case(b, shape, x_resp, exact=True)
                     out = case.run()
-                    rel = abs(out["total"] - out["analytic_rad"]) / abs(
-                        out["analytic_rad"]
-                    )
+                    A = case.constant_w()["value"]
+                    rel = abs(out["total"] - A) / abs(A)
                     worst = max(worst, rel)
                     regimes = regimes_of(out)
                     type(self).seen_regimes.update(regime_row(r) for r in regimes)
                     rows.append(
-                        f"  {case.label():<36s} total={out['total']:+.10e} analytic={out['analytic_rad']:+.10e} rel={rel:.3e} "
+                        f"  {case.label():<36s} total={out['total']:+.10e} analytic={A:+.10e} rel={rel:.3e} "
                         f"regimes={[''.join(n for n, f in zip('Gqr', r) if f) or '-' for r in regimes]} "
                         f"Levin abserr/|total|={out['metadata']['WKB_Levin']['abserr'] / abs(out['total']):.1e} "
                         f"converged={out['metadata']['WKB_Levin']['converged']} "
@@ -694,7 +712,7 @@ class TestAnalyticOracle(unittest.TestCase):
                     )
                     with self.subTest(case=case.label()):
                         self.assertLess(rel, self.EXACT_THRESHOLD)
-        print(f"\n[oracle 1, exact] total vs analytic_rad, worst {worst:.3e}:")
+        print(f"\n[oracle 1, exact] total vs constant-w, worst {worst:.3e}:")
         print("\n".join(rows))
 
     def test_realistic_fixtures(self):
@@ -706,7 +724,7 @@ class TestAnalyticOracle(unittest.TestCase):
                     case = Case(b, shape, x_resp, exact=False)
                     exact = exact_with_the_geometry_of(case).run()
                     out = case.run()
-                    A = out["analytic_rad"]
+                    A = case.constant_w()["value"]
                     scale = max(
                         abs(exact["numeric_quad"]), abs(exact["WKB_Levin"]), abs(A)
                     )
@@ -728,7 +746,7 @@ class TestAnalyticOracle(unittest.TestCase):
                         self.assertLess(Levin, self.REALISTIC_LEVIN_THRESHOLD)
                         self.assertLess(total, self.REALISTIC_TOTAL_THRESHOLD)
         print(
-            f"\n[oracle 1, realistic] worst: total vs analytic_rad {worst['total/analytic']:.3e} relative; "
+            f"\n[oracle 1, realistic] worst: total vs constant-w {worst['total/analytic']:.3e} relative; "
             f"normalised by scale: smooth part {worst['smooth']:.3e}, Levin part {worst['Levin']:.3e}, total {worst['total']:.3e}"
         )
         print("\n".join(rows))
@@ -840,8 +858,9 @@ class TestPartition(unittest.TestCase):
         for G_type in ("numeric", "WKB"):
             case = Case(0.0, shape, 100.0, exact=True, G_type=G_type)
             out = case.run()
-            rel = abs(out["total"] - out["analytic_rad"]) / abs(out["analytic_rad"])
-            print(f"\n[G type {G_type}] {case.label()}: rel vs analytic_rad {rel:.3e}")
+            A = case.constant_w()["value"]
+            rel = abs(out["total"] - A) / abs(A)
+            print(f"\n[G type {G_type}] {case.label()}: rel vs constant-w {rel:.3e}")
             self.assertLess(rel, TestAnalyticOracle.EXACT_THRESHOLD)
             if G_type == "numeric":
                 self.assertEqual(out["metadata"]["partition"]["G_type"], "numeric")
@@ -855,8 +874,9 @@ class TestPartition(unittest.TestCase):
         self.assertEqual(
             regimes, [(False, False, False), (True, False, False), (True, True, True)]
         )
-        rel = abs(out["total"] - out["analytic_rad"]) / abs(out["analytic_rad"])
-        print(f"\n[q = r] rel vs analytic_rad {rel:.3e}")
+        A = case.constant_w()["value"]
+        rel = abs(out["total"] - A) / abs(A)
+        print(f"\n[q = r] rel vs constant-w {rel:.3e}")
         self.assertLess(rel, TestAnalyticOracle.EXACT_THRESHOLD)
 
     def test_outputs_are_populated_as_specified(self):
@@ -1570,9 +1590,6 @@ class TestComputePayload(unittest.TestCase):
         payload = {
             "source": None,
             "GkPolicy": None,
-            "b": 0.0,
-            "Bessel_0pt5": None,
-            "Bessel_2pt5": None,
         }
         with self.assertRaises(RuntimeError) as ctx:
             qsi.compute(payload)
@@ -1583,7 +1600,7 @@ class TestComputePayload(unittest.TestCase):
 
 
 # =============================================================================================
-# prompt 09: error bound, b provenance, tolerance plumbing, region guards, schema
+# prompt 09: error bound, tolerance plumbing, region guards, schema
 # =============================================================================================
 
 
@@ -1594,8 +1611,8 @@ class TestErrorBound(unittest.TestCase):
     (1 + z_response). It is a bound on the *quadrature* error and on nothing else: the error of
     the ingredients -- the QuadSource spline of f, the Liouville-Green closed forms, the
     re-splined phases, the hand-over clamp -- is not visible to either integrator, and neither
-    is analytic_rad's own phase/modulus-spline floor. So `total_abserr` does not bound
-    |total - analytic_rad|; the ratio is reported here and is ~1e0-1e4 (see the log). What is
+    is the constant-w value's own phase/modulus-spline floor. So `total_abserr` does not bound
+    |total - constant-w|; the ratio is reported here and is ~1e0-1e4 (see the log). What is
     asserted instead is what the number claims: re-running the same integral at a much tighter
     rtol moves `total` by less than the two runs' bounds allow.
     """
@@ -1618,7 +1635,7 @@ class TestErrorBound(unittest.TestCase):
                             out["metadata"]["numeric_quad"]["abserr"]
                             + out["metadata"]["WKB_Levin"]["abserr"]
                         )
-                        dev = abs(out["total"] - out["analytic_rad"])
+                        dev = abs(out["total"] - case.constant_w()["value"])
                         ratio = dev / err
                         fraction = err / abs(out["total"])
                         key = "exact" if exact else "realistic"
@@ -1640,7 +1657,6 @@ class TestErrorBound(unittest.TestCase):
                             self.assertLess(fraction, self.QUADRATURE_BOUND_FRACTION)
                             self.assertIsInstance(out["total_converged"], bool)
                             self.assertIsInstance(out["total_phase_limited"], bool)
-                            self.assertEqual(out["b"], b)
         print(
             f"\n[error bound] total_abserr: worst |total-analytic|/abserr {worst_ratio['exact']:.3e} (exact), "
             f"{worst_ratio['realistic']:.3e} (realistic); worst abserr/|total| {worst_fraction:.3e}; "
@@ -2264,22 +2280,21 @@ class TestBesselOrderGuard(unittest.TestCase):
     """
 
     def test_splines_built_at_the_wrong_b_are_rejected(self):
-        # b = 0 splines, claimed as b = 0.2 (the run itself is a b = 0.2 configuration)
+        # b = 0 splines, claimed as b = 0.2 (the case itself is a b = 0.2 configuration)
         case = Case(0.2, SHAPES[0], 100.0, exact=True)
         wrong = Case(0.0, SHAPES[0], 100.0, exact=True).bessel_phase_data()
         case._bessel = wrong
         with self.assertRaises(RuntimeError) as ctx:
-            case.run()
+            case.constant_w()
         message = str(ctx.exception)
         print(f"\n[b guard] {message[:220]}")
         self.assertIn("Bessel", message)
         self.assertIn("order", message)
 
     def test_correctly_built_splines_are_accepted(self):
-        # the same configuration with its own splines runs (every other test relies on this)
+        # the same configuration with its own splines runs (every comparison with it relies on this)
         case = Case(0.2, SHAPES[0], 100.0, exact=True)
-        out = case.run()
-        self.assertEqual(out["b"], 0.2)
+        self.assertNotEqual(case.constant_w()["value"], 0.0)
         self.assertGreater(BESSEL_ORDER_CHECK_TOL, 0.0)
 
 
@@ -2768,9 +2783,8 @@ class TestRegionCoverageTolerance(unittest.TestCase):
 
 class TestPersistedSchema(unittest.TestCase):
     """
-    The one schema change of the campaign: `b` (non-null), `total_abserr`, `total_converged`,
-    `total_phase_limited`. Checked against the factory's own table definition -- no datastore,
-    no Ray, no ShardedPool.
+    The error bound's columns, `total_abserr`, `total_converged` and `total_phase_limited`. Checked
+    against the factory's own table definition -- no datastore, no Ray, no ShardedPool.
     """
 
     def _table(self):
@@ -2784,7 +2798,6 @@ class TestPersistedSchema(unittest.TestCase):
     def test_new_columns_exist_with_the_intended_types(self):
         table = self._table()
         expected = {
-            "b": (sqla.Float, False),
             "total_abserr": (sqla.Float, True),
             "total_converged": (sqla.Boolean, True),
             "total_phase_limited": (sqla.Boolean, True),
@@ -2853,7 +2866,6 @@ class TestPersistedSchema(unittest.TestCase):
 
         payload = {
             "store_id": 4321,
-            "b": 0.25,
             "total": 1.5e-10,
             "total_abserr": 2.5e-18,
             "total_converged": True,
@@ -2863,7 +2875,6 @@ class TestPersistedSchema(unittest.TestCase):
             "numeric_quad": 1.0e-10,
             "WKB_quad": 0.0,
             "WKB_Levin": 0.5e-10,
-            "analytic_rad": 1.4999e-10,
             "eta_source_max": 1.0,
             "eta_response": 2.0,
             "numeric_quad_data": None,
@@ -2871,7 +2882,6 @@ class TestPersistedSchema(unittest.TestCase):
             "WKB_Levin_data": None,
             "WKB_phase_spline_chunks": 3,
             "compute_time": 0.5,
-            "analytic_compute_time": 0.1,
             "source_serial": 7,
             "data_serial": 8,
             "Tq_numeric_serial": 9,
@@ -2899,17 +2909,61 @@ class TestPersistedSchema(unittest.TestCase):
             Tr_WKB_serial=12,
         )
         obj = QuadSourceIntegral(payload, **common)
-        self.assertEqual(obj.b, 0.25)
         self.assertEqual(obj.total_abserr, 2.5e-18)
         self.assertIs(obj.total_converged, True)
         self.assertIs(obj.total_phase_limited, False)
 
         # query-only object: the new fields default to None like every other value
         empty = QuadSourceIntegral(None, **common)
-        for name in ("_b", "_total_abserr", "_total_converged", "_total_phase_limited"):
+        for name in ("_total_abserr", "_total_converged", "_total_phase_limited"):
             self.assertIsNone(getattr(empty, name))
         with self.assertRaises(RuntimeError):
-            empty.b
+            empty.total_abserr
+
+
+class TestTheConstantWIntegralIsNotInTheRow(unittest.TestCase):
+    """
+    prompts/constant-w-integral prompt 02, R1. The constant-w source integral is an object of its
+    own, ConstantWSourceIntegral. A QuadSourceIntegral neither computes nor holds it, and so depends
+    on no b and no Bessel phase.
+    """
+
+    NAMES = ("b", "analytic_rad", "analytic_compute_time")
+
+    def test_the_table_has_no_column_for_it(self):
+        factory = importlib.import_module(
+            "ObjectFactories.QuadSourceIntegral"
+        ).sqla_QuadSourceIntegral_factory
+        columns = {column.name for column in factory.register()["columns"]}
+        self.assertEqual(columns & set(self.NAMES), set())
+        self.assertEqual(set(factory.VOLATILE_COLUMNS) - columns, set())
+
+    def test_the_class_has_no_property_for_it(self):
+        for name in self.NAMES:
+            with self.subTest(name=name):
+                self.assertFalse(hasattr(QuadSourceIntegral, name))
+
+    def test_the_calculation_returns_nothing_of_it(self):
+        out = Case(0.0, SHAPES[0], X_RESP_VALUES[0], exact=True).run()
+        self.assertEqual(set(out) & set(self.NAMES), set())
+        self.assertNotIn("analytic", out["metadata"])
+
+    def test_nothing_takes_a_b_or_a_bessel_phase(self):
+        taken = {
+            "the calculation": inspect.signature(
+                evaluate_QuadSource_integral
+            ).parameters,
+            "the Ray task": inspect.signature(
+                qsi_module.compute_QuadSource_integral._function
+            ).parameters,
+            "the payload": QuadSourceIntegral.REQUIRED_PAYLOAD_KEYS,
+        }
+        for where, names in taken.items():
+            with self.subTest(where=where):
+                self.assertIn("source", names)
+                self.assertEqual(
+                    [n for n in names if n == "b" or "bessel" in n.lower()], []
+                )
 
 
 if __name__ == "__main__":

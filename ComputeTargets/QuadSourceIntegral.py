@@ -6,11 +6,6 @@ import ray
 
 from AdaptiveLevin import adaptive_levin_sincos
 from ComputeTargets.BackgroundModel import BackgroundModel, ModelProxy, ModelFunctions
-from ComputeTargets.ConstantWSourceIntegral import (
-    BesselPhaseProxy,
-    _check_bessel_order,
-    analytic_integral,
-)
 from ComputeTargets.GkSource import GkSource
 from ComputeTargets.GkSourcePolicyData import GkSourcePolicyData, GkSourceFunctions
 from ComputeTargets.QuadSource import QuadSource
@@ -688,9 +683,6 @@ def evaluate_QuadSource_integral(
     GkPolicy: GkSourcePolicyData,
     z_response: redshift,
     z_source_max: redshift,
-    b: float,
-    Bessel_0pt5: dict,
-    Bessel_2pt5: dict,
     Tq_numeric,
     Tq_WKB,
     Tr_numeric,
@@ -704,25 +696,20 @@ def evaluate_QuadSource_integral(
 
         total = (1 + z_response) int d log(1+z') G_k(z_response, z') f(z' | q, r) / H(z')^2
 
-    over z' in [z_response, z_source_max], together with the analytic constant-w oracle
-    `analytic_rad`. The range is partitioned at the hand-over redshifts of G, T_q and T_r
-    (build_partition); an all-smooth sub-interval is integrated by scipy.quad of the QuadSource
-    spline (numeric_quad_integral), every other sub-interval by one adaptive_levin_sincos call
-    per phase group of ComputeTargets.phase_groups (phase_group_Levin_integral).
+    over z' in [z_response, z_source_max]. The range is partitioned at the hand-over redshifts of
+    G, T_q and T_r (build_partition); an all-smooth sub-interval is integrated by scipy.quad of
+    the QuadSource spline (numeric_quad_integral), every other sub-interval by one
+    adaptive_levin_sincos call per phase group of ComputeTargets.phase_groups
+    (phase_group_Levin_integral).
 
     This is the body of the Ray task compute_QuadSource_integral, callable directly (no Ray
-    runtime needed) with the Bessel phase dicts rather than their proxies. Tk_functions_builder
-    exists so that tests can substitute an exact two-region representation of T_k for
-    TkSourceFunctions; production never passes it.
+    runtime needed). Tk_functions_builder exists so that tests can substitute an exact two-region
+    representation of T_k for TkSourceFunctions; production never passes it.
     """
     model_f: ModelFunctions = model.functions
     Gk_f: GkSourceFunctions = GkPolicy.functions
 
     with WallclockTimer() as timer:
-        # the Bessel phase splines must have been built at this b (audit QI-1)
-        _check_bessel_order("Bessel_0pt5", Bessel_0pt5, 0.5 + b)
-        _check_bessel_order("Bessel_2pt5", Bessel_2pt5, 2.5 + b)
-
         # two-region (numeric + Liouville-Green) representations of the transfer functions
         Tq_f = Tk_functions_builder(model, q.k, Tq_numeric, Tq_WKB)
         Tr_f = Tk_functions_builder(model, r.k, Tr_numeric, Tr_WKB)
@@ -859,28 +846,12 @@ def evaluate_QuadSource_integral(
                     }
                 )
 
-        # calculate analytic approximation for specified value of b using pre-supplied Bessel function splines
-        analytic_data = analytic_integral(
-            model,
-            k.k,
-            q.k,
-            r.k,
-            z_response,
-            max_z=z_source_max,
-            min_z=z_response,
-            b=b,
-            Bessel_0pt5=Bessel_0pt5,
-            Bessel_2pt5=Bessel_2pt5,
-            rtol=rtol,
-            atol=atol,
-        )
-
     # A bound on the error of "total" (audit B8/QI-11). Both contributions are absolute errors
     # already scaled by (1 + z_response) -- numeric_quad_integral and phase_group_Levin_integral
     # each scale their own "abserr" exactly as they scale their "value" -- so they are summed
     # directly, and linearly rather than in quadrature: neighbouring sub-intervals share the same
     # representation of every factor, so a representation error is a common drift and not
-    # independent noise (the same reasoning as the three-Bessel machinery below).
+    # independent noise.
     #
     # This is an absolute bound and must stay one: numeric_quad and WKB_Levin cancel by up to 5x
     # on the prompt-08 fixtures (logs/08-qsi-phase-group-integration.md observation 5), so a
@@ -890,7 +861,7 @@ def evaluate_QuadSource_integral(
     # The row's absolute bound in the stored units (prompts/levin-phase-floor prompt 09, gate G4
     # Q-A (a)): the shares as passed, summed (correctly rounded, by fsum), and scaled once by
     # (1 + z_response), as numeric_quad_integral and phase_group_Levin_integral scale their
-    # values. The analytic route's tolerances are not in it: analytic_rad is not in total.
+    # values.
     A_row = (1.0 + z_resp) * fsum(atol_shares)
     total_within_request = total_abserr <= max(
         rtol * abs(numeric_quad + WKB_Levin), A_row
@@ -901,8 +872,8 @@ def evaluate_QuadSource_integral(
     #   WKB_Levin     -- sum over every sub-interval with at least one oscillatory factor
     #   total         -- numeric_quad + WKB_Levin
     #   total_abserr  -- the bound above
-    #   total_converged -- the AND of the Levin calls' own "converged" flags, the phase-group
-    #                    calls' (not the analytic calls'); see QuadSourceIntegral.total_converged
+    #   total_converged -- the AND of the phase-group Levin calls' own "converged" flags; see
+    #                    QuadSourceIntegral.total_converged
     #   numeric_quad_converged -- True iff no numeric_quad sub-interval's scipy quad returned a
     #                    message; True by construction with no numeric_quad sub-interval
     #                    (prompts/levin-phase-floor prompt 09)
@@ -910,8 +881,6 @@ def evaluate_QuadSource_integral(
     #                    recorded in metadata["A_row"] (prompt 09)
     #   total_phase_limited -- the Levin driver's flag, aggregated over every group of every
     #                    sub-interval
-    #   b             -- the b these were computed at (audit B7): it fixes c_s, the Bessel orders
-    #                    and the eta' weight of analytic_rad
     return {
         "total": numeric_quad + WKB_Levin,
         "total_abserr": total_abserr,
@@ -919,7 +888,6 @@ def evaluate_QuadSource_integral(
         "numeric_quad_converged": numeric_quad_converged,
         "total_within_request": total_within_request,
         "total_phase_limited": WKB_Levin_phase_limited,
-        "b": b,
         "numeric_quad": numeric_quad,
         "WKB_Levin": WKB_Levin,
         "GkPolicy_serial": GkPolicy.store_id,
@@ -931,18 +899,11 @@ def evaluate_QuadSource_integral(
         ),
         "eta_source_max": model_f.tau(z_top),
         "eta_response": model_f.tau(z_resp),
-        "analytic_rad": analytic_data["value"],
         "compute_time": timer.elapsed,
-        "analytic_compute_time": analytic_data["elapsed"],
         # Error bounds: the Levin sub-intervals' abserr (summed linearly across groups and
         # sub-intervals) and the quad sub-intervals' scipy error estimates. Their sum is the
         # top-level "total_abserr" above; the per-part and per-sub-interval detail stays here.
         "metadata": {
-            "analytic": {
-                **analytic_data["metadata"],
-                "abserr": analytic_data["abserr"],
-                "converged": analytic_data["converged"],
-            },
             "numeric_quad": {
                 "abserr": numeric_quad_abserr,
                 "subintervals": numeric_quad_records,
@@ -972,9 +933,6 @@ def compute_QuadSource_integral(
     GkPolicy: GkSourcePolicyData,
     z_response: redshift,
     z_source_max: redshift,
-    b: float,
-    Bessel_0pt5: BesselPhaseProxy,
-    Bessel_2pt5: BesselPhaseProxy,
     Tq_numeric,
     Tq_WKB,
     Tr_numeric,
@@ -995,9 +953,6 @@ def compute_QuadSource_integral(
         GkPolicy,
         z_response,
         z_source_max,
-        b,
-        Bessel_0pt5.get(),
-        Bessel_2pt5.get(),
         Tq_numeric,
         Tq_WKB,
         Tr_numeric,
@@ -1027,7 +982,7 @@ def phase_group_Levin_integral(
     on which at least one factor is oscillatory, as one adaptive_levin_sincos call per phase
     group of build_phase_groups(regime, ...). Group values and error estimates are summed
     linearly (the groups share a phase construction, so an inaccurate phase produces a common
-    drift, not independent noise -- the same reasoning as _three_bessel_Levin below).
+    drift, not independent noise).
 
     atol is the absolute tolerance for this sub-interval, in the integral's unscaled units; each
     group receives atol / n_groups, so the groups' shares sum to atol. rtol is passed to every
@@ -1302,7 +1257,6 @@ class QuadSourceIntegral(DatastoreObject):
             self._numeric_quad_converged = None
             self._total_within_request = None
             self._total_phase_limited = None
-            self._b = None
             self._numeric_quad = None
             self._WKB_Levin = None
 
@@ -1312,10 +1266,8 @@ class QuadSourceIntegral(DatastoreObject):
 
             self._eta_source_max = None
             self._eta_response = None
-            self._analytic_rad = None
 
             self._compute_time = None
-            self._analytic_compute_time = None
 
             # an object to be computed is keyed on the six rows it will be computed from, so it
             # names them all from construction (prompt 09c); compute() asserts that the rows it is
@@ -1353,14 +1305,12 @@ class QuadSourceIntegral(DatastoreObject):
             self._numeric_quad_converged = payload["numeric_quad_converged"]
             self._total_within_request = payload["total_within_request"]
             self._total_phase_limited = payload["total_phase_limited"]
-            self._b = payload["b"]
             self._numeric_quad = payload["numeric_quad"]
             self._WKB_Levin = payload["WKB_Levin"]
             self._WKB_phase_spline_chunks = payload["WKB_phase_spline_chunks"]
 
             self._eta_source_max = payload["eta_source_max"]
             self._eta_response = payload["eta_response"]
-            self._analytic_rad = payload["analytic_rad"]
 
             # a stored object takes the six parents from the row that records them (prompt 09c)
             self._source_serial = payload["source_serial"]
@@ -1374,7 +1324,6 @@ class QuadSourceIntegral(DatastoreObject):
             self._WKB_Levin_data = payload["WKB_Levin_data"]
 
             self._compute_time = payload["compute_time"]
-            self._analytic_compute_time = payload["analytic_compute_time"]
 
             self._metadata = payload["metadata"]
 
@@ -1454,17 +1403,6 @@ class QuadSourceIntegral(DatastoreObject):
         is the "converged" entry of adaptive_levin_sincos's docstring: in short, its "abserr" is
         within max(atol, rtol*|value|) for its own atol and its own value, and it returned no
         untrusted leaf and no guarded leaf re-solved at depth_max.
-
-        The analytic route does not enter it, nor either of the row's other flags, and it is not
-        in total: analytic_rad is the analytic oracle. Its flag, metadata["analytic"]["converged"],
-        is the AND, over both Bessel orders, of whichever of analytic_integral's two paths each
-        order takes (_three_bessel_integrals: scipy's quad below eta_cut, the Levin path above
-        it, or both): _three_bessel_quad's own test, |abserr| <= max(atol, rtol * |value|) on
-        the J and the Y parts, and the flags of _three_bessel_Levin's calls, eight for each
-        order that takes the Levin path. On 08's census it differs from total_converged on
-        1,205 rows at rtol = 1e-7 and 1,212 at 1e-8, of 9,280, by _three_bessel_quad's test,
-        not by the analytic Levin calls (prompts/levin-phase-floor 09 Part A, table 3;
-        IMPLEMENTATION_STATE.md section 2.5).
 
         Each call's request is its own. Its atol is a share of the row's atol: by width in
         log(1+z') across the sub-intervals, atol_sub = atol * log_width / total_log_width (the
@@ -1550,8 +1488,8 @@ class QuadSourceIntegral(DatastoreObject):
         True iff total_abserr <= max(rtol * |total|, A_row): the row's total against what the row
         requests. A_row = (1 + z_response) * sum_i atol_i is the row's absolute bound in the
         stored units, summed over the atol shares as passed to the phase-group Levin calls and
-        to numeric_quad_integral (the analytic route is not in total, so its tolerances are not in
-        it), and recorded in metadata["A_row"]; see total_converged for how the shares are formed.
+        to numeric_quad_integral, and recorded in metadata["A_row"]; see total_converged for how
+        the shares are formed.
         It is evaluated in floating point, the shares' sum correctly rounded.
 
         It is the one flag that tests the row's total: total_converged and
@@ -1578,17 +1516,6 @@ class QuadSourceIntegral(DatastoreObject):
         return self._total_phase_limited
 
     @property
-    def b(self) -> Optional[float]:
-        """
-        The b at which this row was computed (audit B7): it fixes c_s^2 = (1-b)/(3(1+b)), the
-        Bessel orders 1/2 + b and 5/2 + b, and the eta' weight of `analytic_rad`.
-        """
-        if self._total is None:
-            raise RuntimeError("value has not yet been populated")
-
-        return self._b
-
-    @property
     def numeric_quad(self) -> float:
         if self._total is None:
             raise RuntimeError("value has not yet been populated")
@@ -1601,13 +1528,6 @@ class QuadSourceIntegral(DatastoreObject):
             raise RuntimeError("value has not yet been populated")
 
         return self._WKB_Levin
-
-    @property
-    def analytic_rad(self) -> float:
-        if self._total is None:
-            raise RuntimeError("value has not yet been populated")
-
-        return self._analytic_rad
 
     @property
     def eta_source_max(self) -> float:
@@ -1688,13 +1608,6 @@ class QuadSourceIntegral(DatastoreObject):
         return self._compute_time
 
     @property
-    def analytic_compute_time(self) -> Optional[float]:
-        if self._total is None:
-            raise RuntimeError("value has not yet been populated")
-
-        return self._analytic_compute_time
-
-    @property
     def metadata(self) -> dict:
         if self._total is None:
             raise RuntimeError("value has not yet been populated")
@@ -1715,9 +1628,6 @@ class QuadSourceIntegral(DatastoreObject):
     REQUIRED_PAYLOAD_KEYS = (
         "source",
         "GkPolicy",
-        "b",
-        "Bessel_0pt5",
-        "Bessel_2pt5",
         "Tq_numeric",
         "Tq_WKB",
         "Tr_numeric",
@@ -1807,9 +1717,6 @@ class QuadSourceIntegral(DatastoreObject):
             GkPolicy=GkPolicy,
             z_response=self._z_response,
             z_source_max=self._z_source_max,
-            b=payload["b"],
-            Bessel_0pt5=payload["Bessel_0pt5"],
-            Bessel_2pt5=payload["Bessel_2pt5"],
             Tq_numeric=payload["Tq_numeric"],
             Tq_WKB=payload["Tq_WKB"],
             Tr_numeric=payload["Tr_numeric"],
@@ -1900,19 +1807,16 @@ class QuadSourceIntegral(DatastoreObject):
         self._numeric_quad_converged = payload["numeric_quad_converged"]
         self._total_within_request = payload["total_within_request"]
         self._total_phase_limited = payload["total_phase_limited"]
-        self._b = payload["b"]
         self._numeric_quad = payload["numeric_quad"]
         self._WKB_Levin = payload["WKB_Levin"]
 
         self._eta_source_max = payload["eta_source_max"]
         self._eta_response = payload["eta_response"]
-        self._analytic_rad = payload["analytic_rad"]
 
         self._numeric_quad_data = payload["numeric_quad_data"]
         self._WKB_Levin_data = payload["WKB_Levin_data"]
         self._WKB_phase_spline_chunks = payload["WKB_phase_spline_chunks"]
 
         self._compute_time = payload["compute_time"]
-        self._analytic_compute_time = payload["analytic_compute_time"]
 
         self._metadata = payload["metadata"]

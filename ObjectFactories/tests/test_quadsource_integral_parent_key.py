@@ -155,7 +155,6 @@ class _WithAStore(unittest.TestCase):
         labels = self.labels(tags)
         payload = {
             "store_id": None,
-            "b": 0.0,
             "total": total,
             "total_abserr": None,
             "total_converged": None,
@@ -164,14 +163,12 @@ class _WithAStore(unittest.TestCase):
             "total_phase_limited": None,
             "numeric_quad": 0.25,
             "WKB_Levin": 0.75,
-            "analytic_rad": None,
             "eta_source_max": None,
             "eta_response": None,
             "numeric_quad_data": None,
             "WKB_Levin_data": None,
             "WKB_phase_spline_chunks": None,
             "compute_time": None,
-            "analytic_compute_time": None,
             "metadata": None,
         }
         payload.update(parents)

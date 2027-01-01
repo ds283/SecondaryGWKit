@@ -64,6 +64,7 @@ from Quadrature.integration_metadata import IntegrationSolver
 from raypoolkit import RayWorkPool
 from Units import Mpc_units
 from config.defaults import (
+    DEFAULT_CONSTANT_W_B,
     DEFAULT_FLOAT_PRECISION,
     DEFAULT_GK_NUMERIC_ABS_TOLERANCE,
     DEFAULT_GK_NUMERIC_REL_TOLERANCE,
@@ -404,9 +405,6 @@ def build_QuadSourceIntegral_payload(
     source_cache: dict,
     Tk_numeric_cache: dict,
     Tk_WKB_cache: dict,
-    b_value: float,
-    Bessel_0pt5_proxy: BesselPhaseProxy,
-    Bessel_2pt5_proxy: BesselPhaseProxy,
 ) -> dict:
     """Assemble the compute() payload for one QuadSourceIntegral work item (z_response, k, q, r)
     from the per-batch lookup caches.
@@ -461,9 +459,6 @@ def build_QuadSourceIntegral_payload(
     return {
         "GkPolicy": GkPolicy,
         "source": source,
-        "b": b_value,
-        "Bessel_0pt5": Bessel_0pt5_proxy,
-        "Bessel_2pt5": Bessel_2pt5_proxy,
         "Tq_numeric": Tq_numeric,
         "Tq_WKB": Tq_WKB,
         "Tr_numeric": Tr_numeric,
@@ -1288,52 +1283,6 @@ def run_pipeline(
         )
 
     model_proxy = ModelProxy(bg_model)
-
-    print(f"\n** BUILDING BESSEL FUNCTION SPLINES FOR {model_label}")
-    phase_start = time.perf_counter()
-
-    # find largest argument of the Bessel functions J_nu(k c_s \tau), Y_nu(k c_s \tau) that we will need
-    largest_source_k = source_k_exit_times.max.k
-    mod_f = bg_model.functions
-
-    largest_tau = mod_f.tau(zend)
-    largest_x = largest_source_k.k * largest_tau
-    largest_x_with_clearance = 1.075 * largest_x
-
-    b_value = 0.0
-
-    print(
-        f"   @@ largest source k = {largest_source_k.k_inv_Mpc:.5g}/Mpc, latest tau = {largest_tau:.5g} (for z={zend:.5g}), largest x={largest_x:.5g}, largest x +7.5% clearance={largest_x_with_clearance:.5g}"
-    )
-
-    # we ask for an absolute phase accuracy of 1e-12 rad and a relative amplitude accuracy of
-    # 1e-12, an order tighter than the 1e-11 the transfer-remedial campaign accepts at these
-    # orders. The declared phase error is then 5.0e-13 rad for nu = 5/2 (8.9e-16 for nu = 1/2,
-    # where the representation is exact) and the declared relative amplitude error 3.0e-13, the
-    # latter limited by the scaled-Hankel sampling floor rather than by the request -- so asking
-    # for another order buys almost nothing and widens the sampled region.
-    # The construction is two-region -- a sampled, branch-tracked near region below
-    # x_star ~ 10-60 nu, and a closed-form asymptotic tail above it -- so its cost depends on the
-    # order alone and *not* on largest_x_with_clearance: nothing evaluates a Bessel routine in the
-    # tail, which is also why arguments above x ~ 2.5e15 are now reachable at all.
-    Bessel_0pt5 = bessel_phase(
-        0.5 + b_value,
-        largest_x_with_clearance,
-        phase_atol=1e-12,
-        amplitude_rtol=1e-12,
-    )
-    Bessel_0pt5_proxy = BesselPhaseProxy(Bessel_0pt5)
-
-    Bessel_2pt5 = bessel_phase(
-        2.5 + b_value,
-        largest_x_with_clearance,
-        phase_atol=1e-12,
-        amplitude_rtol=1e-12,
-    )
-    Bessel_2pt5_proxy = BesselPhaseProxy(Bessel_2pt5)
-
-    phase_end = time.perf_counter()
-    print(f"   @@ constructed splines in time {format_time(phase_end - phase_start)}")
 
     ## STEP 2
     ## COMPUTE MATTER TRANSFER FUNCTIONS NUMERICALLY FOR SOURCE TIMES NOT TOO FAR INSIDE THE HORIZON
@@ -4109,9 +4058,6 @@ def run_pipeline(
                 source_cache,
                 Tk_numeric_cache,
                 Tk_WKB_cache,
-                b_value,
-                Bessel_0pt5_proxy,
-                Bessel_2pt5_proxy,
             )
 
             # the object to be computed is keyed on the six parents its existence query named
@@ -4285,6 +4231,54 @@ def run_pipeline(
         return f"{args.job_name}-ConstantWSourceIntegral-b{cwi.b:.3g}-k{cwi.k.k_inv_Mpc:.3g}-q{cwi.q.k_inv_Mpc:.3g}-r{cwi.r.k_inv_Mpc:.3g}-zresponse{cwi.z_response.z:.5g}-{datetime.now().replace(microsecond=0).isoformat()}"
 
     if args.constant_w_integral_queue:
+        print(f"\n** BUILDING BESSEL FUNCTION SPLINES FOR {model_label}")
+        phase_start = time.perf_counter()
+
+        # find largest argument of the Bessel functions J_nu(k c_s \tau), Y_nu(k c_s \tau) that we will need
+        largest_source_k = source_k_exit_times.max.k
+        mod_f = bg_model.functions
+
+        largest_tau = mod_f.tau(zend)
+        largest_x = largest_source_k.k * largest_tau
+        largest_x_with_clearance = 1.075 * largest_x
+
+        b_value = DEFAULT_CONSTANT_W_B
+
+        print(
+            f"   @@ largest source k = {largest_source_k.k_inv_Mpc:.5g}/Mpc, latest tau = {largest_tau:.5g} (for z={zend:.5g}), largest x={largest_x:.5g}, largest x +7.5% clearance={largest_x_with_clearance:.5g}"
+        )
+
+        # we ask for an absolute phase accuracy of 1e-12 rad and a relative amplitude accuracy of
+        # 1e-12, an order tighter than the 1e-11 the transfer-remedial campaign accepts at these
+        # orders. The declared phase error is then 5.0e-13 rad for nu = 5/2 (8.9e-16 for nu = 1/2,
+        # where the representation is exact) and the declared relative amplitude error 3.0e-13, the
+        # latter limited by the scaled-Hankel sampling floor rather than by the request -- so asking
+        # for another order buys almost nothing and widens the sampled region.
+        # The construction is two-region -- a sampled, branch-tracked near region below
+        # x_star ~ 10-60 nu, and a closed-form asymptotic tail above it -- so its cost depends on the
+        # order alone and *not* on largest_x_with_clearance: nothing evaluates a Bessel routine in the
+        # tail, which is also why arguments above x ~ 2.5e15 are now reachable at all.
+        Bessel_0pt5 = bessel_phase(
+            0.5 + b_value,
+            largest_x_with_clearance,
+            phase_atol=1e-12,
+            amplitude_rtol=1e-12,
+        )
+        Bessel_0pt5_proxy = BesselPhaseProxy(Bessel_0pt5)
+
+        Bessel_2pt5 = bessel_phase(
+            2.5 + b_value,
+            largest_x_with_clearance,
+            phase_atol=1e-12,
+            amplitude_rtol=1e-12,
+        )
+        Bessel_2pt5_proxy = BesselPhaseProxy(Bessel_2pt5)
+
+        phase_end = time.perf_counter()
+        print(
+            f"   @@ constructed splines in time {format_time(phase_end - phase_start)}"
+        )
+
         cwi_work_items = source_integral_work_items(
             z_source_integral_response_sample,
             source_k_exit_times,

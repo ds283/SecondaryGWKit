@@ -38,7 +38,6 @@ class TestTheTwoColumns(_WithAStore):
         """Store a ``QuadSourceIntegral`` carrying the two flags through the factory's own ``store()``."""
         payload = {
             "store_id": None,
-            "b": 0.0,
             "total": 1.0,
             "total_abserr": 1.0e-9,
             "total_converged": True,
@@ -47,14 +46,12 @@ class TestTheTwoColumns(_WithAStore):
             "total_phase_limited": False,
             "numeric_quad": 0.25,
             "WKB_Levin": 0.75,
-            "analytic_rad": None,
             "eta_source_max": None,
             "eta_response": None,
             "numeric_quad_data": None,
             "WKB_Levin_data": None,
             "WKB_phase_spline_chunks": None,
             "compute_time": None,
-            "analytic_compute_time": None,
             "metadata": {"A_row": 1.0e-26},
         }
         payload.update(parents)

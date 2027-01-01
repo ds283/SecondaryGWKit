@@ -5,7 +5,7 @@ import sys
 from datetime import datetime
 from math import fabs, pi, sqrt
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -17,6 +17,7 @@ from ComputeTargets import (
     BackgroundModel,
     ModelProxy,
     QuadSourceIntegral,
+    ConstantWSourceIntegral,
     GkSourceProxy,
     GkSourcePolicyData,
     QuadSource,
@@ -41,6 +42,7 @@ from datastorekit.SQL.ShardedPool import ShardedPool
 from raypoolkit import RayWorkPool
 from Units import Mpc_units
 from config.defaults import (
+    DEFAULT_CONSTANT_W_B,
     DEFAULT_HEXIT_ABS_TOLERANCE,
     DEFAULT_HEXIT_REL_TOLERANCE,
     DEFAULT_FLOAT_PRECISION,
@@ -213,6 +215,48 @@ def refuse_ambiguous_QuadSourceIntegrals(integral_data):
     return integral_data
 
 
+def match_ConstantWSourceIntegrals(
+    integral_data: List[QuadSourceIntegral],
+    constant_w_data: List[ConstantWSourceIntegral],
+) -> List[Optional[ConstantWSourceIntegral]]:
+    """
+    For each QuadSourceIntegral, the ConstantWSourceIntegral of the same (k, q, r) between the same
+    two redshifts, or None if the store holds none. ``constant_w_data`` is every row read for that
+    (k, q, r).
+
+    The integral depends on both of its limits, so both are matched, by store_id and never by the
+    value of z. Two rows for one pair of redshifts are refused: either could be the one meant.
+    """
+    by_redshifts = {}
+    for obj in constant_w_data:
+        by_redshifts.setdefault(
+            (obj.z_response.store_id, obj.z_source_max.store_id), []
+        ).append(obj)
+
+    for matches in by_redshifts.values():
+        if len(matches) < 2:
+            continue
+
+        first = matches[0]
+        raise RuntimeError(
+            f"extract_QuadSourceIntegral_data: {len(matches)} stored ConstantWSourceIntegral rows match "
+            f"one pair of redshifts (k={first.k.k_inv_Mpc:.5g}/Mpc [store_id={first.k.store_id}], "
+            f"q={first.q.k_inv_Mpc:.5g}/Mpc [store_id={first.q.store_id}], "
+            f"r={first.r.k_inv_Mpc:.5g}/Mpc [store_id={first.r.store_id}], "
+            f"z_response={first.z_response.z:.5g} [store_id={first.z_response.store_id}], "
+            f"z_source_max={first.z_source_max.z:.5g} [store_id={first.z_source_max.store_id}]): "
+            f"serials {', '.join(str(obj.store_id) for obj in matches)}. This script refuses to "
+            f"choose one."
+        )
+
+    return [
+        by_redshifts.get((obj.z_response.store_id, obj.z_source_max.store_id), [None])[
+            0
+        ]
+        for obj in integral_data
+    ]
+
+
 @ray.remote
 def plot_QuadSourceIntegral(
     model_label: str,
@@ -221,6 +265,7 @@ def plot_QuadSourceIntegral(
     r_exit: wavenumber_exit_time,
     policy: GkSourcePolicyData,
     integral_data: List[QuadSourceIntegral],
+    constant_w_data: List[ConstantWSourceIntegral],
 ):
     # D1: the rows were selected by physical labels, so more than one at a z_response is refused
     # (prompts/datastore-integrity, prompt 09c)
@@ -231,6 +276,9 @@ def plot_QuadSourceIntegral(
 
     integral_data.sort(key=lambda x: x.z_response.z, reverse=True)
 
+    # one entry for each row of integral_data, in its order: None where the store holds no match
+    constant_w = match_ConstantWSourceIntegrals(integral_data, constant_w_data)
+
     base_path = Path(args.output).resolve()
     base_path = base_path / f"{model_label}"
 
@@ -240,7 +288,11 @@ def plot_QuadSourceIntegral(
     z_max_Levin = None
 
     abs_points = []
-    abs_analytic_points = []
+    abs_constant_w_points = [
+        (obj.z_response.z, safe_fabs(obj.value))
+        for obj in constant_w
+        if obj is not None
+    ]
 
     for obj in integral_data:
         obj: QuadSourceIntegral
@@ -251,7 +303,6 @@ def plot_QuadSourceIntegral(
                 safe_fabs(obj.total),
             )
         )
-        abs_analytic_points.append((obj.z_response.z, safe_fabs(obj.analytic_rad)))
 
         if obj.numeric_quad is not None and fabs(obj.numeric_quad) > 1e-25:
             if z_min_quad is None or obj.z_response < z_min_quad:
@@ -266,12 +317,11 @@ def plot_QuadSourceIntegral(
                 z_max_Levin = obj.z_response
 
     abs_x, abs_y = zip(*abs_points)
-    abs_analytic_x, abs_analytic_y = zip(*abs_analytic_points)
 
     sns.set_theme()
     if len(abs_x) > 0 and (
         any(y is not None and y > 0 for y in abs_y)
-        or any(y is not None and y > 0 for y in abs_analytic_y)
+        or any(y is not None and y > 0 for _, y in abs_constant_w_points)
     ):
         fig = plt.figure()
         ax = plt.gca()
@@ -283,13 +333,15 @@ def plot_QuadSourceIntegral(
             ax.axvspan(xmin=z_min_Levin.z, xmax=z_max_Levin.z, color="g", alpha=0.15)
 
         ax.plot(abs_x, abs_y, label="Numeric", color="r", linestyle="solid")
-        ax.plot(
-            abs_analytic_x,
-            abs_analytic_y,
-            label="Analytic",
-            color="g",
-            linestyle=LOOSE_DASHED,
-        )
+        if len(abs_constant_w_points) > 0:
+            abs_constant_w_x, abs_constant_w_y = zip(*abs_constant_w_points)
+            ax.plot(
+                abs_constant_w_x,
+                abs_constant_w_y,
+                label="Constant $w=1/3$",
+                color="g",
+                linestyle=LOOSE_DASHED,
+            )
 
         add_z_labels(ax, policy, k_exit, "$k$")
         add_k_labels(ax, k_exit, q_exit, r_exit)
@@ -341,7 +393,13 @@ def plot_QuadSourceIntegral(
     total_column = [obj.total for obj in integral_data]
     numeric_quad_column = [obj.numeric_quad for obj in integral_data]
     WKB_Levin_column = [obj.WKB_Levin for obj in integral_data]
-    analytic_rad_column = [obj.analytic_rad for obj in integral_data]
+    analytic_rad_column = [obj.value if obj is not None else None for obj in constant_w]
+    analytic_abserr_column = [
+        obj.abserr if obj is not None else None for obj in constant_w
+    ]
+    analytic_converged_column = [
+        obj.converged if obj is not None else None for obj in constant_w
+    ]
     metadata = [obj.metadata for obj in integral_data]
 
     csv_path = csv_folder / "integral_data.csv"
@@ -356,6 +414,8 @@ def plot_QuadSourceIntegral(
             "numeric_quad": numeric_quad_column,
             "WKB_Levin": WKB_Levin_column,
             "analytic_rad": analytic_rad_column,
+            "analytic_abserr": analytic_abserr_column,
+            "analytic_converged": analytic_converged_column,
             "metadata": metadata,
         }
     )
@@ -1211,6 +1271,35 @@ def run_pipeline(model_data):
     # without being created
     QuadSource_policy_1pt5 = find_QuadSource_policy(pool)
 
+    # the same integrals at constant w, for comparison. main.py computes them only when it is asked
+    # to, so there may be none. They are read once for each k, and each plot is handed those of its
+    # (q, r). The shard key is the wavenumber and not its exit time: it replaces the payload's k, and
+    # read_batch filters on that k's store_id, which is a wavenumber's
+    constant_w_batches = ray.get(
+        [
+            pool.object_read_batch(
+                ObjectClass="ConstantWSourceIntegral",
+                shard_key={"k": k_exit.k},
+                model=model_proxy,
+                b=DEFAULT_CONSTANT_W_B,
+                atol=quad_atol,
+                rtol=quad_rtol,
+                tags=run_selection.tags,
+            )
+            for k_exit in k_subsample
+        ]
+    )
+    constant_w_rows = {}
+    for batch in constant_w_batches:
+        for obj in batch:
+            constant_w_rows.setdefault(
+                (obj.k.store_id, obj.q.store_id, obj.r.store_id), []
+            ).append(obj)
+    if len(constant_w_rows) == 0:
+        print(
+            f"   @@ {model_label}: no ConstantWSourceIntegral rows were found, so no constant-w curve is drawn"
+        )
+
     def build_plot_QuadSourceIntegral_work(item):
         k_exit, qr_pair = item
         q_exit, r_exit = qr_pair
@@ -1276,7 +1365,15 @@ def run_pipeline(model_data):
 
         return [
             plot_QuadSourceIntegral.remote(
-                model_label, k_exit, q_exit, r_exit, Policy_ref, Integral_ref
+                model_label,
+                k_exit,
+                q_exit,
+                r_exit,
+                Policy_ref,
+                Integral_ref,
+                constant_w_rows.get(
+                    (k_exit.k.store_id, q_exit.k.store_id, r_exit.k.store_id), []
+                ),
             ),
             plot_QuadSourceIntegrand.remote(
                 model_label,

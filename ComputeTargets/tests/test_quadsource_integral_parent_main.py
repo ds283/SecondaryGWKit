@@ -14,6 +14,8 @@ a ``QuadSourceIntegral`` is keyed on the six stored rows it is computed from -- 
      labels (D1): with one row per z_response it uses them without being given any parent; with
      two at one z_response it refuses, naming the parents that distinguish them. The rows are
      real ``read_batch`` objects.
+  * ``TestTheConstantWRows`` -- the same script's matching of ``ConstantWSourceIntegral`` rows to
+    them, by both redshifts (``prompts/constant-w-integral`` prompt 02, R3).
   7. ``TestMainPy`` -- ``main.py``, read with ``ast`` and never imported: the
      ``QuadSourceIntegral`` stage resolves the six parents, serial-only, before its existence
      query, which is keyed on them, as is the object to be computed; the work-list lines are
@@ -31,12 +33,13 @@ import importlib
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from typing import List, Optional
 from unittest import mock
 
 import ray
 import sqlalchemy as sqla
 
-from ComputeTargets import QuadSourceIntegral
+from ComputeTargets import ConstantWSourceIntegral, QuadSourceIntegral
 from ComputeTargets.tests.test_main_plumbing import MAIN_PY
 from config.datastore import factories as _factories
 from ObjectFactories.GkSource import GkSource_parents_digest
@@ -136,9 +139,6 @@ def _rows(
             policy=GK_POLICY,
             _source_proxy=SimpleNamespace(get=lambda: Gk),
         ),
-        "b": 0.0,
-        "Bessel_0pt5": None,
-        "Bessel_2pt5": None,
         "Tq_numeric": SimpleNamespace(store_id=ids["Tq_numeric"], k=Q.k),
         "Tq_WKB": SimpleNamespace(
             store_id=ids["Tq_WKB"],
@@ -196,19 +196,16 @@ class TestTheConstructor(unittest.TestCase):
             "numeric_quad_converged": None,
             "total_within_request": None,
             "total_phase_limited": None,
-            "b": 0.0,
             "numeric_quad": 0.25,
             "WKB_Levin": 0.75,
             "eta_source_max": None,
             "eta_response": None,
-            "analytic_rad": None,
             "GkPolicy_serial": 999,
             "source_serial": 998,
             "numeric_quad_data": None,
             "WKB_Levin_data": None,
             "WKB_phase_spline_chunks": None,
             "compute_time": None,
-            "analytic_compute_time": None,
             "metadata": {},
         }
         with mock.patch.object(
@@ -422,6 +419,67 @@ class TestTheExtractionScript(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         keywords = {kw.arg for kw in calls[0].keywords}
         self.assertEqual(keywords & set(QuadSourceIntegral.PARENTS), set())
+
+
+def _between(store_id, z_response_serial, z_source_max_serial=1):
+    """A row of either class. Every redshift has one z, so a match by its value would show."""
+    return SimpleNamespace(
+        store_id=store_id,
+        k=K.k,
+        q=Q.k,
+        r=R.k,
+        z_response=SimpleNamespace(store_id=z_response_serial, z=10.0),
+        z_source_max=SimpleNamespace(store_id=z_source_max_serial, z=10.0),
+    )
+
+
+class TestTheConstantWRows(unittest.TestCase):
+    """prompts/constant-w-integral prompt 02, R3."""
+
+    INTEGRALS = [_between(n, z) for n, z in ((1, 7), (2, 5), (3, 6))]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.match = staticmethod(
+            _module_function(
+                EXTRACT_QSI,
+                "match_ConstantWSourceIntegrals",
+                {
+                    "QuadSourceIntegral": QuadSourceIntegral,
+                    "ConstantWSourceIntegral": ConstantWSourceIntegral,
+                    "List": List,
+                    "Optional": Optional,
+                },
+            )
+        )
+
+    def test_all_are_matched_in_the_integrals_order(self):
+        at_5, at_6, at_7 = (_between(40 + z, z) for z in (5, 6, 7))
+        found = self.match(self.INTEGRALS, [at_5, at_6, at_7])
+        self.assertEqual(found, [at_7, at_5, at_6])
+
+    def test_none_stored(self):
+        self.assertEqual(self.match(self.INTEGRALS, []), [None, None, None])
+
+    def test_some_missing(self):
+        at_5 = _between(45, 5)
+        self.assertEqual(self.match(self.INTEGRALS, [at_5]), [None, at_5, None])
+
+    def test_a_row_with_another_z_source_max_is_not_a_match(self):
+        other, at_6 = _between(45, 5, z_source_max_serial=2), _between(46, 6)
+        self.assertEqual(self.match(self.INTEGRALS, [other, at_6]), [None, None, at_6])
+        # and it is not a duplicate of the one that is
+        at_5 = _between(47, 5)
+        self.assertEqual(self.match(self.INTEGRALS, [other, at_5]), [None, at_5, None])
+
+    def test_two_rows_for_one_pair_of_redshifts_are_refused(self):
+        with self.assertRaises(RuntimeError) as caught:
+            self.match(self.INTEGRALS, [_between(45, 5), _between(46, 5)])
+        message = str(caught.exception)
+        self.assertIn("2 stored ConstantWSourceIntegral rows", message)
+        self.assertIn("z_response=10 [store_id=5]", message)
+        self.assertIn("z_source_max=10 [store_id=1]", message)
+        self.assertIn("serials 45, 46", message)
 
 
 # ---------------------------------------------------------------------------------------------

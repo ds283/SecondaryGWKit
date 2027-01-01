@@ -85,7 +85,6 @@ def own_rows(quad_policy_serial=ADDED_POLICY):
                     "data_serial": 1,
                     "z_response_serial": 3,
                     "z_source_max_serial": 1,
-                    "b": 0.0,
                     "total": 4.0,
                     "numeric_quad": 1.0,
                     "WKB_Levin": 3.0,

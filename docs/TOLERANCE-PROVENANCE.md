@@ -213,9 +213,10 @@ the entry says so rather than forcing an answer.
 
 - **Value, and what it keys:** `1e-32`. Keys `QuadSourceIntegral`'s absolute half, distributed per
   sub-interval by log-width (`QuadSourceIntegral.py:819`) and per phase group
-  (`QuadSourceIntegral.py:1054`), reaching `adaptive_levin_sincos` and `scipy.quad`/DOP853. It also
-  reaches `analytic_integral`, so the stored `analytic_rad` column depends on it (standing note 27
-  below).
+  (`QuadSourceIntegral.py:1054`), reaching `adaptive_levin_sincos` and `scipy.quad`/DOP853. It is also
+  half of the pair that keys `ConstantWSourceIntegral`, each of whose three-Bessel calls receives
+  the whole of it, so that object's `value` depends on it (standing note 27 below, which calls it
+  `analytic_rad`).
 - **What measurement chose it:** `prompts/source-remediation` prompt 12, against the analytic
   oracle, on a **live run**: raised from `1e-25`, where 58 % of work items met their tolerance before
   doing any work. **Re-measured read-only** by `prompts/tolerance-convergence` prompt 06,

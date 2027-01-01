@@ -13,9 +13,9 @@ full_output); an integrand that exhausts limit=100 is reported, and the Integrat
 smooth one is not.
 
 The row tests run evaluate_QuadSource_integral itself on a stand-in row whose partition is given, not built:
-build_partition, _check_bessel_order and analytic_integral are replaced in QuadSourceIntegral's namespace, and so
-are build_phase_groups, _phase_group_knots and adaptive_levin_sincos, the last by a recorder that keeps the atol
-each call was passed and returns the value and abserr the test sets. phase_group_Levin_integral and
+build_partition is replaced in QuadSourceIntegral's namespace, and so are build_phase_groups, _phase_group_knots
+and adaptive_levin_sincos, the last by a recorder that keeps the atol each call was passed and returns the value
+and abserr the test sets. phase_group_Levin_integral and
 numeric_quad_integral are production's; numeric_quad_integral's integrand is the stand-in Green's function times
 a unit source over a unit Hubble rate, integrated by scipy's quad. Nothing is a value of the physics.
 
@@ -275,21 +275,10 @@ class _Row:
             self.quad_atols.append(kwargs["atol"])
             return real_numeric_quad(*args, **kwargs)
 
-        analytic = {
-            "value": 0.0,
-            "abserr": 0.0,
-            "converged": True,
-            "elapsed": 0.0,
-            "metadata": {},
-        }
         with mock.patch.object(
             qsi,
             "build_partition",
             lambda *args: {"subintervals": self.items, "metadata": {}},
-        ), mock.patch.object(
-            qsi, "_check_bessel_order", lambda *args: None
-        ), mock.patch.object(
-            qsi, "analytic_integral", lambda *args, **kwargs: analytic
         ), mock.patch.object(
             qsi, "build_phase_groups", build_phase_groups
         ), mock.patch.object(
@@ -311,9 +300,6 @@ class _Row:
                 self.gk,
                 _Z(self.Z_RESPONSE),
                 _Z(self.z_top),
-                0.0,
-                {},
-                {},
                 None,
                 None,
                 None,

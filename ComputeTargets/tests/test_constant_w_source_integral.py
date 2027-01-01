@@ -1,13 +1,10 @@
 """
-The constant-w source integral as an object: prompts/constant-w-integral prompt 01, T1 and T3.
+The constant-w source integral as an object: prompts/constant-w-integral prompt 01, T3.
 
-  * ``TestSameValueAsTheOldColumn`` (T1) -- the object's value, abserr and converged are, bit for
-    bit, the ``analytic_rad`` and ``metadata["analytic"]`` of a ``QuadSourceIntegral``, which are
-    computed by the same function until that campaign's prompt 02 removes the column.
   * ``TestAgainstDomenech`` (T3) -- the value is Domenech's formula at finite conformal time. His
     kernel is transcribed from his papers in ``domenech.py`` and integrated there by scipy's quad,
     with no code in common with ``analytic_integral`` but scipy's Bessel functions at small argument.
-  * ``TestCompute`` -- what ``compute()`` refuses.
+  * ``TestCompute`` -- what ``compute()`` refuses, and that the object holds what the task returned.
 
 Nine cases at b = 0 and nine at b = 0.2. No Ray: the task's own function is called in its place.
 """
@@ -80,36 +77,6 @@ def compute_and_store(obj: ConstantWSourceIntegral, b, Bessel_0pt5, Bessel_2pt5)
     return obj
 
 
-class TestSameValueAsTheOldColumn(unittest.TestCase):
-    """T1."""
-
-    def test_bit_for_bit_in_radiation(self):
-        self.check(B_RADIATION)
-
-    def test_bit_for_bit_at_another_w(self):
-        self.check(B_OTHER)
-
-    def check(self, b):
-        atol, rtol = 1e-25, 1e-8
-        identical = 0
-        for shape, x_resp in CASES:
-            with self.subTest(b=b, shape=shape.name, x_resp=x_resp):
-                case = Case(b, shape, x_resp, exact=True)
-                old = case.run(atol=atol, rtol=rtol)
-                new = compute_and_store(
-                    make_object(case, atol, rtol), b, *case.bessel_phase_data()
-                )
-                analytic = old["metadata"]["analytic"]
-                self.assertEqual(new.value.hex(), old["analytic_rad"].hex())
-                self.assertEqual(new.abserr.hex(), analytic["abserr"].hex())
-                self.assertIs(new.converged, analytic["converged"])
-                self.assertEqual(new.eta_source_max, old["eta_source_max"])
-                self.assertEqual(new.eta_response, old["eta_response"])
-                self.assertEqual(new.label, "a label")
-                identical += 1
-        print(f"\n[T1] {identical} of {len(CASES)} cases are bit-identical at b={b:g}")
-
-
 class TestAgainstDomenech(unittest.TestCase):
     """T3."""
 
@@ -153,10 +120,22 @@ class TestAgainstDomenech(unittest.TestCase):
 
 
 class TestCompute(unittest.TestCase):
-    """compute() and the task refuse a b that is not the object's own."""
+    """
+    The object holds what the task returned; compute() and the task refuse a b that is not its own.
+    """
 
     def setUp(self):
         self.case = Case(0.2, SHAPES[0], 30, exact=True)
+
+    def test_it_holds_what_the_task_returned(self):
+        obj = compute_and_store(
+            make_object(self.case, 1e-25, 1e-8), 0.2, *self.case.bessel_phase_data()
+        )
+        returned = self.case.constant_w(atol=1e-25, rtol=1e-8)
+        for name in ("value", "abserr", "converged", "eta_source_max", "eta_response"):
+            with self.subTest(name=name):
+                self.assertEqual(getattr(obj, name), returned[name])
+        self.assertEqual(obj.label, "a label")
 
     def test_another_b_in_the_payload_raises(self):
         obj = make_object(self.case, 1e-25, 1e-8)

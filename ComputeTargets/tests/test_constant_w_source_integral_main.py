@@ -1,5 +1,6 @@
 """
-``main.py``'s ConstantWSourceIntegral stage: prompts/constant-w-integral prompt 01, T5 and T6.
+``main.py``'s ConstantWSourceIntegral stage: prompts/constant-w-integral prompt 01, T5 and T6, and
+prompt 02, R4.
 
 ``main.py`` cannot be imported. Its two stages are read from its source with ``ast`` and run with
 stand-ins for the pool and the work pool, so what is compared is the work each would do.
@@ -8,6 +9,8 @@ stand-ins for the pool and the work pool, so what is compared is the work each w
     the triples that close a triangle, at every response redshift.
   * ``TestTheFlag`` (T6) -- without the flag nothing of the class is looked up.
   * ``TestTheBatch`` -- what is stored is not computed again, and both lookups name one key.
+  * ``TestTheBesselPhases`` (R4) -- the stage builds the Bessel phases, at its own b, and nothing else
+    in ``main.py`` does.
 
 No Ray, no store.
 """
@@ -16,16 +19,17 @@ import argparse
 import ast
 import io
 import itertools
+import time
 import unittest
 from contextlib import redirect_stdout
 from datetime import datetime
 from types import SimpleNamespace
 
 from ComputeTargets.tests.test_main_plumbing import MAIN_PY, load_main_py_functions
-from config.defaults import DEFAULT_FLOAT_PRECISION
+from config.defaults import DEFAULT_CONSTANT_W_B, DEFAULT_FLOAT_PRECISION
 from CosmologyConcepts import redshift, wavenumber
 from Units import Mpc_units
-from utilities import grouper
+from utilities import format_time, grouper
 
 CLASS = "ConstantWSourceIntegral"
 UNITS = Mpc_units()
@@ -38,7 +42,15 @@ def _exit_time(serial, k):
     )
 
 
-SOURCE_K = [_exit_time(n, k) for n, k in ((1, 1.0), (2, 2.0), (3, 5.0))]
+class _ExitTimes(list):
+    """wavenumber_exit_time_array: the exit times in ascending order, and the largest."""
+
+    @property
+    def max(self):
+        return self[-1]
+
+
+SOURCE_K = _ExitTimes(_exit_time(n, k) for n, k in ((1, 1.0), (2, 2.0), (3, 5.0)))
 RESPONSE_K = [_exit_time(n, k) for n, k in ((4, 0.5), (5, 3.0), (6, 40.0))]
 Z_RESPONSE = [redshift(store_id=n, z=z) for n, z in ((1, 10.0), (2, 100.0))]
 
@@ -129,9 +141,25 @@ class _Pool:
         return found
 
 
-def run_stage(flag, pool, args):
-    """Execute the stage under ``if args.<flag>:`` and return the titled work pools it ran."""
+ZEND = 0.1
+
+
+def _tau(z):
+    return 1.0 / (1.0 + z)
+
+
+def run_stage(flag, pool, args, b=DEFAULT_CONSTANT_W_B, built=None):
+    """
+    Execute the stage under ``if args.<flag>:`` and return the titled work pools it ran. ``b`` stands
+    for config.defaults' DEFAULT_CONSTANT_W_B, and ``built`` collects the Bessel phases asked for.
+    """
     _WorkPool.made = []
+    built = [] if built is None else built
+
+    def bessel_phase(nu, x_max, **accuracy):
+        built.append((nu, x_max, accuracy))
+        return f"phase {nu:g}"
+
     namespace = load_main_py_functions(
         ["closes_triangle", "source_integral_work_items"],
         {
@@ -148,12 +176,17 @@ def run_stage(flag, pool, args):
             "source_k_exit_times": SOURCE_K,
             "response_k_exit_times": RESPONSE_K,
             "model_proxy": "the model",
-            "b_value": 0.0,
+            "model_label": "the label of the model",
+            "bg_model": SimpleNamespace(functions=SimpleNamespace(tau=_tau)),
+            "zend": ZEND,
+            "time": time,
+            "format_time": format_time,
+            "DEFAULT_CONSTANT_W_B": b,
+            "bessel_phase": bessel_phase,
+            "BesselPhaseProxy": lambda phase: ("proxy", phase),
             "quad_atol": "the atol",
             "quad_rtol": "the rtol",
             "RunLabelTag": "the run label",
-            "Bessel_0pt5_proxy": "phase 1/2",
-            "Bessel_2pt5_proxy": "phase 5/2",
             # the source integral's own stage is run for its work items alone
             "build_QuadSourceIntegral_batch": lambda batch: None,
             "build_QuadSourceIntegral_label": None,
@@ -210,10 +243,13 @@ class TestTheFlag(unittest.TestCase):
     """T6."""
 
     def test_nothing_is_looked_up_without_it(self):
-        pool = _Pool()
+        pool, built = _Pool(), []
         args = _default_args()
-        self.assertEqual(run_stage("constant_w_integral_queue", pool, args), [])
+        self.assertEqual(
+            run_stage("constant_w_integral_queue", pool, args, built=built), []
+        )
         self.assertEqual(pool.calls, [])
+        self.assertEqual(built, [])
         # main.py's other queues are on by default: the parser above reads real defaults
         self.assertIs(args.quad_source_integral_queue, True)
 
@@ -270,7 +306,11 @@ class TestTheBatch(unittest.TestCase):
         self.assertEqual(len(refs), len(items) - len(stored))
         self.assertEqual(
             refs[0]["compute_payload"],
-            {"b": 0.0, "Bessel_0pt5": "phase 1/2", "Bessel_2pt5": "phase 5/2"},
+            {
+                "b": 0.0,
+                "Bessel_0pt5": ("proxy", "phase 0.5"),
+                "Bessel_2pt5": ("proxy", "phase 2.5"),
+            },
         )
 
     def test_the_label_can_be_built(self):
@@ -289,6 +329,47 @@ class TestTheBatch(unittest.TestCase):
         )
         label = namespace[node.name](obj)
         self.assertTrue(label.startswith(f"job-{CLASS}-b0-k0.5-q1-r2-zresponse10-"))
+
+
+class TestTheBesselPhases(unittest.TestCase):
+    """R4."""
+
+    def test_every_call_is_inside_the_stage(self):
+        def calls(scope):
+            return [
+                n.lineno
+                for n in ast.walk(scope)
+                if isinstance(n, ast.Call)
+                and isinstance(n.func, ast.Name)
+                and n.func.id == "bessel_phase"
+            ]
+
+        inside = calls(_stage("constant_w_integral_queue"))
+        self.assertEqual(len(inside), 2)
+        self.assertEqual(sorted(calls(ast.parse(MAIN_PY.read_text()))), sorted(inside))
+
+    def test_the_payload_has_the_phases_built_at_the_stages_b(self):
+        args = SimpleNamespace(constant_w_integral_queue=True, job_name="job")
+        pool, built = _Pool(), []
+        (queue,) = run_stage(
+            "constant_w_integral_queue", pool, args, b=0.25, built=built
+        )
+        (refs,) = queue.results
+        self.assertGreater(len(refs), 0)
+        for ref in refs:
+            self.assertEqual(
+                ref["compute_payload"],
+                {
+                    "b": 0.25,
+                    "Bessel_0pt5": ("proxy", "phase 0.75"),
+                    "Bessel_2pt5": ("proxy", "phase 2.75"),
+                },
+            )
+        self.assertEqual({payload["b"] for _, _, payload in pool.calls}, {0.25})
+        # up to the largest argument any source k reaches, with clearance, at 1e-12
+        x_max = 1.075 * (SOURCE_K.max.k.k * _tau(ZEND))
+        accuracy = {"phase_atol": 1e-12, "amplitude_rtol": 1e-12}
+        self.assertEqual(built, [(0.75, x_max, accuracy), (2.75, x_max, accuracy)])
 
 
 if __name__ == "__main__":

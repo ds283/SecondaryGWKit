@@ -637,13 +637,10 @@ def analytic_integral(
 
     cs_sq = (1.0 - b) / (1.0 + b) / 3.0
 
-    # atol and rtol are the caller's -- i.e. the QuadSourceIntegral row's own atol_serial and
-    # rtol_serial. They used to be dead arguments here, with 1e-21 / 1e-8 hardwired on both
-    # calls, so the stored tolerance columns did not describe analytic_rad (audit B6/QI-9). The
-    # pipeline supplies DEFAULT_QUADRATURE_ATOL and DEFAULT_QUADRATURE_RTOL (config/defaults.py).
-    # When that log was written they were 1e-25 and 1e-8, so the absolute tolerance was then 1e4
-    # tighter than the retired literal 1e-21; neither constant has that value now, and the 1e4 is
-    # a statement about that measurement only. Measured effect on analytic_rad and on runtime:
+    # atol and rtol are the ConstantWSourceIntegral's own, and part of its key, so both calls must
+    # receive them: a value computed at any other pair is not the one its key describes (audit
+    # B6/QI-9). main.py supplies DEFAULT_QUADRATURE_ATOL and DEFAULT_QUADRATURE_RTOL
+    # (config/defaults.py). Their measured effect on the value and on the runtime:
     # prompts/source-remediation/logs/09-qsi-errors-schema-tolerances.md.
     data0pt5 = _three_bessel_integrals(
         k,

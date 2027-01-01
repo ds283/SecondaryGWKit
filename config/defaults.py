@@ -187,8 +187,10 @@ DEFAULT_QUADRATURE_RTOL = 1e-7
 # over the phase-group Levin calls and the numeric_quad sub-intervals, at most
 # (1 + z_response) * 1e-32, and the stored column total_within_request tests the row against it:
 # total_abserr <= max(rtol * |total|, A_row) (ComputeTargets/QuadSourceIntegral.py,
-# QuadSourceIntegral.total_converged and total_within_request). The analytic calls each receive
-# the whole of it; analytic_rad is not in total, so they are not in A_row.
+# QuadSourceIntegral.total_converged and total_within_request).
+#
+# ConstantWSourceIntegral is keyed on this pair too. Each of its three-Bessel calls, "the analytic
+# calls" here and above, receives the whole of it.
 #
 # Where it binds, on 08's census (docs/levin-phase-floor/08/factfinding/out/tables/D-atol.md):
 # atol's share is the larger term of a call's request max(atol_i, rtol * |value|) on 28,430 of
@@ -203,6 +205,12 @@ DEFAULT_QUADRATURE_RTOL = 1e-7
 # it returns wrong answers on production geometry (docs/handover/QUADSOURCE-TOLERANCE-SWEEP.md
 # section 0, answer 1).
 DEFAULT_QUADRATURE_ATOL = 1e-32
+
+# The constant equation of state at which main.py computes ConstantWSourceIntegral, as
+# w = (1 - b)/(3(1 + b)): 0 is radiation, w = 1/3. It is part of that object's key, so
+# extract_QuadSourceIntegral_data.py reads it from here: with a value of its own it would find no
+# rows and report no error. That script's curve label states this w in words, so change both.
+DEFAULT_CONSTANT_W_B = 0.0
 
 # value of dtheta/dz where we will switch to a Levin integration strategy
 DEFAULT_LEVIN_THRESHOLD = 1.0

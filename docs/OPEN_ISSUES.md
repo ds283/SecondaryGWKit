@@ -1,6 +1,6 @@
 # Open issues — project-wide index
 
-**Last updated:** 2026-12-31 · **166 open** across twenty-two campaigns.
+**Last updated:** 2027-01-01 · **166 open** across twenty-two campaigns.
 
 This file exists so that an issue opened by one campaign is not lost when that campaign closes.
 It is an **index, not a record**: one line per issue, pointing at the campaign status board that
@@ -127,7 +127,7 @@ opened three `[27-…]` rows from its reading.
 | `[19-the-phase-differs-across-junction-depths-where-a-break-point-changes-side]` | handover | Under option (d), $R$ to $z = 0.1$ differs across junction depths by $2.16\times10^{-4}$ rad ($T$) and $6.89\times10^{-5}$ ($G$) at the $k$ whose break point lies in $K$'s band at some depths only; for $G$ the stop's $\delta$ does not absorb it. **Decided 2026-12-15:** production fixes $n = 5$; $G$'s unexplained sum stays open. |
 | `[26-depth-cap-unconverges-qcd-group-calls-whose-budget-is-met]` | handover | On QCD, 96 group calls report `converged` False only because a leaf is untrusted at `depth_max` = 20 with the budget met; they make `total_converged` False on 65 rows whose totals are right. A change would be 26R. Not assigned. |
 | `[26-tksourcesegment-getattr-recurses-when-unpickled]` | handover | `TkSourceSegment.__getattr__` reads `_parent` before cloudpickle restores it, and recurses; any tool that reloads a captured call holding one needs a guard. Not assigned. |
-| `[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]` | handover | The oracle `analytic_rad` reports itself unconverged on 605 of 6080 seam-band rows, `abserr` up to 342× its value, moving up to 0.68 between `rtol`s; it cannot judge `total` there. Not assigned. |
+| `[15-analytic-rad-is-unconverged-where-the-seam-band-disagrees]` | handover | The constant-$w$ oracle (`analytic_rad`, now `ConstantWSourceIntegral.value`, with its flag `converged`) reports itself unconverged on 605 of 6080 seam-band rows, `abserr` up to 342× its value, moving up to 0.68 between `rtol`s; it cannot judge `total` there. Not assigned. |
 | `[25-the-g-term-and-the-stored-rows-grow-with-x-resp]` | handover | On production's producers, Part A's stored-row error grows as $(1.8$–$4.5)\times10^{-16}\,x_{\rm resp}$ ($3.75\times10^{-8}$ of the envelope at $10^8$), and the residue's `G` term as $x_{\rm resp}^{0.9\text{–}1.1}$ ($2.7\times10^{-9}$ in $N$ at $10^8$). Production's $x\sim4\times10^{12}$ not measured. |
 | `[27-wkb-reference-production-z-init-lambdacdm-is-stale]` | handover | The test tree's LambdaCDM production $z_{\rm init}$ constant is $3.6\times10^{-13}$ off what the solver now gives, and its grid's digest is not A3 v2's. Not assigned. |
 | `[27-the-default-lambdacdm-grid-stores-unconsumed-fail-rows]` | handover — prompts 29 and 30 (assigned 2026-12-18) | `main.py`'s default LambdaCDM grid writes a `fail` policy row at the top response node of all 50 $k$, by $(N-1) \bmod 12$ arithmetic; none is consumed. Explains POLICY-GEOMETRY's 7 "unexplained" `fail` rows. **Narrowed 2026-12-24** by 29: 30's check must be on consumed rows only. |
@@ -165,7 +165,7 @@ they now pass `BesselPhaseGroup.levin_theta()`.
 
 | Issue | Board | Hook |
 |---|---|---|
-| `[06-analytic-rad-is-computed-at-the-callers-tolerance]` | qsi-phase-groups | The stored oracle column is computed at the row's own `atol`/`rtol` and moves up to ×1.25e+06 more than `total` does, so it is not comparable between rows. Measurement: `docs/tolerance-convergence/QUADSOURCE-READONLY.md` §2.1. |
+| `[06-analytic-rad-is-computed-at-the-callers-tolerance]` | qsi-phase-groups | **Narrowed 2027-01-01:** the oracle is now `ConstantWSourceIntegral.value`, with its tolerances in its own key. It is still computed at the source integrals' pair, and moves up to ×1.25e+06 more than `total` does; a fixed pair of its own is to be chosen. Measurement: `docs/tolerance-convergence/QUADSOURCE-READONLY.md` §2.1. |
 
 Prompt 01's own three entries are all closed. The one thing it left behind is a *different* call
 site and is indexed in §2 below.

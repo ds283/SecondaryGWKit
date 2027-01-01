@@ -73,7 +73,6 @@ def load_main_py_functions(names: Iterable[str], extra_globals: dict = None) -> 
         "List": List,
         "redshift": object,
         "wavenumber_exit_time": object,
-        "BesselPhaseProxy": object,
         "GkSourcePolicyData": object,
         "QuadSource": object,
         "TkNumericIntegration": object,
@@ -132,11 +131,6 @@ class StubIngredient:
         self.available = available
 
 
-class StubProxy:
-    def __init__(self, name: str):
-        self.name = name
-
-
 class QuadSourceIntegralPayloadTestCase(unittest.TestCase):
     """
     The caches are populated with more than one entry each, and with different objects for q and
@@ -180,10 +174,6 @@ class QuadSourceIntegralPayloadTestCase(unittest.TestCase):
             self.other_k.store_id: StubIngredient("decoy"),
         }
 
-        self.b_value = 0.0
-        self.Bessel_0pt5 = StubProxy("Bessel_0pt5")
-        self.Bessel_2pt5 = StubProxy("Bessel_2pt5")
-
     def build(self, q=None, r=None):
         return build_QuadSourceIntegral_payload(
             self.z_response,
@@ -194,9 +184,6 @@ class QuadSourceIntegralPayloadTestCase(unittest.TestCase):
             self.source_cache,
             self.Tk_numeric_cache,
             self.Tk_WKB_cache,
-            self.b_value,
-            self.Bessel_0pt5,
-            self.Bessel_2pt5,
         )
 
     def test_payload_supplies_exactly_the_required_keys(self):
@@ -222,13 +209,6 @@ class QuadSourceIntegralPayloadTestCase(unittest.TestCase):
         # q and r are distinct modes, so the numeric/WKB pairs must not be transposed
         self.assertIsNot(payload["Tq_numeric"], payload["Tr_numeric"])
         self.assertIsNot(payload["Tq_WKB"], payload["Tr_WKB"])
-
-    def test_b_and_the_bessel_proxies_pass_straight_through(self):
-        payload = self.build()
-
-        self.assertEqual(payload["b"], self.b_value)
-        self.assertIs(payload["Bessel_0pt5"], self.Bessel_0pt5)
-        self.assertIs(payload["Bessel_2pt5"], self.Bessel_2pt5)
 
     def test_q_equals_r_uses_the_same_transfer_function_objects(self):
         payload = self.build(q=self.q, r=self.q)

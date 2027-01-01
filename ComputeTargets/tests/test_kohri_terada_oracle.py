@@ -395,7 +395,7 @@ class TestPipeline(unittest.TestCase):
         limits on the claim:
           * it bounds the COMBINATION: a systematic Levin error cancelling against a compensating
             numeric_quad error would pass;
-          * it exercises the `total` path only. It does NOT reach analytic_rad's
+          * it exercises the `total` path only. It does NOT reach ConstantWSourceIntegral's
             _three_bessel_Levin, a separate code path, which is qsi-phase-groups'
             [06-analytic-rad-is-computed-at-the-callers-tolerance] and is untouched by this;
           * it is the EXACT flavour only, so the Levin algorithm is scored on exact ingredients

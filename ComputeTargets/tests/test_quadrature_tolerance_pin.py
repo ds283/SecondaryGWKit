@@ -28,6 +28,9 @@ so for this extractor it sees only `wavenumber_exit_time` and would not notice t
 querying `QuadSourceIntegral` under another target's tolerance (prompt 01 of
 `prompts/a3-v2-readiness`, deliberate breakage (iii)). The check below reads the extractor's own
 binding of `quad_atol`/`quad_rtol` and the call that passes them, and does not edit that module.
+
+The extractor's read of `ConstantWSourceIntegral`, which main.py computes at the same pair, is checked
+here for the same reason, with its shard key (`prompts/constant-w-integral` prompt 02, R5).
 """
 
 import ast
@@ -54,6 +57,23 @@ class TestProductionQuadratureTolerance(unittest.TestCase):
         self.assertEqual(DEFAULT_QUADRATURE_ATOL, 1e-32)
 
 
+def _reads_of(tree, class_name):
+    """Every `object_read_batch` call naming `class_name`."""
+    return [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "object_read_batch"
+        and any(
+            kw.arg == "ObjectClass"
+            and isinstance(kw.value, ast.Constant)
+            and kw.value.value == class_name
+            for kw in node.keywords
+        )
+    ]
+
+
 class TestExtractorQueriesUnderTheQuadraturePair(unittest.TestCase):
     """`extract_QuadSourceIntegral_data.py` must look the tolerance rows its reads are keyed on up
     under `DEFAULT_QUADRATURE_ATOL` / `DEFAULT_QUADRATURE_RTOL`, the constants `main.py` writes
@@ -71,19 +91,7 @@ class TestExtractorQueriesUnderTheQuadraturePair(unittest.TestCase):
     def test_the_quadsource_integral_read_passes_those_names(self):
         """The names bound above are the ones the `QuadSourceIntegral` read passes as its
         tolerance, so the binding is not a dead local."""
-        reads = [
-            node
-            for node in ast.walk(self.tree)
-            if isinstance(node, ast.Call)
-            and isinstance(node.func, ast.Attribute)
-            and node.func.attr == "object_read_batch"
-            and any(
-                kw.arg == "ObjectClass"
-                and isinstance(kw.value, ast.Constant)
-                and kw.value.value == "QuadSourceIntegral"
-                for kw in node.keywords
-            )
-        ]
+        reads = _reads_of(self.tree, "QuadSourceIntegral")
         self.assertTrue(reads, "no QuadSourceIntegral read_batch found")
         for call in reads:
             passed = {
@@ -92,6 +100,24 @@ class TestExtractorQueriesUnderTheQuadraturePair(unittest.TestCase):
                 if kw.arg in ("atol", "rtol") and isinstance(kw.value, ast.Name)
             }
             self.assertEqual(passed, {"atol": "quad_atol", "rtol": "quad_rtol"})
+
+    def test_the_constant_w_read_names_its_key(self):
+        """
+        R5. `ShardedPool.object_read_batch` puts the shard key into the payload, and the factory
+        filters on that k's `store_id`, which is a wavenumber's. Given the exit time it would match
+        another k's rows, or none, and raise nothing. Any other b or tolerance finds nothing too.
+        """
+        (call,) = _reads_of(self.tree, "ConstantWSourceIntegral")
+        passed = {kw.arg: ast.unparse(kw.value) for kw in call.keywords}
+        self.assertEqual(passed["shard_key"], "{'k': k_exit.k}")
+        self.assertEqual(passed["atol"], "quad_atol")
+        self.assertEqual(passed["rtol"], "quad_rtol")
+        self.assertEqual(passed["b"], "DEFAULT_CONSTANT_W_B")
+        self.assertEqual(passed["tags"], "run_selection.tags")
+        # every (q, r) and both redshifts of this k, in one read
+        self.assertEqual(
+            set(passed) & {"k", "q", "r", "z_response", "z_source_max"}, set()
+        )
 
 
 if __name__ == "__main__":
