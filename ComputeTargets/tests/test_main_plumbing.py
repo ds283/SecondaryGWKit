@@ -543,6 +543,7 @@ OBJECT_TYPE_TOLERANCES = {
     "GkNumericIntegration": ("Gk_numeric_atol", "Gk_numeric_rtol"),
     "TkNumericIntegration": ("Tk_numeric_atol", "Tk_numeric_rtol"),
     "QuadSourceIntegral": ("quad_atol", "quad_rtol"),
+    "ConstantWSourceIntegral": ("quad_atol", "quad_rtol"),
     # --- compute targets that carry none ---
     "BackgroundModel": NO_TOLERANCE,
     "GkWKBIntegration": NO_TOLERANCE,
@@ -583,6 +584,7 @@ EXPECTED_SITES = {
     "TkNumericIntegration": 7,
     "GkNumericIntegration": 3,
     "QuadSourceIntegral": 2,
+    "ConstantWSourceIntegral": 2,
     "GkWKBIntegration": 3,
     "TkWKBIntegration": 4,
     "GkSource": 7,
@@ -1120,6 +1122,10 @@ class ReaderToleranceAgreementTestCase(unittest.TestCase):
                     "DEFAULT_TK_NUMERIC_REL_TOLERANCE",
                 ),
                 "QuadSourceIntegral": (
+                    "DEFAULT_QUADRATURE_ATOL",
+                    "DEFAULT_QUADRATURE_RTOL",
+                ),
+                "ConstantWSourceIntegral": (
                     "DEFAULT_QUADRATURE_ATOL",
                     "DEFAULT_QUADRATURE_RTOL",
                 ),

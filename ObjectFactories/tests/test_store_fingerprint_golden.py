@@ -13,7 +13,9 @@ names.
 - `TestConfigFingerprint`: `config/fingerprint.py` and the config's naming of it.
 
 The golden files are under `data/`, one per format change, or per change of the fixture store's
-content, and never overwritten. `GOLDEN` is the current one, `qcd-consistent-eos` prompt 02's, at
+content, and never overwritten. `GOLDEN` is the current one,
+`constant-w-integral` prompt 01's, at format 10: the registry holds `ConstantWSourceIntegral`, and the
+fixture two rows of it. `GOLDEN_09` is `qcd-consistent-eos` prompt 02's, at
 format 9: the registry holds a third cosmology, and the fixture one row of it and one exit time on
 it. `GOLDEN_27` is handover prompt 27's, at format 8: the
 fixture's first `GkSourcePolicy` and `QuadSourcePolicy` rows hold `"maximize-WKB"` in place of
@@ -51,7 +53,8 @@ from StoreFixtures.real_store_fixtures import build_full_store
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data"
-GOLDEN = DATA / "full_store_fingerprint_qcd-consistent-eos-02.json"
+GOLDEN = DATA / "full_store_fingerprint_constant-w-integral-01.json"
+GOLDEN_09 = DATA / "full_store_fingerprint_qcd-consistent-eos-02.json"
 GOLDEN_27 = DATA / "full_store_fingerprint_handover-27.json"
 GOLDEN_08 = DATA / "full_store_fingerprint_handover-23.json"
 GOLDEN_07 = DATA / "full_store_fingerprint_handover-22.json"
@@ -159,7 +162,7 @@ class TestConfigFingerprint(_FullStores):
         self.assertIs(loaded, config.fingerprint.fingerprinter)
         self.assertIsInstance(loaded, DatastoreKitFingerprinter)
         self.assertEqual(loaded.fingerprint_format, FINGERPRINT_FORMAT)
-        self.assertEqual(FINGERPRINT_FORMAT, 9)
+        self.assertEqual(FINGERPRINT_FORMAT, 10)
         self.assertIs(loaded.factories, config.datastore.factories)
 
     def test_the_fingerprinter_takes_the_golden_fingerprint(self):
@@ -252,7 +255,7 @@ class TestConfigFingerprint(_FullStores):
         """qcd-consistent-eos prompt 02 registered a third cosmology. The fixture gained one row of
         it and one wavenumber_exit_time on it. No row that was there before moved.
         """
-        golden = json.loads(GOLDEN.read_text())
+        golden = json.loads(GOLDEN_09.read_text())
         old = json.loads(GOLDEN_27.read_text())
         self.assertEqual(
             (golden["fingerprint_format"], old["fingerprint_format"]), (9, 8)
@@ -271,6 +274,18 @@ class TestConfigFingerprint(_FullStores):
             golden["classes"][exit_time]["count"],
             old["classes"][exit_time]["count"] + 1,
         )
+
+    def test_format_10_moved_only_the_new_class(self):
+        """constant-w-integral prompt 01 registered ConstantWSourceIntegral, and the fixture gained
+        two rows of it, which differ in b alone. Nothing that was there before moved."""
+        golden = json.loads(GOLDEN.read_text())
+        old = json.loads(GOLDEN_09.read_text())
+        self.assertEqual(
+            (golden["fingerprint_format"], old["fingerprint_format"]), (10, 9)
+        )
+        new = golden["classes"].pop("ConstantWSourceIntegral")
+        self.assertEqual(new["count"], 2)
+        self.assertEqual(golden["classes"], old["classes"])
 
 
 if __name__ == "__main__":

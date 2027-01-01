@@ -41,6 +41,7 @@ from LiouvilleGreen.bessel_phase import bessel_phase
 from tools.filon_reference import production_edges
 
 QSI = importlib.import_module("ComputeTargets.QuadSourceIntegral")
+CWI = importlib.import_module("ComputeTargets.ConstantWSourceIntegral")
 
 _REPO = Path(__file__).resolve().parents[2]
 READER_PATH = _REPO / "docs/levin-phase-floor/08/measurement-add/scripts/knots_add.py"
@@ -205,8 +206,8 @@ class TestThreeBesselKnots(unittest.TestCase):
 
     def run_levin(self, min_eta, max_eta):
         recorder = Recorder()
-        with mock.patch.object(QSI, "adaptive_levin_sincos", recorder):
-            QSI._three_bessel_Levin(
+        with mock.patch.object(CWI, "adaptive_levin_sincos", recorder):
+            CWI._three_bessel_Levin(
                 self.k,
                 self.q,
                 self.r,

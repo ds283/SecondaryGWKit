@@ -781,6 +781,7 @@ READ_BATCH_ROUND_TRIPS = {
     "GkWKBIntegration.py:sqla_GkWKBValue_factory": "ObjectFactories.tests.test_value_reads_parent_key",
     "TkWKBIntegration.py:sqla_TkWKBValue_factory": "ObjectFactories.tests.test_value_reads_parent_key",
     "QuadSourceIntegral.py:sqla_QuadSourceIntegral_factory": "ObjectFactories.tests.test_integral_read_batch",
+    "ConstantWSourceIntegral.py:sqla_ConstantWSourceIntegral_factory": "ObjectFactories.tests.test_constant_w_source_integral_store",
     "OneLoopIntegral.py:sqla_OneLoopIntegral_factory": "ObjectFactories.tests.test_integral_read_batch",
 }
 

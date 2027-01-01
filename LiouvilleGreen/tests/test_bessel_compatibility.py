@@ -584,7 +584,7 @@ class TestRemovedAndRetainedMembers(unittest.TestCase):
 
 class TestSerialization(unittest.TestCase):
     """
-    ``BesselPhaseProxy`` (``ComputeTargets/QuadSourceIntegral.py:121``) puts the whole returned
+    ``BesselPhaseProxy`` (``ComputeTargets/ConstantWSourceIntegral.py``) puts the whole returned
     mapping through ``ray.put`` and ``ray.get`` in the worker, so every accessor has to survive a
     pickle round trip and return *bit-identical* values afterwards.
 

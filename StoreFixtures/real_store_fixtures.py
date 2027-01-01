@@ -926,6 +926,29 @@ def _full_shard0() -> RowSet:
         },
         _tags("QuadSourceIntegral_tags", "parent_serial", 1, (1, 2)),
         _tags("QuadSourceIntegral_tags", "parent_serial", 2, (1,)),
+        # two that differ in b alone, so b's place in the key is seen
+        {
+            "ConstantWSourceIntegral": [
+                {
+                    "serial": serial,
+                    "version": 1,
+                    "label": f"fixture-cwi-{serial}",
+                    "model_serial": 1,
+                    "b": b,
+                    "k_wavenumber_serial": 1,
+                    "q_wavenumber_serial": 1,
+                    "r_wavenumber_serial": 2,
+                    "z_response_serial": 3,
+                    "z_source_max_serial": 1,
+                    "atol_serial": 1,
+                    "rtol_serial": 2,
+                    "value": value,
+                }
+                for serial, b, value in ((1, 0.0, 1.0), (2, 0.2, 1.5))
+            ]
+        },
+        _tags("ConstantWSourceIntegral_tags", "parent_serial", 1, (1,)),
+        _tags("ConstantWSourceIntegral_tags", "parent_serial", 2, (1,)),
         # OneLoopIntegral 1 shares its serial with QuadSourceIntegral 1, and carries different
         # tags, so reading its tags from the wrong association table is visible
         {

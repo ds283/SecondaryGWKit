@@ -30,6 +30,10 @@ from ObjectFactories.BackgroundModel import (
     sqla_BackgroundModelTagAssociation_factory,
     sqla_BackgroundModelValue_factory,
 )
+from ObjectFactories.ConstantWSourceIntegral import (
+    sqla_ConstantWSourceIntegralTagAssociation_factory,
+    sqla_ConstantWSourceIntegral_factory,
+)
 from ObjectFactories.GkNumericIntegration import (
     sqla_GkNumericIntegration_factory,
     sqla_GkNumericValue_factory,
@@ -136,6 +140,8 @@ factories = {
     "QuadSourceValue": sqla_QuadSourceValue_factory,
     "QuadSourceIntegral": sqla_QuadSourceIntegral_factory,
     "QuadSourceIntegral_tags": sqla_QuadSourceIntegralTagAssociation_factory,
+    "ConstantWSourceIntegral": sqla_ConstantWSourceIntegral_factory,
+    "ConstantWSourceIntegral_tags": sqla_ConstantWSourceIntegralTagAssociation_factory,
     "OneLoopIntegral": sqla_OneLoopIntegral_factory,
     "OneLoopIntegral_tags": sqla_OneLoopIntegralTagAssociation_factory,
 }
@@ -152,6 +158,10 @@ drop_groups = {
     "quad-source-integral": [
         "QuadSourceIntegral",
         "QuadSourceIntegral_tags",
+    ],
+    "constant-w-integral": [
+        "ConstantWSourceIntegral",
+        "ConstantWSourceIntegral_tags",
     ],
     "1loop-integral": [
         "OneLoopIntegral",
@@ -201,6 +211,8 @@ serial_batch_sizes = {
     "QuadSourceValue": 7500,
     "QuadSourceIntegral": 10000,
     "QuadSourceIntegral_tags": 3000,
+    "ConstantWSourceIntegral": 10000,
+    "ConstantWSourceIntegral_tags": 3000,
     "OneLoopIntegral": 10000,
     "OneLoopIntegral_tags": 3000,
 }

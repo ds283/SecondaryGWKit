@@ -8,7 +8,7 @@ from unittest.mock import patch
 import numpy as np
 
 from AdaptiveLevin import adaptive_levin_sincos
-from ComputeTargets.QuadSourceIntegral import _three_bessel_integrals
+from ComputeTargets.ConstantWSourceIntegral import _three_bessel_integrals
 from ComputeTargets.QuadSourceIntegral_debug import bessel_function_plot
 from CosmologyConcepts import wavenumber
 from LiouvilleGreen import three_bessel_integrals as three_bessel_module

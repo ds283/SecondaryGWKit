@@ -63,6 +63,7 @@ DERIVED_CLASSES = (
     "GkSourcePolicyData",
     "QuadSource",
     "QuadSourceIntegral",
+    "ConstantWSourceIntegral",
     "OneLoopIntegral",
 )
 
@@ -697,12 +698,13 @@ class TestTheSizeIsBounded(_Fixture):
 
 class TestNothingElseChanged(_Fixture):
     def test_a_replicated_class_and_an_unreferenced_class_print_no_label(self):
-        # OneLoopIntegral has no sharded parent and nothing names it
+        # neither of these has a sharded parent, and nothing names them
+        alone = ("ConstantWSourceIntegral", "OneLoopIntegral")
         for verbose in (False, True):
             text = report(self.base, verbose)
             found = sections(text)
             for name, info in self.base.classes.items():
-                if info.replicated or name == "OneLoopIntegral":
+                if info.replicated or name in alone:
                     with self.subTest(cls=name, verbose=verbose):
                         section = found[name]
                         self.assertNotRegex(section.text, r"#\d")

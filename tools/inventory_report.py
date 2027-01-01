@@ -118,6 +118,7 @@ INVENTORY_CATEGORIES: List[Tuple[str, List[str]]] = [
             "GkSource",
             "GkSourcePolicyData",
             "QuadSourceIntegral",
+            "ConstantWSourceIntegral",
             "OneLoopIntegral",
         ],
     ),

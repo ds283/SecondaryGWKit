@@ -72,7 +72,7 @@ while the left-hand side is invariant. The prefactor must therefore be $a_0^2$, 
 written on the page. The dropped power enters through R2, which is written in the absorbed
 convention ($G_{\rm me} = -H(z')G_{\rm them}$ with $G_{\rm them}$ in the variable $a_0\eta$), while
 R13 keeps $a_0$ explicit ($dz' = -a_0H\,d\eta'$). In the code's variables `analytic_integral` in
-`ComputeTargets/QuadSourceIntegral.py` carries no $a_0$, which *is* the $a_0^2$ form. With $a_0^2$
+`ComputeTargets/ConstantWSourceIntegral.py` carries no $a_0$, which *is* the $a_0^2$ form. With $a_0^2$
 the source integral cancels the $Q_s/a_0^2$ of spec 03 R28 exactly (i.e. $Q_s$ is built from
 physical momenta), $h_s$ is $a_0$-independent as it must be, and the `NUM` 03/06 source integral
 equals $-Q_s/c^2$ times the `MAIN` 14 target (spec 05 R31), with $c^2 = (2+b)^2/(3+2b)^2$, as
@@ -384,7 +384,7 @@ in the second integral), both of which resolve to the reading above.
 
 **Author note (2026-09-07):** in comoving variables the prefactor must be $a_0^2$, not $a_0^1$
 (covariance test, §0 item 4). The page absorbed one power of $a_0$ in R2 while keeping $a_0$ explicit in
-R13. The code's `analytic_integral` (`ComputeTargets/QuadSourceIntegral.py`) is this formula in the
+R13. The code's `analytic_integral` (`ComputeTargets/ConstantWSourceIntegral.py`) is this formula in the
 variables $k/a_0$, $a_0\eta$, in which the $a_0$ disappears; it is **not** an $a_0 = 1$ normalisation.
 With $a_0^2$, R14 $= -\dfrac{a_0^2}{c^2}\times$ (`MAIN` 14 target, spec 05 R31), $c^2 = (2+b)^2/(3+2b)^2$.
 

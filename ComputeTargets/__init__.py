@@ -3,6 +3,10 @@ from .BackgroundModel import (
     BackgroundModelValue,
     ModelProxy,
 )
+from .ConstantWSourceIntegral import (
+    BesselPhaseProxy,
+    ConstantWSourceIntegral,
+)
 from .GkNumericIntegration import (
     GkNumericIntegration,
     GkNumericValue,
@@ -37,7 +41,6 @@ from .primitive_phase import (
     build_phi_samples,
 )
 from .QuadSourceIntegral import (
-    BesselPhaseProxy,
     QuadSourceIntegral,
 )
 from .TkNumericIntegration import (

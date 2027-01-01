@@ -69,6 +69,7 @@ INVENTORY_CLASSES = (
     "GkSourcePolicyData",
     "QuadSource",
     "QuadSourceIntegral",
+    "ConstantWSourceIntegral",
     "OneLoopIntegral",
 )
 

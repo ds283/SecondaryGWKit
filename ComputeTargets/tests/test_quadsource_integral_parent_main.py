@@ -474,22 +474,16 @@ def _keys(node: ast.Dict):
     return [k.value if isinstance(k, ast.Constant) else None for k in node.keys]
 
 
-# the work list as it stood before this prompt (9a18063), which the sweep script's BATCH_LINE
-# substitution filters: it must be kept exactly
-WORK_LIST = """        qsi_work_items = itertools.product(
+# the work list, and the line after it, which the sweep script's BATCH_LINE substitution replaces to
+# filter it: the two must stay adjacent and keep these names. The product and the triangle filter are
+# in source_integral_work_items since prompts/constant-w-integral prompt 01, which tests them
+# (test_constant_w_source_integral_main.py)
+WORK_LIST = """        qsi_work_items = source_integral_work_items(
             z_source_integral_response_sample,
-            itertools.combinations_with_replacement(source_k_exit_times, 2),
+            source_k_exit_times,
             response_k_exit_times,
+            label="QuadSourceIntegral",
         )
-        qsi_work_items = [(z, k, q, r) for z, (q, r), k in qsi_work_items]
-
-        # a (k, q, r) triple has no theta in [0, pi] realizing r = |k - q| unless it closes a
-        # triangle (spec 03 Sec 0.3); computing QuadSourceIntegral for such a triple is pure waste
-        num_before_triangle_filter = len(qsi_work_items)
-        qsi_work_items = [
-            (z, k, q, r) for z, k, q, r in qsi_work_items if closes_triangle(k, q, r)
-        ]
-        num_after_triangle_filter = len(qsi_work_items)
 """
 BATCH_LINE = '        qsi_work_batches = list(grouper(qsi_work_items, n=750, incomplete="fill"))\n'
 

@@ -79,7 +79,7 @@ while the left-hand side is invariant. The prefactor must therefore be $a_0^2$, 
 written on the page. The dropped power enters through R2, which is written in the absorbed
 convention ($G_{\rm me} = -H(z')G_{\rm them}$ with $G_{\rm them}$ in the variable $a_0\eta$), while
 R13 keeps $a_0$ explicit ($dz' = -a_0H\,d\eta'$). In the code's variables `analytic_integral` in
-`ComputeTargets/QuadSourceIntegral.py` carries no $a_0$, which *is* the $a_0^2$ form. With $a_0^2$
+`ComputeTargets/ConstantWSourceIntegral.py` carries no $a_0$, which *is* the $a_0^2$ form. With $a_0^2$
 the source integral cancels the $Q_s/a_0^2$ of spec 03 R28 exactly (i.e. $Q_s$ is built from
 physical momenta), $h_s$ is $a_0$-independent as it must be, and the `NUM` 03/06 source integral
 equals $-Q_s/c^2$ times the `MAIN` 14 target (spec 05 R31), with $c^2 = (2+b)^2/(3+2b)^2$, as

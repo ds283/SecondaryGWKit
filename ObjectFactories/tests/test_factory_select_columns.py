@@ -596,6 +596,8 @@ EXPECTED_COVERAGE = frozenset(
         "GkWKBIntegration.py:sqla_GkWKBValue_factory._build_impl_model.row_data",
         "GkWKBIntegration.py:sqla_GkWKBValue_factory._build_impl_serial.row_data",
         "GkWKBIntegration.py:sqla_GkWKBValue_factory.read_batch.row",
+        "ConstantWSourceIntegral.py:sqla_ConstantWSourceIntegral_factory.build.row_data",
+        "ConstantWSourceIntegral.py:sqla_ConstantWSourceIntegral_factory.read_batch.row",
         "OneLoopIntegral.py:sqla_OneLoopIntegral_factory.build.row_data",
         "OneLoopIntegral.py:sqla_OneLoopIntegral_factory.read_batch.row_data",
         # prompts/datastore-integrity prompt 09c: QuadSourceValue's labels-only model read

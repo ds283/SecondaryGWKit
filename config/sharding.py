@@ -34,6 +34,7 @@ sharded_tables = {
     "GkSourceValue": "k",
     "GkSourcePolicyData": "k",
     "QuadSourceIntegral": "k",
+    "ConstantWSourceIntegral": "k",
     "OneLoopIntegral": "k",
 }
 

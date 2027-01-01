@@ -55,11 +55,14 @@ from scipy.integrate import quad
 from scipy.interpolate import make_interp_spline
 
 from ComputeTargets.BackgroundModel import TablePrimitive
+from ComputeTargets.ConstantWSourceIntegral import (
+    BESSEL_ORDER_CHECK_TOL,
+    analytic_integral,
+)
 from ComputeTargets.GkSourcePolicyData import GK_PHASE_SIGN, GkSourceFunctions
 from ComputeTargets.QuadSource import QuadSourceFunctions, source_function
 from ComputeTargets.QuadSourceIntegral import (
     QuadSourceIntegral,
-    analytic_integral,
     evaluate_QuadSource_integral,
     phase_group_Levin_integral,
     build_partition,
@@ -67,7 +70,6 @@ from ComputeTargets.QuadSourceIntegral import (
     numeric_quad_integral,
     LEVIN_USE_THETA_DERIV,
     MIN_SUBINTERVAL_LOG_WIDTH,
-    BESSEL_ORDER_CHECK_TOL,
 )
 from ComputeTargets.handover import HANDOVER_OVERLAP_NODES
 from ComputeTargets.analytic_Gk import compute_analytic_G
@@ -112,6 +114,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 # of the package is the *class* (ComputeTargets/__init__.py re-exports it), so the module has to
 # be fetched explicitly.
 qsi_module = importlib.import_module("ComputeTargets.QuadSourceIntegral")
+
+# the module that holds analytic_integral and the three-Bessel calls since
+# prompts/constant-w-integral prompt 01: a spy on them has to be put there, because one on
+# qsi_module no longer reaches them
+cwi_module = importlib.import_module("ComputeTargets.ConstantWSourceIntegral")
 
 
 def w_of_b(b: float) -> float:
@@ -1692,13 +1699,13 @@ class TestTolerancePlumbing(unittest.TestCase):
     def test_analytic_integral_forwards_its_tolerances(self):
         case = Case(0.0, SHAPES[0], 100.0, exact=True)
         seen = []
-        real = qsi_module._three_bessel_integrals
+        real = cwi_module._three_bessel_integrals
 
         def spy(*args, **kwargs):
             seen.append((kwargs["nu_type"], kwargs["atol"], kwargs["rtol"]))
             return real(*args, **kwargs)
 
-        with patch.object(qsi_module, "_three_bessel_integrals", spy):
+        with patch.object(cwi_module, "_three_bessel_integrals", spy):
             self._call(case)
 
         print(f"\n[tolerances] _three_bessel_integrals saw {seen}")
@@ -1715,18 +1722,19 @@ class TestTolerancePlumbing(unittest.TestCase):
         seven siblings passed the caller's, making the four cancelling phase groups' error bars
         non-uniform. All eight now agree, and the constants are gone.
         """
-        self.assertFalse(hasattr(qsi_module, "LEVIN_ABSERR"))
-        self.assertFalse(hasattr(qsi_module, "LEVIN_RELERR"))
+        for module in (qsi_module, cwi_module):
+            self.assertFalse(hasattr(module, "LEVIN_ABSERR"))
+            self.assertFalse(hasattr(module, "LEVIN_RELERR"))
 
         case = Case(0.0, SHAPES[0], 100.0, exact=True)
         seen = []
-        real = qsi_module.adaptive_levin_sincos
+        real = cwi_module.adaptive_levin_sincos
 
         def spy(*args, **kwargs):
             seen.append((kwargs["notify_label"], kwargs["atol"], kwargs["rtol"]))
             return real(*args, **kwargs)
 
-        with patch.object(qsi_module, "adaptive_levin_sincos", spy):
+        with patch.object(cwi_module, "adaptive_levin_sincos", spy):
             self._call(case)
 
         labels = sorted(label for label, _, _ in seen)
@@ -1940,13 +1948,13 @@ class TestThreeBesselPhaseGroups(unittest.TestCase):
         B05, B25 = case.bessel_phase_data()
 
         seen = []
-        real = qsi_module.adaptive_levin_sincos
+        real = cwi_module.adaptive_levin_sincos
 
         def spy(*args, **kwargs):
             seen.append((kwargs["notify_label"], frozenset(kwargs["theta"].keys())))
             return real(*args, **kwargs)
 
-        with patch.object(qsi_module, "adaptive_levin_sincos", spy):
+        with patch.object(cwi_module, "adaptive_levin_sincos", spy):
             analytic_integral(
                 case.model,
                 case.k.k,
@@ -2008,7 +2016,7 @@ class TestThreeBesselPhaseGroups(unittest.TestCase):
         for label, coefficients in cases.items():
             with self.subTest(case=label):
                 phases, grid = self._build(coefficients)
-                group = qsi_module.BesselPhaseGroup(
+                group = cwi_module.BesselPhaseGroup(
                     phases, coefficients, PHASE_GROUP_SIGNS
                 )
                 legacy_theta, _, legacy_deriv = _legacy_qsi_group(phases, coefficients)
@@ -2163,7 +2171,7 @@ class TestThreeBesselPhaseGroups(unittest.TestCase):
         """
         coefficients = _phase_group_coefficients()["near-resonant"]
         phases, grid = self._build(coefficients)
-        group = qsi_module.BesselPhaseGroup(phases, coefficients, PHASE_GROUP_SIGNS)
+        group = cwi_module.BesselPhaseGroup(phases, coefficients, PHASE_GROUP_SIGNS)
         _, _, legacy_deriv = _legacy_qsi_group(phases, coefficients)
 
         top = float(np.log(grid[-1]))
@@ -2203,7 +2211,7 @@ class TestThreeBesselPhaseGroups(unittest.TestCase):
         B05, B25 = case.bessel_phase_data()
 
         rows = []
-        real = qsi_module.adaptive_levin_sincos
+        real = cwi_module.adaptive_levin_sincos
 
         def spy(*args, **kwargs):
             declared = real(*args, **kwargs)
@@ -2219,7 +2227,7 @@ class TestThreeBesselPhaseGroups(unittest.TestCase):
             rows.append((kwargs["notify_label"], silent["abserr"], declared["abserr"]))
             return declared
 
-        with patch.object(qsi_module, "adaptive_levin_sincos", spy):
+        with patch.object(cwi_module, "adaptive_levin_sincos", spy):
             analytic_integral(
                 case.model,
                 case.k.k,

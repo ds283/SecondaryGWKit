@@ -43,7 +43,8 @@ from config.datastore import factories
 # and its pieces (TkWKBPiece) among its value tables. Format 8: handover prompt 23 did the same for
 # GkWKBIntegration: the exact phase's settings in its key, and its pieces (GkWKBPiece) among its
 # value tables. Format 9: qcd-consistent-eos prompt 02 added the class QCD_Consistent_Cosmology, and
-# with it a third cosmology type that wavenumber_exit_time and BackgroundModel may refer to
+# with it a third cosmology type that wavenumber_exit_time and BackgroundModel may refer to. Format 10:
+# constant-w-integral prompt 01 added the class ConstantWSourceIntegral
 #
 # Since runregistry-extraction prompt 06 (2026-10-15), the history above stands here verbatim,
 # moved from the registry package's `stores.py`, which that prompt deleted. The golden files are
@@ -51,7 +52,7 @@ from config.datastore import factories
 # current one. The encoding and the digest are DatastoreKit's, versioned by its `ENCODING_FORMAT`
 # and recorded beside the digest as `encoding_format`; a change there does not bump this number. A
 # change to what the inventory records still does, with a new golden file beside the old ones.
-FINGERPRINT_FORMAT = 9
+FINGERPRINT_FORMAT = 10
 
 # The spec pin (runregistry-extraction prompt 07; README §6.1, Q5). For each format that has a pin:
 # [class, SHA-256] for every class of the registry whose factory declares an `inventory_spec()`, in
@@ -393,6 +394,97 @@ SPEC_DIGESTS = {
         [
             "QuadSourceIntegral",
             "324451ac2570aecc7c2d2092f21127984a0561f73fd5b47fd35809f27d12b016",
+        ],
+        [
+            "OneLoopIntegral",
+            "d94934bae9fc463513c17f9bc8314ac2d9eb5f64d455742a548f7239ae926a7c",
+        ],
+    ],
+    10: [
+        ["version", "02929e9353a2d7ed737e0c5336dd29b1bc64bf84693f865600ba6c66f455ec10"],
+        [
+            "store_tag",
+            "02929e9353a2d7ed737e0c5336dd29b1bc64bf84693f865600ba6c66f455ec10",
+        ],
+        [
+            "redshift",
+            "3e69e5a912303825acefccda1d940e339b9c295f1546be999265b5b63af82ffb",
+        ],
+        [
+            "wavenumber",
+            "a0ec49ae295f96dce452251db775e7951d3e3383dccef69deea14d806df0fb29",
+        ],
+        [
+            "wavenumber_exit_time",
+            "68e19a91a5b29f3f8822af4a6f6ca4441aff0e92843b32c40ec73c37dcf649d7",
+        ],
+        [
+            "tolerance",
+            "38ff5e8bf9db7d5594c3f35c38dba28114a5661a284645cc875c4f0f93a7a55f",
+        ],
+        [
+            "LambdaCDM",
+            "af013d6dd11cfa2e7e8743baf708c582bb7950f39d715cb2c9eee46f1b36e4b0",
+        ],
+        [
+            "QCD_Cosmology",
+            "f9b29777a4c621a7e76dec8b57ce7bb66802681acc7ae836ae0c8d4cdade544c",
+        ],
+        [
+            "QCD_Consistent_Cosmology",
+            "b16614b08576222f2670a344ca0ad71dedc39076b558e1eea69f077f974df86c",
+        ],
+        [
+            "IntegrationSolver",
+            "6b7d69e652c00050e30d75431c082d6b984460925f3280d16ca636e2b843c402",
+        ],
+        [
+            "BackgroundModel",
+            "5e39f69746a742356567f5e4be34cf51347f32333be999f8636bed2b81e844d7",
+        ],
+        [
+            "TkNumericIntegration",
+            "71826ae42648e32916520f835de3201ddd82f97559ecc4d4630b9d66232803a6",
+        ],
+        [
+            "TkWKBIntegration",
+            "5d04d77dd98fb83378fe6512ff921b0052af3f07383399f88e6e1adfd182ccc8",
+        ],
+        [
+            "GkNumericIntegration",
+            "24b1b18adab8d7d21b1aff0e9c84c428563686c6a6f8efc9e8cc605b457dd47b",
+        ],
+        [
+            "GkWKBIntegration",
+            "972603bdb8401006638c7e155fc44e742874b798a5394670a7d6f6e4cd8e7c01",
+        ],
+        [
+            "GkSourcePolicy",
+            "419062a9ba9de0e977c66458089accffef803ab6e4c7eea7d5233bf9d355c3d9",
+        ],
+        [
+            "GkSourcePolicyData",
+            "8bf4b980bf27ca3b38433f92ba3cfed5a8c32e0d3e1e955363434f04eb2bb612",
+        ],
+        [
+            "GkSource",
+            "1bee7981b7f4b4d4f46bafc452b09fa33b25cb0591177298da25972a0ea9236e",
+        ],
+        [
+            "QuadSourcePolicy",
+            "419062a9ba9de0e977c66458089accffef803ab6e4c7eea7d5233bf9d355c3d9",
+        ],
+        [
+            "QuadSource",
+            "8bc871a108497953affca87e4329330a45405b56df59e2a28e1b8103283a0f4b",
+        ],
+        [
+            "QuadSourceIntegral",
+            "324451ac2570aecc7c2d2092f21127984a0561f73fd5b47fd35809f27d12b016",
+        ],
+        [
+            "ConstantWSourceIntegral",
+            "e1515b8e2f1bf19c9cb017f2550ed6fbc9aca55c7b0a0d6d9e10c31f8dc66df0",
         ],
         [
             "OneLoopIntegral",

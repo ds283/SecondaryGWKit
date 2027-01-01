@@ -135,7 +135,7 @@ class TestIdentical(_StoreTest):
         # every class of the inventory, every table accounted for, every reference resolvable:
         # the production schema's classes are all matchable by identity
         self.assertEqual(report["not_compared"], [])
-        self.assertEqual(len(report["classes"]), 22)
+        self.assertEqual(len(report["classes"]), 23)
         compared_values = 0
         for name, c in report["classes"].items():
             self.assertTrue(c["identical"], name)

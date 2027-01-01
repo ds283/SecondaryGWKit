@@ -21,6 +21,7 @@ from ComputeTargets import (
     GkWKBValue,
     GkSource,
     QuadSourceIntegral,
+    ConstantWSourceIntegral,
     GkSourceProxy,
     GkSourcePolicyData,
     ModelProxy,
@@ -223,6 +224,16 @@ parser.add_argument(
     help="run the QuadSourceIntegral work queue",
 )
 parser.add_argument(
+    "--constant-w-integral-queue",
+    action=argparse.BooleanOptionalAction,
+    default=False,
+    help=(
+        "run the ConstantWSourceIntegral work queue: the source integral of a universe of constant "
+        "w (radiation), for comparison with each QuadSourceIntegral. It needs nothing from the "
+        "other queues but the background, so it can be run later on a finished store"
+    ),
+)
+parser.add_argument(
     "--zend",
     type=float,
     default=DEFAULT_ZEND,
@@ -353,6 +364,35 @@ def closes_triangle(
 
     tol = DEFAULT_FLOAT_PRECISION * max(k_val, q_val, r_val)
     return (abs(q_val - r_val) - tol) <= k_val <= (q_val + r_val + tol)
+
+
+def source_integral_work_items(
+    z_response_sample, source_k_exit_times, response_k_exit_times, label: str
+) -> list:
+    """The (z_response, k, q, r) for which there is a source time integral. The QuadSourceIntegral
+    and ConstantWSourceIntegral stages both take their work from here, so that the second has a row
+    to compare with every row of the first.
+    """
+    # by placing the shard key last in the product, the idea is to balance out how many shards get used in each
+    # batch of work. The intention is to balance the load on the datastore, to help maximize throughput.
+    work_items = itertools.product(
+        z_response_sample,
+        itertools.combinations_with_replacement(source_k_exit_times, 2),
+        response_k_exit_times,
+    )
+    work_items = [(z, k, q, r) for z, (q, r), k in work_items]
+
+    # a (k, q, r) triple has no theta in [0, pi] realizing r = |k - q| unless it closes a
+    # triangle (spec 03 Sec 0.3); computing an integral for such a triple is pure waste
+    num_before_triangle_filter = len(work_items)
+    work_items = [(z, k, q, r) for z, k, q, r in work_items if closes_triangle(k, q, r)]
+    num_after_triangle_filter = len(work_items)
+    print(
+        f"   @@ {label} triangle filter: kept {num_after_triangle_filter} of "
+        f"{num_before_triangle_filter} (k,q,r) triples "
+        f"({100.0 * num_after_triangle_filter / num_before_triangle_filter:.2f}%)"
+    )
+    return work_items
 
 
 def build_QuadSourceIntegral_payload(
@@ -4127,26 +4167,11 @@ def run_pipeline(
         return qsi.compute(payload=payload, label=label)
 
     if args.quad_source_integral_queue:
-        # by placing the shard key last in the product, the idea is to balance out how many shards get used in each
-        # batch of work. The intention is to balance the load on the datastore, to help maximize throughput.
-        qsi_work_items = itertools.product(
+        qsi_work_items = source_integral_work_items(
             z_source_integral_response_sample,
-            itertools.combinations_with_replacement(source_k_exit_times, 2),
+            source_k_exit_times,
             response_k_exit_times,
-        )
-        qsi_work_items = [(z, k, q, r) for z, (q, r), k in qsi_work_items]
-
-        # a (k, q, r) triple has no theta in [0, pi] realizing r = |k - q| unless it closes a
-        # triangle (spec 03 Sec 0.3); computing QuadSourceIntegral for such a triple is pure waste
-        num_before_triangle_filter = len(qsi_work_items)
-        qsi_work_items = [
-            (z, k, q, r) for z, k, q, r in qsi_work_items if closes_triangle(k, q, r)
-        ]
-        num_after_triangle_filter = len(qsi_work_items)
-        print(
-            f"   @@ QuadSourceIntegral triangle filter: kept {num_after_triangle_filter} of "
-            f"{num_before_triangle_filter} (k,q,r) triples "
-            f"({100.0 * num_after_triangle_filter / num_before_triangle_filter:.2f}%)"
+            label="QuadSourceIntegral",
         )
 
         # chunk size may need tuning for the cluster in use.
@@ -4173,6 +4198,116 @@ def run_pipeline(
             process_batch_size=100,
         )
         QuadSourceIntegral_queue.run()
+
+    # STEP 9
+    # OPTIONALLY, CALCULATE THE SAME SOURCE INTEGRALS IN A UNIVERSE OF CONSTANT w, FOR COMPARISON
+    # (ComputeTargets/ConstantWSourceIntegral.py). Nothing from the T, G or source stages is used
+    def build_ConstantWSourceIntegral_batch(batch):
+        # grouper may fill with None values, so we need to strip those out
+        batch = [x for x in batch if x is not None]
+
+        # bin by k, which is the shard key, so that each existence query goes to one shard. The
+        # object is keyed on wavenumbers, not on exit times
+        binned_batch = {}
+        for z_response, k, q, r in batch:
+            binned_batch.setdefault(k.k, []).append((z_response, q.k, r.k))
+
+        # freeze k labels in a defined order, so we are guaranteed to know what order they come back in
+        k_keys = list(binned_batch.keys())
+
+        query_batch = [
+            {
+                "shard_key": {"k": k},
+                "payload": [
+                    {
+                        "model": model_proxy,
+                        "b": b_value,
+                        "q": q,
+                        "r": r,
+                        "z_response": z_response,
+                        "z_source_max": z_source_integral_max_z,
+                        "atol": quad_atol,
+                        "rtol": quad_rtol,
+                        "tags": [RunLabelTag],
+                    }
+                    for z_response, q, r in binned_batch[k]
+                ],
+            }
+            for k in k_keys
+        ]
+
+        query_queue = RayWorkPool(
+            pool,
+            query_batch,
+            task_builder=lambda x: pool.object_get_vectorized(
+                "ConstantWSourceIntegral", x["shard_key"], payload_data=x["payload"]
+            ),
+            available_handler=None,
+            compute_handler=None,
+            store_handler=None,
+            persist_handler=None,
+            validation_handler=None,
+            label_builder=None,
+            title=None,
+            store_results=True,
+            create_batch_size=20,
+            process_batch_size=20,
+        )
+        query_queue.run()
+
+        return [
+            {
+                "ref": pool.object_get(
+                    "ConstantWSourceIntegral",
+                    model=model_proxy,
+                    b=b_value,
+                    k=k,
+                    q=q,
+                    r=r,
+                    z_response=z_response,
+                    z_source_max=z_source_integral_max_z,
+                    atol=quad_atol,
+                    rtol=quad_rtol,
+                    tags=[RunLabelTag],
+                ),
+                "compute_payload": {
+                    "b": b_value,
+                    "Bessel_0pt5": Bessel_0pt5_proxy,
+                    "Bessel_2pt5": Bessel_2pt5_proxy,
+                },
+            }
+            for k, query_outcomes in zip(k_keys, query_queue.results)
+            for obj, (z_response, q, r) in zip(query_outcomes, binned_batch[k])
+            if not obj.available
+        ]
+
+    def build_ConstantWSourceIntegral_label(cwi: ConstantWSourceIntegral):
+        return f"{args.job_name}-ConstantWSourceIntegral-b{cwi.b:.3g}-k{cwi.k.k_inv_Mpc:.3g}-q{cwi.q.k_inv_Mpc:.3g}-r{cwi.r.k_inv_Mpc:.3g}-zresponse{cwi.z_response.z:.5g}-{datetime.now().replace(microsecond=0).isoformat()}"
+
+    if args.constant_w_integral_queue:
+        cwi_work_items = source_integral_work_items(
+            z_source_integral_response_sample,
+            source_k_exit_times,
+            response_k_exit_times,
+            label="ConstantWSourceIntegral",
+        )
+        cwi_work_batches = list(grouper(cwi_work_items, n=750, incomplete="fill"))
+
+        ConstantWSourceIntegral_queue = RayWorkPool(
+            pool,
+            cwi_work_batches,
+            task_builder=build_ConstantWSourceIntegral_batch,
+            validation_handler=None,
+            label_builder=build_ConstantWSourceIntegral_label,
+            title="CALCULATE CONSTANT-w SOURCE INTEGRALS",
+            store_results=False,
+            create_batch_size=1,  # the work queue is already batched into chunks
+            notify_batch_size=2000,
+            notify_min_time_interval=MIN_NOTIFY_INTERVAL,
+            max_task_queue=1000,
+            process_batch_size=100,
+        )
+        ConstantWSourceIntegral_queue.run()
 
 
 # construct a ShardedPool to orchestrate database access
