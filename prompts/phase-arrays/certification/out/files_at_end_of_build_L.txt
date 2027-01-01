@@ -1,0 +1,5 @@
+var/datastores/phase-arrays-02-lcdm-shard0000.sqlite
+var/datastores/phase-arrays-02-lcdm-shard0001.sqlite
+var/datastores/phase-arrays-02-lcdm-shard0002.sqlite
+var/datastores/phase-arrays-02-lcdm-shard0003.sqlite
+var/datastores/phase-arrays-02-lcdm.sqlite

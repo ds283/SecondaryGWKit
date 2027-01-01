@@ -1,0 +1,9 @@
+consistent
+  with a Levin part: 743 rows; compute_time 46392.76 -> 6379.75 s; analytic 2900.83 -> 2165.11 s; longest 114.759 -> 16.469 s; before/after min 1.59 median 7.16 max 11.08; slower 0, by 0.00 s in all and 0.000 at most
+  without: 319 rows; compute_time 141.47 -> 106.24 s; analytic 100.53 -> 60.46 s; longest 5.478 -> 3.221 s; before/after min 0.39 median 0.92 max 1.90; slower 250, by 4.12 s in all and 0.190 at most
+lcdm
+  with a Levin part: 573 rows; compute_time 10679.39 -> 2968.27 s; analytic 2525.53 -> 1756.23 s; longest 30.451 -> 9.219 s; before/after min 1.68 median 3.60 max 5.35; slower 0, by 0.00 s in all and 0.000 at most
+  without: 291 rows; compute_time 141.56 -> 87.00 s; analytic 136.60 -> 81.58 s; longest 4.735 -> 2.638 s; before/after min 0.73 median 0.94 max 1.89; slower 192, by 0.34 s in all and 0.006 at most
+qcd
+  with a Levin part: 826 rows; compute_time 145395.46 -> 42687.55 s; analytic 3182.52 -> 2368.93 s; longest 667.202 -> 209.666 s; before/after min 1.16 median 3.46 max 4.83; slower 0, by 0.00 s in all and 0.000 at most
+  without: 335 rows; compute_time 243.62 -> 199.37 s; analytic 120.44 -> 72.51 s; longest 6.136 -> 3.586 s; before/after min 0.75 median 0.98 max 1.71; slower 239, by 3.78 s in all and 0.116 at most

@@ -1,0 +1,4328 @@
+{
+ "a": "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/consistent-eos-04-consistent.sqlite",
+ "b": "/Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/phase-arrays-02-consistent.sqlite",
+ "volatile_declared": {
+  "BackgroundModel": {
+   "columns": [
+    "compute_time",
+    "max_RHS_time",
+    "mean_RHS_time",
+    "min_RHS_time"
+   ],
+   "json_keys": []
+  },
+  "GkNumericIntegration": {
+   "columns": [
+    "compute_time",
+    "label",
+    "max_RHS_time",
+    "mean_RHS_time",
+    "min_RHS_time"
+   ],
+   "json_keys": []
+  },
+  "GkSource": {
+   "columns": [
+    "label",
+    "parents_digest"
+   ],
+   "json_keys": []
+  },
+  "GkWKBIntegration": {
+   "columns": [
+    "label",
+    "stage_1_compute_time",
+    "stage_1_max_RHS_time",
+    "stage_1_mean_RHS_time",
+    "stage_1_min_RHS_time",
+    "stage_2_compute_time",
+    "stage_2_max_RHS_time",
+    "stage_2_mean_RHS_time",
+    "stage_2_min_RHS_time"
+   ],
+   "json_keys": []
+  },
+  "OneLoopIntegral": {
+   "columns": [
+    "compute_time"
+   ],
+   "json_keys": []
+  },
+  "QuadSource": {
+   "columns": [
+    "compute_time",
+    "label"
+   ],
+   "json_keys": []
+  },
+  "QuadSourceIntegral": {
+   "columns": [
+    "WKB_Levin_elapsed",
+    "analytic_compute_time",
+    "compute_time",
+    "label",
+    "numeric_quad_compute_time",
+    "numeric_quad_max_RHS_time",
+    "numeric_quad_mean_RHS_time",
+    "numeric_quad_min_RHS_time"
+   ],
+   "json_keys": [
+    "compute_time",
+    "elapsed"
+   ]
+  },
+  "TkNumericIntegration": {
+   "columns": [
+    "compute_time",
+    "label",
+    "max_RHS_time",
+    "mean_RHS_time",
+    "min_RHS_time"
+   ],
+   "json_keys": []
+  },
+  "TkWKBIntegration": {
+   "columns": [
+    "friction_compute_time",
+    "friction_max_RHS_time",
+    "friction_mean_RHS_time",
+    "friction_min_RHS_time",
+    "label",
+    "stage_1_compute_time",
+    "stage_1_max_RHS_time",
+    "stage_1_mean_RHS_time",
+    "stage_1_min_RHS_time",
+    "stage_2_compute_time",
+    "stage_2_max_RHS_time",
+    "stage_2_mean_RHS_time",
+    "stage_2_min_RHS_time"
+   ],
+   "json_keys": []
+  },
+  "wavenumber_exit_time": {
+   "columns": [
+    "compute_time"
+   ],
+   "json_keys": []
+  }
+ },
+ "classes": {
+  "version": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 1,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "store_tag": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 10,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "redshift": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 1417,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "wavenumber": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 3,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "tolerance": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 7,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "LambdaCDM": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 1,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "QCD_Cosmology": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 1,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "QCD_Consistent_Cosmology": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 1,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "IntegrationSolver": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 7,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "GkSourcePolicy": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 2,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "QuadSourcePolicy": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 2,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "wavenumber_exit_time": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 3,
+    "volatile_only": 3,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {
+     "compute_time": {
+      "count": 3,
+      "max_abs_delta": 0.0001265411265194416,
+      "max_rel_delta": 0.10792795562222654
+     }
+    },
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "BackgroundModel": {
+   "identical": true,
+   "replicated": true,
+   "rows": {
+    "identical": 1,
+    "volatile_only": 1,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {
+     "compute_time": {
+      "count": 1,
+      "max_abs_delta": 0.008886000141501427,
+      "max_rel_delta": 0.047788764232829635
+     },
+     "max_RHS_time": {
+      "count": 1,
+      "max_abs_delta": 2.1458137780427933e-05,
+      "max_rel_delta": 0.44627050688566505
+     },
+     "mean_RHS_time": {
+      "count": 1,
+      "max_abs_delta": 2.0869214043000144e-07,
+      "max_rel_delta": 0.0598688345403666
+     },
+     "min_RHS_time": {
+      "count": 1,
+      "max_abs_delta": 2.0954757928848267e-07,
+      "max_rel_delta": 0.0838301043219076
+     }
+    },
+    "rows": []
+   },
+   "values": {
+    "BackgroundModelValue": {
+     "identical": 1417,
+     "volatile_only": 0,
+     "differ": 0,
+     "n_only_in_a": 0,
+     "n_only_in_b": 0,
+     "n_unmatched": 0,
+     "only_in_a": [],
+     "only_in_b": [],
+     "unmatched": [],
+     "columns_only_in_a": [],
+     "columns_only_in_b": [],
+     "columns": {},
+     "volatile": {},
+     "rows": []
+    }
+   },
+   "unresolvable_columns": []
+  },
+  "TkNumericIntegration": {
+   "identical": true,
+   "replicated": false,
+   "rows": {
+    "identical": 3,
+    "volatile_only": 3,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {
+     "compute_time": {
+      "count": 3,
+      "max_abs_delta": 0.014988040551543236,
+      "max_rel_delta": 0.06045362500134481
+     },
+     "label": {
+      "count": 3
+     },
+     "max_RHS_time": {
+      "count": 3,
+      "max_abs_delta": 0.00022087479010224342,
+      "max_rel_delta": 0.09312243708382521
+     },
+     "mean_RHS_time": {
+      "count": 3,
+      "max_abs_delta": 1.1776395431500895e-06,
+      "max_rel_delta": 0.07497621324534902
+     },
+     "min_RHS_time": {
+      "count": 3,
+      "max_abs_delta": 1.0416842997074127e-06,
+      "max_rel_delta": 0.07102714716621686
+     }
+    },
+    "rows": []
+   },
+   "values": {
+    "TkNumericValue": {
+     "identical": 1491,
+     "volatile_only": 0,
+     "differ": 0,
+     "n_only_in_a": 0,
+     "n_only_in_b": 0,
+     "n_unmatched": 0,
+     "only_in_a": [],
+     "only_in_b": [],
+     "unmatched": [],
+     "columns_only_in_a": [],
+     "columns_only_in_b": [],
+     "columns": {},
+     "volatile": {},
+     "rows": []
+    }
+   },
+   "unresolvable_columns": []
+  },
+  "TkWKBIntegration": {
+   "identical": true,
+   "replicated": false,
+   "rows": {
+    "identical": 3,
+    "volatile_only": 3,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {
+     "label": {
+      "count": 3
+     },
+     "stage_1_compute_time": {
+      "count": 3,
+      "max_abs_delta": 0.12296491675078869,
+      "max_rel_delta": 0.07069958261721218
+     },
+     "stage_2_compute_time": {
+      "count": 3,
+      "max_abs_delta": 0.020444125402718782,
+      "max_rel_delta": 0.0862958283404739
+     }
+    },
+    "rows": []
+   },
+   "values": {
+    "TkWKBPiece": {
+     "identical": 3,
+     "volatile_only": 0,
+     "differ": 0,
+     "n_only_in_a": 0,
+     "n_only_in_b": 0,
+     "n_unmatched": 0,
+     "only_in_a": [],
+     "only_in_b": [],
+     "unmatched": [],
+     "columns_only_in_a": [],
+     "columns_only_in_b": [],
+     "columns": {},
+     "volatile": {},
+     "rows": []
+    },
+    "TkWKBValue": {
+     "identical": 2799,
+     "volatile_only": 0,
+     "differ": 0,
+     "n_only_in_a": 0,
+     "n_only_in_b": 0,
+     "n_unmatched": 0,
+     "only_in_a": [],
+     "only_in_b": [],
+     "unmatched": [],
+     "columns_only_in_a": [],
+     "columns_only_in_b": [],
+     "columns": {},
+     "volatile": {},
+     "rows": []
+    }
+   },
+   "unresolvable_columns": []
+  },
+  "GkNumericIntegration": {
+   "identical": true,
+   "replicated": false,
+   "rows": {
+    "identical": 1546,
+    "volatile_only": 1546,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {
+     "compute_time": {
+      "count": 1546,
+      "max_abs_delta": 0.22798062581568956,
+      "max_rel_delta": 1.0479376497638848
+     },
+     "label": {
+      "count": 1546
+     },
+     "max_RHS_time": {
+      "count": 1545,
+      "max_abs_delta": 0.035578290931880474,
+      "max_rel_delta": 14.970807875368239
+     },
+     "mean_RHS_time": {
+      "count": 1546,
+      "max_abs_delta": 1.180640542075632e-05,
+      "max_rel_delta": 1.1584874334684538
+     },
+     "min_RHS_time": {
+      "count": 1544,
+      "max_abs_delta": 9.587965905666351e-07,
+      "max_rel_delta": 0.10406553398058252
+     }
+    },
+    "rows": []
+   },
+   "values": {
+    "GkNumericValue": {
+     "identical": 45970,
+     "volatile_only": 0,
+     "differ": 0,
+     "n_only_in_a": 0,
+     "n_only_in_b": 0,
+     "n_unmatched": 0,
+     "only_in_a": [],
+     "only_in_b": [],
+     "unmatched": [],
+     "columns_only_in_a": [],
+     "columns_only_in_b": [],
+     "columns": {},
+     "volatile": {},
+     "rows": []
+    }
+   },
+   "unresolvable_columns": []
+  },
+  "GkWKBIntegration": {
+   "identical": false,
+   "replicated": false,
+   "rows": {
+    "identical": 4223,
+    "volatile_only": 4223,
+    "differ": 28,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {
+     "metadata": {
+      "count": 28,
+      "json_keys": {
+       "reused": 28
+      }
+     }
+    },
+    "volatile": {
+     "label": {
+      "count": 4251
+     },
+     "stage_1_compute_time": {
+      "count": 4251,
+      "max_abs_delta": 0.44231870817020535,
+      "max_rel_delta": 63.81245488440229
+     },
+     "stage_2_compute_time": {
+      "count": 4251,
+      "max_abs_delta": 0.03127975016832352,
+      "max_rel_delta": 1.0572692442454037
+     }
+    },
+    "rows": [
+     {
+      "identity": "c825cfec0d346e91e588e15b69d1cc1fa125bcb7ff88f32f4025906f74681896",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 1.6567928073078274e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 1.6567928073078274e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "5023ede74f7d704068a972760d29f4f7760c7a8f50a9162a17828c8e0ea5198b",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 2.2350162975413268e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 2.2350162975413268e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "d8d4fa5e64cf1b27152666992f779f8611e549124d6fd5d92550b57061d9b158",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 1.5822178448501434e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 1.5822178448501434e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "15a6a9e2b925172b8c6094b5ca68b589b1d0769beee3aa7451d7b29ef4c5d9c0",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 3.0150407632396176e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 3.0150407632396176e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "683e7b1675f56dcf6eea14a83f43d5723e85ec1a54ddcb8a0a773172184cfcd8",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 2.8137810791750796e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 2.8137810791750796e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "796c73d569fbd7211134786a453e15101a53aa2645b060d5484320d512810ab2",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 1.6190760158009354e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 1.6190760158009354e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "6733987f95114f3f1c246362c8642489cc5614a2c81eaf21ebad0ccff7e05224",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 1.7348827250819924e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 1.7348827250819924e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "7e7505f1cf27965716f302c14e2b278f461341e1effb6f6671b598fb86afe240",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 1.946591971869269e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 1.946591971869269e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "d0ff1550d70d3d786c599905cc5b57c553159a1c7147b8fa5a10a5de4a6be516",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 2.1841362820456784e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 2.1841362820456784e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "2ff252683e2e1f24de33057c8a93ff6cf9f7e320e2f73f68b6852f372b4e6cbe",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 24494897.427831788
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 1.9919383316667508e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 24494897.427831788
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 1.9919383316667508e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "7a4ef07052c5dba216dea147aad122bfa2ac71ee6a133b2b0931ff3ebd584fff",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 300000000.0000001
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 2.507757278858876e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 300000000.0000001
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 2.507757278858876e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "1dbb040d3f8752782f89f80375e80cfb0e4c9602ad430f60b2131cb88988ad08",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 300000000.0000001
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 2.8137810791750796e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 300000000.0000001
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 2.8137810791750796e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "f2bf1f7ad2d32ee2e256bd7ae404ca17782307407b82d4710ae8f34aa55ad5d1",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 300000000.0000001
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 2.4506683308507436e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 300000000.0000001
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 2.4506683308507436e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "acf04c30abc5694b6e2d6eff25e5267ab6bca15fb4845adcec7c1cb863855684",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 300000000.0000001
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 2.6871281763992456e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 300000000.0000001
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 2.6871281763992456e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "04066214936e55aeaa795a8830c056e5084277a74769b5c4bd2c5cdb2b4a8309",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 300000000.0000001
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 3.2306958317672944e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 300000000.0000001
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 3.2306958317672944e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "516173c42213312a8ec14118473b0ddd2370f3d4bad60187a46ff705a303d754",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 300000000.0000001
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 1.7752972636164786e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 300000000.0000001
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 1.7752972636164786e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "b72c13da642db6ad5f8605f47b9fec2107a901c97f906583b8c486fd1403229c",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 2000000.0000000002
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 2.8137810791750796e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 2000000.0000000002
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 2.8137810791750796e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "85d3dd434efc9948552724ebea2292c5f4b31bdcbe509b9cf515383abb4b3503",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 2000000.0000000002
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 3.3059557206914824e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 2000000.0000000002
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 3.3059557206914824e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "7c026607b035a74455cdeb078d2a728982e55b6185f8c82b0aa5b545d11e16f6",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 2000000.0000000002
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 2.7497255172235708e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 2000000.0000000002
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 2.7497255172235708e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     },
+     {
+      "identity": "a15725c872c6447829823cf1283938e6422a0d50d1ca392e469321b15d16f572",
+      "key": {
+       "ep_kc_degree": 24,
+       "ep_kc_tol": 1e-11,
+       "ep_k_tol": 1e-11,
+       "ep_junction_efolds": 6,
+       "ep_junction_span": 150.0,
+       "ep_top_efolds": 2,
+       "model": {
+        "class": "BackgroundModel",
+        "cosmology_type": 2,
+        "tau_gauss_order": 4,
+        "cs_tau_gauss_order": 4,
+        "friction_F_gauss_order": 4,
+        "source_grid_construction": 2,
+        "source_grid_digest": "53ccbaf9",
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "z_init": {
+         "class": "redshift",
+         "z": 249.99999999999994
+        },
+        "tags": [
+         "LargestSourceRedshift_3.306e+16",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2"
+        ]
+       },
+       "k": {
+        "class": "wavenumber_exit_time",
+        "cosmology_type": 2,
+        "stepping": 0,
+        "k": {
+         "class": "wavenumber",
+         "k_inv_Mpc": 2000000.0000000002
+        },
+        "cosmology": {
+         "class": "QCD_Consistent_Cosmology",
+         "omega_m": 0.31110000000000004,
+         "omega_cc": 0.6889,
+         "h": 0.6766,
+         "f_baryon": 0.15817,
+         "T_CMB_Kelvin": 2.7255,
+         "Neff": 3.046,
+         "log10_max_z": 20.0,
+         "T_z_representation": 7,
+         "eos_construction": 3
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -9.0
+        }
+       },
+       "z_source": {
+        "class": "redshift",
+        "z": 3.2306958317672944e+16
+       },
+       "numeric": {
+        "class": "GkNumericIntegration",
+        "break_point_kind": "discontinuity",
+        "model": {
+         "class": "BackgroundModel",
+         "cosmology_type": 2,
+         "tau_gauss_order": 4,
+         "cs_tau_gauss_order": 4,
+         "friction_F_gauss_order": 4,
+         "source_grid_construction": 2,
+         "source_grid_digest": "53ccbaf9",
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "z_init": {
+          "class": "redshift",
+          "z": 249.99999999999994
+         },
+         "tags": [
+          "LargestSourceRedshift_3.306e+16",
+          "Run_default",
+          "SmallestSourceRedshift_250",
+          "SourceGridConstruction_2"
+         ]
+        },
+        "k": {
+         "class": "wavenumber_exit_time",
+         "cosmology_type": 2,
+         "stepping": 0,
+         "k": {
+          "class": "wavenumber",
+          "k_inv_Mpc": 2000000.0000000002
+         },
+         "cosmology": {
+          "class": "QCD_Consistent_Cosmology",
+          "omega_m": 0.31110000000000004,
+          "omega_cc": 0.6889,
+          "h": 0.6766,
+          "f_baryon": 0.15817,
+          "T_CMB_Kelvin": 2.7255,
+          "Neff": 3.046,
+          "log10_max_z": 20.0,
+          "T_z_representation": 7,
+          "eos_construction": 3
+         },
+         "atol": {
+          "class": "tolerance",
+          "log10_tol": -10.0
+         },
+         "rtol": {
+          "class": "tolerance",
+          "log10_tol": -9.0
+         }
+        },
+        "atol": {
+         "class": "tolerance",
+         "log10_tol": -10.0
+        },
+        "rtol": {
+         "class": "tolerance",
+         "log10_tol": -8.0
+        },
+        "z_source": {
+         "class": "redshift",
+         "z": 3.2306958317672944e+16
+        },
+        "tags": [
+         "GkOneLoopDensity",
+         "LargestSourceRedshift_3.306e+16",
+         "ResponseRedshiftGrid_119_67a96265",
+         "ResponseSparsenessZ_12",
+         "Run_default",
+         "SmallestSourceRedshift_250",
+         "SourceGridConstruction_2",
+         "SourceRedshiftGrid_1417_53ccbaf9"
+        ]
+       }
+      },
+      "columns": {
+       "metadata": {
+        "kind": "json",
+        "keys": [
+         "reused"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "values": {
+    "GkWKBPiece": {
+     "identical": 4251,
+     "volatile_only": 0,
+     "differ": 0,
+     "n_only_in_a": 0,
+     "n_only_in_b": 0,
+     "n_unmatched": 0,
+     "only_in_a": [],
+     "only_in_b": [],
+     "unmatched": [],
+     "columns_only_in_a": [],
+     "columns_only_in_b": [],
+     "columns": {},
+     "volatile": {},
+     "rows": []
+    },
+    "GkWKBValue": {
+     "identical": 223573,
+     "volatile_only": 0,
+     "differ": 0,
+     "n_only_in_a": 0,
+     "n_only_in_b": 0,
+     "n_unmatched": 0,
+     "only_in_a": [],
+     "only_in_b": [],
+     "unmatched": [],
+     "columns_only_in_a": [],
+     "columns_only_in_b": [],
+     "columns": {},
+     "volatile": {},
+     "rows": []
+    }
+   },
+   "unresolvable_columns": []
+  },
+  "GkSource": {
+   "identical": true,
+   "replicated": false,
+   "rows": {
+    "identical": 357,
+    "volatile_only": 357,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {
+     "label": {
+      "count": 357
+     },
+     "parents_digest": {
+      "count": 357
+     }
+    },
+    "rows": []
+   },
+   "values": {
+    "GkSourceValue": {
+     "identical": 253113,
+     "volatile_only": 0,
+     "differ": 0,
+     "n_only_in_a": 0,
+     "n_only_in_b": 0,
+     "n_unmatched": 0,
+     "only_in_a": [],
+     "only_in_b": [],
+     "unmatched": [],
+     "columns_only_in_a": [],
+     "columns_only_in_b": [],
+     "columns": {},
+     "volatile": {},
+     "rows": []
+    }
+   },
+   "unresolvable_columns": []
+  },
+  "GkSourcePolicyData": {
+   "identical": true,
+   "replicated": false,
+   "rows": {
+    "identical": 357,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "QuadSource": {
+   "identical": true,
+   "replicated": false,
+   "rows": {
+    "identical": 6,
+    "volatile_only": 6,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {
+     "compute_time": {
+      "count": 6,
+      "max_abs_delta": 0.0011201254092156887,
+      "max_rel_delta": 0.1602430147644413
+     },
+     "label": {
+      "count": 6
+     }
+    },
+    "rows": []
+   },
+   "values": {
+    "QuadSourceValue": {
+     "identical": 2687,
+     "volatile_only": 0,
+     "differ": 0,
+     "n_only_in_a": 0,
+     "n_only_in_b": 0,
+     "n_unmatched": 0,
+     "only_in_a": [],
+     "only_in_b": [],
+     "unmatched": [],
+     "columns_only_in_a": [],
+     "columns_only_in_b": [],
+     "columns": {},
+     "volatile": {},
+     "rows": []
+    }
+   },
+   "unresolvable_columns": []
+  },
+  "QuadSourceIntegral": {
+   "identical": true,
+   "replicated": false,
+   "rows": {
+    "identical": 1062,
+    "volatile_only": 1062,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {
+     "WKB_Levin_elapsed": {
+      "count": 743,
+      "max_abs_delta": 100.59123874921352,
+      "max_rel_delta": 0.9450010070992665
+     },
+     "analytic_compute_time": {
+      "count": 1062,
+      "max_abs_delta": 3.7435115831904113,
+      "max_rel_delta": 22.331165254237288
+     },
+     "compute_time": {
+      "count": 1062,
+      "max_abs_delta": 100.85957991750911,
+      "max_rel_delta": 1.5324810731276244
+     },
+     "label": {
+      "count": 1062
+     },
+     "metadata": {
+      "count": 1062,
+      "json_keys": {
+       "WKB_Levin.subintervals[0].groups[0].elapsed": 743,
+       "WKB_Levin.subintervals[0].groups[1].elapsed": 47,
+       "WKB_Levin.subintervals[1].groups[0].elapsed": 696,
+       "WKB_Levin.subintervals[1].groups[1].elapsed": 696,
+       "WKB_Levin.subintervals[1].groups[2].elapsed": 445,
+       "WKB_Levin.subintervals[1].groups[3].elapsed": 445,
+       "WKB_Levin.subintervals[2].groups[0].elapsed": 216,
+       "WKB_Levin.subintervals[2].groups[1].elapsed": 216,
+       "WKB_Levin.subintervals[2].groups[2].elapsed": 216,
+       "WKB_Levin.subintervals[2].groups[3].elapsed": 216,
+       "analytic.0pt5.Levin.J1_data.elapsed": 787,
+       "analytic.0pt5.Levin.J2_data.elapsed": 787,
+       "analytic.0pt5.Levin.J3_data.elapsed": 787,
+       "analytic.0pt5.Levin.J4_data.elapsed": 787,
+       "analytic.0pt5.Levin.Y1_data.elapsed": 787,
+       "analytic.0pt5.Levin.Y2_data.elapsed": 787,
+       "analytic.0pt5.Levin.Y3_data.elapsed": 787,
+       "analytic.0pt5.Levin.Y4_data.elapsed": 787,
+       "analytic.0pt5.compute_time": 1061,
+       "analytic.2pt5.Levin.J1_data.elapsed": 733,
+       "analytic.2pt5.Levin.J2_data.elapsed": 733,
+       "analytic.2pt5.Levin.J3_data.elapsed": 733,
+       "analytic.2pt5.Levin.J4_data.elapsed": 733,
+       "analytic.2pt5.Levin.Y1_data.elapsed": 733,
+       "analytic.2pt5.Levin.Y2_data.elapsed": 733,
+       "analytic.2pt5.Levin.Y3_data.elapsed": 733,
+       "analytic.2pt5.Levin.Y4_data.elapsed": 733,
+       "analytic.2pt5.compute_time": 1062
+      }
+     },
+     "numeric_quad_compute_time": {
+      "count": 450,
+      "max_abs_delta": 0.0035527078434824944,
+      "max_rel_delta": 5.423743658387454
+     },
+     "numeric_quad_max_RHS_time": {
+      "count": 448,
+      "max_abs_delta": 0.0029652509838342667,
+      "max_rel_delta": 194.97927064515142
+     },
+     "numeric_quad_mean_RHS_time": {
+      "count": 450,
+      "max_abs_delta": 7.962386700369062e-06,
+      "max_rel_delta": 1.0121839203815521
+     },
+     "numeric_quad_min_RHS_time": {
+      "count": 449,
+      "max_abs_delta": 1.0421499609947205e-06,
+      "max_rel_delta": 0.1374355195283714
+     }
+    },
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  },
+  "OneLoopIntegral": {
+   "identical": true,
+   "replicated": false,
+   "rows": {
+    "identical": 0,
+    "volatile_only": 0,
+    "differ": 0,
+    "n_only_in_a": 0,
+    "n_only_in_b": 0,
+    "n_unmatched": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "unmatched": [],
+    "columns_only_in_a": [],
+    "columns_only_in_b": [],
+    "columns": {},
+    "volatile": {},
+    "rows": []
+   },
+   "values": {},
+   "unresolvable_columns": []
+  }
+ },
+ "not_compared": [],
+ "identical": false,
+ "summary_max_rows": 20
+}

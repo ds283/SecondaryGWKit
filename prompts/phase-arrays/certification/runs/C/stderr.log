@@ -1,0 +1,30 @@
+2026-12-31 23:13:21,927	INFO worker.py:2033 -- Started a local Ray instance.
+[36m(compute_QuadSource_integral pid=7646)[0m /Users/ds283/Documents/Code/SecondaryGWKit-pa02/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+[36m(compute_QuadSource_integral pid=7646)[0m   If increasing the limit yields no improvement it is advised to analyze 
+[36m(compute_QuadSource_integral pid=7646)[0m   the integrand in order to determine the difficulties.  If the position of a 
+[36m(compute_QuadSource_integral pid=7646)[0m   local difficulty can be determined (singularity, discontinuity) one will 
+[36m(compute_QuadSource_integral pid=7646)[0m   probably gain from splitting up the interval and calling the integrator 
+[36m(compute_QuadSource_integral pid=7646)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.
+[36m(compute_QuadSource_integral pid=7646)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(compute_QuadSource_integral pid=7670)[0m /Users/ds283/Documents/Code/SecondaryGWKit-pa02/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(compute_QuadSource_integral pid=7670)[0m   If increasing the limit yields no improvement it is advised to analyze [32m [repeated 3x across cluster][0m
+[36m(compute_QuadSource_integral pid=7670)[0m   the integrand in order to determine the difficulties.  If the position of a [32m [repeated 3x across cluster][0m
+[36m(compute_QuadSource_integral pid=7670)[0m   local difficulty can be determined (singularity, discontinuity) one will [32m [repeated 3x across cluster][0m
+[36m(compute_QuadSource_integral pid=7670)[0m   probably gain from splitting up the interval and calling the integrator [32m [repeated 3x across cluster][0m
+[36m(compute_QuadSource_integral pid=7670)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.[32m [repeated 3x across cluster][0m
+[36m(compute_QuadSource_integral pid=7670)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)[32m [repeated 3x across cluster][0m
+[36m(compute_QuadSource_integral pid=7669)[0m /Users/ds283/Documents/Code/SecondaryGWKit-pa02/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+[36m(compute_QuadSource_integral pid=7669)[0m   If increasing the limit yields no improvement it is advised to analyze 
+[36m(compute_QuadSource_integral pid=7669)[0m   the integrand in order to determine the difficulties.  If the position of a 
+[36m(compute_QuadSource_integral pid=7669)[0m   local difficulty can be determined (singularity, discontinuity) one will 
+[36m(compute_QuadSource_integral pid=7669)[0m   probably gain from splitting up the interval and calling the integrator 
+[36m(compute_QuadSource_integral pid=7669)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.
+[36m(compute_QuadSource_integral pid=7669)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)
+[36m(raylet)[0m Spilled 2069 MiB, 7989 objects, write throughput 1689 MiB/s. Set RAY_verbose_spill_logs=0 to disable this message.
+[36m(compute_QuadSource_integral pid=7720)[0m /Users/ds283/Documents/Code/SecondaryGWKit-pa02/Quadrature/simple_quadrature.py:117: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.
+[36m(compute_QuadSource_integral pid=7720)[0m   If increasing the limit yields no improvement it is advised to analyze 
+[36m(compute_QuadSource_integral pid=7720)[0m   the integrand in order to determine the difficulties.  If the position of a 
+[36m(compute_QuadSource_integral pid=7720)[0m   local difficulty can be determined (singularity, discontinuity) one will 
+[36m(compute_QuadSource_integral pid=7720)[0m   probably gain from splitting up the interval and calling the integrator 
+[36m(compute_QuadSource_integral pid=7720)[0m   on the subranges.  Perhaps a special-purpose integrator should be used.
+[36m(compute_QuadSource_integral pid=7720)[0m   warnings.warn(message, IntegrationWarning, stacklevel=1)

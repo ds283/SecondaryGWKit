@@ -1,0 +1,4 @@
+launched: 2026-12-31 23:38:44 +0000
+cwd: /Users/ds283/Documents/Code/SecondaryGWKit-pa02  (HEAD d4f58fffb48d7b8be5561a4c25710e161b5bc3a5)
+command: PYTHONPATH=. nohup ./venv/bin/python RunDrivers/scoped_pipeline_run.py --k-min 1e5 --k-max 1e6 --k-count 3 --cpus 6 --models LambdaCDM --register L --purpose phase-arrays\ prompt\ 02\,\ build\ L\ on\ the\ Mac\ Studio\ \(mps026298\;\ tree\ d4f58fffb\ in\ the\ worktree\ SecondaryGWKit-pa02\):\ LambdaCDM\,\ 3\ k\ over\ 1e5-1e6/Mpc\,\ zend\ 250\,\ 6\ cpus\;\ every\ computed\ value\ must\ equal\ consistent-eos-04-lcdm\ \(built\ at\ 6fec29e73\) --campaign phase-arrays --prompt 02 -- --database /Users/ds283/Documents/Code/SecondaryGWKit/var/datastores/phase-arrays-02-lcdm.sqlite --job-name phase-arrays-02-L --shards 4 --zend 250 --source-samples-log10z 100
+pid: 11033

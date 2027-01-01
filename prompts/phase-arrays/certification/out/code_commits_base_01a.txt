@@ -1,0 +1,2 @@
+d24535667 Share values between the phase groups
+5cf1b486c Let the phases and amplitudes accept arrays

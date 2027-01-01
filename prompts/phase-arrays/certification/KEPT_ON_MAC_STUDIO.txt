@@ -1,0 +1,22 @@
+# phase-arrays prompt 02: kept on the Mac Studio (mps026298), listed 2027-01-01
+# root /Users/ds283/Documents/Code/SecondaryGWKit
+# sha256  bytes  path
+# the before stores and readings (consistent-eos-04-*) are kept too: see qcd-consistent-eos's list
+fd64a8ab319f3e6eb22a0a8cc15223df4b852f7ab017b69fc9ce18353a5f431c  40943616  var/datastores/phase-arrays-02-consistent-shard0000.sqlite
+2ef433ce44d566110051381000c55a019ff8e73ee0fb55c2d9951b453d58b7e0  41000960  var/datastores/phase-arrays-02-consistent-shard0001.sqlite
+6eed255bc6a45f2aa6043c46f1283a7b167c2da24fb692a64881dad5bab54b63  1220608  var/datastores/phase-arrays-02-consistent-shard0002.sqlite
+698b18846e68742fb504d1a04aad08ce2574942bad7abe6060a32cd358f90745  39436288  var/datastores/phase-arrays-02-consistent-shard0003.sqlite
+3ab5e0e4f7978fcd0c0af52549d9bad896b652e5212dfe30887545caa8983532  36864  var/datastores/phase-arrays-02-consistent.sqlite
+c712241e2d4735a2b215442226c68a8511a670f14587c101bb709e1f1067d666  28278784  var/datastores/phase-arrays-02-lcdm-shard0000.sqlite
+24b8e0a1da214910c1a7cdf478b4fa74c2bd6874184b90a82c1b3170c18d636a  28528640  var/datastores/phase-arrays-02-lcdm-shard0001.sqlite
+231e66e5db2594f3e578cf432f8c06521fb6c054cd704c45f323de67cd2e2618  1150976  var/datastores/phase-arrays-02-lcdm-shard0002.sqlite
+caa6332f467ed8e8d8f01dc94f9eaac88aa242268fca4a51a1bf5d3d379c3ea1  27709440  var/datastores/phase-arrays-02-lcdm-shard0003.sqlite
+beab30262ebb9bb30856f5440169b792ee38a544c031d981fddb03692f600e76  36864  var/datastores/phase-arrays-02-lcdm.sqlite
+0e30ca66e57978b757fcf933ad4d81ea51a1445b6b235da46041e3af22aa3e27  46792704  var/datastores/phase-arrays-02-qcd-shard0000.sqlite
+f5cf7841a79413d33b41b74f2aeccbb8bcc5667fcea6ba3e27c5c527390a2b91  47628288  var/datastores/phase-arrays-02-qcd-shard0001.sqlite
+5d8b3104e6a97d387663b18a2a143201abac4330c999ebc59e7f8103ddc34673  1232896  var/datastores/phase-arrays-02-qcd-shard0002.sqlite
+df2c220190be02f35bb0c84dd70959345fb24bfa96bde29f5fb275800e1db8d7  45977600  var/datastores/phase-arrays-02-qcd-shard0003.sqlite
+6ee14824a3135749241979eae2e5c3ac82d275792eb7d2a6b50b78f00d5fb50b  36864  var/datastores/phase-arrays-02-qcd.sqlite
+0a6f968bb0d770d3ac848e5ff3e16a29712a2d473ee36cedcfab9fa861edb325  97676809  var/phase-arrays-02/readings/C.jsonl.gz
+b615fabc2c570c53234e13fe2353a47a42a1b3f22f4ee0e2b62f9c621f79e82d  65078794  var/phase-arrays-02/readings/L.jsonl.gz
+7c16ddc605f96e45ecdd0eb51bfa290c533604cb7316eda5f08c9854fb65fc40  111855482  var/phase-arrays-02/readings/Q.jsonl.gz

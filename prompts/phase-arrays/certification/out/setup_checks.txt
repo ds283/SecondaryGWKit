@@ -1,0 +1,8 @@
+2026-12-31 23:12:06 +0000
+   handover-06-reference-20261022T195228                      done              -  70d 04h  handover prompt 06, R4 on the Mac Studio (mps026298; tree 3152af9; datastorekit 0.5.0 f47b9a2, raypoolkit 0.2.0 eaef0ce6, runregistrykit 0.2.0 0bae3a3; launcher RunDrivers/quadsource_atol_sweep.py b2fa4ef1): reference rehearsal build (3 k over 1e5-1e6/Mpc, zend 250, atol 1e-32 rtol 1e-7, 6 cpus) straight through to done; its fingerprint must equal 39809dca, recorded by R3's rrk-v020-adoption-03-reference-20261018T232838  · CALCULATE QUADRATIC SOURCE INTEGRALS, all work items complete
+
+177 run(s) under /Users/ds283/Documents/Code/SecondaryGWKit/var/runs: 177 finished; 0 with no host recorded.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/disk3s3s1  927G  805G  122G  87% /
+d4f58fffb48d7b8be5561a4c25710e161b5bc3a5
+handover-remedial

@@ -1,0 +1,51 @@
+# consistent-eos-04-qcd against phase-arrays-02-qcd
+table | rows before | rows after | distinct | only before | only after
+BackgroundModel | 4 | 4 | 1 | 0 | 0
+BackgroundModelValue | 5872 | 5872 | 1468 | 0 | 0
+BackgroundModel_tags | 16 | 16 | 1 | 0 | 0
+GkNumericIntegration | 1601 | 1601 | 1601 | 0 | 0
+GkNumericValue | 54198 | 54198 | 54198 | 0 | 0
+GkNumeric_tags | 12808 | 12808 | 1 | 0 | 0
+GkSource | 390 | 390 | 390 | 0 | 0
+GkSourcePolicy | 8 | 8 | 2 | 0 | 0
+GkSourcePolicyData | 390 | 390 | 390 | 0 | 0
+GkSourceValue | 288210 | 288210 | 288210 | 0 | 0
+GkSource_parents | 288210 | 288210 | 1468 | 0 | 0
+GkSource_tags | 3120 | 3120 | 1 | 0 | 0
+GkWKBIntegration | 4404 | 4404 | 4404 | 0 | 0
+GkWKBPiece | 9728 | 9728 | 9728 | 0 | 0
+GkWKBValue | 254056 | 254056 | 254056 | 0 | 0
+GkWKB_tags | 35232 | 35232 | 1 | 0 | 0
+IntegrationSolver | 28 | 28 | 7 | 0 | 0
+LambdaCDM | 4 | 4 | 1 | 0 | 0
+OneLoopIntegral | 0 | 0 | 0 | 0 | 0
+OneLoopIntegral_tags | 0 | 0 | 0 | 0 | 0
+QCD_Consistent_Cosmology | 4 | 4 | 1 | 0 | 0
+QCD_Cosmology | 4 | 4 | 1 | 0 | 0
+QuadSource | 6 | 6 | 6 | 0 | 0
+QuadSourceIntegral | 1161 | 1161 | 1161 | 0 | 0
+QuadSourceIntegral_tags | 10449 | 10449 | 1 | 0 | 0
+QuadSourcePolicy | 8 | 8 | 2 | 0 | 0
+QuadSourceValue | 2770 | 2770 | 2770 | 0 | 0
+QuadSource_tags | 42 | 42 | 1 | 0 | 0
+TkNumericIntegration | 3 | 3 | 3 | 0 | 0
+TkNumericValue | 1565 | 1565 | 1565 | 0 | 0
+TkNumeric_tags | 21 | 21 | 1 | 0 | 0
+TkWKBIntegration | 3 | 3 | 3 | 0 | 0
+TkWKBPiece | 10 | 10 | 10 | 0 | 0
+TkWKBValue | 2902 | 2902 | 2902 | 0 | 0
+TkWKB_tags | 21 | 21 | 1 | 0 | 0
+redshift | 5872 | 5872 | 1468 | 0 | 0
+store_tag | 40 | 40 | 10 | 0 | 0
+tolerance | 28 | 28 | 7 | 0 | 0
+version | 4 | 4 | 1 | 0 | 0
+wavenumber | 12 | 12 | 3 | 0 | 0
+wavenumber_exit_time | 12 | 12 | 3 | 0 | 0
+rows on one side only, all tables: 0
+sum WKB_Levin_evaluations: 1687245 1687245  ratio 1.0000
+sum WKB_Levin_num_regions: 218307 218307  ratio 1.0000
+sum compute_time: 145639.0779 42886.92309  ratio 3.3959
+sum WKB_Levin_elapsed: 141890.1575 39986.47588  ratio 3.5485
+sum analytic_compute_time: 3302.956654 2441.434794  ratio 1.3529
+sum numeric_quad_compute_time: 0.4722006754 0.49074315  ratio 0.9622
+exit 0

@@ -1,0 +1,6 @@
+var/runs/qcd-consistent-eos-04-C-20261230T045352: 12 IntegrationWarning, 0 spill, 0 spill(stdout)
+var/runs/phase-arrays-02-C-20261231T231314: 8 IntegrationWarning, 1 spill, 0 spill(stdout)
+var/runs/qcd-consistent-eos-04-L-20261229T212338: 0 IntegrationWarning, 0 spill, 0 spill(stdout)
+var/runs/phase-arrays-02-L-20261231T233844: 0 IntegrationWarning, 0 spill, 0 spill(stdout)
+var/runs/qcd-consistent-eos-04-Q-20261229T215749: 14 IntegrationWarning, 1 spill, 0 spill(stdout)
+var/runs/phase-arrays-02-Q-20261231T235128: 14 IntegrationWarning, 1 spill, 0 spill(stdout)

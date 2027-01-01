@@ -1,0 +1,5 @@
+var/datastores/phase-arrays-02-qcd-shard0000.sqlite
+var/datastores/phase-arrays-02-qcd-shard0001.sqlite
+var/datastores/phase-arrays-02-qcd-shard0002.sqlite
+var/datastores/phase-arrays-02-qcd-shard0003.sqlite
+var/datastores/phase-arrays-02-qcd.sqlite

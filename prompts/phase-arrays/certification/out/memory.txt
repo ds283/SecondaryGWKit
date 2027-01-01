@@ -1,0 +1,61 @@
+# var/phase-arrays-02/out/memory_C.tsv: 22 samples, 2026-12-31 23:14:51 to 2026-12-31 23:35:54
+pid | peak rss MB (1e6 bytes) | titles seen
+8645 | 1206 | ray::IDLE_SpillWorker
+8646 | 897 | ray::IDLE_SpillWorker
+7645 | 836 | ray::Datastore; ray::Datastore.object_store
+7643 | 827 | ray::Datastore
+7644 | 816 | ray::Datastore; ray::Datastore.object_store
+8643 | 684 | ray::IDLE_SpillWorker
+7669 | 683 | ray::IDLE; ray::compute_QuadSource_integral
+7720 | 679 | ray::IDLE; ray::compute_QuadSource_integral
+7670 | 663 | ray::IDLE; ray::compute_QuadSource_integral
+7668 | 654 | ray::IDLE; ray::compute_QuadSource_integral
+7646 | 636 | ray::IDLE; ray::compute_QuadSource_integral
+7721 | 619 | ray::IDLE; ray::compute_QuadSource_integral
+8671 | 531 | ray::IDLE_RestoreWorker
+8675 | 401 | ray::IDLE_RestoreWorker
+8644 | 302 | ray::IDLE_SpillWorker
+8676 | 295 | ray::IDLE_RestoreWorker
+8674 | 268 | ray::IDLE_RestoreWorker
+7642 | 244 | ray::Datastore
+7647 | 162 | ray::SerialPoolBroker
+7619 | 122 | ray::DashboardAgent
+7620 | 88 | ray::RuntimeEnvAgent
+# var/phase-arrays-02/out/memory_L.tsv: 10 samples, 2026-12-31 23:40:20 to 2026-12-31 23:49:21
+pid | peak rss MB (1e6 bytes) | titles seen
+11074 | 438 | ray::Datastore
+11079 | 429 | ray::Datastore
+11113 | 428 | ray::IDLE; ray::compute_QuadSource_integral
+11126 | 419 | ray::IDLE; ray::compute_QuadSource_integral
+11078 | 418 | ray::Datastore; ray::Datastore.object_read_batch
+11112 | 413 | ray::IDLE; ray::compute_QuadSource_integral
+11077 | 409 | ray::IDLE; ray::compute_QuadSource_integral
+11114 | 403 | ray::IDLE; ray::compute_QuadSource_integral
+11115 | 399 | ray::IDLE; ray::compute_QuadSource_integral
+11075 | 242 | ray::Datastore
+11076 | 169 | ray::SerialPoolBroker
+11066 | 122 | ray::DashboardAgent
+11067 | 88 | ray::RuntimeEnvAgent
+# var/phase-arrays-02/out/memory_Q.tsv: 125 samples, 2026-12-31 23:53:04 to 2027-01-01 01:57:19
+pid | peak rss MB (1e6 bytes) | titles seen
+12771 | 907 | ray::IDLE_SpillWorker
+12767 | 903 | ray::IDLE_SpillWorker
+12787 | 843 | ray::IDLE_RestoreWorker; ray::RESTORE_RestoreWorker
+12784 | 835 | ray::IDLE_RestoreWorker; ray::RESTORE_RestoreWorker
+12317 | 799 | ray::Datastore; ray::Datastore.object_store
+12801 | 795 | ray::IDLE_RestoreWorker; ray::RESTORE_RestoreWorker
+12800 | 793 | ray::IDLE_RestoreWorker; ray::RESTORE_RestoreWorker
+12316 | 789 | ray::Datastore; ray::Datastore.object_store
+12318 | 770 | ray::Datastore; ray::Datastore.object_store
+12331 | 618 | ray::IDLE; ray::compute_QuadSource_integral
+12313 | 616 | ray::IDLE; ray::compute_QuadSource_integral
+12780 | 591 | ray::IDLE_SpillWorker
+12333 | 584 | ray::IDLE; ray::compute_QuadSource_integral
+12332 | 580 | ray::IDLE; ray::compute_QuadSource_integral
+12334 | 558 | ray::IDLE; ray::compute_QuadSource_integral
+12346 | 554 | ray::IDLE; ray::compute_QuadSource_integral
+12315 | 245 | ray::Datastore
+12769 | 196 | ray::IDLE_SpillWorker
+12314 | 175 | ray::SerialPoolBroker
+12304 | 122 | ray::DashboardAgent
+12305 | 88 | ray::RuntimeEnvAgent

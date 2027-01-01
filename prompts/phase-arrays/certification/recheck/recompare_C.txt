@@ -1,0 +1,51 @@
+# consistent-eos-04-consistent against phase-arrays-02-consistent
+table | rows before | rows after | distinct | only before | only after
+BackgroundModel | 4 | 4 | 1 | 0 | 0
+BackgroundModelValue | 5668 | 5668 | 1417 | 0 | 0
+BackgroundModel_tags | 16 | 16 | 1 | 0 | 0
+GkNumericIntegration | 1546 | 1546 | 1546 | 0 | 0
+GkNumericValue | 45970 | 45970 | 45970 | 0 | 0
+GkNumeric_tags | 12368 | 12368 | 1 | 0 | 0
+GkSource | 357 | 357 | 357 | 0 | 0
+GkSourcePolicy | 8 | 8 | 2 | 0 | 0
+GkSourcePolicyData | 357 | 357 | 357 | 0 | 0
+GkSourceValue | 253113 | 253113 | 253113 | 0 | 0
+GkSource_parents | 253113 | 253113 | 1417 | 0 | 0
+GkSource_tags | 2856 | 2856 | 1 | 0 | 0
+GkWKBIntegration | 4251 | 4251 | 4251 | 0 | 0
+GkWKBPiece | 4251 | 4251 | 4251 | 0 | 0
+GkWKBValue | 223573 | 223573 | 223573 | 0 | 0
+GkWKB_tags | 34008 | 34008 | 1 | 0 | 0
+IntegrationSolver | 28 | 28 | 7 | 0 | 0
+LambdaCDM | 4 | 4 | 1 | 0 | 0
+OneLoopIntegral | 0 | 0 | 0 | 0 | 0
+OneLoopIntegral_tags | 0 | 0 | 0 | 0 | 0
+QCD_Consistent_Cosmology | 4 | 4 | 1 | 0 | 0
+QCD_Cosmology | 4 | 4 | 1 | 0 | 0
+QuadSource | 6 | 6 | 6 | 0 | 0
+QuadSourceIntegral | 1062 | 1062 | 1062 | 0 | 0
+QuadSourceIntegral_tags | 9558 | 9558 | 1 | 0 | 0
+QuadSourcePolicy | 8 | 8 | 2 | 0 | 0
+QuadSourceValue | 2687 | 2687 | 2687 | 0 | 0
+QuadSource_tags | 42 | 42 | 1 | 0 | 0
+TkNumericIntegration | 3 | 3 | 3 | 0 | 0
+TkNumericValue | 1491 | 1491 | 1491 | 0 | 0
+TkNumeric_tags | 21 | 21 | 1 | 0 | 0
+TkWKBIntegration | 3 | 3 | 3 | 0 | 0
+TkWKBPiece | 3 | 3 | 3 | 0 | 0
+TkWKBValue | 2799 | 2799 | 2799 | 0 | 0
+TkWKB_tags | 21 | 21 | 1 | 0 | 0
+redshift | 5668 | 5668 | 1417 | 0 | 0
+store_tag | 40 | 40 | 10 | 0 | 0
+tolerance | 28 | 28 | 7 | 0 | 0
+version | 4 | 4 | 1 | 0 | 0
+wavenumber | 12 | 12 | 3 | 0 | 0
+wavenumber_exit_time | 12 | 12 | 3 | 0 | 0
+rows on one side only, all tables: 0
+sum WKB_Levin_evaluations: 685628 685628  ratio 1.0000
+sum WKB_Levin_num_regions: 86256 86256  ratio 1.0000
+sum compute_time: 46534.22498 6485.984742  ratio 7.1746
+sum WKB_Levin_elapsed: 43386.32837 4096.619515  ratio 10.5908
+sum analytic_compute_time: 3001.359028 2225.578263  ratio 1.3486
+sum numeric_quad_compute_time: 0.3496551765 0.3766220845  ratio 0.9284
+exit 0

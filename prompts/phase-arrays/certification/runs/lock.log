@@ -1,0 +1,7 @@
+acquired the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock) for SecondaryGWKit: phase-arrays prompt 02: three builds C, L, Q and their comparisons
+recorded pid 7565 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+recorded pid 11033 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+recorded pid 12270 in /Users/ds283/.raypoolkit/rehearsal-lock/owner
+released the rehearsal lock (/Users/ds283/.raypoolkit/rehearsal-lock)
+lock: free (/Users/ds283/.raypoolkit/rehearsal-lock does not exist)
+Ray processes: no temp dir given
