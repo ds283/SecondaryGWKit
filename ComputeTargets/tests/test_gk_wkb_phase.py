@@ -1011,7 +1011,8 @@ def _retired_uses(tree, rel):
 
 class TestRhoIsGone(unittest.TestCase):
     """
-    Q11. No module outside ``docs/``, ``prompts/`` and ``var/`` imports the retired modules or uses
+    Q11. No module outside ``docs/``, ``prompts/``, ``var/`` and ``.claude/`` (which holds other
+    worktrees of this repository, with their own ``docs/``) imports the retired modules or uses
     a name only they defined, as code (an import, an attribute, a name, or a module path handed to
     ``importlib``; prose in docstrings and comments is not code); the two modules are gone; and
     both sectors record the exact phase's solver label.
@@ -1022,7 +1023,7 @@ class TestRhoIsGone(unittest.TestCase):
         scanned = 0
         for path in sorted(REPO_ROOT.rglob("*.py")):
             rel = path.relative_to(REPO_ROOT)
-            if rel.parts[0] in ("docs", "prompts", "var", "venv"):
+            if rel.parts[0] in (".claude", "docs", "prompts", "var", "venv"):
                 continue
             scanned += 1
             offenders += _retired_uses(ast.parse(path.read_text()), rel)
