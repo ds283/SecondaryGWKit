@@ -9,7 +9,7 @@
 | # | Prompt | Covers | Written? | Landed? | Commit | Log |
 |---|---|---|---|---|---|---|
 | 01 | [The new object](01-the-new-object.md) | **C1**, **C2** | ✍️ 2027-01-01 | ✅ 2027-01-01 | *"Make the constant-w source integral an object"* | [log](logs/01-the-new-object.md) |
-| 02 | [Remove the old column](02-remove-the-old-column.md) | **C3**, **C4** | ✍️ 2027-01-01 | ⬜ | — | — |
+| 02 | [Remove the old column](02-remove-the-old-column.md) | **C3**, **C4** | ✍️ 2027-01-01, rewritten after 01 | ⬜ | — | — |
 | 03 | [Certify with four stores](03-certify-with-four-stores.md) | **C5** | ✍️ 2027-01-01 | ⬜ | — | — |
 
 ## 2. Items
