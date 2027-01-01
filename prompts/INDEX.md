@@ -8,7 +8,7 @@ change its status when the board closes it. The open-issue column is a snapshot 
 [`docs/OPEN_ISSUES.md`](../docs/OPEN_ISSUES.md) on the date in the header; the section pointer
 is the durable part.
 
-**Last updated:** 2027-01-01 · 33 campaigns: 3 live, 30 closed or complete.
+**Last updated:** 2027-01-01 · 34 campaigns: 4 live, 30 closed or complete.
 Open-issue counts were last taken on 2026-09-29, except `a3-v2-readiness`'s and
 `datastore-integrity`'s, taken on 2026-10-02, `datastore-generic`'s, taken on 2026-10-06, and
 `datastore-generic-followup`'s, taken on 2026-10-07, `dk-and-rpk-migration`'s, taken on
@@ -18,6 +18,7 @@ Open-issue counts were last taken on 2026-09-29, except `a3-v2-readiness`'s and
 
 | Campaign | Status | Opened → last board update | Owns | Open issues (§ of `OPEN_ISSUES.md`; rows naming its board) |
 |---|---|---|---|---|
+| [`constant-w-integral`](constant-w-integral/IMPLEMENTATION_STATE.md) | **live** — planned 2027-01-01, 0 / 3, all three prompts written; 01 is next | 2027-01-01 → 2027-01-01 | the constant-$w$ source integral (`analytic_rad`, spec 04 R14) as an object of its own, `ConstantWSourceIntegral`, with its own key, tables and stage, and its removal from `QuadSourceIntegral` | —; 0 |
 | [`phase-arrays`](phase-arrays/IMPLEMENTATION_STATE.md) | **complete** — 3 / 3, 2027-01-01 | 2026-12-30 → 2027-01-01 | the phases, amplitudes and cosmology functions that the Levin solver samples accept arrays; the phase groups of a source integral share what they compute; source integrals in 7.2, 3.5 and 3.4 times less time on `QCD_Consistent`, LambdaCDM and `QCD_Cosmology`, with every value of three stores bit-identical | —; 0 |
 | [`qcd-consistent-eos`](qcd-consistent-eos/IMPLEMENTATION_STATE.md) | **complete** — planned 2026-12-28, 6 / 6; before `handover` 29a | 2026-12-31 | a third cosmology whose $g_\rho$, $g_s$, $w$ and $c_s^2$ come from one pressure function fitted to Saikawa and Shirai's table; `QCD_Cosmology` kept as it is | §1.27; 5 (the one assigned from `perturbation-sound-speed` closed by 04) |
 | [`levin-phase-floor`](levin-phase-floor/IMPLEMENTATION_STATE.md) | **live** — 2 of 4 measurement prompts landed: 01 (A3 v2 phase-group census, Mac Studio, 2026-10-25): H-cancel fails, H-anchor holds; 03 (seven depth-20 rows instrumented, Mac Studio, 2026-10-25): M1, M2, M4, M5 hold, M3 fails on its slope clause, for G1; 02 written, not landing in its planned form; 04 held; remedy after gate G1 | 2026-10-25 | A3 v2's depth-20 Levin cost cliff and the honesty of a `QuadSourceIntegral` row's stored error and convergence; findings §2.6's test as two hypotheses (H-cancel, H-anchor), then §2.7's remedy | §1.24; 5 of its own (and 4 assigned from `handover` and `GkTk-remedial`, held there) |
