@@ -1,0 +1,81 @@
+LambdaCDM: deepest N with omega_eff^2 < 0 (step 0.01): median 0.89, largest 0.89; omega_eff^2/leading at N = 1.5: median 0.701, least 0.701
+LambdaCDM: exact phase refused 0 of 100 
+QCD_Cosmology: deepest N with omega_eff^2 < 0 (step 0.01): median 0.91, largest 1.05; omega_eff^2/leading at N = 1.5: median 0.690, least 0.587
+QCD_Cosmology: exact phase refused 0 of 100 
+QCD_Consistent: deepest N with omega_eff^2 < 0 (step 0.01): median 0.91, largest 1.05; omega_eff^2/leading at N = 1.5: median 0.690, least 0.587
+QCD_Consistent: exact phase refused 0 of 100 
+LambdaCDM: 5133 triangles, 1778 nodes
+  G+q+r today : 2371 points in 2371 triangles; above z = 1e5: 0 in 0
+  G+q+r new   : 2466 points in 2371 triangles; above z = 1e5: 95 in 95, shallower leg at N = 1.81 to 1.94, k/(q+r) = 0.5408 to 0.5587
+  G+q+r gained: 95 points in 95 triangles; above z = 1e5: 95 in 95, shallower leg at N = 1.81 to 1.94, k/(q+r) = 0.5408 to 0.5587
+  G+q-r today : none
+  G+q-r new   : none
+  G+q-r gained: none
+  G-q+r today : none
+  G-q+r new   : none
+  G-q+r gained: none
+  G-q-r today : none
+  G-q-r new   : none
+  G-q-r gained: none
+  G+r today : none
+  G+r new   : 184 points in 184 triangles; above z = 1e5: 184 in 184, shallower leg at N = 1.65 to 1.68, k/(q+r) = 0.2813 to 0.3422
+  G+r gained: 184 points in 184 triangles; above z = 1e5: 184 in 184, shallower leg at N = 1.65 to 1.68, k/(q+r) = 0.2813 to 0.3422
+  G-r today : none
+  G-r new   : none
+  G-r gained: none
+  q+r today : none
+  q+r new   : none
+  q+r gained: none
+  q-r today : none
+  q-r new   : none
+  q-r gained: none
+QCD_Cosmology: 5133 triangles, 2017 nodes
+  G+q+r today : 2962 points in 2371 triangles; above z = 1e5: 591 in 266, shallower leg at N = 3.30 to 12.71, k/(q+r) = 0.4744 to 0.5587
+  G+q+r new   : 3322 points in 2371 triangles; above z = 1e5: 951 in 363, shallower leg at N = 1.51 to 12.71, k/(q+r) = 0.3606 to 0.5587
+  G+q+r gained: 360 points in 270 triangles; above z = 1e5: 360 in 270, shallower leg at N = 1.51 to 3.28, k/(q+r) = 0.3606 to 0.5587
+  G+q-r today : none
+  G+q-r new   : none
+  G+q-r gained: none
+  G-q+r today : none
+  G-q+r new   : none
+  G-q+r gained: none
+  G-q-r today : none
+  G-q-r new   : none
+  G-q-r gained: none
+  G+r today : 22 points in 22 triangles; above z = 1e5: 22 in 22, shallower leg at N = 3.30 to 3.94, k/(q+r) = 0.2813 to 0.3422
+  G+r new   : 115 points in 115 triangles; above z = 1e5: 115 in 115, shallower leg at N = 1.55 to 2.08, k/(q+r) = 0.2029 to 0.3422
+  G+r gained: 115 points in 115 triangles; above z = 1e5: 115 in 115, shallower leg at N = 1.55 to 2.08, k/(q+r) = 0.2029 to 0.3422
+  G-r today : none
+  G-r new   : none
+  G-r gained: none
+  q+r today : none
+  q+r new   : none
+  q+r gained: none
+  q-r today : none
+  q-r new   : none
+  q-r gained: none
+QCD_Consistent: 5133 triangles, 1828 nodes
+  G+q+r today : 2677 points in 2371 triangles; above z = 1e5: 306 in 156, shallower leg at N = 3.33 to 12.26, k/(q+r) = 0.4592 to 0.5587
+  G+q+r new   : 3034 points in 2371 triangles; above z = 1e5: 663 in 333, shallower leg at N = 1.51 to 12.26, k/(q+r) = 0.3606 to 0.5587
+  G+q+r gained: 357 points in 272 triangles; above z = 1e5: 357 in 272, shallower leg at N = 1.51 to 3.31, k/(q+r) = 0.3606 to 0.5587
+  G+q-r today : none
+  G+q-r new   : none
+  G+q-r gained: none
+  G-q+r today : none
+  G-q+r new   : none
+  G-q+r gained: none
+  G-q-r today : none
+  G-q-r new   : none
+  G-q-r gained: none
+  G+r today : 20 points in 20 triangles; above z = 1e5: 20 in 20, shallower leg at N = 3.35 to 3.88, k/(q+r) = 0.2813 to 0.3422
+  G+r new   : 131 points in 127 triangles; above z = 1e5: 131 in 127, shallower leg at N = 1.53 to 2.13, k/(q+r) = 0.2029 to 0.3422
+  G+r gained: 131 points in 127 triangles; above z = 1e5: 131 in 127, shallower leg at N = 1.53 to 2.13, k/(q+r) = 0.2029 to 0.3422
+  G-r today : none
+  G-r new   : none
+  G-r gained: none
+  q+r today : none
+  q+r new   : none
+  q+r gained: none
+  q-r today : none
+  q-r new   : none
+  q-r gained: none
