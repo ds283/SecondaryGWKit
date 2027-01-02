@@ -1,0 +1,5 @@
+LambdaCDM__1.000000e+05.json leaves compared 40968 differences apart from timings and provenance: 2 [('/control_28', "{'path': '/Users/ds283/Documents/Code/SecondaryGWKit/docs/handover/t-s", 'None'), ('/added_29a', 'one side only')]
+LambdaCDM__7.104604e+05.json leaves compared 43320 differences apart from timings and provenance: 2 [('/added_29a', 'one side only'), ('/control_28', "{'path': '/Users/ds283/Documents/Code/SecondaryGWKit/docs/handover/t-s", 'None')]
+LambdaCDM__5.943489e+06.json leaves compared 46560 differences apart from timings and provenance: 2 [('/control_28', "{'path': '/Users/ds283/Documents/Code/SecondaryGWKit/docs/handover/t-s", 'None'), ('/added_29a', 'one side only')]
+LambdaCDM__4.222614e+07.json leaves compared 42148 differences apart from timings and provenance: 2 [('/added_29a', 'one side only'), ('/control_28', "{'path': '/Users/ds283/Documents/Code/SecondaryGWKit/docs/handover/t-s", 'None')]
+LambdaCDM__3.000000e+08.json leaves compared 40456 differences apart from timings and provenance: 2 [('/added_29a', 'one side only'), ('/control_28', "{'path': '/Users/ds283/Documents/Code/SecondaryGWKit/docs/handover/t-s", 'None')]

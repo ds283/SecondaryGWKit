@@ -1,0 +1,21 @@
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 52 node(s) of 136444 band-node evaluation(s) (3.811e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 52 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD_Cosmology several available 364 picked [(31, 30, 33), (36, 33, 38), (39, 37, 41), (19, 19, 23), (39, 39, 43), (45, 47, 48), (32, 33, 33), (18, 13, 18), (27, 22, 27), (9, 26, 26)]
+(31, 30, 33) today mine 1 theirs 1 OK max du 0  
+(31, 30, 33) new mine 2 theirs 2 OK max du 1.8e-14 [('8.539923', 'root', 42, (1, 1, 1)), ('27.703380', 'root', 133, (1, 1, 1))] 
+(36, 33, 38) today mine 1 theirs 1 OK max du 5.9e-14  
+(36, 33, 38) new mine 4 theirs 4 OK max du 6.6e-12 [('9.236308', 'root', 44, (1, 1, 1)), ('27.552717', 'root', 131, (1, 1, 1)), ('28.321552', 'root', 136, (1, 1, 1)), ('28.679709', 'root', 138, (1, 1, 1))] 
+(39, 37, 41) today mine 1 theirs 1 OK max du 5.3e-15  
+(39, 37, 41) new mine 3 theirs 3 OK max du 5.5e-11 [('8.865954', 'root', 43, (1, 1, 1)), ('27.650784', 'root', 132, (1, 1, 1)), ('28.057635', 'root', 135, (1, 1, 1))] 
+(19, 19, 23) today mine 1 theirs 1 OK max du 5.3e-15  
+(19, 19, 23) new mine 2 theirs 2 OK max du 5.3e-15 [('7.520312', 'root', 37, (1, 1, 1)), ('26.491799', 'root', 124, (1, 0, 1))] 
+(39, 39, 43) today mine 2 theirs 2 OK max du 1e-12 [('7.520312', 'root', 37, (1, 1, 1)), ('28.424545', 'root', 131, (1, 0, 1))] 
+(39, 39, 43) new mine 2 theirs 2 OK max du 8.3e-13 [('7.520312', 'root', 37, (1, 1, 1)), ('30.125581', 'root', 144, (1, 0, 1))] 
+(45, 47, 48) today mine 1 theirs 1 OK max du 1.8e-15  

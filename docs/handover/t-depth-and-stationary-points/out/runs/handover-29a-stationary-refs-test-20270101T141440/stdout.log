@@ -1,0 +1,8 @@
+[01-01 14:20:38] 1_Consistent_near: ok 357 s
+[01-01 14:48:44] 2_Consistent_pair_far: ok 1686 s
+[01-01 14:55:18] 3_Cosmology_near: ok 394 s
+[01-01 15:19:36] 4_Cosmology_far: ok 1457 s
+[01-01 16:30:01] 5_LambdaCDM_whole: ok 4225 s
+[01-01 16:32:25] 6_LambdaCDM_miss: ok 144 s
+[01-01 16:48:29] 7_Consistent_mid: ok 964 s
+end: 7 of 7; problems []

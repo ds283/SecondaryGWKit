@@ -1,0 +1,2709 @@
+{
+ "units": [
+  {
+   "uid": "LambdaCDM|00",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "0",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__00.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__00.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|01",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "1",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__01.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__01.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|02",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "2",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__02.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__02.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|03",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "3",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__03.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__03.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|04",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "4",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__04.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__04.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "5",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__05.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__05.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "6",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__06.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__06.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "7",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__07.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__07.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "8",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__08.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__08.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|09",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "9",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__09.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__09.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|10",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "10",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__10.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__10.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|11",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "11",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__11.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__11.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|12",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "12",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__12.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__12.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|13",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "13",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__13.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__13.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|14",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "14",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__14.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__14.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|15",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "15",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__15.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__15.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|16",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "16",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__16.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__16.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|17",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "17",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__17.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__17.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|18",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "18",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__18.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__18.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|19",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "19",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__19.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__19.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|20",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "20",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__20.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__20.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|21",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "21",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__21.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__21.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|22",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "22",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__22.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__22.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|23",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "23",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__23.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__23.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|24",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "24",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__24.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__24.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|25",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "25",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__25.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__25.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|26",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "26",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__26.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__26.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|27",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "27",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__27.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__27.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|28",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "28",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__28.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__28.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|29",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "29",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__29.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__29.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|30",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "30",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__30.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__30.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|31",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "31",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__31.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__31.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|32",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "32",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__32.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__32.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|33",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "33",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__33.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__33.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|34",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "34",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__34.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__34.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|35",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "35",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__35.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__35.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|36",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "36",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__36.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__36.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|37",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "37",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__37.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__37.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|38",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "38",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__38.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__38.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|39",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "39",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__39.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__39.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|40",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "40",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__40.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__40.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|41",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "41",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__41.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__41.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|42",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "42",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__42.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__42.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|43",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "43",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__43.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__43.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|44",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "44",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__44.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__44.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|45",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "45",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__45.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__45.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|46",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "46",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__46.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__46.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|47",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "47",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__47.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__47.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|48",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "48",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__48.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__48.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "LambdaCDM|49",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "LambdaCDM",
+    "--k-index",
+    "49",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__49.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/LambdaCDM__49.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|00",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "0",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__00.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__00.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|01",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "1",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__01.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__01.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|02",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "2",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__02.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__02.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|03",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "3",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__03.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__03.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|04",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "4",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__04.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__04.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "5",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__05.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__05.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "6",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__06.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__06.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "7",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__07.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__07.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "8",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__08.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__08.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|09",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "9",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__09.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__09.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|10",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "10",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__10.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__10.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|11",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "11",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__11.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__11.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|12",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "12",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__12.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__12.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|13",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "13",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__13.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__13.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|14",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "14",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__14.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__14.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|15",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "15",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__15.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__15.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|16",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "16",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__16.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__16.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|17",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "17",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__17.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__17.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|18",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "18",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__18.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__18.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|19",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "19",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__19.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__19.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|20",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "20",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__20.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__20.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|21",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "21",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__21.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__21.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|22",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "22",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__22.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__22.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|23",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "23",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__23.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__23.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|24",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "24",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__24.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__24.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|25",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "25",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__25.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__25.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|26",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "26",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__26.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__26.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|27",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "27",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__27.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__27.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|28",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "28",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__28.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__28.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|29",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "29",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__29.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__29.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|30",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "30",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__30.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__30.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|31",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "31",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__31.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__31.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|32",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "32",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__32.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__32.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|33",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "33",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__33.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__33.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|34",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "34",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__34.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__34.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|35",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "35",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__35.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__35.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|36",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "36",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__36.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__36.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|37",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "37",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__37.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__37.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|38",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "38",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__38.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__38.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|39",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "39",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__39.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__39.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|40",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "40",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__40.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__40.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|41",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "41",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__41.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__41.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|42",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "42",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__42.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__42.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|43",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "43",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__43.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__43.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|44",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "44",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__44.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__44.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|45",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "45",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__45.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__45.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|46",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "46",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__46.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__46.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|47",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "47",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__47.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__47.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|48",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "48",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__48.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__48.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Cosmology|49",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k-index",
+    "49",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__49.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Cosmology__49.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|00",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "0",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__00.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__00.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|01",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "1",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__01.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__01.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|02",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "2",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__02.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__02.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|03",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "3",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__03.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__03.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|04",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "4",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__04.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__04.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "5",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__05.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__05.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "6",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__06.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__06.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "7",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__07.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__07.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "8",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__08.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__08.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|09",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "9",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__09.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__09.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|10",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "10",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__10.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__10.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|11",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "11",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__11.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__11.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|12",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "12",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__12.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__12.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|13",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "13",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__13.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__13.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|14",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "14",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__14.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__14.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|15",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "15",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__15.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__15.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|16",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "16",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__16.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__16.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|17",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "17",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__17.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__17.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|18",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "18",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__18.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__18.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|19",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "19",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__19.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__19.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|20",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "20",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__20.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__20.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|21",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "21",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__21.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__21.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|22",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "22",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__22.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__22.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|23",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "23",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__23.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__23.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|24",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "24",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__24.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__24.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|25",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "25",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__25.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__25.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|26",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "26",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__26.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__26.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|27",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "27",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__27.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__27.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|28",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "28",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__28.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__28.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|29",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "29",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__29.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__29.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|30",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "30",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__30.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__30.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|31",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "31",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__31.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__31.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|32",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "32",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__32.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__32.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|33",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "33",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__33.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__33.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|34",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "34",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__34.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__34.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|35",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "35",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__35.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__35.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|36",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "36",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__36.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__36.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|37",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "37",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__37.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__37.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|38",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "38",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__38.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__38.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|39",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "39",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__39.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__39.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|40",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "40",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__40.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__40.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|41",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "41",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__41.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__41.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|42",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "42",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__42.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__42.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|43",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "43",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__43.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__43.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|44",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "44",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__44.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__44.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|45",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "45",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__45.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__45.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|46",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "46",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__46.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__46.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|47",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "47",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__47.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__47.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|48",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "48",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__48.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__48.npz"
+   ],
+   "budget_s": 3600
+  },
+  {
+   "uid": "QCD_Consistent|49",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/b29a_k.py",
+    "--model",
+    "QCD_Consistent",
+    "--k-index",
+    "49",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__49.npz"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-count-20270101T124720/cells/QCD_Consistent__49.npz"
+   ],
+   "budget_s": 3600
+  }
+ ],
+ "scripts": {
+  "b29a_k.py": "6457b807dcc809793c7e6dfa75d8d69aba08ce70ec01a6c27d091be0abd51ad4",
+  "h29a_common.py": "7fccaca752d55dee551018a00be51dac924a393e854328ddc951dfe27425e6da",
+  "run29a_driver.py": "dc52f801bd8eb21f0af356033b7656ddae20944cf136fea89fd7056411ead8ee"
+ }
+}

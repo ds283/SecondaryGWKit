@@ -1,0 +1,10 @@
+sample redrawn by the rule: 120 cases, equal to the sample launched: 120 ; LambdaCDM cases run = these with z_r changed by < 1e-12: 40
+LambdaCDM late class, mine: [(3, 24, 24), (11, 7, 13), (18, 16, 19), (25, 24, 26), (32, 35, 37), (41, 40, 44)] | same: True
+QCD_Consistent late class, mine: [(3, 24, 24), (11, 7, 13), (18, 16, 19), (25, 24, 26), (32, 35, 37), (41, 40, 44)] | same: True
+QCD_Cosmology late class, mine: [(3, 24, 24), (11, 7, 13), (18, 16, 19), (25, 24, 26), (32, 35, 37), (41, 40, 44)] | same: True
+five stored rows:
+   C1.json QCD_Consistent {'total': True, 'total_abserr': True, 'groups': True, 'n': 5} 0.0
+   C2.json QCD_Consistent {'total': True, 'total_abserr': True, 'groups': True, 'n': 3} 0.0
+   C3.json QCD_Consistent {'total': True, 'total_abserr': True, 'groups': True, 'n': 7} 0.0
+   L1.json LambdaCDM {'total': True, 'total_abserr': True, 'groups': True, 'n': 5} 0.0
+   Q1.json QCD_Cosmology {'total': True, 'total_abserr': True, 'groups': True, 'n': 16} 0.0

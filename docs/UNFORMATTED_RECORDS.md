@@ -101,7 +101,8 @@ under `docs/handover/certification/`, and `handover` 26's `scripts/` (with its `
 `review/` and `laptop_recheck/` under `docs/handover/qcd-levin/`, and `handover` 25's `scripts/` (with its
 `offladder/`, `diagnosis/` and `controls/`) under `docs/handover/residue-25/`, and `handover` 28's
 `scripts/` under `docs/handover/t-stop-depth/`, and `handover` 29's `scripts/`, `state/` and `review/` under
-`docs/handover/g-hand-over-place/`.
+`docs/handover/g-hand-over-place/`, and `handover` 29a's `scripts/` and `review/` under
+`docs/handover/t-depth-and-stationary-points/`.
 Each is byte-identical to the run it records; the outputs of the first four, of 05's and 05a's
 `scripts/`, of A4's, of 06's, of 06a's, of B2's, of 06b's, of 06d's, of 06f's, of 06j's, of
 06k's, of 06l's, of 06m's, of 07's, of 07a's, of 07b's, of 07c's, of 07d's, of 08's and of 09's

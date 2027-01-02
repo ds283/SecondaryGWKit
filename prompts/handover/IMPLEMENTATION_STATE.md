@@ -1,6 +1,6 @@
 # Hand-over campaign — implementation state
 
-**Last updated:** 2027-01-01 (`[15-analytic-rad-…]` says where the value now is, by `constant-w-integral` prompt 02; prompt 29a written; no issue opened, closed or moved) · Previously 2026-12-31 (31b is not to be written: the user leaves `QCD_Cosmology`'s ripples as they are, README §3; one issue Inert, one re-assigned to 29a, none opened or closed) · Previously 2026-12-24 (re-planned with the user, README §3: the sound speed before 30; 29a and 31b added; 30 split into 30a and 30b; one issue narrowed, eleven assigned or re-assigned, none opened or closed) · Previously 2026-12-24 (prompt 29 recorded with the user's decisions, README §7 **D11** and **D7**: $G$ hands over at $N = 0$ on both models, deeper numerical values stored and not read, `GkSourcePolicyData` to go, and a row $G$ cannot represent stops the run; four `[29-…]` issues opened, five narrowed) · Previously 2026-12-24 (prompt 31, where $T$ starts, added to the plan with the user; B4's becomes 31a; `[31-qcds-t-depends-on-where-it-starts]` opened, and `[00-tk-superhorizon-ic-series]` assigned to 31 on its own board) · Previously 2026-12-22 (prompt 29 written; no issue moves) · Previously 2026-12-22 (prompt 28a recorded with the user's decision, README §7 **D10**: $T$ hands over at $N = 1.5$ on both models, provisionally, and each cosmology is to declare its depth; seven `[28a-…]` issues opened; `[05-…]`, `[06-…]` and two `[28-…]` issues narrowed) · Previously 2026-12-20 (prompt 28a moved to the Mac Studio by the user; no issue moves) · Previously 2026-12-20 (re-planned with the user: prompt 28a added and written, 29 re-scoped to 28a's method for $G$, 30 one remedy for both; no issue moves) · Previously 2026-12-20 (prompt 28 landed as `e6fc7b1f3`; no issue moves) · Previously 2026-12-20 (prompt 28 recorded with the user's decision, README §7 **D9**: option (d) now, the hand-over's place to be optimised later for $T$ and $G$; six `[28-…]` issues opened, two of them on the user's word; `[05-…]` and `[06-…]` narrowed and assigned to prompt 30 on `source-remediation`'s board; `[17-kc-…]` Inert) · Previously 2026-12-18 (prompt 34 planned by the user: `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` opened and assigned to it) · Previously 2026-12-18 (prompt 28 written; no issue moves) · Previously 2026-12-18 (prompt 27 Part B, C2: `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` closed, three `[27-…]` issues opened) · Previously 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
+**Last updated:** 2027-01-02 (prompt 29a recorded with the user's decision, README §7 **D10**: $T$ at $N = 1.5$ on all three cosmologies; five `[29a-…]` issues opened, one closed, one narrowed) · Previously 2027-01-01 (`[15-analytic-rad-…]` says where the value now is, by `constant-w-integral` prompt 02; prompt 29a written; no issue opened, closed or moved) · Previously 2026-12-31 (31b is not to be written: the user leaves `QCD_Cosmology`'s ripples as they are, README §3; one issue Inert, one re-assigned to 29a, none opened or closed) · Previously 2026-12-24 (re-planned with the user, README §3: the sound speed before 30; 29a and 31b added; 30 split into 30a and 30b; one issue narrowed, eleven assigned or re-assigned, none opened or closed) · Previously 2026-12-24 (prompt 29 recorded with the user's decisions, README §7 **D11** and **D7**: $G$ hands over at $N = 0$ on both models, deeper numerical values stored and not read, `GkSourcePolicyData` to go, and a row $G$ cannot represent stops the run; four `[29-…]` issues opened, five narrowed) · Previously 2026-12-24 (prompt 31, where $T$ starts, added to the plan with the user; B4's becomes 31a; `[31-qcds-t-depends-on-where-it-starts]` opened, and `[00-tk-superhorizon-ic-series]` assigned to 31 on its own board) · Previously 2026-12-22 (prompt 29 written; no issue moves) · Previously 2026-12-22 (prompt 28a recorded with the user's decision, README §7 **D10**: $T$ hands over at $N = 1.5$ on both models, provisionally, and each cosmology is to declare its depth; seven `[28a-…]` issues opened; `[05-…]`, `[06-…]` and two `[28-…]` issues narrowed) · Previously 2026-12-20 (prompt 28a moved to the Mac Studio by the user; no issue moves) · Previously 2026-12-20 (re-planned with the user: prompt 28a added and written, 29 re-scoped to 28a's method for $G$, 30 one remedy for both; no issue moves) · Previously 2026-12-20 (prompt 28 landed as `e6fc7b1f3`; no issue moves) · Previously 2026-12-20 (prompt 28 recorded with the user's decision, README §7 **D9**: option (d) now, the hand-over's place to be optimised later for $T$ and $G$; six `[28-…]` issues opened, two of them on the user's word; `[05-…]` and `[06-…]` narrowed and assigned to prompt 30 on `source-remediation`'s board; `[17-kc-…]` Inert) · Previously 2026-12-18 (prompt 34 planned by the user: `[28-the-wkb-rows-keep-the-two-stage-phase-builds-fields]` opened and assigned to it) · Previously 2026-12-18 (prompt 28 written; no issue moves) · Previously 2026-12-18 (prompt 27 Part B, C2: `[03-gksource-policy-accepts-…]` and `[03-quadsource-policy-vocabulary-differs]` closed, three `[27-…]` issues opened) · Previously 2026-12-18 (prompt 25 landed: `[13-the-tlg-term-…]` closed, `[25-the-g-term-…]` opened) · **Status: STARTED — 6 of 10 groupings landed (00, A1, A2, A3, B1, B2), and prompt 05,
 which is outside them.** Prompt
 00 landed the reconnaissance as
 [`docs/handover/DOMENECH-KERNEL-RECON.md`](../../docs/handover/DOMENECH-KERNEL-RECON.md); **prompt
@@ -498,6 +498,8 @@ other unused infrastructure from the old phase build, be cleaned up in a prompt 
 
 **Prompt 29a was written on 2027-01-01**, not run: [`29a-ts-depth-on-qcd-consistent-and-the-stationary-points.md`](29a-ts-depth-on-qcd-consistent-and-the-stationary-points.md), with its orchestrator note. It follows `qcd-consistent-eos` D5: $T$'s depth is chosen on `QCD_Consistent` and checked on `QCD_Cosmology`. The checks made in writing it are in [`plan-checks-2027-01-01/`](../../docs/handover/plan-checks-2027-01-01/): 28a's LambdaCDM cell at $k = 10^5$ is unchanged in all 40,962 values, 28a's scripts run on `QCD_Consistent`, and moving $T$ to 1.5 takes the triangles with an early `G+q+r` point from 0 to 95 on LambdaCDM, 266 to 363 on `QCD_Cosmology` and 156 to 333 on `QCD_Consistent`, of 5,133. No issue is opened or closed; §3 still holds **thirty-nine**.
 
+**Prompt 29a was recorded on 2027-01-02**, records only, with the user's decision (README §7 **D10**): $T$ hands over at $N = 1.5$ on all three cosmologies. It opened five `[29a-…]` issues, closed `[29-shallower-hand-overs-…]` and narrowed `[28a-the-numerical-side-has-a-floor-…]`. §3 holds **forty-three**; the index, **170**. 30a can be written.
+
 **Campaign:** [`README.md`](README.md) ·
 **Background:** [`docs/handover/HANDOVER-MECHANISM.md`](../../docs/handover/HANDOVER-MECHANISM.md) ·
 [`docs/lg-phase-and-handover-followup-2026-09.md`](../../docs/lg-phase-and-handover-followup-2026-09.md) ·
@@ -540,7 +542,7 @@ other unused infrastructure from the old phase build, be cleaned up in a prompt 
 | 28 | [The $T$ hand-over depth after the repair](28-the-t-hand-over-depth-after-the-repair.md) | **28** — E1 + E2's measurement; after 25. Part A: the stop on production's LambdaCDM and QCD at the 50 $k$ ($f$, $T_{\rm num}$, the exact representation, at each maximum between $z_{e2}$ and $z_{e4}$); Part B: $D$ and its five terms on 25's fixture with $T$'s depth scanned over eight depths, $b = 0$ and $0.2$, A2's ladder; ends in the user's decision on the stop window (D9); laptop, worktree, Ray-free ([`orchestrator/prompt-28.md`](orchestrator/prompt-28.md)) | Opus 5.5 | ✍️ 2026-12-18 | ✅ **Measured 2026-12-20; decided 2026-12-20 by the user, README §7 D9: option (d), the minimum #1, now, and a later prompt optimises where the hand-over happens, for $T$ and $G$ alike.** On `handover-28-depth` in its laptop worktree (from `f88fc000d`). Part A `handover-28-depth-prod-20261219T000813` (100/100 `ok`, `done`); Part B `handover-28-depth-fixture-20261219T083139` **`failed`** (ten cells over budget while the laptop slept, 09:57:43–16:42:38 on 2026-12-19), its ten supplied by `handover-28-depth-fixture-topup-20261220T075320` (`done`, on the user's word); references `handover-28-refs-20261220T081846` (64/64, `done`). §0.1's exit-time object with $\max(z_{e3}, z_{\rm init})$ (the user's ruling of 2026-12-18) and Part B's in-process `Exit` swap (approved) are the only stand-ins. Record: [`T-STOP-DEPTH.md`](../../docs/handover/T-STOP-DEPTH.md). | `e6fc7b1f3` *"Record handover prompt 28, the T hand-over depth"*. Landed 2026-12-20 on `handover-remedial` by fast-forward, after a rebase onto prompt 34's plan (orchestrator review 9/9) | [`logs/28-…`](logs/28-the-t-hand-over-depth-after-the-repair.md) |
 | 28a | [Where the $T$ hand-over belongs](28a-where-the-t-hand-over-belongs.md) | **28a** — D9's optimisation for $T$, added 2026-12-20 by the user's sequence; after 28. Part A: production's LambdaCDM and QCD at the 50 $k$ with the exact phase's top raised to $z_{e1}$ and $z_{e0}$ (in-process), each side's consumer error at every extremum and every fixed depth, position against density; Part B: $D$ on 25's fixture from $N = 0.5$ to 2.25; writes the method for 29; ends in D10; **Mac Studio**, Ray-free, no lock, records committed on the laptop (moved there 2026-12-20 by the user) | Opus 5.5, and Opus 5.6 from the references on | ✍️ 2026-12-20 | ✅ **Measured and decided 2026-12-22, README §7 D10: $T$ at $N = 1.5$ on both models, provisionally until 30; each cosmology is to declare its depth.** On the Mac Studio at `28a39abce`: Part A `handover-28a-place-prod-20261220T234518` (100/100), Part B `handover-28a-place-fixture-20261221T113157` (2472/2472), references `handover-28a-refs-20261221T230621` (64/64), all `done`. Two stand-ins beyond §0.2's four, both approved by the user on 2026-12-21: $G$'s exit object answers depth 0, and the bypass that lets the exact case be built above the fixture's turning point. Review: 8 of 9 checks; the ninth found errors of wording in the record, corrected on the laptop before the commit. Record: [`T-HAND-OVER-PLACE.md`](../../docs/handover/T-HAND-OVER-PLACE.md). | *"Record handover prompt 28a, where the T hand-over belongs"* | [`logs/28a-…`](logs/28a-where-the-t-hand-over-belongs.md) |
 | 29 | [Where the $G$ hand-over belongs](29-where-the-g-hand-over-belongs.md) | **29** — D1 + B4's measurement; D7; $G$'s hand-over placed by 28a's method (D9, D10); after 28a. Part A: the row geometry today and with every setting joined at one depth; Part B: both sides' consumer errors against depth on LambdaCDM and QCD at the 50 $k$; Part C: $G$'s term of $D$ on 25's fixture with $T$ at $N = 1.5$, and whether the sectors' errors are independent; ends in **D11** and D7; **Mac Studio**, Ray-free, no store, no lock | Opus | ✍️ 2026-12-22 | ✅ **Measured 2026-12-23; decided 2026-12-24 by the user, README §7 D11 and D7: $G$ at $N = 0$ on both models, every setting joined there; the deeper numerical values are stored and not read; a row $G$ cannot represent stops the run.** On the Mac Studio at `9329bfa54`, 13 registered runs: Part B over 50 $k$ on both models, Part C `handover-29-g-fixture-20261223T052227` (3,306/3,306), references `handover-29-g-refs-20261223T052336` (128/128; 32 of 32 honest). Review: PASS. The laptop checked 238 of 238 files and re-ran one Part B cell bit for bit. Record: [`G-HAND-OVER-PLACE.md`](../../docs/handover/G-HAND-OVER-PLACE.md). | *"Record handover prompt 29, where the G hand-over belongs"* | [`logs/29-…`](logs/29-where-the-g-hand-over-belongs.md) |
-| 29a | [$T$'s depth on `QCD_Consistent`, and the stationary points](29a-ts-depth-on-qcd-consistent-and-the-stationary-points.md) | **29a** — added 2026-12-24; after `qcd-consistent-eos`, before 30a. Part A: $T$'s depth; Part B: the count; Part C: declared errors against references. Mac Studio, Ray-free | Opus | ✍️ 2027-01-01 | ⬜ | — | — |
+| 29a | [$T$'s depth on `QCD_Consistent`, and the stationary points](29a-ts-depth-on-qcd-consistent-and-the-stationary-points.md) | **29a** — added 2026-12-24; after `qcd-consistent-eos`, before 30a. Part A: $T$'s depth; Part B: the count; Part C: declared errors against references. Mac Studio, Ray-free | Opus 5.6 | ✍️ 2027-01-01 | ✅ **Measured, and decided 2027-01-02 by the user, README §7 D10: $T$ at $N = 1.5$ on all three cosmologies.** On the Mac Studio at `d008e9732`, seven registered runs: Part A `handover-29a-t-depth-20270101T141547` (105/105), Part B `handover-29a-stationary-count-20270101T124720` (150/150), Part C 120 calls over `handover-29a-stationary-refs-20270101T191149` and `…-20270102T002006` (114 confirmed, 5 undecided, 1 missed). Review: its checks pass, and it stopped because stand-ins outside §0.4 were used without asking; **the user accepted the results**. The laptop checked 1,466 of 1,466 files and re-ran one Part A cell, identical. Record: [`T-DEPTH-AND-STATIONARY-POINTS.md`](../../docs/handover/T-DEPTH-AND-STATIONARY-POINTS.md). | *"Record handover prompt 29a, T's depth on three cosmologies"* | [`logs/29a-…`](logs/29a-ts-depth-on-qcd-consistent-and-the-stationary-points.md) |
 | 30a | The declared hand-over, and $T$ on it | **30a** — 30's first half (split 2026-12-24): declared and stored depths, $T$ at $N = 1.5$, per-sector tops, the phase rate, C1 | — | ⬜ no | ⬜ | — | — |
 | 30b | $G$ at one depth, and the policy layer's removal | **30b** — 30's second half: $G$ at $N = 0$ (D11), D7's check, B3, B4, `GkSourcePolicyData` gone | — | ⬜ no | ⬜ | — | — |
 | 31 | Where $T$ starts | **31** — `[00-tk-superhorizon-ic-series]`, `[31-qcds-…]`; added 2026-12-24 by the user; after 30, and its QCD half after the sound-speed campaign | — | ⬜ no | ⬜ | — | — |
@@ -621,6 +623,38 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 
 ## 3. Active and unresolved issues
 
+- **[29a-a-levin-call-ending-at-a-declared-point-reads-the-background-from-the-far-side]** *(opened 2027-01-02 by prompt 29a, its
+  `issues.md` I1)* — On `QCD_Cosmology`, a sub-interval whose top end is a declared point reads $H$, $w$ and $c_s^2$ there from the
+  segment above, because `phase_groups.py`'s `evaluate` and $T$'s $\omega$ take a bare $z$, and `bisect_right` gives an edge to the segment above.
+  At $z = 4.253\times10^7$ that is $H$ by 0.197 %, and the integrand by 0.6 to 0.8 %; at $8.645\times10^{11}$ mainly $c_s^2$, by 0.48 %. **Impact:** one sampled call missed its
+  declared error by 1,204 times, which is $1.1\times10^{-7}$ of its integral's total; four of the five undecided calls are undecided because the
+  reference reads the same end. Of the 158,605 calls there that hold a stationary point, 92,748 end at one of the two discontinuities; how many others
+  do, and how many fail, is not known. LambdaCDM and `QCD_Consistent` declare no point. No depth of $T$ avoids it. **Next step:** choose
+  how a sub-interval's side reaches every read; I1 lists eight things a fix must settle. Not assigned. [`issues.md`](../../docs/handover/t-depth-and-stationary-points/issues.md) I1. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[29a-one-declared-error-fails-by-ten-times-on-a-one-sided-integrand]** *(opened 2027-01-02 by prompt 29a, its `issues.md` I2)* — With
+  the fault above removed from its integrand, the same call (`QCD_Cosmology`, $k$, $q$, $r$ = $1.633\times10^5$, $5.048\times10^6$, $5.048\times10^6$) is still 10.5 times its declared error from the reference. The
+  reference there is one rule (FCC) at four resolutions, which agree. **Impact:** $10^{-9}$ of the total in this call; eight others read whole the same way are
+  within 0.039 of theirs. Cause not established. **Next step:** the same region at other tolerances and split, and a second rule over the whole call. Not assigned.
+  [`issues.md`](../../docs/handover/t-depth-and-stationary-points/issues.md) I2. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[29a-the-numerical-T-errs-by-6e-5-at-one-k-on-qcd-cosmology]** *(opened 2027-01-02 by prompt 29a, its `issues.md` I3)* — At
+  $k = 1.345\times10^7$ production's numerical $T$ errs by $7.6\times10^{-6}$ in $T$ and $6.0\times10^{-5}$ in $dT/dz$, outside the horizon, at every depth. It is the
+  solver's and not the spline's. Smaller cases on `QCD_Consistent`, the largest $3.2\times10^{-6}$ in $dT/dz$ at $k = 5.048\times10^6$. **Impact:** it sets the numerical side's largest error at $N = 1.5$ on
+  `QCD_Cosmology`. Cause not established. **Next step:** the accepted steps of that solve. Not assigned. [`issues.md`](../../docs/handover/t-depth-and-stationary-points/issues.md) I3. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[29a-gs-consumed-phase-rate-differs-from-the-exact-one-by-two-parts-in-a-thousand]** *(opened 2027-01-02 by prompt 29a, its
+  `issues.md` I4)* — On `QCD_Cosmology`, for responses below $z = 4.253\times10^7$ and sources above it, the phase rate from $G$'s splines is up to 0.2 % off the exact phase's. Stationary points move by up
+  to 0.025 in $\log(1+z)$, and one close pair is not there. The pattern is `[29-the-ripple-of-qcds-lower-step-is-aliased-by-gs-splines]`'s, which
+  the user accepted; that it is the same thing was not tested. **Impact:** none on a declared error; on the source integral not measured. **Next step:** $G$ of one such row between its
+  nodes, against a numerical solution. Not assigned. [`issues.md`](../../docs/handover/t-depth-and-stationary-points/issues.md) I4. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+- **[29a-the-phase-sides-dT-error-jumps-between-neighbouring-depths]** *(opened 2027-01-02 by prompt 29a, its `issues.md` I5, for prompt
+  30a to read)* — On `QCD_Consistent` the phase side's $dT/dz$ error at one $k$ changes by 4.4 times in the median between depths 0.025 e-folds apart, and by 28 times
+  over $N = 1.25$ to 1.75. At $N = 1.5$ the worst reading is in the first source interval below the hand-over at 32 of 50 $k$, and is larger in the
+  crossover. Inferred, not tested: the end interval of `[28a-the-consumers-omega-is-worst-at-its-first-node]`. **Impact:** two depths
+  compared at one $k$ say little. **Next step:** with that issue, in 30a. Not assigned. [`issues.md`](../../docs/handover/t-depth-and-stationary-points/issues.md) I5. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
 - **[29-a-source-node-at-the-hand-over-depth-is-decided-by-rounding]** *(opened 2026-12-24 by prompt 29, its
   `issues.md` I1)* — The producers' limits compare differently at a node that lies exactly on a depth: the cut is
   strict (`main.py:2058`, with an absolute tolerance of 1e-7 that does nothing above $z\sim10^9$), while the switch
@@ -660,16 +694,6 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   rest (below $x = 0.0215$ at $\nu = 0.7$, 0.149 at 1.5, 0.189 at 1.7). The value modulo $2\pi$, the rate and the amplitude are
   right. **Impact:** none found on a committed figure; 245 tests run under a recorder read no wrong count. **Next step:**
   count zero turns below the first zero of $J$. Not assigned. [`g-hand-over-place/issues.md`](../../docs/handover/g-hand-over-place/issues.md) I3. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-- **[29-shallower-hand-overs-bring-more-stationary-points-into-the-phase-region]** *(opened 2026-12-24 by prompt 29, its
-  `issues.md` I4)* — `G+q+r` is stationary once where $k < c_s(q+r)$: the Kohri–Terada resonance. With $T$ at $N = 1.5$ and $q = r$
-  the point falls in the all-phase region for $k/(c_s(q+r))$ from 0.870 to 1, against 0.996 to 1 at today's hand-over. The
-  integrator's guard (`levin-phase-floor` 07) located the point in every call tried, and those checked against references were
-  within their declared errors. **Impact:** how many production $(k, q, r)$ gain a point at D10's and D11's places is not
-  measured, nor whether their declared errors hold. **Next step:** count them on LambdaCDM and QCD, and take references on a
-  sample. [`G-HAND-OVER-PLACE.md`](../../docs/handover/G-HAND-OVER-PLACE.md); [`g-hand-over-place/issues.md`](../../docs/handover/g-hand-over-place/issues.md) I4. Indexed at `docs/OPEN_ISSUES.md` §1.1.
-
-  **Assigned (2026-12-24):** prompt 29a.
 
 - **[31-qcds-t-depends-on-where-it-starts]** *(opened 2026-12-24, planning prompt 31)* — On `QCD_Cosmology`, $T$ at
   horizon crossing changes by $1.9\times10^{-3}$ (median over the 50 $k$; largest $5.8\times10^{-3}$) between a start 5 e-folds
@@ -835,6 +859,9 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   **Assigned (2026-12-24):** prompt 31b, which re-takes D8's choice at the new hand-over; the ripple stays accepted until then.
 
   **2026-12-30, the user:** the ripple stays, and 31b is not to be written (README §3). No prompt holds this row now.
+
+  **Measured again 2027-01-02, prompt 29a** ([record](../../docs/handover/T-DEPTH-AND-STATIONARY-POINTS.md) Q5), at the corrected sound speed: on `QCD_Cosmology` $T$'s part is now $6.5\times10^{-4}$ and
+  $dT/dz$'s $1.5\times10^{-3}$, 4.7 and 5.3 times 28a's, at $k = 3\times10^8$ and the same at every depth. `QCD_Consistent` has none. Still Inert.
 
 - **[19-the-phase-differs-across-junction-depths-where-a-break-point-changes-side]** *(opened
   2026-12-15 by prompt 19, its `issues.md`)* — Under option (d) with R1, $R$ from the stop down
@@ -1092,6 +1119,9 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
   **Next step:** find the change; then either recompute the constant, with a test that it equals the solver's value,
   or replace it by a call. Not assigned. Measurement: [`g-policy/READING.md`](../../docs/handover/g-policy/READING.md)
   preamble; Part A's log, deviation 3. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **2027-01-02, prompt 29a:** a difference of this size cost it 40 calls. LambdaCDM's response grid built two ways differs by up to
+  $3.5\times10^{-13}$, and code that looks a response up by exact value fails between them. The two QCD cosmologies' grids are equal.
 
 - **[27-the-default-lambdacdm-grid-stores-unconsumed-fail-rows]** *(opened 2026-12-18 by prompt 27 Part B, from
   Part A's log observations 6 and 4)* — On `main.py`'s default LambdaCDM grid, `_classify_crossover` writes a
@@ -1361,6 +1391,11 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 
   **Re-assigned (2026-12-31):** prompt 29a alone, since 31b is not to be written. It is not one of the ripples the user accepted.
 
+  **Narrowed 2027-01-02** by 29a ([record](../../docs/handover/T-DEPTH-AND-STATIONARY-POINTS.md) Q6), at $N = 1.5$ and the corrected sound speed. On `QCD_Cosmology` a declared point sets $f$'s worst at 25 of 50 $k$, and where $T$
+  starts sets it at 24. On `QCD_Consistent`, which declares none, where $T$ starts sets it at 47. Splitting the numerical side's splines at the
+  points would halve $f$'s median ($6.9\times10^{-6}$ to $3.6\times10^{-6}$) and take $dT/dz$'s from $1.9\times10^{-6}$ to $6.1\times10^{-8}$; at no $k$ is it worse. **Next step:** whether to split them, which
+  concerns `QCD_Cosmology` alone. No longer assigned.
+
 - **[28a-compute-refuses-a-hand-over-above-the-turning-point]** *(opened 2026-12-22 by prompt 28a, its
   `issues.md` I6)* — `TkWKBIntegration.compute()` raises where the Liouville–Green
   $\omega_{\rm eff}^2 < 0$ at the hand-over: every $k$ at $N \le 0.75$, and QCD $k = 6.998\times10^6$ at $N = 1$. The
@@ -1384,6 +1419,23 @@ board is (campaign README §5 rule 4). Where the two disagree, this one is right
 ---
 
 ## 4. Resolved issues
+
+Closed by prompt 29a, 2027-01-02:
+
+- **[29-shallower-hand-overs-bring-more-stationary-points-into-the-phase-region]** *(opened 2026-12-24 by prompt 29, its
+  `issues.md` I4)* — `G+q+r` is stationary once where $k < c_s(q+r)$: the Kohri–Terada resonance. With $T$ at $N = 1.5$ and $q = r$
+  the point falls in the all-phase region for $k/(c_s(q+r))$ from 0.870 to 1, against 0.996 to 1 at today's hand-over. The
+  integrator's guard (`levin-phase-floor` 07) located the point in every call tried, and those checked against references were
+  within their declared errors. **Impact:** how many production $(k, q, r)$ gain a point at D10's and D11's places is not
+  measured, nor whether their declared errors hold. **Next step:** count them on LambdaCDM and QCD, and take references on a
+  sample. [`G-HAND-OVER-PLACE.md`](../../docs/handover/G-HAND-OVER-PLACE.md); [`g-hand-over-place/issues.md`](../../docs/handover/g-hand-over-place/issues.md) I4. Indexed at `docs/OPEN_ISSUES.md` §1.1.
+
+  **Assigned (2026-12-24):** prompt 29a.
+
+  **Closed 2027-01-02 by prompt 29a.** Both questions are answered ([`T-DEPTH-AND-STATIONARY-POINTS.md`](../../docs/handover/T-DEPTH-AND-STATIONARY-POINTS.md) Q7, Q8, Q10). At $T$ 1.5 and $G$ 0 the triangles with an early
+  point, of 5,133, go from 0 to 279 (LambdaCDM), 176 to 460 (`QCD_Consistent`) and 285 to 479 (`QCD_Cosmology`); 2,371 have a late point on each, at
+  either place. Of 120 sampled calls 114 declared errors are confirmed, 5 undecided and 1 missed, all six on `QCD_Cosmology`. The sample was drawn by class, so it gives no rate.
+  What it found goes on as `[29a-a-levin-call-ending-at-a-declared-point-…]` and `[29a-one-declared-error-fails-by-ten-times-…]`.
 
 Closed by prompt 27 Part B (C2), 2026-12-18:
 

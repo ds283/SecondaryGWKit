@@ -1,0 +1,31 @@
+LambdaCDM today (k,q,r,group,response) with a root 76463 under 1 rad 0 pairs 0 closest None
+LambdaCDM new (k,q,r,group,response) with a root 102683 under 1 rad 0 pairs 95 closest 24621.23456567647
+QCD_Consistent today (k,q,r,group,response) with a root 87338 under 1 rad 20 pairs 286 closest 0.0008662290747228014
+QCD_Consistent new (k,q,r,group,response) with a root 112604 under 1 rad 105 pairs 560 closest 0.0006035993024711523
+QCD_Cosmology today (k,q,r,group,response) with a root 97183 under 1 rad 14 pairs 233 closest 3.04977850441217e-05
+QCD_Cosmology new (k,q,r,group,response) with a root 122053 under 1 rad 79 pairs 302 closest 3.04977850441217e-05
+Q9 calls that differ from Part B beyond 1e-3: 11 Counter({'QCD_Cosmology': 10, 'QCD_Consistent': 1})
+Q11 largest err/total ordinary [('QCD_Cosmology__17.json', '1.28e-06', 'confirmed'), ('QCD_Cosmology__14.json', '2.16e-07', 'confirmed')] long [('QCD_Cosmology__30.json', '1.13e-07', 'missed'), ('QCD_Cosmology__34.json', '3.61e-08', 'undecided'), ('QCD_Consistent__21.json', '3.16e-08', 'confirmed')]
+repeats 18 [('1.25', '1203.7', '573', 'missed', '1.13e-07'), ('1.75', '1203.8', '573', 'missed', '1.13e-07'), ('1', '1203.7', '573', 'missed', '1.13e-07'), ('2.25', '1203.7', '573', 'missed', '1.13e-07'), ('2.5', '1203.7', '573', 'missed', '1.13e-07'), ('2.75', '1203.7', '573', 'missed', '1.13e-07'), ('2', '1203.7', '573', 'missed', '1.13e-07'), ('3.25', '1203.7', '573', 'missed', '1.13e-07'), ('3.5', '1203.7', '573', 'missed', '1.13e-07'), ('3', '1203.8', '573', 'missed', '1.13e-07'), ('max1', '1203.7', '573', 'missed', '1.13e-07'), ('max3', '1203.7', '573', 'missed', '1.13e-07'), ('max4', '1203.7', '573', 'missed', '1.13e-07'), ('min1', '1203.7', '573', 'missed', '1.13e-07'), ('min2', '1203.8', '573', 'missed', '1.13e-07'), ('min3', '1203.8', '573', 'missed', '1.13e-07'), ('min4', '1203.8', '573', 'missed', '1.13e-07'), ('today', '1203.8', '573', 'missed', '1.13e-07')]
+   T1.25.json err/decl 1203.7 scatter/decl 572.5
+   T1.75.json err/decl 1203.8 scatter/decl 572.5
+   T1.json err/decl 1203.7 scatter/decl 572.5
+   T2.25.json err/decl 1203.7 scatter/decl 572.5
+   T2.5.json err/decl 1203.7 scatter/decl 572.5
+   T2.75.json err/decl 1203.7 scatter/decl 572.5
+   T2.json err/decl 1203.7 scatter/decl 572.5
+   T3.25.json err/decl 1203.7 scatter/decl 572.5
+   T3.5.json err/decl 1203.7 scatter/decl 572.5
+   T3.json err/decl 1203.8 scatter/decl 572.5
+   Tmax1.json err/decl 1203.7 scatter/decl 572.5
+   Tmax3.json err/decl 1203.7 scatter/decl 572.5
+   Tmax4.json err/decl 1203.7 scatter/decl 572.5
+   Tmin1.json err/decl 1203.7 scatter/decl 572.5
+   Tmin2.json err/decl 1203.8 scatter/decl 572.5
+   Tmin3.json err/decl 1203.8 scatter/decl 572.5
+   Tmin4.json err/decl 1203.8 scatter/decl 572.5
+   Ttoday.json err/decl 1203.8 scatter/decl 572.5
+Q5 {"discontinuity": 864478111114.0702, "QCD_Consistent|max#2": {"T": [3.5621972680800834e-06, 156053898.17905805, 3734241598849.1514], "dT": [3.2078489355206586e-06, 95584978.52172911, 2173089623474.9324]}, "QCD_Consistent|N=1.5": {"T": [6.973021865607109e-07, 49721361.6855913, 1914469427825.523], "dT": [2.8000092983397406e-05, 8240712.692897953, 1016020387725.8184]}, "QCD_Cosmology|max#2": {"T": [0.0006512891504012545, 300000000.0000001, 1484001528573.712], "dT": [0.0015149484843153757, 300000000.0000001, 1536178489204.3904]}, "QCD_Cosmology|N=1.5": {"T": [0.0006512885195392909, 300000000.0000001, 1484001528573.712], "dT": [0.0015149481643756963, 300000000.0000001, 1536178489204.3904]}, "28a|max#2": {"T": [0.00013910939069737964, 300000000.0000001, 1467006048823.858], "dT": [0.00028316603803084573, 300000000.0000001, 1433596780768.421]}, "29a, 28a's reading|max#2": {"T": [0.00065128915040
+Q6 floor {"QCD_Consistent|N=0|f": {"causes": {"the start": 50}, "median_by_cause": {"the start": 5.0561081259861635e-06}, "median": 5.0561081259861635e-06, "per_k": [[100000.0, "the start", 10290489481332.977, 1.1829545090166602e-05], [117750.20130253679, "the start", 12091305659567.176, 8.62061978133914e-06], [138651.09906787938, "the start", 14207261259854.373, 6.913921148585365e-06], [163261.94826060734, "the start", 16313315073764.795, 7.107228666514849e-06], [192241.27272730862, "the start", 19614836871648.277, 8.887305718788274e-06], [226364.48562296468, "the start", 23047396191199.074, 1.0355497294478684e-05], [266544.6374984929, "the start", 27711774986412.1, 1.0719814007145909e-05], [313856.84721559234, "the start", 32561283147675.29, 1.0027717508711705e-05], [369567.06939815456, "the start", 39151101685048.36, 8.73829013876812e-06], [435165.9681642129, "the start", 46002470362702.0, 7.7
+more ['worst_c_dT_place', 'rows', 'spread_median', 'inside_median', 'inside_largest', 'neighbours_median', 'neighbours_largest', 'spread_in_crossover', 'spread_outside', 'k_in_crossover', 'rep_dT_1p5_in', 'rep_dT_1p5_out', 'solver']
+I3 13453948.09298436 {'value': 7.557131521788883e-06, 'z': 134087979841167.64, 'kind': 'node'} {'value': 6.022003661582194e-05, 'z': 233081147187886.6, 'kind': 'node'} {'value': 3.630052957325599e-09, 'z': 43868502113210.164, 'kind': 'node'} {'value': 6.034450374071583e-05, 'z': 235781426385973.72, 'kind': 'mid'}

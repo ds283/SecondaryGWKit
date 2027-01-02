@@ -1,0 +1,20 @@
+Kept on the Mac Studio (mps026298), in /Users/ds283/Documents/Code/SecondaryGWKit, 2027-01-02. Not to be committed.
+Every file's sha256 is in out/kept_sha256.txt.gz. Each line: number of files, size in bytes, path, what it is and why it stays.
+
+Too large for the record. The tables of out/ are made from them.
+210 files, 1164015979  var/runs/handover-29a-t-depth-20270101T141547/cells  -- Part A, one cell a (cosmology, k) with the rows behind every worst error
+150 files, 117734957  var/runs/handover-29a-stationary-count-20270101T124720/cells  -- Part B, the exact rates, one table a (cosmology, k); out/count/ is made from them
+80 files, 81021853  var/runs/handover-29a-stationary-refs-20270101T191149/cells  -- Part C, the 80 calls on the two QCD cosmologies (the run's 40 LambdaCDM calls failed and left no cell)
+40 files, 64096381  var/runs/handover-29a-stationary-refs-20270102T002006/cells  -- Part C, the 40 LambdaCDM calls
+35 files, 63288793  var/runs/handover-29a-stationary-refs-20270102T025914/cells  -- 18 repeats of the missed call and 17 diagnoses (3 diagnoses failed and left no cell)
+3 files, 56662  var/runs/handover-29a-stationary-refs-20270102T064157/cells  -- the 3 diagnoses made again
+7 files, 11605213  var/runs/handover-29a-stationary-refs-test-20270101T141440/cells  -- the reference rule's test calls, off the lists
+
+Trials. The record rests on them only where it names them.
+48 files, 43368018  var/handover-29a/offlist  -- off-list cells and timings; offlist/route/ holds the check of Part C's route against five stored rows
+258 files, 78967307  var/handover-29a/scratch  -- trials, the record's text before its tables are put in, and the LambdaCDM count made again; scratch/cells120 links to the 120 cells that were scored
+
+Also here, not mine: var/handover-29a/review is the coordinator's.
+Read and not copied: var/phase-arrays-02/readings (the stored rows of the route check).
+
+out/runs/ holds each run's manifest, status, unit list, checkpoint and logs, for all seven runs, the two failed ones included.

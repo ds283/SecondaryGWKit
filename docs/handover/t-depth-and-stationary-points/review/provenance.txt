@@ -1,0 +1,14 @@
+handover-29a-stationary-count-20270101T124720 cells 150 records 150 sha {'d008e9732': 150} status {'': 150} script same as now {('b29a_k.py', True): 150} others changed since {'a29a_tables.py': 84, 'c29a_list.py': 92, 'c29a_refs.py': 94, 'c29a_score.py': 92, 'run29a_launch.py': 150, 'b29a_count.py': 58, 'c29a_row.py': 20}
+   checkpoint 150 keys ['unit', 'recorded', 'script_sha256', 'git_head', 'git_dirty', 'data']
+handover-29a-stationary-refs-20270101T191149 cells 80 records 80 sha {'d008e9732': 80} status {'': 80} script same as now {('c29a_refs.py', True): 80} others changed since {}
+   checkpoint 120 keys ['unit', 'recorded', 'script_sha256', 'git_head', 'git_dirty', 'data']
+handover-29a-stationary-refs-20270102T002006 cells 40 records 40 sha {'d008e9732': 40} status {'': 40} script same as now {('c29a_refs.py', True): 40} others changed since {}
+   checkpoint 40 keys ['unit', 'recorded', 'script_sha256', 'git_head', 'git_dirty', 'data']
+handover-29a-stationary-refs-20270102T025914 cells 35 records 35 sha {'d008e9732': 35} status {'': 35} script same as now {('c29a_refs.py', True): 18, ('c29a_where.py', True): 17} others changed since {}
+   checkpoint 38 keys ['unit', 'recorded', 'script_sha256', 'git_head', 'git_dirty', 'data']
+handover-29a-stationary-refs-20270102T064157 cells 3 records 3 sha {'d008e9732': 3} status {'': 3} script same as now {('c29a_where2.py', True): 3} others changed since {}
+   checkpoint 3 keys ['unit', 'recorded', 'script_sha256', 'git_head', 'git_dirty', 'data']
+handover-29a-stationary-refs-test-20270101T141440 cells 7 records 7 sha {'d008e9732': 7} status {'': 7} script same as now {('c29a_refs.py', True): 7} others changed since {'c29a_list.py': 7, 'c29a_score.py': 7}
+   checkpoint 7 keys ['unit', 'recorded', 'script_sha256', 'git_head', 'git_dirty', 'data']
+handover-29a-t-depth-20270101T141547 cells 105 records 105 sha {'d008e9732': 105} status {'': 105} script same as now {('a29a_cell.py', True): 105} others changed since {'c29a_list.py': 105, 'c29a_score.py': 105}
+   checkpoint 105 keys ['unit', 'recorded', 'script_sha256', 'git_head', 'git_dirty', 'data']

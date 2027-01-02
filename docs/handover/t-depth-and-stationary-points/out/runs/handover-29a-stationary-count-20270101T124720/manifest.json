@@ -1,0 +1,87 @@
+{
+  "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/run29a_driver.py",
+    "--run-dir",
+    "<run dir>",
+    "--workers",
+    "4"
+  ],
+  "campaign": "handover",
+  "checkpoint": "var/runs/handover-29a-stationary-count-20270101T124720/checkpoint.jsonl",
+  "created": "2027-01-01T12:47:20+00:00",
+  "cwd": "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a",
+  "expected_units": 150,
+  "git_dirty": false,
+  "git_head": "d008e9732421add3024273322305c5f8e7725cd1",
+  "heartbeat_means": "Refreshed every 60 s by a thread of the driver while its process lives; units_done moves at each unit's record.",
+  "host": {
+    "id": "d120d1cf03551e6f",
+    "machine": "arm64",
+    "name": "mps026298.phys.susx.ac.uk",
+    "python": "3.13.16",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.0.55"
+    },
+    "datastorekit": {
+      "commit": "f47b9a255e9ad58e0d0eaf85644f53b575884d31",
+      "editable": false,
+      "requested_revision": "v0.5.0",
+      "url": "https://github.com/ds283/DatastoreKit",
+      "version": "0.5.0"
+    },
+    "numpy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.2.4"
+    },
+    "ray": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "2.59.0"
+    },
+    "raypoolkit": {
+      "commit": "67a75b97a656accb98195a4bda93f64e6a5f3fb2",
+      "editable": false,
+      "requested_revision": "v0.3.0",
+      "url": "https://github.com/ds283/RayPoolKit",
+      "version": "0.3.0"
+    },
+    "runregistrykit": {
+      "commit": "0bae3a3c501a8264ee4be5bc24f06422af38720f",
+      "editable": false,
+      "requested_revision": "v0.2.0",
+      "url": "https://github.com/ds283/RunRegistryKit",
+      "version": "0.2.0"
+    },
+    "scipy": {
+      "commit": null,
+      "editable": false,
+      "requested_revision": null,
+      "url": null,
+      "version": "1.16.3"
+    }
+  },
+  "prompt": "29a",
+  "purpose": "handover prompt 29a, Part B, first stage: for LambdaCDM, QCD_Cosmology and QCD_Consistent at production's 50 k, the exact phase rates of T (top 1) and G (top -1) on a grid 16 times finer than the source grid, T's stops and switch nodes, and G's row type and crossover at every consumed response as production's classifier gives it today. The count over the triangles (b29a_count.py) reads these. Mac Studio, main checkout, Ray-free, no datastore, no lock; each unit a child process with one thread. Estimate about 65 min at four at once, from one LambdaCDM cell of 57 s and one QCD_Consistent cell of 157 s timed on this host beside three other processes.",
+  "results": null,
+  "results_store_id": null,
+  "run_id": "handover-29a-stationary-count-20270101T124720",
+  "scope": "150 units, 4 at once; the units are units.json in the run directory",
+  "script": "var/handover-29a/scripts/run29a_driver.py",
+  "script_sha256": "dc52f801bd8eb21f0af356033b7656ddae20944cf136fea89fd7056411ead8ee",
+  "unit": "cells (cosmology, k)"
+}

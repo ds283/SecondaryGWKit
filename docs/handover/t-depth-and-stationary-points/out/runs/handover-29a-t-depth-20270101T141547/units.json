@@ -1,0 +1,2004 @@
+{
+ "units": [
+  {
+   "uid": "LambdaCDM|1.000000e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "LambdaCDM",
+    "--k",
+    "100000.0",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__1.000000e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__1.000000e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__1.000000e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "LambdaCDM|7.104604e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "LambdaCDM",
+    "--k",
+    "710460.4377920298",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__7.104604e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__7.104604e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__7.104604e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "LambdaCDM|5.943489e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "LambdaCDM",
+    "--k",
+    "5943488.907263223",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__5.943489e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__5.943489e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__5.943489e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "LambdaCDM|4.222614e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "LambdaCDM",
+    "--k",
+    "42226137.31066302",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__4.222614e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__4.222614e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__4.222614e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "LambdaCDM|3.000000e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "LambdaCDM",
+    "--k",
+    "300000000.0000001",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__3.000000e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__3.000000e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/LambdaCDM__3.000000e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|3.000000e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "300000000.0000001",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.000000e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.000000e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.000000e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|2.547766e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "254776634.5037557",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.547766e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.547766e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.547766e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|2.163704e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "216370444.9635334",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.163704e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.163704e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.163704e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.837538e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "183753779.24629703",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.837538e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.837538e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.837538e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.560539e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "156053898.17905805",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.560539e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.560539e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.560539e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.325296e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "132529623.26417387",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.325296e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.325296e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.325296e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.125515e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "112551504.62432283",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.125515e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.125515e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.125515e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|9.558498e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "95584978.52172911",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__9.558498e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__9.558498e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__9.558498e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|8.117606e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "81176063.78959969",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__8.117606e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__8.117606e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__8.117606e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|6.893921e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "68939214.44858767",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__6.893921e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__6.893921e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__6.893921e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|5.854700e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "58547003.47514616",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.854700e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.854700e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.854700e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|4.972136e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "49721361.6855913",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.972136e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.972136e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.972136e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|4.222614e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "42226137.31066302",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.222614e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.222614e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.222614e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|3.586078e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "35860777.17368056",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.586078e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.586078e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.586078e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|3.045496e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "30454960.396664713",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.045496e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.045496e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.045496e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|2.586404e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "25864041.046024654",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.586404e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.586404e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.586404e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|2.196518e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "21965177.77457714",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.196518e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.196518e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.196518e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.865405e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "18654046.898944814",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.865405e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.865405e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.865405e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.584205e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "15842050.962627893",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.584205e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.584205e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.584205e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.345395e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "13453948.09298436",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.345395e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.345395e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.345395e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.142584e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "11425838.719729252",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.142584e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.142584e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.142584e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|9.703456e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "9703455.784651041",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__9.703456e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__9.703456e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__9.703456e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|8.240713e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "8240712.692897953",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__8.240713e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__8.240713e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__8.240713e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|6.998470e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "6998470.15269639",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__6.998470e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__6.998470e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__6.998470e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|5.943489e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "5943488.907263223",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.943489e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.943489e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.943489e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|5.047540e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "5047540.336676426",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.047540e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.047540e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.047540e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|4.286651e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "4286651.131667902",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.286651e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.286651e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.286651e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|3.640462e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "3640461.82872687",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.640462e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.640462e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.640462e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|3.091682e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "3091682.0425413917",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.091682e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.091682e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.091682e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|2.625628e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "2625627.8191813035",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.625628e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.625628e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.625628e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|2.229829e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "2229828.7307681595",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.229829e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.229829e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.229829e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.893694e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "1893694.1984829674",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.893694e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.893694e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.893694e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.608230e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "1608230.1155625912",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.608230e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.608230e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.608230e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.365798e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "1365798.1878354067",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.365798e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.365798e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.365798e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.159912e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "1159911.5523601081",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.159912e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.159912e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.159912e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|9.850612e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "985061.2054411147",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__9.850612e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__9.850612e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__9.850612e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|8.365686e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "836568.5956749975",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__8.365686e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__8.365686e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__8.365686e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|7.104604e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "710460.4377920298",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__7.104604e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__7.104604e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__7.104604e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|6.033624e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "603362.3976290593",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__6.033624e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__6.033624e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__6.033624e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|5.124088e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "512408.80351349385",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.124088e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.124088e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__5.124088e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|4.351660e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "435165.9681642129",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.351660e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.351660e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__4.351660e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|3.695671e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "369567.06939815456",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.695671e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.695671e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.695671e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|3.138568e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "313856.84721559234",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.138568e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.138568e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__3.138568e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|2.665446e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "266544.6374984929",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.665446e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.665446e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.665446e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|2.263645e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "226364.48562296468",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.263645e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.263645e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__2.263645e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.922413e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "192241.27272730862",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.922413e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.922413e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.922413e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.632619e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "163261.94826060734",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.632619e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.632619e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.632619e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.386511e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "138651.09906787938",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.386511e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.386511e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.386511e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.177502e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "117750.20130253679",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.177502e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.177502e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.177502e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Cosmology|1.000000e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Cosmology",
+    "--k",
+    "100000.0",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.000000e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.000000e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Cosmology__1.000000e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|3.000000e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "300000000.0000001",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.000000e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.000000e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.000000e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|2.547766e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "254776634.5037557",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.547766e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.547766e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.547766e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|2.163704e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "216370444.9635334",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.163704e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.163704e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.163704e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.837538e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "183753779.24629703",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.837538e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.837538e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.837538e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.560539e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "156053898.17905805",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.560539e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.560539e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.560539e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.325296e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "132529623.26417387",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.325296e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.325296e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.325296e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.125515e+08",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "112551504.62432283",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.125515e+08.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.125515e+08.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.125515e+08.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|9.558498e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "95584978.52172911",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__9.558498e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__9.558498e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__9.558498e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|8.117606e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "81176063.78959969",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__8.117606e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__8.117606e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__8.117606e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|6.893921e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "68939214.44858767",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__6.893921e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__6.893921e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__6.893921e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|5.854700e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "58547003.47514616",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.854700e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.854700e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.854700e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|4.972136e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "49721361.6855913",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.972136e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.972136e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.972136e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|4.222614e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "42226137.31066302",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.222614e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.222614e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.222614e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|3.586078e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "35860777.17368056",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.586078e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.586078e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.586078e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|3.045496e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "30454960.396664713",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.045496e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.045496e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.045496e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|2.586404e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "25864041.046024654",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.586404e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.586404e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.586404e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|2.196518e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "21965177.77457714",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.196518e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.196518e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.196518e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.865405e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "18654046.898944814",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.865405e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.865405e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.865405e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.584205e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "15842050.962627893",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.584205e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.584205e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.584205e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.345395e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "13453948.09298436",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.345395e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.345395e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.345395e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.142584e+07",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "11425838.719729252",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.142584e+07.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.142584e+07.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.142584e+07.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|9.703456e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "9703455.784651041",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__9.703456e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__9.703456e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__9.703456e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|8.240713e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "8240712.692897953",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__8.240713e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__8.240713e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__8.240713e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|6.998470e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "6998470.15269639",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__6.998470e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__6.998470e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__6.998470e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|5.943489e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "5943488.907263223",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.943489e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.943489e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.943489e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|5.047540e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "5047540.336676426",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.047540e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.047540e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.047540e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|4.286651e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "4286651.131667902",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.286651e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.286651e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.286651e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|3.640462e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "3640461.82872687",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.640462e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.640462e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.640462e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|3.091682e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "3091682.0425413917",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.091682e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.091682e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.091682e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|2.625628e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "2625627.8191813035",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.625628e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.625628e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.625628e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|2.229829e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "2229828.7307681595",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.229829e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.229829e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.229829e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.893694e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "1893694.1984829674",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.893694e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.893694e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.893694e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.608230e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "1608230.1155625912",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.608230e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.608230e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.608230e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.365798e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "1365798.1878354067",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.365798e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.365798e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.365798e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.159912e+06",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "1159911.5523601081",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.159912e+06.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.159912e+06.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.159912e+06.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|9.850612e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "985061.2054411147",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__9.850612e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__9.850612e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__9.850612e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|8.365686e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "836568.5956749975",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__8.365686e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__8.365686e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__8.365686e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|7.104604e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "710460.4377920298",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__7.104604e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__7.104604e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__7.104604e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|6.033624e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "603362.3976290593",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__6.033624e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__6.033624e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__6.033624e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|5.124088e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "512408.80351349385",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.124088e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.124088e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__5.124088e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|4.351660e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "435165.9681642129",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.351660e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.351660e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__4.351660e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|3.695671e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "369567.06939815456",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.695671e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.695671e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.695671e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|3.138568e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "313856.84721559234",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.138568e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.138568e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__3.138568e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|2.665446e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "266544.6374984929",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.665446e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.665446e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.665446e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|2.263645e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "226364.48562296468",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.263645e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.263645e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__2.263645e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.922413e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "192241.27272730862",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.922413e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.922413e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.922413e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.632619e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "163261.94826060734",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.632619e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.632619e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.632619e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.386511e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "138651.09906787938",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.386511e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.386511e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.386511e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.177502e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "117750.20130253679",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.177502e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.177502e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.177502e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  },
+  {
+   "uid": "QCD_Consistent|1.000000e+05",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/a29a_cell.py",
+    "--model",
+    "QCD_Consistent",
+    "--k",
+    "100000.0",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.000000e+05.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.000000e+05.json",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-t-depth-20270101T141547/cells/QCD_Consistent__1.000000e+05.rows.npz"
+   ],
+   "budget_s": 10800
+  }
+ ],
+ "scripts": {
+  "a29a_cell.py": "e0261c07c2760a570617ff2fe428f2ec72c54ba21b72826219f2b051e9d99bb7",
+  "h29a_common.py": "7fccaca752d55dee551018a00be51dac924a393e854328ddc951dfe27425e6da",
+  "run29a_driver.py": "dc52f801bd8eb21f0af356033b7656ddae20944cf136fea89fd7056411ead8ee"
+ }
+}

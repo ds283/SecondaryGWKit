@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_where.py", line 170, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_where.py", line 113, in main
+    r = rates(x)
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_where.py", line 103, in rates
+    use = {n: float(t.omega(x, z_is_log=True)) * exp(x) for n, t in T.items()}
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/TkSourceFunctions.py", line 1103, in omega
+    ) + self.phase.phi_deriv(log_z, x_is_log=True) / (1.0 + raw_z)
+        ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/primitive_phase.py", line 513, in phi_deriv
+    return float(self._spline_deriv(self._clamped_u(raw_x, log_x)))
+                                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/ds283/Documents/Code/SecondaryGWKit/ComputeTargets/primitive_phase.py", line 375, in _clamped_u
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: PrimitivePhase[T_k WKB phase, piece 2]: evaluated out-of-bounds of upper limit at log_x=19.949 (raw x=4.6107e+08) | Maximum allowed value is log_x=17.566 (raw x=4.2534e+07)

@@ -1,0 +1,8 @@
+Sat Jan  2 07:39:59 GMT 2027
+HEAD d008e9732421add3024273322305c5f8e7725cd1; status lines: 0
+-rw-r--r-- 1 ds283 wheel 0 Jan  1 12:36 /private/tmp/claude-35086/-Users-ds283-Documents-Code-SecondaryGWKit/6f1c9894-4c3f-443f-8f98-351ebb4eb1c5/scratchpad/marker-29a
+newer than the marker, outside the allowed places:
+(end)
+./var
+./var/runs
+d008e9732421add3024273322305c5f8e7725cd1 2027-01-01T12:15:31Z

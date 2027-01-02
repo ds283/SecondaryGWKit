@@ -1,0 +1,115 @@
+## 29's scripts against docs/handover/g-hand-over-place/MANIFEST.sha256
+scripts/a29_arrangements.py: OK
+scripts/a29_compare_repro.py: OK
+scripts/a29_crossover.py: OK
+scripts/a29_launch.py: OK
+scripts/a29_run_driver.py: OK
+scripts/a29_stored.py: OK
+scripts/a29_tables.py: OK
+scripts/g29_bar_counts.py: OK
+scripts/g29_below_step.py: OK
+scripts/g29_closable.py: OK
+scripts/g29_common.py: OK
+scripts/g29_controls_table.py: OK
+scripts/g29_controls.py: OK
+scripts/g29_counts.py: OK
+scripts/g29_diag_1922.py: OK
+scripts/g29_diag_1922b.py: OK
+scripts/g29_draft_figures.py: OK
+scripts/g29_driver.py: OK
+scripts/g29_fix_cell.py: OK
+scripts/g29_fix_checks_rows.py: OK
+scripts/g29_fix_checks_turns.py: OK
+scripts/g29_fix_checks.py: OK
+scripts/g29_fix_driver.py: OK
+scripts/g29_fix_final.py: OK
+scripts/g29_fix_launch.py: OK
+scripts/g29_fix_rows.py: OK
+scripts/g29_fix_tables.py: OK
+scripts/g29_fix_turns.py: OK
+scripts/g29_fix.py: OK
+scripts/g29_fixture_geometry.py: OK
+scripts/g29_launch.py: OK
+scripts/g29_partb_more.py: OK
+scripts/g29_partb_tests.py: OK
+scripts/g29_partb_three.py: OK
+scripts/g29_prod.py: OK
+scripts/g29_q2_inputs.py: OK
+scripts/g29_q3_table.py: OK
+scripts/g29_q3.py: OK
+scripts/g29_read.py: OK
+scripts/g29_reads_tests.py: OK
+scripts/g29_reads.py: OK
+scripts/g29_record_tables.py: OK
+scripts/g29_refs_build.py: OK
+scripts/g29_refs_driver.py: OK
+scripts/g29_refs_edges.py: OK
+scripts/g29_refs_launch.py: OK
+scripts/g29_refs_point_driver.py: OK
+scripts/g29_refs_point_launch.py: OK
+scripts/g29_refs_point_score.py: OK
+scripts/g29_refs_point.py: OK
+scripts/g29_refs_same.py: OK
+scripts/g29_refs_score.py: OK
+scripts/g29_refs_stat_driver.py: OK
+scripts/g29_refs_stat_launch.py: OK
+scripts/g29_refs_stat_score.py: OK
+scripts/g29_refs_stationary.py: OK
+scripts/g29_rerun_driver.py: OK
+scripts/g29_rerun_launch.py: OK
+scripts/g29_rerun.py: OK
+scripts/g29_ripple_all.py: OK
+scripts/g29_ripple.py: OK
+scripts/g29_same_cell.py: OK
+scripts/g29_scan_cells.py: OK
+scripts/g29_scan_small.py: OK
+scripts/g29_tables.py: OK
+scripts/g29_trace.py: OK
+scripts/g29_turns_test.py: OK
+scripts/g29_upper_ripple.py: OK
+## 28a's scripts against g-hand-over-place/gate/expected_28a.sha256
+build_d28a.py: OK
+d28a_assemble.py: OK
+d28a_cells.py: OK
+d28a_checks.py: OK
+d28a_common.py: OK
+d28a_fixture_cell.py: OK
+d28a_fixture_driver.py: OK
+d28a_fixture_launch.py: OK
+d28a_prod.py: OK
+d28a_prod_driver.py: OK
+d28a_prod_launch.py: OK
+d28a_refs_depths.py: OK
+d28a_tables_a.py: OK
+d28a_tables_b.py: OK
+d28a_tables_c.py: OK
+refs_d28a_driver.py: OK
+refs_d28a_launch.py: OK
+refs_d28a_score.py: OK
+refs_d28a_time.py: OK
+## 28's scripts against t-hand-over-place/out/gate/expected.sha256
+scripts/build_d28.py: OK
+scripts/d28_cells.py: OK
+scripts/d28_checks.py: OK
+scripts/d28_common.py: OK
+scripts/d28_fixture_driver.py: OK
+scripts/d28_fixture_launch.py: OK
+scripts/d28_prod.py: OK
+scripts/d28_prod_driver.py: OK
+scripts/d28_prod_launch.py: OK
+scripts/d28_tables.py: OK
+scripts/d28_topup_driver.py: OK
+scripts/d28_topup_launch.py: OK
+scripts/refs_d28_driver.py: OK
+scripts/refs_d28_launch.py: OK
+scripts/refs_d28_score.py: OK
+scripts/refs_d28_time.py: OK
+## other imports, hashed now, with the last commit that touched each
+03a0ecc09ea09371b95c00df0c74fa4013dc210fea7abdeab1555b3340e44025  docs/handover/collocation-domain/scripts/p2_backgrounds.py  4086c8c3b 2026-12-14
+d37e633bf54a179114b2462529eaaa3836cccff8fe22e0250e6d36d61992c7be  tools/filon_reference.py  b5626ecbc 2026-11-02
+7c6c0d36b44e0ac37b99b238b96412019e734141933e61d7d157b7d90d7caa03  docs/handover/g-policy/scripts/q2q3_geometry.py  5301e4a05 2026-12-18
+41c29507a108e466513210ea006db30724d4d68de6ea8368d31ed58739a5ac6b  prompts/qcd-consistent-eos/measure_cosmology.py  8c5abc80a 2026-12-28
+b008ae18af83e006a7e0f0a746c8a6abb36ce810dcc4f8d2a4a1352dbd9fa1da  prompts/qcd-consistent-eos/plan-checks/third_cosmology.py  ea277abf9 2026-12-28
+9ff96af5601efdf89203c7206bfa2aafdd788ae96435ad14c6763980e125ba5f  docs/handover/plan-checks-2027-01-01/t_cell.py  d008e9732 2027-01-01
+bc271c8592af18835f5819ce9f29c74fec65e69ec12cb2d3bb3f449b19043f8d  docs/handover/plan-checks-2027-01-01/stationary_count.py  d008e9732 2027-01-01
+7e8800cc3a118e9d515e193b0a4b4ae9029bf01af6c9adc89df78a8b4e39ffba  ComputeTargets/tests/wkb_reference.py  cf34a7deb 2026-12-26

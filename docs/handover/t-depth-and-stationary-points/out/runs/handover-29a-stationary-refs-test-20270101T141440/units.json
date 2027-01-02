@@ -1,0 +1,124 @@
+{
+ "units": [
+  {
+   "uid": "1_Consistent_near",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_refs.py",
+    "--case",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/offlist/refs/cases/1_Consistent_near.json",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/1_Consistent_near.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/1_Consistent_near.json"
+   ],
+   "budget_s": 18000
+  },
+  {
+   "uid": "2_Consistent_pair_far",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_refs.py",
+    "--case",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/offlist/refs/cases/2_Consistent_pair_far.json",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/2_Consistent_pair_far.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/2_Consistent_pair_far.json"
+   ],
+   "budget_s": 18000
+  },
+  {
+   "uid": "3_Cosmology_near",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_refs.py",
+    "--case",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/offlist/refs/cases/3_Cosmology_near.json",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/3_Cosmology_near.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/3_Cosmology_near.json"
+   ],
+   "budget_s": 18000
+  },
+  {
+   "uid": "4_Cosmology_far",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_refs.py",
+    "--case",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/offlist/refs/cases/4_Cosmology_far.json",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/4_Cosmology_far.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/4_Cosmology_far.json"
+   ],
+   "budget_s": 18000
+  },
+  {
+   "uid": "5_LambdaCDM_whole",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_refs.py",
+    "--case",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/offlist/refs/cases/5_LambdaCDM_whole.json",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/5_LambdaCDM_whole.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/5_LambdaCDM_whole.json"
+   ],
+   "budget_s": 18000
+  },
+  {
+   "uid": "6_LambdaCDM_miss",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_refs.py",
+    "--case",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/offlist/refs/cases/6_LambdaCDM_miss.json",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/6_LambdaCDM_miss.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/6_LambdaCDM_miss.json"
+   ],
+   "budget_s": 18000
+  },
+  {
+   "uid": "7_Consistent_mid",
+   "argv": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/venv/bin/python",
+    "-B",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/scripts/c29a_refs.py",
+    "--case",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/handover-29a/offlist/refs/cases/7_Consistent_mid.json",
+    "--out",
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/7_Consistent_mid.json"
+   ],
+   "outputs": [
+    "/Users/ds283/Documents/Code/SecondaryGWKit/var/runs/handover-29a-stationary-refs-test-20270101T141440/cells/7_Consistent_mid.json"
+   ],
+   "budget_s": 18000
+  }
+ ],
+ "scripts": {
+  "c29a_refs.py": "b0ebd4098021a7c313f50f0beff7756df6fbb27ec4a117461bd84033c98e6ea3",
+  "c29a_row.py": "7f46f3ca467b693fa0e3f005b41c718c1fe33d7cf80e07e2a761aeb703665902",
+  "g29_common.py": "48e7e5183fc21094520e8ead52322737f66a66ce69e5cedb8ee124d131f2b2da",
+  "g29_prod.py": "fce8a599bafdb4045f89e86e5ea4e394348f7f9daa52c469593d72988d646121",
+  "h29a_common.py": "7fccaca752d55dee551018a00be51dac924a393e854328ddc951dfe27425e6da",
+  "run29a_driver.py": "dc52f801bd8eb21f0af356033b7656ddae20944cf136fea89fd7056411ead8ee"
+ }
+}

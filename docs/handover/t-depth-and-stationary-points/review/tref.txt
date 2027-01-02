@@ -1,0 +1,16 @@
+@@ Parametrized equation-of-state LambdaCDM-like model "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "Consistent QCD equation of state from the Saikawa & Shirai table (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.138e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3404
+|  matter-Lambda equality at z = 0.3034
+k 8240712.692897953 N(1.5) stop z 1027144192879.2744 switch 1016020387725.8184 nodes 569
+my two resolutions differ by at most 9.212726068130728e-14 (absolute)
+QCD_Consistent__8.240713e+06.json True
+numerical side T       mine 1.210269e-08  cell 1.210482e-08  ratio 0.999824
+numerical side dT/dz   mine 1.988798e-07  cell 1.989059e-07  ratio 0.999868
+phase side T           mine 1.798559e-07  cell 1.798583e-07  ratio 0.999986
+phase side dT/dz       mine 2.800010e-05  cell 2.800009e-05  ratio 1.000000
+S: mine 2.8000e-05 cell 2.8000e-05

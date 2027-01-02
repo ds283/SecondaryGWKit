@@ -1,0 +1,2 @@
+LambdaCDM stride 1: 5133 triangles, 148 responses, 39 s; interpolants {'Tk': 4.218847493575595e-14, 'Gk': 7.327471962526033e-15} {('today', 'G+q+r', 'root'): 2371, ('new', 'G+q+r', 'root'): 2466, ('new', 'G+q+r', 'minimum'): 142, ('new', 'G+r', 'minimum'): 166, ('new', 'G+r', 'root'): 184}
+LambdaCDM stride 2: 5133 triangles, 148 responses, 30 s; interpolants {'Tk': 4.218847493575595e-14, 'Gk': 7.327471962526033e-15} {('today', 'G+q+r', 'root'): 2371, ('new', 'G+q+r', 'root'): 2466, ('new', 'G+q+r', 'minimum'): 142, ('new', 'G+r', 'minimum'): 165, ('new', 'G+r', 'root'): 184}

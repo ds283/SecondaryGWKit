@@ -1,0 +1,21 @@
+@@ Parametrized equation-of-state LambdaCDM-like model "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038) | Planck2018 68% central values TT+TE+EE+lowP+lensing+BAO"
+|  equation of state = "QCD equation of state in Saikawa & Shirai parametrization (arXiv:1803.01038)", max_z = 1e+20
+|  Omega_m = 0.3111
+|  Omega_cc = 0.6889
+|  Omega_r = 9.129e-05
+|  present-day energy density = 8.6e-24 g/m^3
+|  matter-radiation equality at z = 3407
+|  matter-Lambda equality at z = 0.3034
+   @@ the curvature criterion guarded 52 node(s) of 136444 band-node evaluation(s) (3.811e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 52 (k, sector) case(s); each was filled by log-interpolation from either side
+QCD_Cosmology several available 364 picked [(45, 47, 48), (32, 33, 33), (18, 13, 18), (27, 22, 27), (9, 26, 26)]
+(45, 47, 48) today mine 1 theirs 1 OK max du 1.8e-15  
+(45, 47, 48) new mine 1 theirs 1 OK max du 1.8e-15  
+(32, 33, 33) today mine 1 theirs 1 OK max du 1.1e-14  
+(32, 33, 33) new mine 3 theirs 3 OK max du 6.1e-13 [('8.297855', 'root', 41, (1, 1, 1)), ('27.803761', 'root', 133, (1, 1, 1)), ('27.942229', 'root', 134, (1, 1, 1))] 
+(18, 13, 18) today mine 0 theirs 0 OK max du 0  
+(18, 13, 18) new mine 0 theirs 0 OK max du 0  
+(27, 22, 27) today mine 0 theirs 0 OK max du 0  
+(27, 22, 27) new mine 0 theirs 0 OK max du 0  
+(9, 26, 26) today mine 1 theirs 1 OK max du 3.6e-15  
+(9, 26, 26) new mine 1 theirs 1 OK max du 3.6e-15  
+QCD_Cosmology triangle-places that differ: 0 of 10 503 s

@@ -1,0 +1,13 @@
+   @@ the curvature criterion guarded 52 node(s) of 136444 band-node evaluation(s) (3.811e-04) where the Liouville-Green expansion does not exist at a stencil arm, over 52 (k, sector) case(s); each was filled by log-interpolation from either side
+declared z 4.25337e+07
+   Hubble          below 3901360590.76  at 3909046104.12  above 3909046111.93 | at/below-1 +1.970e-03  at/above-1 -2.000e-09
+   wPerturbations  below 0.333306629825  at 0.333306734724  above 0.333306734724 | at/below-1 +3.147e-07  at/above-1 -7.983e-14
+   wBackground     below 0.333546091799  at 0.333546196773  above 0.333546196773 | at/below-1 +3.147e-07  at/above-1 -7.994e-14
+declared z 1.18721e+10
+   Hubble          below 2.77857594095e+14  at 2.77857594651e+14  above 2.77857595206e+14 | at/below-1 +1.999e-09  at/above-1 -1.999e-09
+   wPerturbations  below 0.332361248063  at 0.332361248065  above 0.332361248067 | at/below-1 +5.627e-12  at/above-1 -5.627e-12
+   wBackground     below 0.333572699926  at 0.333572699926  above 0.333572699926 | at/below-1 +2.220e-16  at/above-1 -7.094e-14
+declared z 8.64478e+11
+   Hubble          below 1.36060854251e+18  at 1.36079591595e+18  above 1.36079591858e+18 | at/below-1 +1.377e-04  at/above-1 -1.935e-09
+   wPerturbations  below 0.271396311846  at 0.270100505565  above 0.270100505204 | at/below-1 -4.775e-03  at/above-1 +1.338e-09
+   wBackground     below 0.288310754271  at 0.288086270967  above 0.288086270891 | at/below-1 -7.786e-04  at/above-1 +2.637e-10

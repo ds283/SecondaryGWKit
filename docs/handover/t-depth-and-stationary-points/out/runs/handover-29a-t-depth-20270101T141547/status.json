@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "heartbeat": "2027-01-01T18:07:07+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 88989,
+  "stage": "QCD_Consistent|1.000000e+05 ok",
+  "state": "done",
+  "units_done": 105,
+  "units_total": 105
+}

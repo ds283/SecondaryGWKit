@@ -1,0 +1,13 @@
+{
+  "exit_code": 2,
+  "heartbeat": "2027-01-02T00:14:30+00:00",
+  "host": {
+    "boot": "812EC569-3B11-426F-AA39-80812F4866D0",
+    "id": "d120d1cf03551e6f"
+  },
+  "pid": 14079,
+  "stage": "LambdaCDM__24 raised",
+  "state": "failed",
+  "units_done": 120,
+  "units_total": 120
+}
